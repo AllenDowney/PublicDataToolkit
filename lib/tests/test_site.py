@@ -278,3 +278,21 @@ def test_universe_by_wave_is_a_table(tmp_path):
     site.build(root)
     page = read(root, "variables/q1.html")
     assert "<h2>Universe" in page and "1998, 1999" in page and "Not yet answered" in page
+
+
+def test_same_name_without_a_link_is_listed_not_joined(tmp_path):
+    """Task 80: a variable whose releases aren't linked gets a page per release, and each page
+    lists the others, saying they aren't connected (navigation, not a claim)."""
+    dataset = dict(DATASET, releases=[
+        {"id": "r1", "label": "R1", "status": "superseded", "sources": ["cb"]},
+        {"id": "r2", "label": "R2", "status": "current", "sources": ["cb"]}])
+    root = make_repo(tmp_path, dataset=dataset, groups=GROUPS)
+    write_jsonl(root / "metadata" / "releases" / "r2" / "variables.jsonl",
+                [dict(VARIABLES[0], release="r2", label="Question one, revised")])
+    write_jsonl(root / "metadata" / "links.jsonl", [])
+    site.build(root)
+    latest, older = read(root, "variables/q1.html"), read(root, "variables/q1@r1.html")
+    assert "The same name in other releases" in latest and 'q1@r1.html"' in latest
+    assert "doesn't connect it to this page" in latest
+    assert 'variables/q1.html"' in older
+    assert "The same name in other releases" not in read(root, "variables/q2.html")

@@ -80,7 +80,7 @@ for release, weight in weights.items():
 women = pd.concat(frames, ignore_index=True)
 ```
 
-Variable names are matched regardless of case, but the columns keep each release's spelling (`CASEID` in 2017–2019, `CaseID` in 2022–2023), and some variables, like the weights, have a different name in each release. Before stacking a variable, check its page. Where pdt-nsfg connects the variable across releases, the Releases section shows its name in each release and what changed, such as its codes, its wording, or who was asked. Where it doesn't, the variable has a separate page for each group of releases, and the connection is yours to judge.
+Variable names are matched regardless of case, but the columns keep each release's spelling (`CASEID` in 2017–2019, `CaseID` in 2022–2023), and some variables, like the weights, have a different name in each release. Before stacking a variable, check its page. Where pdt-nsfg connects the variable across releases, the Releases section shows its name in each release and what changed, such as its codes, its wording, or who was asked. Where it doesn't, because the documentation differs in a way a rule can't judge, the variable has a separate page for each group of releases, and each page lists the others under "The same name in other releases". Whether to combine them is yours to judge.
 
 ## Switching from your own code
 

@@ -935,6 +935,7 @@ metadata, not by the publisher. Corrected values are marked <span class="correct
 
         if len(lineage.members) > 1:
             body.append(self.lineage_section(here, lineage))
+        body.append(self.same_name_section(here, lineage))
 
         links = [x for m in lineage.members for x in self.links_for(*m, here=here)]
         if links:
@@ -1015,6 +1016,34 @@ metadata, not by the publisher. Corrected values are marked <span class="correct
             out += [table(["Release", "Name", self.dim_label("wave") + "s", "Differs from " + cur_rel], rows)]
             out += details
         return "\n".join(out)
+
+    def same_name_section(self, here, lineage):
+        """Pages for other releases of a variable with the same name (any case) in the same table
+        that no link joins to this one: navigation only, saying plainly that they aren't connected."""
+        from .chains import span
+        if not hasattr(self, "_by_name"):
+            self._by_name = {}
+            for other in self.lineages:
+                for _, tab, name in other.members:
+                    self._by_name.setdefault((tab, name.upper()), []).append(other)
+        mine = {(tab, name.upper()) for _, tab, name in lineage.members}
+        others, seen = [], {id(lineage)}
+        for key in sorted(mine):
+            for other in self._by_name.get(key, []):
+                if id(other) not in seen:
+                    seen.add(id(other))
+                    others.append(other)
+        if not others:
+            return ""
+        pos = {r: i for i, r in enumerate(self.order)}
+        others.sort(key=lambda o: -pos[o.latest.last[0]])
+        items = "".join(
+            f"<li>{self.link(here, self.lineage_page[id(o)], span([m[0] for m in o.members], self.order))}</li>"
+            for o in others)
+        return ("<h2>The same name in other releases</h2><p>These releases have a variable with this name, but "
+                "this repository doesn\'t connect it to this page: their documentation differs (in the labels, "
+                "codes, question or who was asked) in a way that a rule can\'t judge, and no source says they are "
+                "the same. Compare the pages before combining them.</p><ul>" + items + "</ul>")
 
     def lineage_section(self, here, lineage):
         """The variable's runs: releases with the same meaning, oldest first, and the change
