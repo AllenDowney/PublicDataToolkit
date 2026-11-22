@@ -17,10 +17,18 @@
     "title": {
       "type": "string"
     },
+    "short_title": {
+      "description": "The name readers use, such as NSFG, for the site's prose (STANDARD.md \u00a72.1).",
+      "type": "string"
+    },
     "publisher": {
       "type": "object",
       "properties": {
         "name": {
+          "type": "string"
+        },
+        "short_name": {
+          "description": "The name readers use, such as NCHS.",
           "type": "string"
         },
         "url": {
@@ -39,6 +47,10 @@
       "format": "uri"
     },
     "description": {
+      "type": "string"
+    },
+    "scope": {
+      "description": "When the repository covers only part of the dataset, a phrase saying which part, such as 'mostly about marriage, divorce and childbearing, selected for one research project'.",
       "type": "string"
     },
     "domain": {
@@ -257,6 +269,10 @@
           },
           "label": {
             "description": "The publisher's name for the release.",
+            "type": "string"
+          },
+          "short_label": {
+            "description": "A short name shown beside the release id when the publisher has another name for it, such as 'Cycle 6' for the NSFG's 2002.",
             "type": "string"
           },
           "date": {

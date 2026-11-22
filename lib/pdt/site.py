@@ -248,38 +248,104 @@ metadata, not by the publisher. Corrected values are marked <span class="correct
     # ------------------------------------------------------------ pages
 
     def home(self):
+        """The front door (planning/site_docs_rewrite.md): the reader's problem, what the repository
+        does about it, its scope, what stays with the reader, where to start; reference material last."""
         ds, here = self.ds, "index.html"
+        title = ds.get("title", ds.get("id"))
+        short = ds.get("short_title") or title
+        pub = ds.get("publisher") or {}
+        pub_short = pub.get("short_name") or pub.get("name") or "the publisher"
+        repo = self.repo_name()
+        releases = release_order(ds)
+        multi = len(releases) > 1
+        has_extract = (self.root / "scripts" / "extract.py").exists()
         body = []
+
+        if multi:
+            body.append(
+                f"<p>Working with {esc(short)} data across releases takes a lot of repetitive work: finding the "
+                "right files, looking up what each code means, telling missing values from real answers, and "
+                "figuring out how questions changed from one release to the next. Researchers often write their own "
+                "code for this, or adapt code written for earlier projects, and then maintain it as new releases "
+                "come out.</p>")
+        else:
+            body.append(
+                f"<p>Working with {esc(short)} data takes a lot of repetitive work: finding the right files, looking "
+                "up what each code means, and telling missing values from real answers. Researchers often write their "
+                "own code for this, or adapt code written for earlier projects.</p>")
+        years = sorted(int(y) for r in releases for y in re.findall(r"(?<!\d)(?:19|20)\d\d(?!\d)", str(r)))
+        span = (f" from {years[0]} to {years[-1]}" if years and years[0] != years[-1]
+                else f" for {years[0]}" if years else "")
+        extract = ("make an extract, as a CSV file for Python, R or anything else, with a single command"
+                   if has_extract else "load it from Python")
+        body.append(
+            f"<p><b>{esc(repo)} does that work once, in the open.</b> It reads {esc(short)} data{span} into "
+            + ("the same form for every release, and documents each variable\'s question, response codes and "
+               "history across releases" if multi else "a consistent form, and documents each variable\'s question "
+               "and response codes")
+            + f", with each fact traced to {esc(pub_short)}\'s documentation or data files. You can look up a variable"
+            + (", see how it changed" if multi else "")
+            + f", and {extract}, instead of reconstructing all of this yourself.</p>")
+
+        if ds.get("scope"):
+            counts = [len(recs) for r in ds.get("releases", []) for recs in self.repo.tables.get(r["id"], {}).values()]
+            n = (f"between {min(counts)} and {max(counts)} variables in each file" if counts and min(counts) != max(counts)
+                 else f"{counts[0]} variables in each file" if counts else "some of its variables")
+            body.append(f"<p><b>The current collection is a subset of the {esc(short)}:</b> {n}, "
+                        f"{esc(' '.join(ds['scope'].split()))}. More variables can be added.</p>")
+
+        body.append(
+            f"<p><b>Research decisions stay with you.</b> {esc(repo)} keeps {esc(pub_short)}\'s original response "
+            f"codes, labels the different kinds of missing data{self.missing_examples()}"
+            + (", and records what changed between releases. That helps you judge whether variables from "
+               "different releases are comparable, but it doesn\'t assume they are, and it doesn\'t harmonize them "
+               "or choose recodes, weights or cases for you." if multi else
+               ". It doesn\'t choose recodes, weights or cases for you.") + "</p>")
+        body.append(f"<p>The documentation is generated from structured records, with each claim traced to its "
+                    f"source and corrections kept separate from {esc(pub_short)}\'s original documentation.</p>")
         if ds.get("description"):
             body.append(f"<p>{esc(' '.join(ds['description'].split()))}</p>")
-        pub = ds.get("publisher", {})
-        facts = [("Publisher", f'<a href="{esc(pub.get("url", ""))}">{esc(pub.get("name"))}</a>'
-                  if pub.get("url") else esc(pub.get("name"))),
-                 ("Dataset", f'<a href="{esc(ds.get("url"))}">{esc(ds.get("url"))}</a>'
-                  if ds.get("url") else "-")]
-        terms = ds.get("terms", {})
-        if terms:
-            facts.append(("Terms", f'<a href="{esc(terms.get("url"))}">{esc(terms.get("url"))}</a>'
-                          f'<br>{esc(" ".join((terms.get("summary") or "").split()))}'))
-        if ds.get("citation"):
-            facts.append(("Citation", esc(" ".join(ds["citation"].split()))))
-        for dim, d in self.dims.items():
-            facts.append((f"<code>{esc(dim)}</code>", esc(d.get("label", dim))
-                          + (f" — {esc(' '.join(d['note'].split()))}" if d.get("note") else "")))
-        body.append(dl(facts))
 
-        body.append('<h2>Find a variable</h2>\n<input id="q" type="search" '
-                    'placeholder="Name, label or question text" autofocus>\n<ul id="hits"></ul>')
+        starts = ['<li><b>Find a variable</b> by name, label or question text:\n<input id="q" type="search" '
+                  'placeholder="Name, label or question text" autofocus>\n<ul id="hits"></ul></li>',
+                  f'<li><b>{self.link(here, "using.html#data", "Get the data")}:</b> download it from '
+                  f"{esc(pub_short)}, convert it, and make an extract with missing values handled the way you "
+                  "choose.</li>"]
+        if multi:
+            starts.append('<li><b><a href="#changes">Compare releases</a>:</b> see what was added, removed or '
+                          "changed between one release and the next.</li>")
+        starts.append(f'<li><b>{self.link(here, "using.html", "Using this site")}:</b> how to read the pages, and '
+                      "how to use them from code.</li>")
+        body.append('<h2 id="find">Start here</h2><ul class="starts">' + "".join(starts) + "</ul>")
 
         body.append("<h2>Releases</h2>")
-        rows = []
+        intro = "Each data file has a page listing the variables documented for it."
+        if (self.dims.get("wave") or {}).get("note"):
+            intro += f" How the releases are named is explained on the {self.link(here, 'about.html#releases', 'About')} page."
+        items = []
         for r in ds.get("releases", []):
+            tdefs = {t["id"]: t for t in r.get("tables") or []}
+            files = []
             for tab, recs in self.repo.tables.get(r["id"], {}).items():
-                rows.append([self.link(here, self.release_path(r["id"], tab),
-                                       r["id"] + (f" / {tab}" if tab else "")),
-                             esc(r.get("label")), esc(r.get("status", "")), str(len(recs)),
-                             esc(wave_list(self.waves.get(r["id"], [])).replace(",", ", "))])
-        body.append(table(["Release", "Label", "Status", "Variables", self.dim_label("wave")], rows))
+                what = (tdefs.get(tab) or {}).get("label") or tab or r.get("label") or r["id"]
+                if tab:
+                    what = what[:1].lower() + what[1:]
+                files.append(self.link(here, self.release_path(r["id"], tab), what))
+            name = esc(r["id"]) + (f" ({esc(r['short_label'])})" if r.get("short_label") else "")
+            items.append(f"<li><b>{name}:</b> {', '.join(files)}</li>")
+        body.append(f"<p>{intro}</p><ul>" + "".join(items) + "</ul>")
+
+        if multi:
+            changed = self.changed_pairs()
+            body.append('<h2 id="changes">Changes between releases</h2><p>Each page lists the variables added, '
+                        "removed or changed between two releases, and describes changes to their labels, questions, "
+                        "response codes or who was eligible to be asked.</p><p>"
+                        + " · ".join(self.link(here, f"changes/{a}--{b}.html", f"{a} → {b}") for a, b in changed)
+                        + "</p>")
+            same = [(a, b) for a, b in zip(releases, releases[1:]) if (a, b) not in changed]
+            if same:
+                body.append("<p>No variable changed between: " + esc(", ".join(f"{a} → {b}" for a, b in same))
+                            + ".</p>")
 
         if self.repo.groups:
             body.append("<h2>Groups</h2>")
@@ -289,30 +355,47 @@ metadata, not by the publisher. Corrected values are marked <span class="correct
             body.append(table(["Group", "Kind", "Members", "Origin"], rows))
 
         if self.index.corrected:
-            body.append("<h2>Corrections</h2>\n<p>Errors in the source documentation that this "
-                        "repository corrects. The source records keep the original.</p>")
-            rows = []
-            for (rel, tab, name), applied in sorted(self.index.corrected.items(), key=lambda kv: str(kv[0])):
-                for a in applied:
-                    rows.append([self.link(here, self.var_path(rel, tab, name), name),
-                                 f"<code>{esc(a['field'])}</code>", esc(a["problem"]),
-                                 esc(a["confidence"])])
-            body.append(table(["Variable", "Field", "Problem", "Confidence"], rows))
+            names = {name for (_, _, name) in self.index.corrected}
+            body.append(
+                f"<h2>Corrections to {esc(pub_short)}\'s documentation</h2><p>Where {esc(pub_short)}\'s documentation "
+                f"appears wrong or incomplete, {esc(repo)} records a correction while preserving the original. Each "
+                "affected variable\'s page shows the correction and its evidence, and says whether it is confirmed "
+                f"by a source or represents {esc(repo)}\'s best reading. {len(names)} "
+                f"variable{'s have' if len(names) != 1 else ' has'} corrections; the "
+                f"{self.link(here, 'about.html#corrections', 'About')} page lists them.</p>")
 
-        releases = release_order(ds)
-        if len(releases) > 1:
-            changed = self.changed_pairs()
-            body.append("<h2>Changes between releases</h2><ul>" + "".join(
-                f"<li>{self.link(here, f'changes/{a}--{b}.html', f'{a} → {b}')}</li>"
-                for a, b in changed) + "</ul>")
-            same = [(a, b) for a, b in zip(releases, releases[1:]) if (a, b) not in changed]
-            if same:
-                body.append("<p>No variable changed between: " + esc(", ".join(f"{a} → {b}" for a, b in same))
-                            + ".</p>")
+        src = (f'<a href="{esc(ds["url"])}">{esc(pub.get("name") or pub_short)}</a>' if ds.get("url")
+               else esc(pub.get("name") or pub_short))
+        terms = ds.get("terms") or {}
+        text = (f"<p>The data and documentation come from {src}. {esc(repo)} is not a product of {esc(pub_short)}, "
+                f"and {esc(pub_short)} has not reviewed or endorsed it.")
+        if terms.get("url"):
+            text += (f' Use of the data is subject to <a href="{esc(terms["url"])}">{esc(pub_short)}\'s terms</a>; '
+                     f"the {self.link(here, 'about.html#terms', 'About')} page says what they require.")
+        if ds.get("citation"):
+            text += f" Citation: {esc(' '.join(ds['citation'].split()))}"
+        body.append("<h2>Source and terms</h2>" + text + "</p>")
         body.append('<script src="search-index.js"></script>\n<script>' + SEARCH_JS + "</script>")
         self.page(here, ds.get("title", ds.get("id")), "\n".join(body))
 
     # ------------------------------------------------------------ about and using
+
+    PLAIN_MISSING = {"dk": "don\u2019t know", "refused": "refused", "not_asked": "not asked",
+                     "inap": "inapplicable", "no_answer": "no answer", "skipped": "skipped",
+                     "not_available": "not released", "uncodeable": "uncodeable", "unknown": "unknown"}
+
+    def missing_examples(self):
+        """' (such as "don't know", "refused" and "inapplicable")': up to three of the dataset's own
+        missing types, most used first, so the home page claims only what the records have."""
+        from collections import Counter
+        c = Counter(t for _, _, rec in self.index.entries for v in rec.get("values") or []
+                    for t in v.get("missing_types") or [])
+        top = [t for t, _ in c.most_common() if t in self.PLAIN_MISSING][:3]
+        names = [n for t, n in self.PLAIN_MISSING.items() if t in top]   # in a natural order
+        if not names:
+            return ""
+        q = [f"\u201c{n}\u201d" for n in names]
+        return " (such as " + (q[0] if len(q) == 1 else ", ".join(q[:-1]) + " and " + q[-1]) + ")"
 
     def repo_name(self):
         return f"pdt-{self.ds.get('id')}"
@@ -341,7 +424,25 @@ metadata, not by the publisher. Corrected values are marked <span class="correct
                     "<li>It makes no analysis decisions: which answers count as agreement, which weights or cases to "
                     "use, or how to recode. Those belong to the projects that use the data.</li></ul>")
 
-        body.append("<h2>Terms of use</h2>")
+        note = (self.dims.get("wave") or {}).get("note")
+        if note:
+            body.append(f'<h2 id="releases">Releases and their names</h2><p>{esc(" ".join(note.split()))}</p>')
+
+        if self.index.corrected:
+            kinds = {}
+            for (rel, tab, name), applied in sorted(self.index.corrected.items(), key=lambda kv: str(kv[0])):
+                for c in applied:
+                    kinds.setdefault((c["problem"], c["confidence"]), {}).setdefault(
+                        name, self.link(here, self.var_path(rel, tab, name), name))
+            body.append('<h2 id="corrections">Corrections</h2><p>The variables with corrections to the '
+                        "publisher\'s documentation, by problem. <i>Verified</i>: a source confirms the correction. "
+                        "<i>Inferred</i>: it is this repository\'s best reading. Each variable\'s page shows the "
+                        "correction and its evidence.</p>")
+            rows = [[esc(problem), ", ".join(links.values()), esc(conf)]
+                    for (problem, conf), links in sorted(kinds.items(), key=lambda kv: -len(kv[1]))]
+            body.append(table(["Problem", "Variables", "Confidence"], rows))
+
+        body.append('<h2 id="terms">Terms of use</h2>')
         if terms.get("notice"):
             body.append(f'<div class="notice-box">{esc(" ".join(terms["notice"].split()))}</div>')
         facts = []
@@ -1312,6 +1413,8 @@ footer { padding: 32px 16px; color: var(--muted); font-size: 13px; }
 a { color: var(--accent); }
 a, code { overflow-wrap: anywhere; }
 h1 { font-size: 28px; margin: 12px 0 4px; word-break: break-word; }
+ul.starts li { margin-bottom: 6px; }
+ul.starts input { display: block; margin-top: 6px; }
 h2 { font-size: 20px; margin: 28px 0 8px; border-bottom: 1px solid var(--line); padding-bottom: 4px; }
 h3 { font-size: 16px; margin: 16px 0 4px; }
 .label { font-size: 18px; color: var(--muted); margin-top: 0; }

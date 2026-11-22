@@ -52,7 +52,16 @@ def test_corrections_shown_with_evidence(repo_dir):
     page = read(repo_dir, "variables/q2.html")
     assert "And this one?" in page and "And this?" in page
     assert 'class="corrected"' in page and "Questionnaire" in page and "verified" in page
-    assert "q2" in read(repo_dir, "index.html") and "Truncated." in read(repo_dir, "index.html")
+    about = read(repo_dir, "about.html")
+    assert 'id="corrections"' in about and "q2" in about and "Truncated." in about
+    assert 'about.html#corrections' in read(repo_dir, "index.html")
+
+
+def test_home_leads_with_the_reader(repo_dir):
+    site.build(repo_dir)
+    home = read(repo_dir, "index.html")
+    assert home.index("does that work once, in the open") < home.index('id="find"') < home.index("<h2>Releases")
+    assert "Research decisions stay with you" in home and "has not reviewed or endorsed it" in home
 
 
 def test_text_is_escaped(repo_dir):

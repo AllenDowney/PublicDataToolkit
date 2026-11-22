@@ -78,7 +78,7 @@ Names the dataset and its publisher, records the terms (§8), and lists the rele
 
 A release whose data describe an earlier period than the collection, such as ASEC 2024's income in 2023, gives it in `reference_period`.
 
-**Release ids** use the publisher's own name for the release, written lowercase, with no spaces: `7224r3a` for the GSS (from NORC's file name), `20260205` for the ANES (its version date), `2022-2023` for the NSFG (its cycle), `2024` for FARS (its data year). When the publisher has no name for a release, use its date, `YYYYMMDD`.
+**Release ids** use the publisher's own name for the release, written lowercase, with no spaces: `7224r3a` for the GSS (from NORC's file name), `20260205` for the ANES (its version date), `2022-2023` for the NSFG (the years it covers), `2024` for FARS (its data year). When the publisher has no name for a release, use its date, `YYYYMMDD`.
 
 **Revisions within a release.** A publisher can reissue a release's files without making a new release: NHTSA reissued the 2017 FARS files until 2022, and revised the 2017 data itself in December 2020. A release may list these in `revisions`, each with its date, what changed, and its source (such as a release note). The checksums in `sources.yaml` identify which revision a build used. A revision isn't a link: `data_revised` (§5.2) is for changes between releases.
 
@@ -89,6 +89,8 @@ A release whose data describe an earlier period than the collection, such as ASE
 - `references` to other tables, like foreign keys: a pregnancy's `CASEID` refers to the female respondent table. A reference that holds only for some rows names them with `when`: a FARS person's (`ST_CASE`, `VEH_NO`) refers to the vehicle table only `when` `PER_TYP` is an occupant of a vehicle in transport. Columns can have several references, with different conditions and targets.
 
 Its records go in `metadata/releases/<release>/<table>/variables.jsonl`. A release with one file lists no tables and keeps its records in `metadata/releases/<release>/variables.jsonl`. A reference can also point to a table in another dataset, such as a code list published separately.
+
+**Names for readers.** Optional fields the site uses in its prose: `short_title`, the name readers use (`NSFG`); `publisher.short_name` (`NCHS`); a release's `short_label`, shown beside its id when the publisher has another name for it (the NSFG's `2002` is `Cycle 6`); and `scope`, when the repository covers only part of the dataset, a phrase saying which part ("mostly about marriage, divorce and childbearing, selected for one research project"). `description` is one or two sentences saying what the dataset is, for a reader who hasn't used it.
 
 `domain` names its broad subject area in one word (`health`, `social`, `labor`, `education`, `election`, `crime`), for exports and catalogs that group datasets. It's optional.
 
