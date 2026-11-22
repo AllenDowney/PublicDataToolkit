@@ -622,7 +622,8 @@ metadata, not by the publisher. Corrected values are marked <span class="correct
         rel_rows = [[f"<code>{esc(r)}</code>", md_inline(m), f"{relations.get(r, 0):,}"] for r, m in vocab.RELATIONS]
         body.append('<h2 id="releases">Releases, links and lineages</h2><p>A link joins a variable in one release '
                     "to a variable in another and says how they relate. Links record continuity the publisher "
-                    "asserts, or that a named rule found, never an equivalence guessed from names. A variable's page "
+                    "asserts, or that a named rule found. A link made only because the publisher kept the name lists "
+                    "every difference found and is never same_item. A variable's page "
                     "covers its whole history: releases joined by links that keep the meaning form a span, and a "
                     "link that changes the meaning (codes, wording, universe or range) starts a new span, with the "
                     "change and its evidence shown between them.</p>"

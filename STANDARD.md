@@ -313,6 +313,8 @@ A link the publisher states can carry `evidence`, as corrections do (§5.3): a c
 
 Every link names a `source`: a crosswalk, release notes, or a documented naming convention (`origin: rule`, for "the GSS keeps a name when the item is unchanged"). Links never come from a model (rule 8).
 
+**Links from a shared name.** When the publisher keeps a variable's name from one release to the next but the documentation differs, a rule may link the pair on the shared name, provided the link lists every difference the rule's comparison found (`labels_changed`, `codes_changed`, `universe_changed`, `wording_changed`) and its note quotes both versions of what differs. Such a link is never `same_item`. It says that the publisher uses the same name and what changed, not that the two can be combined; the site shows the change between the two spans of the variable's history. A comparison that finds nothing can't tell a real change from a gap in the documentation, so a field one release's documentation never gives (the NSFG's setup programs have no universe or question text) isn't compared, and the note says so.
+
 ### 5.3 Corrections
 
 `corrections.jsonl` records errors in the publisher's or upstream package's documentation. Each correction gives:

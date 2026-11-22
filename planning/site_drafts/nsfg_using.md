@@ -123,7 +123,7 @@ These are the names to use with `--missing`.
 
 ## Following a variable across releases
 
-pdt-nsfg connects a variable in one release to the same variable in the next only when NCHS's documentation says they are the same, or when a written rule finds that their documentation is identical. It never connects variables because their names look alike. Each connection says what changed:
+pdt-nsfg connects a variable in one release to the variable with the same name in the next, and each connection says what changed. When NCHS says the two are the same, or their documentation is identical, the connection says so; otherwise it lists every difference found, quoting both versions:
 
 | Change | Meaning |
 |---|---|
