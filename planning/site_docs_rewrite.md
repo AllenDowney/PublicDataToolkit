@@ -130,12 +130,33 @@ The About page explains this once: *"The first six NSFG surveys (1973–2002) ar
 
 The rule for the metadata: **no cycle numbers after 2002.** The repository's wave key is now named `cycle`; whether to rename it (to `release`, for example) is a question for the first page session.
 
+## The brief for each page
+
+The first drafts of the NSFG home page failed because they were written from what the repository contains: they described the data and the records, in the toolkit's vocabulary, before saying why anyone should care. The draft that worked came from a brief that said whose problem to lead with, in what order, and what to leave out. The brief matters more than the model that writes. So every page, on this site and the others, starts from a written brief, and the brief goes into the prompt of whoever drafts the page, person or model.
+
+A brief has these parts:
+
+1. **The reader.** Who arrives on this page, from where, and what they already know. Default: a researcher who already uses this dataset with their own loading code.
+2. **The reader's problem.** What they are trying to do when they land here, in their words, not ours.
+3. **What they should be able to do after reading.** One sentence.
+4. **The order.** Usually: the problem, what this page or repository does about it, the scope, what stays with the reader, then where to start. Reference material last.
+5. **The facts the draft may use,** each with where it's recorded (dataset.yaml, the records, the generator). The draft claims nothing beyond them; where something is inferred or partial, it says so.
+6. **What to leave out or move,** and where it goes instead (About, Using, a variable page).
+7. **Words to avoid** until there's a reason to use them, with their plain replacements: metadata → documentation; provenance → where each fact came from; common format → the same form for every release; typed missing codes → the different kinds of missing data, such as "don't know" and "refused"; lineage → the variable across releases.
+8. **The guidelines** below, by number.
+
+A draft is checked against its brief before anyone reads it for style: does the first screen answer the reader's problem, in the order given, using only the listed facts?
+
+The NSFG home page's brief, as an example, is the first review's seven points (see [`site_drafts/nsfg_home.md`](site_drafts/nsfg_home.md) for the result): lead with the researcher's problem and the benefit; purpose before implementation; an actionable first screen with four starting points; be precise about what pdt-nsfg does and doesn't do; move reference material out of the way; write for researchers, not toolkit developers; make no unsupported claims.
+
+When the guidelines are applied to the other repositories, this section and the guidelines become an instruction in [`instructions/`](../instructions/), so the agent that builds a dataset repository writes its pages from a brief too.
+
 ## How we'll work
 
 For each page:
 
 1. Start with the page as it is now.
-2. Write down the one thing a reader should be able to do after reading it (the table above has first drafts).
+2. Write the page's brief (below), including the one thing a reader should be able to do after reading it. The table above has first drafts.
 3. Allen reads the page as the existing user and asks questions.
 4. Claude answers the questions, with evidence from the repository and the code that generates the page.
 5. Together we revise the text so the page answers those questions for the reader.
@@ -152,6 +173,10 @@ Each guideline gets a short rule, the page that prompted it, and an example.
 2. **Separate documentation from analytical decisions.** The site describes what the publisher recorded, how the repository represents it, and what changed between releases. It doesn't imply that variables are analytically equivalent or say how to use them.
 3. **Summaries must be supported by the records.** Generated explanations may summarize the metadata, but they keep its distinctions of provenance, confidence and completeness. They never turn an inferred relationship into an established one.
 4. **Use the publisher's names for its own structure.** Don't invent numbering or terms the publisher doesn't use (the NSFG's cycles after 2002). Where the site needs a term of its own, define it once.
+5. **Open with the reader's problem, then the benefit.** The home page answers, in order: why would I use this, what can I do here, where do I start. It names the problem the reader already has (home page: the repetitive work of reading each release) before it describes the repository.
+6. **One name, and a named audience.** Call the thing by one name (pdt-nsfg), not "this site" and "the repository" as if they were different. Say who it's for before addressing the reader as "you".
+7. **State the scope near the top.** If the repository covers part of the dataset, say so in the introduction, so a reader doesn't find out by searching.
+8. **Reference material goes last and short.** Release lists, change pages, corrections and terms are links, not tables. Counts appear only where they help a decision.
 
 ## After the NSFG
 
