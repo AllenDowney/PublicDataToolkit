@@ -413,104 +413,130 @@ metadata, not by the publisher. Corrected values are marked <span class="correct
         return f"pdt-{self.ds.get('id')}"
 
     def about(self):
+        """For a reader deciding whether to rely on the repository (planning/site_drafts/nsfg_about.md):
+        how it was made, where facts come from, how it's checked, the publisher, terms, citation, errors.
+        No personal names and no hand-written counts (guidelines 9 and 10)."""
         ds, here = self.ds, "about.html"
         pub = ds.get("publisher") or {}
+        pub_short = pub.get("short_name") or pub.get("name") or "the publisher"
         terms = ds.get("terms") or {}
         title = ds.get("title", ds.get("id"))
-        repo = (f'<a href="{esc(self.repo_url)}">{esc(self.repo_name())}</a>' if self.repo_url
-                else f"<code>{esc(self.repo_name())}</code>")
-        publisher = (f'<a href="{esc(pub["url"])}">{esc(pub.get("name"))}</a>' if pub.get("url")
-                     else esc(pub.get("name") or "the publisher"))
-        body = [f"<p>This site describes the {esc(title)}, published by {publisher}. It is generated from the "
-                f"repository {repo}, which holds metadata built from the publisher's documentation: each variable's "
-                "label, question text, codes and missing codes, and availability, with corrections and links between "
-                "releases. Each fact says where it came from.</p>"]
-        body.append("<h2>What it isn't</h2><ul>"
-                    f"<li>It isn't the publisher's site, and the publisher hasn't reviewed it. "
-                    + (f'The publisher\'s own page for the dataset is <a href="{esc(ds["url"])}">{esc(ds["url"])}</a>. '
-                       if ds.get("url") else "")
-                    + "Where this site and the publisher's documentation differ, the publisher's documentation is "
-                    "the source; the differences this repository knows of are listed as corrections.</li>"
-                    "<li>It doesn't hold the data. The data come from the publisher, or from this repository's data "
-                    f"release when the terms allow; see {self.link(here, 'using.html#data', 'Getting the data')}.</li>"
-                    "<li>It makes no analysis decisions: which answers count as agreement, which weights or cases to "
-                    "use, or how to recode. Those belong to the projects that use the data.</li></ul>")
+        short = ds.get("short_title") or title
+        name = self.repo_name()
+        multi = len(release_order(ds)) > 1
+        toolkit = f'<a href="{esc(self.toolkit_url)}">PublicDataToolkit</a>'
+        body = [f"<p>This page is for anyone deciding whether to rely on {esc(name)}: how it was made, where its "
+                "information comes from, how it\'s checked, and what you need to do to use and cite it.</p>"]
 
-        note = (self.dims.get("wave") or {}).get("note")
-        if note:
-            body.append(f'<h2 id="releases">Releases and their names</h2><p>{esc(" ".join(note.split()))}</p>')
+        body.append(
+            f"<h2>How it was made, and why</h2><p>{esc(name)} is part of {toolkit}, an open-source project that turns "
+            "public datasets into well-documented repositories with the same structure, so code written for one "
+            f"works with the others. Contributions are welcome: more {esc(short)} variables, corrections, and other "
+            f"datasets.</p><p>{esc(name)} was generated with AI assistance, following the toolkit\'s instructions "
+            "and checks. That is what makes the project possible. Reading every release\'s documentation, recording "
+            "every code and tracing every fact to its source is more work than most researchers could take on for "
+            "one dataset. AI lowers that cost enough to do it once, carefully, and share the result.</p>")
+
+        sources = [[f"{esc(pub_short)}\'s documentation",
+                    "Copied from the publisher\'s codebooks, questionnaires or other documentation, word for word"],
+                   ["The data files", "Counted or read from the publisher\'s data files, such as which releases "
+                    "have a variable" if multi else "Counted or read from the publisher\'s data files"],
+                   ["A rule", "Decided by a written rule, applied the same way everywhere, such as treating a code "
+                    "labeled \u201cREFUSED\u201d as a refusal"],
+                   ["A judgment", "Decided case by case, with the name of whoever made the judgment"]]
+        text = (f"<h2>Where each piece of information comes from</h2><p>Every fact in {esc(name)} is labeled with "
+                "where it came from, and each variable\'s page shows the label next to the fact:</p>"
+                + table(["Source", "What it means"], sources))
+        with_q = {r for r, _, rec in self.index.entries if rec.get("questions")}
+        if multi and with_q and with_q != set(release_order(ds)):
+            text += (f"<p>How much is documented depends on what {esc(pub_short)} published for each release. "
+                     f"Where it published questionnaires or codebooks with question text, {esc(name)} has the "
+                     "question text; where it didn\'t, it has variable and value labels only.</p>")
+        body.append(text)
+
+        body.append(
+            f"<h2>How it\'s checked</h2><p>Before changes are published, <code>pdt check</code> and the data "
+            "build confirm that:</p><ul><li>every variable in the data has a record, and every record matches a variable in the "
+            "data;</li><li>every missing-value code in the data is documented, and the releases each variable is "
+            "listed in match the data;</li><li>the records follow the same structure as every other "
+            "PublicDataToolkit repository;</li><li>the converted data reproduce the publisher\'s files exactly, "
+            "cell by cell, so the conversion loses nothing.</li></ul><p>These checks show that "
+            f"{esc(name)} is consistent with the publisher\'s files. They don\'t show that every judgment is right, "
+            "which is why judgments are labeled and corrections carry their evidence.</p>")
+
+        body.append(
+            f"<h2>Relationship to {esc(pub_short)}</h2><p>{esc(name)} is not a product of {esc(pub_short)}, and "
+            f"{esc(pub_short)} has not reviewed or endorsed it. Where the two disagree, {esc(pub_short)}\'s "
+            f"documentation is the source: {esc(name)} keeps the original text and records any correction "
+            "separately, with its evidence."
+            + (f' The publisher\'s own page for the dataset is <a href="{esc(ds["url"])}">{esc(ds["url"])}</a>.'
+               if ds.get("url") else "") + "</p>")
 
         if self.index.corrected:
             kinds = {}
-            for (rel, tab, name), applied in sorted(self.index.corrected.items(), key=lambda kv: str(kv[0])):
+            for (rel, tab, vname), applied in sorted(self.index.corrected.items(), key=lambda kv: str(kv[0])):
                 for c in applied:
                     kinds.setdefault((c["problem"], c["confidence"]), {}).setdefault(
-                        name, self.link(here, self.var_path(rel, tab, name), name))
-            body.append('<h2 id="corrections">Corrections</h2><p>The variables with corrections to the '
-                        "publisher\'s documentation, by problem. <i>Verified</i>: a source confirms the correction. "
-                        "<i>Inferred</i>: it is this repository\'s best reading. Each variable\'s page shows the "
-                        "correction and its evidence.</p>")
+                        vname, self.link(here, self.var_path(rel, tab, vname), vname))
+            body.append('<h2 id="corrections">Corrections</h2><p>The variables with corrections to '
+                        f"{esc(pub_short)}\'s documentation, by problem. <i>Verified</i>: a source confirms the "
+                        f"correction. <i>Inferred</i>: it is {esc(name)}\'s best reading. Each variable\'s page "
+                        "shows the correction and its evidence.</p>")
             rows = [[esc(problem), ", ".join(links.values()), esc(conf)]
                     for (problem, conf), links in sorted(kinds.items(), key=lambda kv: -len(kv[1]))]
             body.append(table(["Problem", "Variables", "Confidence"], rows))
 
-        body.append('<h2 id="terms">Terms of use</h2>')
-        if terms.get("notice"):
-            body.append(f'<div class="notice-box">{esc(" ".join(terms["notice"].split()))}</div>')
-        facts = []
-        if terms.get("url"):
-            facts.append(("Publisher's terms", f'<a href="{esc(terms["url"])}">{esc(terms["url"])}</a>'))
-        if terms.get("summary"):
-            facts.append(("What they say", esc(" ".join(terms["summary"].split()))))
-        decided = [(k, terms.get(k)) for k in ("metadata", "documentation", "data", "llm_processing") if k in terms]
-        if decided:
-            facts.append(("Decisions", "<br>".join(f"<code>{esc(k)}</code>: {esc(v)}" for k, v in decided)
-                          + (f'<br><span class="origin">Reviewed by {esc(terms.get("reviewed_by"))}'
-                             f'{", " + esc(terms["reviewed_on"]) if terms.get("reviewed_on") else ""}</span>'
-                             if terms.get("reviewed_by") else "")))
-        facts.append(("This repository", "Code under the MIT License; metadata, corrections and generated views "
-                      "(this site included) under CC BY 4.0. The publisher's files and documentation keep the "
-                      "publisher's terms."))
-        body.append(dl(facts))
+        note = (self.dims.get("wave") or {}).get("note")
+        if note:
+            body.append(f'<h2 id="releases">The {esc(short)}\'s releases</h2><p>{esc(" ".join(note.split()))}</p>')
 
-        body.append("<h2>How to cite</h2>")
+        body.append('<h2 id="terms">Terms of use</h2>')
+        if terms.get("summary"):
+            body.append(f"<p>{esc(' '.join(terms['summary'].split()))}"
+                        + (f' The terms: <a href="{esc(terms["url"])}">{esc(terms["url"])}</a>.' if terms.get("url")
+                           else "") + "</p>")
+        elif terms.get("url"):
+            body.append(f'<p>The terms: <a href="{esc(terms["url"])}">{esc(terms["url"])}</a>.</p>')
+        shares = {"ship": "may share", "build-only": "doesn\'t share"}
+        data, docs = terms.get("data"), terms.get("metadata", terms.get("documentation"))
+        if data or docs:
+            what = []
+            if docs:
+                what.append(f"{esc(name)} {shares.get(docs, 'doesn&#39;t yet share')} its documentation of the variables")
+            if data:
+                what.append(f"it {shares.get(data, 'doesn&#39;t yet share')} the converted data"
+                            + ("" if data == "ship" else "; the data come from the publisher"))
+            body.append("<p>Under these terms, " + ", and ".join(what) + ".</p>")
+        if terms.get("notice"):
+            body.append("<p>Anything built from the data must carry this notice:</p>"
+                        f'<div class="notice-box">{esc(" ".join(terms["notice"].split()))}</div>')
+        body.append(f"<p>{esc(name)}\'s own code is under the MIT License, and its documentation (this site "
+                    "included) is under CC BY 4.0. The publisher\'s files keep the publisher\'s terms.</p>")
+
         cites = []
         if ds.get("citation"):
-            cites.append(("The data", esc(" ".join(ds["citation"].split()))))
-        cites.append(("This metadata", f"{esc(self.repo_name())}, PublicDataToolkit metadata for the {esc(title)}"
-                      + (f", {esc(self.repo_url)}" if self.repo_url else "") + "."))
-        body.append(dl(cites))
-
-        body.append("<h2>Three forms of the same records</h2>" + table(["Form", "Where", "For"], [
-            ["This site", "<code>docs/</code>", "reading: a page per variable, release, group and change"],
-            ["The records", "<code>dataset.yaml</code>, <code>sources.yaml</code>, <code>metadata/</code> (JSONL)",
-             "code: the canonical facts, from which everything else is generated"],
-            ["Agent views", "<code>agent/</code>: <code>SKILL.md</code>, <code>index.md</code>, shards",
-             "LLMs: shards small enough to read whole, each labeled with how complete it is"],
-        ]) + "<p>All three are generated from the records by the shared library and are never edited by hand. "
-             f"See {self.link(here, 'using.html', 'Using this site')}.</p>")
-
-        body.append("<h2>PublicDataToolkit</h2>"
-                    f'<p>The library and the standard that build this site: <a href="{esc(self.toolkit_url)}">'
-                    f"{esc(self.toolkit_url)}</a>. This site was generated by version {esc(__version__)}.</p>")
+            cites.append(f"<li><b>The data:</b> {esc(' '.join(ds['citation'].split()))}"
+                         + (" Name each release you use." if multi else "") + "</li>")
+        url = f", {esc(self.repo_url)}" if self.repo_url else ""
+        cites.append(f"<li><b>This repository:</b> {esc(name)}: documentation and data for the {esc(title)}, "
+                     f"PublicDataToolkit, <i>year</i>, version <i>commit or data release</i>{url}. Give the version "
+                     "you used, so your results can be reproduced.</li>")
+        body.append("<h2>How to cite</h2><ul>" + "".join(cites) + "</ul>")
 
         where = (f'<a href="{esc(self.repo_url)}/issues">{esc(self.repo_url)}/issues</a>' if self.repo_url
-                 else f"the issue tracker of the repository <code>{esc(self.repo_name())}</code>")
+                 else f"the issue tracker of the repository <code>{esc(name)}</code>")
         body.append("<h2>Reporting an error</h2><ul>"
-                    f"<li><strong>In the publisher's documentation</strong> (a wrong label, a missing code, question "
-                    "text that belongs to another item): open an issue at " + where + ", with where you found it. "
-                    "This repository records such errors as corrections, with the evidence, and keeps the "
-                    "publisher's original; it also says whether the error was reported to the publisher.</li>"
-                    "<li><strong>In this repository's records</strong> (a wrong link, a code classified wrongly, a "
-                    f"variable left out): open an issue at {where}.</li>"
-                    + (f"<li><strong>To the publisher:</strong> {publisher}.</li>" if pub.get("name") else "")
-                    + "</ul>")
+                    f"<li><b>An error in {esc(pub_short)}\'s documentation</b> (a wrong label, a missing code): open "
+                    f"an issue at {where} with where you found it. {esc(name)} will record a correction with the "
+                    f"evidence, and say whether it was reported to {esc(pub_short)}.</li>"
+                    f"<li><b>An error in {esc(name)}</b> (a wrong link between releases, a code classified wrongly, "
+                    "a variable left out): open an issue at the same place.</li></ul>")
 
         notes = self.root / "AGENT_NOTES.md"
         if notes.exists() and notes.read_text().strip():
-            body.append("<h2>Notes</h2><p class=\"origin\">From the repository's <code>AGENT_NOTES.md</code>, "
-                        "written by hand: what the records can't say.</p>" + md_blocks(notes.read_text()))
-        self.page(here, "About this site", "\n".join(body))
+            body.append("<h2>Notes</h2><p class=\"origin\">From the repository\'s <code>AGENT_NOTES.md</code>, "
+                        "written by hand: what the records can\'t say.</p>" + md_blocks(notes.read_text()))
+        self.page(here, f"About {name}", "\n".join(body))
 
     def counts(self):
         """How often this dataset uses each missing type, kind, origin and relation."""
@@ -544,7 +570,8 @@ metadata, not by the publisher. Corrected values are marked <span class="correct
                 '<li><a href="#codes">Codes and missing values</a></li><li><a href="#releases">Releases, links and lineages</a></li>'
                 '<li><a href="#availability">Availability</a></li><li><a href="#completeness">Complete and approximate results</a></li>'
                 '<li><a href="#data">Getting the data</a></li><li><a href="#records">Using the records from Python</a></li>'
-                '<li><a href="#agent">Using the agent views with an LLM</a></li></ul>']
+                '<li><a href="#agent">Using the agent views with an LLM</a></li>'
+                '<li><a href="#forms">Three forms of the same records</a></li></ul>']
 
         body.append('<h2 id="find">Finding a variable</h2><p>The search box on the '
                     + self.link(here, "index.html", "home page") + " matches names first, then labels and question "
@@ -616,6 +643,14 @@ metadata, not by the publisher. Corrected values are marked <span class="correct
                                              for l, r, a in vocab.COMPLETENESS]))
 
         body.append('<h2 id="data">Getting the data</h2>' + self.data_section())
+
+        body.append('<h2 id="forms">Three forms of the same records</h2>' + table(["Form", "Where", "For"], [
+            ["This site", "<code>docs/</code>", "reading: a page per variable, release, group and change"],
+            ["The records", "<code>dataset.yaml</code>, <code>sources.yaml</code>, <code>metadata/</code> (JSONL)",
+             "code: the canonical facts, from which everything else is generated"],
+            ["Agent views", "<code>agent/</code>: <code>SKILL.md</code>, <code>index.md</code>, shards",
+             "LLMs: shards small enough to read whole, each labeled with how complete it is"],
+        ]) + "<p>All three are generated from the records by the shared library and are never edited by hand.</p>")
         body.append('<h2 id="records">Using the records from Python</h2>'
                     "<p>The records are JSONL, one record per line, in <code>metadata/releases/&lt;release&gt;/"
                     "[&lt;table&gt;/]variables.jsonl</code>, with <code>groups.jsonl</code>, <code>links.jsonl</code> "

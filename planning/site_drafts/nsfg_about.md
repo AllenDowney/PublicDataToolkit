@@ -1,4 +1,4 @@
-<!-- Draft of the pdt-nsfg About page (Task 80, page 2). The brief comes first; the draft follows it.
+<!-- The pdt-nsfg About page (Task 80, page 2): the brief, then the page as generated from docs/about.html.
 Generic text will go into lib/pdt/site.py about(); NSFG-specific text into pdt-nsfg's dataset.yaml or README. -->
 
 # Brief: the About page
@@ -26,9 +26,11 @@ Generic text will go into lib/pdt/site.py about(); NSFG-specific text into pdt-n
 
 # About pdt-nsfg
 
+# About pdt-nsfg
+
 This page is for anyone deciding whether to rely on pdt-nsfg: how it was made, where its information comes from, how it's checked, and what you need to do to use and cite it.
 
-## Who made it, and why
+## How it was made, and why
 
 pdt-nsfg is part of [PublicDataToolkit](https://github.com/AllenDowney/PublicDataToolkit), an open-source project that turns public datasets into well-documented repositories with the same structure, so code written for one works with the others. Contributions are welcome: more NSFG variables, corrections, and other datasets.
 
@@ -38,54 +40,61 @@ pdt-nsfg was generated with AI assistance, following the toolkit's instructions 
 
 Every fact in pdt-nsfg is labeled with where it came from, and each variable's page shows the label next to the fact:
 
-| Source | What it means |
-|---|---|
-| NCHS's documentation | Copied from NCHS's codebooks, questionnaires or setup programs, word for word |
-| The data files | Counted or read from NCHS's data files, such as which releases have a variable |
-| A rule | Decided by a written rule, applied the same way everywhere, such as treating a code labeled "REFUSED" as a refusal |
-| A judgment | Decided case by case, with the name of whoever made the judgment |
+| Source               | What it means                                                                                                      |
+|----------------------|--------------------------------------------------------------------------------------------------------------------|
+| NCHS's documentation | Copied from the publisher's codebooks, questionnaires or other documentation, word for word                        |
+| The data files       | Counted or read from the publisher's data files, such as which releases have a variable                            |
+| A rule               | Decided by a written rule, applied the same way everywhere, such as treating a code labeled “REFUSED” as a refusal |
+| A judgment           | Decided case by case, with the name of whoever made the judgment                                                   |
 
-How much is documented depends on what NCHS published for each release. Where NCHS published codebooks and questionnaires, pdt-nsfg has the question text; where it published only setup programs, pdt-nsfg has variable and value labels but no question text.
+How much is documented depends on what NCHS published for each release. Where it published questionnaires or codebooks with question text, pdt-nsfg has the question text; where it didn't, it has variable and value labels only.
 
 ## How it's checked
 
-Every change is checked by `pdt check`, which confirms that:
+Before changes are published, `pdt check` and the data build confirm that:
 
 - every variable in the data has a record, and every record matches a variable in the data;
 - every missing-value code in the data is documented, and the releases each variable is listed in match the data;
 - the records follow the same structure as every other PublicDataToolkit repository;
-- the converted data reproduce NCHS's files exactly, cell by cell, so the conversion loses nothing.
+- the converted data reproduce the publisher's files exactly, cell by cell, so the conversion loses nothing.
 
-These checks show that pdt-nsfg is consistent with NCHS's files. They don't show that every judgment is right, which is why judgments are labeled and corrections carry their evidence.
+These checks show that pdt-nsfg is consistent with the publisher's files. They don't show that every judgment is right, which is why judgments are labeled and corrections carry their evidence.
 
 ## Relationship to NCHS
 
-pdt-nsfg is not a product of NCHS, and NCHS has not reviewed or endorsed it. Where the two disagree, NCHS's documentation is the source: pdt-nsfg keeps NCHS's original text and records any correction separately, with its evidence.
+pdt-nsfg is not a product of NCHS, and NCHS has not reviewed or endorsed it. Where the two disagree, NCHS's documentation is the source: pdt-nsfg keeps the original text and records any correction separately, with its evidence. The publisher's own page for the dataset is <https://www.cdc.gov/nchs/nsfg/>.
 
 ## Corrections
 
-*(The list of corrections, as now generated, by problem, with the affected variables and whether each is verified or inferred.)*
+The variables with corrections to NCHS's documentation, by problem. *Verified*: a source confirms the correction. *Inferred*: it is pdt-nsfg's best reading. Each variable's page shows the correction and its evidence.
 
-## The NSFG's cycles and releases
+| Problem                                                                                                                                                      | Variables                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     | Confidence |
+|--------------------------------------------------------------------------------------------------------------------------------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|------------|
+| A blank field in the data, which the setup program doesn't label. NCHS labels '.' (a blank) INAPPLICABLE in 2002's value labels and the 2017-2019 codebooks. | [AGEBABY1](file:///home/downey/pdt-nsfg/docs/variables/female/AGEBABY1@2015-2017.html), [F18_1](file:///home/downey/pdt-nsfg/docs/variables/female/F18_1.html), [F21_1CM](file:///home/downey/pdt-nsfg/docs/variables/female/F21_1CM.html), [F22_1CM](file:///home/downey/pdt-nsfg/docs/variables/female/F22_1CM.html), [FMAR1MO](file:///home/downey/pdt-nsfg/docs/variables/female/FMAR1MO.html), [FMARNO](file:///home/downey/pdt-nsfg/docs/variables/female/FMARNO@1988.html), [MAR2P](file:///home/downey/pdt-nsfg/docs/variables/female/MAR2P.html), [F23M1](file:///home/downey/pdt-nsfg/docs/variables/female/F23M1.html), [DIVDATH1](file:///home/downey/pdt-nsfg/docs/variables/female/DIVDATH1.html), [MARDAT01](file:///home/downey/pdt-nsfg/docs/variables/female/MARDAT01@2015-2017.html), [MAREND01](file:///home/downey/pdt-nsfg/docs/variables/female/MAREND01@2015-2017.html), [TIMESMAR](file:///home/downey/pdt-nsfg/docs/variables/female/TIMESMAR.html), [WNSTPH1](file:///home/downey/pdt-nsfg/docs/variables/female/WNSTPH1.html), [HAVEDEG](file:///home/downey/pdt-nsfg/docs/variables/female/HAVEDEG.html), [DEGREES](file:///home/downey/pdt-nsfg/docs/variables/female/DEGREES.html), [EVRCHIL](file:///home/downey/pdt-nsfg/docs/variables/male/EVRCHIL.html), [CMDIVORCX](file:///home/downey/pdt-nsfg/docs/variables/female/CMDIVORCX.html), [CMMARRHX](file:///home/downey/pdt-nsfg/docs/variables/female/CMMARRHX.html), [MAR1DISS](file:///home/downey/pdt-nsfg/docs/variables/female/MAR1DISS.html), [MARDIS01](file:///home/downey/pdt-nsfg/docs/variables/female/MARDIS01@2015-2017.html), [CMDIVW](file:///home/downey/pdt-nsfg/docs/variables/male/CMDIVW.html) | inferred   |
+| The label gives the question number as BB-6a, but in the 2022-2023 questionnaires BABYSEX is BC-6a.                                                          | [BABYSEX](file:///home/downey/pdt-nsfg/docs/variables/pregnancy/BABYSEX.html)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   | verified   |
 
-The first six NSFG surveys (1973–2002) are called cycles. Beginning in 2006, NCHS collected data continuously, and data from 2006 on are identified by the years they cover, not by a cycle number. pdt-nsfg has Cycles 3 to 6 (1982, 1988, 1995 and 2002) and the releases 2006–2010, 2011–2013, 2013–2015, 2015–2017, 2017–2019 and 2022–2023. NCHS's [data collection history](https://www.cdc.gov/nchs/nsfg/documentation/data-collection.html) explains the change.
+## The NSFG's releases
+
+This repository has Cycles 3 to 6 (1982, 1988, 1995 and 2002) and the releases of the continuous survey: 2006-2010, the two-year releases 2011-2013 to 2017-2019, and 2022-2023. NCHS doesn't number the releases after 2002.
 
 ## Terms of use
 
-NSFG data are subject to the [NCHS Data User Agreement](https://www.cdc.gov/nchs/policy/data-user-agreement.html). The data may be used only for statistical reporting and analysis, and users must not attempt to identify anyone or link the data to identifiable information. The agreement places no limits on sharing the public-use files, and NCHS's documentation is a US government work in the public domain, so pdt-nsfg can share both its documentation and the converted data.
+The NCHS Data User Agreement for public-use files (also in the 2022-2023 User's Guide, pp. 4-5) restricts use to statistical reporting and analysis and forbids identifying anyone, linking to identifiable data, and research on re-identification; none of its terms concerns redistribution. NCHS documentation is a US government work in the public domain. The terms: <https://www.cdc.gov/nchs/policy/data-user-agreement.html>.
 
-Anything built from pdt-nsfg's data must carry this notice:
+Under these terms, pdt-nsfg may share its documentation of the variables, and it may share the converted data.
+
+Anything built from the data must carry this notice:
 
 > Source: National Center for Health Statistics, National Survey of Family Growth, public-use data files. Use is subject to the NCHS Data User Agreement (https://www.cdc.gov/nchs/policy/data-user-agreement.html): the data may be used only for statistical reporting and analysis, and users must not attempt to identify any person or link the data to identifiable data.
-
-pdt-nsfg's own code is under the MIT License, and its documentation (this site included) is under CC BY 4.0.
-
-## How to cite
-
-- **The data:** National Center for Health Statistics, National Survey of Family Growth, *release*, public-use data files. Name each release you use.
-- **pdt-nsfg:** pdt-nsfg: documentation and data for the National Survey of Family Growth, PublicDataToolkit, *year*, version *commit or data release*, https://github.com/AllenDowney/pdt-nsfg. Give the version you used, so your results can be reproduced.
-
-## Reporting an error
-
-- **An error in NCHS's documentation** (a wrong label, a missing code): open an issue at https://github.com/AllenDowney/pdt-nsfg/issues with where you found it. pdt-nsfg will record a correction with the evidence, and say whether it was reported to NCHS.
-- **An error in pdt-nsfg** (a wrong link between releases, a code classified wrongly, a variable left out): open an issue at the same place.
+>
+> pdt-nsfg's own code is under the MIT License, and its documentation (this site included) is under CC BY 4.0. The publisher's files keep the publisher's terms.
+>
+> ## How to cite
+>
+> - **The data:** National Center for Health Statistics, National Survey of Family Growth, public-use data files. Name each release you use.
+> - **This repository:** pdt-nsfg: documentation and data for the National Survey of Family Growth, PublicDataToolkit, *year*, version *commit or data release*, https://github.com/AllenDowney/pdt-nsfg. Give the version you used, so your results can be reproduced.
+>
+> ## Reporting an error
+>
+> - **An error in NCHS's documentation** (a wrong label, a missing code): open an issue at <https://github.com/AllenDowney/pdt-nsfg/issues> with where you found it. pdt-nsfg will record a correction with the evidence, and say whether it was reported to NCHS.
+> - **An error in pdt-nsfg** (a wrong link between releases, a code classified wrongly, a variable left out): open an issue at the same place.

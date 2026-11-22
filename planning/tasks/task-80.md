@@ -11,6 +11,7 @@ The dataset sites list facts without saying what each page is, why it's useful, 
 - 2026-11-22: task and plan written (coordinator). The plan goes out for review before page 1.
 - 2026-11-22: first review applied to the plan (proceed; boundary between linking and harmonizing; the existing-user test as the organizing principle; the agent user as a per-page check; NSFG terminology).
 
+- 2026-11-22: page 2 (About) built into the generator (`about()`): how it was made (AI-assisted, no personal names), sources of facts, checks, relationship to the publisher, corrections, releases, terms in plain words, versioned citation, errors. "Three forms of the same records" moved to Using. pdt-nsfg citation field made release-neutral.
 - 2026-11-22: page 1 (home) agreed after two reviews and built into the generator (`home()`), with new optional dataset.yaml fields `short_title`, `publisher.short_name`, `scope` and a release's `short_label` (STANDARD.md §2.1, schema). About gained "Releases and their names" and the corrections list, which moved off the home page. pdt-nsfg: invented cycle numbers 7–12 removed; wave label now "release". Local only; other sites pick up the new home page when regenerated.
 
 ## Guidelines

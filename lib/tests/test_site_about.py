@@ -56,9 +56,10 @@ def test_footer_without_notice_gives_the_terms_page(tmp_path):
 def test_about(root):
     build(root)
     text = read(root, "about.html")
-    assert "isn't the publisher's site" in text and "makes no analysis decisions" in text
+    assert "generated with AI assistance" in text and "has not reviewed or endorsed it" in text
     assert f'<div class="notice-box">{NOTICE}</div>' in text
-    assert "Toy Publisher. Toy Survey, 2024." in text and "pdt-toy, PublicDataToolkit metadata" in text
+    assert "Toy Publisher. Toy Survey, 2024." in text and "pdt-toy: documentation and data for the" in text
+    assert "Reviewed by" not in text                     # no personal names (Task 80, guideline 10)
     assert vocab.TOOLKIT_URL in text
     assert "the issue tracker of the repository <code>pdt-toy</code>" in text
     assert "<h2>Notes</h2>" not in text
