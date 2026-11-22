@@ -280,9 +280,9 @@ metadata, not by the publisher. Corrected values are marked <span class="correct
                    if has_extract else "load it from Python")
         body.append(
             f"<p><b>{esc(repo)} does that work once, in the open.</b> It reads {esc(short)} data{span} into "
-            + ("the same form for every release, and documents each variable\'s question, response codes and "
-               "history across releases" if multi else "a consistent form, and documents each variable\'s question "
-               "and response codes")
+            + ("the same form for every release, and documents each variable\'s " + self.documents_what()
+               + " and history across releases" if multi else
+               "a consistent form, and documents each variable\'s " + self.documents_what())
             + f", with each fact traced to {esc(pub_short)}\'s documentation or data files. You can look up a variable"
             + (", see how it changed" if multi else "")
             + f", and {extract}, instead of reconstructing all of this yourself.</p>")
@@ -396,6 +396,18 @@ metadata, not by the publisher. Corrected values are marked <span class="correct
             return ""
         q = [f"\u201c{n}\u201d" for n in names]
         return " (such as " + (q[0] if len(q) == 1 else ", ".join(q[:-1]) + " and " + q[-1]) + ")"
+
+    def documents_what(self):
+        """'question, response codes' when every record has question text; otherwise say where it's partial."""
+        recs = [rec for _, _, rec in self.index.entries if rec.get("variable_type", "response") == "response"]
+        with_q = {r for r, _, rec in self.index.entries if rec.get("questions")}
+        if recs and all(rec.get("questions") for rec in recs):
+            return "question, response codes"
+        if not with_q:
+            return "label, response codes"
+        rels = [r for r in release_order(self.ds) if r in with_q]
+        where = rels[0] if len(rels) == 1 else ", ".join(rels[:-1]) + " and " + rels[-1]
+        return f"label, response codes (question text for {where}, where the documentation gives it)"
 
     def repo_name(self):
         return f"pdt-{self.ds.get('id')}"
