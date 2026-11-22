@@ -177,6 +177,8 @@ Each guideline gets a short rule, the page that prompted it, and an example.
 6. **One name, and a named audience.** Call the thing by one name (pdt-nsfg), not "this site" and "the repository" as if they were different. Say who it's for before addressing the reader as "you".
 7. **State the scope near the top.** If the repository covers part of the dataset, say so in the introduction, so a reader doesn't find out by searching.
 8. **Reference material goes last and short.** Release lists, change pages, corrections and terms are links, not tables. Counts appear only where they help a decision.
+9. **Prefer facts that stay true.** Leave out what is hard to keep current as the project grows: hand-written counts, review status, the number of repositories. A number appears only if the generator computes it.
+10. **No personal names; acknowledge AI plainly.** The sites belong to an open project that invites contributors. Say the repository was generated with AI assistance, following the toolkit's instructions and checks, without naming specific tools, and that AI is what makes this amount of documentation work feasible.
 
 ## After the NSFG
 
