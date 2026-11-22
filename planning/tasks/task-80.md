@@ -9,10 +9,15 @@ The dataset sites list facts without saying what each page is, why it's useful, 
 ## Progress
 
 - 2026-11-22: task and plan written (coordinator). The plan goes out for review before page 1.
+- 2026-11-22: first review applied to the plan (proceed; boundary between linking and harmonizing; the existing-user test as the organizing principle; the agent user as a per-page check; NSFG terminology).
 
 ## Guidelines
 
 Collected in the plan's "Guidelines collected so far" section.
+
+## Findings
+
+- pdt-nsfg numbers the releases after 2002 as cycles 7–12 (`dataset.yaml` labels and wave note, README, the data-dict export). NCHS uses cycle numbers only for Cycles 1–6 (1973–2002), confirmed on https://www.cdc.gov/nchs/nsfg/documentation/data-collection.html. To fix in pdt-nsfg as part of this task; whether to rename the wave key `cycle` is open.
 
 ## Decisions
 
