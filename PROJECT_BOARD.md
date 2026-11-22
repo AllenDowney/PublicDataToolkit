@@ -335,3 +335,7 @@ Several Claude threads work at once. The coordinator is the thread named **"main
 ### Task 79 — Prepare the data releases (nothing uploaded)
 
 `DOING (blue)`. `make data` and `pdt package` for the published repos that ship data: 14 of 16 are packaged, and their data checks pass. ATUS and NLSY97 are left. A proposed tag scheme, `data-YYYY-MM-DD`, with a `gh release create` command per repo; no release was created. Details: [`planning/tasks/task-79.md`](planning/tasks/task-79.md).
+
+### Task 80 — Rewrite the dataset sites to explain purpose, motivation and use
+
+`TODO (main, with Allen)`. Every page should say what it is, why it's useful and how to use it; now they're facts only. Go through the NSFG site page by page, with Allen asking questions as a user persona (an existing NSFG user with their own loading and harmonizing scripts), revise the text, and collect guidelines to apply to the other sites. Plan, out for review: [`planning/site_docs_rewrite.md`](planning/site_docs_rewrite.md). Details: [`planning/tasks/task-80.md`](planning/tasks/task-80.md).
