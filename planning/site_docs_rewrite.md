@@ -2,6 +2,31 @@
 
 A plan to rewrite the pages of the dataset sites so that each one explains itself, starting with the NSFG site (<https://allendowney.github.io/pdt-nsfg/>) and collecting guidelines that we then apply to the other sites. This document is for review: comments on the personas, the per-page questions and the process are welcome.
 
+## Background
+
+[PublicDataToolkit](https://github.com/AllenDowney/PublicDataToolkit) is a set of instructions, agent skills, templates and a small shared library. Together they turn a public dataset into a well-documented repository. It addresses problems that most widely used public datasets share:
+
+- the documentation lives in PDF and HTML codebooks;
+- missing-value conventions vary and carry information;
+- variables are renamed, reworded and recoded between releases;
+- the documentation has errors, and the corrections live in people's notebooks.
+
+As a result, everyone who uses a dataset writes their own loading and cleaning code, and most of that code repeats work someone else has already done.
+
+Each dataset repository (`pdt-<dataset>`) holds:
+
+- **Metadata records** for every variable in every release: label, question text, codes with missing values typed (don't know, refused, not asked, and so on), and availability by cycle. Each fact says where it came from: the publisher's documentation, the data file, a rule, or a person.
+- **Corrections** to the publisher's documentation, kept as separate records with evidence.
+- **Links between releases** that say when a variable was renamed, reworded or recoded. Lineages tie a variable together across releases.
+- **The data, or a way to get it.** When the publisher's terms allow it, the data is a release in a common format: Parquet, with each value and its missing code in separate columns, verified to round-trip to the publisher's file. When they don't, the repository has a script that downloads it from the publisher.
+- **Three views of the same records:** a website for people, Python access and exported files for code, and compact views an LLM agent can search, with results labeled complete or approximate.
+
+A shared standard ([`STANDARD.md`](../STANDARD.md)) defines what a finished repository contains, and `pdt check` verifies it. So code and agents that work with one dataset repository work with all of them.
+
+Eighteen dataset repositories are public now, including the GSS, ANES, NSFG, NHIS, BRFSS, NHANES, MEPS, NSDUH, ATUS and PISA. The NSFG repository (pdt-nsfg) covers 10 releases, from 1982 to 2022–2023, with every variable that one existing research project, MarriageNSFG, uses. That makes it the natural place to start. Its user already has hand-written loading and harmonizing code, so we can ask directly what would make them switch.
+
+The project's proposal is [`PROPOSAL.md`](../PROPOSAL.md).
+
 ## The problem
 
 Each dataset site is generated from the dataset's repository: a home page, About and Using pages, a page per release, a page per pair of adjacent releases, and a page per variable. The pages are accurate, but they are lists of facts. They don't say:
