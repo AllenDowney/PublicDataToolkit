@@ -43,7 +43,7 @@ def test_pages_exist_and_every_page_links_them(root):
         text = read(root, f)
         up = "../" * f.count("/")
         assert f'<a href="{up}about.html">About</a>' in text, f
-        assert f'<a href="{up}using.html">Using this site</a>' in text, f
+        assert f'<a href="{up}using.html">Using pdt-' in text, f
         assert NOTICE in text.split("<footer>")[1], f            # the notice in every footer
 
 

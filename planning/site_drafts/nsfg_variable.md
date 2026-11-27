@@ -1,6 +1,9 @@
 <!-- Draft of a pdt-nsfg variable page for one release (Task 80, page 4): the brief, the current page's problems, then the
 draft for EVBIOKID (2022-2023 male, the only release pdt-nsfg has it in). The Releases section, for a variable in
-several releases, is page 5. The extract command below was run on 2026-11-27 and its counts match the codebook's. -->
+several releases, is page 5. The extract command below was run on 2026-11-27 and its counts match the codebook's.
+Built into lib/pdt/site.py variable_page() on 2026-11-27. Differences from this draft: the facts table's "Kind of answer"
+also says how the value is stored ("Kind of value" where nothing was asked); sources are named by their sources.yaml
+titles; a "Decided by" column appears only when codes were classified in different ways. -->
 
 # Brief: a variable page, one release
 

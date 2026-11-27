@@ -39,7 +39,8 @@ def test_variable_page(repo_dir):
     site.build(repo_dir)
     page = read(repo_dir, "variables/q1.html")
     assert "Do you agree?" in page
-    assert "<code>9</code>" in page and "dk" in page and "publisher:cb" in page
+    assert "<code>9</code>" in page and "missing: don’t know" in page
+    assert "<h2>Where each fact came from" in page and "publisher:cb" not in page
     assert 'href="https://example.org/q1"' in page
     assert "all 1985, 1987; form A 1988 (not 1986)" in page
     assert "not in this wave" in page                 # 1986 row: a release wave it skipped
@@ -277,7 +278,7 @@ def test_universe_by_wave_is_a_table(tmp_path):
     root = make_repo(tmp_path, variables=[rec, VARIABLES[1]])
     site.build(root)
     page = read(root, "variables/q1.html")
-    assert "<h2>Universe" in page and "1998, 1999" in page and "Not yet answered" in page
+    assert "<h2>Who was asked" in page and "1998, 1999" in page and "Not yet answered" in page
 
 
 def test_same_name_without_a_link_is_listed_not_joined(tmp_path):
@@ -296,3 +297,15 @@ def test_same_name_without_a_link_is_listed_not_joined(tmp_path):
     assert "doesn't connect it to this page" in latest
     assert 'variables/q1.html"' in older
     assert "The same name in other releases" not in read(root, "variables/q2.html")
+
+
+def test_variable_page_for_one_release(repo_dir):
+    """Task 80, page 4: an opening line, the facts in plain words, what an extract gives for each code, a
+    command to get the data, and where each fact came from, without internal origin strings or authors."""
+    site.build(repo_dir)
+    page = read(repo_dir, "variables/q1.html")
+    assert "how the answers are coded" in page and "The last section says where each fact came from" in page
+    assert "<h2>Get the data</h2>" in page and ("--vars" in page or "extract(" in page)
+    assert "In an extract" in page and "an answer" in page
+    assert "<dt>Storage type</dt>" not in page and "<h2>Provenance" not in page
+    assert "hand:" not in page and "rule:" not in page
