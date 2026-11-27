@@ -166,3 +166,20 @@ def test_inferred_codes_reads_value_pointers():
                {"id": "b", "field": "/values/0", "confidence": "verified"},
                {"id": "c", "field": "/label", "confidence": "inferred"}]
     assert inferred_codes(rec, applied) == {"-1": ["a"]}
+
+
+def test_text_answers_lose_their_padding(tmp_path, monkeypatch):
+    """A fixed-width text field ("        2298") comes out stripped, reported; exact_text keeps it.
+    A replacement for a missing type is left as given."""
+    import sys
+    mod = sys.modules[__name__]
+    rec = {"dataset": "toy", "release": "r1", "name": "caseid", "storage_type": "string",
+           "values": [missing(" ", "Blank", "inap")], "provenance": {"record": ORIGIN}}
+    monkeypatch.setattr(mod, "RECORDS", RECORDS + [rec])
+    monkeypatch.setattr(mod, "RAW", RAW.assign(caseid=["  2298", "17", " 3 ", " ", "x"]))
+    root = make_repo(tmp_path, corrections=[])
+    r = extract(root, "r1", ["caseid"], missing={"inap": " blank "})
+    assert cells(r.frame["caseid"]) == ["2298", "17", "3", " blank ", "x"]
+    assert any("caseid: leading and trailing spaces removed from 2 text values" in line for line in r.report)
+    r = extract(root, "r1", ["caseid"], exact_text=True)
+    assert cells(r.frame["caseid"]) == ["  2298", "17", " 3 ", None, "x"]

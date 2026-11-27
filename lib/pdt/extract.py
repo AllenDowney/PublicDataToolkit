@@ -5,7 +5,8 @@ the extract has no analysis choices of its own. A dataset repo's
 `scripts/extract.py` calls `main`; code can call `extract`.
 
     extract(root, release, variables, table=None, missing=None, unresolved=None,
-            waves=None, codes=False, not_asked_from_availability=False) -> Extract(frame, report)
+            waves=None, codes=False, not_asked_from_availability=False,
+            exact_text=False) -> Extract(frame, report)
 
 - Reads `data/processed/<dataset>-<release>[-<table>].parquet` (`make data` writes it)
   and warns if it was built from other records or other corrections.
@@ -19,6 +20,10 @@ the extract has no analysis choices of its own. A dataset repo's
   dataset whose waves are its releases (the NSFG) has no wave column; pick the
   release instead.
 - `codes=True` keeps each variable's code column (`<name>__code`) beside it.
+- Text answers lose leading and trailing spaces, which a fixed-width file pads them with
+  (the NSFG's 2002 CASEID, declared str12, is "        2298"); the report says which
+  variables and how many values. `exact_text=True` keeps them as the file has them. Codes
+  and the converted files are never changed.
 - `not_asked_from_availability=True` (off by default) splits a missing code whose types
   include not_asked by each variable's availability: not_asked in waves outside it, its
   other types inside (pdt.data.recode). It needs the dataset's wave column. A cumulative
@@ -98,8 +103,22 @@ def _typed(series, like):
         return series
 
 
+def _strip_text(series, values):
+    """series with its text answers stripped of surrounding spaces, and how many changed. Only cells
+    whose value column holds an answer are touched, so a replacement for a missing type stays as given."""
+    if series.dtype != object:
+        return series, 0
+    answer = values.reset_index(drop=True).map(lambda x: isinstance(x, str)).to_numpy()
+    out, n = series.copy(), 0
+    for i, (x, is_answer) in enumerate(zip(series.tolist(), answer)):
+        if is_answer and isinstance(x, str) and x != x.strip():
+            out.iloc[i] = x.strip()
+            n += 1
+    return out, n
+
+
 def extract(root, release, variables, table=None, missing=None, unresolved=None, waves=None, codes=False,
-            not_asked_from_availability=False):
+            not_asked_from_availability=False, exact_text=False):
     """The extract asked for, and a report of what it relied on (see the module docstring)."""
     root = Path(root)
     repo = Repo.load(root)
@@ -157,6 +176,11 @@ def extract(root, release, variables, table=None, missing=None, unresolved=None,
                               f"outside its availability read as not_asked, {split['other']:,} inside it as "
                               "their other types")
             out[name] = _typed(series, frame[name])
+            if not exact_text:
+                out[name], n = _strip_text(out[name], frame[name])
+                if n:
+                    report.append(f"{name}: leading and trailing spaces removed from {n:,} text values "
+                                  "(exact_text=True, or --exact-text, keeps them)")
             if codes and name + data.CODE_SUFFIX in frame:
                 out[name + data.CODE_SUFFIX] = frame[name + data.CODE_SUFFIX]
             for a in done:
@@ -226,6 +250,8 @@ def main(argv=None):
     p.add_argument("--not-asked-from-availability", action="store_true",
                    help="read a code whose types include not_asked as not_asked outside the variable's "
                         "availability and as its other types inside it")
+    p.add_argument("--exact-text", action="store_true",
+                   help="keep the spaces around text answers, as the file has them")
     p.add_argument("--out", required=True, help="output file: .parquet or .csv")
     args = p.parse_args(argv)
 
@@ -238,7 +264,8 @@ def main(argv=None):
     result = extract(args.root, args.release, names, table=args.table, missing=missing,
                      unresolved=_value(args.unresolved) if args.unresolved is not None else None,
                      waves=_waves(args.waves) if args.waves else None, codes=args.codes,
-                     not_asked_from_availability=args.not_asked_from_availability)
+                     not_asked_from_availability=args.not_asked_from_availability,
+                     exact_text=args.exact_text)
     out = Path(args.out)
     if out.suffix == ".csv":
         result.frame.to_csv(out, index=False)

@@ -187,6 +187,7 @@ One line per variable in `metadata/releases/<release>/variables.jsonl`, or `.../
 | `units`, `universe`, `notes` | Verbatim from the publisher. When the universe differs by wave, as in a panel's rounds, `universe` is a list of `{text, waves}` |
 | `availability` | One entry per (wave, form, sample, mode, phase) combination the publisher documents. An entry with only `wave` means everyone in that wave. `n` is the count of non-missing responses, when known |
 | `source_location` | Where a person can read this variable's documentation: source, page, URL, anchor, and the publisher's own id for it |
+| `data_location` | For a fixed-width data file: the variable's first and last column, counting from 1, both included, and the `source` of the layout (a setup program or dictionary). It lets someone who reads the file by column position find the variable. When the repository reads other columns than the layout gives, the provenance says so |
 | `provenance` | Required. §3 |
 | `extensions` | Dataset-specific fields (§4.4) |
 

@@ -20,6 +20,18 @@ The dataset sites list facts without saying what each page is, why it's useful, 
 
 - 2026-11-27: existing-user test run ([site_drafts/existing_user_test.py](../site_drafts/existing_user_test.py)). From outside MarriageNSFG (its code and raw files read, nothing written there), each of its ten female readers (1982 to 2022-2023) was run as written and again with only the file-reading call (fixed-width column positions, Stata dictionaries, the SAS file) replaced by `pdt.extract.extract`; every recode ran unchanged. A perturbation check confirmed the replacement took effect. Results in Findings. "Switching from your own code" rewritten from the test: replace only the reading, check the conversion with the codes kept, then let the extract handle missing values; check names and types.
 
+## Note for MarriageNSFG (for a thread working there; not changed from here)
+
+**2022-2023 MARDIS01 code 9997 read as a year.** `read_fem_resp_2023` in `nsfg/marriage.py` replaces 9997 in
+`mardat01` but not in `mardis01`. NCHS's codebook labels MARDIS01 9997 "Not ascertained". Four women have it; for the
+three whose first marriage ended in divorce, `cmdivorcx = (mardis01 - 1900) * 12 + 6` gives 97170 (a year around
+8000). The 2015-2017 and 2017-2019 readers do the same computation but their files have no 9997 in MARDIS01, so they
+are unaffected. Fix: add `df["mardis01"] = df["mardis01"].replace(9997, np.nan)` next to the `mardat01` line, or read
+the file through pdt-nsfg, whose extract leaves 9997 empty. Found by planning/site_drafts/existing_user_test.py (mode B,
+2023). A grep finds `cmdivorcx` only in the readers and `notebooks/validate_sex_ratio.md` (which reads files with its
+own code), so no published result is known to depend on it; the interim extracts written from the readers would carry
+the bad dates. The male 2023 reader wasn't tested.
+
 ## Guidelines
 
 Collected in the plan's "Guidelines collected so far" section.
@@ -30,9 +42,13 @@ Collected in the plan's "Guidelines collected so far" section.
   - 2022-2023 MARDIS01 code 9997 ("Not ascertained", `no_answer`): MarriageNSFG's 2023 reader doesn't treat it as missing, so 3 divorced women get a divorce date `cmdivorcx` of 97170 (a year around 8000) and 4 rows keep `mardis01` 9997. pdt-nsfg's extract leaves them empty. A latent bug in MarriageNSFG, for Allen; not changed from here.
   - DEGREES code 9 ("Don't know") in 2002 (2 rows) and 2006-2010 (1 row): kept as a value by MarriageNSFG, empty in the extract. MarriageNSFG's readers don't use DEGREES in any derived column, so no result changes.
 - **Gap found and fixed:** pdt-nsfg had no AGEBABY1 for 2022-2023. Task 75's inventory took the list from the reader's `usecols`, but the reader adds `agebaby1` (the file's only lowercase name) separately. Added to build/slice.yaml; 428 records, 281 links (linked to 2017-2019).
-- **Friction an existing user meets:** 2002's CASEID is declared `str12` by NCHS, so the extract gives `'        2298'` where MarriageNSFG's reader gave the integer 2298. For 1982-1995, MarriageNSFG names columns itself and reads them by position; pdt-nsfg uses NCHS's names (FINALWT, R7_CM, F18_1, ...) and its records don't carry column positions, so the mapping has to be made by hand (here, by order, confirmed by the exact match). Open: record the setup program's column positions in `source_location`, and whether to strip the padding from fixed-width text fields.
+- **Friction an existing user meets:** 2002's CASEID is declared `str12` by NCHS, so the extract gives `'        2298'` where MarriageNSFG's reader gave the integer 2298. For 1982-1995, MarriageNSFG names columns itself and reads them by position; pdt-nsfg uses NCHS's names (FINALWT, R7_CM, F18_1, ...) and its records don't carry column positions, so the mapping has to be made by hand (here, by order, confirmed by the exact match). Both decided with Allen (see Decisions) and done.
+- **1995 BDAYCENM:** MarriageNSFG reads columns 14-16; NCHS's setup program gives 13-16. The values are identical in the test (column 13 never holds a digit), so nothing changes; pdt-nsfg follows NCHS.
 - pdt-nsfg numbers the releases after 2002 as cycles 7–12 (`dataset.yaml` labels and wave note, README, the data-dict export). NCHS uses cycle numbers only for Cycles 1–6 (1973–2002), confirmed on https://www.cdc.gov/nchs/nsfg/documentation/data-collection.html. To fix in pdt-nsfg as part of this task; whether to rename the wave key `cycle` is open.
 
 ## Decisions
 
-None yet.
+- 2026-11-27 (Allen): **column positions.** Records for fixed-width files carry `data_location` (STANDARD §4.1, schema): the first and last column, counting from 1, from the layout the data build reads, with the layout's source. pdt-nsfg fills it for 1982 to 2017-2019 (setup programs, layout_fixes as a hand origin; Stata dictionary); release pages show a Columns column and variable pages the columns. Checked against MarriageNSFG's 57 hand-written column positions for 1982-1995: all match but 1995 BDAYCENM (above).
+- 2026-11-27 (Allen): **text padding.** Extracts strip leading and trailing spaces from text answers and say so in the report; `exact_text=True` / `--exact-text` keeps them. The converted files keep NCHS's text exactly, so the round-trip check stays exact. Missing-type replacements and codes are never changed.
+- 2026-11-27 (Allen): the test's result is not mentioned on the site (guideline 9); it stays here.
+

@@ -783,9 +783,13 @@ metadata, not by the publisher. Corrected values are marked <span class="correct
             "<p>Two things to check when you switch:</p><ul>"
             f"<li><b>Names.</b> An extract uses {esc(pub_short)}’s names. Where your code gave columns its own "
             "names, which is common with fixed-width files, map them once: each release’s page lists its "
-            "variables with their labels.</li>"
+            "variables with their labels"
+            + (", and, for a fixed-width file, the columns each one occupies, so you can match them to the "
+               "column positions in your code" if any(rec.get("data_location") for _, _, rec in self.index.entries)
+               else "") + ".</li>"
             f"<li><b>Types.</b> An extract keeps the type {esc(pub_short)} declares, so an ID declared as text "
-            "stays text, spaces included, where your reader may have turned it into a number.</li></ul>")
+            "stays text where your reader may have turned it into a number. It removes the spaces a fixed-width "
+            "file pads text with, and the report says where.</li></ul>")
 
         # Reading a variable page
         recs = [rec for _, _, rec in self.index.entries]
@@ -924,14 +928,24 @@ metadata, not by the publisher. Corrected values are marked <span class="correct
                               f"<code>{esc(v['source'])}</code>" if v.get("source") else ""]
                              for v in r["revisions"]]))
         rows = []
+        located = any(rec.get("data_location") for rec in recs)
         for rec in recs:
             key = (r["id"], tab, rec["name"])
             name = self.link(here, self.var_path(*key), rec["name"])
             if key in self.index.corrected:
                 name += ' <span class="corrected">corrected</span>'
-            rows.append([name, esc(rec.get("label")), esc(availability_line(rec, self.waves[r["id"]], self.dim_label("form"))),
-                         esc(self.signature.get(key, {}).get("scale_signature", {}).get("value", ""))])
-        body.append(table(["Name", "Label", self.dim_label("wave") + "s", "Scale"], rows))
+            row = [name, esc(rec.get("label")), esc(availability_line(rec, self.waves[r["id"]], self.dim_label("form"))),
+                   esc(self.signature.get(key, {}).get("scale_signature", {}).get("value", ""))]
+            if located:
+                loc = rec.get("data_location") or {}
+                row.insert(2, columns_text(loc))
+            rows.append(row)
+        heads = ["Name", "Label", self.dim_label("wave") + "s", "Scale"]
+        if located:
+            heads.insert(2, "Columns")
+            body.append("<p>Columns are where each variable sits in the fixed-width data file, counting from 1, "
+                        "as the publisher’s layout gives them.</p>")
+        body.append(table(heads, rows))
         self.page(here, title, "\n".join(body), crumbs=[])
 
     def column(self, here, rel, tab, name):
@@ -1002,6 +1016,8 @@ metadata, not by the publisher. Corrected values are marked <span class="correct
                           f"{esc(d['rule_version'])}</span>"))
         if rec.get("code_of"):
             facts.append(("Stands for", self.code_of_text(here, rec)))
+        if rec.get("data_location"):
+            facts.append(("Columns", columns_text(rec["data_location"]) + f" in {esc(rel)}’s fixed-width data file"))
         loc = rec.get("source_location") or {}
         if loc.get("url"):
             facts.append(("Publisher's page", f'<a href="{esc(loc["url"])}">{esc(loc["url"])}</a>'))
@@ -1597,6 +1613,13 @@ def mark(applied, field):
 
 def dl(items):
     return "<dl>" + "".join(f"<dt>{k}</dt><dd>{v}</dd>" for k, v in items) + "</dl>"
+
+
+def columns_text(loc):
+    """'976–982' (or '606') from a data_location; '' without one."""
+    if not loc:
+        return ""
+    return str(loc["start"]) if loc["start"] == loc["end"] else f"{loc['start']}–{loc['end']}"
 
 
 def table(headers, rows, numeric=False):
