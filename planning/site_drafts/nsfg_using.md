@@ -85,7 +85,7 @@ Variable names are matched regardless of case, but the columns keep each release
 
 ## Switching from your own code
 
-*To be revised after we replace part of an existing project's loading code with pdt-nsfg and compare the results.*
+*Revised in the generator after the existing-user test (2026-11-27; planning/tasks/task-80.md, Findings): replace only the reading, check the conversion with the codes kept, then let the extract handle missing values; check names and types. The bullets below are the pre-test draft.*
 
 If you already have code that reads NSFG files, you don't have to replace it all at once.
 

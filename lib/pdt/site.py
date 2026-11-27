@@ -765,17 +765,27 @@ metadata, not by the publisher. Corrected values are marked <span class="correct
         # Switching from your own code
         body.append(
             f'<h2 id="switching">Switching from your own code</h2><p>If you already have code that reads '
-            f"{esc(ds.get('short_title') or pub_short)} files, you don’t have to replace it all at once.</p><ul>"
-            f"<li><b>What {esc(name)} can replace:</b> reading each release’s files, looking up codes and "
-            "labels in codebooks, and lists of missing-value codes.</li>"
-            "<li><b>What stays yours:</b> recodes, harmonizing variables across releases, choosing weights, and "
-            "choosing cases.</li>"
-            "<li><b>How to check:</b> for one variable in one release, compare your code’s values with an "
-            "extract’s. With <code>--codes</code>, the extract keeps each missing-value code, so you can "
-            "compare those too. Where the two differ, the variable’s page shows "
-            f"{esc(pub_short)}’s codes and any correction.</li>"
-            "<li><b>How to move over:</b> replace one release or one variable at a time, and keep your own code "
-            "for the analysis decisions.</li></ul>")
+            f"{esc(ds.get('short_title') or pub_short)} files, you can switch one release at a time and check that "
+            f"your results don’t change. {esc(name)} replaces the step that reads the files and the lists of "
+            "missing-value codes. Everything after that stays yours: recodes, harmonizing variables across "
+            "releases, choosing weights, and choosing cases.</p><ol>"
+            "<li><b>Replace only the reading.</b> Where your code reads a file (column positions, a dictionary "
+            "file, or a SAS, Stata or SPSS reader), make an extract of the same variables instead, and leave the "
+            "rest of your code as it is.</li>"
+            "<li><b>Check the conversion.</b> Keep the codes (<code>--codes</code>, or <code>codes=True</code> "
+            "from Python): a column beside each variable, named with <code>__code</code>, holds the code wherever "
+            "the value is missing. Put the codes back into the values, run your code, and compare its results with "
+            "the old ones, column by column. They should match exactly.</li>"
+            "<li><b>Then let the extract handle missing values.</b> Make the extract without the codes, so missing "
+            "values are empty, and your own lists of missing-value codes have nothing left to do. Where a result "
+            "changes, your code and the documentation disagree about whether a code is an answer; the variable’s page shows the "
+            f"code, its label, and what kind of missing value {esc(pub_short)} says it is.</li></ol>"
+            "<p>Two things to check when you switch:</p><ul>"
+            f"<li><b>Names.</b> An extract uses {esc(pub_short)}’s names. Where your code gave columns its own "
+            "names, which is common with fixed-width files, map them once: each release’s page lists its "
+            "variables with their labels.</li>"
+            f"<li><b>Types.</b> An extract keeps the type {esc(pub_short)} declares, so an ID declared as text "
+            "stays text, spaces included, where your reader may have turned it into a number.</li></ul>")
 
         # Reading a variable page
         recs = [rec for _, _, rec in self.index.entries]

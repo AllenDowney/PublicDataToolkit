@@ -18,12 +18,19 @@ The dataset sites list facts without saying what each page is, why it's useful, 
 
 - 2026-11-27: page 3 (Using) built into the generator (`using()`), following planning/site_drafts/nsfg_using.md: set up, get the data, make an extract, combine releases, switching from your own code, reading a variable page, missing values, following a variable across releases, reference. Only the missing types and link relations the dataset uses are shown, in plain words, with no counts; the full vocabularies are left to the standard. The examples are chosen from the records (latest release and first table, the ID and weight variables, two categorical variables with the longest history, dk and refused), so every example can be run: for pdt-nsfg the extract command and the combine loop were run on the converted data (2017-2019 and 2022-2023, 6,141 + 5,586 women). The examples use MAREND01 and MARDAT01 rather than the draft's RMARITAL and FMARNO. "Switching from your own code" is still the draft's text, to revise after the existing-user test.
 
+- 2026-11-27: existing-user test run ([site_drafts/existing_user_test.py](../site_drafts/existing_user_test.py)). From outside MarriageNSFG (its code and raw files read, nothing written there), each of its ten female readers (1982 to 2022-2023) was run as written and again with only the file-reading call (fixed-width column positions, Stata dictionaries, the SAS file) replaced by `pdt.extract.extract`; every recode ran unchanged. A perturbation check confirmed the replacement took effect. Results in Findings. "Switching from your own code" rewritten from the test: replace only the reading, check the conversion with the codes kept, then let the extract handle missing values; check names and types.
+
 ## Guidelines
 
 Collected in the plan's "Guidelines collected so far" section.
 
 ## Findings
 
+- **Existing-user test (2026-11-27).** With NCHS's codes put back (`codes=True`), all ten releases reproduced MarriageNSFG's results exactly, every column and row. With missing values left empty, so MarriageNSFG's own lists of missing codes (about 50 `.replace` lines) had nothing to do, results were identical except:
+  - 2022-2023 MARDIS01 code 9997 ("Not ascertained", `no_answer`): MarriageNSFG's 2023 reader doesn't treat it as missing, so 3 divorced women get a divorce date `cmdivorcx` of 97170 (a year around 8000) and 4 rows keep `mardis01` 9997. pdt-nsfg's extract leaves them empty. A latent bug in MarriageNSFG, for Allen; not changed from here.
+  - DEGREES code 9 ("Don't know") in 2002 (2 rows) and 2006-2010 (1 row): kept as a value by MarriageNSFG, empty in the extract. MarriageNSFG's readers don't use DEGREES in any derived column, so no result changes.
+- **Gap found and fixed:** pdt-nsfg had no AGEBABY1 for 2022-2023. Task 75's inventory took the list from the reader's `usecols`, but the reader adds `agebaby1` (the file's only lowercase name) separately. Added to build/slice.yaml; 428 records, 281 links (linked to 2017-2019).
+- **Friction an existing user meets:** 2002's CASEID is declared `str12` by NCHS, so the extract gives `'        2298'` where MarriageNSFG's reader gave the integer 2298. For 1982-1995, MarriageNSFG names columns itself and reads them by position; pdt-nsfg uses NCHS's names (FINALWT, R7_CM, F18_1, ...) and its records don't carry column positions, so the mapping has to be made by hand (here, by order, confirmed by the exact match). Open: record the setup program's column positions in `source_location`, and whether to strip the padding from fixed-width text fields.
 - pdt-nsfg numbers the releases after 2002 as cycles 7–12 (`dataset.yaml` labels and wave note, README, the data-dict export). NCHS uses cycle numbers only for Cycles 1–6 (1973–2002), confirmed on https://www.cdc.gov/nchs/nsfg/documentation/data-collection.html. To fix in pdt-nsfg as part of this task; whether to rename the wave key `cycle` is open.
 
 ## Decisions
