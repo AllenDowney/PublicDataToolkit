@@ -1,6 +1,7 @@
 <!-- Draft of the pdt-nsfg Using page (Task 80, page 3). The brief comes first; the draft follows it.
 Drafted before the existing-user test (replacing part of MarriageNSFG's loading code); "Switching from your own
-code" is to be revised after it. Generic text will go into lib/pdt/site.py using(); examples use NSFG names. -->
+code" is to be revised after it. Built into lib/pdt/site.py using() on 2026-11-27; the generated
+examples are picked from the records, so pdt-nsfg's page uses MAREND01 and MARDAT01 where this draft has RMARITAL and FMARNO. -->
 
 # Brief: the Using page
 

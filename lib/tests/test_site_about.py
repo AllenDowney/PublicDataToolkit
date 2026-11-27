@@ -82,17 +82,18 @@ def test_agent_notes_are_about_notes(root):
     assert "AGENT_NOTES.md" in read(root, "using.html")
 
 
-def test_using_has_the_standard_vocabularies(root):
+def test_using_shows_only_what_the_dataset_uses(root):
+    """The Using page (planning/site_drafts/nsfg_using.md) lists only the missing types and link
+    relations this dataset uses, in plain words, with no counts; examples come from the records."""
     build(root)
     text = read(root, "using.html")
-    for table in (vocab.ORIGINS, vocab.MISSING_TYPES, vocab.COMPLETENESS, vocab.RELATIONS, vocab.KINDS):
-        for row in table:
-            assert f"{row[0]}</" in text, row[0]
-    # counts from this repo: q1's code 9 is the one dk code
-    row = text.split("<code>dk</code>")[1].split("</tr>")[0]
-    assert row.rstrip().endswith("<td>1</td>")
-    assert "<code>&lt;name&gt;__code</code>" in text and "pdt.data.rebuild" in text
-    assert "agent/SKILL.md" in text and "from pdt.search import Index, search" in text
+    for anchor in ("setup", "data", "extract", "switching", "page", "missing", "reference"):
+        assert f'id="{anchor}"' in text, anchor
+    assert "<code>dk</code>" in text and "The respondent didn\u2019t know" in text
+    assert "<code>not_available</code>" not in text and "<code>unspecified</code>" not in text
+    assert "<td>1</td>" not in text                      # no counts (guideline 9)
+    assert "<code>agent/</code>: <code>SKILL.md</code>" in text and "from pdt.search import Index, search" in text
+    assert "Python 3.10 or later" in text and "Switching from your own code" in text
 
 
 def test_using_data_section_follows_the_terms(tmp_path):
@@ -100,13 +101,15 @@ def test_using_data_section_follows_the_terms(tmp_path):
         (tmp_path / d).mkdir()
     root = make_repo(tmp_path / "a", dataset=dataset())
     build(root)
-    assert "let the common-format files be shared" in read(root, "using.html")
+    assert "downloads Toy Publisher\u2019s public files" in read(root, "using.html") or \
+        "public files and converts them" in read(root, "using.html")
     d = dataset()
     d["terms"]["data"] = "build-only"
     root = make_repo(tmp_path / "b", dataset=d)
     build(root)
     text = read(root, "using.html")
-    assert "don't let the data be shared here" in text and "scripts/extract.py" not in text
+    assert "don\u2019t let the data be shared here" in text and "scripts/extract.py" not in text
+    assert "from pdt.extract import extract" in text
     (root / "scripts").mkdir()
     (root / "scripts" / "extract.py").write_text("")
     build(root)

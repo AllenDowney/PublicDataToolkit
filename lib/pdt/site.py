@@ -538,6 +538,36 @@ metadata, not by the publisher. Corrected values are marked <span class="correct
                         "written by hand: what the records can\'t say.</p>" + md_blocks(notes.read_text()))
         self.page(here, f"About {name}", "\n".join(body))
 
+    # Plain words for the Using page: only the terms this dataset uses are shown (guideline 9 and the
+    # Using brief, planning/site_drafts/nsfg_using.md). Terms not listed fall back to pdt.vocab.
+    PLAIN_MISSING_MEANING = {
+        "dk": "The respondent didn’t know",
+        "refused": "The respondent refused",
+        "inap": "Inapplicable: the question didn’t apply, or was skipped by design",
+        "no_answer": "No answer was recorded, for an unknown reason",
+        "skipped": "The respondent skipped it",
+        "not_asked": "Not asked of this respondent",
+        "not_available": "Asked, but not released in this file",
+        "uncodeable": "Answered, but the answer couldn’t be coded",
+        "unknown": "The source records the value as unknown",
+        "unspecified": "The source marks the value missing but gives no reason",
+    }
+    PLAIN_RELATIONS = {
+        "same_item": ("Same question", "asked and coded the same way"),
+        "renamed": ("Renamed", "the name changed"),
+        "codes_changed": ("Codes changed", "the answer codes changed"),
+        "labels_changed": ("Labels changed", "the variable or value labels changed"),
+        "wording_changed": ("Wording changed", "the question text changed"),
+        "universe_changed": ("Who was asked changed", "the description of who was eligible to be asked changed"),
+        "range_changed": ("Range changed", "the valid range or a top code moved, and every code kept its meaning"),
+        "data_revised": ("Data revised", "the values in the data were revised between releases"),
+        "derived_from": ("Built from", "one variable is built from the other"),
+        "split_from": ("Split or merged", "one variable became several, or several became one"),
+        "merged_into": ("Split or merged", "one variable became several, or several became one"),
+        "rescaled": ("Rescaled", "the scale was re-estimated, so values aren’t comparable without the "
+                                 "publisher’s linking file"),
+    }
+
     def counts(self):
         """How often this dataset uses each missing type, kind, origin and relation."""
         from collections import Counter
@@ -559,157 +589,300 @@ metadata, not by the publisher. Corrected values are marked <span class="correct
             origins[(g.get("origin") or {}).get("origin")] += 1
         return types, kinds, origins, relations
 
+    def examples(self):
+        """Names for the Using page's examples, taken from the records so every example can be run: the
+        latest release and its first table, the ID and weight variables, two variables with missing codes
+        (the longest history first, categorical before numeric), and two missing types (dk and refused
+        when the dataset has them, otherwise the most used)."""
+        from collections import Counter
+        rels = release_order(self.ds)
+        rel = rels[-1] if rels else "<release>"
+        tabs = [t for t in self.repo.tables.get(rel, {})]
+        tab = tabs[0] if tabs else None
+        recs = [rec for r, t, rec in self.index.entries if r == rel and t == tab]
+
+        def first(measure, rs):
+            return next((x["name"] for x in rs if x.get("measure") == measure), None)
+
+        def categorical(x):
+            return any(v.get("kind") == "valid" and v.get("label") for v in x.get("values") or [])
+
+        history = Counter(rec["name"].upper() for r, t, rec in self.index.entries if t == tab)
+        order = {id(x): i for i, x in enumerate(recs)}
+        chosen = sorted((x for x in recs if x.get("variable_type", "response") in ("response", "recode")
+                         and any(v.get("kind") == "missing" for v in x.get("values") or [])),
+                        key=lambda x: (-history[x["name"].upper()], not categorical(x), order[id(x)]))
+        types, *_ = self.counts()
+        top = [t for t in ("dk", "refused") if types.get(t)]       # the pair readers most often separate
+        top += [t for t, _ in types.most_common() if t not in top][:2 - len(top)]
+        labels = {t: "DK" if t == "dk" else self.PLAIN_MISSING.get(t, t).capitalize() for t in top}
+        earlier = next((r for r in reversed(rels[:-1]) if tab in self.repo.tables.get(r, {})), None)
+        prev = [rec for r, t, rec in self.index.entries if r == earlier and t == tab] if earlier else []
+        return {"rel": rel, "tab": tab, "id": first("identifier", recs), "weight": first("weight", recs),
+                "vars": [x["name"] for x in chosen[:2]], "missing": labels, "earlier": earlier,
+                "earlier_id": first("identifier", prev), "earlier_weight": first("weight", prev),
+                "earlier_names": {x["name"].upper(): x["name"] for x in prev}}
+
     def using(self):
+        """For a researcher ready to use the repository (planning/site_drafts/nsfg_using.md): set up, get
+        the data, make an extract, combine releases, switch from their own code, read a variable page,
+        missing values, following a variable across releases, then reference material."""
         ds, here = self.ds, "using.html"
+        name = self.repo_name()
+        pub = ds.get("publisher") or {}
+        pub_short = pub.get("short_name") or pub.get("name") or "the publisher"
+        terms = ds.get("terms") or {}
+        multi = len(release_order(ds)) > 1
         types, kinds, origins, relations = self.counts()
-        wave, form = self.dim_label("wave"), self.dim_label("form")
-        title = ds.get("title", ds.get("id"))
-        body = ["<p>How to read this site's pages, and how to get and use the data and the records behind them.</p>",
-                '<ul class="toc"><li><a href="#find">Finding a variable</a></li>'
-                '<li><a href="#page">Reading a variable page</a></li><li><a href="#origins">Where each fact came from</a></li>'
-                '<li><a href="#codes">Codes and missing values</a></li><li><a href="#releases">Releases, links and lineages</a></li>'
-                '<li><a href="#availability">Availability</a></li><li><a href="#completeness">Complete and approximate results</a></li>'
-                '<li><a href="#data">Getting the data</a></li><li><a href="#records">Using the records from Python</a></li>'
-                '<li><a href="#agent">Using the agent views with an LLM</a></li>'
-                '<li><a href="#forms">Three forms of the same records</a></li></ul>']
+        ex = self.examples()
+        rel, tab = ex["rel"], ex["tab"]
+        has_script = (self.root / "scripts" / "extract.py").exists()
+        miss_args = " ".join(f"{t}={label}" for t, label in ex["missing"].items())
+        miss_dict = ", ".join(f'"{t}": "{label}"' for t, label in ex["missing"].items())
 
-        body.append('<h2 id="find">Finding a variable</h2><p>The search box on the '
-                    + self.link(here, "index.html", "home page") + " matches names first, then labels and question "
-                    "text. Each release (and table) has a page listing its variables; each group, such as a battery of "
-                    "questions with a shared stem, has a page listing its members; and each pair of adjacent releases has "
-                    "a page of what was added, removed or changed. A variable that was renamed has one page, under its "
-                    "latest name; its earlier names lead there.</p>")
+        toc = [("setup", "Set up"), ("data", "Get the data"), ("extract", "Make an extract")]
+        if multi:
+            toc.append(("combine", "Combine releases"))
+        toc += [("switching", "Switching from your own code"), ("page", "Reading a variable page"),
+                ("missing", "Missing values")]
+        if multi:
+            toc.append(("following", "Following a variable across releases"))
+        toc.append(("reference", "Reference: the documentation from code, and for AI assistants"))
+        body = [f"<p>This page is for researchers ready to use {esc(name)} in their own work: how to set it up, "
+                "get the data, make an extract"
+                + (", combine releases," if multi else ",")
+                + f" and move existing {esc(ds.get('short_title') or ds.get('title', ''))} code over one piece "
+                "at a time. The last section is reference material for writing code against the documentation "
+                "and for AI assistants.</p>",
+                '<ul class="toc">' + "".join(f'<li><a href="#{a}">{esc(t)}</a></li>' for a, t in toc) + "</ul>"]
 
-        body.append('<h2 id="page">Reading a variable page</h2>' + table(["Section", "What it holds"], [
-            ["Label and facts", "the label, the release (and table), storage type, measure and units, and the "
-                                "publisher's page for the variable"],
-            ["Universe", f"who was asked, as the publisher states it, by {esc(wave)} when it changed"],
-            ["Question", f"the question text, verbatim; each wording, with the {esc(wave)}s, {esc(form)}s or modes it "
-                         "applies to"],
-            ["Codes", "each code with its label, its kind, its missing types, and what classified it "
-                      "(\"Classified by\"); Cases, where the codebook counts them"],
-            ["Valid range", "the range of valid values, for numeric variables"],
-            ["Availability", f"which {esc(wave)}s (and {esc(form)}s) have the variable; see below"],
-            ["Code history", "the publisher's history of a variable's codes, where it gives one"],
-            ["Corrections", "errors in the publisher's documentation this repository corrects: the original, the "
-                            "correction, the evidence, and whether it was reported to the publisher. Corrected "
-                            'fields are marked <span class="corrected">corrected</span>'],
-            ["Groups", "the groups the variable belongs to"],
-            ["Releases", "the variable in each release, and what differs from the latest one; see below"],
-            ["Other links", "links to variables it was built from, split from or merged into"],
-            ["Topics", "annotations, for finding variables; not facts about the data"],
-            ["Provenance", "where the record, and each field that came from elsewhere, came from"],
-        ]))
+        # Set up
+        repo_dir = name
+        clone = [f"git clone {self.repo_url}" if self.repo_url else f"# get {name}",
+                 f"git clone {self.toolkit_url}",
+                 'pip install -e "PublicDataToolkit[data]"', f"cd {repo_dir}"]
+        body.append(f'<h2 id="setup">Set up</h2><p>You need Python 3.10 or later and git. Clone {esc(name)} and '
+                    "PublicDataToolkit side by side, and install the toolkit:</p><pre>"
+                    + esc("\n".join(clone)) + "</pre>")
 
-        body.append('<h2 id="origins">Where each fact came from</h2><p>Every fact has an origin, shown in grey '
-                    "next to it or in the Provenance table. Source facts, corrections and derived facts stay "
-                    "apart.</p>" + table(["Origin", "Meaning", "In this repository"], [
-                        [f"<code>{esc(k)}</code>", md_inline(m), f"{origins.get(k, 0):,}"] for k, m in vocab.ORIGINS],
-                        numeric=False))
-
-        body.append('<h2 id="codes">Codes and missing values</h2><p>Codes are stored as they appear in the data '
-                    "file. Each has a kind:</p>"
-                    + table(["Kind", "Meaning", "Codes here"],
-                            [[f'<span class="kind-{esc(k)}">{esc(k)}</span>', esc(m), f"{kinds.get(k, 0):,}"]
-                             for k, m in vocab.KINDS])
-                    + "<p>A missing code has one or more missing types, which say why the value is missing, so "
-                    "the data can be recoded by type (don't know one way, not applicable another) instead of "
-                    "collapsing every missing code into one null.</p>"
-                    + table(["Missing type", "Meaning", "Examples", "Codes here"],
-                            [[f"<code>{esc(t)}</code>", md_inline(m), md_inline(e), f"{types.get(t, 0):,}"]
-                             for t, m, e in vocab.MISSING_TYPES]))
-
-        rel_rows = [[f"<code>{esc(r)}</code>", md_inline(m), f"{relations.get(r, 0):,}"] for r, m in vocab.RELATIONS]
-        body.append('<h2 id="releases">Releases, links and lineages</h2><p>A link joins a variable in one release '
-                    "to a variable in another and says how they relate. Links record continuity the publisher "
-                    "asserts, or that a named rule found. A link made only because the publisher kept the name lists "
-                    "every difference found and is never same_item. A variable's page "
-                    "covers its whole history: releases joined by links that keep the meaning form a span, and a "
-                    "link that changes the meaning (codes, wording, universe or range) starts a new span, with the "
-                    "change and its evidence shown between them.</p>"
-                    + table(["Relation", "Meaning", "Links here"], rel_rows))
-
-        body.append(f'<h2 id="availability">Availability</h2><p>The Availability table on a variable page has a row '
-                    f"for each {esc(wave)} and a column for each {esc(form)} (or other dimension) that had the "
-                    "variable. A cell gives the number of non-missing responses when known, or ✓. A "
-                    f"{esc(wave)} inside the variable's span that didn't have it reads \"not in this {esc(wave)}\". "
-                    + (f"Here, a {esc(wave)} is: {esc(' '.join(str(self.dims['wave'].get('note', '')).split()))}"
-                       if self.dims.get("wave", {}).get("note") else "")
-                    + "</p>")
-
-        body.append('<h2 id="completeness">Complete and approximate results</h2><p>The agent views and '
-                    "<code>pdt search</code> label every result by how it was produced, not by how confident anyone "
-                    "is in it:</p>" + table(["Label", "The result is", "Allowed in the filter"],
-                                            [[f"<code>{esc(l)}</code>", md_inline(r), md_inline(a)]
-                                             for l, r, a in vocab.COMPLETENESS]))
-
-        body.append('<h2 id="data">Getting the data</h2>' + self.data_section())
-
-        body.append('<h2 id="forms">Three forms of the same records</h2>' + table(["Form", "Where", "For"], [
-            ["This site", "<code>docs/</code>", "reading: a page per variable, release, group and change"],
-            ["The records", "<code>dataset.yaml</code>, <code>sources.yaml</code>, <code>metadata/</code> (JSONL)",
-             "code: the canonical facts, from which everything else is generated"],
-            ["Agent views", "<code>agent/</code>: <code>SKILL.md</code>, <code>index.md</code>, shards",
-             "LLMs: shards small enough to read whole, each labeled with how complete it is"],
-        ]) + "<p>All three are generated from the records by the shared library and are never edited by hand.</p>")
-        body.append('<h2 id="records">Using the records from Python</h2>'
-                    "<p>The records are JSONL, one record per line, in <code>metadata/releases/&lt;release&gt;/"
-                    "[&lt;table&gt;/]variables.jsonl</code>, with <code>groups.jsonl</code>, <code>links.jsonl</code> "
-                    "and <code>corrections.jsonl</code> beside them. Anything can read them. The PublicDataToolkit "
-                    "library applies the corrections and answers labeled searches:</p>"
-                    '<pre>from pdt.check import Repo\nfrom pdt.search import Index, search\n\n'
-                    'repo = Repo.load(".")\nindex = Index.from_repo(repo)          # records, corrections applied\n'
-                    'result = search(index, {"name": "NAME"})   # a filter as data\n'
-                    'print(result.to_dict())                  # matches, with their completeness label</pre>'
-                    "<p>From the command line: <code>pdt search . --filter '{\"text\": \"depression\"}'</code>, and "
-                    "<code>pdt check .</code> to check the repository against the standard.</p>")
-        body.append('<h2 id="agent">Using the agent views with an LLM</h2>'
-                    "<p>Give the model <code>agent/SKILL.md</code> first: it says how to use the shards and how to "
-                    "label answers. <code>agent/index.md</code> describes the dataset and lists the shards, each "
-                    "small enough to read whole, by release, group and subject, in two forms: JSONL, and one line per "
-                    "variable. Every shard says how complete it is, and an answer built from it should say so too. "
-                    "The full records in <code>metadata/</code> stay canonical.</p>"
-                    + ("<p>The repository's <code>AGENT_NOTES.md</code>, copied into <code>agent/SKILL.md</code>, "
-                       f"says what the records can't; it's also on the {self.link(here, 'about.html', 'About')} page.</p>"
-                       if (self.root / "AGENT_NOTES.md").exists() else ""))
-        self.page(here, "Using this site", "\n".join(body))
-
-    def data_section(self):
-        terms = self.ds.get("terms") or {}
-        dsid = self.ds.get("id")
-        rel = (release_order(self.ds) or ["<release>"])[-1]
-        r = next((x for x in self.ds.get("releases", []) if x["id"] == rel), {})
-        tab = ((r.get("tables") or [{}])[0]).get("id")
-        example = f"data/processed/{dsid}-{rel}" + (f"-{tab}" if tab else "") + ".parquet"
-        out = []
-        dr = self.ds.get("data_release") or {}
+        # Get the data
+        dr = ds.get("data_release") or {}
         if terms.get("data") == "ship" and dr.get("url"):
-            out.append(f'<p>The common-format files are in this repository\'s data release, '
-                       f'<a href="{esc(dr["url"])}">{esc(dr.get("tag") or dr["url"])}</a>. Or build them:</p>')
+            intro = (f"<p>The converted files are in this repository’s data release, "
+                     f'<a href="{esc(dr["url"])}">{esc(dr.get("tag") or dr["url"])}</a>. Or build them from '
+                     f"{esc(pub_short)}’s files")
         elif terms.get("data") == "ship":
-            out.append("<p>The publisher's terms let the common-format files be shared. Build them from the "
-                       "publisher's files:</p>")
+            intro = f"<p>{esc(name)} downloads {esc(pub_short)}’s public files and converts them"
         else:
-            out.append(f"<p>The publisher's terms (<code>data: {esc(terms.get('data'))}</code>) don't let the data "
-                       "be shared here, so it comes from the publisher. This repository fetches and converts it:</p>")
-        out.append("<pre>make download ARGS=--accept-terms   # the publisher's files, after reading their terms\n"
-                   "make data                           # data/processed/*.parquet, checked cell by cell</pre>")
-        out.append(f"<p>One file per release and table, such as <code>{esc(example)}</code>. Each variable has a "
-                   "value column with the valid answers, and, when it has missing or unresolved codes, a "
-                   "<code>&lt;name&gt;__code</code> column holding the code, as text, wherever the value is "
-                   "missing. So a missing code never looks like an answer, and nothing the publisher recorded is "
-                   "lost: <code>pdt.data.rebuild</code> puts the publisher's codes back. "
-                   "<code>pdt.common_format</code> has the file names and code texts.</p>")
-        if (self.root / "scripts" / "extract.py").exists():
-            out.append("<p>For an extract, name the variables and say what to do with each missing type:</p>"
-                       f"<pre>python scripts/extract.py --release {esc(rel)}" + (f" --table {esc(tab)}" if tab else "")
-                       + " --vars NAME1,NAME2 --missing dk=DK refused=DK --out extract.csv</pre>"
-                       "<p>Every other missing value is null, unresolved codes too unless you ask, and what the "
-                       "extract relied on goes to stderr.</p>")
+            intro = (f"<p>{esc(pub_short)}’s terms don’t let the data be shared here, so it comes from "
+                     f"{esc(pub_short)}: {esc(name)} downloads the files and converts them")
+        if terms.get("url"):
+            intro += f'. First read <a href="{esc(terms["url"])}">{esc(pub_short)}’s terms</a>; then:</p>'
         else:
-            out.append("<p>In Python, <code>pdt.extract.extract(\".\", release, [names], missing={...})</code> "
-                       "writes an extract, recoding each missing type as you say.</p>")
-        return "\n".join(out)
+            intro += ". First read the publisher’s terms; then:</p>"
+        example = f"data/processed/{ds.get('id')}-{rel}" + (f"-{tab}" if tab else "") + ".parquet"
+        body.append(
+            '<h2 id="data">Get the data</h2>' + intro
+            + f"<pre>make download ARGS=--accept-terms   # {esc(pub_short)}’s files, into data/raw\n"
+            "make data                           # the converted files, into data/processed</pre>"
+            f"<p><code>make data</code> writes one file per release and data file, such as "
+            f"<code>{esc(example)}</code>, and checks each one against {esc(pub_short)}’s file, cell by "
+            "cell, so nothing is lost or changed in conversion. In these files, a missing-value code never looks "
+            "like an answer: the answers are in the variable’s column, and the codes for missing values are "
+            "kept beside it.</p>")
+
+        # Make an extract
+        names = [n for n in [ex["id"], *ex["vars"], ex["weight"]] if n]
+        if has_script:
+            cmd = (f"python scripts/extract.py --release {rel}" + (f" --table {tab}" if tab else "") + " \\\n"
+                   f"    --vars {','.join(names) or 'NAME1,NAME2'} \\\n"
+                   + (f"    --missing {miss_args} " if miss_args else "    ") + "--out extract.csv")
+            body.append(
+                '<h2 id="extract">Make an extract</h2><p>Name the release, the data file, the variables, and what '
+                f"each kind of missing value should become:</p><pre>{esc(cmd)}</pre>"
+                "<p>The result is a CSV file you can read in Python, R or anything else. Missing values of the "
+                "kinds you name get the text you give; every other missing value is empty. The extract makes no "
+                "other changes. It also prints what it relied on, including any correction to "
+                f"{esc(pub_short)}’s documentation that is {esc(name)}’s best reading rather than "
+                "confirmed by a source, so you can check those values yourself.</p>")
+        else:
+            body.append(
+                '<h2 id="extract">Make an extract</h2><p>From Python, name the release, the data file, the '
+                "variables, and what each kind of missing value should become:</p><pre>"
+                + esc("from pdt.extract import extract\n\n"
+                      f'ex = extract(".", "{rel}", {names!r}' + (f', table="{tab}"' if tab else "")
+                      + (f", missing={{{miss_dict}}}" if miss_dict else "") + ")\n"
+                      "ex.frame    # a pandas DataFrame\nex.report   # what the extract relied on")
+                + "</pre><p>Missing values of the kinds you name get the value you give; every other missing "
+                "value is empty. The extract makes no other changes.</p>")
+
+        # Combine releases
+        if multi:
+            body.append('<h2 id="combine">Combine releases</h2><p>Each release is a separate file, and '
+                        f"{esc(name)} doesn’t combine them for you, because combining is where analysis "
+                        "decisions start.</p>")
+            earlier = ex["earlier"]
+            var = next((v for v in ex["vars"] if v.upper() in ex["earlier_names"]), None)
+            if earlier and var:
+                ids = [x for x in (ex["earlier_id"], ex["id"]) if x]
+                canon = ids[0] if ids else None
+                rename = {i: canon for i in ids if i != canon}
+                weights = ex["earlier_weight"] and ex["weight"]
+                lines = ["import pandas as pd", "from pdt.extract import extract", ""]
+                cols = ([f'"{canon}"'] if canon else []) + [f'"{var}"']
+                tab_arg = f', table="{tab}"' if tab else ""
+                miss_arg = f",\n                 missing={{{miss_dict}}}" if miss_dict else ""
+                if weights:
+                    lines += [f'weights = {{"{earlier}": "{ex["earlier_weight"]}", "{rel}": "{ex["weight"]}"}}',
+                              "frames = []", "for release, weight in weights.items():",
+                              f"    ex = extract(\".\", release, [{', '.join(cols)}, weight]{tab_arg}{miss_arg})"]
+                    ren = ", ".join(['weight: "weight"'] + [f'"{a}": "{b}"' for a, b in rename.items()])
+                else:
+                    lines += ["frames = []", f'for release in ["{earlier}", "{rel}"]:',
+                              f"    ex = extract(\".\", release, [{', '.join(cols)}]{tab_arg}{miss_arg})"]
+                    ren = ", ".join(f'"{a}": "{b}"' for a, b in rename.items())
+                lines += [f"    df = ex.frame.rename(columns={{{ren}}})" if ren else "    df = ex.frame",
+                          '    df["release"] = release', "    frames.append(df)", "",
+                          "combined = pd.concat(frames, ignore_index=True)"]
+                body.append("<p>From Python, you can extract each release and stack them:</p><pre>"
+                            + esc("\n".join(lines)) + "</pre>")
+            spelled = (f" (<code>{esc(ex['earlier_id'])}</code> in {esc(earlier)}, <code>{esc(ex['id'])}</code> "
+                       f"in {esc(rel)})" if ex["earlier_id"] and ex["id"] and ex["earlier_id"] != ex["id"] else "")
+            weights_named = (", and some variables, like the weights, have a different name in each release"
+                             if ex["earlier_weight"] and ex["weight"] and ex["earlier_weight"] != ex["weight"]
+                             else "")
+            split = any(len(v) > 1 for v in self.by_name().values())
+            body.append(
+                "<p>Variable names are matched regardless of case, but the columns keep each release’s "
+                f"spelling{spelled}{weights_named}. Before stacking a variable, check its page. Where {esc(name)} "
+                "connects the variable across releases, the Releases section shows its name in each release and "
+                "what changed, such as its codes, its wording, or who was asked."
+                + (" Where it doesn’t, because the documentation differs in a way a rule can’t judge, "
+                   "the variable has a separate page for each group of releases, and each page lists the others "
+                   "under “The same name in other releases”." if split else "")
+                + " Whether to combine them is yours to judge.</p>")
+
+        # Switching from your own code
+        body.append(
+            f'<h2 id="switching">Switching from your own code</h2><p>If you already have code that reads '
+            f"{esc(ds.get('short_title') or pub_short)} files, you don’t have to replace it all at once.</p><ul>"
+            f"<li><b>What {esc(name)} can replace:</b> reading each release’s files, looking up codes and "
+            "labels in codebooks, and lists of missing-value codes.</li>"
+            "<li><b>What stays yours:</b> recodes, harmonizing variables across releases, choosing weights, and "
+            "choosing cases.</li>"
+            "<li><b>How to check:</b> for one variable in one release, compare your code’s values with an "
+            "extract’s. With <code>--codes</code>, the extract keeps each missing-value code, so you can "
+            "compare those too. Where the two differ, the variable’s page shows "
+            f"{esc(pub_short)}’s codes and any correction.</li>"
+            "<li><b>How to move over:</b> replace one release or one variable at a time, and keep your own code "
+            "for the analysis decisions.</li></ul>")
+
+        # Reading a variable page
+        recs = [rec for _, _, rec in self.index.entries]
+        rows = [["The top", f"the label, the release and data file, the type of value, and {esc(pub_short)}’s "
+                            "page for the variable, where it has one"]]
+        if any(r.get("description") for r in recs):
+            rows.append(["Description", f"what the variable is, as {esc(pub_short)} describes it"])
+        if any(r.get("universe") for r in recs):
+            rows.append(["Universe", f"who was asked, as {esc(pub_short)} states it"])
+        if any(r.get("questions") for r in recs):
+            rows.append(["Question", f"the question text, word for word, where {esc(pub_short)} published it"])
+        rows.append(["Codes", "each code with its label, whether it is an answer or a kind of missing value, and "
+                              "how that was decided; the number of cases, where the codebook gives it"])
+        if any(r.get("valid_range") for r in recs):
+            rows.append(["Valid range", "the range of valid values, for numeric variables"])
+        rows.append(["Availability", "which releases have the variable, with the number of answers"
+                     if multi else "the number of answers"])
+        if any(r.get("notes") for r in recs):
+            rows.append(["Notes", f"{esc(pub_short)}’s notes on the variable"])
+        if self.index.corrected:
+            rows.append(["Corrections", f"errors in {esc(pub_short)}’s documentation that {esc(name)} "
+                                        "corrects, with the evidence"])
+        if self.repo.groups:
+            rows.append(["Groups", "the sets of related variables it belongs to, such as questions with a "
+                                   "shared stem"])
+        if multi:
+            rows.append(["Releases", "the variable in each release: its name, and what changed"])
+            if any(len(v) > 1 for v in self.by_name().values()):
+                rows.append(["The same name in other releases", "variables with the same name that "
+                             f"{esc(name)} doesn’t connect to this one, to compare before combining"])
+        if any(r.get("topics") for r in recs):
+            rows.append(["Topics", "subjects, for finding variables; not facts about the data"])
+        rows.append(["Provenance", f"where each fact came from: {esc(pub_short)}’s documentation, the data "
+                                   "files, a rule, or a judgment"])
+        body.append(f'<h2 id="page">Reading a variable page</h2><p>Most of what {esc(name)} knows about a '
+                    "variable is on its page:</p>" + table(["Section", "What it shows"], rows))
+
+        # Missing values
+        vocab_missing = {t: m for t, m, _ in vocab.MISSING_TYPES}
+        used = [t for t, _, _ in vocab.MISSING_TYPES if types.get(t)]
+        if used:
+            body.append(
+                '<h2 id="missing">Missing values</h2><p>Each missing-value code has a kind, so you can treat '
+                "“don’t know” differently from “inapplicable” instead of turning every "
+                f"missing code into the same blank. The kinds used in the {esc(ds.get('short_title') or name)}:</p>"
+                + table(["Kind", "Meaning"], [[f"<code>{esc(t)}</code>",
+                                               esc(self.PLAIN_MISSING_MEANING.get(t)) if t in self.PLAIN_MISSING_MEANING
+                                               else md_inline(vocab_missing[t])] for t in used])
+                + ("<p>These are the names to use with <code>--missing</code>.</p>" if has_script else
+                   "<p>These are the names to use with <code>missing=</code>.</p>"))
+        if kinds.get("unresolved"):
+            body.append("<p>A few codes are <i>unresolved</i>: the sources don’t say what they mean. An "
+                        "extract leaves them empty unless you ask for them.</p>")
+
+        # Following a variable across releases
+        if multi:
+            vocab_rel = dict(vocab.RELATIONS)
+            rule_links = any((l.get("origin") or {}).get("origin") == "rule" for l in self.repo.links)
+            same_name = any("same_name" in str((l.get("origin") or {}).get("rule", "")) for l in self.repo.links)
+            text = (f"<p>{esc(name)} connects a variable in one release to the same variable in the next, and each "
+                    "connection says what changed. ")
+            if same_name:
+                text += (f"When {esc(pub_short)} says the two are the same, or their documentation is identical, "
+                         "the connection says so. Where the documentation differs, a variable that kept its name "
+                         "is still connected, and the connection lists every difference found, quoting both "
+                         "versions:</p>")
+            elif rule_links:
+                text += (f"A connection comes from {esc(pub_short)}, or from a written rule that compares the "
+                         "documentation:</p>")
+            else:
+                text += f"Each connection comes from {esc(pub_short)} or a named judgment:</p>"
+            seen, rel_rows = set(), []
+            for r, _ in vocab.RELATIONS:
+                if relations.get(r):
+                    label, meaning = self.PLAIN_RELATIONS.get(r, (r, vocab_rel[r]))
+                    if label not in seen:
+                        seen.add(label)
+                        rel_rows.append([esc(label), esc(meaning)])
+            body.append('<h2 id="following">Following a variable across releases</h2>' + text
+                        + (table(["Change", "Meaning"], rel_rows) if rel_rows else "")
+                        + "<p>A connection with a change is a signal to check before combining releases, not a "
+                        "judgment that the variables can’t be compared.</p>")
+
+        # Reference
+        search_name = (ex["vars"] or names or ["NAME"])[0]
+        body.append(
+            '<h2 id="reference">Reference: the documentation from code, and for AI assistants</h2>'
+            "<p>Everything on this site is generated from files in the repository, which you can use directly:</p>"
+            + table(["What", "Where", "For"], [
+                ["This site", "<code>docs/</code>", "reading"],
+                ["The documentation as data", "<code>dataset.yaml</code>, <code>sources.yaml</code>, "
+                 "<code>metadata/</code> (one JSON record per line)", "code"],
+                ["Views for AI assistants", "<code>agent/</code>: <code>SKILL.md</code>, <code>index.md</code>, "
+                 "and small files by release and topic", "AI assistants, which read <code>SKILL.md</code> first"]])
+            + "<p>From Python, the toolkit reads the records with corrections applied, and searches them:</p>"
+            + "<pre>" + esc("from pdt.check import Repo\nfrom pdt.search import Index, search\n\n"
+                            'index = Index.from_repo(Repo.load("."))\n'
+                            f'result = search(index, {{"name": "{search_name}"}})') + "</pre>"
+            "<p>Every search result says whether it is <b>complete</b> (every matching variable, found from "
+            f"{esc(pub_short)}’s documentation and the data), <b>complete by rule</b> (the same, but using "
+            "rules too), or <b>approximate</b> (a text search, or anything else that might miss something). An "
+            "answer from an AI assistant using the <code>agent/</code> files should say the same. The full "
+            f"vocabularies are in the toolkit’s <a href=\"{esc(self.toolkit_url)}\">standard</a>.</p>"
+            + ("<p>The repository’s <code>AGENT_NOTES.md</code>, copied into <code>agent/SKILL.md</code>, "
+               f"says what the records can’t; it’s also on the {self.link(here, 'about.html', 'About')} "
+               "page.</p>" if (self.root / "AGENT_NOTES.md").exists() else ""))
+        self.page(here, f"Using {name}", "\n".join(body))
 
     def release_page(self, r, tab, recs):
         here = self.release_path(r["id"], tab)
@@ -1018,15 +1191,22 @@ metadata, not by the publisher. Corrected values are marked <span class="correct
             out += details
         return "\n".join(out)
 
-    def same_name_section(self, here, lineage):
-        """Pages for other releases of a variable with the same name (any case) in the same table
-        that no link joins to this one: navigation only, saying plainly that they aren't connected."""
-        from .chains import span
+    def by_name(self):
+        """{(table, NAME): [lineages with a member of that name, any case]}, each lineage once."""
         if not hasattr(self, "_by_name"):
             self._by_name = {}
             for other in self.lineages:
                 for _, tab, name in other.members:
-                    self._by_name.setdefault((tab, name.upper()), []).append(other)
+                    found = self._by_name.setdefault((tab, name.upper()), [])
+                    if not any(o is other for o in found):
+                        found.append(other)
+        return self._by_name
+
+    def same_name_section(self, here, lineage):
+        """Pages for other releases of a variable with the same name (any case) in the same table
+        that no link joins to this one: navigation only, saying plainly that they aren't connected."""
+        from .chains import span
+        self.by_name()
         mine = {(tab, name.upper()) for _, tab, name in lineage.members}
         others, seen = [], {id(lineage)}
         for key in sorted(mine):
