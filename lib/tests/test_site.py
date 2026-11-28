@@ -409,3 +409,17 @@ def test_correction_marker_says_whether_a_source_confirms_it():
     assert ">corrected<" in marker(["verified"])
     assert ">proposed correction<" in marker(["inferred"])
     assert ">proposed correction<" in marker(["verified", "inferred"])
+
+
+def test_group_title_drops_interviewer_instructions():
+    from pdt.site import Site
+    t = Site.group_title(None, {"id": "battery-x", "stem": "(IF NO TO EVBRKDWN, ASK EVMHP) Have you ever felt "
+                                "you had a problem? READ EACH STATEMENT."})
+    assert t == "Have you ever felt you had a problem?"
+    assert Site.group_title(None, {"id": "s", "label": "Abortion"}) == "Abortion"
+
+
+def test_float_ranges_are_rounded():
+    from pdt.ranges import range_text
+    assert range_text({"min": 0.07397235120467827, "max": 14.272461891160601}) == "0.074–14.2725"
+    assert range_text({"min": 1, "max": 7}) == "1–7"

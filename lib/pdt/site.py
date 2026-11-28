@@ -168,6 +168,76 @@ class Site:
     def dim_label(self, dim):
         return self.dims.get(dim, {}).get("label", dim)
 
+    @property
+    def waves_in_file(self):
+        """True when each release holds several waves in a column (the GSS's years), not one wave per
+        release (the NSFG's cycles)."""
+        return bool((self.dims.get("wave") or {}).get("column"))
+
+    def plural(self, dim):
+        word = self.dim_label(dim)
+        return word if word.endswith("s") else word + "s"
+
+    def years_text(self, rec, rel, short=False):
+        """"30 of the 35 years, 1977–2024 (not 1986); on ballots A and C from 1988", or "1977–2024 (30 years)"
+        when short. From availability, in the release's waves."""
+        av = rec.get("availability") or []
+        all_w = [w for w in self.waves.get(rel, []) if w is not None]
+        waves = [w for w in all_w if any(a.get("wave") == w for a in av)]
+        if not waves:
+            return ""
+        years = self.plural("wave")
+        span = f"{waves[0]}–{waves[-1]}" if len(waves) > 1 else str(waves[0])
+        if short:
+            return span + (f" ({len(waves)} {years})" if len(waves) > 1 else "")
+        if len(waves) == len(all_w) and len(waves) > 1:
+            text = f"every {self.dim_label('wave')}, {span}"
+        elif len(waves) == 1:
+            text = f"{span} only"
+        else:
+            inside = all_w[all_w.index(waves[0]):all_w.index(waves[-1]) + 1]
+            gaps = [w for w in inside if w not in waves]
+            text = f"{len(waves)} of the {len(all_w)} {years}, {span}" + (
+                f" (not {', '.join(str(g) for g in gaps)})" if 0 < len(gaps) <= 3 else "")
+        forms = {}
+        for a in av:
+            if a.get("form") is not None:
+                forms.setdefault(a.get("wave"), set()).add(str(a["form"]))
+        if forms:
+            first = min(w for w in forms if w is not None) if any(w is not None for w in forms) else None
+            sets = {frozenset(v) for v in forms.values()}
+            word = self.plural("form")
+            if len(sets) == 1:
+                fs = sorted(next(iter(sets)))
+                names = fs[0] if len(fs) == 1 else ", ".join(fs[:-1]) + " and " + fs[-1]
+                text += f"; on {self.dim_label('form') if len(fs) == 1 else word} {names}"
+            else:
+                text += f"; on some {word}"
+            if first is not None and first != waves[0]:
+                text += f" from {first}"
+        return text[0].upper() + text[1:]
+
+    GROUP_KINDS = {"battery": ("Batteries", "items that share a question stem"),
+                   "subject": ("Subjects", "variables on one subject, as the publisher's documentation groups them"),
+                   "scale": ("Scales", "items that make up a scale"), "other": ("Other groups", "")}
+
+    def group_title(self, g):
+        """A group's name for a reader: its label, or for a battery its stem, shortened."""
+        if g.get("label"):
+            return g["label"]
+        if g.get("stem"):
+            stem = " ".join(g["stem"].split())
+            while True:                                   # leading interviewer instructions and item letters
+                m = re.match(r"\(([^)]*)\)\s*|[A-Z]\.\s+", stem)
+                if not m or (m.group(1) is not None and sum(c.isupper() for c in m.group(1)) <
+                             0.5 * sum(c.isalpha() for c in m.group(1))):
+                    break
+                stem = stem[m.end():].lstrip(":;,. ")
+            stem = stem or " ".join(g["stem"].split())
+            stem = re.split(r"(?<=[.?!])\s+(?=[A-Z]{2,})", stem)[0]       # drop trailing instructions
+            return (stem[:90].rsplit(" ", 1)[0] + "…") if len(stem) > 90 else stem
+        return g["id"]
+
     # ------------------------------------------------------------ writing
 
     def page(self, path, title, body, crumbs=(), notice=True):
@@ -237,6 +307,8 @@ source confirms them, and <span class="corrected">proposed correction</span> whe
             self.alias_page(path, target)
         for g in self.repo.groups:
             self.group_page(g)
+        if self.repo.groups:
+            self.groups_index()
         for old, new in self.changed_pairs():
             self.changes_page(old, new)
         self.search_index()
@@ -262,7 +334,17 @@ source confirms them, and <span class="corrected">proposed correction</span> whe
         has_extract = (self.root / "scripts" / "extract.py").exists()
         body = []
 
-        if multi:
+        nvars = len(self.repo.tables.get(releases[-1], {}).get(None, [])) if releases else 0
+        if self.waves_in_file:
+            forms = f" and {self.plural('form')}" if "form" in self.dims else ""
+            body.append(
+                f"<p>Working with {esc(short)} data takes a lot of repetitive work: finding a variable"
+                + (" among thousands" if nvars >= 1000 else "")
+                + f", finding the {self.plural('wave')}{forms} it was asked in, looking up what each code means"
+                + (f", and keeping up as {esc(pub_short)} revises the data" if multi else "")
+                + ". Researchers often write their own code for this, or adapt code written for earlier projects, "
+                "and then maintain it as new releases come out.</p>")
+        elif multi:
             body.append(
                 f"<p>Working with {esc(short)} data across releases takes a lot of repetitive work: finding the "
                 "right files, looking up what each code means, and figuring out how questions changed from one release to the next. Researchers often write their own "
@@ -274,18 +356,31 @@ source confirms them, and <span class="corrected">proposed correction</span> whe
                 "up what each code means, and distinguishing missing values from actual responses. Researchers often write their "
                 "own code for this, or adapt code written for earlier projects.</p>")
         years = sorted(int(y) for r in releases for y in re.findall(r"(?<!\d)(?:19|20)\d\d(?!\d)", str(r)))
+        if self.waves_in_file and releases:
+            years = sorted(int(w) for w in self.waves.get(releases[-1], []) if str(w).isdigit())
         span = (f" from {years[0]} to {years[-1]}" if years and years[0] != years[-1]
                 else f" for {years[0]}" if years else "")
         extract = ("make an extract, as a CSV file for Python, R or anything else, with a single command"
                    if has_extract else "load it from Python")
-        body.append(
-            f"<p><b>{esc(repo)} does that work once, in the open.</b> It converts {esc(short)} data{span} to "
-            + ("one file format, the same for every release, and documents each variable\'s " + self.documents_what()
-               + " and history across releases" if multi else
-               "a standard file format, and documents each variable\'s " + self.documents_what())
-            + f", with each fact traced to {esc(pub_short)}\'s documentation or data files. You can look up a variable"
-            + (", see how it changed" if multi else "")
-            + f", and {extract}, instead of reconstructing all of this yourself.</p>")
+        if self.waves_in_file:
+            forms = f" and {self.plural('form')}" if "form" in self.dims else ""
+            count = f" each of its {nvars:,} variables" if nvars and not ds.get("scope") else " each variable"
+            body.append(
+                f"<p><b>{esc(repo)} does that work once, in the open.</b> It converts {esc(pub_short)}’s "
+                f"{esc(short)} data{span} to one file format, and documents{count}: its "
+                + self.documents_what() + f", the {self.plural('wave')}{forms} it was asked in"
+                + (f", and how it changed between {esc(pub_short)}’s releases of the data" if multi else "")
+                + f", with each fact traced to {esc(pub_short)}’s documentation or data. You can look up a "
+                f"variable, see where it was asked, and {extract}.</p>")
+        else:
+            body.append(
+                f"<p><b>{esc(repo)} does that work once, in the open.</b> It converts {esc(short)} data{span} to "
+                + ("one file format, the same for every release, and documents each variable\'s " + self.documents_what()
+                   + " and history across releases" if multi else
+                   "a standard file format, and documents each variable\'s " + self.documents_what())
+                + f", with each fact traced to {esc(pub_short)}\'s documentation or data files. You can look up a variable"
+                + (", see how it changed" if multi else "")
+                + f", and {extract}, instead of reconstructing all of this yourself.</p>")
 
         if ds.get("scope"):
             counts = [len(recs) for r in ds.get("releases", []) for recs in self.repo.tables.get(r["id"], {}).values()]
@@ -296,8 +391,11 @@ source confirms them, and <span class="corrected">proposed correction</span> whe
 
         body.append(
             f"<p><b>Research decisions stay with you.</b> {esc(repo)} keeps {esc(pub_short)}\'s original response "
-            f"codes, classifies the different kinds of missing data{self.missing_examples()}"
-            + (", and records what changed between releases. That helps you judge whether variables from "
+            f"codes{' and' if self.waves_in_file else ','} classifies the different kinds of missing data{self.missing_examples()}"
+            + (f". It doesn\'t choose weights, {self.plural('wave')}"
+               + (f", {self.plural('form')}" if "form" in self.dims else "") + " or recodes for you."
+               if self.waves_in_file else
+               ", and records what changed between releases. That helps you judge whether variables from "
                "different releases are comparable, but it doesn\'t assume they are, and it doesn\'t harmonize them "
                "or choose recodes, weights or cases for you." if multi else
                ". It doesn\'t choose recodes, weights or cases for you.") + "</p>")
@@ -310,14 +408,20 @@ source confirms them, and <span class="corrected">proposed correction</span> whe
                   f"{esc(pub_short)}, convert it, and make an extract with missing values handled the way you "
                   "choose.</li>"]
         if multi:
-            starts.append('<li><b><a href="#changes">Compare releases</a>:</b> see what was added, removed or '
-                          "changed between one release and the next.</li>")
+            starts.append('<li><b><a href="#changes">Compare releases</a>:</b> see what '
+                          + (f"{esc(pub_short)} changed between its releases of the data" if self.waves_in_file
+                             else "was added, removed or changed between one release and the next") + ".</li>")
+        if self.repo.groups:
+            starts.append(f'<li><b>{self.link(here, "groups.html", "Groups of related variables")}:</b> '
+                          + self.groups_summary() + ".</li>")
         starts.append(f'<li><b>{self.link(here, "using.html", "Using this site")}:</b> how to read the pages, and '
                       "how to use them from code.</li>")
         body.append('<h2 id="find">Start here</h2><ul class="starts">' + "".join(starts) + "</ul>")
 
         body.append("<h2>Releases</h2>")
-        intro = "Each data file has a page listing the variables documented for it."
+        intro = (f"{esc(pub_short)} releases the data several times, correcting it each time. Each release has a "
+                 "page listing its variables." if self.waves_in_file and multi else
+                 "Each data file has a page listing the variables documented for it.")
         if (self.dims.get("wave") or {}).get("note"):
             intro += f" How the releases are named is explained on the {self.link(here, 'about.html#releases', 'About')} page."
         items = []
@@ -330,7 +434,8 @@ source confirms them, and <span class="corrected">proposed correction</span> whe
                     what = what[:1].lower() + what[1:]
                 files.append(self.link(here, self.release_path(r["id"], tab), what))
             name = esc(r["id"]) + (f" ({esc(r['short_label'])})" if r.get("short_label") else "")
-            items.append(f"<li><b>{name}:</b> {', '.join(files)}</li>")
+            status = f" ({esc(r['status'])})" if self.waves_in_file and multi and r.get("status") else ""
+            items.append(f"<li><b>{name}:</b> {', '.join(files)}{status}</li>")
         body.append(f"<p>{intro}</p><ul>" + "".join(items) + "</ul>")
 
         if multi:
@@ -346,12 +451,6 @@ source confirms them, and <span class="corrected">proposed correction</span> whe
                 body.append("<p>No variable changed between: " + esc(", ".join(f"{a} → {b}" for a, b in same))
                             + ".</p>")
 
-        if self.repo.groups:
-            body.append("<h2>Groups</h2>")
-            rows = [[self.link(here, self.group_path(g["id"]), g.get("label") or g["id"]),
-                     esc(g["kind"]), str(len(g["members"])), esc(origin_text(g["origin"]))]
-                    for g in sorted(self.repo.groups, key=lambda g: (g["kind"], g.get("label") or g["id"]))]
-            body.append(table(["Group", "Kind", "Members", "Origin"], rows))
 
         if self.index.corrected:
             names = {name for (_, _, name) in self.index.corrected}
@@ -424,6 +523,30 @@ source confirms them, and <span class="corrected">proposed correction</span> whe
             return ""
         where = rels[0] if len(rels) == 1 else ", ".join(rels[:-1]) + " and " + rels[-1]
         return f" (in {self.repo_name()}, for {where})"
+
+    @staticmethod
+    def has_question(rec):
+        """Question text that says more than the label (gssrdoc repeats the label as the 'question' of a
+        weight or an ID)."""
+        qs = rec.get("questions") or []
+        norm = lambda t: re.sub(r"\W+", " ", str(t or "")).strip().lower()
+        return bool(qs) and not (len(qs) == 1 and norm(qs[0].get("text")) == norm(rec.get("label")))
+
+    def common_codes(self, mtype):
+        """"<code>.d</code> don't know (4,230 variables), <code>.d</code> can't choose (863)": the publisher's
+        codes for a kind of missing value, as labeled, most used first."""
+        from collections import Counter
+        c = Counter((str(v.get("code")), v.get("label") or "") for r, _, rec in self.index.entries
+                    if r == release_order(self.ds)[-1] for v in rec.get("values") or []
+                    if (v.get("missing_types") or [None])[0] == mtype and len(v.get("missing_types")) == 1)
+        top = c.most_common(3)
+        return "; ".join(f"<code>{esc(code)}</code> {esc(label)} ({n:,} variable{'s' if n > 1 else ''})"
+                         for (code, label), n in top)
+
+    def combine_title(self):
+        return f"{self.plural('wave').capitalize()}, {self.plural('form')} and releases" if (
+            self.waves_in_file and "form" in self.dims) else (
+            f"{self.plural('wave').capitalize()} and releases" if self.waves_in_file else "Combine releases")
 
     def code_example(self):
         """'LMARSTAT__code': a variable of the latest release with missing-value codes, from the records."""
@@ -543,8 +666,9 @@ source confirms them, and <span class="corrected">proposed correction</span> whe
                             + ("variables, which quotes " + esc(pub_short) + "\'s labels and codes word for word"
                                if docs == "ship" else "variables"))
             if data:
-                what.append(("it may share the converted data" if data == "ship" else
-                             f"it doesn\'t share the data, which come from {esc(pub_short)}"))
+                dr = self.ds.get("data_release") or {}
+                what.append(("it shares the converted data in a data release" if data == "ship" and dr.get("url")
+                             else f"it doesn\'t distribute the data: they come from {esc(pub_short)}"))
             text = "<p>" + ", and ".join(what) + ".</p>"
             if terms.get("basis"):
                 when = f", {esc(str(terms['reviewed_on']))}" if terms.get("reviewed_on") else ""
@@ -655,7 +779,9 @@ source confirms them, and <span class="corrected">proposed correction</span> whe
                          and any(v.get("kind") == "missing" for v in x.get("values") or [])),
                         key=lambda x: (-history[x["name"].upper()], not categorical(x), order[id(x)]))
         types, *_ = self.counts()
-        top = [t for t in ("dk", "refused") if types.get(t)]       # the pair readers most often separate
+        top = [t for t in ("dk", "refused") if types.get(t)        # the pair readers most often separate,
+               and (t == "dk" or types[t] >= 0.1 * types.get("dk", 0))]   # refused only where it's common
+        top += [t for t, _ in types.most_common() if t not in top and t not in ("inap", "not_asked")][:2 - len(top)]
         top += [t for t, _ in types.most_common() if t not in top][:2 - len(top)]
         labels = {t: "DK" if t == "dk" else self.PLAIN_MISSING.get(t, t).capitalize() for t in top}
         earlier = next((r for r in reversed(rels[:-1]) if tab in self.repo.tables.get(r, {})), None)
@@ -685,7 +811,7 @@ source confirms them, and <span class="corrected">proposed correction</span> whe
 
         toc = [("setup", "Set up"), ("data", "Get the data"), ("extract", "Make an extract")]
         if multi:
-            toc.append(("combine", "Combine releases"))
+            toc.append(("combine", self.combine_title()))
         toc += [("switching", "Switching from your own code"), ("page", "Reading a variable page"),
                 ("missing", "Missing values")]
         if multi:
@@ -718,6 +844,13 @@ source confirms them, and <span class="corrected">proposed correction</span> whe
                      f"{esc(pub_short)}’s files")
         elif terms.get("data") == "ship":
             intro = f"<p>{esc(name)} downloads {esc(pub_short)}’s public files and converts them"
+            srcs = {x.get("id"): x for x in self.repo.sources.get("sources", [])}
+            latest = next((r for r in ds.get("releases", []) if r["id"] == rel), {})
+            if any(srcs.get(x, {}).get("kind") == "data" and srcs.get(x, {}).get("acquisition") == "manual"
+                   for x in latest.get("sources") or []):
+                intro = (f"<p>{esc(name)} converts {esc(pub_short)}’s public files. {esc(pub_short)}’s data file "
+                         "has to be downloaded by hand: <code>make download</code> says where to get it and where "
+                         "to put it, and fetches the rest")
         else:
             intro = (f"<p>{esc(pub_short)}’s terms don’t let the data be shared here, so it comes from "
                      f"{esc(pub_short)}: {esc(name)} downloads the files and converts them")
@@ -762,8 +895,31 @@ source confirms them, and <span class="corrected">proposed correction</span> whe
                 + "</pre><p>Missing values of the kinds you name are replaced with the value you give; other "
                 "missing values are left empty. The extract doesn’t recode answers or harmonize variables.</p>")
 
-        # Combine releases
-        if multi:
+        # Combine releases (one wave per release), or years, ballots and releases (waves in the file)
+        if multi and self.waves_in_file:
+            years, forms = self.plural("wave"), self.plural("form")
+            waves = [w for w in self.waves.get(rel, []) if w is not None]
+            span = f", {waves[0]}–{waves[-1]}" if len(waves) > 1 else ""
+            var = (ex["vars"] or names or ["NAME"])[0]
+            cmd = (f"python scripts/extract.py --release {rel} \\\n    --vars {var}"
+                   + (f",{ex['weight']}" if ex.get("weight") else "")
+                   + (f" --waves {waves[-10]}-{waves[-1]}" if len(waves) >= 10 else "") + " --out extract.csv")
+            text = (f'<h2 id="combine">{esc(self.combine_title())}</h2><p>Each release of {esc(pub_short)}’s data '
+                    f"holds every {esc(self.dim_label('wave'))}{esc(span)}, so you don’t combine releases: use the "
+                    f"latest, {esc(rel)}. The earlier ones are here so you can see what {esc(pub_short)} changed "
+                    f"({self.link(here, 'index.html#changes', 'Changes between releases')}).</p>"
+                    f"<p>To keep some {esc(years)}, name them with <code>--waves</code>; the extract includes the "
+                    f"{esc(self.dim_label('wave'))} column:</p><pre>{esc(cmd)}</pre>")
+            if "form" in self.dims:
+                text += (f"<p>Before using a variable, check its “{esc(years.capitalize())} and {esc(forms)}” table. "
+                         f"In a {esc(self.dim_label('wave'))} when it was asked on some {esc(forms)} only, respondents "
+                         "on the others weren’t asked, and have a missing-value code; whether to compare "
+                         f"{esc(years)} with different {esc(forms)} is yours to judge.</p>")
+            text += (f"<p>Questions and codes can change over the {esc(years)}. {esc(name)} documents each "
+                     f"variable as {esc(pub_short)}’s documentation describes it now; it doesn’t say whether a "
+                     f"question meant the same thing in every {esc(self.dim_label('wave'))}.</p>")
+            body.append(text)
+        elif multi:
             body.append('<h2 id="combine">Combine releases</h2><p>Each release is a separate file. '
                         f"{esc(name)} leaves combining them to you, because deciding whether and how to combine "
                         "releases involves analytical choices.</p><p>Before combining releases, check the page of "
@@ -816,13 +972,15 @@ source confirms them, and <span class="corrected">proposed correction</span> whe
         # Switching from your own code
         body.append(
             f'<h2 id="switching">Switching from your own code</h2><p>If you already have code that reads '
-            f"{esc(ds.get('short_title') or pub_short)} files, you can switch one release at a time and check that "
+            f"{esc(ds.get('short_title') or pub_short)} files, you can switch "
+            + ("one analysis" if self.waves_in_file else "one release") + " at a time and check that "
             f"your results don’t change. Two different things are checked: that the converted data keep "
             f"{esc(pub_short)}’s values (<code>make data</code> checks this for every file; see "
             f"{self.link(here, 'using.html#data', 'Get the data')}), and that your results are the same when your "
             f"code reads an extract instead of {esc(pub_short)}’s file (steps 2 and 3). {esc(name)} replaces the step that reads the files and the lists of "
             "missing-value codes. Everything after that stays yours: recodes, harmonizing variables across "
-            "releases, choosing weights, and choosing cases.</p><ol>"
+            + (esc(self.plural("wave")) if self.waves_in_file else "releases")
+            + ", choosing weights, and choosing cases.</p><ol>"
             "<li><b>Replace only the reading.</b> Where your code reads a file (column positions, a dictionary "
             "file, or a SAS, Stata or SPSS reader), make an extract of the same variables instead, and leave the "
             "rest of your code as it is.</li>"
@@ -850,8 +1008,11 @@ source confirms them, and <span class="corrected">proposed correction</span> whe
 
         # Reading a variable page
         recs = [rec for _, _, rec in self.index.entries]
-        rows = [["The top", "the label, release, data file, number of answers, kind of answer, links to other "
-                            f"releases, and where the variable is in {esc(pub_short)}’s documentation"]]
+        rows = [["The top", ("the label, release, the " + esc(self.plural("wave"))
+                             + (f" and {esc(self.plural('form'))}" if "form" in self.dims else "")
+                             + " it was asked in, kind of answer" if self.waves_in_file else
+                             "the label, release, data file, number of answers, kind of answer")
+                            + f", links to other releases, and where the variable is in {esc(pub_short)}’s documentation"]]
         if any(r.get("description") for r in recs):
             rows.append(["Description", f"what the variable is, as {esc(pub_short)} describes it"])
         if any(r.get("universe") for r in recs):
@@ -865,9 +1026,15 @@ source confirms them, and <span class="corrected">proposed correction</span> whe
         if any(r.get("valid_range") for r in recs):
             rows.append(["Valid range", "the range of valid values, for numeric variables"])
         if any(len(r.get("availability") or []) > 1 for r in recs):
-            rows.append(["Availability", "the number of answers in each " + esc(self.dim_label("wave"))
-                         + (" or form" if any(d in a for r in recs for a in r.get("availability") or []
-                                             for d in AVAIL_DIMS) else "")])
+            if self.waves_in_file:
+                rows.append([esc(self.plural("wave").capitalize())
+                             + (f" and {esc(self.plural('form'))}" if "form" in self.dims else ""),
+                             "the valid answers in each " + esc(self.dim_label("wave"))
+                             + (f", and the {esc(self.plural('form'))} it was asked on" if "form" in self.dims else "")])
+            else:
+                rows.append(["Availability", "the number of answers in each " + esc(self.dim_label("wave"))
+                             + (" or form" if any(d in a for r in recs for a in r.get("availability") or []
+                                                 for d in AVAIL_DIMS) else "")])
         if any(r.get("notes") for r in recs):
             rows.append(["Notes", f"{esc(pub_short)}’s notes on the variable"])
         rows.append(["Get the data", "a command to copy, which extracts the variable with the file’s ID and weight"])
@@ -899,9 +1066,11 @@ source confirms them, and <span class="corrected">proposed correction</span> whe
                 '<h2 id="missing">Missing values</h2><p>Each missing-value code has a kind, so you can treat '
                 "“don’t know” differently from “inapplicable” instead of turning every "
                 f"missing code into the same blank. Every kind {esc(name)}\'s records use:</p>"
-                + table(["Kind", "Meaning"], [[f"<code>{esc(t)}</code>",
-                                               esc(self.PLAIN_MISSING_MEANING.get(t)) if t in self.PLAIN_MISSING_MEANING
-                                               else md_inline(vocab_missing[t])] for t in used])
+                + table(["Kind", "Meaning"] + ([f"{pub_short}’s codes"] if self.waves_in_file else []),
+                        [[f"<code>{esc(t)}</code>",
+                          esc(self.PLAIN_MISSING_MEANING.get(t)) if t in self.PLAIN_MISSING_MEANING
+                          else md_inline(vocab_missing[t])]
+                         + ([self.common_codes(t)] if self.waves_in_file else []) for t in used])
                 + ("<p>Use these names as the keys of <code>--missing</code> (<code>dk=DK</code>).</p>" if has_script else
                    "<p>Use these names as the keys of <code>missing=</code>.</p>"))
         if kinds.get("unresolved"):
@@ -1022,7 +1191,8 @@ source confirms them, and <span class="corrected">proposed correction</span> whe
         body = []
         if r.get("label"):
             body.append(f'<p class="label">{esc(r["label"])}</p>')
-        what = f"the {rel} {file_text(lower_first(tlabel))}" if tab else f"release {rel}"
+        what = (f"the {rel} {file_text(lower_first(tlabel))}" if tab
+                else f"release {rel}, {r['label']}" if r.get("label") else f"release {rel}")
         intro = (f"This page documents {esc(what)}: the variables {esc(repo)} includes, their "
                  f"{esc(pub_short)} sources, and how the converted file compares with the original.")
         if self.ds.get("scope"):
@@ -1040,6 +1210,31 @@ source confirms them, and <span class="corrected">proposed correction</span> whe
             text = (f"{esc(rel)}, one of {len(others) + 1} files: {esc(lower_first(tlabel))} (this page), "
                     + ", ".join(others)) if others else f"{esc(rel)}, one file: {esc(lower_first(tlabel))}"
             facts.append(("Release", text))
+        elif r.get("status") and len(release_order(self.ds)) > 1:
+            order = release_order(self.ds)
+            i = order.index(rel)
+            text = f"{esc(rel)}, {esc(r['status'])}"
+            if i > 0:
+                text += f"; it replaces {esc(order[i - 1])}"
+            if i < len(order) - 1:
+                text += f"; replaced by {esc(order[i + 1])}"
+            facts.append(("Release", text))
+        if self.waves_in_file and not tab:
+            ident = next((x for x in recs if x.get("measure") == "identifier"), None)
+            ns = [a.get("n") for a in (ident or {}).get("availability") or []]
+            if ns and all(isinstance(x, int) for x in ns):
+                facts.append(("Rows", f"{sum(ns):,}, one for each respondent in each {esc(self.dim_label('wave'))}"))
+            waves = [w for w in self.waves.get(rel, []) if w is not None]
+            col = (self.dims.get("wave") or {}).get("column")
+            if waves:
+                facts.append((esc(self.plural("wave").capitalize()),
+                              f"{len(waves)} {esc(self.plural('wave'))}, {esc(waves[0])}–{esc(waves[-1])}, in the "
+                              f"{self.column(here, rel, tab, col)} column"))
+            form = self.dims.get("form") or {}
+            if form.get("column"):
+                facts.append((esc(self.plural("form").capitalize()),
+                              (esc(" ".join(form["note"].split())) + " " if form.get("note") else "")
+                              + f"In the {self.column(here, rel, tab, form['column'])} column."))
         n = self.rows_of(recs, t.get("key"))
         if t.get("key") or n:
             text = f"{n:,} rows" if n else "One row"
@@ -1068,7 +1263,8 @@ source confirms them, and <span class="corrected">proposed correction</span> whe
                                  + self.when_clause(here, rel, o["id"], ref) + ".")
         if links:
             facts.append(("Connects to", " ".join(links)))
-        design = {k: ([v] if isinstance(v, str) else v) for k, v in (t.get("design") or r.get("design") or {}).items()}
+        design = {k: ([v] if isinstance(v, str) else v)
+                  for k, v in (t.get("design") or r.get("design") or self.ds.get("design") or {}).items()}
         if design:
             parts = []
             for field, word in (("weights", "Weight"), ("strata", "variance strata"), ("psu", "clusters")):
@@ -1134,22 +1330,34 @@ source confirms them, and <span class="corrected">proposed correction</span> whe
             row = [name, esc(rec.get("label"))]
             if located:
                 row.append(columns_text(rec.get("data_location") or {}))
-            if counts:
+            if self.waves_in_file:
+                row.append(esc(self.years_text(rec, rel, short=True)))
+            elif counts:
                 row.append(f"{counts[rec['name']]:,}" if rec["name"] in counts else "")
             if len(self.order) > 1:
-                row.append(self.in_releases_text(key))
+                lin = self.lineage_of(key)
+                everywhere = lin is not None and len({m[0] for m in lin.members}) == len(self.order)
+                row.append("" if self.waves_in_file and everywhere else self.in_releases_text(key))
             rows.append(row)
-        heads = ["Name", "Label"] + (["Columns"] if located else []) + (["Valid answers"] if counts else []) \
-            + (["In releases"] if len(self.order) > 1 else [])
+        same_everywhere = len(self.order) > 1 and len({row[-1] for row in rows}) == 1
+        if same_everywhere:
+            rows = [row[:-1] for row in rows]
+        heads = ["Name", "Label"] + (["Columns"] if located else []) \
+            + ([self.plural("wave").capitalize()] if self.waves_in_file else ["Valid answers"] if counts else []) \
+            + (["In releases"] if len(self.order) > 1 and not same_everywhere else [])
         body.append(f'<h2 id="variables">Variables</h2><p>{len(recs):,} variables, in the order of the records.</p>')
         body.append(table(heads, rows))
         notes = []
         if located:
             notes.append(f"Columns are the positions in {esc(pub_short)}’s fixed-width data file, counting from 1.")
-        if counts:
+        if counts and not self.waves_in_file:
             notes.append(f"Valid answers are {esc(pub_short)}’s counts, from its documentation"
                          + (f"; the rest of the {n:,} rows have a missing-value code." if n else "."))
-        if len(self.order) > 1:
+        if same_everywhere:
+            notes.append(f"Every variable here is in {rows and esc(self.in_releases_text((rel, tab, recs[0]['name'])))}.")
+        elif len(self.order) > 1 and self.waves_in_file:
+            notes.append(f"“In releases” is empty for a variable in every release in {esc(repo)}.")
+        elif len(self.order) > 1:
             notes.append(f"“In releases” counts only the releases in {esc(repo)}"
                          + (f", so “only this release” means only in {esc(repo)}: other releases of "
                             f"{esc(pub_short)}’s data may have the variable, or one like it." if self.ds.get("scope")
@@ -1170,7 +1378,13 @@ source confirms them, and <span class="corrected">proposed correction</span> whe
             data_rows, srows = False, []
             for s in found:
                 kind = self.source_role(s)
-                exact = s.get("kind") == "data" and not s.get("convert")
+                exact = s.get("kind") == "data" and not s.get("convert") and s.get("acquisition") != "manual"
+                if s.get("kind") == "data" and s.get("acquisition") == "manual" and s.get("manual_steps"):
+                    data_notes.append(f"{self.source_ref(s['id'])}: downloaded by hand. "
+                                      + esc(" ".join(s["manual_steps"].split()))
+                                      + " The checksum in <code>sources.yaml</code> is of the file that step makes, "
+                                      f"so it won’t match {esc(pub_short)}’s download; <code>make download</code> "
+                                      "checks it.")
                 size = f"{s['bytes']:,} bytes" if exact and isinstance(s.get("bytes"), int) else ""
                 digest = f"<code>{esc(s['sha256'][:8])}…{esc(s['sha256'][-7:])}</code>" if exact and s.get("sha256") else ""
                 data_rows = data_rows or bool(size or digest)
@@ -1197,7 +1411,8 @@ source confirms them, and <span class="corrected">proposed correction</span> whe
             items = [
                 "<b>The same rows,</b> in the same order"
                 + (" (see the note on the data file above)" if data_notes else "") + ".",
-                f"<b>Only the {len(recs)} variables above,</b> under {esc(pub_short)}’s names.",
+                f"<b>{'Only the' if self.ds.get('scope') else 'The'} {len(recs):,} variables above,</b> under "
+                f"{esc(pub_short)}’s names.",
                 f"<b>The same values.</b> Each value is checked against {esc(pub_short)}’s file, cell by cell, "
                 "when the file is written."]
             if coded:
@@ -1309,12 +1524,18 @@ source confirms them, and <span class="corrected">proposed correction</span> whe
 
         tdef = next((t for r in ds.get("releases", []) if r["id"] == rel for t in r.get("tables") or []
                      if t["id"] == tab), {})
-        where = (f"the {rel} {file_text(lower_first(tdef.get('label') or tab))}" if tab else f"release {rel}")
+        rlabel = next((r.get("label") for r in ds.get("releases", []) if r["id"] == rel), None)
+        where = (f"the {rel} {file_text(lower_first(tdef.get('label') or tab))}" if tab
+                 else f"{rlabel} (release {rel})" if rlabel else f"release {rel}")
         derived = rec.get("variable_type") in ("recode", "computed")
-        asked = rec.get("questions") or (rec.get("universe") and not derived)
-        parts = (["the question"] if rec.get("questions") else []) + (["who was asked"] if rec.get("universe") else [])
+        asked = self.has_question(rec) or (rec.get("universe") and not derived)
+        parts = (["the question"] if self.has_question(rec) else []) + (["who was asked"] if rec.get("universe") else [])
         what = (", ".join(parts) + ", the response codes" if asked else
                 "its definition and codes" if derived else "its codes")
+        if self.waves_in_file and rec.get("availability"):
+            what += f", the {self.plural('wave')}" + (f" and {self.plural('form')}" if any(
+                a.get("form") is not None for a in rec["availability"]) else "") \
+                + (" it was asked in" if self.has_question(rec) else " it covers")
         intro = (f"This page documents <code>{esc(rec['name'])}</code> in {esc(where)}: {what}, and how to load it. "
                  "It also " + ("traces how it changed across releases and " if len(lineage.members) > 1 else "")
                  + "shows where each fact came from.")
@@ -1322,6 +1543,8 @@ source confirms them, and <span class="corrected">proposed correction</span> whe
 
         # The facts at a glance
         facts = [("Release", self.link(here, self.release_path(rel, tab), rel + (f" / {tab}" if tab else "")))]
+        if self.waves_in_file and self.years_text(rec, rel):
+            facts.append((esc(self.plural("wave").capitalize()), esc(self.years_text(rec, rel))))
         answers = self.answers_text(rec)
         if answers:
             facts.append(("Valid answers", answers))
@@ -1339,7 +1562,9 @@ source confirms them, and <span class="corrected">proposed correction</span> whe
         loc = rec.get("source_location") or {}
         docs = []
         if loc.get("url"):
-            docs.append(f'<a href="{esc(loc["url"])}">{esc(loc["url"])}</a>')
+            from urllib.parse import urlparse
+            docs.append(f'<a href="{esc(loc["url"])}">{esc(urlparse(loc["url"]).netloc)}, '
+                        f'{esc(rec["name"])}</a>')
         elif loc:
             rest = ", ".join((f"under {v}" if k == "anchor" else f"{k.replace('_', ' ')} {v}")
                              for k, v in loc.items() if k != "source")
@@ -1354,7 +1579,7 @@ source confirms them, and <span class="corrected">proposed correction</span> whe
         if rec.get("description"):
             body.append(f"<h2>Description{mark(applied, '/description')}</h2>{text_block(rec['description'])}")
 
-        if rec.get("questions"):
+        if self.has_question(rec):
             body.append("<h2>Question</h2>")
             for i, q in enumerate(rec["questions"]):
                 where = []
@@ -1437,7 +1662,12 @@ source confirms them, and <span class="corrected">proposed correction</span> whe
 
         av = rec.get("availability") or []
         if av and not (answers and len(av) == 1 and not any(d in av[0] for d in AVAIL_DIMS)):
-            body.append(f"<h2>Availability</h2><p>{esc(availability_line(rec, self.waves[rel], self.dim_label("form")))}</p>")
+            if self.waves_in_file:
+                head = self.plural("wave").capitalize() + (f" and {self.plural('form')}" if any(
+                    a.get("form") is not None for a in av) else "")
+                body.append(f"<h2>{esc(head)}</h2>")
+            else:
+                body.append(f"<h2>Availability</h2><p>{esc(availability_line(rec, self.waves[rel], self.dim_label("form")))}</p>")
             body.append(self.availability_table(rec, self.waves[rel]))
 
         history = self.histories.get((tab, rec["name"]))
@@ -1476,8 +1706,9 @@ source confirms them, and <span class="corrected">proposed correction</span> whe
             for m in g["members"])]
         if groups:
             body.append("<h2>Groups</h2><ul>" + "".join(
-                f"<li>{self.link(here, self.group_path(g['id']), g.get('label') or g['id'])} "
-                f"({esc(g['kind'])})</li>" for g in groups) + "</ul>")
+                f"<li>{esc(self.group_kind_word(g['kind']))}: "
+                f"{self.link(here, self.group_path(g['id']), self.group_title(g))} ({len(g['members'])} variables)</li>"
+                for g in groups) + "</ul>")
 
         if len(lineage.members) > 1:
             body.append(self.across_section(here, lineage))
@@ -1795,6 +2026,8 @@ source confirms them, and <span class="corrected">proposed correction</span> whe
                  or bool(cc.get("relabeled_text_only")),
                  "range_changed": "valid range" in {w for w, _ in items},
                  "renamed": a["name"].upper() != b["name"].upper()}
+        if "data_revised" in (link or {}).get("relations", []):
+            items.append((f"data revised ({self.how_linked(link)})", True))
         for r in (link or {}).get("relations", []):
             if r in shown and not shown[r]:
                 judged.append(r)
@@ -1842,9 +2075,13 @@ source confirms them, and <span class="corrected">proposed correction</span> whe
         gaps = [r for r in self.order[pos[rels[0]]:pos[rels[-1]] + 1] if r not in rels]
         if gaps:
             text += f" It isn’t in {esc(', '.join(gaps))}."
-        text += (f" {esc(repo)} connects each release to the next and lists what changed in {esc(pub_short)}’s "
-                 "documentation. It doesn’t make the releases comparable: recoding them to one set of codes is "
-                 f"yours to do (see {self.link(here, 'using.html#combine', 'Combine releases')}).")
+        if self.waves_in_file:
+            text += (f" {esc(repo)} connects each release to the next and lists what changed in "
+                     f"{esc(pub_short)}’s documentation and data.")
+        else:
+            text += (f" {esc(repo)} connects each release to the next and lists what changed in {esc(pub_short)}’s "
+                     "documentation. It doesn’t make the releases comparable: recoding them to one set of codes is "
+                     f"yours to do (see {self.link(here, 'using.html#combine', self.combine_title())}).")
         out = ['<h2 id="across">Across releases</h2>', f"<p>{text}</p>"]
 
         rows, blocks, check, nothing = [], [], {}, False
@@ -1919,7 +2156,8 @@ source confirms them, and <span class="corrected">proposed correction</span> whe
                 f"; {esc(l)} {esc(o)} → {esc(n)}" for l, o, n in more)
             items.append(f"<b>Codes renumbered in {esc(m_rel)}.</b> The same labels have different codes "
                          f"before and after: {moves}.")
-        for kind, label in (("codes added", "Codes added"), ("codes dropped", "Codes dropped"),
+        for kind, label in (("data revised", "Data revised"), ("codes added", "Codes added"),
+                            ("codes dropped", "Codes dropped"),
                             ("missing-value kinds", "Missing-value kinds changed"),
                             ("code labels", "Code labels changed"), ("question wording", "Question wording changed"),
                             ("who was asked", "Who was asked changed"), ("valid range", "Valid range changed"),
@@ -1942,8 +2180,10 @@ source confirms them, and <span class="corrected">proposed correction</span> whe
         elif absent_rels["question"] and latest.get("variable_type") in ("recode", "computed"):
             absent_items.append(f"{esc(name)} is a recode, so there’s no question text to compare.")
         if items or judged_items or absent_items:
-            out.append("<p><b>Check before combining:</b></p>")
-            for head, xs in ((f"Changes in {esc(pub_short)}’s documentation:", items),
+            out.append("<p><b>" + ("Check before moving to a new release:" if self.waves_in_file
+                                   else "Check before combining:") + "</b></p>")
+            for head, xs in ((f"Changes in {esc(pub_short)}’s documentation"
+                              + (" and data" if any("Data revised" in x for x in items) else "") + ":", items),
                              (f"{esc(repo)}’s judgments, beyond what {esc(pub_short)}’s documentation shows:",
                               judged_items),
                              ("What the documentation doesn’t let you compare:", absent_items)):
@@ -2069,11 +2309,11 @@ source confirms them, and <span class="corrected">proposed correction</span> whe
         cols, cells = [], {}
         for a in rec["availability"]:
             col = ", ".join(f"{self.dim_label(d)} {a[d]}" for d in AVAIL_DIMS if d in a)
-            col = col or "all"
+            col = col or ("whole sample" if self.waves_in_file else "all")
             if col not in cols:
                 cols.append(col)
             cells[(a.get("wave"), col)] = a.get("n")
-        cols.sort(key=lambda c: (c != "all", c))
+        cols.sort(key=lambda c: (c not in ("all", "whole sample"), c))
         present = {w for w, _ in cells if w is not None}
         order = [w for w in all_waves if w in present]
         span = all_waves[all_waves.index(order[0]):all_waves.index(order[-1]) + 1] if order else []
@@ -2092,7 +2332,10 @@ source confirms them, and <span class="corrected">proposed correction</span> whe
                 else:
                     row.append("")
             rows.append(row)
-        note = '<p class="origin">Cells give the number of non-missing responses when known.</p>'
+        ticks = any(not isinstance(n, int) for n in cells.values())
+        note = ('<p class="origin">Numbers are valid answers'
+                + (f"; ✓ means asked on that {esc(self.dim_label('form'))}, where the documentation gives no count"
+                   if ticks else "") + ".</p>")
         return table([self.dim_label("wave")] + cols, rows, numeric=True) + note
 
     def history_table(self, h):
@@ -2135,30 +2378,73 @@ source confirms them, and <span class="corrected">proposed correction</span> whe
                                f'<span class="origin">{esc(origin_text(link["origin"]))}</span></li>')
         return out
 
+    def group_kind_word(self, kind):
+        """'Battery', 'Subject', 'Group'."""
+        return {"battery": "Battery", "subject": "Subject", "scale": "Scale"}.get(kind, "Group")
+
+    def groups_summary(self):
+        """"485 batteries (items that share a question stem) and 168 subjects"."""
+        from collections import Counter
+        c = Counter(g["kind"] for g in self.repo.groups)
+        parts = []
+        for kind, n in sorted(c.items(), key=lambda kv: (kv[0] == "other", -kv[1])):
+            plural, what = self.GROUP_KINDS.get(kind, (kind.capitalize() + "s", ""))
+            word = plural.lower() if n > 1 else self.group_kind_word(kind).lower()
+            if kind == "other":
+                word = "other group" + ("s" if n > 1 else "")
+            parts.append(f"{n:,} {word}" + (f" ({what})" if what and kind == "battery" else ""))
+        return parts[0] if len(parts) == 1 else ", ".join(parts[:-1]) + " and " + parts[-1]
+
+    def groups_index(self):
+        """Every group, by kind, with its size: the place to find what goes with a variable."""
+        here = "groups.html"
+        body = [f"<p>Sets of related variables in {esc(self.repo_name())}: {self.groups_summary()}. Each group "
+                "has a page listing its variables, with their labels and where they were asked.</p>"]
+        kinds = {}
+        for g in self.repo.groups:
+            kinds.setdefault(g["kind"], []).append(g)
+        for kind in sorted(kinds, key=lambda k: (k == "other", -len(kinds[k]))):
+            plural, what = self.GROUP_KINDS.get(kind, (kind.capitalize() + "s", ""))
+            body.append(f'<h2 id="{esc(kind)}">{esc(plural)}</h2>'
+                        + (f"<p>{esc(what[0].upper() + what[1:])}.</p>" if what else ""))
+            rows = [[self.link(here, self.group_path(g["id"]), self.group_title(g)),
+                     esc(", ".join(m["name"] for m in g["members"][:3]) + (", …" if len(g["members"]) > 3 else "")),
+                     str(len(g["members"]))]
+                    for g in sorted(kinds[kind], key=lambda g: self.group_title(g).lower())]
+            body.append(table(["Group", "Variables", "Number"], rows))
+        self.page(here, "Groups of related variables", "\n".join(body))
+
     def group_page(self, g):
         here = self.group_path(g["id"])
-        body = [dl([("Kind", esc(g["kind"])), ("Id", f"<code>{esc(g['id'])}</code>"),
-                    ("Origin", esc(origin_text(g["origin"]))
-                     + (f"<br>{esc(g['origin']['note'])}" if g["origin"].get("note") else ""))]
+        plural, what = self.GROUP_KINDS.get(g["kind"], (g["kind"].capitalize() + "s", ""))
+        kind = {"battery": "A battery", "subject": "A subject", "scale": "A scale"}.get(g["kind"], "A group")
+        body = [dl([("Kind", esc(kind + (f": {what}" if what else ""))),
+                    ("How it was formed", self.plain_origin(g["origin"]))]
                    + ([("Releases", esc(", ".join(g["releases"])))] if g.get("releases") else []))]
         if g.get("stem"):
             body.append("<h2>Shared stem</h2>" + text_block(g["stem"]))
         if g.get("parent"):
             body.append(dl([("Part of", self.link(here, self.group_path(g["parent"]), g["parent"]))]))
         rows = []
+        pos = {r: i for i, r in enumerate(self.order)}
         for m in g["members"]:
             hits = [(r, t, rec) for r, t, rec in self.index.entries
                     if rec["name"] == m["name"] and m.get("release") in (None, r)
                     and m.get("table") in (None, t) and (not g.get("releases") or r in g["releases"])]
+            if self.waves_in_file and hits:                 # the latest release's record stands for the variable
+                hits = [max(hits, key=lambda h: pos.get(h[0], -1))]
             for r, t, rec in hits:
-                rows.append([self.link(here, self.var_path(r, t, rec["name"]), rec["name"]),
-                             esc(rec.get("label")), esc(r + (f" / {t}" if t else "")),
-                             esc(availability_line(rec, self.waves[r], self.dim_label("form")))])
+                when = (self.years_text(rec, r, short=True) if self.waves_in_file
+                        else availability_line(rec, self.waves[r], self.dim_label("form")))
+                rows.append([self.link(here, self.var_path(r, t, rec["name"]), rec["name"]), esc(rec.get("label"))]
+                            + ([] if self.waves_in_file else [esc(r + (f" / {t}" if t else ""))]) + [esc(when)])
             if not hits:
-                rows.append([esc(m["name"]), "<em>no record in this repository</em>", "", ""])
-        body.append(f"<h2>Members{' (in order)' if g.get('ordered') else ''}</h2>")
-        body.append(table(["Name", "Label", "Release", self.dim_label("wave") + "s"], rows))
-        self.page(here, g.get("label") or g["id"], "\n".join(body))
+                rows.append([esc(m["name"]), "<em>no record in this repository</em>"]
+                            + ([] if self.waves_in_file else [""]) + [""])
+        body.append(f"<h2>Variables{' (in order)' if g.get('ordered') else ''}</h2>")
+        body.append(table(["Name", "Label"] + ([] if self.waves_in_file else ["Release"])
+                          + [self.plural("wave").capitalize()], rows))
+        self.page(here, self.group_title(g), "\n".join(body), [("groups.html", "Groups")])
 
     # ------------------------------------------------------------ two releases compared (Task 80, page 7)
 
@@ -2194,7 +2480,7 @@ source confirms them, and <span class="corrected">proposed correction</span> whe
         texts = " | ".join(x for x, _ in self.real_items(c))
         if c["renumbered"]:
             return 0
-        if re.search(r"codes? (added|dropped)|missing-value kinds", texts):
+        if re.search(r"codes? (added|dropped)|missing-value kinds|data revised", texts):
             return 1
         if "who was asked" in texts:
             return 2
@@ -2237,7 +2523,7 @@ source confirms them, and <span class="corrected">proposed correction</span> whe
                  "release. The comparison covers labels, codes, question wording and who was asked. A variable "
                  "whose documentation didn’t change isn’t shown to measure the same thing, and decisions about "
                  "recoding or combining releases are yours (see "
-                 f"{self.link(here, 'using.html#combine', 'Combine releases')}).")
+                 f"{self.link(here, 'using.html#combine', self.combine_title())}).")
         body.append(f"<p>{intro}</p>")
         if self.ds.get("scope"):
             body.append(f"<p>{esc(repo)} includes selected variables ({esc(' '.join(self.ds['scope'].split()))}), "
@@ -2284,6 +2570,10 @@ source confirms them, and <span class="corrected">proposed correction</span> whe
                          f"{esc(old)} and {esc(n)} in {esc(new)}.")
         codes = [p for p in pairs if re.search(r"codes? (added|dropped)|missing-value kinds",
                                                " | ".join(x for x, _ in p[3]["items"]))]
+        revised = [p for p in pairs if "data_revised" in (p[2] or {}).get("relations", [])]
+        if revised:
+            check.append(f"<b>Data revised</b> by {esc(pub_short)} {in_some([p[1] for p in revised])}. The table "
+                         f"gives {esc(pub_short)}’s reason for each, from its release notes.")
         if codes:
             check.append(f"<b>Codes added, dropped or reclassified</b> {in_some([p[1] for p in codes])}. A "
                          "variable is counted once per file, however many of its codes changed; reclassified means "
@@ -2350,11 +2640,13 @@ source confirms them, and <span class="corrected">proposed correction</span> whe
                                  else esc(self.short_item(x)) for x, _ in items) or "nothing in the documentation"
                 nothing_said = nothing_said or not items
                 how = self.how_linked(link)
+                why = ((link or {}).get("note") or "") if ((link or {}).get("origin") or {}).get("origin") == "publisher" else ""
                 rows.append([var_link(kb), f"<code>{esc(ka[2])}</code>" if ka[2] != kb[2] else esc(ka[2]),
-                             what, esc(how[0].upper() + how[1:])])
+                             what, esc(how[0].upper() + how[1:])
+                             + (f'<br><span class="origin">{esc(why)}</span>' if why else "")])
             if mine and not legend_done:
                 legend_done = True
-                body.append(self.changes_legend(old, pub_short, repo))
+                body.append(self.changes_legend(old, pub_short, repo, revised=bool(revised)))
             if mine:
                 body.append(f"<p>{len(mine):,} variable{'s' if len(mine) > 1 else ''} in both releases.")
                 if len(shown) < len(mine):
@@ -2377,7 +2669,7 @@ source confirms them, and <span class="corrected">proposed correction</span> whe
                 body.append(f"<p><b>Only in {esc(which)}:</b> " + ", ".join(items) + f"{note}.</p>")
         self.page(here, f"What changed from {old} to {new}", "\n".join(body))
 
-    def changes_legend(self, old, pub_short, repo):
+    def changes_legend(self, old, pub_short, repo, revised=False):
         """How to read the tables on a changes page: the columns, the change names, the order."""
         return (
             "<p><b>How to read the tables:</b></p><ul>"
@@ -2385,7 +2677,9 @@ source confirms them, and <span class="corrected">proposed correction</span> whe
             "spelling differs.</li>"
             "<li><b>What changed:</b> <i>codes renumbered</i>, the same label has a different code; <i>code "
             "added</i> or <i>dropped</i>, a code in only one release; <i>kind of missing value changed</i>, a code "
-            "that became missing or valid, or changed its kind of missing value; <i>new labels for N codes</i>, "
+            "that became missing or valid, or changed its kind of missing value; "
+            + ("<i>data revised</i>, the publisher says it changed values in the data; " if revised else "")
+            + "<i>new labels for N codes</i>, "
             "codes whose labels were reworded; <i>label</i>, the variable’s label; <i>nothing in the "
             "documentation</i>, the labels, codes, and (where given) who was asked and the question are the same "
             "apart from case, spacing and markers like item numbers. That doesn’t mean the two releases measure "
