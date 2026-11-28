@@ -59,13 +59,28 @@ def test_footer_without_notice_gives_the_terms_page(tmp_path):
 def test_about(root):
     build(root)
     text = read(root, "about.html")
-    assert "generated with AI assistance" in text and "has not reviewed or endorsed it" in text
+    assert "built with AI assistance" in text and "has not reviewed or endorsed it" in text
     assert f'<div class="notice-box">{NOTICE}</div>' in text
     assert "Toy Publisher. Toy Survey, 2024." in text and "pdt-toy: documentation and data for the" in text
     assert "Reviewed by" not in text                     # no personal names (Task 80, guideline 10)
     assert vocab.TOOLKIT_URL in text
     assert "the issue tracker of the repository <code>pdt-toy</code>" in text
     assert "<h2>Notes</h2>" not in text
+
+
+def test_about_terms_basis_is_a_dated_judgment(root):
+    import yaml
+    path = root / "dataset.yaml"
+    ds = yaml.safe_load(path.read_text())
+    assert "basis" not in ds["terms"]
+    build(root)
+    assert "<p>A judgment" not in read(root, "about.html")       # no basis, no claimed reason to share
+    ds["terms"]["basis"] = "Public domain, with attribution."
+    ds["terms"]["reviewed_on"] = "2026-01-02"
+    path.write_text(yaml.safe_dump(ds))
+    build(root)
+    text = read(root, "about.html")
+    assert "<p>A judgment, 2026-01-02: Public domain, with attribution. This is pdt-toy" in text
 
 
 def test_about_urls_are_configurable(root):

@@ -79,7 +79,11 @@
           "format": "uri"
         },
         "summary": {
-          "description": "The relevant terms in a few sentences.",
+          "description": "What the terms require of users, in a few sentences.",
+          "type": "string"
+        },
+        "basis": {
+          "description": "Why the data, documentation or records may be shared where they are `ship`: the license, policy or law relied on, with its conditions and how they are met. Shown on the About page as the repo's reading of the terms, dated `reviewed_on`. A terms' silence on redistribution is not a basis.",
           "type": "string"
         },
         "data": {
