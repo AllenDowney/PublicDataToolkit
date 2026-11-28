@@ -309,7 +309,7 @@ def test_variable_page_for_one_release(repo_dir):
     command to get the data, and where each fact came from, without internal origin strings or authors."""
     site.build(repo_dir)
     page = read(repo_dir, "variables/q1.html")
-    assert "how the answers are coded" in page and "The last section says where each fact came from" in page
+    assert "This page documents <code>" in page and "shows where each fact came from" in page
     assert "<h2>Get the data</h2>" in page and ("--vars" in page or "extract(" in page)
     assert "In an extract" in page and "an answer" in page
     assert "<dt>Storage type</dt>" not in page and "<h2>Provenance" not in page
@@ -361,7 +361,7 @@ def test_release_page_for_one_file(tmp_path):
     site.build(root)
     page = read(root, "releases/r1-a.html")
     assert "<title>r1 (Cycle 1): Adults</title>" in page
-    assert "covers selected variables (selected questions), so TP’s file has more" in page
+    assert "includes selected variables, selected questions; TP’s file has many more" in page
     assert "25 rows, one for each value of" in page
     assert 'Weight <code><a href="../variables/a/q2.html">q2</a></code>' in page
     assert '<a href="https://example.org/varest.pdf">https://example.org/varest.pdf</a>.' in page
@@ -402,3 +402,10 @@ def test_changes_page_follows_links_worst_first(tmp_path):
     assert page.index(">MAR</a>") < page.index(">age</a></td>")                  # the largest change first
     assert "<b>codes renumbered (1, 2, 3)</b>" not in page and "<b>codes renumbered (2, 3)</b>" in page
     assert "nothing in the documentation" in page and "Only in r1" in page and "w1" in page
+
+
+def test_correction_marker_says_whether_a_source_confirms_it():
+    from pdt.site import marker
+    assert ">corrected<" in marker(["verified"])
+    assert ">proposed correction<" in marker(["inferred"])
+    assert ">proposed correction<" in marker(["verified", "inferred"])
