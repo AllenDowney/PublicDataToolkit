@@ -44,7 +44,10 @@ def test_pages_exist_and_every_page_links_them(root):
         up = "../" * f.count("/")
         assert f'<a href="{up}about.html">About</a>' in text, f
         assert f'<a href="{up}using.html">Using pdt-' in text, f
-        assert NOTICE in text.split("<footer>")[1], f            # the notice in every footer
+        if f == "index.html":                                     # the home page says it once, in Source and terms
+            assert text.count(NOTICE) == 1 and NOTICE not in text.split("<footer>")[1]
+        else:
+            assert NOTICE in text.split("<footer>")[1], f        # the notice in every other footer
 
 
 def test_footer_without_notice_gives_the_terms_page(tmp_path):
