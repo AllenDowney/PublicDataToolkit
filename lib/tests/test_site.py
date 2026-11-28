@@ -114,9 +114,9 @@ def test_two_releases_links_and_changes(tmp_path):
     assert 'href="../variables/q1.html"' in read(root, "releases/r1.html")              # both releases link to it
     assert 'href="../variables/q1.html"' in read(root, "releases/r2.html")
     changes = read(root, "changes/r1--r2.html")
-    assert "Added (1)" in changes and "q3" in changes
-    assert "Removed (1)" in changes and "q2" in changes
-    assert "Changed (1)" in changes and "Question one<br>→ Question one, revised" in changes
+    assert "<b>Only in r2:</b> " in changes and "q3" in changes                         # by the links, not names
+    assert "<b>Only in r1:</b> " in changes and "q2" in changes
+    assert "<td>label</td><td>A rule</td>" in changes
     assert "changes/r1--r2.html" in read(root, "index.html")
 
 
@@ -371,3 +371,34 @@ def test_release_page_for_one_file(tmp_path):
     assert "--vars q1,q2 --out extract.csv" in page
     assert "None to TP’s documentation of this file." in page
     assert "In releases" not in page                     # one release: nothing to count
+
+
+def test_changes_page_follows_links_worst_first(tmp_path):
+    """Page 7 (planning/site_drafts/nsfg_changes.md): pairs come from the links, so a spelling change is one
+    variable; renumbered codes come first and are named in "Check first"; the weights are paired by design."""
+    design = lambda w: {"weights": [w]}
+    dataset = dict(DATASET, releases=[
+        {"id": "r1", "label": "R1", "status": "superseded", "sources": ["cb"], "design": design("w1")},
+        {"id": "r2", "label": "R2", "status": "current", "sources": ["cb"], "design": design("w2")}])
+    codes1 = [{"code": 1, "label": "Married", "kind": "valid"}, {"code": 3, "label": "Widowed", "kind": "valid"}]
+    codes2 = [{"code": 1, "label": "MARRIED", "kind": "valid"}, {"code": 2, "label": "WIDOWED", "kind": "valid"}]
+    r1 = [dict(VARIABLES[0], name="mar", values=codes1), dict(VARIABLES[1], name="age"),
+          dict(VARIABLES[1], name="w1", label="Weight")]
+    r2 = [dict(VARIABLES[0], release="r2", name="MAR", values=codes2), dict(VARIABLES[1], release="r2", name="age"),
+          dict(VARIABLES[1], release="r2", name="w2", label="Weight")]
+    root = make_repo(tmp_path, dataset=dataset, variables=r1, groups=[], corrections=[])
+    write_jsonl(root / "metadata" / "releases" / "r2" / "variables.jsonl", r2)
+    rule = {"origin": "rule", "rule": "same_name", "rule_version": "0.1", "source": "cb"}
+    write_jsonl(root / "metadata" / "links.jsonl", [
+        {"from": {"release": "r1", "name": "age"}, "to": {"release": "r2", "name": "age"},
+         "relations": ["same_item"], "origin": rule},
+        {"from": {"release": "r1", "name": "mar"}, "to": {"release": "r2", "name": "MAR"},
+         "relations": ["codes_changed"], "origin": rule}])
+    site.build(root)
+    page = read(root, "changes/r1--r2.html")
+    assert "<b>Codes renumbered</b> in" in page and "“WIDOWED” is 3 in r1 and 2 in r2" in page
+    assert "<b>Spelling changed</b> in 1 name" in page and "<code>mar</code> → <code>MAR</code>" in page
+    assert "the weight is <code>w1</code> in r1 and <code>w2</code> in r2" in page
+    assert page.index(">MAR</a>") < page.index(">age</a></td>")                  # the largest change first
+    assert "<b>codes renumbered (1, 2, 3)</b>" not in page and "<b>codes renumbered (2, 3)</b>" in page
+    assert "nothing in the documentation" in page and "Only in r1" in page and "w1" in page

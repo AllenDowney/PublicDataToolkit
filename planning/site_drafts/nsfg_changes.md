@@ -1,6 +1,10 @@
 <!-- Draft of a pdt-nsfg changes page (Task 80, page 7): the brief, the current page's problems, then the draft for
 2017-2019 → 2022-2023. Every fact below is from pdt-nsfg's records, links and dataset.yaml as of 2026-11-28, through
-the generator's own comparison (Site.compare_records, page 5). -->
+the generator's own comparison (Site.compare_records, page 5).
+Built into lib/pdt/site.py changes_page() on 2026-11-28. Differences from this draft: "Check first" gives its renumbering
+example from an answer code, not a missing-value code; each check names up to three variables, with their files; spelling
+examples are the first three; the "In 2017-2019" column shows every earlier name; when more than 100 variables have
+nothing changed, only the changed ones are listed (GSS: 18 of 6,942); the home page's sentence on these pages follows. -->
 
 # Brief: the changes between two releases
 

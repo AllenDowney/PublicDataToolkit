@@ -337,9 +337,9 @@ metadata, not by the publisher. Corrected values are marked <span class="correct
 
         if multi:
             changed = self.changed_pairs()
-            body.append('<h2 id="changes">Changes between releases</h2><p>Each page lists the variables added, '
-                        "removed or changed between two releases, and describes changes to their labels, questions, "
-                        "response codes or who was eligible to be asked.</p><p>"
+            body.append('<h2 id="changes">Changes between releases</h2><p>Each page compares two releases: '
+                        "what changed in each variable they share, worst first (renumbered codes, codes added or "
+                        "dropped, who was asked, question wording, names), and the variables in only one of them.</p><p>"
                         + " · ".join(self.link(here, f"changes/{a}--{b}.html", f"{a} → {b}") for a, b in changed)
                         + "</p>")
             same = [(a, b) for a, b in zip(releases, releases[1:]) if (a, b) not in changed]
@@ -1666,7 +1666,7 @@ metadata, not by the publisher. Corrected values are marked <span class="correct
         def codes_text(cs):
             return ", ".join(str(c) for c in cs)
         if renumbered:
-            items.append((f"codes renumbered ({codes_text(sorted({c for _, o, n in renumbered for c in (o, n)}, key=str))})", True))
+            items.append((f"codes renumbered ({codes_text(sorted({c for _, o, n in renumbered for c in (o, n)}, key=lambda c: natural_code(str(c))))})", True))
         if added:
             items.append((f"codes added ({codes_text(added)})", True))
         if dropped:
@@ -2061,40 +2061,225 @@ metadata, not by the publisher. Corrected values are marked <span class="correct
         body.append(table(["Name", "Label", "Release", self.dim_label("wave") + "s"], rows))
         self.page(here, g.get("label") or g["id"], "\n".join(body))
 
+    # ------------------------------------------------------------ two releases compared (Task 80, page 7)
+
+    CHANGE_RANK = ("renumbered", "codes", "universe", "wording", "renamed", "other", "nothing")
+
+    def pair_changes(self, old, new):
+        """Each variable in both releases, by the links between them: [(old key, new key, link, comparison,
+        rank)], and the records of each release that no link joins to the other."""
+        A = {k: rec for k, rec in self.records.items() if k[0] == old}
+        B = {k: rec for k, rec in self.records.items() if k[0] == new}
+        pairs, seen = [], set()
+        for link in self.repo.links:
+            f, to = link["from"], link["to"]
+            ka = (f.get("release"), f.get("table"), f["name"])
+            kb = (to.get("release"), to.get("table"), to["name"])
+            if ka[0] == new and kb[0] == old:
+                ka, kb = kb, ka
+            if ka not in A or kb not in B or (ka, kb) in seen:
+                continue
+            seen.add((ka, kb))
+            c = self.compare_records(A[ka], B[kb], link)
+            pairs.append((ka, kb, link, c, self.change_rank(A[ka], B[kb], c)))
+        linked_a = {p[0] for p in pairs}
+        linked_b = {p[1] for p in pairs}
+        return pairs, [k for k in A if k not in linked_a], [k for k in B if k not in linked_b]
+
+    @staticmethod
+    def real_items(c):
+        return [(x, imp) for x, imp in c["items"] if not x.endswith("first documented")
+                and not x.endswith("not documented")]
+
+    def change_rank(self, a, b, c):
+        texts = " | ".join(x for x, _ in self.real_items(c))
+        if c["renumbered"]:
+            return 0
+        if re.search(r"codes? (added|dropped)|missing-value kinds", texts):
+            return 1
+        if "who was asked" in texts:
+            return 2
+        if "question wording" in texts:
+            return 3
+        if a["name"].upper() != b["name"].upper():
+            return 4
+        return 5 if texts else 6
+
+    @staticmethod
+    def short_item(text):
+        """"code labels (15, 16, ..., 48)" -> "34 code labels"; long lists of codes counted, short ones kept."""
+        m = re.fullmatch(r"(codes renumbered|codes added|codes dropped|missing-value kinds|code labels) \((.*)\)", text)
+        if not m:
+            return text
+        what, codes = m.group(1), m.group(2).split(", ")
+        if what == "code labels":
+            return f"{len(codes)} code label{'s' if len(codes) > 1 else ''}"
+        if len(codes) == 1 and what in ("codes added", "codes dropped"):
+            what = what.replace("codes", "code")
+        return f"{what} ({', '.join(codes)})" if len(codes) <= 6 else f"{what} ({len(codes)} codes)"
+
     def changes_page(self, old, new):
+        """What changed between two adjacent releases, by the links between them, worst first
+        (planning/site_drafts/nsfg_changes.md). The documentation's differences only (guideline 3)."""
         here = f"changes/{old}--{new}.html"
-        def records(rel):
-            return {(t, rec["name"]): rec for r, t, rec in self.index.entries if r == rel}
-        a, b = records(old), records(new)
-        added, removed, changed = self.changes(old, new)
-        def name(rel, k):
-            t, n = k
-            return self.link(here, self.var_path(rel, t, n), (f"{t}." if t else "") + n)
-        body = [f"<p>Variables in {esc(new)} compared with {esc(old)}, by name"
-                " (and table). Links between releases are on each variable's page.</p>"]
-        body.append(f"<h2>Added ({len(added)})</h2><ul>" + "".join(f"<li>{name(new, k)}</li>" for k in added) + "</ul>")
-        body.append(f"<h2>Removed ({len(removed)})</h2><ul>" + "".join(f"<li>{name(old, k)}</li>" for k in removed) + "</ul>")
-        def show(rec, f):
-            v = rec.get(f)
-            if f == "questions":
-                v = " / ".join(q.get("text", "") for q in v or [])
-            elif f == "values":
-                v = "; ".join(f"{c.get('code')} {c.get('label')}" for c in v or [])
-            text = " ".join(str(v if v is not None else "—").split())
-            return esc(text if len(text) <= 160 else text[:157] + "...")
-        rows = []
-        for k, fields in changed:
-            for i, f in enumerate(fields):
-                first = name(new, k) if i == 0 else ""
-                if f == "values":
-                    diff = code_diff(a[k].get("values") or [], b[k].get("values") or [])
-                    rows.append([first, "codes", '<ul class="diff">' + "".join(
-                        f"<li>{d}</li>" for d in diff) + "</ul>"])
-                else:
-                    rows.append([first, esc(f), f"{show(a[k], f)}<br>→ {show(b[k], f)}"])
-        body.append(f"<h2>Changed ({len(changed)})</h2>" + table(
-            ["Variable", "Field", f"{esc(old)} → {esc(new)}"], rows))
-        self.page(here, f"Changes from {old} to {new}", "\n".join(body))
+        pub = self.ds.get("publisher") or {}
+        pub_short = pub.get("short_name") or pub.get("name") or "the publisher"
+        repo = self.repo_name()
+        pairs, only_old, only_new = self.pair_changes(old, new)
+        rels = {r["id"]: r for r in self.ds.get("releases", [])}
+        body = []
+
+        intro = (f"The variables {esc(repo)} has in both releases, what changed in {esc(pub_short)}’s documentation "
+                 "of each, and the variables in only one of them. It compares documentation: labels, codes, "
+                 "question wording and who was asked. Identical documentation isn’t proof that two releases "
+                 "measure the same thing, and recoding them to one set of codes is yours to do (see "
+                 f"{self.link(here, 'using.html#combine', 'Combine releases')}).")
+        if self.ds.get("scope"):
+            intro += (f" {esc(repo)} covers selected variables ({esc(' '.join(self.ds['scope'].split()))}), so "
+                      f"“only in one release” means only in {esc(repo)}.")
+        body.append(f"<p>{intro}</p>")
+        srcs = {s.get("id"): s for s in self.repo.sources.get("sources", [])}
+        notes = [s for s in (rels.get(new) or {}).get("sources") or [] if srcs.get(s, {}).get("kind") == "release_notes"]
+        if notes:
+            body.append(f"<p>{esc(pub_short)}’s own account: " + "; ".join(self.source_ref(s) for s in notes) + ".</p>")
+
+        def var_link(k, text=None):
+            return self.link(here, self.var_path(*k), text or k[2])
+
+        def grouped(keys):
+            """One link per name, with the tables it's in: "HIEDUC (female, male)"."""
+            by = {}
+            for k in keys:
+                by.setdefault(k[2].upper(), []).append(k)
+            out = []
+            for ks in by.values():
+                tabs = [k[1] for k in ks if k[1]]
+                out.append(var_link(ks[0]) + (f" ({esc(', '.join(tabs))})" if len(tabs) > 1 or (
+                    tabs and len({k[1] for k in self.records if k[0] == new}) > 1) else ""))
+            return out
+
+        def in_some(keys, n=3):
+            """"in 17 variables, such as A, B, C, and others", or "in 2 variables: A, B"."""
+            g = grouped(keys)
+            head = f"in {len(keys)} variable{'s' if len(keys) > 1 else ''}"
+            if len(g) <= n:
+                return f"{head}: {', '.join(g)}"
+            return f"{head}, such as {', '.join(g[:n])}, and others"
+
+        # Check first
+        check = []
+        ren = [p for p in pairs if p[4] == 0]
+        if ren:
+            def answer_first(p):
+                vb = {v["code"]: v for v in self.records[p[1]].get("values") or []}
+                return [(vb.get(n, {}).get("kind") != "valid", label, o, n) for label, o, n in p[3]["renumbered"]]
+            _, label, o, n = min(x for p in ren for x in answer_first(p))
+            check.append("<b>Codes renumbered</b> in " + ", ".join(grouped([p[1] for p in ren]))
+                         + f": the same labels have different codes, for example “{esc(label)}” is {esc(o)} in "
+                         f"{esc(old)} and {esc(n)} in {esc(new)}.")
+        codes = [p for p in pairs if re.search(r"codes? (added|dropped)|missing-value kinds",
+                                               " | ".join(x for x, _ in p[3]["items"]))]
+        if codes:
+            check.append(f"<b>Codes added or dropped</b> {in_some([p[1] for p in codes])}.")
+        who = [p for p in pairs if any("who was asked" in x for x, _ in self.real_items(p[3]))]
+        if who:
+            text = f"<b>Who was asked changed</b> {in_some([p[1] for p in who])}."
+            judged = [p for p in who if "universe_changed" in p[3]["judged"]]
+            if judged:
+                hows = sorted({self.how_linked(p[2]) for p in judged})
+                text += (f" For {', '.join(grouped([p[1] for p in judged]))}, {esc(pub_short)}’s universe text "
+                         f"doesn’t show the change: it is {esc('; '.join(hows))}, and each variable’s page gives "
+                         "the reason.")
+            check.append(text)
+        wording = [p for p in pairs if any(x == "question wording" for x, _ in p[3]["items"])]
+        if wording:
+            check.append(f"<b>Question wording changed</b> {in_some([p[1] for p in wording])}.")
+        renamed = [p for p in pairs if p[0][2].upper() != p[1][2].upper()]
+        if renamed:
+            check.append("<b>Renamed:</b> " + ", ".join(
+                f"<code>{esc(p[0][2])}</code> → {var_link(p[1])}" for p in renamed[:10])
+                + (f", and {len(renamed) - 10} more (in the tables below)" if len(renamed) > 10 else "") + ".")
+        spelled = [p for p in pairs if p[0][2] != p[1][2] and p[0][2].upper() == p[1][2].upper()]
+        if spelled:
+            ex = list(dict.fromkeys(f"<code>{esc(p[0][2])}</code> → <code>{esc(p[1][2])}</code>" for p in spelled))
+            check.append(f"<b>Spelling changed</b> in {len(spelled)} name{'s' if len(spelled) > 1 else ''}, only in "
+                         f"upper or lower case: {', '.join(ex[:3])}" + (", and others (in the tables below)"
+                                                                        if len(ex) > 3 else "")
+                         + ". An extract matches names regardless of case, but its columns keep each release’s "
+                         "spelling.")
+        design = self.design_pairs(old, new)
+        if design:
+            check.append("<b>Weight and design:</b> " + "; ".join(
+                f"the {word} {'is' if word == 'weight' else 'are'} <code>{esc(a)}</code> in {esc(old)} and "
+                f"<code>{esc(b)}</code> in {esc(new)}" for word, a, b in design) + f". {esc(repo)} doesn’t connect them, so they appear below as in one "
+                "release only.")
+        if check:
+            body.append('<h2 id="check">Check first</h2><ul>' + "".join(f"<li>{x}</li>" for x in check) + "</ul>")
+        design_names = {x for _, a, b in design for x in (a, b)}
+
+        # One table per file
+        tabs = list(dict.fromkeys([k[1] for k in self.records if k[0] in (old, new)]))
+        labels = {tt["id"]: tt.get("label") for r in (rels.get(old), rels.get(new)) if r
+                  for tt in r.get("tables") or []}
+        nothing_said = False
+        listed = list(dict.fromkeys(tt["id"] for r in (rels.get(new), rels.get(old)) if r for tt in r.get("tables") or []))
+        for tab in sorted(tabs, key=lambda x: (x is None, listed.index(x) if x in listed else len(listed), str(x))):
+            mine = sorted([p for p in pairs if p[1][1] == tab], key=lambda p: (p[4], p[1][2].upper()))
+            if tab is not None and len(tabs) > 1:
+                body.append(f'<h2 id="{esc(tab)}">{esc(labels.get(tab) or tab)}</h2>')
+            elif tab is None:
+                body.append('<h2 id="variables">Variables</h2>')
+            unchanged = [p for p in mine if p[4] == 6]
+            shown = [p for p in mine if p[4] != 6] if len(unchanged) > 100 else mine
+            rows = []
+            for ka, kb, link, c, rank in shown:
+                items = self.real_items(c)
+                what = "; ".join(f"<b>{esc(self.short_item(x))}</b>" if x.startswith("codes renumbered")
+                                 else esc(self.short_item(x)) for x, _ in items) or "nothing in the documentation"
+                nothing_said = nothing_said or not items
+                how = self.how_linked(link)
+                rows.append([var_link(kb), f"<code>{esc(ka[2])}</code>" if ka[2] != kb[2] else esc(ka[2]),
+                             what, esc(how[0].upper() + how[1:])])
+            if mine:
+                body.append(f"<p>{len(mine):,} variable{'s' if len(mine) > 1 else ''} in both releases, the largest "
+                            "change first.")
+                if len(shown) < len(mine):
+                    body[-1] += (f" The {len(unchanged):,} with nothing changed in the documentation aren’t listed; "
+                                 "each variable’s page has its history.")
+                body[-1] += "</p>"
+                body.append(table(["Variable", f"In {esc(old)}", "What changed", "How connected"], rows))
+            for which, keys, other in ((old, [k for k in only_old if k[1] == tab], new),
+                                       (new, [k for k in only_new if k[1] == tab], old)):
+                if not keys:
+                    continue
+                names = {k[2].upper() for k in (only_new if which == old else only_old) if k[1] == tab}
+                items = []
+                for k in sorted(keys, key=lambda k: (k[2] in design_names, k[2].upper())):
+                    text = var_link(k)
+                    if k[2].upper() in names:
+                        text += f" (the same name in {esc(other)}, not connected)"
+                    items.append(text)
+                note = " (see Weight and design above)" if any(k[2] in design_names for k in keys) else ""
+                body.append(f"<p><b>Only in {esc(which)}:</b> " + ", ".join(items) + f"{note}.</p>")
+        if nothing_said:
+            body.append('<p class="origin">“Nothing in the documentation” means the labels, codes, and (where '
+                        "given) who was asked and the question are the same apart from case, spacing and markers "
+                        "like item numbers; it doesn’t mean the two releases measure the same thing.</p>")
+        self.page(here, f"What changed from {old} to {new}", "\n".join(body))
+
+    def design_pairs(self, old, new):
+        """[(word, old name, new name)] for the weight, strata and clusters, where the names differ."""
+        def design(rel):
+            r = next((r for r in self.ds.get("releases", []) if r["id"] == rel), {})
+            d = r.get("design") or next((tt.get("design") for tt in r.get("tables") or [] if tt.get("design")), {})
+            return {k: ([v] if isinstance(v, str) else v) for k, v in (d or {}).items() if k != "note"}
+        a, b = design(old), design(new)
+        out = []
+        for field, word in (("weights", "weight"), ("strata", "variance strata"), ("psu", "clusters")):
+            x, y = (a.get(field) or [None])[0], (b.get(field) or [None])[0]
+            if x and y and x != y:
+                out.append((word, x, y))
+        return out
 
     def search_index(self):
         """One row per variable page: its latest name, label, releases and question text."""
