@@ -906,55 +906,266 @@ metadata, not by the publisher. Corrected values are marked <span class="correct
                "page.</p>" if (self.root / "AGENT_NOTES.md").exists() else ""))
         self.page(here, f"Using {name}", "\n".join(body))
 
+    # ------------------------------------------------------------ a release (Task 80, page 6)
+
+    SOURCE_KINDS = {"data": "Data", "codebook": "Codebook", "questionnaire": "Questionnaire",
+                    "release_notes": "Release notes", "user_guide": "User guide"}
+
+    def lineage_of(self, member):
+        if not hasattr(self, "_lineage_of"):
+            self._lineage_of = {m: l for l in self.lineages for m in l.members}
+        return self._lineage_of.get(member)
+
+    def in_releases_text(self, key):
+        """"1982 to 2022-2023 (10), also named AGEBABY1; the same name in 1995, not connected"."""
+        from .chains import span
+        lineage = self.lineage_of(key)
+        if lineage is None:
+            return ""
+        rels = [r for r in self.order if r in {m[0] for m in lineage.members}]
+        text = "only this one" if len(rels) == 1 else f"{rels[0]} to {rels[-1]} ({len(rels)})"
+        names = list(dict.fromkeys(m[2] for m in lineage.members if m[2].upper() != key[2].upper()))
+        if names:
+            text += ", also named " + ", ".join(names)
+        self.by_name()
+        others = [o for o in self._by_name.get((key[1], key[2].upper()), []) if o is not lineage]
+        if others:
+            text += "; the same name in " + span({m[0] for o in others for m in o.members}, self.order) \
+                + ", not connected"
+        return esc(text)
+
+    def rows_of(self, recs, key):
+        """The number of rows: the key variable's single count, when the documentation gives one."""
+        return next((self.single_n(rec) for rec in recs if rec["name"] in (key or [])), None)
+
     def release_page(self, r, tab, recs):
-        here = self.release_path(r["id"], tab)
-        title = f"{r['id']}" + (f" / {tab}" if tab else "")
-        body = [f"<p>{esc(r.get('label'))}</p>"]
+        """What the repository has for one file of a release, the publisher's files it comes from, and how
+        the converted file compares with the publisher's (planning/site_drafts/nsfg_release.md)."""
+        rel = r["id"]
+        here = self.release_path(rel, tab)
+        pub = self.ds.get("publisher") or {}
+        pub_short = pub.get("short_name") or pub.get("name") or "the publisher"
+        repo = self.repo_name()
+        tables = r.get("tables") or []
+        t = next((t for t in tables if t["id"] == tab), {}) if tab else {}
+        tlabel = t.get("label") or tab
+        title = rel + (f" ({r['short_label']})" if r.get("short_label") else "") + (f": {tlabel}" if tab else "")
+        body = []
+        if r.get("label"):
+            body.append(f'<p class="label">{esc(r["label"])}</p>')
+        what = f"the {file_text(lower_first(tlabel))} of release {rel}" if tab else f"release {rel}"
+        intro = (f"The variables {esc(repo)} has for {esc(what)}, the {esc(pub_short)} files they come from, and "
+                 f"how {esc(repo)}’s converted file compares with {esc(pub_short)}’s.")
+        if self.ds.get("scope"):
+            intro += (f" {esc(repo)} covers selected variables ({esc(' '.join(self.ds['scope'].split()))}), so "
+                      f"{esc(pub_short)}’s file has more than are listed here.")
+        body.append(f"<p>{intro}</p>")
+        if t.get("description"):
+            body.append(f"<p>{esc(' '.join(t['description'].split()))}</p>")
+
+        # The facts at a glance
+        facts = []
         if tab:
-            t = next(t for t in r["tables"] if t["id"] == tab)
-            facts = [("Table", esc(t.get("label", tab)))]
+            others = [self.link(here, self.release_path(rel, o["id"]), lower_first(o.get("label") or o["id"]))
+                      for o in tables if o["id"] != tab and o["id"] in self.repo.tables.get(rel, {})]
+            text = (f"{esc(rel)}, one of {len(others) + 1} files: {esc(lower_first(tlabel))} (this page), "
+                    + ", ".join(others)) if others else f"{esc(rel)}, one file: {esc(lower_first(tlabel))}"
+            facts.append(("Release", text))
+        n = self.rows_of(recs, t.get("key"))
+        if t.get("key") or n:
+            text = f"{n:,} rows" if n else "One row"
             if t.get("key"):
-                facts.append(("Key", ", ".join(self.column(here, r["id"], tab, k) for k in t["key"])))
-            refs = [self.reference(here, r["id"], tab, ref) for ref in t.get("references") or []]
-            if refs:
-                facts.append(("Refers to", "<br>".join(refs)))
-            back = [(other, ref) for other in r["tables"] for ref in other.get("references") or []
-                    if ref.get("table") == tab and not ref.get("dataset")]
-            if back:
-                facts.append(("Referred to by", "<br>".join(
-                    self.reference(here, r["id"], other["id"], ref, source=True) for other, ref in back)))
-            body.append(dl(facts))
-            if t.get("description"):
-                body.append(f"<p>{esc(' '.join(t['description'].split()))}</p>")
-        if r.get("sources"):
-            body.append(dl([("Sources", ", ".join(f"<code>{esc(s)}</code>" for s in r["sources"]))]))
-        if r.get("revisions"):
-            body.append("<h2>Revisions</h2><p>The publisher reissued this release's files without "
-                        "a new release.</p>" + table(
-                            ["Date", "What changed", "Source"],
-                            [[esc(v["date"]), esc(" ".join(v["description"].split())),
-                              f"<code>{esc(v['source'])}</code>" if v.get("source") else ""]
-                             for v in r["revisions"]]))
+                text += (", one for each " if n else " for each ") + ("combination of " if len(t["key"]) > 1 else "value of ") + ", ".join(
+                    self.column(here, rel, tab, k) for k in t["key"])
+            facts.append(("Rows", text))
+        links = []
+        for ref in t.get("references") or []:
+            cols = ", ".join(self.column(here, rel, tab, c) for c in ref.get("columns", []))
+            target = ref.get("table", "?")
+            if ref.get("dataset"):
+                other = esc(f"{ref['dataset']}: {target}")
+            else:
+                o = next((o for o in tables if o["id"] == target), {})
+                other = self.link(here, self.release_path(rel, target), file_text(lower_first(o.get("label") or target)))
+            links.append(f"Each row belongs to the row of the {other} with the same {cols}"
+                         + self.when_clause(here, rel, tab, ref) + ".")
+        for o in tables:
+            for ref in o.get("references") or []:
+                if ref.get("table") == tab and not ref.get("dataset") and tab:
+                    cols = ", ".join(self.column(here, rel, o["id"], c) for c in ref.get("columns", []))
+                    other = self.link(here, self.release_path(rel, o["id"]),
+                                      file_text(lower_first(o.get("label") or o["id"])))
+                    links.append(f"Each row of the {other} belongs to the row here with the same {cols}"
+                                 + self.when_clause(here, rel, o["id"], ref) + ".")
+        if links:
+            facts.append(("Connects to", " ".join(links)))
+        design = {k: ([v] if isinstance(v, str) else v) for k, v in (t.get("design") or r.get("design") or {}).items()}
+        if design:
+            parts = []
+            for field, word in (("weights", "Weight"), ("strata", "variance strata"), ("psu", "clusters")):
+                names = design.get(field) or []
+                if names:
+                    word = (word + "s") if field == "weights" and len(names) > 1 else word
+                    parts.append(f"{word} " + ", ".join(self.column(here, rel, tab, x) for x in names))
+            text = "; ".join(parts)
+            text = (text[0].upper() + text[1:] + ".") if text else ""
+            if design.get("note"):
+                text += " " + autolink(" ".join(design["note"][0].split()))
+            facts.append(("Weight and design", text))
+        releases = release_order(self.ds)
+        i = releases.index(rel) if rel in releases else -1
+        if i >= 0 and len(releases) > 1:
+            pairs = set(self.changed_pairs())
+            parts = []
+            if i > 0:
+                a = releases[i - 1]
+                parts.append(self.link(here, f"changes/{a}--{rel}.html", f"What changed from {a}")
+                             if (a, rel) in pairs else f"Nothing changed from {esc(a)}")
+            if i < len(releases) - 1:
+                b = releases[i + 1]
+                parts.append(self.link(here, f"changes/{rel}--{b}.html", f"{'W' if i == 0 else 'w'}hat changed in {b}")
+                             if (rel, b) in pairs else f"{'N' if i == 0 else 'n'}othing changed in {esc(b)}")
+            text = "; ".join(parts) + "."
+            if i == 0:
+                text += f" {esc(rel)} is the earliest release in {esc(repo)}."
+            if i == len(releases) - 1:
+                text += f" {esc(rel)} is the latest release in {esc(repo)}."
+            facts.append(("Changes", text))
+        corrected = [(rec, self.index.corrected[(rel, tab, rec["name"])]) for rec in recs
+                     if (rel, tab, rec["name"]) in self.index.corrected]
+        if corrected:
+            text = (f"{len(corrected)} variable{'s have' if len(corrected) > 1 else ' has'} corrections to "
+                    f"{esc(pub_short)}’s documentation, marked <span class=\"corrected\">corrected</span> below.")
+            unsure = [rec for rec, cs in corrected if any(c.get("confidence") != "verified" for c in cs)]
+            if unsure:
+                who = ("It is" if len(corrected) == 1 else "All of them are" if len(unsure) == len(corrected)
+                       else "One of them is" if len(unsure) == 1 else f"{len(unsure)} of them are")
+                text += (f" {who} "
+                         f"{esc(repo)}’s reading, not confirmed by a source; an extract lists them when it uses them.")
+            facts.append(("Corrections", text))
+        else:
+            facts.append(("Corrections", f"None to {esc(pub_short)}’s documentation of this file."))
+        body.append(dl(facts))
+
+        # The variables
         rows = []
         located = any(rec.get("data_location") for rec in recs)
+        counts = {rec["name"]: n for rec in recs if (n := self.single_n(rec)) is not None}
         for rec in recs:
-            key = (r["id"], tab, rec["name"])
+            key = (rel, tab, rec["name"])
             name = self.link(here, self.var_path(*key), rec["name"])
             if key in self.index.corrected:
                 name += ' <span class="corrected">corrected</span>'
-            row = [name, esc(rec.get("label")), esc(availability_line(rec, self.waves[r["id"]], self.dim_label("form"))),
-                   esc(self.signature.get(key, {}).get("scale_signature", {}).get("value", ""))]
+            row = [name, esc(rec.get("label"))]
             if located:
-                loc = rec.get("data_location") or {}
-                row.insert(2, columns_text(loc))
+                row.append(columns_text(rec.get("data_location") or {}))
+            if counts:
+                row.append(f"{counts[rec['name']]:,}" if rec["name"] in counts else "")
+            if len(self.order) > 1:
+                row.append(self.in_releases_text(key))
             rows.append(row)
-        heads = ["Name", "Label", self.dim_label("wave") + "s", "Scale"]
-        if located:
-            heads.insert(2, "Columns")
-            body.append("<p>Columns are where each variable sits in the fixed-width data file, counting from 1, "
-                        "as the publisher’s layout gives them.</p>")
+        heads = ["Name", "Label"] + (["Columns"] if located else []) + (["Answers"] if counts else []) \
+            + (["In releases"] if len(self.order) > 1 else [])
+        body.append(f'<h2 id="variables">Variables</h2><p>{len(recs):,} variables, in the order of the records.</p>')
         body.append(table(heads, rows))
+        notes = []
+        if located:
+            notes.append(f"Columns are where each variable sits in {esc(pub_short)}’s fixed-width data file, "
+                         "counting from 1, as the publisher’s layout gives them.")
+        if counts:
+            notes.append(f"Answers are {esc(pub_short)}’s counts of valid answers, from its documentation"
+                         + (f"; the rest of the {n:,} rows have a missing-value code." if n else "."))
+        if len(self.order) > 1:
+            notes.append(f"“In releases” counts the releases in {esc(repo)}"
+                         + (f", so “only this one” can mean {esc(pub_short)} has the variable, or one like it, "
+                            "in releases this repository doesn’t cover it in." if self.ds.get("scope") else "."))
+        if notes:
+            body.append(f"<p>{' '.join(notes)}</p>")
+
+        # The publisher's files
+        srcs = {s.get("id"): s for s in self.repo.sources.get("sources", [])}
+        sids = list(t.get("sources") or r.get("sources") or [])
+        sids += [s for s in r.get("sources") or [] if s not in sids
+                 and srcs.get(s, {}).get("kind") in ("release_notes", "user_guide")]   # the release's, not a table's
+        order = list(self.SOURCE_KINDS)
+        data_notes = []
+        found = sorted([srcs[s] for s in sids if s in srcs],
+                       key=lambda s: order.index(s.get("kind")) if s.get("kind") in order else len(order))
+        if found:
+            data_rows, srows = False, []
+            for s in found:
+                kind = self.SOURCE_KINDS.get(s.get("kind"), (s.get("kind") or "").replace("_", " ").capitalize())
+                exact = s.get("kind") == "data" and not s.get("convert")
+                size = f"{s['bytes']:,} bytes" if exact and isinstance(s.get("bytes"), int) else ""
+                digest = f"<code>{esc(s['sha256'][:8])}…{esc(s['sha256'][-7:])}</code>" if exact and s.get("sha256") else ""
+                data_rows = data_rows or bool(size or digest)
+                srows.append([esc(kind), self.source_ref(s["id"]), size, digest, esc(s.get("fetched_on") or "")])
+                if s.get("kind") == "data" and s.get("note"):
+                    data_notes.append(f"{self.source_ref(s['id'])}: {esc(' '.join(s['note'].split()))}")
+            heads = ["File", f"From {pub_short}", "Size", "SHA-256", "Fetched"]
+            if not data_rows:
+                heads, srows = [heads[0], heads[1], heads[4]], [[a, b, e] for a, b, c, d, e in srows]
+            body.append(f'<h2 id="sources">{esc(pub_short)}’s files</h2>' + table(heads, srows))
+            body.extend(f"<p>{x}</p>" for x in data_notes)
+            if data_rows:
+                body.append("<p>If your copy of the data file has the same size and SHA-256 (<code>sha256sum</code> "
+                            "on Linux, <code>shasum -a 256</code> on macOS; the full value is in "
+                            f"<code>sources.yaml</code>), it’s the file {esc(repo)} was built from. "
+                            "<code>make download</code> checks each file it fetches against this checksum and "
+                            f"says so if {esc(pub_short)}’s file has changed.</p>")
+
+        # The converted file
+        if (self.root / "scripts" / "build_data.py").exists() or (self.root / "scripts" / "extract.py").exists():
+            path = f"data/processed/{self.ds.get('id')}-{rel}" + (f"-{tab}" if tab else "") + ".parquet"
+            coded = next((rec["name"] for rec in recs
+                          if any(v.get("kind") not in (None, "valid") for v in rec.get("values") or [])), None)
+            items = [
+                "<b>The same rows,</b> in the same order"
+                + (" (see the note on the data file above)" if data_notes else "") + ".",
+                f"<b>Only the {len(recs)} variables above,</b> under {esc(pub_short)}’s names.",
+                f"<b>The same values.</b> Each value is checked against {esc(pub_short)}’s file, cell by cell, "
+                "when the file is written."]
+            if coded:
+                items.append("<b>Missing-value codes in their own column.</b> Where a variable has missing-value "
+                             f"codes, the codes are in a column beside it (<code>{esc(coded)}__code</code>) and the "
+                             "variable’s column is empty there, so a code is never read as an answer.")
+            text = (f'<h2 id="converted">{esc(repo)}’s file and {esc(pub_short)}’s</h2><p><code>make data</code> '
+                    f"writes <code>{esc(path)}</code> from {esc(pub_short)}’s data file (see "
+                    f"{self.link(here, 'using.html#data', f'Using {repo}')}). Compared with "
+                    f"{esc(pub_short)}’s file:</p><ul>" + "".join(f"<li>{x}</li>" for x in items) + "</ul>")
+            idv, weights = self.file_examples(rel, tab)
+            skip = {idv, *weights, *(design.get("strata") or []), *(design.get("psu") or [])}
+            example = next((rec["name"] for rec in recs if rec["name"] not in skip
+                            and rec.get("measure") in ("categorical", "ordinal")), None) \
+                or next((rec["name"] for rec in recs if rec["name"] not in skip), None)
+            names = list(dict.fromkeys(x for x in [idv, example, weights[0] if weights else None] if x))
+            if (self.root / "scripts" / "extract.py").exists() and names:
+                code = (f"python scripts/extract.py --release {rel}" + (f" --table {tab}" if tab else "")
+                        + f" \\\n    --vars {','.join(names)} --out extract.csv")
+                text += f"<p>To get some of these variables as a CSV file:</p><pre>{esc(code)}</pre>"
+            body.append(text)
+
+        if r.get("revisions"):
+            body.append(f"<h2>Revisions</h2><p>{esc(pub_short)} reissued this release’s files without "
+                        "a new release.</p>" + table(
+                            ["Date", "What changed", "Source"],
+                            [[esc(v["date"]), esc(" ".join(v["description"].split())),
+                              self.source_ref(v["source"]) if v.get("source") else ""]
+                             for v in r["revisions"]]))
         self.page(here, title, "\n".join(body), crumbs=[])
+
+    def single_n(self, rec):
+        av = rec.get("availability") or []
+        if len(av) == 1 and isinstance(av[0].get("n"), int) and not any(d in av[0] for d in AVAIL_DIMS):
+            return av[0]["n"]
+        return None
+
+    def when_clause(self, here, rel, tab, ref):
+        if not ref.get("when"):
+            return ""
+        when = ref["when"]
+        col = self.column(here, rel, tab, when.get("column", ""))
+        return f", when {col}{esc(when_text(when)[len(str(when.get('column', ''))):])}"
 
     def column(self, here, rel, tab, name):
         """A column name, linked to its variable page when the repo has a record for it."""
@@ -2018,6 +2229,25 @@ def md_blocks(text):
         out.append(f"<pre>{esc(chr(10).join(fence))}</pre>")
     flush()
     return "\n".join(out)
+
+def lower_first(text):
+    """"Female respondents" -> "female respondents"; "NHIS Person" stays."""
+    text = str(text or "")
+    words = text.split()
+    common = len(words) < 2 or not words[1][:1].isupper()
+    return text[0].lower() + text[1:] if common and len(text) > 1 and text[0].isupper() and text[1].islower() else text
+
+
+def file_text(label):
+    """"the female respondents file", or "the vehicles in transport (VEHICLE data file)" when the label
+    already says file."""
+    return label if "file" in label.lower() else f"{label} file"
+
+
+def autolink(text):
+    """Escaped text with bare http(s) URLs as links."""
+    return re.sub(r"(https?://[^\s)]+?)([.,;]?(?:\s|$))", r'<a href="\1">\1</a>\2', esc(text))
+
 
 def mark(applied, field):
     return ' <span class="corrected">corrected</span>' if field in applied else ""

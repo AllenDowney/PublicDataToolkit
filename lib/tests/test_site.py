@@ -5,7 +5,7 @@ import json
 import pytest
 
 from pdt import site
-from test_check import DATASET, GROUPS, VARIABLES, make_repo, write_jsonl
+from test_check import DATASET, GROUPS, SOURCES, VARIABLES, make_repo, write_jsonl
 
 PUBLISHER = {"origin": "publisher", "source": "cb"}
 
@@ -145,9 +145,12 @@ def test_references_with_conditions(tmp_path):
     write_jsonl(root / "metadata" / "releases" / "r1" / "per" / "variables.jsonl", VARIABLES)
     site.build(root)
     per = read(root, "releases/r1-per.html")
-    assert 'href="../releases/r1-veh.html">veh</a>' in per and "when" in per and " is 1, 2 or 9" in per
+    assert 'the row of the <a href="../releases/r1-veh.html">vehicles file</a>' in per
+    assert "when" in per and " is 1, 2 or 9" in per
     assert 'href="../variables/per/q2.html"' in per and "One row per person." in per
-    assert "Referred to by" in read(root, "releases/r1-veh.html")
+    assert "for each combination of" in per
+    assert 'Each row of the <a href="../releases/r1-per.html">people file</a> belongs to the row here' \
+        in read(root, "releases/r1-veh.html")
     from pdt import views
     views.build(root)
     assert "q1 -> veh when q2 is 1, 2 or 9" in (root / "agent" / "index.md").read_text()
@@ -335,3 +338,36 @@ def test_renumbered_codes_are_found_and_listed_first(tmp_path):
     assert "Codes renumbered in r2.</b> The same labels have different codes before and after: WIDOWED is 3 in r1 and 2 in r2; DIVORCED 4 → 3" in page
     assert "<b>codes renumbered (2, 3, 4)</b>" in page and "codes added" not in page and "codes dropped" not in page
     assert "<details open><summary>r1 → r2: codes renumbered" in page
+
+
+def test_release_page_for_one_file(tmp_path):
+    """Page 6 (planning/site_drafts/nsfg_release.md): scope, rows, weight, the publisher's files with the data
+    file's checksum, the converted file compared with the publisher's, and each variable's releases."""
+    dataset = dict(DATASET, publisher={"name": "Toy Publisher", "short_name": "TP"}, scope="selected questions",
+                   releases=[{"id": "r1", "label": "Release 1", "short_label": "Cycle 1", "status": "current",
+                              "sources": ["cb", "dat"],
+                              "tables": [{"id": "a", "label": "Adults", "sources": ["cb", "dat"], "key": ["q1"]}],
+                              "design": {"weights": ["q2"], "note": "See https://example.org/varest.pdf."}}])
+    sources = {"sources": SOURCES["sources"] + [
+        {"id": "dat", "kind": "data", "title": "Adult data", "url": "https://example.org/a.dat",
+         "redistribution": "ship", "acquisition": "automated", "fetched_on": "2026-11-19",
+         "sha256": "ab" * 32, "bytes": 12345, "note": "Respondents are record type 0."}]}
+    root = make_repo(tmp_path, dataset=dataset, sources=sources, variables=[], groups=[], corrections=[])
+    write_jsonl(root / "metadata" / "releases" / "r1" / "a" / "variables.jsonl",
+                [dict(VARIABLES[0], table="a", availability=[{"wave": "r1", "n": 25}]),
+                 dict(VARIABLES[1], table="a", measure="weight")])
+    (root / "scripts").mkdir()
+    (root / "scripts" / "extract.py").write_text("")
+    site.build(root)
+    page = read(root, "releases/r1-a.html")
+    assert "<title>r1 (Cycle 1): Adults</title>" in page
+    assert "covers selected variables (selected questions), so TP’s file has more" in page
+    assert "25 rows, one for each value of" in page
+    assert 'Weight <code><a href="../variables/a/q2.html">q2</a></code>' in page
+    assert '<a href="https://example.org/varest.pdf">https://example.org/varest.pdf</a>.' in page
+    assert "12,345 bytes" in page and "<code>abababab…bababab</code>" in page
+    assert "Respondents are record type 0." in page and "(see the note on the data file above)" in page
+    assert "data/processed/toy-r1-a.parquet" in page and "<code>q1__code</code>" in page
+    assert "--vars q1,q2 --out extract.csv" in page
+    assert "None to TP’s documentation of this file." in page
+    assert "In releases" not in page                     # one release: nothing to count

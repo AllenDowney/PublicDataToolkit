@@ -1,6 +1,11 @@
 <!-- Draft of a pdt-nsfg release page (Task 80, page 6): the brief, the current page's problems, then the draft for
 2022-2023 female, with the parts that differ for a fixed-width release (1982 female) after it. Every fact below is from
-pdt-nsfg's dataset.yaml, sources.yaml, records and converted files as of 2026-11-28. -->
+pdt-nsfg's dataset.yaml, sources.yaml, records and converted files as of 2026-11-28.
+Built into lib/pdt/site.py release_page() on 2026-11-28. Differences from this draft: release IDs keep the dataset's
+spelling (2022-2023); the Changes row reads "What changed from 2017-2019" (a link); a table label that already says
+"file" isn't followed by another; "In releases" merges every unconnected release with the same name into one span
+(Household Pulse SCRAM: week01–week62, cycle01–cycle09); the release's own release notes are listed with each file's
+sources; the extract example picks a categorical variable that isn't the ID, a weight or a design variable. -->
 
 # Brief: a release page
 
