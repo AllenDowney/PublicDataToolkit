@@ -397,7 +397,7 @@ def test_changes_page_follows_links_worst_first(tmp_path):
     site.build(root)
     page = read(root, "changes/r1--r2.html")
     assert "<b>Codes renumbered</b> in" in page and "“WIDOWED” is 3 in r1 and 2 in r2" in page
-    assert "<b>Spelling changed</b> in 1 name" in page and "<code>mar</code> → <code>MAR</code>" in page
+    assert "<b>Names, spelling only:</b> changed in 1 name" in page and "<code>mar</code> → <code>MAR</code>" in page
     assert "the weight is <code>w1</code> in r1 and <code>w2</code> in r2" in page
     assert page.index(">MAR</a>") < page.index(">age</a></td>")                  # the largest change first
     assert "<b>codes renumbered (1, 2, 3)</b>" not in page and "<b>codes renumbered (2, 3)</b>" in page

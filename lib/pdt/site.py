@@ -1524,7 +1524,10 @@ metadata, not by the publisher. Corrections are marked <span class="corrected">c
         s = next((s for s in self.repo.sources.get("sources", []) if s.get("id") == sid), None)
         if not s:
             return f"<code>{esc(sid)}</code>"
-        title = esc(s.get("title") or sid)
+        title = re.sub(r",? as text$", "", s.get("title") or sid)     # the text is pdt's; the link is the PDF
+        if str(s.get("url", "")).lower().endswith(".pdf"):
+            title += " (PDF)"
+        title = esc(title)
         return f'<a href="{esc(s["url"])}">{title}</a>' if s.get("url") else title
 
     def plain_origin(self, o, short=False):
@@ -2171,7 +2174,9 @@ metadata, not by the publisher. Corrections are marked <span class="corrected">c
             return text
         what, codes = m.group(1), m.group(2).split(", ")
         if what == "code labels":
-            return f"{len(codes)} code label{'s' if len(codes) > 1 else ''}"
+            return f"new label{'s' if len(codes) > 1 else ''} for {len(codes)} code{'s' if len(codes) > 1 else ''}"
+        if what == "missing-value kinds":
+            what = "kind of missing value changed"
         if len(codes) == 1 and what in ("codes added", "codes dropped"):
             what = what.replace("codes", "code")
         return f"{what} ({', '.join(codes)})" if len(codes) <= 6 else f"{what} ({len(codes)} codes)"
@@ -2187,15 +2192,19 @@ metadata, not by the publisher. Corrections are marked <span class="corrected">c
         rels = {r["id"]: r for r in self.ds.get("releases", [])}
         body = []
 
-        intro = (f"The variables {esc(repo)} has in both releases, what changed in {esc(pub_short)}’s documentation "
-                 "of each, and the variables in only one of them. It compares documentation: labels, codes, "
-                 "question wording and who was asked. Identical documentation isn’t proof that two releases "
-                 "measure the same thing, and recoding them to one set of codes is yours to do (see "
+        short = self.ds.get("short_title") or self.ds.get("title") or ""
+        intro = (f"This page compares the variables {esc(repo)} includes from the {esc(old)} and {esc(new)} "
+                 f"releases{' of the ' + esc(short) if short else ''}. It lists the variables in both releases "
+                 f"with what changed in {esc(pub_short)}’s documentation of each, and the variables in only one "
+                 "release. The comparison covers labels, codes, question wording and who was asked. A variable "
+                 "whose documentation didn’t change isn’t shown to measure the same thing, and decisions about "
+                 "recoding or combining releases are yours (see "
                  f"{self.link(here, 'using.html#combine', 'Combine releases')}).")
-        if self.ds.get("scope"):
-            intro += (f" {esc(repo)} covers selected variables ({esc(' '.join(self.ds['scope'].split()))}), so "
-                      f"“only in one release” means only in {esc(repo)}.")
         body.append(f"<p>{intro}</p>")
+        if self.ds.get("scope"):
+            body.append(f"<p>{esc(repo)} includes selected variables ({esc(' '.join(self.ds['scope'].split()))}), "
+                        f"so “only in one release” means only in {esc(repo)}’s selection, not that the variable "
+                        f"is missing from {esc(pub_short)}’s files.</p>")
         srcs = {s.get("id"): s for s in self.repo.sources.get("sources", [])}
         notes = [s for s in (rels.get(new) or {}).get("sources") or [] if srcs.get(s, {}).get("kind") == "release_notes"]
         if notes:
@@ -2238,15 +2247,21 @@ metadata, not by the publisher. Corrections are marked <span class="corrected">c
         codes = [p for p in pairs if re.search(r"codes? (added|dropped)|missing-value kinds",
                                                " | ".join(x for x, _ in p[3]["items"]))]
         if codes:
-            check.append(f"<b>Codes added or dropped</b> {in_some([p[1] for p in codes])}.")
+            check.append(f"<b>Codes added, dropped or reclassified</b> {in_some([p[1] for p in codes])}. A "
+                         "variable is counted once per file, however many of its codes changed; reclassified means "
+                         "a code became missing or valid, or changed its kind of missing value.")
         who = [p for p in pairs if any("who was asked" in x for x, _ in self.real_items(p[3]))]
         if who:
-            text = f"<b>Who was asked changed</b> {in_some([p[1] for p in who])}."
             judged = [p for p in who if "universe_changed" in p[3]["judged"]]
+            stated = [p for p in who if p not in judged]
+            text = f"<b>Who was asked changed</b> {in_some([p[1] for p in stated + judged])}."
             if judged:
-                hows = sorted({self.how_linked(p[2]) for p in judged})
-                text += (f" For {', '.join(grouped([p[1] for p in judged]))}, {esc(pub_short)}’s universe text "
-                         f"doesn’t show the change: it is {esc('; '.join(hows))}, and each variable’s page gives "
+                dates = sorted({(p[2].get("origin") or {}).get("date") for p in judged} - {None})
+                g = grouped([p[1] for p in judged])
+                names = g[0] if len(g) == 1 else ", ".join(g[:-1]) + " and " + g[-1]
+                text += (f" For {names}, the change is {esc(repo)}’s judgment"
+                         + (f" ({esc(', '.join(dates))})" if dates else "")
+                         + f", not a difference in {esc(pub_short)}’s universe text; each variable’s page gives "
                          "the reason.")
             check.append(text)
         wording = [p for p in pairs if any(x == "question wording" for x, _ in p[3]["items"])]
@@ -2257,20 +2272,20 @@ metadata, not by the publisher. Corrections are marked <span class="corrected">c
             check.append("<b>Renamed:</b> " + ", ".join(
                 f"<code>{esc(p[0][2])}</code> → {var_link(p[1])}" for p in renamed[:10])
                 + (f", and {len(renamed) - 10} more (in the tables below)" if len(renamed) > 10 else "") + ".")
+        design = self.design_pairs(old, new)
+        if design:
+            check.append("<b>Weight and design:</b> " + "; ".join(
+                f"the {word} is <code>{esc(a)}</code> in {esc(old)} and "
+                f"<code>{esc(b)}</code> in {esc(new)}" for word, a, b in design) + f". {esc(repo)} doesn’t connect them, so they appear below as in one "
+                "release only.")
         spelled = [p for p in pairs if p[0][2] != p[1][2] and p[0][2].upper() == p[1][2].upper()]
         if spelled:
             ex = list(dict.fromkeys(f"<code>{esc(p[0][2])}</code> → <code>{esc(p[1][2])}</code>" for p in spelled))
-            check.append(f"<b>Spelling changed</b> in {len(spelled)} name{'s' if len(spelled) > 1 else ''}, only in "
+            check.append(f"<b>Names, spelling only:</b> changed in {len(spelled)} name{'s' if len(spelled) > 1 else ''}, only in "
                          f"upper or lower case: {', '.join(ex[:3])}" + (", and others (in the tables below)"
                                                                         if len(ex) > 3 else "")
                          + ". An extract matches names regardless of case, but its columns keep each release’s "
                          "spelling.")
-        design = self.design_pairs(old, new)
-        if design:
-            check.append("<b>Weight and design:</b> " + "; ".join(
-                f"the {word} {'is' if word == 'weight' else 'are'} <code>{esc(a)}</code> in {esc(old)} and "
-                f"<code>{esc(b)}</code> in {esc(new)}" for word, a, b in design) + f". {esc(repo)} doesn’t connect them, so they appear below as in one "
-                "release only.")
         if check:
             body.append('<h2 id="check">Check first</h2><ul>' + "".join(f"<li>{x}</li>" for x in check) + "</ul>")
         design_names = {x for _, a, b in design for x in (a, b)}
@@ -2280,6 +2295,7 @@ metadata, not by the publisher. Corrections are marked <span class="corrected">c
         labels = {tt["id"]: tt.get("label") for r in (rels.get(old), rels.get(new)) if r
                   for tt in r.get("tables") or []}
         nothing_said = False
+        legend_done = False
         listed = list(dict.fromkeys(tt["id"] for r in (rels.get(new), rels.get(old)) if r for tt in r.get("tables") or []))
         for tab in sorted(tabs, key=lambda x: (x is None, listed.index(x) if x in listed else len(listed), str(x))):
             mine = sorted([p for p in pairs if p[1][1] == tab], key=lambda p: (p[4], p[1][2].upper()))
@@ -2298,14 +2314,16 @@ metadata, not by the publisher. Corrections are marked <span class="corrected">c
                 how = self.how_linked(link)
                 rows.append([var_link(kb), f"<code>{esc(ka[2])}</code>" if ka[2] != kb[2] else esc(ka[2]),
                              what, esc(how[0].upper() + how[1:])])
+            if mine and not legend_done:
+                legend_done = True
+                body.append(self.changes_legend(old, pub_short, repo))
             if mine:
-                body.append(f"<p>{len(mine):,} variable{'s' if len(mine) > 1 else ''} in both releases, the largest "
-                            "change first.")
+                body.append(f"<p>{len(mine):,} variable{'s' if len(mine) > 1 else ''} in both releases.")
                 if len(shown) < len(mine):
                     body[-1] += (f" The {len(unchanged):,} with nothing changed in the documentation aren’t listed; "
                                  "each variable’s page has its history.")
                 body[-1] += "</p>"
-                body.append(table(["Variable", f"In {esc(old)}", "What changed", "How connected"], rows))
+                body.append(table(["Variable", f"Name in {esc(old)}", "What changed", "How connected"], rows))
             for which, keys, other in ((old, [k for k in only_old if k[1] == tab], new),
                                        (new, [k for k in only_new if k[1] == tab], old)):
                 if not keys:
@@ -2319,11 +2337,28 @@ metadata, not by the publisher. Corrections are marked <span class="corrected">c
                     items.append(text)
                 note = " (see Weight and design above)" if any(k[2] in design_names for k in keys) else ""
                 body.append(f"<p><b>Only in {esc(which)}:</b> " + ", ".join(items) + f"{note}.</p>")
-        if nothing_said:
-            body.append('<p class="origin">“Nothing in the documentation” means the labels, codes, and (where '
-                        "given) who was asked and the question are the same apart from case, spacing and markers "
-                        "like item numbers; it doesn’t mean the two releases measure the same thing.</p>")
         self.page(here, f"What changed from {old} to {new}", "\n".join(body))
+
+    def changes_legend(self, old, pub_short, repo):
+        """How to read the tables on a changes page: the columns, the change names, the order."""
+        return (
+            "<p><b>How to read the tables:</b></p><ul>"
+            f"<li><b>Name in {esc(old)}:</b> the variable’s name in the earlier release, in code style where the "
+            "spelling differs.</li>"
+            "<li><b>What changed:</b> <i>codes renumbered</i>, the same label has a different code; <i>code "
+            "added</i> or <i>dropped</i>, a code in only one release; <i>kind of missing value changed</i>, a code "
+            "that became missing or valid, or changed its kind of missing value; <i>new labels for N codes</i>, "
+            "codes whose labels were reworded; <i>label</i>, the variable’s label; <i>nothing in the "
+            "documentation</i>, the labels, codes, and (where given) who was asked and the question are the same "
+            "apart from case, spacing and markers like item numbers. That doesn’t mean the two releases measure "
+            "the same thing.</li>"
+            f"<li><b>How connected:</b> why {esc(repo)} treats the two as one variable. <i>{esc(pub_short)} says "
+            f"so</i>: {esc(pub_short)}’s documentation names them as one variable. <i>A rule</i>: a written rule, "
+            f"such as “the same name”, applied the same way everywhere; not a statement by {esc(pub_short)}. "
+            "<i>A judgment</i>: dated, with the reason on the variable’s page.</li>"
+            "<li><b>Order:</b> by the kind of change, the kinds most likely to need recoding first: renumbered "
+            "codes; codes added, dropped or reclassified; who was asked; question wording; names; other changes; "
+            "nothing. It isn’t a measure of how much the meaning changed.</li></ul>")
 
     def design_pairs(self, old, new):
         """[(word, old name, new name)] for the weight, strata and clusters, where the names differ."""
@@ -2333,7 +2368,7 @@ metadata, not by the publisher. Corrections are marked <span class="corrected">c
             return {k: ([v] if isinstance(v, str) else v) for k, v in (d or {}).items() if k != "note"}
         a, b = design(old), design(new)
         out = []
-        for field, word in (("weights", "weight"), ("strata", "variance strata"), ("psu", "clusters")):
+        for field, word in (("weights", "weight"), ("strata", "variance stratum variable"), ("psu", "cluster (PSU) variable")):
             x, y = (a.get(field) or [None])[0], (b.get(field) or [None])[0]
             if x and y and x != y:
                 out.append((word, x, y))
