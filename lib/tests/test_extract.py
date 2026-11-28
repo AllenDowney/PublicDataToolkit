@@ -123,6 +123,17 @@ def test_codes_column_kept_on_request(tmp_path):
     assert cells(r.frame["therm__code"]) == [None, "98", "-8", "99", None]
 
 
+def test_original_gives_the_publishers_codes(tmp_path):
+    root = make_repo(tmp_path)
+    r = extract(root, "r1", ["therm", "adopt", "Sex"], original=True)
+    assert cells(r.frame["therm"]) == [50, 98, -8, 99, 70]
+    assert cells(r.frame["adopt"]) == [1, 5, 2, ".", 1]
+    assert str(r.frame["therm"].dtype) == "Int64"
+    assert "missing-value codes included" in r.report[1]
+    with pytest.raises(ValueError):
+        extract(root, "r1", ["therm"], original=True, missing={"dk": "DK"})
+
+
 def test_stale_corrections_warn(tmp_path):
     root = make_repo(tmp_path)
     (root / "metadata" / "corrections.jsonl").write_text("")

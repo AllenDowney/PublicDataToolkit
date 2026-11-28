@@ -424,6 +424,11 @@ metadata, not by the publisher. Corrections are marked <span class="corrected">c
         where = rels[0] if len(rels) == 1 else ", ".join(rels[:-1]) + " and " + rels[-1]
         return f" (in {self.repo_name()}, for {where})"
 
+    def code_example(self):
+        """'LMARSTAT__code': a variable of the latest release with missing-value codes, from the records."""
+        ex = self.examples()
+        return (ex["vars"] or ["NAME"])[0] + "__code"
+
     def search_examples(self):
         """'FMARITAL, or words from a label': the coded variable in the most releases, from the records."""
         from collections import Counter
@@ -684,7 +689,7 @@ metadata, not by the publisher. Corrections are marked <span class="corrected">c
                 ("missing", "Missing values")]
         if multi:
             toc.append(("following", "Following a variable across releases"))
-        toc.append(("reference", "Reference: the documentation from code, and for AI assistants"))
+        toc.append(("reference", "Reference: using the documentation from code and AI assistants"))
         body = [f"<p>This page is for researchers ready to use {esc(name)} in their own work: how to set it up, "
                 "get the data, make an extract"
                 + (", combine releases," if multi else ",")
@@ -699,8 +704,10 @@ metadata, not by the publisher. Corrections are marked <span class="corrected">c
                  f"git clone {self.toolkit_url}",
                  'pip install -e "PublicDataToolkit[data]"', f"cd {repo_dir}"]
         body.append(f'<h2 id="setup">Set up</h2><p>You need Python 3.10 or later and git. Clone {esc(name)} and '
-                    "PublicDataToolkit side by side, and install the toolkit:</p><pre>"
-                    + esc("\n".join(clone)) + "</pre>")
+                    "PublicDataToolkit side by side, and install the toolkit from the folder that holds both:</p><pre>"
+                    + esc("\n".join(clone)) + "</pre><p>The <code>pip</code> command installs the toolkit in "
+                    f"editable mode, with the packages it needs to read and write data, so {esc(name)}\'s "
+                    "commands can use it.</p>")
 
         # Get the data
         dr = ds.get("data_release") or {}
@@ -724,9 +731,10 @@ metadata, not by the publisher. Corrections are marked <span class="corrected">c
             "make data                           # the converted files, into data/processed</pre>"
             f"<p><code>make data</code> writes one file per release and data file, such as "
             f"<code>{esc(example)}</code>, and checks each one against {esc(pub_short)}’s file, cell by "
-            "cell, so nothing is lost or changed in conversion. In these files, a missing-value code never looks "
-            "like an answer: the answers are in the variable’s column, and the codes for missing values are "
-            "kept beside it.</p>")
+            "cell, so nothing is lost or changed in conversion.</p><p>Each variable has a value column and a "
+            f"companion <code>__code</code> column (<code>{esc(self.code_example())}</code>). Answers are in the "
+            f"value column; where an answer is missing, the value column is empty and {esc(pub_short)}’s code is "
+            "in the companion column, so a missing-value code is never read as an answer.</p>")
 
         # Make an extract
         names = [n for n in [ex["id"], *ex["vars"], ex["weight"]] if n]
@@ -738,8 +746,8 @@ metadata, not by the publisher. Corrections are marked <span class="corrected">c
                 '<h2 id="extract">Make an extract</h2><p>Name the release, the data file, the variables, and what '
                 f"each kind of missing value should become:</p><pre>{esc(cmd)}</pre>"
                 "<p>The result is a CSV file you can read in Python, R or anything else. Missing values of the "
-                "kinds you name get the text you give; every other missing value is empty. The extract makes no "
-                "other changes. It also prints what it relied on, including any correction to "
+                "kinds you name are replaced with the text you give; other missing values are left empty. The "
+                "extract doesn’t recode answers or harmonize variables. It also prints what it relied on, including any correction to "
                 f"{esc(pub_short)}’s documentation that is {esc(name)}’s best reading rather than "
                 "confirmed by a source, so you can check those values yourself.</p>")
         else:
@@ -750,14 +758,17 @@ metadata, not by the publisher. Corrections are marked <span class="corrected">c
                       f'ex = extract(".", "{rel}", {names!r}' + (f', table="{tab}"' if tab else "")
                       + (f", missing={{{miss_dict}}}" if miss_dict else "") + ")\n"
                       "ex.frame    # a pandas DataFrame\nex.report   # what the extract relied on")
-                + "</pre><p>Missing values of the kinds you name get the value you give; every other missing "
-                "value is empty. The extract makes no other changes.</p>")
+                + "</pre><p>Missing values of the kinds you name are replaced with the value you give; other "
+                "missing values are left empty. The extract doesn’t recode answers or harmonize variables.</p>")
 
         # Combine releases
         if multi:
-            body.append('<h2 id="combine">Combine releases</h2><p>Each release is a separate file, and '
-                        f"{esc(name)} doesn’t combine them for you, because combining is where analysis "
-                        "decisions start.</p>")
+            body.append('<h2 id="combine">Combine releases</h2><p>Each release is a separate file. '
+                        f"{esc(name)} leaves combining them to you, because deciding whether and how to combine "
+                        "releases involves analytical choices.</p><p>Before combining releases, check the page of "
+                        "every variable you plan to stack. A shared name, or a connection between releases, "
+                        "doesn’t mean the variables are equivalent: the question, the codes, and who was asked "
+                        "may have changed.</p>")
             earlier = ex["earlier"]
             var = next((v for v in ex["vars"] if v.upper() in ex["earlier_names"]), None)
             if earlier and var:
@@ -781,7 +792,8 @@ metadata, not by the publisher. Corrections are marked <span class="corrected">c
                 lines += [f"    df = ex.frame.rename(columns={{{ren}}})" if ren else "    df = ex.frame",
                           '    df["release"] = release', "    frames.append(df)", "",
                           "combined = pd.concat(frames, ignore_index=True)"]
-                body.append("<p>From Python, you can extract each release and stack them:</p><pre>"
+                body.append("<p>This example shows the mechanics of stacking two releases, not a recommendation to "
+                            "combine these variables:</p><pre>"
                             + esc("\n".join(lines)) + "</pre>")
             spelled = (f" (<code>{esc(ex['earlier_id'])}</code> in {esc(earlier)}, <code>{esc(ex['id'])}</code> "
                        f"in {esc(rel)})" if ex["earlier_id"] and ex["id"] and ex["earlier_id"] != ex["id"] else "")
@@ -791,7 +803,7 @@ metadata, not by the publisher. Corrections are marked <span class="corrected">c
             split = any(len(v) > 1 for v in self.by_name().values())
             body.append(
                 "<p>Variable names are matched regardless of case, but the columns keep each release’s "
-                f"spelling{spelled}{weights_named}. Before stacking a variable, check its page. Where {esc(name)} "
+                f"spelling{spelled}{weights_named}. Where {esc(name)} "
                 "connects the variable across releases, its “Across releases” section compares each release with "
                 "the one before and lists what to check before combining, such as renumbered codes, changed "
                 "wording, or a change in who was asked."
@@ -804,18 +816,22 @@ metadata, not by the publisher. Corrections are marked <span class="corrected">c
         body.append(
             f'<h2 id="switching">Switching from your own code</h2><p>If you already have code that reads '
             f"{esc(ds.get('short_title') or pub_short)} files, you can switch one release at a time and check that "
-            f"your results don’t change. {esc(name)} replaces the step that reads the files and the lists of "
+            f"your results don’t change. Two different things are checked: that the converted data keep "
+            f"{esc(pub_short)}’s values (<code>make data</code> checks this for every file; see "
+            f"{self.link(here, 'using.html#data', 'Get the data')}), and that your results are the same when your "
+            f"code reads an extract instead of {esc(pub_short)}’s file (steps 2 and 3). {esc(name)} replaces the step that reads the files and the lists of "
             "missing-value codes. Everything after that stays yours: recodes, harmonizing variables across "
             "releases, choosing weights, and choosing cases.</p><ol>"
             "<li><b>Replace only the reading.</b> Where your code reads a file (column positions, a dictionary "
             "file, or a SAS, Stata or SPSS reader), make an extract of the same variables instead, and leave the "
             "rest of your code as it is.</li>"
-            "<li><b>Check the conversion.</b> Keep the codes (<code>--codes</code>, or <code>codes=True</code> "
-            "from Python): a column beside each variable, named with <code>__code</code>, holds the code wherever "
-            "the value is missing. Put the codes back into the values, run your code, and compare its results with "
-            "the old ones, column by column. They should match exactly.</li>"
-            "<li><b>Then let the extract handle missing values.</b> Make the extract without the codes, so missing "
-            "values are empty, and your own lists of missing-value codes have nothing left to do. Where a result "
+            "<li><b>Check that your results don’t change.</b> Make the extract with <code>--original</code> "
+            "(<code>original=True</code> from Python): every value is as "
+            f"{esc(pub_short)}’s file has it, missing-value codes included, so your own missing-value code "
+            "still works. Run your code on it and compare its results with the old ones. They should match "
+            "exactly; where they don’t, the difference is in the reading (names, types or spaces, below).</li>"
+            "<li><b>Then let the extract handle missing values.</b> Make the extract without "
+            "<code>--original</code>, so missing values are empty or the text you give, and your own lists of missing-value codes have nothing left to do. Where a result "
             "changes, your code and the documentation disagree about whether a code is an answer; the variable’s page shows the "
             f"code, its label, and what kind of missing value {esc(pub_short)} says it is.</li></ol>"
             "<p>Two things to check when you switch:</p><ul>"
@@ -825,14 +841,16 @@ metadata, not by the publisher. Corrections are marked <span class="corrected">c
             + (", and, for a fixed-width file, the columns each one occupies, so you can match them to the "
                "column positions in your code" if any(rec.get("data_location") for _, _, rec in self.index.entries)
                else "") + ".</li>"
-            f"<li><b>Types.</b> An extract keeps the type {esc(pub_short)} declares, so an ID declared as text "
-            "stays text where your reader may have turned it into a number. It removes the spaces a fixed-width "
-            "file pads text with, and the report says where.</li></ul>")
+            f"<li><b>Types.</b> From Python, or as a Parquet file (<code>--out extract.parquet</code>), an extract "
+            f"keeps the type {esc(pub_short)} declares, so an ID declared as text stays text where your reader may "
+            "have turned it into a number. A CSV file doesn’t record types, so tell your reader which columns are "
+            "text. The extract removes the spaces a fixed-width file pads text with, and the report says where "
+            "(<code>--original</code> keeps them).</li></ul>")
 
         # Reading a variable page
         recs = [rec for _, _, rec in self.index.entries]
-        rows = [["The top", "the label; the release and data file; how many answered; the kind of answer; other "
-                            f"releases; and where the variable is in {esc(pub_short)}’s documentation"]]
+        rows = [["The top", "the label, release, data file, number of answers, kind of answer, links to other "
+                            f"releases, and where the variable is in {esc(pub_short)}’s documentation"]]
         if any(r.get("description") for r in recs):
             rows.append(["Description", f"what the variable is, as {esc(pub_short)} describes it"])
         if any(r.get("universe") for r in recs):
@@ -840,8 +858,8 @@ metadata, not by the publisher. Corrections are marked <span class="corrected">c
         if any(r.get("questions") for r in recs):
             rows.append(["Question", f"the question text, word for word, where {esc(pub_short)} published it"
                          + esc(self.question_coverage())])
-        rows.append(["Codes", "each code with its label, whether it is an answer or a kind of missing value, what "
-                              "an extract gives for it, and how that was decided; the number of cases, where the "
+        rows.append(["Codes", "each code, its label, whether it is an answer or a kind of missing value, and how "
+                              "that was decided; what an extract gives for it; the number of cases, where the "
                               "codebook gives it"])
         if any(r.get("valid_range") for r in recs):
             rows.append(["Valid range", "the range of valid values, for numeric variables"])
@@ -851,7 +869,7 @@ metadata, not by the publisher. Corrections are marked <span class="corrected">c
                                              for d in AVAIL_DIMS) else "")])
         if any(r.get("notes") for r in recs):
             rows.append(["Notes", f"{esc(pub_short)}’s notes on the variable"])
-        rows.append(["Get the data", "a command that extracts the variable, with the file’s ID and weight"])
+        rows.append(["Get the data", "a command to copy, which extracts the variable with the file’s ID and weight"])
         if self.index.corrected:
             rows.append(["Corrections", f"errors in {esc(pub_short)}’s documentation that {esc(name)} "
                                         "corrects, with the evidence"])
@@ -867,8 +885,8 @@ metadata, not by the publisher. Corrections are marked <span class="corrected">c
                              f"{esc(name)} doesn’t connect to this one, to compare before combining"])
         if any(r.get("topics") for r in recs):
             rows.append(["Topics", "subjects, for finding variables; not facts about the data"])
-        rows.append(["Where each fact came from", f"{esc(pub_short)}’s documentation, the data, a rule, or a "
-                                                  "judgment, for each fact on the page"])
+        rows.append(["Where each fact came from", f"the source of each fact: {esc(pub_short)}’s documentation, the "
+                                                  "data, a rule, or a judgment"])
         body.append(f'<h2 id="page">Reading a variable page</h2><p>Most of what {esc(name)} knows about a '
                     "variable is on its page:</p>" + table(["Section", "What it shows"], rows))
 
@@ -879,12 +897,12 @@ metadata, not by the publisher. Corrections are marked <span class="corrected">c
             body.append(
                 '<h2 id="missing">Missing values</h2><p>Each missing-value code has a kind, so you can treat '
                 "“don’t know” differently from “inapplicable” instead of turning every "
-                f"missing code into the same blank. The kinds used in the {esc(ds.get('short_title') or name)}:</p>"
+                f"missing code into the same blank. Every kind {esc(name)}\'s records use:</p>"
                 + table(["Kind", "Meaning"], [[f"<code>{esc(t)}</code>",
                                                esc(self.PLAIN_MISSING_MEANING.get(t)) if t in self.PLAIN_MISSING_MEANING
                                                else md_inline(vocab_missing[t])] for t in used])
-                + ("<p>These are the names to use with <code>--missing</code>.</p>" if has_script else
-                   "<p>These are the names to use with <code>missing=</code>.</p>"))
+                + ("<p>Use these names as the keys of <code>--missing</code> (<code>dk=DK</code>).</p>" if has_script else
+                   "<p>Use these names as the keys of <code>missing=</code>.</p>"))
         if kinds.get("unresolved"):
             body.append("<p>A few codes are <i>unresolved</i>: the sources don’t say what they mean. An "
                         "extract leaves them empty unless you ask for them.</p>")
@@ -899,8 +917,8 @@ metadata, not by the publisher. Corrections are marked <span class="corrected">c
             if same_name:
                 text += (f"When {esc(pub_short)} says the two are the same, or their documentation is identical, "
                          "the connection says so. Where the documentation differs, a variable that kept its name "
-                         "is still connected, and the connection lists every difference found, quoting both "
-                         "versions:</p>")
+                         "is still connected, and the connection lists the differences the comparison of the "
+                         "documentation finds, quoting both versions:</p>")
             elif rule_links:
                 text += (f"A connection comes from {esc(pub_short)}, or from a written rule that compares the "
                          "documentation:</p>")
@@ -921,7 +939,7 @@ metadata, not by the publisher. Corrections are marked <span class="corrected">c
         # Reference
         search_name = (ex["vars"] or names or ["NAME"])[0]
         body.append(
-            '<h2 id="reference">Reference: the documentation from code, and for AI assistants</h2>'
+            '<h2 id="reference">Reference: using the documentation from code and AI assistants</h2>'
             "<p>Everything on this site is generated from files in the repository, which you can use directly:</p>"
             + table(["What", "Where", "For"], [
                 ["This site", "<code>docs/</code>", "reading"],
@@ -936,7 +954,10 @@ metadata, not by the publisher. Corrections are marked <span class="corrected">c
             "<p>Every search result says whether it is <b>complete</b> (every matching variable, found from "
             f"{esc(pub_short)}’s documentation and the data), <b>complete by rule</b> (the same, but using "
             "rules too), or <b>approximate</b> (a text search, or anything else that might miss something). An "
-            "answer from an AI assistant using the <code>agent/</code> files should say the same. The full "
+            "answer from an AI assistant using the <code>agent/</code> files should say the same. The difference matters "
+            "when you use the documentation to answer a question: a complete search supports an answer like “these "
+            "are all the variables about X”, and an approximate one may miss some. The <code>agent/</code> files "
+            "give an assistant the facts and these rules; they don’t guarantee that it reads them correctly. The full "
             f"vocabularies are in the toolkit’s <a href=\"{esc(self.toolkit_url)}\">standard</a>.</p>"
             + ("<p>The repository’s <code>AGENT_NOTES.md</code>, copied into <code>agent/SKILL.md</code>, "
                f"says what the records can’t; it’s also on the {self.link(here, 'about.html', 'About')} "

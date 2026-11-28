@@ -6,7 +6,7 @@ the extract has no analysis choices of its own. A dataset repo's
 
     extract(root, release, variables, table=None, missing=None, unresolved=None,
             waves=None, codes=False, not_asked_from_availability=False,
-            exact_text=False) -> Extract(frame, report)
+            exact_text=False, original=False) -> Extract(frame, report)
 
 - Reads `data/processed/<dataset>-<release>[-<table>].parquet` (`make data` writes it)
   and warns if it was built from other records or other corrections.
@@ -20,6 +20,11 @@ the extract has no analysis choices of its own. A dataset repo's
   dataset whose waves are its releases (the NSFG) has no wave column; pick the
   release instead.
 - `codes=True` keeps each variable's code column (`<name>__code`) beside it.
+- `original=True` gives each value as the publisher's file has it, missing-value codes included
+  (98, not null), rebuilt from the value and code columns with `pdt.data.rebuild`, as `make data`
+  checks it. For checking existing code against the extract: `missing`, `unresolved` and
+  `not_asked_from_availability` don't apply, and text keeps its spaces. A publisher token such as
+  Stata's `.d` comes back as its text.
 - Text answers lose leading and trailing spaces, which a fixed-width file pads them with
   (the NSFG's 2002 CASEID, declared str12, is "        2298"); the report says which
   variables and how many values. `exact_text=True` keeps them as the file has them. Codes
@@ -118,7 +123,7 @@ def _strip_text(series, values):
 
 
 def extract(root, release, variables, table=None, missing=None, unresolved=None, waves=None, codes=False,
-            not_asked_from_availability=False, exact_text=False):
+            not_asked_from_availability=False, exact_text=False, original=False):
     """The extract asked for, and a report of what it relied on (see the module docstring)."""
     root = Path(root)
     repo = Repo.load(root)
@@ -164,9 +169,20 @@ def extract(root, release, variables, table=None, missing=None, unresolved=None,
             report.append(f"waves: {len(frame):,} rows, {wave_name} in {len(present)} of the {len(set(waves))} "
                           f"asked for: {shown}")
 
+        if original and (missing or unresolved is not None or not_asked_from_availability):
+            raise ValueError("original=True gives the publisher's codes; it doesn't take missing, unresolved "
+                             "or not_asked_from_availability")
         out = {}
         for name in names:
             rec, done = records[name], applied[name]
+            if original:
+                raw = data.rebuild(frame[[c for c in (name, name + data.CODE_SUFFIX) if c in frame]],
+                                   {name: rec}, (ident or {}).get("tokens", frame.attrs.get("pdt_tokens", {})))
+                series = raw[name].map(lambda x: str(x) if isinstance(x, data.Code) else x)
+                out[name] = _typed(series, frame[name])
+                if codes and name + data.CODE_SUFFIX in frame:
+                    out[name + data.CODE_SUFFIX] = frame[name + data.CODE_SUFFIX]
+                continue
             series = data.recode(frame, rec, unresolved=unresolved, inferred=inferred_codes(rec, done),
                                  not_asked_from_availability=not_asked_from_availability,
                                  waves=wave_name if not_asked_from_availability else None, **missing)
@@ -201,7 +217,9 @@ def extract(root, release, variables, table=None, missing=None, unresolved=None,
     result = pd.DataFrame(out, index=frame.index).reset_index(drop=True)
     report.insert(0, f"{repo.dataset['id']} {release}" + (f"/{table}" if table else "")
                   + f": {len(result):,} rows, {len(names)} variables, from {path.name}")
-    if missing:
+    if original:
+        report.insert(1, "every value as the publisher's file has it, missing-value codes included")
+    elif missing:
         report.insert(1, "missing types replaced: " + ", ".join(f"{k}={v!r}" for k, v in missing.items())
                       + "; every other missing value is null")
     else:
@@ -247,6 +265,9 @@ def main(argv=None):
     p.add_argument("--unresolved", help="a value for unresolved and undocumented codes (default: null)")
     p.add_argument("--waves", help="e.g. 2000-2024 or 1972,1974; uses the dataset's wave column")
     p.add_argument("--codes", action="store_true", help="keep each variable's code column")
+    p.add_argument("--original", action="store_true",
+                   help="every value as the publisher's file has it, missing-value codes included "
+                        "(to check existing code against the extract)")
     p.add_argument("--not-asked-from-availability", action="store_true",
                    help="read a code whose types include not_asked as not_asked outside the variable's "
                         "availability and as its other types inside it")
@@ -265,7 +286,7 @@ def main(argv=None):
                      unresolved=_value(args.unresolved) if args.unresolved is not None else None,
                      waves=_waves(args.waves) if args.waves else None, codes=args.codes,
                      not_asked_from_availability=args.not_asked_from_availability,
-                     exact_text=args.exact_text)
+                     exact_text=args.exact_text, original=args.original)
     out = Path(args.out)
     if out.suffix == ".csv":
         result.frame.to_csv(out, index=False)
