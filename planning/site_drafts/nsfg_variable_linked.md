@@ -1,6 +1,10 @@
 <!-- Draft of the cross-release part of a pdt-nsfg variable page (Task 80, page 5): the brief, the current section's
 problems, then the draft for FMARITAL (female), which replaces the "Releases" section. The top of the page is page 4's
-(site_drafts/nsfg_variable.md). Every fact below is from pdt-nsfg's records and links as of 2026-11-28. -->
+(site_drafts/nsfg_variable.md). Every fact below is from pdt-nsfg's records and links as of 2026-11-28.
+Built into lib/pdt/site.py across_section() on 2026-11-28. Differences from this draft: renumbered labels are quoted as
+the later release writes them (WIDOWED); "How the connection was made" names the rule's ID instead of describing it, and
+the details give the rule's own note; consecutive releases with nothing changed share one row (Household Pulse: 72
+releases in 21 rows); the Answers column is left out when no release has a count. -->
 
 # Brief: a variable linked across releases
 

@@ -108,9 +108,9 @@ def test_two_releases_links_and_changes(tmp_path):
     pages = sorted(f for f in manifest["files"] if f.startswith("variables/"))
     assert pages == ["variables/q1.html", "variables/q2.html", "variables/q3.html"]     # one page per variable
     page = read(root, "variables/q1.html")
-    assert "Question one, revised" in page and "<h2>Releases</h2>" in page             # r2's record, then releases
-    assert "<td>label</td>" in page and "r1: q1, what differs from r2" in page
-    assert "<h2>Releases</h2>" not in read(root, "variables/q3.html")
+    assert "Question one, revised" in page and 'id="across"' in page                  # r2's record, then releases
+    assert "r1 → r2: label" in page and "is in 2 releases, from r1 to r2" in page       # compared with the one before
+    assert 'id="across"' not in read(root, "variables/q3.html")
     assert 'href="../variables/q1.html"' in read(root, "releases/r1.html")              # both releases link to it
     assert 'href="../variables/q1.html"' in read(root, "releases/r2.html")
     changes = read(root, "changes/r1--r2.html")
@@ -231,8 +231,10 @@ def test_change_of_meaning_is_one_page_with_runs(tmp_path):
     pages = sorted(f for f in manifest["files"] if f.startswith("variables/"))
     assert pages == ["variables/q1.html", "variables/q1new.html"]       # one page, and an alias for q1
     page = read(root, "variables/q1new.html")
-    assert "runs over 2 spans" in page and "r1: q1" in page and "r2–r3: q1 r2 → q1new r3" in page
-    assert "same_item, codes_changed" in page and "Code 9 was dropped." in page and "Release notes, p. 2" in page
+    assert "under the names q1 (r1–r2), q1new (r3)" in page
+    assert "codes dropped (9)" in page and "Codes dropped</b> in r2" in page
+    assert "name (q1 → q1new)" in page
+    assert "Code 9 was dropped." in page and "Release notes, p. 2" in page and "NCHS" not in page
     alias = read(root, "variables/q1.html")
     assert 'http-equiv="refresh"' in alias and "q1new.html" in alias
 
@@ -309,3 +311,27 @@ def test_variable_page_for_one_release(repo_dir):
     assert "In an extract" in page and "an answer" in page
     assert "<dt>Storage type</dt>" not in page and "<h2>Provenance" not in page
     assert "hand:" not in page and "rule:" not in page
+
+
+def test_renumbered_codes_are_found_and_listed_first(tmp_path):
+    """Task 80, page 5: a label that moved to another code (NSFG FMARITAL 1995 → 2002) is reported as
+    renumbered, with each label's old and new code, before anything else."""
+    dataset = dict(DATASET, releases=[
+        {"id": "r1", "label": "R1", "status": "superseded", "sources": ["cb"]},
+        {"id": "r2", "label": "R2", "status": "current", "sources": ["cb"]}])
+    old = [{"code": 1, "label": "Married", "kind": "valid"}, {"code": 3, "label": "Widowed", "kind": "valid"},
+           {"code": 4, "label": "Divorced", "kind": "valid"}]
+    new = [{"code": 1, "label": "MARRIED", "kind": "valid"}, {"code": 2, "label": "WIDOWED", "kind": "valid"},
+           {"code": 3, "label": "DIVORCED", "kind": "valid"}]
+    root = make_repo(tmp_path, dataset=dataset, variables=[dict(VARIABLES[0], release="r1", values=old)],
+                     groups=[], corrections=[])
+    write_jsonl(root / "metadata" / "releases" / "r2" / "variables.jsonl",
+                [dict(VARIABLES[0], release="r2", values=new)])
+    write_jsonl(root / "metadata" / "links.jsonl", [
+        {"from": {"release": "r1", "name": "q1"}, "to": {"release": "r2", "name": "q1"},
+         "relations": ["codes_changed"], "origin": {"origin": "rule", "rule": "same_name", "rule_version": "0.1"}}])
+    site.build(root)
+    page = read(root, "variables/q1.html")
+    assert "Codes renumbered in r2.</b> The same labels have different codes before and after: WIDOWED is 3 in r1 and 2 in r2; DIVORCED 4 → 3" in page
+    assert "<b>codes renumbered (2, 3, 4)</b>" in page and "codes added" not in page and "codes dropped" not in page
+    assert "<details open><summary>r1 → r2: codes renumbered" in page

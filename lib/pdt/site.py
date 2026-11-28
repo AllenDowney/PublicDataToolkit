@@ -756,8 +756,9 @@ metadata, not by the publisher. Corrected values are marked <span class="correct
             body.append(
                 "<p>Variable names are matched regardless of case, but the columns keep each release’s "
                 f"spelling{spelled}{weights_named}. Before stacking a variable, check its page. Where {esc(name)} "
-                "connects the variable across releases, the Releases section shows its name in each release and "
-                "what changed, such as its codes, its wording, or who was asked."
+                "connects the variable across releases, its “Across releases” section compares each release with "
+                "the one before and lists what to check before combining, such as renumbered codes, changed "
+                "wording, or a change in who was asked."
                 + (" Where it doesn’t, because the documentation differs in a way a rule can’t judge, "
                    "the variable has a separate page for each group of releases, and each page lists the others "
                    "under “The same name in other releases”." if split else "")
@@ -821,7 +822,9 @@ metadata, not by the publisher. Corrected values are marked <span class="correct
             rows.append(["Groups", "the sets of related variables it belongs to, such as questions with a "
                                    "shared stem"])
         if multi:
-            rows.append(["Releases", "the variable in each release: its name, and what changed"])
+            rows.append(["Across releases", "a summary of the variable’s history, what to check before combining, "
+                                            "and each release compared with the one before, with how the "
+                                            "connection was made"])
             if any(len(v) > 1 for v in self.by_name().values()):
                 rows.append(["The same name in other releases", "variables with the same name that "
                              f"{esc(name)} doesn’t connect to this one, to compare before combining"])
@@ -1188,7 +1191,7 @@ metadata, not by the publisher. Corrected values are marked <span class="correct
                 f"({esc(g['kind'])})</li>" for g in groups) + "</ul>")
 
         if len(lineage.members) > 1:
-            body.append(self.lineage_section(here, lineage))
+            body.append(self.across_section(here, lineage))
         body.append(self.same_name_section(here, lineage))
 
         links = [x for m in lineage.members for x in self.links_for(*m, here=here)]
@@ -1324,7 +1327,7 @@ metadata, not by the publisher. Corrected values are marked <span class="correct
         from .chains import span
         rels = [r for r in self.order if r in {m[0] for m in lineage.members}]
         if len(rels) > 1:
-            return f"In {len(rels)} releases, {esc(span(rels, self.order))}; see Releases below."
+            return f"In {len(rels)} releases, {esc(span(rels, self.order))}; see Across releases below."
         text = f"{esc(repo)} has {esc(rec['name'])} only in {esc(rel)}."
         if self.ds.get("scope"):
             text += (f" It covers selected variables ({esc(' '.join(self.ds['scope'].split()))}), so "
@@ -1392,54 +1395,290 @@ metadata, not by the publisher. Corrected values are marked <span class="correct
                  + " to set up, get the data, and load it from Python.</p>")
         return text
 
-    def releases_section(self, here, chain):
-        """The variable in each release: name, waves, and what differs from the latest release."""
-        from .chains import names_text
-        from .diff import compare_pair
-        current = self.records[chain.last]
-        cur_rel = chain.last[0]
-        rows, details = [], []
-        for m in chain.members:
-            rel, tab, name = m
+    # ------------------------------------------------------------ a variable across releases (Task 80, page 5)
+
+    def link_between(self, a, b):
+        """The link joining two records, either direction, or None."""
+        if not hasattr(self, "_link_index"):
+            self._link_index = {}
+            for link in self.repo.links:
+                f, t = link["from"], link["to"]
+                ka = (f.get("release"), f.get("table"), f["name"])
+                kb = (t.get("release"), t.get("table"), t["name"])
+                self._link_index[(ka, kb)] = self._link_index[(kb, ka)] = link
+        return self._link_index.get((a, b))
+
+    def compare_records(self, a, b, link):
+        """What changed from record a to the next release's record b, for a reader combining releases.
+
+        Returns a dict: items [(short text, important)], renumbered [(label, old, new)], codes (rows for a
+        side-by-side table, or []), texts [(what, before, after)], absent {field: side}, judged [relation]."""
+        from .compare import compare_text, strip_refs
+        from .diff import code_changes, compare_pair, question
+        changes = compare_pair(a, b)
+        items, texts, absent, judged = [], [], {}, []
+        if a["name"].upper() != b["name"].upper():
+            items.append((f"name ({a['name']} → {b['name']})", True))
+        for field, getter, word in (("label", lambda r: r.get("label"), "label"),
+                                    ("question", question, "question wording"),
+                                    ("universe", lambda r: universe_text(r.get("universe")) or None, "who was asked"),
+                                    ("description", lambda r: r.get("description"), "description")):
+            x, y = getter(a), getter(b)
+            if not x and not y:
+                continue
+            if not x or not y:
+                absent[field] = "first documented" if y else "not documented"
+                if field in ("universe", "question"):
+                    items.append((f"{word} {absent[field]}", False))
+                continue
+            if (changes.get(field) or {}).get("how") == "changed":
+                items.append((word, field != "label"))
+                texts.append((word, x, y))
+        # Codes: renumbered (a label that moved to another code), added, dropped, relabeled, kind changed.
+        va = {v["code"]: v for v in a.get("values") or []}
+        vb = {v["code"]: v for v in b.get("values") or []}
+        key = lambda v: strip_refs(v.get("label"))
+        la, lb = {}, {}
+        for v in va.values():
+            la.setdefault(key(v), []).append(v["code"])
+        for v in vb.values():
+            lb.setdefault(key(v), []).append(v["code"])
+        renumbered = [(vb[lb[k][0]].get("label"), la[k][0], lb[k][0]) for k in lb
+                      if k and len(lb[k]) == 1 and len(la.get(k, [])) == 1 and la[k][0] != lb[k][0]]
+        moved_old = {o for _, o, _ in renumbered}
+        moved_new = {n for _, _, n in renumbered}
+        cc = code_changes(a, b)
+        added = [e["code"] for e in cc.get("added", []) if e["code"] not in moved_new]
+        dropped = [e["code"] for e in cc.get("dropped", []) if e["code"] not in moved_old]
+        relabeled = [e["code"] for e in cc.get("relabeled", []) if e["code"] not in moved_new]
+        kinds = [e["code"] for e in cc.get("kind_changed", [])]
+        def codes_text(cs):
+            return ", ".join(str(c) for c in cs)
+        if renumbered:
+            items.append((f"codes renumbered ({codes_text(sorted({c for _, o, n in renumbered for c in (o, n)}, key=str))})", True))
+        if added:
+            items.append((f"codes added ({codes_text(added)})", True))
+        if dropped:
+            items.append((f"codes dropped ({codes_text(dropped)})", True))
+        if kinds:
+            items.append((f"missing-value kinds ({codes_text(kinds)})", True))
+        if relabeled:
+            items.append((f"code labels ({codes_text(relabeled)})", True))
+        rows = []
+        if renumbered or added or dropped or kinds or relabeled:
+            show = set(va) | set(vb) if renumbered else set(added + dropped + kinds + relabeled)
+            def cell(v):
+                if v is None:
+                    return "—"
+                text = esc(v.get("label") or "")
+                if v.get("kind") != "valid":
+                    text += f' <span class="origin">({esc(self.means_text(v))})</span>'
+                return text
+            for c in sorted(show, key=lambda c: natural_code(str(c))):
+                rows.append([f"<code>{esc(c)}</code>", cell(va.get(c)), cell(vb.get(c))])
+        if (changes.get("valid_range") or {}).get("how") == "documented":
+            items.append(("valid range", True))
+            texts.append(("valid range", "; ".join(range_text(r) for r in valid_ranges(a)) or "none",
+                          "; ".join(range_text(r) for r in valid_ranges(b)) or "none"))
+        if "measure" in changes:
+            items.append(("kind of answer", False))
+        # Relations the link states that the documentation doesn't show: a judgment, or the publisher's word.
+        shown = {"universe_changed": "who was asked" in {w for w, _, _ in texts},
+                 "wording_changed": "question wording" in {w for w, _, _ in texts},
+                 "codes_changed": bool(renumbered or added or dropped or kinds),
+                 "labels_changed": bool(relabeled or renumbered) or any(w == "label" for w, _, _ in texts)
+                 or bool(cc.get("relabeled_text_only")),
+                 "range_changed": "valid range" in {w for w, _ in items},
+                 "renamed": a["name"].upper() != b["name"].upper()}
+        for r in (link or {}).get("relations", []):
+            if r in shown and not shown[r]:
+                judged.append(r)
+                items.append((f"{self.PLAIN_RELATIONS[r][0].lower()} ({self.how_linked(link)})", True))
+        items.sort(key=lambda x: not x[1])          # what matters for combining first
+        return {"items": items, "renumbered": renumbered, "codes": rows, "texts": texts, "absent": absent,
+                "judged": judged}
+
+    def how_linked(self, link, short=True):
+        """How a connection was made, in words: the publisher says so, a rule, or a judgment."""
+        o = (link or {}).get("origin") or {}
+        if o.get("origin") == "hand":
+            return "a judgment" + (f", {o['date']}" if o.get("date") else "")
+        if o.get("origin") == "model":
+            return "a model’s judgment" + ("" if o.get("reviewed") else ", not reviewed")
+        if o.get("origin") == "rule":
+            return "a rule"
+        pub = self.ds.get("publisher") or {}
+        return f"{pub.get('short_name') or pub.get('name') or 'the publisher'} says so"
+
+    def across_section(self, here, lineage):
+        """The variable in each release, each compared with the release before: a generated summary, what
+        to check before combining, a row per release, and each change side by side. The documentation's
+        differences only; never that two releases measure the same thing (guideline 3)."""
+        from .chains import span
+        pub = self.ds.get("publisher") or {}
+        pub_short = pub.get("short_name") or pub.get("name") or "the publisher"
+        repo = self.repo_name()
+        pos = {r: i for i, r in enumerate(self.order)}
+        members = sorted(lineage.members, key=lambda m: (pos[m[0]], str(m[1]), m[2]))
+        rels = list(dict.fromkeys(m[0] for m in members))
+        latest = self.records[lineage.latest.last]
+        name = latest["name"]
+
+        names = list(dict.fromkeys(m[2].upper() for m in members))
+        text = f"{esc(name)} is in {len(rels)} releases, from {esc(rels[0])} to {esc(rels[-1])}"
+        if len(names) == 1:
+            text += ", always under this name"
+        else:
+            by = {}
+            for m in members:
+                by.setdefault(m[2], []).append(m[0])
+            text += ", under the names " + ", ".join(f"{esc(n)} ({esc(span(r, self.order))})" for n, r in by.items())
+        text += "."
+        gaps = [r for r in self.order[pos[rels[0]]:pos[rels[-1]] + 1] if r not in rels]
+        if gaps:
+            text += f" It isn’t in {esc(', '.join(gaps))}."
+        text += (f" {esc(repo)} connects each release to the next and lists what changed in {esc(pub_short)}’s "
+                 "documentation. It doesn’t make the releases comparable: recoding them to one set of codes is "
+                 f"yours to do (see {self.link(here, 'using.html#combine', 'Combine releases')}).")
+        out = ['<h2 id="across">Across releases</h2>', f"<p>{text}</p>"]
+
+        rows, blocks, check, nothing = [], [], {}, False
+        absent_rels = {"universe": [], "question": []}
+        for i, m in enumerate(members):
             rec = self.records[m]
-            changes = {} if m == chain.last else compare_pair(rec, current)
-            real = {k: v for k, v in changes.items()
-                    if not (isinstance(v, dict) and v.get("how") in ("text_only", "reference_only", "observed"))}
-            codes = real.get("codes", {})
-            if "codes" in real:
-                kinds = [k for k in ("added", "dropped", "relabeled", "kind_changed") if codes.get(k)]
-                if not kinds:
-                    real.pop("codes")
-            what = ("current" if m == chain.last else
-                    ", ".join(k.replace("_", " ") for k in real) or f"same as {cur_rel}")
+            for f in absent_rels:
+                if not (rec.get("questions") if f == "question" else rec.get("universe")):
+                    absent_rels[f].append(m[0])
+            av = rec.get("availability") or []
+            line = availability_line(rec, self.waves[m[0]], self.dim_label("form"))
+            answers = (av[0]["n"] if len(av) == 1 and isinstance(av[0].get("n"), int)
+                       else "" if line == m[0] else esc(line))
+            name_cell = f"<code>{esc(m[2])}</code>"
             if self.index.corrected.get(m):
-                what += ' <span class="corrected">corrected</span>'
-            rows.append([self.link(here, self.release_path(rel, tab), rel), f"<code>{esc(name)}</code>",
-                         esc(availability_line(rec, self.waves[rel], self.dim_label("form"))), what])
-            if real:
+                name_cell += ' <span class="corrected">corrected</span>'
+            if i == 0:
+                rows.append([m, name_cell, answers, "(first release)", ""])
+                continue
+            prev = members[i - 1]
+            link = self.link_between(prev, m)
+            c = self.compare_records(self.records[prev], rec, link)
+            real = [(t, imp) for t, imp in c["items"] if not t.endswith("first documented")
+                    and not t.endswith("not documented")]
+            what = "; ".join(f"<b>{esc(t)}</b>" if t.startswith("codes renumbered") else esc(t)
+                             for t, _ in c["items"])
+            if not real:
+                what = "nothing in the documentation" + (f"; {what}" if what else "")
+                nothing = True
+            how = (self.how_linked(link) + (f' <span class="origin">({esc(link["origin"].get("rule"))})</span>'
+                                             if (link.get("origin") or {}).get("origin") == "rule" else "")
+                   if link else "not connected directly")
+            rows.append([m, name_cell, answers, what, how])
+            pair = f"{prev[0]} → {m[0]}"
+            for t, imp in real:
+                if imp:
+                    kind = t.split(" (")[0]
+                    check.setdefault(kind, []).append((m[0], c, link, prev[0]))
+            evidence = "".join(f"<li>{esc(e.get('citation'))}"
+                               + (f' — <a href="{esc(e["url"])}">{esc(e["url"])}</a>' if e.get("url") else "")
+                               + (f'<blockquote>{esc(e["quote"])}</blockquote>' if e.get("quote") else "")
+                               + "</li>" for e in (link or {}).get("evidence", []))
+            if real or evidence:
                 parts = []
-                for field in ("label", "question", "universe", "description"):
-                    if field in real:
-                        before = real[field]["from"]
-                        before = universe_text(before) if field == "universe" else before
-                        parts.append((field.capitalize(), text_block(before or "")))
-                if rec.get("values") or current.get("values"):
-                    diff_items = code_diff(rec.get("values") or [], current.get("values") or [])
-                    if diff_items != ["order or other code fields changed"]:
-                        parts.append((f"Codes, compared with {esc(cur_rel)}",
-                                      '<ul class="diff">' + "".join(f"<li>{d}</li>" for d in diff_items) + "</ul>"))
-                if "valid_range" in real:
-                    parts.append(("Valid range", "<br>".join(
-                        esc(range_text(r)) for r in valid_ranges({"valid_range": real["valid_range"].get("from")})) or "none"))
-                for field in ("measure", "implied_decimals"):
-                    if field in real:
-                        parts.append((field.replace("_", " ").capitalize(), esc(real[field].get("from"))))
-                details.append(f"<details><summary>{esc(rel)}: {esc(name)}, what differs from "
-                               f"{esc(cur_rel)}</summary>" + dl(parts) + "</details>")
-        out = []
-        if len(chain.members) > 1:
-            out += [table(["Release", "Name", self.dim_label("wave") + "s", "Differs from " + cur_rel], rows)]
-            out += details
+                if c["codes"]:
+                    parts.append(table(["Code", esc(prev[0]), esc(m[0])], c["codes"]))
+                for word, x, y in c["texts"]:
+                    parts.append(f"<p>{esc(word.capitalize())}: “{esc(x)}” in {esc(prev[0])}; "
+                                 f"“{esc(y)}” in {esc(m[0])}.</p>")
+                for r in c["judged"]:
+                    parts.append(f"<p>{esc(self.PLAIN_RELATIONS[r][0])}: {esc(self.how_linked(link))}; "
+                                 f"{esc(pub_short)}’s documentation doesn’t show it.</p>")
+                if link:
+                    o = link.get("origin") or {}
+                    parts.append(f"<p>How the connection was made: {esc(self.how_linked(link))}"
+                                 + (f' <span class="origin">({esc(o.get("rule"))} {esc(o.get("rule_version"))})</span>'
+                                    if o.get("origin") == "rule" else "")
+                                 + (f". {esc(o['note'])}" if o.get("note") else ".") + "</p>"
+                                 + (f'<p class="origin">Note: {esc(link["note"])}</p>' if link.get("note") else "")
+                                 + (f"<p>Evidence:</p><ul>{evidence}</ul>" if evidence else ""))
+                summary = "; ".join(t for t, _ in real) or "the evidence for the connection"
+                blocks.append((bool(c["renumbered"]) or any(t.startswith(("codes added", "codes dropped"))
+                                                            for t, _ in real),
+                               f"<summary>{esc(pair)}: {esc(summary)}</summary>" + "".join(parts)))
+
+        # What to check before combining, from the comparisons
+        items = []
+        for m_rel, c, link, p_rel in check.get("codes renumbered", []):
+            (l0, o0, n0), *more = c["renumbered"]
+            moves = f"{esc(l0)} is {esc(o0)} in {esc(p_rel)} and {esc(n0)} in {esc(m_rel)}" + "".join(
+                f"; {esc(l)} {esc(o)} → {esc(n)}" for l, o, n in more)
+            items.append(f"<b>Codes renumbered in {esc(m_rel)}.</b> The same labels have different codes "
+                         f"before and after: {moves}.")
+        for kind, label in (("codes added", "Codes added"), ("codes dropped", "Codes dropped"),
+                            ("missing-value kinds", "Missing-value kinds changed"),
+                            ("code labels", "Code labels changed"), ("question wording", "Question wording changed"),
+                            ("who was asked", "Who was asked changed"), ("valid range", "Valid range changed"),
+                            ("name", "Renamed")):
+            if check.get(kind):
+                items.append(f"<b>{label}</b> in {esc(', '.join(e[0] for e in check[kind]))}.")
+        for kind, entries in check.items():
+            for m_rel, c, link, _ in entries:
+                for r in c["judged"]:
+                    if self.PLAIN_RELATIONS[r][0].lower() == kind:
+                        items.append(f"<b>{esc(self.PLAIN_RELATIONS[r][0])} in {esc(m_rel)},</b> by "
+                                     f"{esc(self.how_linked(link))}; {esc(pub_short)}’s documentation doesn’t show "
+                                     "it" + (f": {esc(link['note'])}" if link.get("note") else ".")
+                                     )
+        if absent_rels["universe"] and len(absent_rels["universe"]) < len(rels):
+            items.append(f"Who was asked isn’t in {esc(pub_short)}’s documentation for "
+                         f"{esc(span(absent_rels['universe'], self.order))}, so changes in it there can’t be seen.")
+        if absent_rels["question"] and len(absent_rels["question"]) < len(rels):
+            items.append(f"The question text isn’t in {esc(pub_short)}’s documentation for "
+                         f"{esc(span(absent_rels['question'], self.order))}, so changes in it there can’t be seen.")
+        elif absent_rels["question"] and latest.get("variable_type") in ("recode", "computed"):
+            items.append(f"{esc(name)} is a recode, so there’s no question text to compare.")
+        if items:
+            out.append("<p><b>Check before combining:</b></p><ul>" + "".join(f"<li>{x}</li>" for x in items)
+                       + "</ul>")
+
+        # Consecutive releases with nothing changed, the same name and the same kind of connection: one row.
+        merged = []
+        for r in rows:
+            last = merged[-1] if merged else None
+            if (last and r[3] == "nothing in the documentation" and last[0][-1] is not None
+                    and last[3] == r[3] and last[1] == r[1] and last[4] == r[4]):
+                last[0].append(r[0])
+                last[2].append(r[2])
+            else:
+                merged.append([[r[0]], r[1], [r[2]], r[3], r[4]])
+        cells = []
+        for ms, name_cell, ans, what, how in merged:
+            if len(ms) == 1:
+                rel_cell = self.link(here, self.release_path(ms[0][0], ms[0][1]), ms[0][0])
+            else:
+                rel_cell = (self.link(here, self.release_path(ms[0][0], ms[0][1]), ms[0][0]) + "–"
+                            + self.link(here, self.release_path(ms[-1][0], ms[-1][1]), ms[-1][0]))
+            nums = [a for a in ans if isinstance(a, int)]
+            if len(ans) == 1:
+                a_cell = f"{ans[0]:,}" if isinstance(ans[0], int) else ans[0]
+            elif len(nums) == len(ans):
+                a_cell = f"{min(nums):,} to {max(nums):,}"
+            else:
+                a_cell = ""
+            cells.append([rel_cell, name_cell, a_cell, what, how])
+        headers = ["Release", "Name", "Answers", "What changed from the release before", "How the connection was made"]
+        if not any(c[2] for c in cells):
+            headers.pop(2)
+            cells = [c[:2] + c[3:] for c in cells]
+        out.append(table(headers, cells))
+        if nothing:
+            out.append('<p class="origin">“Nothing in the documentation” means the labels, codes, and (where '
+                       "given) who was asked and the question are the same apart from case, spacing and markers "
+                       "like item numbers; it doesn’t mean the two releases measure the same thing.</p>")
+        if blocks:
+            out.append("<h3>The changes, release by release</h3>")
+            first_big = next((i for i, (big, _) in enumerate(blocks) if big), None)
+            for i, (_, block) in enumerate(blocks):
+                out.append(f"<details{' open' if i == first_big else ''}>{block}</details>")
         return "\n".join(out)
 
     def by_name(self):
@@ -1476,58 +1715,6 @@ metadata, not by the publisher. Corrected values are marked <span class="correct
                 "this repository doesn\'t connect it to this page: their documentation differs (in the labels, "
                 "codes, question or who was asked) in a way that a rule can\'t judge, and no source says they are "
                 "the same. Compare the pages before combining them.</p><ul>" + items + "</ul>")
-
-    def lineage_section(self, here, lineage):
-        """The variable's runs: releases with the same meaning, oldest first, and the change
-        between runs (the link's relations and evidence). The record above is the latest run's."""
-        from .chains import names_text, span
-        latest = lineage.latest
-        out = ["<h2>Releases</h2>"]
-        if len(lineage.chains) == 1:
-            out.append("<p>This variable in each release, joined by the links between releases. "
-                       f"The record above is {esc(latest.last[0])}'s; the rest list only what differs.</p>")
-            out.append(self.releases_section(here, latest))
-            return "\n".join(out)
-        out.append(f"<p>This variable runs over {len(lineage.chains)} spans of releases. Within a span "
-                   "the links say the meaning stayed the same; between spans, a link says what changed. "
-                   f"The record above is {esc(latest.last[0])}'s.</p>")
-        for chain in lineage.chains:
-            for link, earlier in lineage.changes(chain):
-                out.append(self.change_between(link, earlier, chain))
-            rels = [m[0] for m in chain.members]
-            heading = f"{span(rels, self.order)}: {names_text(chain, self.order)}"
-            out.append(f'<h3 class="run">{esc(heading)}' + (" (current)" if chain is latest else "") + "</h3>")
-            if chain is not latest:
-                rec = self.records[chain.last]
-                if rec.get("label"):
-                    out.append(f'<p class="label">{esc(rec["label"])}</p>')
-                for q in rec.get("questions") or []:
-                    out.append(text_block(q.get("text", "")))
-                if rec.get("values"):
-                    out.append('<p class="origin">Codes: ' + esc("; ".join(
-                        f"{v.get('code')} {v.get('label') or ''}".strip() for v in rec["values"])) + "</p>")
-                if valid_ranges(rec):
-                    out.append('<p class="origin">Valid range: ' + esc("; ".join(
-                        range_text(r) for r in valid_ranges(rec))) + "</p>")
-            out.append(self.releases_section(here, chain))
-        return "\n".join(out)
-
-    def change_between(self, link, earlier, later):
-        """One change between runs: the link's relations, origin, note and evidence."""
-        rel_a, _, name_a = earlier.last
-        rel_b, _, name_b = later.members[0]
-        ev = "".join(f"<li>{esc(e.get('citation'))}"
-                     + (f' — <a href="{esc(e["url"])}">{esc(e["url"])}</a>' if e.get("url") else "")
-                     + (f'<blockquote>{esc(e["quote"])}</blockquote>' if e.get("quote") else "")
-                     + "</li>" for e in link.get("evidence", []))
-        parts = [f'<div class="change"><p><strong>Changed</strong> from {esc(rel_a)} ({esc(name_a)}) to '
-                 f"{esc(rel_b)} ({esc(name_b)}): {esc(', '.join(link['relations']))} "
-                 f'<span class="origin">{esc(origin_text(link["origin"]))}</span></p>']
-        if link.get("note"):
-            parts.append(f"<p>{esc(link['note'])}</p>")
-        if ev:
-            parts.append(f"<ul>{ev}</ul>")
-        return "".join(parts) + "</div>"
 
     def alias_page(self, path, target):
         """A page at an older name that sends the reader to the variable's page."""
