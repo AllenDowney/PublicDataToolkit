@@ -86,7 +86,7 @@ A release whose data describe an earlier period than the collection, such as ASE
 - an `id`, which is also its directory under the release;
 - a label, and the source files it comes from;
 - the `key` columns that identify a row;
-- `references` to other tables, like foreign keys: a pregnancy's `CASEID` refers to the female respondent table. A reference that holds only for some rows names them with `when`: a FARS person's (`ST_CASE`, `VEH_NO`) refers to the vehicle table only `when` `PER_TYP` is an occupant of a vehicle in transport. Columns can have several references, with different conditions and targets.
+- `references` to other tables, like foreign keys: a pregnancy's `CASEID` refers to the female respondent table. A reference that holds only for some rows names them with `when`: a FARS person's (`ST_CASE`, `VEH_NO`) refers to the vehicle table only `when` `PER_TYP` is an occupant of a vehicle in transport. Columns can have several references, with different conditions and targets. `target_columns` names the other table's columns when their names differ (a CPS ASEC person's `PH_SEQ` matches the household's `H_SEQ`), and `description` says what a reference means when the columns don't (a person's `PEPAR1` points to the person's first parent).
 
 Its records go in `metadata/releases/<release>/<table>/variables.jsonl`. A release with one file lists no tables and keeps its records in `metadata/releases/<release>/variables.jsonl`. A reference can also point to a table in another dataset, such as a code list published separately.
 

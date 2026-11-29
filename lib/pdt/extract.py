@@ -25,6 +25,8 @@ the extract has no analysis choices of its own. A dataset repo's
   checks it. For checking existing code against the extract: `missing`, `unresolved` and
   `not_asked_from_availability` don't apply, and text keeps its spaces. A publisher token such as
   Stata's `.d` comes back as its text.
+- A variable stored without its decimal point (`implied_decimals`, a CPS weight of 255212 for
+  2552.12) is divided, and the report says so; `original=True` keeps the stored number.
 - Text answers lose leading and trailing spaces, which a fixed-width file pads them with
   (the NSFG's 2002 CASEID, declared str12, is "        2298"); the report says which
   variables and how many values. `exact_text=True` keeps them as the file has them. Codes
@@ -192,6 +194,11 @@ def extract(root, release, variables, table=None, missing=None, unresolved=None,
                               f"outside its availability read as not_asked, {split['other']:,} inside it as "
                               "their other types")
             out[name] = _typed(series, frame[name])
+            places = rec.get("implied_decimals")
+            if places:
+                out[name] = pd.to_numeric(out[name], errors="coerce") / 10 ** places
+                report.append(f"{name}: divided by {10 ** places:,}, its {places} implied decimal place"
+                              f"{'s' if places > 1 else ''} (original=True, or --original, keeps the stored number)")
             if not exact_text:
                 out[name], n = _strip_text(out[name], frame[name])
                 if n:

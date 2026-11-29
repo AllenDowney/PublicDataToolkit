@@ -254,7 +254,7 @@ def test_change_pages_only_where_something_changed(tmp_path):
                 [dict(VARIABLES[0], release="r3", label="Question one, revised")])
     manifest = site.build(root)
     assert sorted(f for f in manifest["files"] if f.startswith("changes/")) == ["changes/r2--r3.html"]
-    assert "No variable changed between: r1 → r2." in read(root, "index.html")
+    assert "No documented changes were found among the variables pdt-toy covers between: r1 → r2." in read(root, "index.html")
 
 
 def test_code_of_links_column_and_code(tmp_path):

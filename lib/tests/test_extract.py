@@ -194,3 +194,19 @@ def test_text_answers_lose_their_padding(tmp_path, monkeypatch):
     assert any("caseid: leading and trailing spaces removed from 2 text values" in line for line in r.report)
     r = extract(root, "r1", ["caseid"], exact_text=True)
     assert cells(r.frame["caseid"]) == ["  2298", "17", " 3 ", None, "x"]
+
+
+def test_implied_decimals_are_divided(tmp_path, monkeypatch):
+    """A weight stored as 255212 for 2552.12 comes out divided, reported; original keeps the stored number."""
+    import sys
+    mod = sys.modules[__name__]
+    rec = {"dataset": "toy", "release": "r1", "name": "wt", "storage_type": "integer", "implied_decimals": 2,
+           "values": [missing(-1, "NIU", "inap")], "provenance": {"record": ORIGIN}}
+    monkeypatch.setattr(mod, "RECORDS", RECORDS + [rec])
+    monkeypatch.setattr(mod, "RAW", RAW.assign(wt=[255212, 100, -1, 0, 5]))
+    root = make_repo(tmp_path, corrections=[])
+    r = extract(root, "r1", ["wt"])
+    assert cells(r.frame["wt"]) == [2552.12, 1.0, None, 0.0, 0.05]
+    assert any("wt: divided by 100, its 2 implied decimal places" in line for line in r.report)
+    r = extract(root, "r1", ["wt"], original=True)
+    assert cells(r.frame["wt"]) == [255212, 100, -1, 0, 5]

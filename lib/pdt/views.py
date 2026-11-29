@@ -305,7 +305,19 @@ def when_text(when):
     """A reference's condition: "PER_TYP is 1, 2 or 9"."""
     if not when:
         return ""
-    values = [str(v) for v in when.get("in", [])]
+    raw = list(when.get("in", []))
+    values = []
+    if raw and all(isinstance(v, int) and not isinstance(v, bool) for v in raw):
+        runs, ordered = [], sorted(set(raw))
+        for v in ordered:                               # 1, 2, ..., 16 -> "1–16"
+            if runs and v == runs[-1][1] + 1:
+                runs[-1][1] = v
+            else:
+                runs.append([v, v])
+        for a, b in runs:
+            values += [f"{a}–{b}"] if b - a >= 2 else [str(x) for x in range(a, b + 1)]
+    else:
+        values = [str(v) for v in raw]
     listed = values[0] if len(values) == 1 else ", ".join(values[:-1]) + " or " + values[-1]
     return f"{when.get('column')} is {listed}"
 

@@ -350,6 +350,10 @@
                         "description": "Omit when the other table is in the same dataset, e.g. a code list published separately.",
                         "$ref": "common.schema.json#/$defs/id"
                       },
+                      "description": {
+                        "description": "What the reference means, when the columns don't say, e.g. 'the person's first parent' for a person's PEPAR1 pointing to another person row.",
+                        "type": "string"
+                      },
                       "target_columns": {
                         "description": "The other table's columns, when their names differ.",
                         "type": "array",
