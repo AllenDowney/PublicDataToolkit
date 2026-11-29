@@ -126,7 +126,7 @@ def test_using_data_section_follows_the_terms(tmp_path):
     root = make_repo(tmp_path / "b", dataset=d)
     build(root)
     text = read(root, "using.html")
-    assert "don\u2019t let the data be shared here" in text and "scripts/extract.py" not in text
+    assert "doesn\u2019t distribute Toy Publisher\u2019s data" in text and "scripts/extract.py" not in text
     assert "from pdt.extract import extract" in text
     (root / "scripts").mkdir()
     (root / "scripts" / "extract.py").write_text("")

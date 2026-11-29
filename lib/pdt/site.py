@@ -855,18 +855,19 @@ source confirms them, and <span class="corrected">proposed correction</span> whe
             intro = (f"<p>The converted files are in this repository’s data release, "
                      f'<a href="{esc(dr["url"])}">{esc(dr.get("tag") or dr["url"])}</a>. Or build them from '
                      f"{esc(pub_short)}’s files")
-        elif terms.get("data") == "ship":
-            intro = f"<p>{esc(name)} downloads {esc(pub_short)}’s public files and converts them"
+        else:
             srcs = {x.get("id"): x for x in self.repo.sources.get("sources", [])}
             latest = next((r for r in ds.get("releases", []) if r["id"] == rel), {})
-            if any(srcs.get(x, {}).get("kind") == "data" and srcs.get(x, {}).get("acquisition") == "manual"
-                   for x in latest.get("sources") or []):
-                intro = (f"<p>{esc(name)} converts {esc(pub_short)}’s public files. {esc(pub_short)}’s data file "
-                         "has to be downloaded by hand: <code>make download</code> says where to get it and where "
-                         "to put it, and fetches the rest")
-        else:
-            intro = (f"<p>{esc(pub_short)}’s terms don’t let the data be shared here, so it comes from "
-                     f"{esc(pub_short)}: {esc(name)} downloads the files and converts them")
+            manual = any(srcs.get(x, {}).get("kind") == "data" and srcs.get(x, {}).get("acquisition") == "manual"
+                         for x in latest.get("sources") or [])
+            intro = "<p>" + (f"{esc(name)} doesn’t distribute {esc(pub_short)}’s data, so it comes from "
+                             f"{esc(pub_short)}. " if terms.get("data") != "ship" else "")
+            if manual:
+                intro += (f"{esc(name)} converts {esc(pub_short)}’s public files. {esc(pub_short)}’s data file "
+                          "has to be downloaded by hand: <code>make download</code> says where to get it and "
+                          "where to put it, and fetches the rest")
+            else:
+                intro += f"{esc(name)} downloads {esc(pub_short)}’s public files and converts them"
         if terms.get("url"):
             intro += f'. First read <a href="{esc(terms["url"])}">{esc(pub_short)}’s terms</a>; then:</p>'
         else:
