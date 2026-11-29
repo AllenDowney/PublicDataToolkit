@@ -52,7 +52,7 @@ def test_corrections_shown_with_evidence(repo_dir):
     site.build(repo_dir)
     page = read(repo_dir, "variables/q2.html")
     assert "And this one?" in page and "And this?" in page
-    assert 'class="corrected"' in page and "Questionnaire" in page and "verified" in page
+    assert 'class="corrected"' in page and "Questionnaire" in page and "Confirmed" in page
     about = read(repo_dir, "about.html")
     assert 'id="corrections"' in about and "q2" in about and "Truncated." in about
     assert 'about.html#corrections' in read(repo_dir, "index.html")
@@ -423,3 +423,17 @@ def test_float_ranges_are_rounded():
     from pdt.ranges import range_text
     assert range_text({"min": 0.07397235120467827, "max": 14.272461891160601}) == "0.074–14.2725"
     assert range_text({"min": 1, "max": 7}) == "1–7"
+
+
+def test_long_release_links_to_the_variables_index(repo_dir, monkeypatch):
+    site.build(repo_dir)                                # short: the release page lists its variables
+    assert 'href="../variables/q1.html"' in read(repo_dir, "releases/r1.html")
+    assert not (repo_dir / "docs" / "variables.html").exists()
+    monkeypatch.setattr(site.Site, "LONG_LIST", 1)      # long: it links to variables.html instead
+    site.build(repo_dir)
+    page = read(repo_dir, "releases/r1.html")
+    assert "too many to list" in page and 'href="../variables.html"' in page
+    assert 'href="../variables/q1.html"' not in page    # q1 has no correction: not listed
+    index = read(repo_dir, "variables.html")
+    assert index.index('href="variables/q1.html"') < index.index('href="variables/q2.html"')
+    assert 'href="variables.html"' in read(repo_dir, "index.html")
