@@ -175,8 +175,16 @@ class Site:
         return bool((self.dims.get("wave") or {}).get("column"))
 
     def plural(self, dim):
-        word = self.dim_label(dim)
-        return word if word.endswith("s") else word + "s"
+        """"years", "study years", "years the incident occurred"."""
+        words = self.dim_label(dim).split()
+        i = 0 if len(words) > 2 else len(words) - 1
+        if words and not words[i].endswith("s"):
+            words[i] += "s"
+        return " ".join(words)
+
+    def asked(self):
+        """"it was asked in" for a survey; "it covers" for other data."""
+        return "it was asked in" if self.ds.get("kind") == "survey" else "it covers"
 
     def years_text(self, rec, rel, short=False):
         """"30 of the 35 years, 1977–2024 (not 1986); on ballots A and C from 1988", or "1977–2024 (30 years)"
@@ -337,13 +345,14 @@ source confirms them, and <span class="corrected">proposed correction</span> whe
         nvars = len(self.repo.tables.get(releases[-1], {}).get(None, [])) if releases else 0
         if self.waves_in_file:
             forms = f" and {self.plural('form')}" if "form" in self.dims else ""
+            work = ["finding a variable" + (" among thousands" if nvars >= 1000 else ""),
+                    f"finding the {self.plural('wave')}{forms} {self.asked()}", "looking up what each code means"]
+            if multi:
+                work.append(f"keeping up as {esc(pub_short)} revises the data")
             body.append(
-                f"<p>Working with {esc(short)} data takes a lot of repetitive work: finding a variable"
-                + (" among thousands" if nvars >= 1000 else "")
-                + f", finding the {self.plural('wave')}{forms} it was asked in, looking up what each code means"
-                + (f", and keeping up as {esc(pub_short)} revises the data" if multi else "")
-                + ". Researchers often write their own code for this, or adapt code written for earlier projects, "
-                "and then maintain it as new releases come out.</p>")
+                f"<p>Working with {esc(short)} data takes a lot of repetitive work: " + ", ".join(work[:-1])
+                + ", and " + work[-1] + ". Researchers often write their own code for this, or adapt code written "
+                "for earlier projects, and then maintain it as new releases come out.</p>")
         elif multi:
             body.append(
                 f"<p>Working with {esc(short)} data across releases takes a lot of repetitive work: finding the "
@@ -365,13 +374,16 @@ source confirms them, and <span class="corrected">proposed correction</span> whe
         if self.waves_in_file:
             forms = f" and {self.plural('form')}" if "form" in self.dims else ""
             count = f" each of its {nvars:,} variables" if nvars and not ds.get("scope") else " each variable"
+            parts = [self.documents_what(), f"the {self.plural('wave')}{forms} {self.asked()}"]
+            if multi:
+                parts.append(f"how it changed between {esc(pub_short)}’s releases of the data")
             body.append(
                 f"<p><b>{esc(repo)} does that work once, in the open.</b> It converts {esc(pub_short)}’s "
                 f"{esc(short)} data{span} to one file format, and documents{count}: its "
-                + self.documents_what() + f", the {self.plural('wave')}{forms} it was asked in"
-                + (f", and how it changed between {esc(pub_short)}’s releases of the data" if multi else "")
+                + ", ".join(parts[:-1]) + ", and " + parts[-1]
                 + f", with each fact traced to {esc(pub_short)}’s documentation or data. You can look up a "
-                f"variable, see where it was asked, and {extract}.</p>")
+                f"variable, see " + ("where it was asked" if self.ds.get("kind") == "survey" else
+                                     f"which {self.plural('wave')} it covers") + f", and {extract}.</p>")
         else:
             body.append(
                 f"<p><b>{esc(repo)} does that work once, in the open.</b> It converts {esc(short)} data{span} to "
@@ -1010,7 +1022,7 @@ source confirms them, and <span class="corrected">proposed correction</span> whe
         recs = [rec for _, _, rec in self.index.entries]
         rows = [["The top", ("the label, release, the " + esc(self.plural("wave"))
                              + (f" and {esc(self.plural('form'))}" if "form" in self.dims else "")
-                             + " it was asked in, kind of answer" if self.waves_in_file else
+                             + " " + self.asked() + ", kind of answer" if self.waves_in_file else
                              "the label, release, data file, number of answers, kind of answer")
                             + f", links to other releases, and where the variable is in {esc(pub_short)}’s documentation"]]
         if any(r.get("description") for r in recs):
@@ -1535,7 +1547,7 @@ source confirms them, and <span class="corrected">proposed correction</span> whe
         if self.waves_in_file and rec.get("availability"):
             what += f", the {self.plural('wave')}" + (f" and {self.plural('form')}" if any(
                 a.get("form") is not None for a in rec["availability"]) else "") \
-                + (" it was asked in" if self.has_question(rec) else " it covers")
+                + (" " + self.asked() if self.has_question(rec) else " it covers")
         intro = (f"This page documents <code>{esc(rec['name'])}</code> in {esc(where)}: {what}, and how to load it. "
                  "It also " + ("traces how it changed across releases and " if len(lineage.members) > 1 else "")
                  + "shows where each fact came from.")
@@ -2399,7 +2411,7 @@ source confirms them, and <span class="corrected">proposed correction</span> whe
         """Every group, by kind, with its size: the place to find what goes with a variable."""
         here = "groups.html"
         body = [f"<p>Sets of related variables in {esc(self.repo_name())}: {self.groups_summary()}. Each group "
-                "has a page listing its variables, with their labels and where they were asked.</p>"]
+                "has a page listing its variables, with their labels and " + esc(self.plural("wave")) + ".</p>"]
         kinds = {}
         for g in self.repo.groups:
             kinds.setdefault(g["kind"], []).append(g)
