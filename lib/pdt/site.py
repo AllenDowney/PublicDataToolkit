@@ -595,8 +595,9 @@ source confirms them, and <span class="corrected">proposed correction</span> whe
         body.append(
             f"<h2>How the repository was built</h2><p>{esc(name)} is part of {toolkit}, an open-source project that turns "
             "public datasets into well-documented repositories with the same structure, so code written for one "
-            f"works with the others. Contributions are welcome: more {esc(short)} variables, corrections, and other "
-            f"datasets.</p><p>{esc(name)} was built with AI assistance, following the toolkit\'s instructions. AI tools "
+            f"works with the others. Contributions are welcome: "
+            + (f"more {esc(short)} variables, corrections, and other datasets" if ds.get("scope")
+               else "corrections and other datasets") + f".</p><p>{esc(name)} was built with AI assistance, following the toolkit\'s instructions. AI tools "
             f"read {esc(pub_short)}\'s documentation and data files and recorded what they say in structured "
             "records, with the source of each fact and each judgment labeled. Automated checks (below) test that "
             "the records are consistent with the data and that the conversion is faithful; they don\'t guarantee "
