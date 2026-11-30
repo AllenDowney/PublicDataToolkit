@@ -38,6 +38,8 @@ A site that passes goes to Allen to push. v0.2.8 is tagged (2026-11-30); a site'
 
 ## Decisions
 
+- 2026-11-30 (Allen): a site is ready when its own inputs and records have no open high-priority finding, regenerated on the current tag with 0 check failures; generator findings go to the next version without holding it. Publish ready sites in batches (the plan, "When a site is ready").
+
 - 2026-11-30 (Allen), standing rule for terms: comply with what publishers' pages require; where they're ambiguous or silent, proceed unless there's a clear prohibition. Workers decide and record a dated basis; terms questions no longer go to Allen. This replaces "silence is not a basis".
 
 - 2026-11-30 (Allen): orange's session unblocked for the ANES and CES terms edits. PISA: the OECD's credit requirement, and that it passes on to reusers, is stated on the site and in the README, with no LICENSE clause; the records are treated as an adaptation, so the OECD's adaptation disclaimer goes in the notice and the README.

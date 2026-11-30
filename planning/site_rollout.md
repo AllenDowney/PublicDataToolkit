@@ -82,6 +82,10 @@ The outside reviews worked because the reviewer saw only the pages, not our reas
 3. **A second pass** on the revised pages, by a new reviewer with the same inputs, to catch what the fixes broke. Stop when that pass finds nothing high-priority.
 4. **Main's read.** Main reads the home page and two other pages of each site before it goes to Allen. Allen reads whatever he wants to, and Task 80's outside reviewer can still take a site where the stakes are higher.
 
+### When a site is ready (Allen, 2026-11-30)
+
+A site is ready when its own inputs and records (dataset.yaml, sources, the build, the records) have no open high-priority finding, it's regenerated on the current toolkit tag, and `pdt check` reports 0 failures. Findings about the generator's text go to the next toolkit version and don't hold a site back; the site picks them up when it's regenerated. A review pass is run when the repo's own inputs have changed enough to need one, not to re-find generator items. Ready sites are published in batches: main reads each, then pushes it with its Pages build moved to the current tag.
+
 ### The rubric
 
 Drawn from the three rounds of outside review. Each question is one the reviews raised more than once.
