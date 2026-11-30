@@ -509,7 +509,7 @@ metadata, not by the publisher. Corrections to the publisher's documentation are
         body.append('<h2 id="find">Start here</h2><ul class="starts">' + "".join(starts) + "</ul>")
 
         body.append("<h2>Releases</h2>")
-        intro = (f"{esc(pub_short)} releases the data several times, correcting it each time. Each release has a "
+        intro = (f"{esc(pub_short)} releases the data several times, as it updates or corrects it. Each release has a "
                  + ("page describing its file and the variables new, revised or corrected in it." if self.long_lists
                     else "page listing its variables.") if self.revised_releases else
                  "Each data file has a page listing the variables documented for it.")
@@ -571,8 +571,9 @@ metadata, not by the publisher. Corrections to the publisher's documentation are
             text += "</p>"
         citation = " ".join((ds.get("citation") or "").split())
         if citation and citation.rstrip(".") not in notice:
-            text += (f"<p><b>To cite {esc(pub_short)}’s data:</b> "
-                     + (f"{esc(' '.join(ds['citation_note'].split()))}: " if ds.get("citation_note") else "")
+            # With a citation_note ("NCI gives none for the data"), "To cite NCI's data" would contradict it.
+            text += ((f"<p><b>Suggested citation:</b> {esc(' '.join(ds['citation_note'].split()).rstrip('.'))}: "
+                      if ds.get("citation_note") else f"<p><b>To cite {esc(pub_short)}’s data:</b> ")
                      + f"{esc(citation)} How to cite {esc(repo)} as well is "
                      f"on the {self.link(here, 'about.html#cite', 'About')} page.</p>")
         body.append("<h2>Source and terms</h2>" + text)
@@ -819,8 +820,8 @@ metadata, not by the publisher. Corrections to the publisher's documentation are
 
         cites = []
         if ds.get("citation"):
-            cites.append(f"<li><b>The data:</b> "
-                         + (f"{esc(' '.join(ds['citation_note'].split()))}: " if ds.get("citation_note") else "")
+            cites.append((f"<li><b>Suggested citation:</b> {esc(' '.join(ds['citation_note'].split()).rstrip('.'))}: "
+                          if ds.get("citation_note") else "<li><b>The data:</b> ")
                          + f"{esc(' '.join(ds['citation'].split()))}"
                          + (" Name each release you use." if multi else "") + "</li>")
         url = f", {esc(self.repo_url)}" if self.repo_url else ""
@@ -1050,7 +1051,8 @@ metadata, not by the publisher. Corrections to the publisher's documentation are
                 + join_and(["the release"] + (["the data file"] if tab else []) + ["the variables"]
                            + (["what each kind of missing value should become"] if ex["missing"] else []))
                 + f":</p><pre>{esc(cmd)}</pre>"
-                "<p>The result is a CSV file you can read in Python, R or anything else. Missing values of the "
+                + (self.design_elsewhere(rel, tab, self.design_of(rel, tab), ex.get("ids", [])) if tab else "")
+                + "<p>The result is a CSV file you can read in Python, R or anything else. Missing values of the "
                 "kinds you name are replaced with the text you give; other missing values are left empty. The "
                 "extract doesn’t recode answers or harmonize variables. It also prints what it relied on, including any correction to "
                 f"{esc(pub_short)}’s documentation that is {esc(name)}’s best reading rather than "
@@ -1410,15 +1412,25 @@ metadata, not by the publisher. Corrections to the publisher's documentation are
         if lineage is None:
             return ""
         rels = [r for r in self.order if r in {m[0] for m in lineage.members}]
-        text = "only this release" if len(rels) == 1 else f"{rels[0]} to {rels[-1]} ({len(rels)})"
+        pos = {r: i for i, r in enumerate(self.order)}
+        gaps = len(rels) > 1 and pos[rels[-1]] - pos[rels[0]] + 1 != len(rels)
+        # With gaps (rotating content: SLPHOURS_A in 2020, 2022 and 2024), name the releases; a range
+        # with a count that disagrees with it reads as a mistake.
+        text = ("only this release" if len(rels) == 1 else
+                f"{span(rels, self.order)} ({len(rels)})" if gaps else f"{rels[0]} to {rels[-1]} ({len(rels)})")
         names = list(dict.fromkeys(m[2] for m in lineage.members if m[2].upper() != key[2].upper()))
         if names:
             text += ", also named " + ", ".join(names)
         self.by_name()
         others = [o for o in self._by_name.get((key[1], key[2].upper()), []) if o is not lineage]
         if others:
-            text += "; the same name in " + span({m[0] for o in others for m in o.members}, self.order) \
-                + ", not connected"
+            # Only the releases with this name: a renamed lineage's earlier name (ALCDAY5) isn't counted.
+            same = {m[0] for o in others for m in o.members if m[2].upper() == key[2].upper()}
+            found = [self.same_name_why(lineage, o, key[2]) for o in others]
+            words = list(dict.fromkeys(w for c, ws in found if not c and ws for w in ws))
+            whys = list(dict.fromkeys(c for c, _ in found if c)) + ([differs_in(words)] if words else [])
+            text += "; the same name in " + span(same, self.order) + ", not connected" \
+                + (f" ({'; '.join(whys)})" if whys else "")
         return esc(text)
 
     def rows_of(self, recs, key):
@@ -1534,14 +1546,29 @@ metadata, not by the publisher. Corrections to the publisher's documentation are
                 ws = dz[field]
                 if ws:
                     word = (word + "s") if field == "weights" and len(ws) > 1 else word
+                    split = dz["table"] and any(not w.get("elsewhere") for k in ("weights", "strata", "psu")
+                                                for w in dz[k])
                     parts.append(f"{word} " + ", ".join(
-                        self.column(here, rel, where, w["name"])
+                        self.column(here, rel, dz["table"] if w.get("elsewhere") else tab, w["name"])
+                        + ((" (in this file)" if not w.get("elsewhere") else "") if split else "")
                         + (" (" + esc("; ".join(x for x in [self.waves_text(w.get("waves")) if w.get("waves") else "",
                                                             note_phrase(w.get("note"))] if x)) + ")"
                            if w.get("waves") or w.get("note") else "") for w in ws))
             text = "; ".join(parts)
             text = (text[0].upper() + text[1:] + ".") if text else ""
-            if dz["table"] and text:
+            split = dz["table"] and any(not w.get("elsewhere") for k in ("weights", "strata", "psu") for w in dz[k])
+            if split and text:
+                o = next((x for x in tables if x["id"] == dz["table"]), {})
+                away = [f"{word} " + ", ".join(self.column(here, rel, dz["table"], w["name"]) for w in dz[field] if w.get("elsewhere"))
+                        for field, word in (("weights", "weight"), ("strata", "variance strata"), ("psu", "clusters"))
+                        if any(w.get("elsewhere") for w in dz[field])]
+                local = [p for p in parts if "(in this file)" in p]
+                text = ("; ".join(local) + "; " + " and ".join(away) + " in the "
+                        + self.link(here, self.release_path(rel, dz['table']), file_text(lower_first(o.get('label') or dz['table'])))
+                        + (", joined on " + " and ".join(f"<code>{esc(k)}</code>" for k in dz["key"]) if dz.get("key") else "")
+                        + ".")
+                text = text[0].upper() + text[1:]
+            elif dz["table"] and text:
                 o = next((x for x in tables if x["id"] == dz["table"]), {})
                 text = (f"In the {self.link(here, self.release_path(rel, dz['table']), file_text(lower_first(o.get('label') or dz['table'])))}"
                         + (", joined on " + " and ".join(f"<code>{esc(k)}</code>" for k in dz["key"]) if dz.get("key") else "")
@@ -1718,7 +1745,7 @@ metadata, not by the publisher. Corrections to the publisher's documentation are
                     f"writes <code>{esc(path)}</code> from {esc(pub_short)}’s data file (see "
                     f"{self.link(here, 'using.html#data', f'Using {repo}')}). Compared with "
                     f"{esc(pub_short)}’s file:</p><ul>" + "".join(f"<li>{x}</li>" for x in items) + "</ul>")
-            ids, weights, sp, _ = self.file_examples(rel, tab)
+            ids, weights, sp, rel_design = self.file_examples(rel, tab)
             skip = {*ids, *weights, *sp}
             example = next((rec["name"] for rec in recs if rec["name"] not in skip
                             and rec.get("measure") in ("categorical", "ordinal")), None) \
@@ -1726,7 +1753,8 @@ metadata, not by the publisher. Corrections to the publisher's documentation are
             names = list(dict.fromkeys(x for x in [*ids, example, *weights, *sp] if x))
             if (self.root / "scripts" / "extract.py").exists() and names:
                 code = self.command(rel, tab, names, "extract.csv")
-                text += f"<p>To get some of these variables as a CSV file:</p><pre>{esc(code)}</pre>"
+                text += (f"<p>To get some of these variables as a CSV file:</p><pre>{esc(code)}</pre>"
+                         + self.design_elsewhere(rel, tab, rel_design, ids))
             body.append(text)
 
         if r.get("revisions"):
@@ -2127,7 +2155,7 @@ metadata, not by the publisher. Corrections to the publisher's documentation are
                     a.get("form") is not None for a in av) else "")
                 body.append(f"<h2>{esc(head)}</h2>")
             else:
-                body.append(f"<h2>Availability</h2><p>{esc(availability_line(rec, self.waves[rel], self.dim_label("form")))}</p>")
+                body.append(f"<h2>Availability</h2><p>{esc(self.availability_summary(rec, rel))}</p>")
             body.append(self.availability_table(rec, self.waves[rel]))
 
         history = self.histories.get((tab, rec["name"]))
@@ -2399,14 +2427,20 @@ metadata, not by the publisher. Corrections to the publisher's documentation are
         rels = [r for r in self.order if r in {m[0] for m in lineage.members}]
         if len(rels) > 1:
             return f"In {len(rels)} releases, {esc(span(rels, self.order))}; see Across releases below."
+        self.by_name()
+        tab = lineage.members[0][1]
+        twins = [o for o in self._by_name.get((tab, rec["name"].upper()), []) if o is not lineage]
+        if twins:
+            # Another variable has this name in other releases: "only in" would read as no other release
+            # having the name (ALCDAY4 2022, not connected to ALCDAY4 2023).
+            same = {m[0] for o in twins for m in o.members if m[2].upper() == rec["name"].upper()}
+            return (f"{esc(repo)} connects {esc(rec['name'])} here to no other release. A variable with this name "
+                    f"in {esc(span(same, self.order))} isn’t connected to it; see “The same name in other "
+                    "releases” below.")
         text = f"{esc(repo)} has {esc(rec['name'])} only in {esc(rel)}."
         if self.ds.get("scope") and not self.whole_files:
             text += (f" It covers selected variables ({esc(' '.join(self.ds['scope'].split()))}), so "
                      f"{esc(pub_short)} may have this variable, or one like it, in other releases.")
-        self.by_name()
-        tab = lineage.members[0][1]
-        if any(o is not lineage for o in self._by_name.get((tab, rec["name"].upper()), [])):
-            text += " Other releases have a variable with this name; see “The same name in other releases” below."
         return text
 
     def means_text(self, v):
@@ -2455,6 +2489,15 @@ metadata, not by the publisher. Corrections to the publisher's documentation are
         out["note"] = d.get("note")
         out["table"] = d.get("table") if d.get("table") and d.get("table") != tab else None
         out["key"] = d.get("key")
+        if out["table"]:
+            # design.table holds the design variables this file has no record of: NLSY97's person_year has
+            # its weight (SAMPLING_WEIGHT_CC) and only the strata and PSU are in person. NHANES's files have
+            # none of them, so all are in demo.
+            here = {x["name"] for r_, t_, x in self.index.entries if r_ == rel and t_ == tab}
+            for k in ("weights", "strata", "psu"):
+                out[k] = [{**w, "elsewhere": w["name"] not in here} for w in out[k]]
+            if not any(w["elsewhere"] for k in ("weights", "strata", "psu") for w in out[k]):
+                out["table"] = None
         return out
 
     @staticmethod
@@ -2495,8 +2538,8 @@ metadata, not by the publisher. Corrections to the publisher's documentation are
             if ids and wave_col and wave_col in names and wave_col not in ids and self.multi_wave(rel):
                 ids.append(wave_col)
         design = self.design_of(rel, tab)
-        ws = [] if design["table"] else design["weights"]      # in another file: design_elsewhere says so
-        if not ws and not design["table"]:
+        ws = [w for w in design["weights"] if not w.get("elsewhere")]    # in another file: design_elsewhere
+        if not design["weights"]:
             ws = [{"name": x["name"]} for x in recs if x.get("measure") == "weight"][:1]
         if any(w.get("waves") for w in ws):
             weights = [w["name"] for w in ws]
@@ -2505,7 +2548,7 @@ metadata, not by the publisher. Corrections to the publisher's documentation are
                 ids.append(wave_col)
         else:
             weights = [w["name"] for w in ws[:1]]
-        sp = [] if design["table"] else [x["name"] for x in design["strata"] + design["psu"]]
+        sp = [x["name"] for x in design["strata"] + design["psu"] if not x.get("elsewhere")]
         if len(sp) < 2:
             sp = []
         return ids, weights, sp, design
@@ -2549,15 +2592,19 @@ metadata, not by the publisher. Corrections to the publisher's documentation are
         other = design["table"]
         if not other:
             return ""
-        names = [w["name"] for w in design["weights"]] + [x["name"] for x in design["strata"] + design["psu"]]
+        away = [w for k in ("weights", "strata", "psu") for w in design[k] if w.get("elsewhere")]
+        names = [w["name"] for w in away]
         if not names:
             return ""
+        some_here = any(not w.get("elsewhere") for k in ("weights", "strata", "psu") for w in design[k])
         key = design.get("key") or ids
         r = next((r for r in self.ds.get("releases", []) if r["id"] == rel), {})
         t = next((x for x in r.get("tables") or [] if x.get("id") == other), {})
         label = lower_first(re.split(r":| \(", t.get("label") or other)[0].strip())
         cmd = self.command(rel, other, list(dict.fromkeys([*key, *names])), f"{other}_design.csv")
-        return (f"<p>The weights and design variables for this file are in the {esc(label)} "
+        what = ("The design variables " + ", ".join(f"<code>{esc(n)}</code>" for n in names) + " for this file are"
+                if some_here else "The weights and design variables for this file are")
+        return (f"<p>{what} in the {esc(label)} "
                 f"(<code>{esc(other)}</code>): extract them and join on "
                 + " and ".join(f"<code>{esc(k)}</code>" for k in key) + f":</p><pre>{esc(cmd)}</pre>")
 
@@ -2665,10 +2712,21 @@ metadata, not by the publisher. Corrections to the publisher's documentation are
             return ", ".join(str(c) for c in cs)
         if renumbered:
             items.append((f"codes renumbered ({codes_text(sorted({c for _, o, n in renumbered for c in (o, n)}, key=lambda c: natural_code(str(c))))})", True))
+        # A code listed with no cases (the codebook's n is 0 where it appears) changes no data: it's marked,
+        # and ranked with the minor changes, after codes that have cases.
+        empty_added = [c for c in added if (vb.get(c) or {}).get("n") == 0]
+        empty_dropped = [c for c in dropped if (va.get(c) or {}).get("n") == 0]
+        added = [c for c in added if c not in empty_added]
+        dropped = [c for c in dropped if c not in empty_dropped]
         if added:
             items.append((f"codes added ({codes_text(added)})", True))
         if dropped:
             items.append((f"codes dropped ({codes_text(dropped)})", True))
+        if empty_added:
+            items.append((f"added with no cases ({codes_text(empty_added)})", False))
+        if empty_dropped:
+            items.append((f"dropped with no cases ({codes_text(empty_dropped)})", False))
+        added, dropped = added + empty_added, dropped + empty_dropped
         if kinds:
             items.append((f"missing-value kinds ({codes_text(kinds)})", True))
         if relabeled:
@@ -2860,8 +2918,14 @@ metadata, not by the publisher. Corrections to the publisher's documentation are
         if absent_rels["question"] and len(absent_rels["question"]) < len(rels):
             absent_items.append(f"The question text isn’t in {esc(pub_short)}’s documentation for "
                          f"{esc(span(absent_rels['question'], self.order))}, so changes in it there can’t be seen.")
-        elif absent_rels["question"] and latest.get("variable_type") in ("recode", "computed"):
-            absent_items.append(f"{esc(name)} is a recode, so there’s no question text to compare.")
+        if latest.get("variable_type") in ("recode", "computed"):
+            inputs = self.recode_inputs(lineage)
+            absent_items.append(
+                f"{esc(name)} is a recode"
+                + (", so there’s no question text to compare" if absent_rels["question"] else "")
+                + ". The comparison covers its own documentation (its label, description and codes), not the variables "
+                + "it’s built from" + (f" ({esc(', '.join(inputs))}), which have their own pages" if inputs else "")
+                + ": a change in them can change it without a change here.")
         if items or judged_items or absent_items:
             out.append("<p><b>" + ("Check before moving to a new release:" if self.waves_in_file
                                    else "Check before combining:") + "</b></p>")
@@ -2927,6 +2991,59 @@ metadata, not by the publisher. Corrections to the publisher's documentation are
                         found.append(other)
         return self._by_name
 
+    def recode_inputs(self, lineage):
+        """The variables a recode is built from, by its links (derived_from) and its record's
+        source_variables extension, in the order first found."""
+        mine = set(lineage.members)
+        out = []
+        for link in self.repo.links:
+            f, t = link.get("from") or {}, link.get("to") or {}
+            if "derived_from" in link.get("relations", []) and (f.get("release"), f.get("table"), f.get("name")) in mine:
+                out.append(t.get("name"))
+        for m in lineage.members:
+            for ext in ((self.records.get(m) or {}).get("extensions") or {}).values():
+                if isinstance(ext, dict):
+                    v = ext.get("source_variables")
+                    out += v if isinstance(v, list) else [v] if v else []
+        return [x for x in dict.fromkeys(out) if x]
+
+    def same_name_reason(self, lineage, other, name):
+        """same_name_why as words for a page."""
+        counterpart, words = self.same_name_why(lineage, other, name)
+        if counterpart:
+            return counterpart
+        if words is None:
+            return ""
+        return differs_in(words) if words else "no documented difference, but no source or rule connects them"
+
+    def same_name_why(self, lineage, other, name):
+        """Why `other`, a variable with the same name as `lineage`'s, isn't connected to it, in a few
+        words: a different variable that continues under another name in a release both cover
+        (YRBS sadc-2021 q26 is sadc-2023's q27), or the documented attributes that differ between the
+        two nearest releases ("question wording, codes added")."""
+        mine = {m[0]: m for m in lineage.members}
+        theirs = {m[0]: m for m in other.members}
+        for rel in self.order:
+            if rel in mine and rel in theirs and theirs[rel][2].upper() != name.upper():
+                return f"a different variable, {theirs[rel][2]} in {rel}", None
+        pos = {r: i for i, r in enumerate(self.order)}
+        same = [m for m in other.members if m[2].upper() == name.upper()]
+        best = None
+        for o in same:
+            for m in lineage.members:
+                if o[1] == m[1] and o[0] in pos and m[0] in pos:
+                    d = abs(pos[o[0]] - pos[m[0]])
+                    if best is None or d < best[0]:
+                        best = (d, o, m)
+        if best is None:
+            return None, None
+        _, o, m = best
+        a, b = (o, m) if pos[o[0]] < pos[m[0]] else (m, o)
+        ra, rb = self.records.get(a), self.records.get(b)
+        if not (ra and rb):
+            return None, None
+        return None, list(dict.fromkeys(text.split(" (")[0] for text, _ in self.compare_records(ra, rb, None)["items"]))
+
     def same_name_section(self, here, lineage):
         """Pages for other releases of a variable with the same name (any case) in the same table
         that no link joins to this one: navigation only, saying plainly that they aren't connected."""
@@ -2943,13 +3060,17 @@ metadata, not by the publisher. Corrections to the publisher's documentation are
             return ""
         pos = {r: i for i, r in enumerate(self.order)}
         others.sort(key=lambda o: -pos[o.latest.last[0]])
-        items = "".join(
-            f"<li>{self.link(here, self.lineage_page[id(o)], span([m[0] for m in o.members], self.order))}</li>"
-            for o in others)
-        return ("<h2>The same name in other releases</h2><p>These releases have a variable with this name, but "
-                "this repository doesn\'t connect it to this page: their documentation differs (in the labels, "
-                "codes, question or who was asked) in a way that a rule can\'t judge, and no source says they are "
-                "the same. Compare the pages before combining them.</p><ul>" + items + "</ul>")
+        name = lineage.latest.last[2]
+        items = ""
+        for o in others:
+            why = self.same_name_reason(lineage, o, name)
+            items += (f"<li>{self.link(here, self.lineage_page[id(o)], span([m[0] for m in o.members if m[2].upper() == name.upper()] or [m[0] for m in o.members], self.order))}"
+                      + (f": {esc(why)}" if why else "") + "</li>")
+        intro = ("These releases have a variable with this name that this repository doesn\'t connect to this "
+                 "page, for the reason given with each: a different variable that continues under another name, "
+                 "or documentation that differs (in the labels, codes, question or who was asked) where no source "
+                 "or rule says they are the same. Compare the pages before combining them.")
+        return f"<h2>The same name in other releases</h2><p>{intro}</p><ul>" + items + "</ul>"
 
     def alias_page(self, path, target):
         """A page at an older name that sends the reader to the variable's page."""
@@ -2991,6 +3112,29 @@ metadata, not by the publisher. Corrections to the publisher's documentation are
             if fields:
                 changed.append((k, fields))
         return added, removed, changed
+
+    def availability_summary(self, rec, rel):
+        """The line above the availability table. Counts by geography (BRFSS states) are summed for
+        each wave, with the number of places, rather than listing each place by its code; the table
+        names them. Anything else is the agent view's wave summary."""
+        av = rec.get("availability") or []
+        if not any("geography" in a for a in av):
+            return availability_line(rec, self.waves[rel], self.dim_label("form"))
+        by_wave = {}
+        for a in av:
+            places, n = by_wave.setdefault(a.get("wave"), (set(), [0]))
+            if "geography" in a:
+                places.add(str(a["geography"]))
+            if a.get("n") is not None:
+                n[0] += a["n"]
+        order = [w for w in self.waves[rel] if w in by_wave] + [w for w in by_wave if w not in self.waves[rel]]
+        parts = []
+        for w in order:
+            places, n = by_wave[w]
+            where = (f"{len(places)} {self.plural('geography') if len(places) != 1 else self.dim_label('geography')}"
+                     if places else f"every {self.dim_label('geography')}")
+            parts.append(f"{w}: {where}" + (f", {n[0]:,} nonmissing values" if n[0] else ""))
+        return "; ".join(parts)
 
     def availability_table(self, rec, all_waves):
         """Waves down, forms (and other dimensions) across; cells hold n when known.
@@ -3504,7 +3648,11 @@ metadata, not by the publisher. Corrections to the publisher's documentation are
                 for k in sorted(keys, key=lambda k: (k[2] in design_names, k[2].upper())):
                     text = var_link(k)
                     if k[2].upper() in names:
-                        text += f" (the same name in {esc(other)}, not connected)"
+                        twin = next(x for x in (only_new if which == old else only_old)
+                                    if x[1] == tab and x[2].upper() == k[2].upper())
+                        la, lb = self.lineage_of(k), self.lineage_of(twin)
+                        why = self.same_name_reason(la, lb, k[2]) if la and lb else ""
+                        text += f" (the same name in {esc(other)}, not connected" + (f"; {esc(why)}" if why else "") + ")"
                     items.append(text)
                 note = " (see Weight and design above)" if any(k[2] in design_names for k in keys) else ""
                 body.append(f"<p><b>Only in {esc(which)}:</b> " + ", ".join(items) + f"{note}.</p>")
@@ -3604,6 +3752,12 @@ def natural_code(text):
         return (0, float(text), "")
     except ValueError:
         return (1, 0.0, text)
+
+
+def differs_in(words):
+    """"its documentation differs in question wording and code labels"."""
+    words = list(words)
+    return "its documentation differs in " + (", ".join(words[:-1]) + " and " + words[-1] if len(words) > 1 else words[0])
 
 
 def availability_line(rec, all_waves, form_label="form"):
