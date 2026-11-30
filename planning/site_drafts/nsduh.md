@@ -129,3 +129,29 @@ for 2023–2024.
   50,400 rows); M9/L1 derived and imputed variables unmarked, extensions as raw JSON; M1 the changes page says ranges
   are compared but observed ranges are skipped silently; L4 "Name the release, the data file" with no data-file
   argument for one-file releases.
+
+**Terms (Allen, 2026-11-29), pdt-nsduh 6804fc1:** basis as SAMHSA's publication (17 U.S.C. 105), RTI's role a caveat; no notice.
+
+**Second review (Sonnet, 13 pages, v0.2.7), verified 2026-11-29. Applied (pdt-nsduh c41969b):**
+- H3: the NICVAPEVER/NICVAPMON → 2025 connection rested on a reading of SAMHSA's note, so it's now a dated judgment
+  quoting the note, saying the chart gives the 2025 names their own row, and that a reissue of 2022–2024 data under
+  the new names wasn't checked.
+- H4 (part): the description gives the 2023 file's size, 56,705 of 67,679 completed interviews (2023 codebook), next
+  to SAMHSA's "slightly smaller". The 2025 drop stays open (below).
+- H5: the design notes say the codebooks read don't state whether the pooling advice holds across differently coded
+  strata (2025: 50001–50050).
+- M1: code 85 is listed only in a year a record has it (HEREVER 2024 only, checked), so the codebooks are marked
+  `lists_only_occurring_codes`.
+- M6: ICPSR distributes 1979–2014 only (SAMHSA's page), not the series.
+- M7: the citation is the 2025 codebook's own; `citation_note` gives the other years' publication years.
+- M9: the measure judgments say what they're based on.
+
+**Declined or not mine (second review):** M3 (NEVER USED as inapplicable: the standard's meaning; CIGEVER answers ever
+use) and M4 (85's type is the rule's, labeled as such); L6 (IRCIGAGE not confirmed as preferred). Generator, sent to
+main: H1 the combine example concatenates columns spelled differently by year (irmarit/IRMARIT), omits VEREP and
+doesn't divide the weight; H2 a rename link whose note says "not comparable" (ILLYR2, youth) isn't in Check first;
+M5 derived and imputed status near the top; M8 "Only in 2024: QUESTID2 (the same name in 2025, not connected)" for
+an identifier left unlinked on purpose; M10 conversion claims' scope; L1 rule names.
+
+**Open:** the 2025 file has 50,400 rows against 58,633 in 2024 (ages 12–17: 11,334 → 8,812); neither codebook says
+why. Waiting on the Data Users' Guides (Allen, by hand).

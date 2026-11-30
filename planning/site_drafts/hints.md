@@ -111,3 +111,29 @@ rule's note uses words, not type names.
 - M1–M3 terms, notice and citation wording, H1 extract commands without ID and weights, M5 the missing summary
   listing "inapplicable" three times, the "-6" two-kind extract, "replaces" (L2), "Kind of value/answer" (L3):
   sent to main.
+
+**Terms (Allen, 2026-11-29), pdt-hints 5c9e487:** basis as NCI's publication, Westat's role a caveat; no notice; the
+provisions as NCI's recommendations; `citation_note`.
+
+**v0.2.7 recheck:** "who is included changed in 38 variables" was mostly NCI copy errors in HINTS 7: all seven
+caregiving "who" items carry a palliative-care universe and all ten sunburn follow-ups say "All Survey Participants";
+the data contradict both. 17 corrections (each checked); the link rule compares corrected universes; the page now
+counts 18, all real (pdt-hints 9034994).
+
+**Second review (Sonnet, 12 pages), verified 2026-11-29. Applied (pdt-hints ae86e94):**
+- #6: NCI's HINTS 7 instrument confirms the corrections (J4: "(IF 0 THEN GO TO K1 on the next page)"; F1's "never
+  heard of it" goes to F3 and everyone else reaches F3 through F2), so all 17 are `verified`, quoting it; the
+  sunburn corrections explain -1 against -2.
+- #1: the design note gives NCI's variance guidance: replicate weights "compute the correct variance estimates",
+  Taylor series tends to give larger standard errors, 49 denominator degrees of freedom per cycle.
+- #12: the summary adds the download page's advice to report standard errors and coefficients of variation; the
+  citation note says the reuse policy covers NCI's text.
+
+**Declined or not mine (second review):** #5 (CancerLotOfEffort's wording "change" is the codebook label's missing
+stem, as NCI printed it; the comparison reads NCI's labels), #10 (-9 on derived variables, for the rule's next
+version), #11 (Age -7 in HINTS 7: noted on the links; NCI's 70 partials don't explain 482, left open), #14 (successor
+items: NCI states no renames). Generator, sent to main: #1 commands without the replicate weights or HHID; #2 the
+combine example stacks VAR_STRATUM of different types and NCI's merge code makes new weights; #3 HHInc's code 5
+changed meaning ("$75,000 or More" to "$75,000 to < $100,000") but appears as "code added"; #4 occurrence-only missing
+codes and continuous values listed as code changes (the codebooks are `lists_only_occurring_codes`); #7 commands
+without the filter or source variable; #9 About's rule wording; #13, #15–19.
