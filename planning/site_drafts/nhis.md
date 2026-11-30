@@ -51,4 +51,19 @@ Words: *survey year*, *sample adult* (NCHS's term), *person file*, *family file*
 
 # Review log
 
-(Filled in after the internal review.)
+## Internal review, pass 1 (Sonnet, 2026-11-29)
+
+Checked against the 2024 Survey Description (local copy), the records and the generator:
+
+| Finding | Verified? | Done |
+|---|---|---|
+| 1, 2 pooling example and every Get the data block lack PSTRAT, PPSU, SRVY_YR; no pooling rule | NCHS: the pooled weight "MUST account for number of years of data pooled (i.e., ... dividing the sample weight by the number of years)" | Rule added to the 2019-2024 design notes; the examples are generator (sent with BRFSS item 2) |
+| 3 weighting changed after 2019, hidden by "nothing in the documentation" | Yes: multilevel models 2019, RPMS 2021-2022, ctree 2023-2024, tenure 2020, CPS ASEC totals 2021, region 2022; NCHS: "the potential to impact comparisons" | Design notes 2019-2024 say so, quoted |
+| 4 IMPINCFLG_A: imputation not explained; INCTOTAL_A and build/slice.yaml in the source row | Yes: the main file's poverty ratio uses "imputed income when missing"; 10 multiple imputations in separate files | Flag note rewritten; design notes name the imputed income files (not included) |
+| 5 "who is included" and wording changes 2018-2019 for DEPFREQ_A etc. | The generator's comparison flags "Sample adults age 18+" vs "Sample adults 18+"; NCHS's links carry only `renamed` | Generator, sent |
+| 6 DRKSTAT_A 10 "Drinking status unknown" an answer, SMKCIGST_A 9 "Unknown if ever smoked" missing | Yes, inconsistent | Rule nhis_missing_from_labels 0.2: a whole status unknown is `unknown`; partial ones ("Smoker, current status unknown", "Former, unknown frequency") stay answers |
+| 7 notice "must" | CDC's policy requires attribution and a disclaimer (as for BRFSS) | Declined |
+| 10 BMI example, top codes | Example: generator. 9995 "99.95+" is shown with its label | Example sent; top code declined |
+| 13, 14, 15 "only in" lists across the file change; "2020 to 2024 (3)"; "same for every release" | Generator | Sent |
+| 20 "as pdt-nsfg does" | Internal | Removed |
+| 8, 9, 11, 12, 16-19, 21, 22 | Generator wording, NCHS's own text (HHSTAT_A, the PHQ note's typo), or checked and unchanged (BMI 2016-2018 documentation compares equal) | Declined or sent |
