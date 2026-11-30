@@ -17,7 +17,6 @@ Files: `planning/site_rollout.md`, this file, `planning/site_drafts/<dataset>.md
 
 Saved for Allen (2026-11-29); work continues around them.
 
-0b. **Pages for pdt-fars and pdt-anes-cdf** (purple): each now has a local .github/workflows/pages.yml pinned to v0.2.7 (pdt-fars f58156d, pdt-anes-cdf 054fc69). To go live: tag and push v0.2.7, push the repo, and set its Settings > Pages > Source to "GitHub Actions" (https://github.com/AllenDowney/pdt-fars/settings/pages, https://github.com/AllenDowney/pdt-anes-cdf/settings/pages).
 2. **NSDUH Data Users' Guides** (red): SAMHSA's PDFs sit behind a bot check. Downloading the 2024 and 2025 guides by hand into ~/pdt-nsduh/data/raw/ would let red check pooling across 2024–2025 (strata 4xxxx → 5xxxx) and why 2025 has 50,400 rows against 58,633 in 2024.
 3. **BLS copyright page** (optional now): Allen's contractor rule settles pdt-nlsy97's basis. Reading https://www.bls.gov/opub/copyright-information.htm would confirm the quote pdt-atus and pdt-nlsy97 use (read 2026-11-20).
 4. **FARS ARF:** settled from NHTSA's April 2026 manual (2024 is the Annual Report File); a look at NHTSA's 2024 folder would confirm it.
@@ -32,11 +31,24 @@ Saved for Allen (2026-11-29); work continues around them.
 |---|---|---|---|
 | pdt-nhis | blue | published 2026-11-30 on v0.2.8 | 54af345 |
 | pdt-yrbss | blue | published 2026-11-30 on v0.2.8 | 73674bd |
+| pdt-fars | purple | published 2026-11-30 on v0.2.8 | |
+| pdt-chicago-crimes | purple | published 2026-11-30 on v0.2.8 | |
+| pdt-nhanes | yellow | published 2026-11-30 on v0.2.8 | |
+| pdt-meps | yellow | published 2026-11-30 on v0.2.8 | |
+| pdt-pulse | yellow | published 2026-11-30 on v0.2.8 | |
+| pdt-nlsy97 | green | published 2026-11-30 on v0.2.8 | |
+| pdt-atus | green | published 2026-11-30 on v0.2.8 | |
+| pdt-nsduh | red | published 2026-11-30 on v0.2.8 | |
+| pdt-hints | red | published 2026-11-30 on v0.2.8 | |
+| pdt-cps-asec | red | published 2026-11-30 on v0.2.8 | |
+| pdt-gss | main | published 2026-11-30 on v0.2.8 | |
 | pdt-brfss | blue | main's read: ALCDAY4's kind of value and its link to ALCDAY5, to fix | b31b521 |
 
 A site that passes goes to Allen to push. v0.2.8 is tagged (2026-11-30); a site's Pages build moves to it when the site is pushed (the template is unchanged since v0.2.1, so `_commit` is edited by hand). pdt-nsfg, regenerated on v0.2.8, was pushed the same day: its live pages no longer name the tool or a task.
 
 ## Decisions
+
+- 2026-11-30: batch 1 published (10 sites READY under the rule, main's read with a scan of every page, pins moved to v0.2.8, all deploys checked); pdt-gss moved to v0.2.8. pdt-fars's Pages serves main/docs (legacy), which is current, so no settings change is needed; its new workflow stays unused unless Pages is switched to Actions.
 
 - 2026-11-30 (Allen): a site is ready when its own inputs and records have no open high-priority finding, regenerated on the current tag with 0 check failures; generator findings go to the next version without holding it. Publish ready sites in batches (the plan, "When a site is ready").
 
