@@ -97,3 +97,24 @@ Generic, as reviewed on the NSFG, plus:
 - `citation`: Census's form has `<year>` and `<date>` placeholders; make them readable fill-ins.
 - `design.note`: drop "not in this slice"; say what the reader needs.
 - Household table `description`: the noninterviewed households.
+
+---
+
+# Calibration review's findings, verified (Task 81, red, 2026-11-29)
+
+Checked against the converted and raw files (2019–2025) and cpsmar25.pdf. Applied in pdt-cps-asec f7c746a; `pdt check` 0 failures, every file's round trip exact.
+
+| Finding | Verified | Applied |
+|---|---|---|
+| Households interviewed for the basic CPS but not the ASEC (about 8,700 in 2025) | Yes: cpsmar25.pdf, Appendix H, Table 1 gives 8,700 to 12,500 a year (2025 back to 2019). They're in the file as interviewed households; their people have FL_665 = 2 ("Some supplement response but not enough for interview"): 24,383 people in 9,210 households in 2025, 35,551 in 13,197 in 2019. Supplement-item flags mark them 9, "Full record imputation (FL_665 ≠ 1)" (I_HRSWK) | FL_665 added to the slice; each year's person-file description gives Census's count and the data's |
+| Replicate-weight join (PPPOS vs. P_SEQ) | Yes: every year's asec_csv_repwgt file is keyed by h_seq and PPPOS (41–56); P_SEQ = PPPOS − 40 in every year, so a join on P_SEQ matches nothing, and on PPPOS all 142,125 (2025). pwwgt0 = MARSUPWT / 100 | PPPOS added; person design notes say how to join and that the replicate file has no implied decimals |
+| Top coding and swapping of income totals | Partly: the "Data Disclosure Avoidance Techniques" chapter swaps (rank proximity) and rounds income components above thresholds; its tables list components, not PTOTVAL, PEARNVAL, HTOTVAL or FTOTVAL | Person descriptions say so, without claiming how the totals are affected |
+| 2023 disclosure-avoidance changes | Yes: phased in from May 2023, complete April 2024: geographic synthesis of substate codes, and rounding and a dynamic top code for hourly and weekly earnings | 2023–2025 person descriptions say so, and that none of the slice's variables is among those listed (GESTFIPS is a state, not substate) |
+| Vintage 2024 controls | Not checked: the comparison can't show weighting controls, and cpsmar25.pdf's statement about them wasn't located | Declined (nothing claimed) |
+| FTYPE = 3 | Yes: the dictionary's FPOVCUT entry says "If FTYPE = 3 then value comes from primary family"; in 2025 FPOVCUT equals the primary family's for all 2,050 related subfamilies, while FTOTVAL and FPERSONS are the subfamily's own. The build's parser glued that note to the label | FTYPE added; family descriptions explain it; the parser now records a note under a label as `notes` (FPOVCUT's label is the label again) |
+| PEPAR1/2 -1 | Yes: -1 "No Parent 1 present" is an answer, not missing (kept valid), but the range included it; the dictionary labels 1 and 16 "Min Value" and "Max Value" | Range 1–16 when the dictionary gives Min and Max; -1 a labeled value outside it |
+| Military members | Yes: the overview says Armed Forces members are included when a civilian adult lives in the household, and aren't asked the monthly labor force questions (476 in the 2025 file, its table of counts) | Person descriptions say so |
+| The citation is the repository's | Yes: Census's citation guidance recommends citing; no citation string for the ASEC files was found | The citation line says Census gives none, then an example |
+| Pooled weights and overlapping samples in the combine example | Not in this batch (the Using page is the generator's) | Left to main |
+
+Also: label whitespace from the PDF collapsed (PPPOS's label).
