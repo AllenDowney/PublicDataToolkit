@@ -97,6 +97,8 @@ A design goal: someone who uses a dataset repo like pdt-nsfg should be able to p
 
   pdt-nsfg's README and CLAUDE.md do too. Its generated example runs as written from GitHub: 75,769 rows, no warnings. `USING.md` was also generated for the GSS, CPS ASEC, CES and Pulse without errors, and their examples follow the contract (GSS: one release, `waves=`, `weight=`; CES: `releases="cumulative"`).
 
+- 2026-11-30 (Allen): v0.2.13 tagged and pushed with pdt-nsfg. The live site serves library 0.2.13, and `USING.md` is on GitHub. Step 7 will be run by Allen in a fresh session, away from the local checkouts, from the brief in [`../discovery_test.md`](../discovery_test.md). The brief has a prompt with no hint of the interface, a scoring sheet, and the problems the agent is expected to meet.
+
 ## Decisions
 
 - 2026-11-30 (Allen), the contract's three choices: `design_weight`/`design_strata`/`design_psu`; every current release by default, stopping on overlap; `design=True` stops where a release declares no design.
