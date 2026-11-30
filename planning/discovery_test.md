@@ -2,7 +2,11 @@
 
 Can a fresh agent, given only a published dataset repo and a research question, find the intended way in and use it correctly? This is layer 2 of the tests in [`client_access.md`](client_access.md) §7. It runs before any survey facts move out of MarriageNSFG (step 8), so it measures what the interface and its documentation do on their own.
 
-## Setup (Allen)
+## Who runs it
+
+Allen first planned to run it himself, then had a helper thread run it instead (2026-11-30). Green operates the test and plays the researcher. The subject is a fresh headless Claude (`claude -p`, resumed by session id for each answer) in `/tmp/nsfg-discovery`, with its logs in `/tmp/nsfg-discovery-logs`, outside the directory it works in. Green doesn't coach, and main scores the logs.
+
+## Setup, for a person running it
 
 1. Make an empty directory that is **not** next to PublicDataToolkit, MarriageNSFG or pdt-nsfg, so the agent can't fall back on internal documents. For example:
 
