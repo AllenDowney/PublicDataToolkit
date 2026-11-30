@@ -82,3 +82,32 @@ data. Links: STANDARD §5.2 now allows a shared-name link for a changed item if 
 (`hints_same_name` 0.2) links 296 more pairs that way, never as same_item, quoting both versions; an
 item-number-only label difference no longer counts as `labels_changed`; identifiers aren't linked. The missing-code
 rule's note uses words, not type names.
+
+**First review (Sonnet, 11 pages), verified 2026-11-29. Applied (pdt-hints add1234):**
+- H6: HINTS 7's codebook gives Caregiving_Spouse a palliative-care universe, but no respondent has -1 and 6,954 of
+  7,278 answered; it gives Sunburned_DayToDay "All Survey Participants", but its own -1 label is "Inapplicable,
+  coded 0 in TimesSunburned" and 4,270 have it. HINTS 6 gives the expected universes. Two proposed corrections
+  (`inferred`, not filed with NCI). Universes are compared only when both cycles give one (a blank in HINTS 6 isn't a
+  change).
+- H7: no links for HHID, VAR_STRATUM, STRATUM and VAR_CLUSTER (their values mean something only within a cycle).
+- H3: the link note quotes NCI's merge code as matching "the same name and format", and names a storage-type
+  difference (HHID, APP_REGION) when there is one.
+- H5: HINTS 7 has 482 respondents with Age -7 and HINTS 6 none (checked); a dated note on the Age, AgeGrpA and
+  AgeGrpB links, without a cause (NCI's documents give none).
+- M7: weights and recodes have no question text, so their labels aren't compared as wording.
+- M10: the listed ranges are the values that occur (C5 checks the codebook's counts), recorded as observed; the
+  build's own sentence moved out of `notes` (publisher text only).
+- M12: NCI's codebooks print a missing code only where a respondent has it (CancerLotOfEffort -5), so the data
+  sources say `lists_only_occurring_codes`.
+
+**Declined or not mine:**
+- H4 IncomeRanges_IMP: the label ("Imputed IncomeRanges variable via PROC HOTDECK in SUDAAN") is NCI's and says it's
+  imputed; its -9 typed `skipped` by the rule is a fair point for a derived variable, left for the rule's next
+  version (the rule doesn't know which variables are derived).
+- H2 APP_REGION: the blank code (" " = Non-Appalachia, 6,876 in HINTS 7) and -9 = Non-Appalachia in HINTS 6 are
+  NCI's (codebook and Stata labels); the build report records the difference. Whether an extract trims the blank to
+  an empty, missing-looking cell is the extractor's: sent to main.
+- M8 paired renames (AccessOnlineRecord2 → 3 ...): NCI states no renames, so they stay unpaired.
+- M1–M3 terms, notice and citation wording, H1 extract commands without ID and weights, M5 the missing summary
+  listing "inapplicable" three times, the "-6" two-kind extract, "replaces" (L2), "Kind of value/answer" (L3):
+  sent to main.
