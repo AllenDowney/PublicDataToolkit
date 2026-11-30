@@ -48,6 +48,8 @@ A site that passes goes to Allen to push. v0.2.8 is tagged (2026-11-30); a site'
 
 ## Decisions
 
+- 2026-11-30 (Allen): tag and push v0.2.9 (done), then push each site as its worker reports READY on v0.2.9, checking each deploy.
+
 - 2026-11-30: batch 1 published (10 sites READY under the rule, main's read with a scan of every page, pins moved to v0.2.8, all deploys checked); pdt-gss moved to v0.2.8. pdt-fars's Pages serves main/docs (legacy), which is current, so no settings change is needed; its new workflow stays unused unless Pages is switched to Actions.
 
 - 2026-11-30 (Allen): a site is ready when its own inputs and records have no open high-priority finding, regenerated on the current tag with 0 check failures; generator findings go to the next version without holding it. Publish ready sites in batches (the plan, "When a site is ready").
