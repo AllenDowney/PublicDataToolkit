@@ -70,6 +70,10 @@
       "description": "How the publisher asks to be cited.",
       "type": "string"
     },
+    "citation_note": {
+      "description": "What the citation is, when it isn't the publisher's citation for the data (FARS: \"NHTSA's suggested citation for its FARS manual; it gives none for the data files\").",
+      "type": "string"
+    },
     "terms": {
       "description": "Reviewed before anything built from the dataset ships. Per-file terms in sources.yaml must not be looser than these.",
       "type": "object",
@@ -113,6 +117,14 @@
         },
         "reviewed_on": {
           "$ref": "common.schema.json#/$defs/date"
+        },
+        "notice_required": {
+          "description": "Whether the publisher requires the notice (true, the default) or only asks for credit (false). The site says \"must carry\" only when it's required.",
+          "type": "boolean"
+        },
+        "notice_condition": {
+          "description": "What the requirement applies to, in the publisher's terms, when it isn't everything built from the data (Chicago: \"any software application, or other secondary or derivative application\").",
+          "type": "string"
         }
       },
       "required": [
@@ -273,6 +285,10 @@
           },
           "label": {
             "description": "The publisher's name for the release.",
+            "type": "string"
+          },
+          "note": {
+            "description": "The publisher's own notes on the release, quoted, such as what changed from its previous version (ANES's codebook, \"Current Release\"). Shown on the release page.",
             "type": "string"
           },
           "short_label": {

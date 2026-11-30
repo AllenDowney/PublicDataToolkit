@@ -406,9 +406,9 @@ def test_changes_page_follows_links_worst_first(tmp_path):
 
 def test_correction_marker_says_whether_a_source_confirms_it():
     from pdt.site import marker
-    assert ">corrected<" in marker(["verified"])
-    assert ">proposed correction<" in marker(["inferred"])
-    assert ">proposed correction<" in marker(["verified", "inferred"])
+    assert ">confirmed<" in marker(["verified"])
+    assert ">proposed<" in marker(["inferred"])
+    assert ">proposed<" in marker(["verified", "inferred"])
 
 
 def test_group_title_drops_interviewer_instructions():
