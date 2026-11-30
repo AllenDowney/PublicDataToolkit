@@ -144,3 +144,23 @@ definitions or only wording changed); YHEA-100's direction (its labels show it).
 Open (Q1 to main): CV_INCOME_FAMILY's -3 count is 1,532 in 2019 against 662-672 in 2017 and 2021 (nonmissing 78% of
 interviews that year); the 2017 and 2019 codebook entries are identical in text and note. A dated note for one
 variable in one round within a single release has no place in the records yet.
+
+**Second pass (Sonnet, 2026-11-29, toolkit v0.2.7 pages):** 8 high, 15 medium, 7 low. The v0.2.7 batch fixed G1
+(reshape), G3/G12 (examples, shell quoting), G5 ("Definition") and G13 (conversion versus extract).
+
+Verified and applied in pdt-nlsy97 (21f021b, fa1bf21): the weight sum as Table 1's range, 19,378,452 to 19,378,455
+(the data agree); NLS's SAMPLING_PANEL_WEIGHT and MORTADJ_SAMPWEIGHT named as not included; the System Use
+Notification linked (read 2026-11-29, quote exact); round 21's 6,569 interviews said to be counted in the data; KEY!
+names described as NLS does (round-1 symbols that route the interview); the "-5 in every question" rule's exceptions
+(the ID, the survey year, the weight). Also from v0.2.7: the release `note` quotes NLS's cohort page.
+
+Every high-priority finding left is a generator item, sent to main: N1 (the weight sent to the person file; on every
+person_year page the command `--table person --vars PUBID,SAMPLING_WEIGHT_CC,VSTRAT,VPSU` would fail), G11 (the merge
+example still omits SURVEY_YEAR), G6 (switching advice for a reshaped file), P4 (RNI's pooled counts for codes whose
+labels changed). Medium and low: P5 (the `__code` column described two ways), G2/G16 (pending), P6, P7.
+
+Declined: redistribution permission versus practice (both statements hold); Appendix 7's worked examples (the 1997
+interview months in the data start at 205, January 1997, as the stated rule gives); the self-measured percentages
+(re-checked); KEY!SEX code 0 (no cases); CV_WKSWK_DLI_ALL's three rounds (the codebook's).
+
+The site waits for v0.2.8 (N1, G11, G6) before a third pass.
