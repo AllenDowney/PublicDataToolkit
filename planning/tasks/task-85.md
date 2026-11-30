@@ -41,6 +41,8 @@ A design goal: someone who uses a dataset repo like pdt-nsfg should be able to p
   - **pdt-nsfg:** 147 lineages. The CaseID, agebaby1 and other pages are now CASEID, AGEBABY1 and so on, with NCHS's spelling shown on each page. Its data files were rebuilt with standard names; values unchanged, round trip exact.
   - **Noticed:** some rule-made names are awkward as public names (BRFSS `ADDEPEV2@2016`, where two lineages end in the same name). These are the existing page names; hand renames with aliases fix them later.
 
+- 2026-11-30 (Allen): v0.2.10 tagged and pushed with pdt-nsfg; the live CASEID page serves library 0.2.10. The other 17 sites stay on v0.2.9 until their next regeneration.
+
 ## Decisions
 
 - 2026-11-30 (Allen): `load` first, then discovery; before v0.3; GitHub issues as the channel; pdt-nsfg's data release once `load` reads it.
