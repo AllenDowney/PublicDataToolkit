@@ -831,10 +831,10 @@ metadata, not by the publisher. Corrections to the publisher's documentation are
     PLAIN_RELATIONS = {
         "same_item": ("Same", "no differences found in the documented attributes compared"),
         "renamed": ("Renamed", "the name changed"),
-        "codes_changed": ("Codes changed", "the documented answer codes changed"),
+        "codes_changed": ("Codes changed", "the documented codes changed"),
         "labels_changed": ("Labels changed", "the variable or value labels changed"),
         "wording_changed": ("Wording changed", "the question text changed"),
-        "universe_changed": ("Who was asked changed", "the documented universe (who was eligible) changed"),
+        "universe_changed": ("Who is included changed", "the documented universe (who is included) changed"),
         "range_changed": ("Range changed", "the valid range or a top code moved, and every code kept its meaning"),
         "data_revised": ("Data revised", "the values in the data were revised between releases"),
         "derived_from": ("Built from", "one variable is built from the other"),
@@ -2012,7 +2012,7 @@ metadata, not by the publisher. Corrections to the publisher's documentation are
                 own = len(values) > n_list
                 body.append(f'<p>{"The first " if own else "The "}{n_list:,} codes are the shared code list '
                             f'{esc(cl.get("label") or cl["id"])}, used by every variable that names it'
-                            + (f' (<span class="origin">{esc(origin_text(cl["origin"]))}</span>)' if cl.get("origin") else "")
+                            + (f' (<span class="origin">{self.plain_origin(cl["origin"], short=True)}</span>)' if cl.get("origin") else "")
                             + ("; the rest are this variable's own." if own else ".") + "</p>")
             counts = any("n" in v for v in values)
             origins = {}
@@ -2135,7 +2135,7 @@ metadata, not by the publisher. Corrections to the publisher's documentation are
         if links:
             body.append("<h2>Other links</h2><ul>" + "".join(dict.fromkeys(links)) + "</ul>")
 
-        topics = sorted({(a["value"], origin_text(a["origin"])) for a in self.index.topics
+        topics = sorted({(a["value"], self.plain_origin(a["origin"], short=True)) for a in self.index.topics
                          if a["target"].get("variable") == rec["name"]
                          and a["target"].get("release") in (None, rel)
                          and a["target"].get("table") in (None, tab)})
@@ -2653,6 +2653,9 @@ metadata, not by the publisher. Corrections to the publisher's documentation are
         if o.get("origin") == "rule":
             return "a rule"
         pub = self.ds.get("publisher") or {}
+        src = next((s for s in self.repo.sources.get("sources", []) if s.get("id") == o.get("source")), {})
+        if src.get("kind") == "code":       # the CES cumulative file's build code, not the documentation
+            return "the build code says so (" + esc(re.split(r":", src.get("title") or src["id"])[0]) + ")"
         return f"{pub.get('short_name') or pub.get('name') or 'the publisher'} says so"
 
     def across_section(self, here, lineage):
@@ -2692,7 +2695,7 @@ metadata, not by the publisher. Corrections to the publisher's documentation are
                      f"{self.link(here, 'using.html#combine', self.combine_title())}).")
         out = ['<h2 id="across">Across releases</h2>', f"<p>{text}</p>"]
 
-        rows, blocks, check, nothing = [], [], {}, False
+        rows, blocks, check, nothing, quiet_notes = [], [], {}, False, []
         absent_rels = {"universe": [], "question": []}
         for i, m in enumerate(members):
             rec = self.records[m]
@@ -2719,6 +2722,9 @@ metadata, not by the publisher. Corrections to the publisher's documentation are
             if not real:
                 what = "nothing in the documentation" + (f"; {what}" if what else "")
                 nothing = True
+                if link and link.get("note"):
+                    what += "; a note (below)"
+                    quiet_notes.append((f"{prev[0]} → {m[0]}", link))
             how = (self.how_linked(link) + (f' <span class="origin">({esc(link["origin"].get("rule"))})</span>'
                                              if (link.get("origin") or {}).get("origin") == "rule" else "")
                    if link else "not connected directly")
@@ -2828,6 +2834,8 @@ metadata, not by the publisher. Corrections to the publisher's documentation are
             headers.pop(2)
             cells = [c[:2] + c[3:] for c in cells]
         out.append(table(headers, cells))
+        for pair, link in quiet_notes:
+            out.append(f'<p><b>Note on {esc(pair)}</b> ({esc(self.how_linked(link))}): {esc(link["note"])}</p>')
         if nothing:
             out.append('<p class="origin">“Nothing in the documentation” means the labels, codes, and (where '
                        "given) who is included and the question are the same apart from case, spacing and markers "
@@ -2975,7 +2983,7 @@ metadata, not by the publisher. Corrections to the publisher's documentation are
                 for a in h.get("attributes", [])]
         parts = [f"<h2>Code history</h2><p>Codes by {esc(self.dim_label('wave'))} range, as the "
                  f"publisher documents them; — where it shows none. "
-                 f'<span class="origin">{esc(origin_text(h["origin"]))}'
+                 f'<span class="origin">{self.plain_origin(h["origin"], short=True)}'
                  f'{", " + esc(h["origin"]["location"]) if h["origin"].get("location") else ""}</span></p>']
         renamed = [n for n in h.get("names", []) if n.get("name") != h["name"]]
         if renamed:
@@ -3001,8 +3009,9 @@ metadata, not by the publisher. Corrections to the publisher's documentation are
                     if exists and self.var_path(o["release"], o.get("table"), o["name"]) in {here, *skip}:
                         continue                                  # this variable (Releases) or a related one
                     a = self.link(here, target, text) if exists else esc(text)
-                    out.append(f"<li>{a} — {esc(', '.join(link['relations']))} "
-                               f'<span class="origin">{esc(origin_text(link["origin"]))}</span></li>')
+                    words = [self.PLAIN_RELATIONS.get(r, (r.replace("_", " "),))[0].lower() for r in link["relations"]]
+                    out.append(f"<li>{a} — {esc(', '.join(words))} "
+                               f'<span class="origin">({self.how_linked(link)})</span></li>')
         return out
 
     def short_rows(self, here, keys):
@@ -3328,8 +3337,8 @@ metadata, not by the publisher. Corrections to the publisher's documentation are
         noted = [p for p in pairs if (p[2] or {}).get("note")
                  and ((p[2] or {}).get("origin") or {}).get("origin") != "publisher"]
         if noted:
-            check.append(f"<b>Notes beyond {esc(pub_short)}’s documentation</b> {in_some([p[1] for p in noted])}. "
-                         f"{esc(repo)} recorded what it found in the data or elsewhere, dated, on each variable’s "
+            check.append(f"<b>Notes on the connection</b> {in_some([p[1] for p in noted])}: from "
+                         f"{esc(pub_short)}’s documentation, from the data, or a dated judgment, on each variable’s "
                          "page under Across releases.")
         who = [p for p in pairs if any("who is included" in x for x, _ in self.real_items(p[3]))]
         if who:
@@ -3392,6 +3401,8 @@ metadata, not by the publisher. Corrections to the publisher's documentation are
                 items = self.real_items(c)
                 what = "; ".join(f"<b>{esc(self.short_item(x))}</b>" if x.startswith("codes renumbered")
                                  else esc(self.short_item(x)) for x, _ in items) or "nothing in the documentation"
+                if (link or {}).get("note") and ((link or {}).get("origin") or {}).get("origin") != "publisher":
+                    what += "; a note on the variable’s page"
                 nothing_said = nothing_said or not items
                 how = self.how_linked(link)
                 why = ((link or {}).get("note") or "") if ((link or {}).get("origin") or {}).get("origin") == "publisher" else ""
