@@ -70,6 +70,16 @@ A design goal: someone who uses a dataset repo like pdt-nsfg should be able to p
 
   Both are step 8 items.
 
+- 2026-11-30 (Allen): v0.2.11 tagged and pushed with pdt-nsfg (live; the new design pages serve).
+- 2026-11-30: step 5 done (Allen approved publishing):
+  - **Fetching:** `pdt.remote` takes `"owner/name"` and fetches three things: the repo at a `data-YYYY-MM-DD` tag (its metadata, without views or data), the release's `manifest.json`, and only the common-format files a request needs. Each file is checked against the manifest's SHA-256 and cached under `~/.cache/pdt`. A damaged cache entry is fetched again; a download that doesn't match is an error.
+  - **`load`:** `version=` pins a release. With no version, `load` takes the latest data release and warns that it did.
+  - **Packaging:** `pdt package` writes `manifest.json`.
+  - **The standard:** STANDARD §8 describes the tag scheme and the manifest.
+  - **Tests:** a fake-GitHub test covers download, cache, latest, and tampered files.
+  - **Releases:** toolkit v0.2.12 is tagged and pushed. pdt-nsfg's first data release, `data-2026-11-30`, is on 525c02a: 19 common-format files, 22 of NCHS's data files, SHA256SUMS and manifest.json, 679 MB. The release notes carry NCHS's notice.
+- A process note: one commit went in with two failing tests, because a `| tail` hid pytest's exit code; it was fixed in the next commit. Test commands now gate on pytest's own status.
+
 ## Decisions
 
 - 2026-11-30 (Allen), the contract's three choices: `design_weight`/`design_strata`/`design_psu`; every current release by default, stopping on overlap; `design=True` stops where a release declares no design.

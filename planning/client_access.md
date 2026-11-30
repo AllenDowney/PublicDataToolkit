@@ -225,7 +225,7 @@ Matching hashes shows the behavior was kept, not that it was right.
 | 2 | Specify the `load` contract: ambiguity, availability, record keys, the report, `design=`, `version=`; work through GSS and CPS ASEC calls on paper. **Written 2026-11-30:** [`load_contract.md`](load_contract.md) |
 | 3 | Fix the known missing-code errors (Task 84), with regression tests. **Done 2026-11-30** (pdt-nsfg 525c02a; plus strata and clusters for 2002–2015-2017) |
 | 4 | A minimal local `load`, as in section 3, with layer-1 tests. **Done 2026-11-30** (`lib/pdt/loader.py`, 0.2.11, local) |
-| 5 | pdt-nsfg's versioned data release with its manifest (Allen's OK); downloading and caching |
+| 5 | pdt-nsfg's versioned data release with its manifest (Allen's OK); downloading and caching. **Done 2026-11-30** (toolkit v0.2.12; pdt-nsfg `data-2026-11-30`) |
 | 6 | `USING.md`, the agent skill, the index led by chains, issue templates |
 | 7 | Layer-1 tests, then a fresh-agent discovery test (layer 2), before any knowledge moves out of MarriageNSFG, to measure what the abstraction alone gains |
 | 8 | Move the survey facts and optional operations into pdt-nsfg (section 6) |
