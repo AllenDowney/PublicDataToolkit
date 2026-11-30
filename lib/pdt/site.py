@@ -410,7 +410,8 @@ metadata, not by the publisher. Corrections to the publisher's documentation are
         years = sorted(int(y) for r in releases for y in re.findall(r"(?<!\d)(?:19|20)\d\d(?!\d)", str(r)))
         if self.waves_in_file and releases:
             years = sorted(int(w) for w in self.waves.get(releases[-1], []) if str(w).isdigit())
-        span = (f" from {years[0]} to {years[-1]}" if years and years[0] != years[-1]
+        span = (f" for {years[0]} and {years[1]}" if len(releases) == 2 and len(years) == 2 and not self.waves_in_file
+                else f" from {years[0]} to {years[-1]}" if years and years[0] != years[-1]
                 else f" for {years[0]}" if years else "")
         held = self.data_waves(releases[-1]) if releases else None
         if held:
@@ -562,7 +563,7 @@ metadata, not by the publisher. Corrections to the publisher's documentation are
         notice = " ".join((terms.get("notice") or "").split())
         about = self.link(here, "about.html#terms", "About")
         if notice:                  # here instead of in the footer, so the page says it once
-            text += " " + self.notice_lead(pub_short) + f" The {about} page says what {esc(pub_short)}’s terms say.</p>" \
+            text += " " + self.notice_lead(pub_short) + f" The {about} page says what {esc(pub_short)} says about using its data.</p>" \
                 + f'<p class="notice">{esc(notice)}</p>'
         elif terms.get("url"):
             text += (f' The {about} page summarizes what <a href="{esc(terms["url"])}">{esc(pub_short)}</a> says '
@@ -789,7 +790,7 @@ metadata, not by the publisher. Corrections to the publisher's documentation are
 
         body.append('<h2 id="terms">Terms of use</h2>')
         link = (f' The terms: <a href="{esc(terms["url"])}">{esc(terms["url"])}</a>.' if terms.get("url") else "")
-        body.append(f"<h3>What {esc(pub_short)}\'s terms say</h3>")
+        body.append(f"<h3>What {esc(pub_short)} says about using its data</h3>")
         if terms.get("summary") or link:
             body.append(f"<p>{esc(' '.join((terms.get('summary') or '').split()))}{link}</p>".replace("<p> ", "<p>"))
         if terms.get("notice"):
@@ -807,7 +808,7 @@ metadata, not by the publisher. Corrections to the publisher's documentation are
             if data:
                 dr = self.ds.get("data_release") or {}
                 what.append(("it shares the converted data in a data release" if data == "ship" and dr.get("url")
-                             else f"it doesn\'t distribute the data: they come from {esc(pub_short)}"))
+                             else f"it has no data release of its own: you get the data from {esc(pub_short)}"))
             text = "<p>" + ", and ".join(what) + ".</p>"
             if terms.get("basis"):
                 when = f", {esc(str(terms['reviewed_on']))}" if terms.get("reviewed_on") else ""
@@ -1037,7 +1038,7 @@ metadata, not by the publisher. Corrections to the publisher's documentation are
             "make data                           # the converted files, into data/processed</pre>"
             f"<p><code>make data</code> writes one file per release and data file, such as "
             f"<code>{esc(example)}</code>, and checks each one against {esc(pub_short)}’s file, cell by "
-            "cell, so nothing is lost or changed in conversion.</p><p>Each variable has a value column and a "
+            "cell, so none of the variables it covers is lost or changed in conversion.</p><p>Each variable has a value column and a "
             f"companion <code>__code</code> column (<code>{esc(self.code_example())}</code>). Values are in the "
             f"value column; where a value is missing, the value column is empty and {esc(pub_short)}’s code is "
             "in the companion column, so a missing-value code is never read as a value.</p>")
@@ -1737,9 +1738,11 @@ metadata, not by the publisher. Corrections to the publisher's documentation are
                  f"<b>{'Only the' if self.ds.get('scope') else 'The'} {len(recs):,} variables above,</b> under ")
                 + f"{esc(pub_short)}’s names.",
                 f"<b>The same values,</b> with missing-value codes moved to a column of their own (below). Each "
-                f"value is checked against {esc(pub_short)}’s file, cell by cell, when the file is written. An "
-                "extract then changes three things by default: it divides implied decimals, leaves missing values "
-                "empty, and trims spaces from text; <code>--original</code> rebuilds the publisher’s values."]
+                f"value is checked against {esc(pub_short)}’s file, cell by cell, when the file is written. An extract then changes "
+                + ("three things by default: it divides implied decimals, leaves missing values empty, and trims "
+                   "spaces from text" if any(x.get("implied_decimals") for x in recs) else
+                   "two things by default: it leaves missing values empty and trims spaces from text")
+                + "; <code>--original</code> rebuilds the publisher’s values."]
             if coded:
                 items.append("<b>Missing-value codes in their own column.</b> Where a variable has missing-value "
                              f"codes, the codes are in a column beside it (<code>{esc(coded)}__code</code>) and the "
@@ -1803,7 +1806,7 @@ metadata, not by the publisher. Corrections to the publisher's documentation are
         items = "".join(f"<li><b>{esc(short(t))}:</b> " + ", ".join(self.column(here, rel, t["id"], n) for n in names)
                         + "</li>" for t, names in files)
         text = (f'<h2 id="weights">Weights and standard errors</h2><p>{esc(self.repo_name())} includes '
-                f"{esc(pub_short)}’s weight for each file (in {esc(rel)}):</p><ul>{items}</ul>")
+                f"the weight for each file (in {esc(rel)}; each file’s page says whether {esc(pub_short)} names it):</p><ul>{items}</ul>")
         main_t = next((t for t, _ in files if t["id"] == main), files[0][0])
         note = (main_t.get("design") or {}).get("note")
         if note:
@@ -2098,7 +2101,7 @@ metadata, not by the publisher. Corrections to the publisher's documentation are
                 own = len(values) > n_list
                 body.append(f'<p>{"The first " if own else "The "}{n_list:,} codes are the shared code list '
                             f'{esc(cl.get("label") or cl["id"])}, used by every variable that names it'
-                            + (f' (<span class="origin">{self.plain_origin(cl["origin"], short=True)}</span>)' if cl.get("origin") else "")
+                            + (f' (<span class="origin">{self.plain_origin(cl["origin"])}</span>)' if cl.get("origin") else "")
                             + ("; the rest are this variable's own." if own else ".") + "</p>")
             counts = any("n" in v for v in values)
             origins = {}
@@ -2261,7 +2264,7 @@ metadata, not by the publisher. Corrections to the publisher's documentation are
                 label += f" ({plain_value[f].get(rec[f], rec[f])})"
             rows.append([esc(label), self.plain_origin(o)])
         for prop, d in sorted(self.signature.get(key, {}).items()):
-            rows.append([("Answer scale" if prop == "scale_signature" else esc(prop.replace("_", " ").capitalize()))
+            rows.append([(("Answer scale" if self.is_asked(rec) else "Scale") if prop == "scale_signature" else esc(prop.replace("_", " ").capitalize()))
                          + f" ({esc(signature_text(d['value']))})",
                          self.plain_origin({"origin": "rule", "rule": d.get("rule"),
                                             "rule_version": d.get("rule_version"), "note": d.get("note")})])
@@ -2360,8 +2363,8 @@ metadata, not by the publisher. Corrections to the publisher's documentation are
         """Rows [values, meaning] for a numeric variable whose one integer range holds codes with their own
         labels (age 80 = "80-84 years of age"): the plain stretches and the labeled codes, in order."""
         rs = valid_ranges(rec)
-        if rec.get("measure") not in ("continuous", "count") or len(rs) != 1:
-            return []
+        if rec.get("measure") not in ("continuous", "count") or len(rs) != 1 or rec.get("storage_type") == "float":
+            return []       # a float range (INDFMPIR 0-5 with values to 4.99) isn't a run of whole numbers
         lo, hi = rs[0].get("min"), rs[0].get("max")
         if not all(isinstance(x, int) for x in (lo, hi)):
             return []
@@ -2626,6 +2629,8 @@ metadata, not by the publisher. Corrections to the publisher's documentation are
         """A command that extracts this variable with the file's ID and weight, keeping the kinds of
         missing value a reader most often separates (any but inapplicable) as text."""
         ids, weights, sp, design = self.file_examples(rel, tab)
+        if rec.get("measure") == "weight":        # a weight's own page uses it (NHANES WTMEC2YR, not WTINT2YR)
+            weights = [rec["name"]]
         flagged = [f for f in rec.get("flag_for") or [] if (rel, tab, f) in self.records]
         flags = self.flags_of(rel, tab, rec["name"])
         names = list(dict.fromkeys(n for n in [*ids, *flagged, rec["name"], *flags, *weights, *sp] if n))

@@ -55,6 +55,9 @@ def compare_text(a, b, ignore=()):
         return "same"
     if norm(a) == norm(b):
         return "text_only"
+    joined = lambda t: re.sub(r"(?<=[a-z])-(?=[a-z])", "", norm(t))     # "top-coded" / "topcoded"
+    if joined(a) == joined(b):
+        return "text_only"
     if ignore:
         a, b = strip_markers(a, ignore), strip_markers(b, ignore)
         if norm(a) == norm(b):
