@@ -198,3 +198,58 @@ def test_text_ids_in_one_release_become_numbers(tmp_path):
 def test_import_from_the_package():
     import pdt
     assert pdt.load is load and pdt.LoadError is LoadError
+
+
+def test_load_from_a_data_release(nsfg_like, tmp_path, monkeypatch):
+    """`owner/name`: the repo at the tag, the manifest and only the files needed, cached and checked."""
+    import io
+    import tarfile
+
+    from pdt import remote
+    from pdt.check import Repo
+    from pdt.release import write_manifest
+
+    tag = "data-2026-11-30"
+    assets = tmp_path / "assets"
+    assets.mkdir()
+    for f in (nsfg_like / "data" / "processed").glob("*.parquet"):
+        (assets / f.name).write_bytes(f.read_bytes())
+    write_manifest(assets, Repo.load(nsfg_like), processed=[nsfg_like / "data" / "processed" / f.name
+                                                            for f in assets.glob("*.parquet")])
+    buf = io.BytesIO()
+    with tarfile.open(fileobj=buf, mode="w:gz") as tar:
+        for f in nsfg_like.rglob("*"):
+            if f.is_file() and "data" not in f.relative_to(nsfg_like).parts:
+                tar.add(f, arcname=f"pdt-toy-{tag}/{f.relative_to(nsfg_like)}")
+    served = []
+
+    def fake_get(url):
+        served.append(url.rsplit("/", 1)[-1])
+        if url.startswith("https://api.github.com/"):
+            return json.dumps([{"tag_name": "data-2026-01-01"}, {"tag_name": tag}, {"tag_name": "v1"}]).encode()
+        if "codeload" in url:
+            return buf.getvalue()
+        return (assets / url.rsplit("/", 1)[-1]).read_bytes()
+    monkeypatch.setattr(remote, "_get", fake_get)
+    monkeypatch.setenv("PDT_CACHE", str(tmp_path / "cache"))
+
+    res = load("someone/pdt-toy", ["MARITAL", "AGE"], table="f", version=tag)
+    local = load(nsfg_like, ["MARITAL", "AGE"], table="f")
+    pd.testing.assert_frame_equal(res.data, local.data)
+    assert res.report.data_version == f"someone/pdt-toy {tag}" and not res.report.warnings
+    assert sorted(n for n in served if n.endswith(".parquet")) == [
+        "toy-r1-f.parquet", "toy-r2-f.parquet", "toy-r3-f.parquet"]      # not the male files
+    served.clear()
+    load("someone/pdt-toy", ["MARITAL"], table="f", version=tag)
+    assert served == []                                                     # all from the cache
+    latest = load("someone/pdt-toy", ["MARITAL"], table="f")
+    assert "latest data release, data-2026-11-30" in latest.report.warnings[0]
+    cached = tmp_path / "cache" / "someone" / "pdt-toy" / tag / "repo" / "data" / "processed" / "toy-r1-f.parquet"
+    cached.write_bytes(b"not parquet")                                     # a damaged cache is fetched again
+    assert load("someone/pdt-toy", ["MARITAL"], table="f", version=tag).data.shape[0] == 7
+    (assets / "toy-r1-f.parquet").write_bytes(b"tampered")
+    cached.write_bytes(b"not parquet")
+    with pytest.raises(LoadError, match="doesn't match its manifest"):
+        load("someone/pdt-toy", ["MARITAL"], table="f", version=tag)
+    with pytest.raises(LoadError, match="owner/name"):
+        load(nsfg_like, ["MARITAL"], table="f", version=tag)

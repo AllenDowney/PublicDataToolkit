@@ -280,26 +280,50 @@ def load(repo, variables, table=None, releases="current", waves=None, version=No
          missing=None, unresolved=None, codes=False):
     """Variables from every release asked for, stacked, under their names across releases.
     See the module docstring and planning/load_contract.md."""
-    root = Path(repo)
-    if version is not None:
-        raise LoadError("version= reads a published data release, which comes in the next version of load; "
-                        "for now, pass a local clone with its data built (make data)")
-    if not (root / "dataset.yaml").exists():
-        raise LoadError(f"{repo} isn't a local dataset repo (no dataset.yaml); clone it and run `make data`")
+    from . import remote
+    spec = remote.parse_spec(repo)
+    if spec:
+        owner, name = spec
+        try:
+            tag = version or remote.latest_tag(owner, name)
+            root = remote.fetch_repo(owner, name, tag)
+            manifest = remote.fetch_manifest(owner, name, tag)
+        except remote.RemoteError as e:
+            raise LoadError(str(e)) from None
+        data_version = f"{owner}/{name} {tag}"
+    else:
+        root = Path(repo)
+        if version is not None:
+            raise LoadError("version= picks a published data release; pass the repo as \"owner/name\" "
+                            "(e.g. \"AllenDowney/pdt-nsfg\"), not a local path")
+        if not (root / "dataset.yaml").exists():
+            raise LoadError(f"{repo} isn't a local dataset repo (no dataset.yaml), nor \"owner/name\" on GitHub")
+        data_version = "local"
     names = [variables] if isinstance(variables, str) else list(variables)
     r = Repo.load(root)
     ds = r.dataset
     used, skipped = _releases(ds, r, releases, table)
+    if spec:
+        from .common_format import file_name
+        try:
+            remote.fetch_files(root, owner, name, tag, manifest,
+                               [file_name(ds["id"], rel, table) for rel in used])
+        except remote.RemoteError as e:
+            raise LoadError(str(e)) from None
     _check_overlap(ds, r, used, table)
     entries = lineages.read(root)
     if entries is None:
         entries, _ = lineages.update(r)
     wave_col = ((ds.get("dimensions") or {}).get("wave") or {}).get("column")
 
-    report = LoadReport(dataset=ds.get("id"), toolkit_version=__version__, data_version="local", table=table,
-                        releases={"asked": releases, "used": used, "skipped": skipped})
-    report.warnings.append("read the local data/processed/ files, not a pinned data release; record the "
-                           "repository's commit to reproduce this")
+    report = LoadReport(dataset=ds.get("id"), toolkit_version=__version__, data_version=data_version,
+                        table=table, releases={"asked": releases, "used": used, "skipped": skipped})
+    if not spec:
+        report.warnings.append("read the local data/processed/ files, not a pinned data release; record the "
+                               "repository's commit to reproduce this")
+    elif version is None:
+        report.warnings.append(f"no version= given, so this read the latest data release, {tag}; pass "
+                               f"version=\"{tag}\" to get the same data later")
 
     resolved = []
     for name in names:

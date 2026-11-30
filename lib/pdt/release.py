@@ -553,4 +553,31 @@ def package(root, log=print, releases=None, all_releases=False):
         sums.append(f"{hashlib.sha256(target.read_bytes()).hexdigest()}  {f.name}")
         log(f"  {target.relative_to(root)}")
     (out / "SHA256SUMS").write_text("\n".join(sums) + "\n")
+    write_manifest(out, repo, processed=[f for f in dict.fromkeys(files) if f.parent == root / PROCESSED])
     return out
+
+
+def write_manifest(out, repo, processed):
+    """manifest.json beside the packaged files: what `load` checks a downloaded file against (Task 85).
+    Each file's SHA-256 and size; for a common-format file, its release, table and the hashes of the
+    records and corrections it was built from (its identity), so a file can't be paired with other
+    metadata unnoticed."""
+    import datetime
+    import hashlib
+    import json
+    from . import __version__
+    entries = []
+    common = {p.name for p in processed}
+    for f in sorted(out.iterdir()):
+        if f.name in ("SHA256SUMS", "manifest.json"):
+            continue
+        entry = {"name": f.name, "sha256": hashlib.sha256(f.read_bytes()).hexdigest(), "size": f.stat().st_size,
+                 "kind": "common" if f.name in common else "publisher"}
+        if f.name in common:
+            ident = data.identity_of(f)
+            entry.update({k: ident.get(k) for k in ("release", "table", "source", "metadata_sha256",
+                                                    "corrections_sha256", "pdt_version")})
+        entries.append(entry)
+    manifest = {"dataset": repo.dataset.get("id"), "toolkit_version": __version__,
+                "packaged": datetime.date.today().isoformat(), "files": entries}
+    (out / "manifest.json").write_text(json.dumps(manifest, indent=1) + "\n")
