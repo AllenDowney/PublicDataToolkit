@@ -27,26 +27,31 @@ Saved for Allen (2026-11-29); work continues around them.
 
 ## Sites through review
 
-| Site | Worker | Status | Commit (local) |
-|---|---|---|---|
-| pdt-nhis | blue | published 2026-11-30 on v0.2.8 | 54af345 |
-| pdt-yrbss | blue | published 2026-11-30 on v0.2.8 | 73674bd |
-| pdt-fars | purple | published 2026-11-30 on v0.2.8 | |
-| pdt-chicago-crimes | purple | published 2026-11-30 on v0.2.8 | |
-| pdt-nhanes | yellow | published 2026-11-30 on v0.2.8 | |
-| pdt-meps | yellow | published 2026-11-30 on v0.2.8 | |
-| pdt-pulse | yellow | published 2026-11-30 on v0.2.8 | |
-| pdt-nlsy97 | green | published 2026-11-30 on v0.2.8 | |
-| pdt-atus | green | published 2026-11-30 on v0.2.8 | |
-| pdt-nsduh | red | published 2026-11-30 on v0.2.8 | |
-| pdt-hints | red | published 2026-11-30 on v0.2.8 | |
-| pdt-cps-asec | red | published 2026-11-30 on v0.2.8 | |
-| pdt-gss | main | published 2026-11-30 on v0.2.8 | |
-| pdt-brfss | blue | main's read: ALCDAY4's kind of value and its link to ALCDAY5, to fix | b31b521 |
+| Site | Status |
+|---|---|
+| pdt-nsfg | live on v0.2.9 (2026-11-30) |
+| pdt-gss | live on v0.2.9 (2026-11-30) |
+| pdt-cps-asec | live on v0.2.9 (2026-11-30) |
+| pdt-nhis | live on v0.2.9 (2026-11-30) |
+| pdt-yrbss | live on v0.2.9 (2026-11-30) |
+| pdt-brfss | live on v0.2.9 (2026-11-30) |
+| pdt-fars | live on v0.2.9 (2026-11-30) |
+| pdt-chicago-crimes | live on v0.2.9 (2026-11-30) |
+| pdt-nhanes | live on v0.2.9 (2026-11-30) |
+| pdt-meps | live on v0.2.9 (2026-11-30) |
+| pdt-pulse | live on v0.2.9 (2026-11-30) |
+| pdt-nlsy97 | live on v0.2.9 (2026-11-30) |
+| pdt-atus | live on v0.2.9 (2026-11-30) |
+| pdt-nsduh | live on v0.2.9 (2026-11-30) |
+| pdt-hints | live on v0.2.9 (2026-11-30) |
+| pdt-anes-cdf, pdt-ces, pdt-pisa | orange: terms edits and PISA's review, then READY on v0.2.9 |
+| pdt-ncvs | not published (ICPSR's terms) |
 
-A site that passes goes to Allen to push. v0.2.8 is tagged (2026-11-30); a site's Pages build moves to it when the site is pushed (the template is unchanged since v0.2.1, so `_commit` is edited by hand). pdt-nsfg, regenerated on v0.2.8, was pushed the same day: its live pages no longer name the tool or a task.
+Pushing a ready site: move its `_commit` (or its workflow's tag) to the current tag, push, and check the deploy serves that version.
 
 ## Decisions
+
+- 2026-11-30: batch 2 published on v0.2.9: 13 READY sites plus pdt-nsfg and pdt-gss; every deploy checked.
 
 - 2026-11-30 (Allen): tag and push v0.2.9 (done), then push each site as its worker reports READY on v0.2.9, checking each deploy.
 
