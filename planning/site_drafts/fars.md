@@ -118,8 +118,10 @@ YEAR and ST_CASE; no weights. Link the files: the person → vehicle/parkwork co
 - README, CLAUDE.md: no personal names; status and description updated.
 - Rebuilt: records, data (8 files, round trip exact), views; `pdt check` 0 failures.
 
-TODO (main is asking Allen): whether the 2024 files are the Annual Report File or the final file. If an ARF, add a
-sentence to the 2024 release (NHTSA replaces it with a final file). Not on the pages until then.
+Allen, 2026-11-29: the 2024 files are stated as the Annual Report File, sourced to the manual (its table title,
+p. C-16: "2001-2023 Final Files and 2024 Annual Report File"), with Appendix G's point on unknown rates (p. G-2):
+the 2024 release label and the wave note (pdt-fars 113b678). The basis stands as written (NHTSA's publication; the
+states' coding as a caveat; dated 2026-11-29). No notice: NHTSA requires none.
 
 Generator gaps sent to main (batch 1, 2026-11-29): the "Data years and releases" section treats each release as
 holding every data year (high); "for 2024" on the home page; survey wording for kind administrative; the citation

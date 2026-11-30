@@ -83,7 +83,11 @@ list.
   coordinates; the portal's change notes); the citation's access date.
 - sources.yaml: titles without "SODA API" or "Socrata view". Build notes without portal jargon.
 - README: no personal names or task number.
-- Terms: waiting for main (basis draft sent 2026-11-29).
+- Terms (Allen, 2026-11-29; pdt-chicago-crimes a105449): `summary` quotes the City's Data Terms of Use (read
+  2026-11-29) and the Police Department's disclaimer in the dataset's description; `basis`, dated 2026-11-29, reads
+  the site as a derivative application that meets the City's conditions, derives no addresses, and names the
+  Department only as the publisher, reading the "unauthorized use" clause as aimed at implying endorsement or
+  authority. The City's disclaimer stays as the notice: the terms require it of derivative applications.
 
 # Internal review
 
