@@ -70,6 +70,10 @@
       "description": "How the publisher asks to be cited.",
       "type": "string"
     },
+    "scope_unit": {
+      "description": "What the scope selects: variables (the default) or whole files, every variable of each (NHANES).",
+      "enum": ["variables", "files"]
+    },
     "citation_note": {
       "description": "What the citation is, when it isn't the publisher's citation for the data (FARS: \"NHTSA's suggested citation for its FARS manual; it gives none for the data files\").",
       "type": "string"

@@ -176,6 +176,14 @@ class Site:
             len([w for w in ws if w is not None]) > 1 for ws in self.waves.values())
 
     @property
+    def whole_files(self):
+        """True when the scope selects whole files, every variable of each (NHANES), not variables."""
+        return self.ds.get("scope_unit") == "files"
+
+    def selected(self):
+        return "selected files, each taken whole" if self.whole_files else "selected variables"
+
+    @property
     def revised_releases(self):
         """True when the releases are the publisher's revisions of the same data (the GSS's Release 3 and 3a:
         one is superseded), rather than separate years or cycles that are all current."""
@@ -413,8 +421,9 @@ metadata, not by the publisher. Corrections to the publisher's documentation are
             if multi:
                 parts.append(f"how it changed between {esc(pub_short)}’s releases of the data")
             body.append(
-                f"<p><b>{esc(repo)} does that work once, in the open.</b> It converts {esc(pub_short)}’s "
-                f"{esc(short)} data files{span} to a consistent format, without changing their values, and "
+                f"<p><b>{esc(repo)} does that work once, in the open.</b> It converts "
+                f"{owned(pub_short, short)} data file{'s' if self.n_files() > 1 else ''}{span} to a consistent "
+                "format, keeping their values (missing-value codes go in a column of their own), and "
                 f"documents{count}: its "
                 + ", ".join(parts[:-1]) + ", and " + parts[-1]
                 + f", recording where each fact came from: {esc(pub_short)}’s documentation, its data, a rule or a "
@@ -424,7 +433,7 @@ metadata, not by the publisher. Corrections to the publisher's documentation are
         else:
             body.append(
                 f"<p><b>{esc(repo)} does that work once, in the open.</b> It converts "
-                + (f"selected variables from the {esc(short)} releases{span}" if ds.get("scope") else f"{esc(short)} data{span}")
+                + (f"{self.selected()} from the {esc(short)} releases{span}" if ds.get("scope") else f"{esc(short)} data{span}")
                 + " to "
                 + ("one file format, the same for every release, and documents each variable\'s " + self.documents_what()
                    + " and history across releases" if multi else
@@ -436,8 +445,15 @@ metadata, not by the publisher. Corrections to the publisher's documentation are
 
         if ds.get("scope"):
             counts = [len(recs) for r in ds.get("releases", []) for recs in self.repo.tables.get(r["id"], {}).values()]
-            n = (f"{min(counts)}\u2013{max(counts)} variables per file" if counts and min(counts) != max(counts)
-                 else f"{counts[0]} variables per file" if counts else "some of its variables")
+            if self.whole_files:
+                n = f"{len(counts)} file{'s' if len(counts) != 1 else ''}, each taken whole"
+            elif len(counts) == 1:
+                n = f"{counts[0]} variables"
+            elif len(counts) == 2 and len(ds.get("releases", [])) == 1:
+                n = f"{counts[0]} and {counts[1]} variables in its two files"
+            else:
+                n = (f"{min(counts)}\u2013{max(counts)} variables per file" if counts and min(counts) != max(counts)
+                     else f"{counts[0]} variables per file" if counts else "some of its variables")
             body.append(f"<p><b>The current collection is a subset of the {esc(short)}:</b> {n}, "
                         f"{esc(' '.join(ds['scope'].split()))}. More variables can be added.</p>")
 
@@ -489,7 +505,7 @@ metadata, not by the publisher. Corrections to the publisher's documentation are
             for tab, recs in self.repo.tables.get(r["id"], {}).items():
                 what = (tdefs.get(tab) or {}).get("label") or tab or r.get("label") or r["id"]
                 if tab:
-                    what = what[:1].lower() + what[1:]
+                    what = lower_first(what)
                 files.append(self.link(here, self.release_path(r["id"], tab), what))
             name = esc(r["id"]) + (f" ({esc(r['short_label'])})" if r.get("short_label") else "")
             status = f" ({esc(r['status'])})" if self.revised_releases and r.get("status") else ""
@@ -737,7 +753,7 @@ metadata, not by the publisher. Corrections to the publisher's documentation are
 
         note = (self.dims.get("wave") or {}).get("note")
         if note:
-            body.append(f'<h2 id="releases">The {esc(short)}\'s releases</h2><p>{esc(" ".join(note.split()))}</p>')
+            body.append(f'<h2 id="releases">Releases</h2><p>{esc(" ".join(note.split()))}</p>')
 
         body.append('<h2 id="terms">Terms of use</h2>')
         link = (f' The terms: <a href="{esc(terms["url"])}">{esc(terms["url"])}</a>.' if terms.get("url") else "")
@@ -1389,8 +1405,8 @@ metadata, not by the publisher. Corrections to the publisher's documentation are
         intro = (f"This page documents {esc(what)}: the variables {esc(repo)} includes, their "
                  f"{esc(pub_short)} sources, and how the converted file compares with the original.")
         if self.ds.get("scope"):
-            intro += (f" {esc(repo)} includes selected variables, {esc(' '.join(self.ds['scope'].split()))}; "
-                      f"{esc(pub_short)}’s file has many more.")
+            intro += (f" {esc(repo)} includes {self.selected()}, {esc(' '.join(self.ds['scope'].split()))}"
+                      + ("." if self.whole_files else f"; {esc(pub_short)}’s file has many more."))
         body.append(f"<p>{intro}</p>")
         if t.get("description"):
             body.append(f"<p>{esc(' '.join(t['description'].split()))}</p>")
@@ -1666,9 +1682,15 @@ metadata, not by the publisher. Corrections to the publisher's documentation are
         self.page(here, title, "\n".join(body), crumbs=[])
 
     def single_n(self, rec):
+        """The variable's count in its file: the one entry's n, or the sum over a split that covers the file
+        once (BRFSS counts by state), when every entry has a count and they're all of one wave."""
         av = rec.get("availability") or []
         if len(av) == 1 and isinstance(av[0].get("n"), int) and not any(d in av[0] for d in AVAIL_DIMS):
             return av[0]["n"]
+        if (len(av) > 1 and all(isinstance(a.get("n"), int) for a in av) and len({a.get("wave") for a in av}) == 1
+                and len({tuple(d for d in AVAIL_DIMS if d in a) for a in av}) == 1
+                and all(any(d in a for d in AVAIL_DIMS) for a in av) and "form" not in av[0]):
+            return sum(a["n"] for a in av)
         return None
 
     def weights_section(self, here, rel, main):
@@ -2180,7 +2202,9 @@ metadata, not by the publisher. Corrections to the publisher's documentation are
         kind, src = o.get("origin"), o.get("source")
         ref = self.source_ref(src) if src else ""
         if kind == "publisher":
-            text = f"{esc(pub_short)}’s " + (ref or "documentation")
+            title = next((s.get("title") or "" for s in self.repo.sources.get("sources", []) if s.get("id") == src), "")
+            text = (ref if ref and title.lower().startswith(pub_short.lower()) else
+                    f"{esc(pub_short)}’s " + (ref or "documentation"))
         elif kind == "upstream_package":
             text = "Another package" + (f": {ref}" if ref else "")
         elif kind == "data_file":
@@ -2283,7 +2307,7 @@ metadata, not by the publisher. Corrections to the publisher's documentation are
         if len(rels) > 1:
             return f"In {len(rels)} releases, {esc(span(rels, self.order))}; see Across releases below."
         text = f"{esc(repo)} has {esc(rec['name'])} only in {esc(rel)}."
-        if self.ds.get("scope"):
+        if self.ds.get("scope") and not self.whole_files:
             text += (f" It covers selected variables ({esc(' '.join(self.ds['scope'].split()))}), so "
                      f"{esc(pub_short)} may have this variable, or one like it, in other releases.")
         self.by_name()
@@ -2387,6 +2411,10 @@ metadata, not by the publisher. Corrections to the publisher's documentation are
         if len(sp) < 2:
             sp = []
         return ids, weights, sp, design
+
+    def n_files(self):
+        """How many data files the repository converts, over all releases."""
+        return sum(len(ts) for ts in self.repo.tables.values()) or 1
 
     def multi_wave(self, rel):
         """Whether a release's files hold several waves (the GSS's years), rather than one (a FARS data year)."""
@@ -2852,14 +2880,23 @@ metadata, not by the publisher. Corrections to the publisher's documentation are
         Release waves inside the variable's span that it skipped get a row too, so a
         gap reads as "not in this wave", not as a missing survey.
         """
-        cols, cells = [], {}
+        cols, cells, sort = [], {}, {}
+        def named(d, v):
+            """A dimension's value by its label (BRFSS geography 1 -> Alabama), from the variable that holds it."""
+            col = (self.dims.get(d) or {}).get("column")
+            r = self.records.get((rec.get("release"), rec.get("table"), col)) if col else None
+            label = next((x.get("label") for x in (r or {}).get("values") or [] if str(x.get("code")) == str(v)), None)
+            return label or f"{self.dim_label(d)} {v}"
         for a in rec["availability"]:
-            col = ", ".join(f"{self.dim_label(d)} {a[d]}" for d in AVAIL_DIMS if d in a)
-            col = col or ("whole sample" if self.waves_in_file else "all")
+            dims = [d for d in AVAIL_DIMS if d in a]
+            col = ", ".join(named(d, a[d]) for d in dims)
+            col = col or "nonmissing values"
             if col not in cols:
                 cols.append(col)
+                sort[col] = tuple((0, float(a[d])) if str(a[d]).replace(".", "", 1).isdigit() else (1, str(a[d]))
+                                  for d in dims)
             cells[(a.get("wave"), col)] = a.get("n")
-        cols.sort(key=lambda c: (c not in ("all", "whole sample"), c))
+        cols.sort(key=lambda c: (c != "nonmissing values", sort.get(c, ())))
         present = {w for w, _ in cells if w is not None}
         order = [w for w in all_waves if w in present]
         span = all_waves[all_waves.index(order[0]):all_waves.index(order[-1]) + 1] if order else []
@@ -2879,9 +2916,12 @@ metadata, not by the publisher. Corrections to the publisher's documentation are
                     row.append("")
             rows.append(row)
         ticks = any(not isinstance(n, int) for n in cells.values())
-        note = ('<p class="origin">Numbers are nonmissing values'
-                + (f"; ✓ means asked on that {esc(self.dim_label('form'))}, where the documentation gives no count"
-                   if ticks else "") + ".</p>")
+        numbers = any(isinstance(n, int) for n in cells.values())
+        tick = (f"✓ means asked on that {esc(self.dim_label('form'))}" if "form" in self.dims
+                else f"✓ means the variable is in that {esc(self.dim_label('wave'))}") + ", where the documentation gives no count"
+        note = ('<p class="origin">' + "; ".join(x for x in [
+            "Numbers are nonmissing values" if numbers else "", tick if ticks else ""] if x) + ".</p>"
+            if numbers or ticks else "")
         return table([self.dim_label("wave")] + cols, rows, numeric=True) + note
 
     def history_table(self, h):
@@ -3187,7 +3227,11 @@ metadata, not by the publisher. Corrections to the publisher's documentation are
                  "recoding or combining releases are yours (see "
                  f"{self.link(here, 'using.html#combine', self.combine_title())}).")
         body.append(f"<p>{intro}</p>")
-        if self.ds.get("scope"):
+        if self.ds.get("scope") and self.whole_files:
+            body.append(f"<p>{esc(repo)} includes {self.selected()} ({esc(' '.join(self.ds['scope'].split()))}), "
+                        f"so a variable in only one release is one {esc(pub_short)} added to or dropped from that "
+                        "file, unless it has a different name in the other release.</p>")
+        elif self.ds.get("scope"):
             body.append(f"<p>{esc(repo)} includes selected variables ({esc(' '.join(self.ds['scope'].split()))}), "
                         f"so “only in one release” means only in {esc(repo)}’s selection, not that the variable "
                         f"is missing from {esc(pub_short)}’s files.</p>")
@@ -3535,6 +3579,13 @@ def file_text(label):
 def autolink(text):
     """Escaped text with bare http(s) URLs as links."""
     return re.sub(r"(https?://[^\s)]+?)([.,;]?(?:\s|$))", r'<a href="\1">\1</a>\2', esc(text))
+
+
+def owned(pub_short, thing):
+    """"NHTSA’s FARS", but "the ANES CDF" when the thing already starts with the publisher's name."""
+    if thing.lower().startswith(pub_short.lower()):
+        return "the " + esc(thing)
+    return f"{esc(pub_short)}’s {esc(thing)}"
 
 
 def correction_value(v):
