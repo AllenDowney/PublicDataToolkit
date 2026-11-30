@@ -226,7 +226,7 @@ Matching hashes shows the behavior was kept, not that it was right.
 | 3 | Fix the known missing-code errors (Task 84), with regression tests. **Done 2026-11-30** (pdt-nsfg 525c02a; plus strata and clusters for 2002–2015-2017) |
 | 4 | A minimal local `load`, as in section 3, with layer-1 tests. **Done 2026-11-30** (`lib/pdt/loader.py`, 0.2.11, local) |
 | 5 | pdt-nsfg's versioned data release with its manifest (Allen's OK); downloading and caching. **Done 2026-11-30** (toolkit v0.2.12; pdt-nsfg `data-2026-11-30`) |
-| 6 | `USING.md`, the agent skill, the index led by chains, issue templates |
+| 6 | `USING.md`, the agent skill, the index led by chains, issue templates. **Done 2026-11-30** (0.2.13, local; pdt-nsfg b67aca2, 153749b) |
 | 7 | Layer-1 tests, then a fresh-agent discovery test (layer 2), before any knowledge moves out of MarriageNSFG, to measure what the abstraction alone gains |
 | 8 | Move the survey facts and optional operations into pdt-nsfg (section 6) |
 | 9 | The research task (both versions) and the migration test |

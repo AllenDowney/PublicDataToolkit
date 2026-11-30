@@ -81,6 +81,22 @@ A design goal: someone who uses a dataset repo like pdt-nsfg should be able to p
 - Checked from GitHub with an empty cache: `load("AllenDowney/pdt-nsfg", ["CASEID", "FMARITAL", "AGEBABY1"], table="female", version="data-2026-11-30")` gives 75,769 rows from ten releases, with no warnings. It downloaded 4.3 MB (the ten female files and the metadata), not the 679 MB release.
 - A process note: one commit went in with two failing tests, because a `| tail` hid pytest's exit code; it was fixed in the next commit. Test commands now gate on pytest's own status.
 
+- 2026-11-30: step 6 done, locally. Toolkit 0.2.13 (`lib/pdt/using.py`); `pdt views` now writes:
+  - **`USING.md`** at the repo's root:
+    - install;
+    - a `load` example from the dataset's own key, variables and weights, using the latest data release when there is one, or a local build when the terms don't allow one;
+    - a three-way table: `load`, search, `extract`;
+    - names;
+    - what the repo does for a client and what it leaves to them;
+    - terms;
+    - how to report a problem.
+  - **`.github/ISSUE_TEMPLATE/`**: forms for a data problem, a link problem and a request. The proposed fix is optional.
+  - **`agent/SKILL.md`** opens with "Using the data" (the table, the `load` example, and "don't write your own loop or name map"). Its search examples now use the dataset's own waves and forms, not the GSS's 1988 form A or ANES's thermometers.
+  - **`agent/index.md`** opens with "Getting the data" and "Variables across releases": one row per lineage, with its releases and the names it had. Above 300 lineages it points to `variables.txt`.
+  - **The template:** its README and CLAUDE.md point clients to `USING.md`.
+
+  pdt-nsfg's README and CLAUDE.md do too. Its generated example runs as written from GitHub: 75,769 rows, no warnings. `USING.md` was also generated for the GSS, CPS ASEC, CES and Pulse without errors, and their examples follow the contract (GSS: one release, `waves=`, `weight=`; CES: `releases="cumulative"`).
+
 ## Decisions
 
 - 2026-11-30 (Allen), the contract's three choices: `design_weight`/`design_strata`/`design_psu`; every current release by default, stopping on overlap; `design=True` stops where a release declares no design.
