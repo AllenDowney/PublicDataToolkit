@@ -106,7 +106,7 @@ class Site:
             for line in hist.read_text().splitlines():
                 if line.strip():
                     h = json.loads(line)
-                    self.histories[(h.get("table"), h["name"])] = h
+                    self.histories.setdefault((h.get("table"), h["name"]), []).append(h)
         # One page per variable across releases: a lineage (pdt.chains), the runs of records joined
         # by links that keep the meaning, and the one-to-one links that change it between runs. A
         # page is named after the lineage's latest name; when two lineages end in the same name,
@@ -210,7 +210,9 @@ class Site:
 
     def years_text(self, rec, rel, short=False):
         """"30 of the 35 years, 1977–2024 (not 1986); on ballots A and C from 1988", or "1977–2024 (30 years)"
-        when short. From availability, in the release's waves."""
+        when short. From availability, in the release's waves, of the corrected record (a correction can
+        add a year: ANES VCF0006, 32 study years in the codebook, 33 corrected)."""
+        rec = self.records.get((rel, rec.get("table"), rec["name"]), rec)
         av = rec.get("availability") or []
         all_w = [w for w in self.waves.get(rel, []) if w is not None]
         waves = [w for w in all_w if any(a.get("wave") == w for a in av)]
@@ -253,7 +255,8 @@ class Site:
     GROUP_KINDS = {"battery": ("Batteries", "items that share a question stem"),
                    "subject": ("Subjects", "variables on one topic, as the publisher's documentation files them"),
                    "scale": ("Scales", "items that make up a scale"),
-                   "section": ("Sections", "the publisher's sections or modules of the questionnaire"),
+                   "section": ("Sections", "the publisher's sections of the questionnaire"),
+                   "module": ("Modules", "topical modules of the questionnaire, each fielded as a unit"),
                    "other": ("Other groups", "")}
 
     def group_title(self, g):
@@ -1254,8 +1257,8 @@ metadata, not by the publisher. Corrections to the publisher's documentation are
             "keeps each column’s type in the converted file, so an ID stored as text stays text where your reader may "
             "have turned it into a number. A variable’s page says how its type was decided (under "
             "“Where each fact came from”). A CSV file doesn’t record types, so tell your reader which columns are "
-            "text. The extract removes the spaces a fixed-width file pads text with, and the report says where "
-            "(<code>--original</code> keeps them).</li></ul>")
+            "text" + self.text_columns_text() + ". The extract removes the spaces a fixed-width file pads text "
+            "with, and the report says where (<code>--original</code> keeps them).</li></ul>")
 
         # Reading a variable page
         recs = [rec for _, _, rec in self.index.entries]
@@ -1994,8 +1997,10 @@ metadata, not by the publisher. Corrections to the publisher's documentation are
         found = self.code_of.get((code_list, str(code)), [])
         if not found:
             return ""
-        return '<br><span class="origin">Column: ' + ", ".join(
-            self.link(here, self.var_path(rel, tab, name), name) for rel, tab, name in found) + "</span>"
+        # A space before the line break, and parentheses, so text read off the page (copied, or a text view)
+        # keeps the label and the column apart: "Sleeping (column: t010101)", not "SleepingColumn: t010101".
+        return ' <br><span class="origin">(column: ' + ", ".join(
+            self.link(here, self.var_path(rel, tab, name), name) for rel, tab, name in found) + ")</span>"
 
     def variable_page(self, lineage):
         chain = lineage.latest
@@ -2166,8 +2171,13 @@ metadata, not by the publisher. Corrections to the publisher's documentation are
                 headers.insert(2, "Cases")
             body.append(table(headers, rows))
             notes = []
+            by_wave = [v for v in values if v.get("counts")]
             if counts:
-                notes.append(f"Cases are the counts in {esc(pub_short)}’s codebook for this release.")
+                notes.append(f"Cases are the counts in {esc(pub_short)}’s codebook for this release"
+                             + (f", summed over its {esc(self.plural('wave'))}; the counts for each "
+                                f"{esc(self.dim_label('wave'))} are below, and a code whose label changed between "
+                                f"{esc(self.plural('wave'))} (see its note) counts every label under it."
+                                if by_wave else "."))
             if shared:
                 notes.append("Which codes are missing values, and of what kind: "
                              + self.plain_origin(next(iter(origins.values()))))
@@ -2176,6 +2186,8 @@ metadata, not by the publisher. Corrections to the publisher's documentation are
                              f"<code>{esc(rec['name'])}__code</code>; an extract leaves it out unless you ask for it "
                              + ("with <code>--codes</code>." if has_script else "with <code>codes=True</code>."))
             body.append("".join(f"<p>{n}</p>" for n in notes))
+            if by_wave and len(by_wave) <= 30:
+                body.append(self.counts_by_wave_table(by_wave, rel))
         if valid_ranges(rec) and rec.get("measure") != "identifier":
             rs = valid_ranges(rec)
             places = rec.get("implied_decimals")
@@ -2210,8 +2222,11 @@ metadata, not by the publisher. Corrections to the publisher's documentation are
             else:
                 body.append(f"<h2>Availability</h2><p>{esc(self.availability_summary(rec, rel))}</p>")
             body.append(self.availability_table(rec, self.waves[rel]))
+            caution = self.years_caution(rel)
+            if caution:
+                body.append(caution)
 
-        history = self.histories.get((tab, rec["name"]))
+        history = self.history_for(tab, rec)
         if history:
             body.append(self.history_table(history))
 
@@ -2285,26 +2300,38 @@ metadata, not by the publisher. Corrections to the publisher's documentation are
         def same_doc(o):        # from the same document as the record, by the publisher: no row of its own
             return (rec_o and o.get("origin") == rec_o.get("origin") == "publisher"
                     and o.get("source") == rec_o.get("source") and not o.get("location"))
+        # A field the record doesn't have (values, for a variable with no codes) gets no row.
+        fields_prov = {f: o for f, o in fields_prov.items() if f not in rec or rec.get(f) not in (None, [], {}, "")}
         folded = [(f, o) for f, o in fields_prov.items() if same_doc(o)]
         if rec_o:
             text = self.plain_origin(rec_o)
+            bare = []
             for f, o in folded:
                 label = self.PLAIN_FIELDS.get(f, f.replace("_", " ").capitalize())
                 note = o.get("note") or ""
+                if not note:
+                    bare.append(lower_first(label))
+                    continue
                 text += "<br>" + (esc(note) if note.lower().startswith(label.lower())
-                                  else esc(label) + (f": {esc(note)}" if note else " too."))
+                                  else esc(label) + f": {esc(note)}")
+            if bare:
+                text += "<br>Also from it: " + esc(join_and(bare)) + "."
             rows.append([self.PLAIN_FIELDS["record"], text])
         if prov.get("codes"):
             rows.append([self.PLAIN_FIELDS["codes"], self.plain_origin(prov["codes"])])
         plain_value = {"measure": self.PLAIN_MEASURE, "variable_type": self.PLAIN_VARIABLE_TYPE,
                        "storage_type": self.PLAIN_STORAGE}
+        # Fields with the same origin, source and note share a row ("Valid range, Codes and labels").
+        merged = {}
         for f, o in fields_prov.items():
             if (f, o) in folded:
                 continue
             label = self.PLAIN_FIELDS.get(f, f.replace("_", " ").capitalize())
             if f in plain_value and rec.get(f):
                 label += f" ({plain_value[f].get(rec[f], rec[f])})"
-            rows.append([esc(label), self.plain_origin(o)])
+            merged.setdefault(self.plain_origin(o), []).append(label)
+        for source_text, labels in merged.items():
+            rows.append([esc(", ".join([labels[0]] + [lower_first(x) for x in labels[1:]])), source_text])
         for prop, d in sorted(self.signature.get(key, {}).items()):
             rows.append([(("Answer scale" if self.is_asked(rec) else "Scale") if prop == "scale_signature" else esc(prop.replace("_", " ").capitalize()))
                          + f" ({esc(signature_text(d['value']))})",
@@ -2501,6 +2528,43 @@ metadata, not by the publisher. Corrections to the publisher's documentation are
             text += (f" It covers selected variables ({esc(' '.join(self.ds['scope'].split()))}), so "
                      f"{esc(pub_short)} may have this variable, or one like it, in other releases.")
         return text
+
+    def counts_by_wave_table(self, values, rel):
+        """Cases for each code in each wave (values[].counts): waves down, codes across, so a code whose
+        label changed between waves (NLSY97 RNI 92, "Technical problem" until 2002, "Gatekeeper refusal"
+        after) can be read wave by wave instead of pooled."""
+        waves = []
+        for v in values:
+            for c in v["counts"]:
+                if c.get("wave") not in waves:
+                    waves.append(c.get("wave"))
+        order = {w: i for i, w in enumerate(self.waves.get(rel, []))}
+        waves.sort(key=lambda w: (order.get(w, len(order)), str(w)))
+        cells = {(str(c.get("wave")), str(v["code"])): c.get("n") for v in values for c in v["counts"]}
+        head = [self.dim_label("wave").capitalize()] + [
+            esc(v["code"]) + ("*" if v.get("note") else "") for v in values]
+        rows = [[esc(w)] + [f'<span class="num">{cells[(str(w), str(v["code"]))]:,}</span>'
+                            if isinstance(cells.get((str(w), str(v["code"]))), int) else "" for v in values]
+                for w in waves]
+        return (f"<p>Cases by {esc(self.dim_label('wave'))}" + (" (* a code whose note gives labels that changed)"
+                if any(v.get("note") for v in values) else "") + ":</p>" + table(head, rows))
+
+    def text_columns(self):
+        """The names stored as text (storage_type string or text) in the current releases, in record order."""
+        current = {r["id"] for r in self.ds.get("releases", []) if r.get("status", "current") == "current"}
+        return list(dict.fromkeys(rec["name"] for rel, _, rec in self.index.entries
+                                  if rel in current and rec.get("storage_type") in ("string", "text")))
+
+    def text_columns_text(self):
+        """": in pdt-chicago-crimes, iucr, beat and fbi_code (pandas: dtype={...})", or nothing."""
+        names = self.text_columns()
+        if not names:
+            return ""
+        shown = names[:8]
+        more = f", and {len(names) - len(shown)} more (each variable’s page says)" if len(names) > len(shown) else ""
+        dtype = ", ".join(f'"{n}": str' for n in shown[:3])
+        return (f": in {esc(self.repo_name())}’s current releases, " + ", ".join(f"<code>{esc(n)}</code>" for n in shown)
+                + more + f" (in pandas, <code>pd.read_csv(path, dtype={{{esc(dtype)}}})</code>)")
 
     def means_text(self, v):
         if v.get("kind") == "valid":
@@ -2805,7 +2869,10 @@ metadata, not by the publisher. Corrections to the publisher's documentation are
                       if k and len(lb[k]) == 1 and len(la.get(k, [])) == 1 and la[k][0] != lb[k][0]]
         moved_old = {o for _, o, _ in renumbered}
         moved_new = {n for _, _, n in renumbered}
-        cc = code_changes(a, b)
+        # A code missing from a release whose codebook lists only codes that occur (sources.yaml
+        # lists_only_occurring_codes), where zero cases there is plausible by chance, isn't a change.
+        from .diff import lists_only_occurring
+        cc = code_changes(a, b, omits=(lists_only_occurring(self.repo, a), lists_only_occurring(self.repo, b)))
         added = [e["code"] for e in cc.get("added", []) if e["code"] not in moved_new]
         dropped = [e["code"] for e in cc.get("dropped", []) if e["code"] not in moved_old]
         relabeled = [e["code"] for e in cc.get("relabeled", []) if e["code"] not in moved_new]
@@ -2831,8 +2898,17 @@ metadata, not by the publisher. Corrections to the publisher's documentation are
         added, dropped = added + empty_added, dropped + empty_dropped
         if kinds:
             items.append((f"missing-value kinds ({codes_text(kinds)})", True))
+        # A valid code relabeled in the same release that adds codes with cases suggests the categories were
+        # redrawn (HINTS HHInc: 5 "$75,000 or More" becomes "$75,000 to < $100,000" as 6 and 7 are added).
+        added_answers = [c for c in added if (vb.get(c) or {}).get("kind") == "valid"]   # not a new missing code
+        recoded = [c for c in relabeled if (va.get(c) or {}).get("kind") == "valid"
+                   and (vb.get(c) or {}).get("kind") == "valid"] if added_answers else []
+        if recoded:
+            items.append((f"codes relabeled as others were added ({codes_text(recoded)})", True))
+        relabeled = [c for c in relabeled if c not in recoded]
         if relabeled:
             items.append((f"code labels ({codes_text(relabeled)})", True))
+        relabeled = relabeled + recoded
         rows = []
         if renumbered or added or dropped or kinds or relabeled:
             show = set(va) | set(vb) if renumbered else set(added + dropped + kinds + relabeled)
@@ -2870,6 +2946,7 @@ metadata, not by the publisher. Corrections to the publisher's documentation are
                 items.append((f"{self.PLAIN_RELATIONS[r][0].lower()} ({self.how_linked(link)})", True))
         items.sort(key=lambda x: not x[1])          # what matters for combining first
         return {"items": items, "renumbered": renumbered, "codes": rows, "texts": texts, "absent": absent,
+                "recoded": [(c, va[c].get("label"), vb[c].get("label")) for c in recoded],
                 "judged": judged}
 
     def how_linked(self, link, short=True):
@@ -3007,6 +3084,7 @@ metadata, not by the publisher. Corrections to the publisher's documentation are
         for kind, label in (("data revised", "Data revised"), ("codes added", "Codes added"),
                             ("codes dropped", "Codes dropped"),
                             ("missing-value kinds", "Missing-value kinds changed"),
+                            ("codes relabeled as others were added", "Codes relabeled as others were added (the categories may have been redrawn)"),
                             ("code labels", "Code labels changed"), ("question wording", "Question wording changed"),
                             ("who is included", "Who is included changed"), ("valid range", "Valid range changed"),
                             ("name", "Renamed")):
@@ -3220,6 +3298,23 @@ metadata, not by the publisher. Corrections to the publisher's documentation are
                 changed.append((k, fields))
         return added, removed, changed
 
+    def partial_waves(self, rel):
+        """{wave text: note} for a release's waves that hold only part of the period (proposed field
+        `partial_waves: [{wave, note}]` on a release: Chicago's 2026, through the snapshot date)."""
+        r = next((r for r in self.ds.get("releases", []) if r["id"] == rel), {})
+        return {str(p.get("wave")): p.get("note") or "" for p in r.get("partial_waves") or []}
+
+    def years_caution(self, rel):
+        """A caution beside a Years table: the wave dimension's `caution` (proposed field), and each
+        partial wave with its note."""
+        out = []
+        caution = (self.dims.get("wave") or {}).get("caution")
+        if caution:
+            out.append(esc(" ".join(caution.split())))
+        for w, note in self.partial_waves(rel).items():
+            out.append(f"{esc(w)} is partial" + (f": {esc(' '.join(note.split()))}" if note else "."))
+        return "".join(f'<p class="note">{x}</p>' for x in out)
+
     def availability_summary(self, rec, rel):
         """The line above the availability table. Counts by geography (BRFSS states) are summed for
         each wave, with the number of places, rather than listing each place by its code; the table
@@ -3250,6 +3345,7 @@ metadata, not by the publisher. Corrections to the publisher's documentation are
         gap reads as "not in this wave", not as a missing survey.
         """
         cols, cells, sort = [], {}, {}
+        partial = self.partial_waves(rec.get("release"))
         def named(d, v):
             """A dimension's value by its label (BRFSS geography 1 -> Alabama), from the variable that holds it."""
             col = (self.dims.get(d) or {}).get("column")
@@ -3277,7 +3373,7 @@ metadata, not by the publisher. Corrections to the publisher's documentation are
                 rows.append([esc(w), f'<span class="origin gap">not in this {esc(self.dim_label("wave"))}</span>']
                             + [""] * (len(cols) - 1))
                 continue
-            row = [esc(w if w is not None else "-")]
+            row = [esc(w if w is not None else "-") + (" (partial)" if str(w) in partial else "")]
             for c in cols:
                 if (w, c) in cells:
                     n = cells[(w, c)]
@@ -3293,6 +3389,24 @@ metadata, not by the publisher. Corrections to the publisher's documentation are
             "Numbers are nonmissing values" if numbers else "", tick if ticks else ""] if x) + ".</p>"
             if numbers or ticks else "")
         return table([self.dim_label("wave")] + cols, rows, numeric=True) + note
+
+    def history_for(self, tab, rec):
+        """The history whose names cover this record's release. Two histories can share a name (BRFSS:
+        ALCDAY4 of 2016–2022, renamed from ALCDAY5, and an unconnected ALCDAY4 in 2023)."""
+        hs = self.histories.get((tab, rec["name"])) or []
+        if len(hs) <= 1:
+            return hs[0] if hs else None
+        waves = {str(w) for w in self.waves.get(rec.get("release"), []) if w is not None} or {str(rec.get("release"))}
+        def within(x, w):
+            try:
+                return int(w["from"]) <= int(x) <= int(w["to"])
+            except (KeyError, TypeError, ValueError):
+                return x in (str(w.get("from")), str(w.get("to")))
+        def covers(h):
+            return any(n.get("name") == rec["name"] and any(within(x, n.get("waves") or {}) for x in waves)
+                       for n in h.get("names") or [])
+        found = [h for h in hs if covers(h)]
+        return found[0] if len(found) == 1 else None
 
     def history_table(self, h):
         """The publisher's code history (STANDARD.md §5.4): periods across, attributes down."""
@@ -3555,7 +3669,7 @@ metadata, not by the publisher. Corrections to the publisher's documentation are
 
     def change_rank(self, a, b, c):
         texts = " | ".join(x for x, _ in self.real_items(c))
-        if c["renumbered"]:
+        if c["renumbered"] or c.get("recoded"):
             return 0
         if re.search(r"codes? (added|dropped)|missing-value kinds|data revised", texts):
             return 1
@@ -3642,7 +3756,7 @@ metadata, not by the publisher. Corrections to the publisher's documentation are
 
         # Check first
         check = []
-        ren = [p for p in pairs if p[4] == 0]
+        ren = [p for p in pairs if p[3]["renumbered"]]
         if ren:
             def answer_first(p):
                 vb = {v["code"]: v for v in self.records[p[1]].get("values") or []}
@@ -3651,6 +3765,12 @@ metadata, not by the publisher. Corrections to the publisher's documentation are
             check.append("<b>Codes renumbered</b> in " + ", ".join(grouped([p[1] for p in ren]))
                          + f": the same labels have different codes, for example “{esc(label)}” is {esc(o)} in "
                          f"{esc(old)} and {esc(n)} in {esc(new)}.")
+        recoded = [p for p in pairs if p[3].get("recoded")]
+        if recoded:
+            c0, l0, l1 = recoded[0][3]["recoded"][0]
+            check.append("<b>Codes relabeled as others were added</b> in " + ", ".join(grouped([p[1] for p in recoded]))
+                         + f": the categories may have been redrawn, so the same code can mean something else, for "
+                         f"example {esc(c0)} is “{esc(l0)}” in {esc(old)} and “{esc(l1)}” in {esc(new)}.")
         codes = [p for p in pairs if re.search(r"codes? (added|dropped)|missing-value kinds",
                                                " | ".join(x for x, _ in p[3]["items"]))]
         revised = [p for p in pairs if "data_revised" in (p[2] or {}).get("relations", [])]
