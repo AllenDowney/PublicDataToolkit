@@ -44,7 +44,9 @@ Saved for Allen (2026-11-29); work continues around them.
 | pdt-atus | live on v0.2.9 (2026-11-30) |
 | pdt-nsduh | live on v0.2.9 (2026-11-30) |
 | pdt-hints | live on v0.2.9 (2026-11-30) |
-| pdt-anes-cdf, pdt-ces, pdt-pisa | orange: terms edits and PISA's review, then READY on v0.2.9 |
+| pdt-anes-cdf | live on v0.2.9 (2026-11-30) |
+| pdt-ces | live on v0.2.9 (2026-11-30) |
+| pdt-pisa | orange: terms, inputs, review, then READY on v0.2.9 |
 | pdt-ncvs | not published (ICPSR's terms) |
 
 Pushing a ready site: move its `_commit` (or its workflow's tag) to the current tag, push, and check the deploy serves that version.
