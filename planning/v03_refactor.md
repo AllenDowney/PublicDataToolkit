@@ -93,9 +93,9 @@ A fixture set in `lib/tests/fixtures/sites/`: small copies of the records of six
 - **Fixtures go stale as the sites change.** They're copies on purpose: the tests check the generator, not the live records. A script refreshes them when a site's records change shape.
 - **New datasets during the refactor.** None until phase 1 is out; after it, a new dataset starts with the declared fields.
 
-## Decisions for Allen
+## Decisions (Allen, 2026-11-30)
 
-1. Start now, or later?
-2. Plain Python templates (proposed), or Jinja?
-3. The six fixture sites, as listed?
-4. Hold new datasets until v0.3.0?
+1. Start later; the design waits for review.
+2. Plain Python templates, no Jinja.
+3. The six fixture sites as listed: NSFG, GSS, CPS ASEC, NLSY97, FARS and CES.
+4. New datasets wait until v0.3.0 is out.

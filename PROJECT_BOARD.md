@@ -346,4 +346,4 @@ Several Claude threads work at once. The coordinator is the thread named **"main
 
 ### Task 82 — v0.3: declare instead of infer, a site model, snapshot tests
 
-`TODO (main)`. Restructure the site generator so a new kind of dataset needs fields in dataset.yaml, not generator changes: declared release kinds, variable roles and per-variable weights; a site model computed once and tested, separate from the prose; snapshot tests of key pages. Phase 1 reproduces v0.2.9's pages exactly. Design, for Allen's review: [`planning/v03_refactor.md`](planning/v03_refactor.md).
+`TODO (main)`. Restructure the site generator so a new kind of dataset needs fields in dataset.yaml, not generator changes: declared release kinds, variable roles and per-variable weights; a site model computed once and tested, separate from the prose; snapshot tests of key pages. Phase 1 reproduces v0.2.9's pages exactly. Not started: Allen will say when. Design, with his decisions: [`planning/v03_refactor.md`](planning/v03_refactor.md).
