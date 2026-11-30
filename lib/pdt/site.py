@@ -731,8 +731,8 @@ metadata, not by the publisher. Corrections to the publisher's documentation are
                    ["The data files", "Counted or read from the publisher\'s data files, such as which releases "
                     "have a variable" if multi else "Counted or read from the publisher\'s data files"],
                    ["A rule", "Derived by applying a documented rule the same way everywhere, such as classifying a "
-                    "code labeled \u201cREFUSED\u201d as a refusal, or connecting variables with the same name and "
-                    "documentation in two releases"],
+                    "code labeled \u201cREFUSED\u201d as a refusal, or connecting variables with the same name in "
+                    "two releases and listing what differs"],
                    ["A judgment", "Decided case by case, with its reason and date"]]
         text = (f"<h2>Where each piece of information comes from</h2><p>Every fact in {esc(name)} is labeled with "
                 "where it came from, and each variable\'s page shows the label next to the fact:</p>"
@@ -855,7 +855,7 @@ metadata, not by the publisher. Corrections to the publisher's documentation are
         "inap": "Inapplicable: the question didn’t apply, or was skipped by design",
         "no_answer": "No value was recorded, for an unknown reason",
         "skipped": "The respondent skipped it",
-        "not_asked": "Not asked of this respondent",
+        "not_asked": "Not asked of this respondent, including a round or interview the respondent missed",
         "not_available": "Asked, but not released in this file",
         "uncodeable": "Answered, but the answer couldn’t be coded",
         "unknown": "The source records the value as unknown",
@@ -1200,7 +1200,14 @@ metadata, not by the publisher. Corrections to the publisher's documentation are
             + ", choosing weights, and choosing cases.</p><ol>"
             "<li><b>Replace only the reading.</b> Where your code reads a file (column positions, a dictionary "
             "file, or a SAS, Stata or SPSS reader), make an extract of the same variables instead, and leave the "
-            "rest of your code as it is.</li>"
+            "rest of your code as it is."
+            + (f" One exception: {esc(name)}’s file is reshaped, one row per {esc(self.dim_label('wave'))}, with a "
+               f"question’s columns from {esc(pub_short)}’s wide file (one per {esc(self.dim_label('wave'))}) "
+               "made into one column under the question’s name. Code that reads the wide file’s columns by their "
+               "reference numbers has to change where it picks a column: each variable’s page lists its source "
+               f"columns by {esc(self.dim_label('wave'))}, so you can map them."
+               if any(len(rec.get("source_columns") or []) > 1 for _, _, rec in self.index.entries) else "")
+            + "</li>"
             "<li><b>Check that your results don’t change.</b> Make the extract with <code>--original</code> "
             f"(<code>original=True</code> from Python): it puts {esc(pub_short)}’s missing-value codes back into "
             f"the variable columns, so every value is as {esc(pub_short)}’s file has it and your own "
@@ -2080,7 +2087,10 @@ metadata, not by the publisher. Corrections to the publisher's documentation are
                     if q.get(k):
                         where.append(f"{self.dim_label(dim)}s {', '.join(map(str, q[k]))}")
                 if len(rec["questions"]) > 1 or where:
-                    body.append(f"<h3>Wording {i + 1}{': ' + esc('; '.join(where)) if where else ''}</h3>")
+                    head = ("Text" if rec.get("variable_type") in ("computed", "recode") else "Wording") + (
+                        f" in {self.waves_text(q['waves'])}" if q.get("waves") else f" {i + 1}")
+                    rest = [w for w in where if not w.startswith(self.dim_label("wave"))] if q.get("waves") else where
+                    body.append(f"<h3>{esc(head)}{': ' + esc('; '.join(rest)) if rest else ''}</h3>")
                 text = q.get("text", "")
                 if q.get("number") and not str(text).startswith(str(q["number"])):
                     text = f"{q['number']}. {text}"
@@ -2146,9 +2156,9 @@ metadata, not by the publisher. Corrections to the publisher's documentation are
                 notes.append("Which codes are missing values, and of what kind: "
                              + self.plain_origin(next(iter(origins.values()))))
             if any(v.get("kind") == "missing" for v in values):
-                notes.append((f"With <code>--codes</code>" if has_script else "With <code>codes=True</code>")
-                             + ", an extract keeps each missing-value code in a column beside the values, "
-                             f"<code>{esc(rec['name'])}__code</code>.")
+                notes.append(f"The converted file keeps each missing-value code in the companion column "
+                             f"<code>{esc(rec['name'])}__code</code>; an extract leaves it out unless you ask for it "
+                             + ("with <code>--codes</code>." if has_script else "with <code>codes=True</code>."))
             body.append("".join(f"<p>{n}</p>" for n in notes))
         if valid_ranges(rec) and rec.get("measure") != "identifier":
             rs = valid_ranges(rec)
