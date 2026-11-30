@@ -50,16 +50,16 @@ The 16 sites fall into four groups by how they differ from the three done so far
 
 pdt-ncvs is left out. ICPSR's terms keep its metadata unpublished, so it has no public site to revise.
 
-Proposed assignment, one pilot per thread, then the rest of each group to the same thread:
+Assignment (Allen, 2026-11-29: red and blue pause Tasks 78 and 79 and join). One pilot per group goes first; the other threads start at the same time, and their generator gaps go into the same batches:
 
-| Thread | Now | First site | Then |
-|---|---|---|---|
-| orange | idle | anes-cdf | ces, pisa, yrbss |
-| yellow | idle | nhanes | meps, pulse |
-| green | idle | nlsy97 | atus |
-| purple | Task 77 stopped at its wrap-up | fars | chicago-crimes |
-| red | Task 78 | (after Task 78) nsduh, hints | |
-| blue | Task 79 | (after Task 79) brfss, nhis | |
+| Thread | Paused | Sites, in order |
+|---|---|---|
+| orange | | anes-cdf (pilot), ces, pisa, yrbss |
+| yellow | | nhanes (pilot), meps, pulse |
+| green | | nlsy97 (pilot), atus |
+| purple | Task 77 (at its wrap-up) | fars (pilot), chicago-crimes |
+| red | Task 78 | nsduh, hints |
+| blue | Task 79 | brfss, nhis |
 
 Main coordinates, makes the generator changes, does a final read of each site, and brings anything about terms or the standard to Allen.
 
@@ -77,7 +77,7 @@ Waiting for main's batches is the main cost of working in parallel. The pilots a
 
 The outside reviews worked because the reviewer saw only the pages, not our reasoning, and checked them against what a researcher needs. An internal review keeps that, and adds verification:
 
-1. **A fresh reviewer.** The worker starts a review subagent and gives it only the sampled pages (the docs/ subset as files), the publisher's public documentation URLs, and the rubric below. It doesn't get the brief or the worker's notes, so its reading isn't anchored on ours. It returns findings ranked by priority, each a specific claim about a page.
+1. **A fresh reviewer.** The prompt is in [`site_review_prompt.md`](site_review_prompt.md). The worker starts a review subagent and gives it only the sampled pages (the docs/ subset as files), the publisher's public documentation URLs, and the rubric below. It doesn't get the brief or the worker's notes, so its reading isn't anchored on ours. It returns findings ranked by priority, each a specific claim about a page.
 2. **Verification before any change.** The worker checks each finding against the data, the publisher's documentation, or the generator's code, as was done for the CPS reviews (the PERLIS counts, Census's Table 14). It applies what holds and records what it declined and why. A finding about terms, or one that would change the standard, goes to main.
 3. **A second pass** on the revised pages, by a new reviewer with the same inputs, to catch what the fixes broke. Stop when that pass finds nothing high-priority.
 4. **Main's read.** Main reads the home page and two other pages of each site before it goes to Allen. Allen reads whatever he wants to, and Task 80's outside reviewer can still take a site where the stakes are higher.
@@ -107,9 +107,9 @@ A review subagent reads about 10 pages and some publisher documentation, a modes
 
 Workers commit locally in the dataset repos and don't push, as now. When a site has passed its internal review and main's read, main asks Allen. Pushing a site and moving its Pages workflow to the current tag is one step per site, as for pdt-cps-asec and pdt-gss.
 
-## Questions for Allen
+## Decisions (Allen, 2026-11-29)
 
-1. Use internal review for every site, with outside review only on request? Or keep one outside review per group, for the pilot?
-2. The assignment above: free red and blue for this once Tasks 78 and 79 are done, or keep them there?
-3. Calibrate the internal review on pdt-cps-asec first, as proposed?
-4. Push per site as each passes, or in batches?
+1. Internal review for every site; an outside review only when Allen asks for one.
+2. Calibrate the internal review on pdt-cps-asec's pages from before the second outside review, before the threads start.
+3. Red and blue pause Tasks 78 and 79 and take sites now.
+4. Each site is pushed on its own, with Allen's OK, when it has passed internal review and main's read.

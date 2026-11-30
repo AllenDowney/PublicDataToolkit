@@ -14,4 +14,6 @@ Files: `planning/site_rollout.md`, this file, `planning/site_drafts/<dataset>.md
 
 ## Decisions
 
+- 2026-11-29 (Allen): internal review only, outside review on request; calibrate on pdt-cps-asec first; red and blue pause Tasks 78 and 79 and join; each site pushed on its own with Allen's OK. The assignment is in the plan.
+
 ## Findings

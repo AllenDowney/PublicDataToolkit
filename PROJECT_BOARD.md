@@ -342,4 +342,4 @@ Several Claude threads work at once. The coordinator is the thread named **"main
 
 ### Task 81 — Roll out the rewritten sites, in parallel, with internal review
 
-`TODO (main)`. Apply what Task 80 learned to the other 16 published sites: worker threads do one site each from a brief, main owns the generator, and an internal review (a fresh reviewer subagent, then verification of each finding) replaces the outside review. Plan, waiting on Allen's answers: [`planning/site_rollout.md`](planning/site_rollout.md). Details: [`planning/tasks/task-81.md`](planning/tasks/task-81.md).
+`DOING (main)`. Apply what Task 80 learned to the other 16 published sites: worker threads do one site each from a brief, main owns the generator, and an internal review (a fresh reviewer subagent, then verification of each finding) replaces the outside review. Plan, with Allen's decisions: [`planning/site_rollout.md`](planning/site_rollout.md). Details: [`planning/tasks/task-81.md`](planning/tasks/task-81.md).
