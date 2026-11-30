@@ -347,3 +347,7 @@ Several Claude threads work at once. The coordinator is the thread named **"main
 ### Task 82 — v0.3: declare instead of infer, a site model, snapshot tests
 
 `TODO (main)`. Restructure the site generator so a new kind of dataset needs fields in dataset.yaml, not generator changes: declared release kinds, variable roles and per-variable weights; a site model computed once and tested, separate from the prose; snapshot tests of key pages. Phase 1 reproduces v0.2.9's pages exactly. Not started: Allen will say when. Design, with his decisions: [`planning/v03_refactor.md`](planning/v03_refactor.md).
+
+### Task 83 — Harmonize differences between releases
+
+`TODO (main)`. Keep the publisher's records as published and add consistency beside them, in four tiers: standard names and representation by rule; one name per chain of linked variables; derived variables, with a recipe and author, for recodes; real changes documented only. Starts with pdt-nsfg's 20 names that differ only by case. Design, for Allen's review: [`planning/harmonization.md`](planning/harmonization.md). Details: [`planning/tasks/task-83.md`](planning/tasks/task-83.md).

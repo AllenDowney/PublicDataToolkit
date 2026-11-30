@@ -1,0 +1,16 @@
+# Task 83 — Harmonize differences between releases
+
+The design: [`../harmonization.md`](../harmonization.md).
+
+## Description
+
+Releases of a dataset differ in ways from trivial (the NSFG's `CASEID` and `CaseID`) to real (a question reworded). Keep what the publisher published as published, and add consistency beside it, labeled as ours, in four tiers: representation (a rule, no judgment), identity across releases (one name per chain of links), recodes (derived variables with a recipe and author), and real changes (documented only).
+
+## Progress
+
+- 2026-11-30: Allen, working on pdt-nsfg, asked that trivial differences such as name case be harmonized, as part of the point of the project, and for a general approach. Main proposed the four tiers; Allen asked for the design and this task. Design written; it waits for his review and the three questions at its end.
+
+## Findings
+
+- 2026-11-30: of the published sites, only pdt-nsfg has names that differ by case alone between releases of one table: 20 (`CASEID`/`CaseID`, `CMINTVW`/`cmintvw`, `EVRMARRY`/`evrmarry`, `AGEBABY1`/`agebaby1`, …). Its links already join them ("same name, ignoring case"), but the 2022-2023 records, extracts and the page title use `CaseID`, while the page says "always under this name".
+- pdt-nsfg's `metadata/derived/` holds derived properties (scale signatures), not derived variables; derived variables would be new.
