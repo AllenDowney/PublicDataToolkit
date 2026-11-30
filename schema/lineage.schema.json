@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/AllenDowney/PublicDataToolkit/schema/lineage.schema.json",
+  "title": "Lineage name",
+  "description": "A variable's public name across releases: one line of metadata/lineages.jsonl. Made by rule the first time (pdt.lineages), then kept, so code that names a variable keeps working as releases are added. See STANDARD.md §5.5.",
+  "type": "object",
+  "properties": {
+    "name": {
+      "description": "The lineage's name, unique in its table ignoring case: the latest record's name when first made, or name@release when that was taken.",
+      "type": "string",
+      "minLength": 1
+    },
+    "table": {
+      "description": "The table of the lineage's latest record, for a release with tables.",
+      "$ref": "common.schema.json#/$defs/id"
+    },
+    "status": {
+      "description": "active (the default) or retired: a name whose lineage was split or lost its records. A retired name is never reused.",
+      "enum": ["active", "retired"]
+    },
+    "members": {
+      "description": "The records in the lineage, oldest release first.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "release": { "type": "string" },
+          "table": { "$ref": "common.schema.json#/$defs/id" },
+          "name": { "$ref": "common.schema.json#/$defs/name" }
+        },
+        "required": ["release", "name"],
+        "additionalProperties": false
+      }
+    },
+    "aliases": {
+      "description": "Earlier names of this lineage (a rename by hand, or a lineage merged into it), still accepted.",
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "successors": {
+      "description": "For a retired name: the names of the lineages it was split into.",
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "origin": { "$ref": "common.schema.json#/$defs/origin" }
+  },
+  "required": ["name", "origin"],
+  "if": { "properties": { "status": { "const": "retired" } }, "required": ["status"] },
+  "then": { "required": ["successors"] },
+  "else": { "required": ["members"] },
+  "additionalProperties": false
+}

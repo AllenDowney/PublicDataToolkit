@@ -189,6 +189,8 @@ def check_schemas(repo, result):
              ("code_lists.jsonl", "code_list.schema.json", repo.code_lists),
              ("annotations", "annotation.schema.json", repo.annotations),
              ("derived", "derived.schema.json", repo.derived)]
+    from .lineages import read as read_lineages
+    files.append(("lineages.jsonl", "lineage.schema.json", read_lineages(repo.root) or []))
     files += [(f"releases/{rel}" + (f"/{tab}" if tab else ""), "variable.schema.json", recs)
               for rel, ts in (repo.stored or repo.tables).items() for tab, recs in ts.items()]
     for label, schema, records in files:
@@ -254,6 +256,28 @@ def check_standard_names(repo, result, where, recs):
         if clash:
             result.fail("C2", f"{where}: publisher's names that differ only in case would share a standard "
                               f"name: {clash}")
+
+
+def check_lineages(repo, result):
+    """C2: metadata/lineages.jsonl, where it exists, matches the lineages the records and links give
+    (STANDARD.md §5.5); `pdt views` or `pdt lineages` brings it up to date."""
+    from . import lineages
+    stored = lineages.read(repo.root)
+    if stored is None:
+        result.report("C2", "metadata/lineages.jsonl: not created yet; `pdt views` creates it, giving each "
+                            "variable its name across releases")
+        return
+    entries, changes = lineages.update(repo, stored)
+    if entries != stored:
+        result.fail("C2", "metadata/lineages.jsonl is out of date with the records and links ("
+                          + "; ".join(changes[:3]) + ("; ..." if len(changes) > 3 else "")
+                          + "); run `pdt views` and commit it")
+    seen = {}
+    for e in stored:
+        k = (e.get("table"), e["name"].lower())
+        if k in seen:
+            result.fail("C2", f"metadata/lineages.jsonl: {e['name']} is used twice in table {e.get('table')}")
+        seen[k] = e
 
 
 def check_references(repo, result):
@@ -346,6 +370,7 @@ def check_references(repo, result):
                         result.fail("C2", f"table {r['id']}/{t['id']}: target column {col} has no record "
                                           f"in table {ref['table']}")
     check_name_reuse(repo, result)
+    check_lineages(repo, result)
     used = {d["source"] for d in walk([repo.records, repo.groups, repo.links, repo.annotations])
             if isinstance(d.get("source"), str)}
     for s in sorted(used - source_ids):

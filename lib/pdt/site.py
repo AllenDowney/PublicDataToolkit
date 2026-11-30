@@ -127,10 +127,14 @@ class Site:
                 self.uses_list.setdefault(rec["code_list"], []).append((rel, tab, name))
         pos = {r: i for i, r in enumerate(self.order)}
         self.page_of, self.chain_of, self.lineage_page, taken = {}, {}, {}, set()
+        # Lineage names (metadata/lineages.jsonl, pdt.lineages) name the pages where the file exists;
+        # they were first made by the same rule as below, and stay fixed when releases are added.
+        from . import lineages as lineages_mod
+        stored = lineages_mod.names_of(lineages_mod.read(self.root))
         for lineage in sorted(self.lineages, key=lambda l: -pos[l.latest.last[0]]):
             rel, tab, name = lineage.latest.last
             stem = "/".join(["variables"] + ([tab] if tab else []))
-            path = f"{stem}/{file_name(name)}"
+            path = f"{stem}/{file_name(stored.get(lineage.latest.last, name))}"
             if path.lower() in taken:
                 path = f"{stem}/{file_name(f'{name}@{rel}')}"
             taken.add(path.lower())

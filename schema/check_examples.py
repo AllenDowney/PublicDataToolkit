@@ -30,6 +30,7 @@ SCHEMA_FOR = {
     "corrections.jsonl": "correction.schema.json",
     "annotations.jsonl": "annotation.schema.json",
     "derived.jsonl": "derived.schema.json",
+    "lineages.jsonl": "lineage.schema.json",
 }
 
 
