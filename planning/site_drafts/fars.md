@@ -196,3 +196,24 @@ Regenerate and run pass 3 when they're in.
 | M9 non-motorists in Link the files; example key | yes | to main (v0.2.8 has the key) |
 | M10 DRINKING not reported rises | drivers 11.9% → 24.1% | dated data note |
 | L1–L9 | low | L7 and L8 to main; the rest declined (L3, AGE 0: in the codes table; L9: the 995 quote is the manual's) |
+
+## Pass 4 (2026-11-30; v0.2.8; Sonnet, new reviewer; 14 pages): 2 high, 10 medium, 8 low
+
+| Finding | Verified | Done (pdt-fars 3cda032) |
+|---|---|---|
+| 1 DRINKING note names the ARF beside a change the manual doesn't attribute to it | Appendix G's list doesn't include Police Reported Alcohol Involvement; drivers' code 8 rose in six States (under 10% to 63-87%), the median State by under 1 point | note rewritten with the States, no ARF attribution |
+| 2 DR_DRINK code 0 read as "not drinking" | the derivation's "otherwise 0" | note says what 0 covers; labels stay NHTSA's |
+| 3 DR_DRINK "nothing in the documentation" in the changes table | the table's wording is the generator's; the note is on the page | declined |
+| 4 ST_CASE's first two characters aren't the State for States 1-9 | ST_CASE // 10000 equals STATE in every row of both years | crash file description says so |
+| 5, 7 examples omit BODY_TYP, PER_TYP | the generator chooses example columns | to main |
+| 6 ROLLOVER 2022 break understated | the manual's quote and the dated data note are on the page | declined |
+| 8 INJ_SEV codes 5 and 6 | FATALS = INJ_SEV 4 is in the crash and person descriptions | declined |
+| 10 AGE 0 outside "1-120" | the codes table lists 0 | to main (a valid range beside labeled codes below it) |
+| 12 terms "may be shared" | Allen's basis, 2026-11-29 | declined |
+| 13 ARF is inferred; no 2024 release note | the zip has none | the wave note says so |
+| 14 "each row finds the row it points to" | conditional references cover only rows meeting their condition | to main |
+| 18 DRINKING nonmissing falls while rows grow | as 1 | as 1 |
+| 9, 11, 15-17, 19, 20 (low) | wording, internal names | declined, or to main |
+
+The two high findings are applied. Pass 5 runs when the review limit resets (Sonnet hit its 5-hour limit on
+Chicago's pass 3).
