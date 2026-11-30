@@ -412,6 +412,11 @@ metadata, not by the publisher. Corrections to the publisher's documentation are
             years = sorted(int(w) for w in self.waves.get(releases[-1], []) if str(w).isdigit())
         span = (f" from {years[0]} to {years[-1]}" if years and years[0] != years[-1]
                 else f" for {years[0]}" if years else "")
+        held = self.data_waves(releases[-1]) if releases else None
+        if held:
+            span = (f" (the {esc(', '.join(held))} rows; the records document "
+                    + (f"{years[0]} to {years[-1]}" if years and years[0] != years[-1] else "every " + esc(self.dim_label('wave')))
+                    + ")")
         extract = ("make an extract, as a CSV file for Python, R or anything else, with a single command"
                    if has_extract else "load it from Python")
         if self.waves_in_file:
@@ -1085,8 +1090,8 @@ metadata, not by the publisher. Corrections to the publisher's documentation are
                    + (f" --waves {waves[-10]}-{waves[-1]}" if len(waves) >= 10 else "") + " --out extract.csv")
             text = (f'<h2 id="combine">{esc(self.combine_title())}</h2><p><b>A release and a '
                     f"{esc(self.dim_label('wave'))} are different things.</b> A release is a version of "
-                    f"{esc(pub_short)}’s data, issued as {esc(pub_short)} corrects it; the {esc(years)} are inside "
-                    f"each release, in the {esc(self.dim_label('wave'))} column. Each release holds every "
+                    f"{esc(pub_short)}’s data, issued as {esc(pub_short)} updates or corrects it; the {esc(years)} are inside "
+                    f"each release, in the {esc(self.dim_label('wave'))} column. The latest release holds every "
                     f"{esc(self.dim_label('wave'))}{esc(span)}, so you don’t combine releases: use the "
                     f"latest, {esc(rel)}. The earlier ones are here so you can see what {esc(pub_short)} changed "
                     f"({self.link(here, 'index.html#changes', 'Changes between releases')}).</p>"
@@ -1481,10 +1486,14 @@ metadata, not by the publisher. Corrections to the publisher's documentation are
         n = self.rows_of(recs, t.get("key"))
         if t.get("key") or n:
             text = f"{n:,} rows" if n else "One row"
+            held = self.data_waves(rel, tab)
             if t.get("key"):
                 keys = [self.column(here, rel, tab, k) for k in t["key"]]
                 text += (", one for each " if n else " for each ") + ("combination of " if len(t["key"]) > 1 else "value of ") + (
                     keys[0] if len(keys) == 1 else ", ".join(keys[:-1]) + " and " + keys[-1])
+            if held:
+                text += (f". The converted file holds the {esc(', '.join(held))} rows only; the "
+                         f"{esc(self.plural('wave'))} shown for each variable are what the documentation covers")
             facts.append(("Rows", text))
         links = []
         for ref in t.get("references") or []:
@@ -1965,12 +1974,15 @@ metadata, not by the publisher. Corrections to the publisher's documentation are
                           f"{'s' if places > 1 else ''}, so {esc(decimal_example(10 ** places))}. "
                           f"An extract divides by {10 ** places:,}; <code>--original</code> keeps "
                           f"{esc(pub_short)}’s number."))
-        for flagged in rec.get("flag_for") or []:
-            target = self.link(here, self.var_path(rel, tab, flagged), flagged) \
-                if (rel, tab, flagged) in self.records else f"<code>{esc(flagged)}</code>"
-            facts.append(("Flag for", (f"{target}: it marks the values of {target} that {esc(pub_short)} imputed "
-                                       "during processing"
-                                       if rec.get("variable_type") == "imputation_flag" else target) + "."))
+        targets = [self.link(here, self.var_path(rel, tab, f), f) if (rel, tab, f) in self.records
+                   else f"<code>{esc(f)}</code>" for f in rec.get("flag_for") or []]
+        if targets:
+            which = targets[0] if len(targets) == 1 else ", ".join(targets) + f" ({len(targets)})"
+            facts.append(("Flag for", which + (
+                (f": it marks the values of {targets[0]} that {esc(pub_short)} imputed during processing"
+                 if len(targets) == 1 else f": it gives the imputation status of the record these values belong to, "
+                 f"as {esc(pub_short)} codes it")
+                if rec.get("variable_type") == "imputation_flag" else "") + "."))
         flags = self.flags_of(*key)
         if flags:
             facts.append(("Imputed values", f"{esc(pub_short)} imputed some values during processing; "
@@ -2003,7 +2015,8 @@ metadata, not by the publisher. Corrections to the publisher's documentation are
             body.append(f"<h2>Description{mark(applied, '/description')}</h2>{text_block(rec['description'])}")
 
         if self.has_question(rec):
-            body.append("<h2>Question</h2>")
+            body.append("<h2>Question</h2>" if rec.get("variable_type") not in ("computed", "recode")
+                        else f"<h2>Definition</h2><p>As {esc(pub_short)} gives it:</p>")
             for i, q in enumerate(rec["questions"]):
                 where = []
                 for dim, k in (("wave", "waves"), ("form", "forms"), ("mode", "modes")):
@@ -2080,7 +2093,7 @@ metadata, not by the publisher. Corrections to the publisher's documentation are
                              + ", an extract keeps each missing-value code in a column beside the values, "
                              f"<code>{esc(rec['name'])}__code</code>.")
             body.append("".join(f"<p>{n}</p>" for n in notes))
-        if valid_ranges(rec):
+        if valid_ranges(rec) and rec.get("measure") != "identifier":
             rs = valid_ranges(rec)
             places = rec.get("implied_decimals")
             head = "Valid range" if len(rs) == 1 else "Valid ranges"
@@ -2097,9 +2110,13 @@ metadata, not by the publisher. Corrections to the publisher's documentation are
                 body.append("<p>Some values in the range have their own labels, so not every value is a plain "
                             "number:</p>" + table(["Values", "Meaning"], segments)
                             + "<p>An extract keeps these values as they are, including the labeled ones.</p>")
-            if places:
-                body.append(f'<p class="origin">The ranges are {esc(pub_short)}’s documented bounds, not the '
-                            "smallest and largest values in the data.</p>")
+            vr_origin = (fields_prov.get("valid_range") or {}).get("origin")
+            if vr_origin == "data_file":
+                body.append('<p class="origin">The range is observed: the smallest and largest values in '
+                            f"{esc(pub_short)}’s data file, not documented bounds.</p>")
+            else:
+                body.append(f'<p class="origin">The range is from {esc(pub_short)}’s documentation: its bounds, not '
+                            "the smallest and largest values in the data.</p>")
 
         av = rec.get("availability") or []
         if av and not (answers and len(av) == 1 and not any(d in av[0] for d in AVAIL_DIMS)):
@@ -2491,6 +2508,14 @@ metadata, not by the publisher. Corrections to the publisher's documentation are
             sp = []
         return ids, weights, sp, design
 
+    def data_waves(self, rel, tab=None):
+        """The waves a release's (or one file's) converted data holds, when only some (STANDARD §2.1
+        data_waves: Chicago's crimes file holds 2024); None when it holds them all."""
+        r = next((r for r in self.ds.get("releases", []) if r["id"] == rel), {})
+        ts = [t for t in r.get("tables") or [] if tab is None or t.get("id") == tab]
+        found = [w for t in ts for w in t.get("data_waves") or []] or list(r.get("data_waves") or [])
+        return sorted(set(map(str, found))) or None
+
     def n_files(self):
         """How many data files the repository converts, over all releases."""
         return sum(len(ts) for ts in self.repo.tables.values()) or 1
@@ -2731,8 +2756,8 @@ metadata, not by the publisher. Corrections to the publisher's documentation are
             text += (f" {esc(repo)} connects each release to the next and lists what changed in "
                      f"{esc(pub_short)}’s documentation and data.")
         else:
-            text += (f" {esc(repo)} connects each release to the next and lists what changed in {esc(pub_short)}’s "
-                     "documentation. These connections document continuity and changes across releases; they don’t "
+            text += (f" {esc(repo)} connects each release to the next release that has it and lists what changed "
+                     f"in {esc(pub_short)}’s documentation. These connections document continuity and changes across releases; they don’t "
                      "establish that the variables are comparable, or decide how you should combine the data (see "
                      f"{self.link(here, 'using.html#combine', self.combine_title())}).")
         out = ['<h2 id="across">Across releases</h2>', f"<p>{text}</p>"]
