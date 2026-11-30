@@ -242,7 +242,9 @@ class Site:
 
     GROUP_KINDS = {"battery": ("Batteries", "items that share a question stem"),
                    "subject": ("Subjects", "variables on one topic, as the publisher's documentation files them"),
-                   "scale": ("Scales", "items that make up a scale"), "other": ("Other groups", "")}
+                   "scale": ("Scales", "items that make up a scale"),
+                   "section": ("Sections", "the publisher's sections or modules of the questionnaire"),
+                   "other": ("Other groups", "")}
 
     def group_title(self, g):
         """A group's name for a reader: its label, or for a battery its stem, shortened."""
@@ -657,7 +659,10 @@ metadata, not by the publisher. Corrections to the publisher's documentation are
     def code_example(self):
         """'LMARSTAT__code': a variable of the latest release with missing-value codes, from the records."""
         ex = self.examples()
-        return (ex["vars"] or ["NAME"])[0] + "__code"
+        coded = [rec["name"] for r, t, rec in self.index.entries if r == ex["rel"] and t == ex["tab"]
+                 and rec.get("measure") not in ("weight", "identifier")
+                 and any(v.get("kind") == "missing" for v in rec.get("values") or [])]
+        return next((v for v in ex["vars"] if v in coded), coded[0] if coded else (ex["vars"] or ["NAME"])[0]) + "__code"
 
     def search_examples(self):
         """'FMARITAL, or words from a label': the coded variable in the most releases, from the records."""
@@ -1045,7 +1050,7 @@ metadata, not by the publisher. Corrections to the publisher's documentation are
                           key=lambda n: (n != ex.get("weight"), n))
         if decimals:
             body.append(f"<p>Some variables, such as <code>{esc(decimals[0])}</code>, are stored without their "
-                        "decimal point (255212 for 2552.12). An extract divides them, and the report says so; "
+                        f"decimal point ({esc(decimal_example(divisor[decimals[0]]))}). An extract divides them, and the report says so; "
                         f"<code>--original</code> keeps {esc(pub_short)}’s number.</p>")
         if link_section:
             body.append(link_section)
@@ -1654,8 +1659,8 @@ metadata, not by the publisher. Corrections to the publisher's documentation are
         # The converted file
         if (self.root / "scripts" / "build_data.py").exists() or (self.root / "scripts" / "extract.py").exists():
             path = f"data/processed/{self.ds.get('id')}-{rel}" + (f"-{tab}" if tab else "") + ".parquet"
-            coded = next((rec["name"] for rec in recs
-                          if any(v.get("kind") not in (None, "valid") for v in rec.get("values") or [])), None)
+            coded = next((rec["name"] for rec in recs if rec.get("measure") not in ("weight", "identifier")
+                          and any(v.get("kind") == "missing" for v in rec.get("values") or [])), None)
             reshaped = any(len(rec.get("source_columns") or []) > 1 for rec in recs)
             wave_col = (self.dims.get("wave") or {}).get("column")
             row_note = any(w in x.lower() for x in data_notes for w in ("row", "record"))
@@ -1937,7 +1942,7 @@ metadata, not by the publisher. Corrections to the publisher's documentation are
         places = rec.get("implied_decimals")
         if places:
             facts.append(("Stored as", f"a number without its decimal point: {places} implied decimal place"
-                          f"{'s' if places > 1 else ''}, so 255212 means {255212 / 10 ** places:,.{places}f}. "
+                          f"{'s' if places > 1 else ''}, so {esc(decimal_example(10 ** places))}. "
                           f"An extract divides by {10 ** places:,}; <code>--original</code> keeps "
                           f"{esc(pub_short)}’s number."))
         for flagged in rec.get("flag_for") or []:
@@ -3147,7 +3152,13 @@ metadata, not by the publisher. Corrections to the publisher's documentation are
             names = []
             for kind in kinds:
                 plural, what = self.GROUP_KINDS.get(kind, (kind.capitalize() + "s", ""))
-                names.append(f"question batteries ({what})" if kind == "battery" else plural.lower())
+                if c[kind] == 1:
+                    g = next(g for g in self.repo.groups if g["kind"] == kind)
+                    names.append(f"<i>{esc(self.group_title(g))}</i>")
+                elif kind == "battery":
+                    names.append(f"question batteries ({what})")
+                else:
+                    names.append(f"{c[kind]:,} {plural.lower()}" + (f" ({what})" if what else ""))
             return join(names)
         return parts[0] if len(parts) == 1 else ", ".join(parts[:-1]) + " and " + parts[-1]
 
@@ -3648,6 +3659,13 @@ def file_text(label):
 def autolink(text):
     """Escaped text with bare http(s) URLs as links."""
     return re.sub(r"(https?://[^\s)]+?)([.,;]?(?:\s|$))", r'<a href="\1">\1</a>\2', esc(text))
+
+
+def decimal_example(divisor):
+    """"2345 means 23.45" for two implied decimal places; "12345 means 12.345" for three."""
+    places = len(str(divisor)) - 1
+    stored = 2345 if places <= 2 else 12345
+    return f"{stored} means {stored / divisor:,.{places}f}"
 
 
 def minor_wording(a, b):
