@@ -81,6 +81,9 @@ def main(argv=None):
         return download_main(args.rest)
 
     if args.command == "views":
+        from .lineages import refresh
+        for line in refresh(args.path):
+            print(f"metadata/lineages.jsonl: {line}")
         if args.only in (None, "agent"):
             from .views import build
             manifest = build(args.path, release_shards=args.release_shards)

@@ -6,7 +6,7 @@ the extract has no analysis choices of its own. A dataset repo's
 
     extract(root, release, variables, table=None, missing=None, unresolved=None,
             waves=None, codes=False, not_asked_from_availability=False,
-            exact_text=False, original=False) -> Extract(frame, report)
+            exact_text=False, original=False, published_names=False) -> Extract(frame, report)
 
 - Reads `data/processed/<dataset>-<release>[-<table>].parquet` (`make data` writes it)
   and warns if it was built from other records or other corrections.
@@ -20,6 +20,9 @@ the extract has no analysis choices of its own. A dataset repo's
   dataset whose waves are its releases (the NSFG) has no wave column; pick the
   release instead.
 - `codes=True` keeps each variable's code column (`<name>__code`) beside it.
+- Columns are named by the records' names, in the dataset's standard case where it declares one
+  (`naming.standard_case`: the NSFG's `CASEID` in every release). `published_names=True` names
+  them as the publisher's file does (`CaseID` in 2022-2023), and the report says which changed.
 - `original=True` gives each value as the publisher's file has it, missing-value codes included
   (98, not null), rebuilt from the value and code columns with `pdt.data.rebuild`, as `make data`
   checks it. For checking existing code against the extract: `missing`, `unresolved` and
@@ -131,7 +134,7 @@ def _strip_text(series, values, keep=frozenset()):
 
 
 def extract(root, release, variables, table=None, missing=None, unresolved=None, waves=None, codes=False,
-            not_asked_from_availability=False, exact_text=False, original=False):
+            not_asked_from_availability=False, exact_text=False, original=False, published_names=False):
     """The extract asked for, and a report of what it relied on (see the module docstring)."""
     root = Path(root)
     repo = Repo.load(root)
@@ -234,6 +237,13 @@ def extract(root, release, variables, table=None, missing=None, unresolved=None,
         warnings.warn_explicit(w.message, w.category, w.filename, w.lineno)
 
     result = pd.DataFrame(out, index=frame.index).reset_index(drop=True)
+    if published_names:
+        spelled = {n: records[n]["published_name"] for n in names if records[n].get("published_name")}
+        if spelled:
+            result = result.rename(columns={**spelled, **{n + data.CODE_SUFFIX: p + data.CODE_SUFFIX
+                                                          for n, p in spelled.items()}})
+            report.append("named as the publisher's file names them: "
+                          + ", ".join(f"{n} as {p}" for n, p in spelled.items()))
     report.insert(0, f"{repo.dataset['id']} {release}" + (f"/{table}" if table else "")
                   + f": {len(result):,} rows, {len(names)} variables, from {path.name}")
     if original:
@@ -292,6 +302,9 @@ def main(argv=None):
                         "availability and as its other types inside it")
     p.add_argument("--exact-text", action="store_true",
                    help="keep the spaces around text answers, as the file has them")
+    p.add_argument("--published-names", action="store_true",
+                   help="name the columns as the publisher's file does (e.g. CaseID), not in the "
+                        "dataset's standard case (CASEID)")
     p.add_argument("--out", required=True, help="output file: .parquet or .csv")
     args = p.parse_args(argv)
 
@@ -305,7 +318,8 @@ def main(argv=None):
                      unresolved=_value(args.unresolved) if args.unresolved is not None else None,
                      waves=_waves(args.waves) if args.waves else None, codes=args.codes,
                      not_asked_from_availability=args.not_asked_from_availability,
-                     exact_text=args.exact_text, original=args.original)
+                     exact_text=args.exact_text, original=args.original,
+                     published_names=args.published_names)
     out = Path(args.out)
     if out.suffix == ".csv":
         result.frame.to_csv(out, index=False)

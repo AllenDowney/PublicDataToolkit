@@ -127,10 +127,14 @@ class Site:
                 self.uses_list.setdefault(rec["code_list"], []).append((rel, tab, name))
         pos = {r: i for i, r in enumerate(self.order)}
         self.page_of, self.chain_of, self.lineage_page, taken = {}, {}, {}, set()
+        # Lineage names (metadata/lineages.jsonl, pdt.lineages) name the pages where the file exists;
+        # they were first made by the same rule as below, and stay fixed when releases are added.
+        from . import lineages as lineages_mod
+        stored = lineages_mod.names_of(lineages_mod.read(self.root))
         for lineage in sorted(self.lineages, key=lambda l: -pos[l.latest.last[0]]):
             rel, tab, name = lineage.latest.last
             stem = "/".join(["variables"] + ([tab] if tab else []))
-            path = f"{stem}/{file_name(name)}"
+            path = f"{stem}/{file_name(stored.get(lineage.latest.last, name))}"
             if path.lower() in taken:
                 path = f"{stem}/{file_name(f'{name}@{rel}')}"
             taken.add(path.lower())
@@ -2044,6 +2048,10 @@ metadata, not by the publisher. Corrections to the publisher's documentation are
 
         # The facts at a glance
         facts = [("Release", self.link(here, self.release_path(rel, tab), rel + (f" / {tab}" if tab else "")))]
+        if rec.get("published_name"):
+            facts.append(("Name in the file", f"<code>{esc(rec['published_name'])}</code>, as {esc(pub_short)} "
+                          f"spells it; {esc(repo)} writes every name in {esc(self.ds['naming']['standard_case'])}"
+                          f"case, so the records and extracts call it <code>{esc(rec['name'])}</code>"))
         if self.waves_in_file and self.years_text(rec, rel):
             facts.append((esc(self.plural("wave").capitalize()), esc(self.years_text(rec, rel))))
         answers = self.answers_text(rec)
@@ -3023,6 +3031,8 @@ metadata, not by the publisher. Corrections to the publisher's documentation are
             answers = (av[0]["n"] if len(av) == 1 and isinstance(av[0].get("n"), int)
                        else "" if line == m[0] else esc(line))
             name_cell = f"<code>{esc(m[2])}</code>"
+            if self.records[m].get("published_name"):
+                name_cell += f" (file: <code>{esc(self.records[m]['published_name'])}</code>)"
             if self.index.corrected.get(m):
                 name_cell += marker([c.get("confidence") for c in self.index.corrected[m]])
             if i == 0:
