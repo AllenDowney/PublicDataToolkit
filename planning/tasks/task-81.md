@@ -11,6 +11,7 @@ Files: `planning/site_rollout.md`, this file, `planning/site_drafts/<dataset>.md
 ## Progress
 
 - 2026-11-29: task and plan written (main). Toolkit v0.2.6 tagged; pdt-cps-asec and pdt-gss build with it. The plan waits on Allen's answers to its four questions.
+- 2026-11-29: assignments sent (main): orange anes-cdf, ces, pisa, yrbss; yellow nhanes, meps, pulse; green nlsy97, atus; purple fars, chicago-crimes (Task 77 left at its wrap-up); red nsduh, hints (Task 78 paused); blue brfss, nhis (Task 79 paused).
 
 ## Decisions
 
