@@ -1083,6 +1083,9 @@ metadata, not by the publisher. Corrections to the publisher's documentation are
         weights_section = self.weights_section(here, rel, ex.get("tab"))
         if weights_section:
             body.append(weights_section)
+        reps = self.replicates_text(rel, ex.get("tab"), pub_short)
+        if reps:
+            body.append(reps)
 
         # Combine releases (one wave per release), or years, ballots and releases (waves in the file)
         if multi and self.waves_in_file and self.revised_releases:
@@ -1135,8 +1138,12 @@ metadata, not by the publisher. Corrections to the publisher's documentation are
                 rename = {i: canon for i in ids if i != canon}
                 weights = ex["earlier_weight"] and ex["weight"]
                 lines = ["import pandas as pd", "from pdt.extract import extract", ""]
-                both = set(ex.get("earlier_ids", [])) | set(ex.get("earlier_sp", []))
-                extra = [x for x in ex.get("ids", [])[1:] + ex.get("sp", []) if x in both]
+                both = {x.upper() for x in ex.get("earlier_ids", []) + ex.get("earlier_sp", [])}
+                extra = [x for x in ex.get("ids", [])[1:] + ex.get("sp", []) if x.upper() in both]
+                for n_ in [var] + extra:        # an extract matches names regardless of case, but its columns keep
+                    e_ = ex["earlier_names"].get(n_.upper())   # each release's spelling (NSDUH irmarit, IRMARIT)
+                    if e_ and e_ != n_:
+                        rename[e_] = n_
                 cols = ([f'"{canon}"'] if canon else []) + [f'"{x}"' for x in extra] + [f'"{var}"']
                 tab_arg = f', table="{tab}"' if tab else ""
                 var_rec = next((x for r_, t_, x in self.index.entries if r_ == rel and t_ == tab and x["name"] == var), {})
@@ -1725,7 +1732,8 @@ metadata, not by the publisher. Corrections to the publisher's documentation are
                           and any(v.get("kind") == "missing" for v in rec.get("values") or [])), None)
             reshaped = any(len(rec.get("source_columns") or []) > 1 for rec in recs)
             wave_col = (self.dims.get("wave") or {}).get("column")
-            row_note = any(w in x.lower() for x in data_notes for w in ("row", "record"))
+            row_note = any(re.search(r"\b(order|sorted|record type|rows? (are|were) (dropped|removed|added))\b", x.lower())
+                           for x in data_notes)
             items = [
                 (f"<b>Reshaped:</b> each of {esc(pub_short)}’s rows becomes one row per "
                  f"{esc(self.dim_label('wave'))}. A question’s columns, one per {esc(self.dim_label('wave'))} in "
@@ -1876,7 +1884,9 @@ metadata, not by the publisher. Corrections to the publisher's documentation are
             src, ref = max(cross, key=score)
             dst = ref["table"]
             cols, tcols = ref.get("columns", []), ref.get("target_columns") or ref.get("columns", [])
-            a, b = example_var(src, cols), example_var(dst, tcols)
+            a = example_var(src, cols)
+            src_names = {x["name"] for x in self.repo.tables.get(rel, {}).get(src, [])}
+            b = example_var(dst, list(tcols) + sorted(src_names))      # not a column src already has (TEAGE)
             s_ids, s_w, _, _ = self.file_examples(rel, src)
             d_ids, _, _, _ = self.file_examples(rel, dst)
             s_cols = list(dict.fromkeys(s_ids + cols + ([a] if a else []) + s_w))
@@ -2604,6 +2614,39 @@ metadata, not by the publisher. Corrections to the publisher's documentation are
                 + (" \\\n    --missing " + " ".join(f"{t}={self.shell_word(l)}" for t, l in labels.items())
                    if labels else "") + f" --out {out}")
 
+    def replicates_text(self, rel, tab, pub_short):
+        """Using: the replicate weights, where the design names them (Pulse: PWEIGHT1-80 in the repwgt file),
+        with a command that extracts them and how they join."""
+        from .design import replicate_columns
+        if not rel:
+            return ""
+        r = next((r for r in self.ds.get("releases", []) if r["id"] == rel), {})
+        t = next((x for x in r.get("tables") or [] if x.get("id") == tab), {})
+        d = t.get("design") or r.get("design") or self.ds.get("design") or {}
+        rep = d.get("replicates")
+        if not rep:
+            return ""
+        rtab = rep.get("table") or tab
+        names = [x["name"] for r_, t_, x in self.index.entries if r_ == rel and t_ == rtab]
+        _, cols = replicate_columns(d, names or None)
+        if not cols:
+            return ""
+        key = list(rep.get("key") or self.file_examples(rel, rtab)[0])
+        here_note = ("" if names else f" {esc(self.repo_name())} doesn’t include them; they’re in {esc(pub_short)}’s files.")
+        method = {"sdr": "successive difference replication", "brr": "balanced repeated replication",
+                  "fay": "Fay’s method", "jk1": "the jackknife", "jk2": "the paired jackknife",
+                  "bootstrap": "the bootstrap"}.get(rep.get("method"), rep.get("method") or "")
+        text = (f'<p id="replicates"><b>Replicate weights.</b> {esc(pub_short)} publishes {len(cols)} replicate '
+                f"weights, <code>{esc(cols[0])}</code> to <code>{esc(cols[-1])}</code>"
+                + (f", in the <code>{esc(rtab)}</code> file, joined on " + " and ".join(f"<code>{esc(k)}</code>" for k in key)
+                   if rtab != tab else "")
+                + (f", for standard errors by {esc(method)}" if method else "") + "." + here_note
+                + " Each release’s design note gives the formula.</p>")
+        if names and (self.root / "scripts" / "extract.py").exists():
+            cmd = self.command(rel, rtab, list(dict.fromkeys(key + cols)), "replicates.csv")
+            text += f"<pre>{esc(cmd)}</pre>"
+        return text
+
     def design_elsewhere(self, rel, tab, design, ids):
         """A sentence and command for a file whose design variables are in another file (NHANES: in demo)."""
         other = design["table"]
@@ -2842,7 +2885,7 @@ metadata, not by the publisher. Corrections to the publisher's documentation are
                      f"{self.link(here, 'using.html#combine', self.combine_title())}).")
         out = ['<h2 id="across">Across releases</h2>', f"<p>{text}</p>"]
 
-        rows, blocks, check, nothing, quiet_notes = [], [], {}, False, []
+        rows, blocks, check, nothing, quiet_notes, noted_pairs = [], [], {}, False, [], []
         absent_rels = {"universe": [], "question": []}
         for i, m in enumerate(members):
             rec = self.records[m]
@@ -2861,6 +2904,8 @@ metadata, not by the publisher. Corrections to the publisher's documentation are
                 continue
             prev = members[i - 1]
             link = self.link_between(prev, m)
+            if link and link.get("note"):
+                noted_pairs.append(f"{prev[0]} → {m[0]}")
             c = self.compare_records(self.records[prev], rec, link)
             real = [(t, imp) for t, imp in c["items"] if not t.endswith("first documented")
                     and not t.endswith("not documented")]
@@ -2911,6 +2956,9 @@ metadata, not by the publisher. Corrections to the publisher's documentation are
         # What to check before combining, from the comparisons: what the documentation shows, the
         # repository's judgments beyond it, and what the documentation doesn't let anyone compare
         items, judged_items, absent_items = [], [], []
+        if noted_pairs:
+            items.append(f"<b>A note on the connection</b> for {esc(join_and(noted_pairs))}: read it below "
+                         "before combining.")
         for m_rel, c, link, p_rel in check.get("codes renumbered", []):
             (l0, o0, n0), *more = c["renumbered"]
             moves = f"{esc(l0)} is {esc(o0)} in {esc(p_rel)} and {esc(n0)} in {esc(m_rel)}" + "".join(
