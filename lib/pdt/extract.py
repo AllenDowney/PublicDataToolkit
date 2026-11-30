@@ -110,18 +110,24 @@ def _typed(series, like):
         return series
 
 
-def _strip_text(series, values):
-    """series with its text answers stripped of surrounding spaces, and how many changed. Only cells
-    whose value column holds an answer are touched, so a replacement for a missing type stays as given."""
+def _strip_text(series, values, keep=frozenset()):
+    """series with its text answers stripped of surrounding spaces, how many changed, and how many
+    were kept because they are listed codes. Only cells whose value column holds an answer are
+    touched, so a replacement for a missing type stays as given. A cell equal to one of `keep` (the
+    record's valid codes, as text) stays as it is: HINTS 7 codes Non-Appalachia as " ", and
+    stripping it would leave an empty cell that CSV readers take as missing."""
     if series.dtype != object:
-        return series, 0
+        return series, 0, 0
     answer = values.reset_index(drop=True).map(lambda x: isinstance(x, str)).to_numpy()
-    out, n = series.copy(), 0
+    out, n, kept = series.copy(), 0, 0
     for i, (x, is_answer) in enumerate(zip(series.tolist(), answer)):
         if is_answer and isinstance(x, str) and x != x.strip():
+            if x in keep:
+                kept += 1
+                continue
             out.iloc[i] = x.strip()
             n += 1
-    return out, n
+    return out, n, kept
 
 
 def extract(root, release, variables, table=None, missing=None, unresolved=None, waves=None, codes=False,
@@ -200,10 +206,16 @@ def extract(root, release, variables, table=None, missing=None, unresolved=None,
                 report.append(f"{name}: divided by {10 ** places:,}, its {places} implied decimal place"
                               f"{'s' if places > 1 else ''} (original=True, or --original, keeps the stored number)")
             if not exact_text:
-                out[name], n = _strip_text(out[name], frame[name])
+                listed = {v["code"] for v in rec.get("values", []) if v.get("kind") == "valid"
+                          and isinstance(v.get("code"), str)}
+                out[name], n, kept = _strip_text(out[name], frame[name], listed)
                 if n:
                     report.append(f"{name}: leading and trailing spaces removed from {n:,} text values "
                                   "(exact_text=True, or --exact-text, keeps them)")
+                if kept:
+                    shown = ", ".join(repr(c) for c in sorted(c for c in listed if c != c.strip()))
+                    report.append(f"{name}: {kept:,} values kept with their spaces, because they are listed "
+                                  f"codes ({shown}); a CSV reader may still read a blank one as missing")
             if codes and name + data.CODE_SUFFIX in frame:
                 out[name + data.CODE_SUFFIX] = frame[name + data.CODE_SUFFIX]
             for a in done:
