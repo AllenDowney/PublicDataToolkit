@@ -1046,9 +1046,9 @@ metadata, not by the publisher. Corrections to the publisher's documentation are
         if has_script:
             cmd = self.command(rel, tab, names or ["NAME1", "NAME2"], "extract.csv", ex["missing"])
             body.append(
-                '<h2 id="extract">Make an extract</h2><p>Name the release, '
-                + ("the data file, " if tab else "") + "the variables"
-                + (", and what each kind of missing value should become" if ex["missing"] else "")
+                '<h2 id="extract">Make an extract</h2><p>Name '
+                + join_and(["the release"] + (["the data file"] if tab else []) + ["the variables"]
+                           + (["what each kind of missing value should become"] if ex["missing"] else []))
                 + f":</p><pre>{esc(cmd)}</pre>"
                 "<p>The result is a CSV file you can read in Python, R or anything else. Missing values of the "
                 "kinds you name are replaced with the text you give; other missing values are left empty. The "
@@ -3708,6 +3708,11 @@ def autolink(text):
     return re.sub(r"(https?://[^\s)]+?)([.,;]?(?:\s|$))", r'<a href="\1">\1</a>\2', esc(text))
 
 
+def join_and(xs):
+    """["a", "b", "c"] -> "a, b and c"."""
+    return xs[0] if len(xs) == 1 else ", ".join(xs[:-1]) + " and " + xs[-1]
+
+
 def note_phrase(note):
     """A note as a phrase inside parentheses: "the ATUS final weight, 2006 method; -1 in 2020" from
     "The ATUS final weight, 2006 method; -1 in 2020."."""
@@ -3747,10 +3752,20 @@ def correction_value(v):
     if isinstance(v, str) or v is None:
         return v or ""
     if isinstance(v, list):
-        return ", ".join(", ".join(str(x) for x in i.values()) if isinstance(i, dict) else str(i) for i in v)
+        return "; ".join(correction_value(i) if isinstance(i, dict) and "code" in i else
+                         ", ".join(str(x) for k, x in i.items() if k not in HIDDEN_KEYS) if isinstance(i, dict)
+                         else str(i) for i in v)
     if isinstance(v, dict):
-        return "; ".join(f"{k}: {correction_value(x)}" for k, x in v.items())
+        if "code" in v:         # a value: "." Inapplicable, missing (inapplicable)
+            kind = v.get("kind")
+            types = ", ".join(v.get("missing_types") or [])
+            return (f"{v['code']} {v.get('label') or ''}".strip()
+                    + (f", missing ({types})" if kind == "missing" and types else f", {kind}" if kind and kind != "valid" else ""))
+        return "; ".join(f"{k}: {correction_value(x)}" for k, x in v.items() if k not in HIDDEN_KEYS)
     return str(v)
+
+
+HIDDEN_KEYS = {"origin", "author", "provenance"}    # who made a fact stays off the pages (Task 80, guideline 10)
 
 
 def marker(confidences):
