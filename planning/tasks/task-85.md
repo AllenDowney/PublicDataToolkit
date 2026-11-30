@@ -15,6 +15,14 @@ A design goal: someone who uses a dataset repo like pdt-nsfg should be able to p
   - sharing the client's recodes back as derived variables;
   - the handoff as a repeatable test.
 
+- 2026-11-30: the MarriageNSFG agent's own account (pasted by Allen) agrees with the diagnosis and adds four points, now in the design:
+  - the agent index leads with release × table;
+  - survey facts are mixed into client code (the interview date's three names, the 9xxxx month-unknown codes, inapplicable meaning none);
+  - the client learned the interface from the toolkit's planning notes and source;
+  - the migration test rewarded the lowest level.
+
+  The design gains: survey facts move to the dataset repo (1a); an index led by the survey-level view; the published surface as the whole contract; two isolated tests (a research question, and the migration).
+
 ## Decisions
 
 - 2026-11-30 (Allen): `load` first, then discovery; before v0.3; GitHub issues as the channel; pdt-nsfg's data release once `load` reads it.
