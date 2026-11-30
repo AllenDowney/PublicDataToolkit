@@ -1,0 +1,22 @@
+# Task 85 — A client project using a dataset repo: the failed handoff, and recovery
+
+The design: [`../client_access.md`](../client_access.md).
+
+## Description
+
+A design goal: someone who uses a dataset repo like pdt-nsfg should be able to point an agent at it, and the agent should find the right way to get the data. Allen tested this with MarriageNSFG (its Task 22: read the NSFG through pdt-nsfg), and it went badly. He had to carry questions back and forth between a MarriageNSFG agent and a pdt-nsfg agent. The NSFG ID, `CASEID` in every release but `CaseID` in 2022-2023, was one of the first barriers. Is the problem the level of abstraction the dataset repos offer, or whether client agents find it?
+
+## Progress
+
+- 2026-11-30: task and design written (main), from MarriageNSFG's Task 22 notes and pdt-nsfg's agent files and README. The diagnosis is mostly abstraction: pdt-nsfg offers one release and one file at a time, so the client built its own stacking, name maps and recodes. Discovery is second: `agent/SKILL.md` covers only searching the metadata, and the README sends readers to CDC's raw files. The design proposes:
+  - `pdt.load`: stacked, one name per variable, missing values typed, with a report;
+  - reading the data from a data release;
+  - a generated `USING.md` contract, with GitHub issues as the client's channel;
+  - sharing the client's recodes back as derived variables;
+  - the handoff as a repeatable test.
+
+## Findings
+
+- 2026-11-30: MarriageNSFG's `read_pdt` calls `pdt.extract(original=True)` once per release and table. It keeps a `{our name: NCHS name}` map for 1982–1995, lowercases every column, and applies ADDEXP/10, AGEBABY1/100, the +9000/+90000 adjustments and the FMARITAL remap itself. It found codes labeled missing that pdt-nsfg types as valid (1982 AGEBABY1 9999, 1988 QDICMO 0, 99898 in date variables, FMARIT 0).
+- pdt-nsfg has no GitHub data release. Its `agent/SKILL.md` doesn't mention data access, and its examples come from other datasets.
+- Task 83's v0.2.10 work (standard names) is committed on branches: toolkit worktree branch `v0210` (f3980d5) and pdt-nsfg branch `standard-names` (a90d152). It hasn't been merged or released, and pdt-nsfg's views haven't been regenerated with it. With it, the other 18 sites' pages come out unchanged. pdt-nsfg's data files were rebuilt from main afterwards, so the MarriageNSFG thread still reads what it expects.

@@ -1,6 +1,6 @@
 # A client project using a dataset repo: what failed, and how to recover
 
-A design for discussion (Task 84). No code until Allen has read it.
+A design for discussion (Task 85). No code until Allen has read it.
 
 ## The goal
 
@@ -88,8 +88,8 @@ The MarriageNSFG handoff becomes an acceptance test for the interface, run again
 |---|---|---|
 | 1 | Task 83's standard names for the NSFG (v0.2.10, built and tested, not yet released) | — |
 | 2 | `load` with stacking, standard and chain names, and the report; `USING.md`; SKILL.md's pointer | Task 83 tier 2 (chain names) |
-| 3 | pdt-nsfg's first data release; `load` reads it | Allen's OK to publish |
-| 4 | The missing-code gaps MarriageNSFG found, fixed in pdt-nsfg's rule or as corrections | — |
+| 3 | pdt-nsfg's first data release (Task 84); `load` reads it | Allen's OK to publish |
+| 4 | The missing-code gaps MarriageNSFG found (Task 84), fixed in pdt-nsfg's rule or as corrections | — |
 | 5 | Rerun the handoff test with a fresh agent | 2, 3 |
 | 6 | Shared derived variables from the client's recodes | Task 83 tier 3 |
 

@@ -1,22 +1,27 @@
-# Task 84 — A client project using a dataset repo: the failed handoff, and recovery
-
-The design: [`../client_access.md`](../client_access.md).
+# Task 84 — pdt-nsfg: what MarriageNSFG needs from it
 
 ## Description
 
-A design goal: someone who uses a dataset repo like pdt-nsfg should be able to point an agent at it, and the agent should find the right way to get the data. Allen tested this with MarriageNSFG (its Task 22: read the NSFG through pdt-nsfg), and it went badly. He had to carry questions back and forth between a MarriageNSFG agent and a pdt-nsfg agent. The NSFG ID, `CASEID` in every release but `CaseID` in 2022-2023, was one of the first barriers. Is the problem the level of abstraction the dataset repos offer, or whether client agents find it?
+On 2026-11-30 MarriageNSFG switched its 17 per-cycle readers to pdt-nsfg's common-format files, through `pdt.extract` (MarriageNSFG Task 22, commits `437fb76` and `f30073b`). Values and missing-code typing come from pdt-nsfg; MarriageNSFG keeps only its own recodes. Two things it needs from pdt-nsfg came out of that work. A third, one name for the case ID across releases, is Task 83.
+
+1. **A data release.** MarriageNSFG finds pdt-nsfg's files in a sibling checkout (`../pdt-nsfg/data/processed`, or `PDT_NSFG`), which means building pdt-nsfg from NCHS's files first. Allen decided (2026-11-30) that MarriageNSFG should download a pdt-nsfg data release instead, checked against SHA-256 sums. That waits on pdt-nsfg publishing one: the ten female files, the seven male files from 2002 (the pregnancy files are not needed by MarriageNSFG).
+2. **Codes labeled missing but typed valid.** pdt-nsfg's label rule did not catch these, so `pdt.extract` keeps them as values:
+
+   | Release | Variable | Code | Label | In the data |
+   |---|---|---|---|---|
+   | 1982 | AGEBABY1 | 9999 | Missing | 6 |
+   | 1982 | FMAR1MO | 99898 | Don't know, don't remember | 0 |
+   | 1988 | QDICMO | 0 | Missing | 0 |
+   | 1988 | F15MO, F19M1MO, A_3, F26M1MO, F27M1MO | 99898 | Don't know, don't remember | 0 |
+   | 2017-2019 | fmarit | 0 | DON'T KNOW/REFUSED | 11 |
+   | 2022-2023 | FMARIT | 0 | Don't Know/Refused | 22 |
+
+   Found by scanning every record for a `valid` value whose label matches missing, refused, don't know, not ascertained or inapplicable. Only 1982 AGEBABY1 occurs among the variables MarriageNSFG reads; it nulls 9999 by hand, with a comment, until this is fixed. Some may be deliberate (a 9xxxx century month can mean "month unknown"); each needs a decision, not a blanket rule.
 
 ## Progress
 
-- 2026-11-30: task and design written (main), from MarriageNSFG's Task 22 notes and pdt-nsfg's agent files and README. The diagnosis is mostly abstraction: pdt-nsfg offers one release and one file at a time, so the client built its own stacking, name maps and recodes. Discovery is second: `agent/SKILL.md` covers only searching the metadata, and the README sends readers to CDC's raw files. The design proposes:
-  - `pdt.load`: stacked, one name per variable, missing values typed, with a report;
-  - reading the data from a data release;
-  - a generated `USING.md` contract, with GitHub issues as the client's channel;
-  - sharing the client's recodes back as derived variables;
-  - the handoff as a repeatable test.
+- 2026-11-30: opened from MarriageNSFG, at Allen's request. Nothing changed in pdt-nsfg.
 
 ## Findings
 
-- 2026-11-30: MarriageNSFG's `read_pdt` calls `pdt.extract(original=True)` once per release and table. It keeps a `{our name: NCHS name}` map for 1982–1995, lowercases every column, and applies ADDEXP/10, AGEBABY1/100, the +9000/+90000 adjustments and the FMARITAL remap itself. It found codes labeled missing that pdt-nsfg types as valid (1982 AGEBABY1 9999, 1988 QDICMO 0, 99898 in date variables, FMARIT 0).
-- pdt-nsfg has no GitHub data release. Its `agent/SKILL.md` doesn't mention data access, and its examples come from other datasets.
-- Task 83's v0.2.10 work (standard names) is committed on branches: toolkit worktree branch `v0210` (f3980d5) and pdt-nsfg branch `standard-names` (a90d152). It hasn't been merged or released, and pdt-nsfg's views haven't been regenerated with it. With it, the other 18 sites' pages come out unchanged. pdt-nsfg's data files were rebuilt from main afterwards, so the MarriageNSFG thread still reads what it expects.
+- From the switch, for the record: comparing pdt-nsfg's `original=True` values with MarriageNSFG's old readers found them identical except that `read_fwf`'s fast float parser was one ULP off on 2002 and 2006-2010 weights (pdt-nsfg is right), and that the old SAS and fixed-width reads had silently dropped `CaseID` and 2022-2023 male `mar1diss` because of their case. pdt's case-insensitive lookup is what fixed those.
