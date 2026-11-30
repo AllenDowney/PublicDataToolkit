@@ -113,4 +113,36 @@ Generic, plus Link the files (visits → persons on DUPERSID; persons with no vi
 
 # Findings and decisions
 
-(Filled in as the work goes.)
+## Before the review (2026-11-29)
+
+Found while fixing the inputs:
+- the codebook parser dropped every code of entries printed with only an "Unweighted" column (the SAQ items, K6SUM42, PHQ242, the weights), so ADNERV42 counted 7,532 -1 Inapplicable as answers, and C5 couldn't see it;
+- the slice lacked SAQWTyyF;
+- the link rule recorded same_item without comparing;
+- 2022's -15 was unresolved because that year's table of reserved codes omits it.
+
+All fixed (e2f164b).
+
+## Review 1 (Sonnet, 2026-11-29; 12 pages)
+
+Applied, after checking each against AHRQ's documentation (data/interim) and the data:
+
+| # | Finding | Checked | Change |
+|---|---|---|---|
+| 1 | SAQ items: universe not stated | HC-243, HC-251, HC-256: the SAQ rounds per year, adults 18+, -1 without a positive SAQ weight | `universe` quoted and `universe_plain` for the six SAQ variables; the links now show universe_changed (the rounds differ each year) |
+| 2, 10 | K6SUM42 range 1–24; 0 shown as a blank-label code | the codebook breaks out 0 as its own row | Unlabeled single values fold into the range (K6SUM42 0–24, PERWT 0–max); C4 reads the codebook's codes |
+| 2 | K6SUM42 not described | HC-256: "a summation of the values of the six variables above" | `description` from AHRQ's text, for K6SUM42 and PHQ242 |
+| 3 | Zero weights not counted | data: 684/456/457 persons, 1,684/1,361/1,612 visits | Counts in the design notes, with the positive SAQ weights (11,299/9,776/11,608) |
+| 5 | The link note overstated section 2.4 | 2.4 says names ending in the year's digits are the status on December 31, with _Myy for alterations | The note says what 2.4 says and that the link is the rule's |
+| 6 | -15 typed `uncodeable` | AHRQ: "Cannot be computed: value cannot be derived from data"; STANDARD's `uncodeable` is "answered, but couldn't be coded" | `other`, with AHRQ's label |
+| 13 | SAQ counts fall in 2023 | positive SAQ weights 9,776 in 2023 vs 11,299 and 11,608 | In the design notes |
+| 14 | Judgments with no reason | | The hand-chosen measure's note says where it came from and that no other reason was recorded |
+| 15 | AGE24X "a direct answer" | HC-256 2.4: "Names of edited variables end in an X" | Edited variables (…X) get no variable type |
+
+Sent to main as generator requests: 1, 9 (the command's weight and the design variables); 4 (the notice's linkage clause and "must carry": a terms matter); 7 (IMPFLAG's twelve "Flag for" rows, and "marks the values ... imputed" for a record-level status); 8 (examples built on DUID rather than the table's key); 12 (codes added or dropped that are years or panels, or have no cases); 16, 18, 19 (wording, rule names).
+
+Declined:
+- 11, AGE24X -1: AHRQ's code and AHRQ's definition from its table; the documentation gives no age-specific reason that I found.
+- 13, OB visits up 8% in 2024: a fact of the data, not of the documentation; no AHRQ statement explains it, so the pages don't guess.
+- 17, the 2022 panels: checked in HC-243 ("Panel 24 was extended to include Rounds 7, 8, and 9").
+- 20, payments top-coded: AHRQ's -10 covers wages and establishment size only; nothing found on payments, so the pages say nothing.
