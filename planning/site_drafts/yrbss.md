@@ -67,3 +67,23 @@ Checked against the data, CDC's guides and content document, and the generator:
 | 9 "Notes beyond CDC's documentation in 1 variable: record" but the record page shows no note | The note is on the sadc-2021 → sadc-2023 link | Generator, sent |
 | FAQ sentence on public-domain questionnaires | Checked on CDC's page (saved 2026-11-29): "YRBS questionnaires in English and Spanish are in the public domain." | Declined |
 | 10-17, lows | q78/q80 are different items (not in each other's selection); label changes without old and new text, ✓ without counts, notice wording, "--waves" without "--table": generator or by design | Sent or declined |
+
+## Internal review, pass 2 (Sonnet, 2026-11-29)
+
+The reviewer couldn't reach CDC's pages (403), so it checked the pages against themselves. Applied, after checking:
+
+- The scope named sadness, suicidal thoughts and substance use, but the selection also has fighting (q16), sexual
+  activity (q56, q59), social media (q80) and sleep (q85, qn85). Rewritten to match.
+- The design note's "The variables have the same names in both releases" meant weight, stratum and PSU; it now says
+  so. "15 of 2021's 16" is about survey years, not releases; it now says so.
+- The basis's "every file" is now "every file it uses".
+
+Declined: q43's earlier 5+ drinks item (1991-2015) is a different row of CDC's content document, not part of q43,
+whose years (2017-2023) match the data; the missing-value rule's source (the 2023 user's guide's data edits) is
+cited on the pages as the single-year guide; age's 1991 top-code label is in its code history. Its other high
+items (same name across releases without naming the other item; examples without year, stratum and PSU; several
+missing kinds per code; "each release holds every year"; the record note's display) are generator items 26-29,
+and the earlier examples item, in main's v0.2.7 batch.
+
+Status: pdt-yrbss ab49f2a, 3dda6d7, d3c48fe, 64240f3; pdt check 0 failures. Nothing high-priority left in the repo's
+inputs; the rest waits on v0.2.7.
