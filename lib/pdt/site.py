@@ -1405,17 +1405,29 @@ source confirms them, and <span class="corrected">proposed correction</span> whe
                                  + self.when_clause(here, rel, o["id"], ref) + ".")
         if links:
             facts.append(("Connects to", " ".join(links)))
-        design = {k: ([v] if isinstance(v, str) else v)
-                  for k, v in (t.get("design") or r.get("design") or self.ds.get("design") or {}).items()}
+        dz = self.design_of(rel, tab)
+        design = {k: [w["name"] for w in dz[k]] for k in ("weights", "strata", "psu") if dz[k]}
+        if dz["note"]:
+            design["note"] = [dz["note"]]
         if design:
             parts = []
+            where = dz["table"] or tab
             for field, word in (("weights", "Weight"), ("strata", "variance strata"), ("psu", "clusters")):
-                names = design.get(field) or []
-                if names:
-                    word = (word + "s") if field == "weights" and len(names) > 1 else word
-                    parts.append(f"{word} " + ", ".join(self.column(here, rel, tab, x) for x in names))
+                ws = dz[field]
+                if ws:
+                    word = (word + "s") if field == "weights" and len(ws) > 1 else word
+                    parts.append(f"{word} " + ", ".join(
+                        self.column(here, rel, where, w["name"])
+                        + (" (" + esc("; ".join(x for x in [self.waves_text(w.get("waves")) if w.get("waves") else "",
+                                                            " ".join((w.get("note") or "").split())] if x)) + ")"
+                           if w.get("waves") or w.get("note") else "") for w in ws))
             text = "; ".join(parts)
             text = (text[0].upper() + text[1:] + ".") if text else ""
+            if dz["table"] and text:
+                o = next((x for x in tables if x["id"] == dz["table"]), {})
+                text = (f"In the {self.link(here, self.release_path(rel, dz['table']), file_text(lower_first(o.get('label') or dz['table'])))}"
+                        + (", joined on " + " and ".join(f"<code>{esc(k)}</code>" for k in dz["key"]) if dz.get("key") else "")
+                        + ": " + lower_first(text))
             if design.get("note"):
                 text += " " + autolink(" ".join(design["note"][0].split()))
             facts.append(("Weight and design", text))
@@ -1449,8 +1461,8 @@ source confirms them, and <span class="corrected">proposed correction</span> whe
                              f"{esc(pub_short)}’s documentation that a source confirms (marked "
                              "<span class=\"corrected\">corrected</span> below).")
             if unsure:
-                n = len(unsure)
-                parts.append(f"{n} variable{'s have' if n > 1 else ' has'} proposed corrections (marked "
+                k = len(unsure)
+                parts.append(f"{k} variable{'s have' if k > 1 else ' has'} proposed corrections (marked "
                              f"<span class=\"corrected\">proposed correction</span> below): {esc(repo)}’s reading "
                              f"of {esc(pub_short)}’s documentation, not confirmed by a source. An extract lists "
                              "them when it uses them.")
@@ -1464,7 +1476,7 @@ source confirms them, and <span class="corrected">proposed correction</span> whe
         if len(recs) <= self.LONG_LIST:
             rows = []
             located = any(rec.get("data_location") for rec in recs)
-            counts = {rec["name"]: n for rec in recs if (n := self.single_n(rec)) is not None}
+            counts = {rec["name"]: c for rec in recs if (c := self.single_n(rec)) is not None}
             for rec in recs:
                 key = (rel, tab, rec["name"])
                 name = self.link(here, self.var_path(*key), rec["name"])
@@ -1574,15 +1586,14 @@ source confirms them, and <span class="corrected">proposed correction</span> whe
                     f"writes <code>{esc(path)}</code> from {esc(pub_short)}’s data file (see "
                     f"{self.link(here, 'using.html#data', f'Using {repo}')}). Compared with "
                     f"{esc(pub_short)}’s file:</p><ul>" + "".join(f"<li>{x}</li>" for x in items) + "</ul>")
-            ids, weights = self.file_examples(rel, tab)
-            skip = {*ids, *weights, *(design.get("strata") or []), *(design.get("psu") or [])}
+            ids, weights, sp, _ = self.file_examples(rel, tab)
+            skip = {*ids, *weights, *sp}
             example = next((rec["name"] for rec in recs if rec["name"] not in skip
                             and rec.get("measure") in ("categorical", "ordinal")), None) \
                 or next((rec["name"] for rec in recs if rec["name"] not in skip), None)
-            names = list(dict.fromkeys(x for x in [*ids, example, weights[0] if weights else None] if x))
+            names = list(dict.fromkeys(x for x in [*ids, example, *weights, *sp] if x))
             if (self.root / "scripts" / "extract.py").exists() and names:
-                code = (f"python scripts/extract.py --release {rel}" + (f" --table {tab}" if tab else "")
-                        + f" \\\n    --vars {','.join(names)} --out extract.csv")
+                code = self.command(rel, tab, names, "extract.csv")
                 text += f"<p>To get some of these variables as a CSV file:</p><pre>{esc(code)}</pre>"
             body.append(text)
 
@@ -1609,9 +1620,7 @@ source confirms them, and <span class="corrected">proposed correction</span> whe
         r = next((r for r in self.ds.get("releases", []) if r["id"] == rel), {})
         files = []
         for t in r.get("tables") or []:
-            ws = (t.get("design") or {}).get("weights") or []
-            ws = [ws] if isinstance(ws, (str, dict)) else ws
-            names = [w.get("name") if isinstance(w, dict) else w for w in ws]
+            names = [w["name"] for w in self.design_of(rel, t["id"])["weights"]]
             if names:
                 files.append((t, names))
         if len(files) < 2 or len({tuple(n) for _, n in files}) < 2:
@@ -1677,10 +1686,7 @@ source confirms them, and <span class="corrected">proposed correction</span> whe
 
             def example_var(tid, skip):
                 recs = self.repo.tables.get(rel, {}).get(tid, [])
-                design = tables[tid].get("design") or {}
-                weights = design.get("weights") or []
-                weights = [weights] if isinstance(weights, (str, dict)) else weights
-                skip = set(skip) | {w.get("name") if isinstance(w, dict) else w for w in weights} \
+                skip = set(skip) | {w["name"] for w in self.design_of(rel, tid)["weights"]} \
                     | set(tables[tid].get("key") or []) | {wave_col}
                 fit = [x for x in recs if x["name"] not in skip and x.get("variable_type") != "imputation_flag"]
                 for measure in ("continuous", "count", "ordinal", "categorical"):
@@ -2251,26 +2257,121 @@ source confirms them, and <span class="corrected">proposed correction</span> whe
                         self._flags.setdefault((r_rel, r_tab, f), []).append(r_name)
         return self._flags.get((rel, tab, name), [])
 
+    def design_of(self, rel, tab=None):
+        """One file's design, normalized: weights as [{name, waves?, note?}], strata and psu as lists of names,
+        the note, and the table that holds them when it isn't this one (with the key to join on)."""
+        r = next((r for r in self.ds.get("releases", []) if r["id"] == rel), {})
+        t = next((x for x in r.get("tables") or [] if x.get("id") == tab), {}) if tab else {}
+        d = t.get("design") or r.get("design") or self.ds.get("design") or {}
+        out = {}
+        for k in ("weights", "strata", "psu"):
+            v = d.get(k) or []
+            v = [v] if isinstance(v, (str, dict)) else v
+            out[k] = [w if isinstance(w, dict) else {"name": w} for w in v]
+        out["note"] = d.get("note")
+        out["table"] = d.get("table") if d.get("table") and d.get("table") != tab else None
+        out["key"] = d.get("key")
+        return out
+
+    @staticmethod
+    def waves_text(waves):
+        """[2003, ..., 2019, 2021, ...] -> "2003–2019, 2021–2025"."""
+        ws = list(waves or [])
+        if not all(isinstance(w, int) or str(w).isdigit() for w in ws):
+            return ", ".join(map(str, ws))
+        ns = sorted(int(w) for w in ws)
+        runs, start = [], None
+        for i, n in enumerate(ns):
+            if start is None:
+                start = n
+            if i == len(ns) - 1 or ns[i + 1] != n + 1:
+                runs.append(f"{start}–{n}" if n > start else str(n))
+                start = None
+        return ", ".join(runs)
+
+    def weight_text(self, w):
+        """"TU20FWGT (2020: the 2020 weight)": a weight's name with the waves it covers and its note."""
+        extra = "; ".join(x for x in [self.waves_text(w.get("waves")) if w.get("waves") else "",
+                                       " ".join((w.get("note") or "").split())] if x)
+        return f"<code>{esc(w['name'])}</code>" + (f" ({esc(extra)})" if extra else "")
+
     def file_examples(self, rel, tab):
-        """The columns that identify a row of one release's file (its declared key, else its first ID) and
-        its weights."""
+        """What a command needs to identify and weight one release's file: the columns that identify a row
+        (the declared key; else the first ID, with the wave column when the file holds several waves), the
+        weights to extract (the first; all of them when they cover different waves), the strata and PSU (both
+        or neither), and the design, normalized."""
         recs = [rec for r, t, rec in self.index.entries if r == rel and t == tab]
+        names = {x["name"] for x in recs}
         tdef = next((x for r in self.ds.get("releases", []) if r["id"] == rel for x in r.get("tables") or []
                      if x.get("id") == tab), {})
-        ids = list(tdef.get("key") or []) or [x["name"] for x in recs if x.get("measure") == "identifier"][:1]
-        weights = [x["name"] for x in recs if x.get("measure") == "weight"]
-        return ids, weights
+        ids = list(tdef.get("key") or [])
+        if not ids:
+            ids = [x["name"] for x in recs if x.get("measure") == "identifier"][:1]
+            wave_col = (self.dims.get("wave") or {}).get("column")
+            if ids and wave_col and wave_col in names and wave_col not in ids and self.multi_wave(rel):
+                ids.append(wave_col)
+        design = self.design_of(rel, tab)
+        ws = design["weights"]
+        if not ws and not design["table"]:
+            ws = [{"name": x["name"]} for x in recs if x.get("measure") == "weight"][:1]
+        if any(w.get("waves") for w in ws):
+            weights = [w["name"] for w in ws]
+            wave_col = (self.dims.get("wave") or {}).get("column")
+            if wave_col and wave_col in names and wave_col not in ids:
+                ids.append(wave_col)
+        else:
+            weights = [w["name"] for w in ws[:1]]
+        sp = [x["name"] for x in design["strata"] + design["psu"]]
+        if len(sp) < 2:
+            sp = []
+        return ids, weights, sp, design
+
+    def multi_wave(self, rel):
+        """Whether a release's files hold several waves (the GSS's years), rather than one (a FARS data year)."""
+        r = next((r for r in self.ds.get("releases", []) if r["id"] == rel), {})
+        waves = r.get("data_waves") or r.get("waves") or []
+        if waves:
+            return len(waves) > 1
+        return self.waves_in_file
+
+    @staticmethod
+    def shell_word(s):
+        import shlex
+        return shlex.quote(s)
+
+    def command(self, rel, tab, names, out, labels=None):
+        """A scripts/extract.py command, quoted for a POSIX shell."""
+        out = re.sub(r"[^A-Za-z0-9_.-]+", "_", out)
+        return (f"python scripts/extract.py --release {self.shell_word(rel)}"
+                + (f" --table {self.shell_word(tab)}" if tab else "") + " \\\n"
+                f"    --vars {self.shell_word(','.join(names))}"
+                + (" \\\n    --missing " + " ".join(f"{t}={self.shell_word(l)}" for t, l in labels.items())
+                   if labels else "") + f" --out {out}")
+
+    def design_elsewhere(self, rel, tab, design, ids):
+        """A sentence and command for a file whose design variables are in another file (NHANES: in demo)."""
+        other = design["table"]
+        if not other:
+            return ""
+        names = [w["name"] for w in design["weights"]] + [x["name"] for x in design["strata"] + design["psu"]]
+        if not names:
+            return ""
+        key = design.get("key") or ids
+        r = next((r for r in self.ds.get("releases", []) if r["id"] == rel), {})
+        t = next((x for x in r.get("tables") or [] if x.get("id") == other), {})
+        label = lower_first(re.split(r":| \(", t.get("label") or other)[0].strip())
+        cmd = self.command(rel, other, list(dict.fromkeys([*key, *names])), f"{other}_design.csv")
+        return (f"<p>The weights and design variables for this file are in the {esc(label)} "
+                f"(<code>{esc(other)}</code>): extract them and join on "
+                + " and ".join(f"<code>{esc(k)}</code>" for k in key) + f":</p><pre>{esc(cmd)}</pre>")
 
     def get_data_section(self, rec, rel, tab, has_script, repo, here):
         """A command that extracts this variable with the file's ID and weight, keeping the kinds of
         missing value a reader most often separates (any but inapplicable) as text."""
-        import shlex
-        ids, weights = self.file_examples(rel, tab)
+        ids, weights, sp, design = self.file_examples(rel, tab)
         flagged = [f for f in rec.get("flag_for") or [] if (rel, tab, f) in self.records]
-        self.flags_of(rel, tab, rec["name"])
-        flags = self._flags.get((rel, tab, rec["name"]), [])
-        names = list(dict.fromkeys(n for n in [*ids, *flagged, rec["name"], *flags, weights[0] if weights else None]
-                                   if n))
+        flags = self.flags_of(rel, tab, rec["name"])
+        names = list(dict.fromkeys(n for n in [*ids, *flagged, rec["name"], *flags, *weights, *sp] if n))
         types = []
         for v in rec.get("values") or []:
             for t in v.get("missing_types") or []:
@@ -2283,19 +2384,22 @@ source confirms them, and <span class="corrected">proposed correction</span> whe
         labels = {t: "DK" if t == "dk" else self.PLAIN_MISSING.get(t, t).capitalize() for t in types}
         out = f"{rec['name'].lower()}.csv"
         if has_script:
-            code = (f"python scripts/extract.py --release {rel}" + (f" --table {tab}" if tab else "") + " \\\n"
-                    f"    --vars {','.join(names)}"
-                    + (" \\\n    --missing " + " ".join(f"{t}={shlex.quote(l)}" for t, l in labels.items())
-                       if labels else "") + f" --out {out}")
+            code = self.command(rel, tab, names, out, labels)
         else:
             miss = ", ".join(f'"{t}": "{l}"' for t, l in labels.items())
             code = ("from pdt.extract import extract\n\n"
                     f'ex = extract(".", "{rel}", {names!r}' + (f', table="{tab}"' if tab else "")
                     + (f", missing={{{miss}}}" if miss else "") + ")\nex.frame")
-        text = f"<h2>Get the data</h2><pre>{esc(code)}</pre><p>"
-        if weights and weights[0] != rec["name"]:
-            text += (f"<code>{esc(weights[0])}</code> is " + ("the" if len(weights) == 1 else "a")
-                     + " weight in this file. ")
+        text = f"<h2>Get the data</h2><pre>{esc(code)}</pre>" + (self.design_elsewhere(rel, tab, design, ids)
+                                                                if has_script else "") + "<p>"
+        ws = [w for w in design["weights"] if w["name"] in weights]
+        if len(ws) > 1:
+            text += ("The weights cover different " + esc(self.plural("wave")) + ": "
+                     + "; ".join(self.weight_text(w) for w in ws) + ". ")
+        elif weights and weights[0] != rec["name"]:
+            text += f"<code>{esc(weights[0])}</code> is the file’s weight"
+            text += (", and " + " and ".join(f"<code>{esc(x)}</code>" for x in sp) + " are its variance strata and "
+                     "clusters. " if sp else ". ")
         text += ("See " + self.link(here, "using.html", f"Using {repo}")
                  + " to set up, get the data, and load it from Python.</p>")
         return text
@@ -3102,12 +3206,12 @@ source confirms them, and <span class="corrected">proposed correction</span> whe
             check.append("<b>Renamed:</b> " + ", ".join(
                 f"<code>{esc(p[0][2])}</code> → {var_link(p[1])}" for p in renamed[:10])
                 + (f", and {len(renamed) - 10} more (in the tables below)" if len(renamed) > 10 else "") + ".")
-        design = self.design_pairs(old, new)
+        design = self.design_pairs(old, new, pairs)
         if design:
             check.append("<b>Weight and design:</b> " + "; ".join(
-                f"the {word} is <code>{esc(a)}</code> in {esc(old)} and "
-                f"<code>{esc(b)}</code> in {esc(new)}" for word, a, b in design) + f". {esc(repo)} doesn’t connect them, so they appear below as in one "
-                "release only.")
+                f"the {word} is <code>{esc(a)}</code> in {esc(old)} and <code>{esc(b)}</code> in {esc(new)}"
+                + (" (connected below)" if linked else f" ({esc(repo)} doesn’t connect them, so they appear below "
+                   "as in one release only)") for word, a, b, linked in design) + ".")
         spelled = [p for p in pairs if p[0][2] != p[1][2] and p[0][2].upper() == p[1][2].upper()]
         if spelled:
             ex = list(dict.fromkeys(f"<code>{esc(p[0][2])}</code> → <code>{esc(p[1][2])}</code>" for p in spelled))
@@ -3118,7 +3222,7 @@ source confirms them, and <span class="corrected">proposed correction</span> whe
                          "spelling.")
         if check:
             body.append('<h2 id="check">Check first</h2><ul>' + "".join(f"<li>{x}</li>" for x in check) + "</ul>")
-        design_names = {x for _, a, b in design for x in (a, b)}
+        design_names = {x for _, a, b, linked in design if not linked for x in (a, b)}
 
         # One table per file
         renamed = any(ka[2] != kb[2] for ka, kb, *_ in pairs)
@@ -3196,18 +3300,26 @@ source confirms them, and <span class="corrected">proposed correction</span> whe
             "codes; codes added, dropped or reclassified; who is included; question wording; names; other changes; "
             "nothing. It isn’t a measure of how much the meaning changed.</li></ul>")
 
-    def design_pairs(self, old, new):
-        """[(word, old name, new name)] for the weight, strata and clusters, where the names differ."""
-        def design(rel):
+    def design_pairs(self, old, new, pairs=()):
+        """[(word, old name, new name, connected)] for each file's weights, strata and clusters whose names
+        differ (ignoring case) between two releases; connected says whether a link joins the two."""
+        def tables(rel):
             r = next((r for r in self.ds.get("releases", []) if r["id"] == rel), {})
-            d = r.get("design") or next((tt.get("design") for tt in r.get("tables") or [] if tt.get("design")), {})
-            return {k: ([v] if isinstance(v, str) else v) for k, v in (d or {}).items() if k != "note"}
-        a, b = design(old), design(new)
-        out = []
-        for field, word in (("weights", "weight"), ("strata", "variance stratum variable"), ("psu", "cluster (PSU) variable")):
-            x, y = (a.get(field) or [None])[0], (b.get(field) or [None])[0]
-            if x and y and x != y:
-                out.append((word, x, y))
+            return [t["id"] for t in r.get("tables") or []] or [None]
+        linked = {(a[2].upper(), b[2].upper()) for a, b, *_ in pairs}
+        out, seen = [], set()
+        for tab in tables(new):
+            otab = tab if tab in tables(old) else (tables(old)[0] if len(tables(old)) == 1 else None)
+            if otab is None and tab is not None:
+                continue
+            a, b = self.design_of(old, otab), self.design_of(new, tab)
+            for field, word in (("weights", "weight"), ("strata", "variance stratum variable"),
+                                ("psu", "cluster (PSU) variable")):
+                xs, ys = [w["name"] for w in a[field]], [w["name"] for w in b[field]]
+                for x, y in zip(xs, ys):
+                    if x.upper() != y.upper() and (x, y) not in seen:
+                        seen.add((x, y))
+                        out.append((word, x, y, (x.upper(), y.upper()) in linked))
         return out
 
     def search_index(self):
