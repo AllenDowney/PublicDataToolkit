@@ -116,4 +116,32 @@ file; MEC weight 0; the 2017-2020 weights not for 2019-2020 alone; WTPH2YR for 2
 
 # Findings and decisions
 
-(Filled in as the work goes: what the internal review found, applied and declined.)
+## Review 1 (Sonnet, 2026-11-29; 13 pages)
+
+Applied in the repo, after checking each against NCHS's .htm files in data/raw and the data:
+
+| Finding | What was checked | Change |
+|---|---|---|
+| H2: DPQ weight advice attributed to NCHS | DPQ_L names no weight (refers to the Analytic Guidelines); DPQ_I names WTMEC2YR; P_DPQ "examination sample weights in the demographic data file"; GHB_I and P_GHB name none; BMX_I, P_BMX, BMX_L "examination sample weights" | Design notes per table and cycle: NCHS quoted where it says so; DPQ 2021-2023 and GHB 2015-2016 and 2017-2020 are dated judgments |
+| H6, M5: top codes inside/outside the range | INDFMPIR 5 "greater than or equal to 5.00", RIDAGEYR 80 "and over" | Rule nhanes_top_code: range ends at the top code, `top_coded: true` (also DMDHHSIZ, DMDHRAGE); page shows "0–5, top-coded" |
+| H6: INDFMPIR's derivation | DEMO_L, P_DEMO: "INDFMPIR was calculated by dividing ..." | variable_type computed, with NCHS's sentence |
+| H9: WTPH2YR zeros | data: 6,750 positive, 449 zero, 35 positive with no LBXGH | In the GHB 2021-2023 design note |
+| M1: instrument change size | GHB_L: Tosoh 2.3% higher on average, r 0.999, not adjusted | In the GHB note and the LBXGH link note |
+| M2: one cycle-wide note on 51 variables | | Notes only on the variables they concern (DPQ items, LBXGH, SEQN); the design change stays in the release note, with age-group oversampling added |
+| M3: DPQ eligibility | DPQ_L adds "English or Spanish" and interpreters; DPQ_I and P_DPQ mention only proxies | DPQ descriptions per cycle, with the mode (CAPI, then ACASI) |
+| M4: WTMEC2YR 2015-2016 not connected | the rule linked consecutive cycles only | Rule nhanes_same_name 0.2 links to the latest earlier cycle with the name; interviewed-only share (4%, 8%, 26%) in the 2021-2023 release note |
+| M7: SEQN across cycles | data: no SEQN in two cycles | Note on SEQN's links |
+| L4: evidence lists one file | | Evidence cites both cycles' documentation |
+| H1: mode change invisible | DPQ_L vs P_DPQ | Link note quotes both (the table column is a generator request) |
+
+Sent to main as generator requests (2026-11-29): H3 extract commands without the design table's weight, strata and PSU; H4 stacking weights with no warning; H5 the changes page's weight paragraph (only weights[0]); H1 link notes not shown in "What changed", and "nothing in the documentation" overstates; H9 "the rest of the 6,715 rows" footnote; H10 codes added with zero cases in "Check first"; M2 "notes beyond NCHS's documentation" wording; H8, M6 "inapplicable" and `--missing` text; L1–L3 wording. Also the scope wording ("selected variables" for whole files) and "must carry NCHS's notice".
+
+Asked main: may `flag_for` name the measurement a BMX comment code annotates (BMIWT → BMXWT)? Its schema description covers allocation, imputation, top-code and swapping flags.
+
+Declined:
+
+- H7, "." in BMIWT means "no comment", not missing: NCHS labels it "Missing", and no NCHS text found says otherwise. Reclassifying a code needs the publisher's word (instructions/09, step 5).
+- H8, "No Lab Result" as `no_answer`: STANDARD §4.2 defines `no_answer` as "no answer recorded, reason unknown", which fits a missing lab result with no reason given.
+- M5, the weighted mean age 85 for the top-coded group: in DEMO_L's file notes, linked from the page; the top code itself is now marked.
+- M8, terms: with main since the first report (the DUA and CDC policy were read on 2026-11-29; the reviewer's fetches were blocked).
+- L5, standard errors: NCHS's files point to the Analytic Guidelines; the pages name strata and PSU and don't add a method.
