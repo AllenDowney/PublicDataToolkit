@@ -106,3 +106,9 @@ Status: **done**, **deferred** (with the reason), or blank (to do).
 - A field for comment codes on a measurement (NHANES BMIWT): description for now.
 - Each round's reference number on NLSY97 variable pages (g6): dataset-specific.
 - The count of the publisher's whole file ("ANES's file has 1,030 columns"): needs a field.
+
+## Status at v0.2.7 (2026-11-29)
+
+**Done:** 1.1, 1.2, 1.3, 1.5, 1.6, 1.8 (the reshaped file; not yet XRND or a panel section on Using), 2.1–2.9, 3.1–3.3, 4.1–4.18, 4.20, 4.21, 4.22, 4.23 (not `--accept-terms`), 4.24, 4.29, 4.30, 5.1, 5.2, 5.3, 5.4, 5.6 (wording-only universes), 5.10, 5.11, 6.1 and 6.2 (blue), 6.3 (the pages state the extract's rule: a code with several kinds is replaced only when every kind is given the same value). Also found while checking the built pages: corrections printed raw values with an author string ("Claude (PublicDataToolkit Task N)") on pdt-nsfg, pdt-ncvs and pdt-anes-cdf pages; pdt-nsfg's rule links carried the rule's comparison as a note (moved to the origin, pdt-nsfg 05238a4).
+
+**For v0.2.8:** 1.4 (single release on About), 1.7 (the CES cumulative file as built from the yearly files), 1.8's XRND and a panel section, 4.19, 4.25–4.28, 5.5, 5.7, 5.8, 5.9, 5.12, `--accept-terms` with no terms stated, and red's 38 HINTS universe changes (to recheck on v0.2.7).
