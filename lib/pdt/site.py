@@ -937,7 +937,8 @@ metadata, not by the publisher. Corrections to the publisher's documentation are
                           for t in v.get("missing_types") or [])
         top = [t for t in ("dk", "refused") if present.get(t)]
         top += [t for t, _ in present.most_common() if t not in top and t not in ("inap", "not_asked")][:2 - len(top)]
-        labels = {t: "DK" if t == "dk" else self.PLAIN_MISSING.get(t, t).capitalize() for t in top[:2]}
+        labels = same_text_for_shared_codes(
+            {t: "DK" if t == "dk" else self.PLAIN_MISSING.get(t, t).capitalize() for t in top[:2]}, vars_)
         earlier = next((r for r in reversed(rels[:-1]) if tab in self.repo.tables.get(r, {})), None)
         prev = [rec for r, t, rec in self.index.entries if r == earlier and t == tab] if earlier else []
         e_ids, e_weights, e_sp, _ = self.file_examples(earlier, tab) if earlier else ([], [], [], {})
@@ -1137,7 +1138,9 @@ metadata, not by the publisher. Corrections to the publisher's documentation are
                 extra = [x for x in ex.get("ids", [])[1:] + ex.get("sp", []) if x in both]
                 cols = ([f'"{canon}"'] if canon else []) + [f'"{x}"' for x in extra] + [f'"{var}"']
                 tab_arg = f', table="{tab}"' if tab else ""
-                miss_arg = f",\n                 missing={{{miss_dict}}}" if miss_dict else ""
+                var_rec = next((x for r_, t_, x in self.index.entries if r_ == rel and t_ == tab and x["name"] == var), {})
+                numeric = var_rec.get("measure") in ("continuous", "count", "weight", "identifier")
+                miss_arg = f",\n                 missing={{{miss_dict}}}" if miss_dict and not numeric else ""
                 if weights:
                     lines += [f'weights = {{"{earlier}": "{ex["earlier_weight"]}", "{rel}": "{ex["weight"]}"}}',
                               "frames = []", "for release, weight in weights.items():",
@@ -1871,16 +1874,27 @@ metadata, not by the publisher. Corrections to the publisher's documentation are
             dst = ref["table"]
             cols, tcols = ref.get("columns", []), ref.get("target_columns") or ref.get("columns", [])
             a, b = example_var(src, cols), example_var(dst, tcols)
+            s_ids, s_w, _, _ = self.file_examples(rel, src)
+            d_ids, _, _, _ = self.file_examples(rel, dst)
+            s_cols = list(dict.fromkeys(s_ids + cols + ([a] if a else []) + s_w))
+            d_cols = list(dict.fromkeys(tcols + ([b] if b else [])))
+            one = set(tcols) == set(d_ids) and set(cols) == set(s_ids)
+            validate = "one_to_one" if one else "many_to_one"
             on = (f"on={cols!r}" if cols == tcols else f"left_on={cols!r}, right_on={tcols!r}")
             code = ("from pdt.extract import extract" + "\n\n"
-                    + f'{src} = extract(".", "{rel}", {cols + ([a] if a else [])!r}, table="{src}").frame' + "\n"
-                    + f'{dst} = extract(".", "{rel}", {tcols + ([b] if b else [])!r}, table="{dst}").frame' + "\n"
-                    + f'rows = {src}.merge({dst}, {on}, how="left", validate="many_to_one")')
+                    + f'{src} = extract(".", "{rel}", {s_cols!r}, table="{src}").frame' + "\n"
+                    + f'{dst} = extract(".", "{rel}", {d_cols!r}, table="{dst}").frame' + "\n"
+                    + f'rows = {src}.merge({dst}, {on}, how="left", validate="{validate}")')
+            when = (f" Rows where the connection doesn’t apply (it holds only when {esc(when_text(ref['when']))}) "
+                    "match none." if ref.get("when") else "")
             text += (f"<p>To put variables from two files on one row, make an extract of each, with the columns "
                      f"that connect them, and merge them. For example, to add {esc(dst)} variables to "
                      f"{esc(src)} rows, from Python:</p><pre>{esc(code)}</pre><p>Each {esc(src)} row gets the "
-                     f"values of the one {esc(dst)} row it belongs to; <code>validate</code> stops with an error if the columns match more than "
-                     "one.</p>")
+                     f"values of the {esc(dst)} row it belongs to. <code>how=\"left\"</code> keeps the {esc(src)} rows "
+                     f"that match no {esc(dst)} row, with its columns empty.{when} <code>validate</code> stops with an "
+                     + ("error unless each row matches at most one on each side" if one else
+                        f"error if a {esc(src)} row matches more than one {esc(dst)} row")
+                     + "; it doesn’t report rows that match none.</p>")
         return text
 
     def match_text(self, here, rel, src, dst, ref, whose):
@@ -2624,7 +2638,8 @@ metadata, not by the publisher. Corrections to the publisher's documentation are
         types = sorted(types, key=lambda t: rank.get(t, len(rank)))[:2]
         if rec.get("measure") in ("continuous", "count", "weight", "identifier"):
             types = []      # a numeric column stays numeric: missing codes become empty
-        labels = {t: "DK" if t == "dk" else self.PLAIN_MISSING.get(t, t).capitalize() for t in types}
+        labels = same_text_for_shared_codes(
+            {t: "DK" if t == "dk" else self.PLAIN_MISSING.get(t, t).capitalize() for t in types}, [rec])
         out = f"{rec['name'].lower()}.csv"
         if has_script:
             code = self.command(rel, tab, names, out, labels)
@@ -3860,6 +3875,20 @@ def file_text(label):
 def autolink(text):
     """Escaped text with bare http(s) URLs as links."""
     return re.sub(r"(https?://[^\s)]+?)([.,;]?(?:\s|$))", r'<a href="\1">\1</a>\2', esc(text))
+
+
+def same_text_for_shared_codes(labels, recs):
+    """A code with several kinds (FARS INJ_SEV 9, "Unknown/Not Reported") is replaced only when every kind
+    gets the same text, so the kinds it shares get the first one's text, and its other kinds are added."""
+    out = dict(labels)
+    for rec in recs:
+        for v in rec.get("values") or []:
+            ts = v.get("missing_types") or []
+            if len(ts) > 1 and any(t in out for t in ts):
+                text = next(out[t] for t in ts if t in out)
+                for t in ts:
+                    out[t] = text
+    return out
 
 
 def join_and(xs):
