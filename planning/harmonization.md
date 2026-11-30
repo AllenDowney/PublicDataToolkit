@@ -69,8 +69,8 @@ Unchanged from now: the links' `relations` and notes, "Check before combining", 
 
 Tier 1 and 2 belong to v0.3 phase 2 (declared fields): the standard and chain names are facts in the site model (`VariableFacts`), and the snapshot tests show the page changes as diffs. Tier 3 needs v0.3's `role` field and comes after it, with the phase 3 items. Doing tier 1 for the NSFG before v0.3 would mean a generator change that v0.3 then moves; it's possible as v0.2.10 if the NSFG can't wait.
 
-## Questions for Allen
+## Decisions (Allen, 2026-11-30)
 
-1. Tiers 1–2 in v0.3 phase 2, or the NSFG's names now as v0.2.10?
-2. The extract writes standard names by default (this design), or the published names by default with standard names on request?
-3. A derived variable's suffix: one per dataset (`_H`), or a prefix shared by all datasets?
+1. The NSFG's names now, as v0.2.10: tier 1 (standard names) and the chain name in the current generator; the rest of tiers 1–2 moves into the v0.3 site model.
+2. The extract writes standard names by default; `--published-names` keeps the file's spelling.
+3. Derived variables take a suffix each dataset declares (`naming.derived_suffix`, e.g. `_H`).

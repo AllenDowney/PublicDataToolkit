@@ -350,4 +350,4 @@ Several Claude threads work at once. The coordinator is the thread named **"main
 
 ### Task 83 — Harmonize differences between releases
 
-`TODO (main)`. Keep the publisher's records as published and add consistency beside them, in four tiers: standard names and representation by rule; one name per chain of linked variables; derived variables, with a recipe and author, for recodes; real changes documented only. Starts with pdt-nsfg's 20 names that differ only by case. Design, for Allen's review: [`planning/harmonization.md`](planning/harmonization.md). Details: [`planning/tasks/task-83.md`](planning/tasks/task-83.md).
+`DOING (main)`. Keep the publisher's records as published and add consistency beside them, in four tiers: standard names and representation by rule; one name per chain of linked variables; derived variables, with a recipe and author, for recodes; real changes documented only. Starts with pdt-nsfg's 20 names that differ only by case. Doing tiers 1–2 for the NSFG as v0.2.10 (Allen, 2026-11-30). Design, with his decisions: [`planning/harmonization.md`](planning/harmonization.md). Details: [`planning/tasks/task-83.md`](planning/tasks/task-83.md).
