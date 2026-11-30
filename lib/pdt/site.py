@@ -1042,9 +1042,11 @@ metadata, not by the publisher. Corrections to the publisher's documentation are
             else:
                 intro += f"{esc(name)} downloads {esc(pub_short)}’s public files and converts them"
         if terms.get("url"):
-            intro += f'. First read <a href="{esc(terms["url"])}">{esc(pub_short)}’s terms</a>; then:</p>'
+            intro += (f'. First read what <a href="{esc(terms["url"])}">{esc(pub_short)} says about using its data</a> '
+                      "(the About page summarizes it); <code>--accept-terms</code> says you have:</p>")
         else:
-            intro += ". First read the publisher’s terms; then:</p>"
+            intro += (f". First read what {esc(pub_short)} says about using its data (the About page summarizes it); "
+                      "<code>--accept-terms</code> says you have:</p>")
         example = f"data/processed/{ds.get('id')}-{rel}" + (f"-{tab}" if tab else "") + ".parquet"
         body.append(
             '<h2 id="data">Get the data</h2>' + intro
@@ -3738,7 +3740,9 @@ metadata, not by the publisher. Corrections to the publisher's documentation are
                 legend_done = True
                 body.append(self.changes_legend(old, pub_short, repo, revised=bool(revised), renamed=renamed))
             if mine:
-                body.append(f"<p>{len(mine):,} variable{'s' if len(mine) > 1 else ''} in both releases.")
+                n_vars = len({p[1] for p in mine})      # link pairs, counted by the newer variable (CES)
+                body.append(f"<p>{n_vars:,} variable{'s' if n_vars > 1 else ''} in both releases"
+                            + (f", in {len(mine):,} connections" if len(mine) != n_vars else "") + ".")
                 if len(shown) < len(mine):
                     body[-1] += (f" The {len(unchanged):,} with nothing changed in the documentation aren’t listed; "
                                  "each variable’s page has its history.")
