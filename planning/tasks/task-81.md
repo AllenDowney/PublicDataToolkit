@@ -31,6 +31,16 @@ Saved for Allen (2026-11-29); work continues around them.
 
 - 2026-11-29: the first round of sites came back with about 90 generator requests (planning/generator_batch_027.md). Main wrote v0.2.7 in a separate worktree (~/pdt-toolkit-v027, branch v027) after a worker's build picked up half-finished code from the shared checkout; blue fixed C2 and the extract on its own branch. All 19 sites build; the NSFG, GSS and CPS ASEC diffs against v0.2.6 are the intended changes. Merged into the shared checkout as version 0.2.7 (79c8fcc), not tagged. Workers told to regenerate and run their next review passes.
 
+## Sites through review
+
+| Site | Worker | Status | Commit (local) |
+|---|---|---|---|
+| pdt-nhis | blue | internal review and main's read passed (v0.2.8) | 744021a |
+| pdt-yrbss | blue | internal review and main's read passed (v0.2.8) | 69fcf76 |
+| pdt-brfss | blue | main's read: ALCDAY4's kind of value and its link to ALCDAY5, to fix | b31b521 |
+
+A site here goes to Allen to push; publishing needs v0.2.8 tagged first, since each site's Pages build pins a toolkit tag.
+
 ## Decisions
 
 - 2026-11-29 (Allen), terms:
