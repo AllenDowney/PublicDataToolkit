@@ -468,3 +468,11 @@ def test_value_segments_skip_labels_that_restate_the_number():
                "values": [{"code": 89, "label": "89 or older", "kind": "valid"}]}
     assert Site.value_segments(income) == [] and Site.value_segments(times) == []
     assert Site.value_segments(gss_age) == [["18–88", "the number itself"], ["89", "89 or older"]]
+
+
+def test_minor_wording_only_for_filler_words():
+    from pdt.site import minor_wording
+    assert minor_wording("Sample adults age 18+", "Sample adults 18+")
+    assert minor_wording("All person's born before 2003", "All persons born before 2003")
+    assert not minor_wording("Persons employed", "Persons not employed")
+    assert not minor_wording("Persons aged 15+", "Persons aged 18+")

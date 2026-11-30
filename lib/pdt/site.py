@@ -2585,6 +2585,10 @@ metadata, not by the publisher. Corrections to the publisher's documentation are
                     items.append((f"{word} {absent[field]}", False))
                 continue
             if (changes.get(field) or {}).get("how") == "changed":
+                if field == "universe" and minor_wording(x, y):    # "Sample adults age 18+" / "Sample adults 18+"
+                    items.append(("universe wording", False))
+                    texts.append(("universe wording", x, y))
+                    continue
                 items.append((word, field != "label"))
                 texts.append((word, x, y))
         # Codes: renumbered (a label that moved to another code), added, dropped, relabeled, kind changed.
@@ -2639,7 +2643,7 @@ metadata, not by the publisher. Corrections to the publisher's documentation are
         if "measure" in changes:
             items.append(("kind of value", False))
         # Relations the link states that the documentation doesn't show: a judgment, or the publisher's word.
-        shown = {"universe_changed": "who is included" in {w for w, _, _ in texts},
+        shown = {"universe_changed": bool({"who is included", "universe wording"} & {w for w, _, _ in texts}),
                  "wording_changed": "question wording" in {w for w, _, _ in texts},
                  "codes_changed": bool(renumbered or added or dropped or kinds),
                  "labels_changed": bool(relabeled or renumbered) or any(w == "label" for w, _, _ in texts)
@@ -3644,6 +3648,17 @@ def file_text(label):
 def autolink(text):
     """Escaped text with bare http(s) URLs as links."""
     return re.sub(r"(https?://[^\s)]+?)([.,;]?(?:\s|$))", r'<a href="\1">\1</a>\2', esc(text))
+
+
+def minor_wording(a, b):
+    """Two texts that differ by at most one word once case, punctuation and plural s are set aside
+    ("All person's born before 2003" / "All persons born before 2003")."""
+    from collections import Counter
+    def words(t):
+        return Counter(re.sub(r"(?<=[a-z])s$", "", w) for w in re.findall(r"[a-z0-9+]+", str(t or "").lower().replace("'", "")))
+    wa, wb = words(a), words(b)
+    diff = (wa - wb) + (wb - wa)
+    return set(diff) <= {"age", "aged", "all", "the", "of", "who", "are", "is", "a", "an"}   # never "not", a number
 
 
 def owned(pub_short, thing):
