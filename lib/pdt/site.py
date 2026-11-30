@@ -399,7 +399,7 @@ metadata, not by the publisher. Corrections to the publisher's documentation are
         elif multi:
             body.append(
                 f"<p>Working with {esc(short)} data across releases takes a lot of repetitive work: finding the "
-                "right files, looking up what each code means, and figuring out how questions changed from one release to the next. Researchers often write their own "
+                "right files, looking up what each code means, and figuring out how " + ("questions" if self.survey else "variables") + " changed from one release to the next. Researchers often write their own "
                 "code for this, or adapt code written for earlier projects, and then maintain it as new releases "
                 "come out.</p>")
         else:
@@ -442,7 +442,7 @@ metadata, not by the publisher. Corrections to the publisher's documentation are
                 f"<p><b>{esc(repo)} does that work once, in the open.</b> It converts "
                 + (f"{self.selected()} from the {esc(short)} releases{span}" if ds.get("scope") else f"{esc(short)} data{span}")
                 + " to "
-                + ("one file format, the same for every release, and documents each variable\'s " + self.documents_what()
+                + ("one file format, used for every release, and documents each variable\'s " + self.documents_what()
                    + " and history across releases" if multi else
                    "a standard file format, and documents each variable\'s " + self.documents_what())
                 + f", recording where each fact came from: {esc(pub_short)}\'s documentation, its data files, a rule or a "
@@ -484,8 +484,9 @@ metadata, not by the publisher. Corrections to the publisher's documentation are
         if ds.get("description"):
             body.append(f"<p>{esc(' '.join(ds['description'].split()))}</p>")
 
-        starts = ['<li><b>Find a variable</b> by name, label'
-                  + (" or question text" if any(rec.get("questions") for _, _, rec in self.index.entries) else "")
+        starts = ['<li><b>Find a variable</b> by name'
+                  + (", label or question text" if any(rec.get("questions") for _, _, rec in self.index.entries)
+                     else " or label")
                   + ':\n<input id="q" type="search" '
                   f'placeholder="For example: {esc(self.search_examples())}" autofocus>\n<ul id="hits"></ul>'
                   + (f"Or browse the {self.link(here, 'variables.html', 'list of all variables')}, A to Z."
@@ -1119,7 +1120,8 @@ metadata, not by the publisher. Corrections to the publisher's documentation are
                         f"{esc(name)} leaves combining them to you, because deciding whether and how to combine "
                         "releases involves analytical choices.</p><p>Before combining releases, check the page of "
                         "every variable you plan to stack. A shared name, or a connection between releases, "
-                        "doesn’t mean the variables are equivalent: the question, the codes, and who is included "
+                        "doesn’t mean the variables are equivalent: "
+                        + ("the question" if self.survey else "the definition") + ", the codes, and who is included "
                         "may have changed.</p>")
             earlier = ex["earlier"]
             var = next((v for v in ex["vars"] if v.upper() in ex["earlier_names"]), None)
@@ -1535,7 +1537,7 @@ metadata, not by the publisher. Corrections to the publisher's documentation are
                     parts.append(f"{word} " + ", ".join(
                         self.column(here, rel, where, w["name"])
                         + (" (" + esc("; ".join(x for x in [self.waves_text(w.get("waves")) if w.get("waves") else "",
-                                                            " ".join((w.get("note") or "").split())] if x)) + ")"
+                                                            note_phrase(w.get("note"))] if x)) + ")"
                            if w.get("waves") or w.get("note") else "") for w in ws))
             text = "; ".join(parts)
             text = (text[0].upper() + text[1:] + ".") if text else ""
@@ -2474,7 +2476,7 @@ metadata, not by the publisher. Corrections to the publisher's documentation are
     def weight_text(self, w):
         """"TU20FWGT (2020: the 2020 weight)": a weight's name with the waves it covers and its note."""
         extra = "; ".join(x for x in [self.waves_text(w.get("waves")) if w.get("waves") else "",
-                                       " ".join((w.get("note") or "").split())] if x)
+                                       note_phrase(w.get("note"))] if x)
         return f"<code>{esc(w['name'])}</code>" + (f" ({esc(extra)})" if extra else "")
 
     def file_examples(self, rel, tab):
@@ -2493,7 +2495,7 @@ metadata, not by the publisher. Corrections to the publisher's documentation are
             if ids and wave_col and wave_col in names and wave_col not in ids and self.multi_wave(rel):
                 ids.append(wave_col)
         design = self.design_of(rel, tab)
-        ws = design["weights"]
+        ws = [] if design["table"] else design["weights"]      # in another file: design_elsewhere says so
         if not ws and not design["table"]:
             ws = [{"name": x["name"]} for x in recs if x.get("measure") == "weight"][:1]
         if any(w.get("waves") for w in ws):
@@ -2503,7 +2505,7 @@ metadata, not by the publisher. Corrections to the publisher's documentation are
                 ids.append(wave_col)
         else:
             weights = [w["name"] for w in ws[:1]]
-        sp = [x["name"] for x in design["strata"] + design["psu"]]
+        sp = [] if design["table"] else [x["name"] for x in design["strata"] + design["psu"]]
         if len(sp) < 2:
             sp = []
         return ids, weights, sp, design
@@ -3704,6 +3706,14 @@ def file_text(label):
 def autolink(text):
     """Escaped text with bare http(s) URLs as links."""
     return re.sub(r"(https?://[^\s)]+?)([.,;]?(?:\s|$))", r'<a href="\1">\1</a>\2', esc(text))
+
+
+def note_phrase(note):
+    """A note as a phrase inside parentheses: "the ATUS final weight, 2006 method; -1 in 2020" from
+    "The ATUS final weight, 2006 method; -1 in 2020."."""
+    text = " ".join((note or "").split()).rstrip(".")
+    first = text.split(" ", 1)[0]
+    return (text[0].lower() + text[1:] if first in ("The", "A", "An", "This", "Its") else lower_first(text)) if text else ""
 
 
 def decimal_example(divisor):
