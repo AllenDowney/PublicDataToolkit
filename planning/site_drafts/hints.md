@@ -137,3 +137,12 @@ combine example stacks VAR_STRATUM of different types and NCI's merge code makes
 changed meaning ("$75,000 or More" to "$75,000 to < $100,000") but appears as "code added"; #4 occurrence-only missing
 codes and continuous values listed as code changes (the codebooks are `lists_only_occurring_codes`); #7 commands
 without the filter or source variable; #9 About's rule wording; #13, #15–19.
+
+**Third review (v0.2.8), repo-side findings applied (pdt-hints 3ebd4bc):** NCI's methodology report defines -9 as
+"Missing data. Not ascertained. Question should have been answered, but no response was recorded", and the history
+document shows some -9s come from editing, so -9 is `no_answer`, not `skipped`, and -6 is inapplicable or no answer
+(rule hints_missing_types 0.2). A HINTS 6 release note: APP_REGION's Stata file stores 1 and -9 ("Non-Appalachia",
+a valid answer) where the codebook prints A and a blank. Strata described as stored and as printed. HHID is marked as
+the identifier (v0.2.8 note above). Generator items (the replicate command without PERSON_FINWT0, NCI's merged
+weights, ddf, -6 in extract commands, IncomeRanges_IMP as imputed, typo-only and occurrence-only code changes) go to
+v0.2.9.

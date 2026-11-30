@@ -155,3 +155,11 @@ an identifier left unlinked on purpose; M10 conversion claims' scope; L1 rule na
 
 **Open:** the 2025 file has 50,400 rows against 58,633 in 2024 (ages 12–17: 11,334 → 8,812); neither codebook says
 why. Waiting on the Data Users' Guides (Allen, by hand).
+
+**Third review (v0.2.8), repo-side findings applied (pdt-nsduh 1f9ff7a):** no links for VESTR_C and VEREP (their
+codes are labels within a year's design; 2025 recodes them to 50001–50050), so the changes page no longer calls them
+unchanged; the ILLYR 2023→2024 link notes the 2024 inhalant revision (built from INHALYR in 2023, INHALYR2 in 2024;
+the 2024 codebook: "not comparable to the one from years prior to 2024"), which the chart doesn't flag. Generator
+items (the stacking example's weight and strata, "Data revised by SAMHSA" for a judgment link, derived and imputed
+variables unmarked, group sizes counted per release, "each variable has a __code column") go to v0.2.9. The 2025
+row drop stays open.
