@@ -1,0 +1,84 @@
+<!-- Brief for pdt-hints's site (Task 81), written on 2026-11-29 from pdt-hints's records, dataset.yaml,
+sources.yaml, build scripts, its converted files and NCI's Survey Overview & Data Analysis Recommendations for each
+cycle, without reading the current pages. The NSFG, GSS and CPS ASEC briefs (site_drafts/) set the generic
+structure; this file records what a HINTS reader needs that differs. -->
+
+# The HINTS reader
+
+A health-communication or cancer-control researcher, a public-health student, or an analyst at a health agency,
+usually in SAS, Stata, SPSS or R, often comparing two cycles or pooling them. They know HINTS by its item numbers and
+variable names (SeekCancerInfo, A1). Their questions:
+
+- Which cycles asked this item, and was it worded the same way?
+- What do -1, -2, -5, -6, -7 and -9 mean, and which do I drop? (NCI's own examples drop most of them.)
+- Replicate weights or Taylor series, and which variables do I use?
+- How do I combine two cycles? (NCI gives merge code that makes new weights.)
+- Who was asked (the codebook's "Criteria to receive Question")?
+
+How HINTS differs, for the site:
+
+| | NSFG | GSS | CPS ASEC | HINTS |
+|---|---|---|---|---|
+| A release | a survey cycle | a revision of one cumulative file | one ASEC year | one HINTS cycle: HINTS 5 Cycle 4 (2020), HINTS 6 (2022), HINTS 7 (2024) |
+| Files per release | three | one | three | one, one row per respondent |
+| Variables | selected | all | selected | all of NCI's public file: 433, 477, 470 |
+| Missing values | numeric codes | Stata extended missing | not in universe | negative codes: -1 inapplicable, -2 answered in error, -4 unreadable, -5 multiple responses, -6 filter missing, -7 web partial (never seen), -9 not ascertained |
+| Who was asked | | | universe | the codebook's "Criteria to receive Question" and its description |
+| Design | | weights, strata, PSUs | weights, implied decimals | PERSON_FINWT0, 50 jackknife replicates (PERSON_FINWT1-50), VAR_STRATUM and VAR_CLUSTER for Taylor series |
+| Combining releases | | | | NCI's merge code makes a new final weight and 100 replicates for two cycles |
+| Changes between releases | | NORC's notes | the dictionary | none listed by NCI; same-name links compare the codebooks |
+
+Facts checked in the converted files (2026-11-29): rows 3,865 (HINTS 5 Cycle 4), 6,252 (HINTS 6), 7,278 (HINTS 7);
+PERSON_FINWT0 sums to 253.8, 258.4 and 262.3 million; VAR_STRATUM has 2 values in 2020 (1, 2), 4 in 2022 (1 to 4) and
+4 in 2024 stored as text (7_HR, 7_HU, 7_LR, 7_LU); VAR_CLUSTER runs from 1 to 50; 50 replicate weights in each.
+
+From NCI's overviews (in each cycle's zip; read 2026-11-29): PERSON_FINWT0 for population estimates,
+PERSON_FINWT1–50 for jackknife standard errors, VAR_STRATUM and VAR_CLUSTER for Taylor series; HINTS 5 Cycle 4 was a
+single-mode mail survey, HINTS 6 and 7 used paper and web; data collected every two years from HINTS 6; the merge
+code "will match up variables that have the same name and format" and makes Merged_NWGT0 and 100 replicates. The
+overviews give no citation; NCI's reuse policy asks to credit NCI as the source.
+
+Words for this reader: *cycle* (NCI's word) and *year fielded*, *who was asked* (from the codebook's criteria),
+NCI's code labels as written, *replicate weights*, *Taylor series*.
+
+---
+
+# Home page
+
+**Brief.** Reader: as above. Problem: "Is this worth using instead of NCI's files, its codebooks and my own code?"
+After reading, they can say what pdt-hints covers (every variable of three cycles), what it does (missing codes
+typed, who was asked, how items changed between cycles, a checked conversion), and what stays theirs (weights,
+merging). Order: the work → what it does → what stays with you → what HINTS is → start here → cycles → changes →
+source and terms. Leave out: the experiments embedded in HINTS 6 and 7 (one sentence at most).
+
+# Release page (HINTS 7)
+
+**Brief.** Facts: cycle, year fielded, rows, weight and design (replicates and Taylor series; strata as text in this
+file), changes from HINTS 6, the long-list treatment (more than 300 variables). Leave out: a table of all 470.
+
+# Variable pages
+
+- An answer with a universe (CancerLotOfEffort: "Criteria to receive Question: SeekCancerInfo=1"; -1, -2, -6, -9).
+- An answer without a filter (SeekCancerInfo).
+- The weight (PERSON_FINWT0), the ID (HHID), a derived variable (AgeGrpA, IncomeRanges_IMP).
+
+# Changes pages
+
+NCI lists no item changes between cycles. Same-name links compare the codebooks; a link that lists differences
+says NCI kept the name and what changed, not that the items can be combined.
+
+# About and Using
+
+Generic. HINTS inputs: terms `summary` already quotes NCI's provisions as recommendations; the `notice` states them
+as requirements ("Users must not ..."), which NCI doesn't (asked of main); no `basis` yet (NCI's reuse policy,
+"free of copyright and may be reused", covers text in NCI products; the files were prepared by Westat; asked of
+main).
+
+## Review log
+
+**Inputs fixed before the review (pdt-hints c9ac1c0, 2026-11-29):** short names, description, citation pattern
+(NCI gives none; its reuse policy asks for credit), design notes from NCI's overviews with facts checked in the
+data. Links: STANDARD §5.2 now allows a shared-name link for a changed item if it lists every difference; the rule
+(`hints_same_name` 0.2) links 296 more pairs that way, never as same_item, quoting both versions; an
+item-number-only label difference no longer counts as `labels_changed`; identifiers aren't linked. The missing-code
+rule's note uses words, not type names.
