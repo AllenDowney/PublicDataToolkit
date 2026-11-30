@@ -351,3 +351,7 @@ Several Claude threads work at once. The coordinator is the thread named **"main
 ### Task 83 — Harmonize differences between releases
 
 `DOING (main)`. Keep the publisher's records as published and add consistency beside them, in four tiers: standard names and representation by rule; one name per chain of linked variables; derived variables, with a recipe and author, for recodes; real changes documented only. Starts with pdt-nsfg's 20 names that differ only by case. Doing tiers 1–2 for the NSFG as v0.2.10 (Allen, 2026-11-30). Design, with his decisions: [`planning/harmonization.md`](planning/harmonization.md). Details: [`planning/tasks/task-83.md`](planning/tasks/task-83.md).
+
+### Task 84 — pdt-nsfg: what MarriageNSFG needs from it
+
+`TODO`. MarriageNSFG now reads the NSFG through pdt-nsfg (its Task 22). It needs a pdt-nsfg data release to download, so a clone of it doesn't also need pdt-nsfg built from NCHS's files; and ten codes whose labels say missing but that pdt-nsfg types valid, one of which (1982 AGEBABY1 9999) MarriageNSFG has to null by hand. The harmonized case ID it also asked for is Task 83. Details: [`planning/tasks/task-84.md`](planning/tasks/task-84.md).
