@@ -43,6 +43,13 @@ A design goal: someone who uses a dataset repo like pdt-nsfg should be able to p
 
 - 2026-11-30 (Allen): v0.2.10 tagged and pushed with pdt-nsfg; the live CASEID page serves library 0.2.10. The other 17 sites stay on v0.2.9 until their next regeneration.
 
+- 2026-11-30: step 2, the contract, written: [`../load_contract.md`](../load_contract.md). It covers the call, what `load` does in order, the errors it raises, and the structured report. Worked on paper against the NSFG, GSS and CPS ASEC, it holds for all three without dataset-specific options. It found five gaps in what the dataset repos declare:
+  - NSFG: no design declared for 1982–2015-2017;
+  - GSS: no key;
+  - CPS ASEC: no caution that households recur in consecutive years;
+  - CES: its cumulative and yearly files are all `current`, so `releases="current"` overlaps;
+  - NSFG: the interview date is four lineages.
+
 ## Decisions
 
 - 2026-11-30 (Allen): `load` first, then discovery; before v0.3; GitHub issues as the channel; pdt-nsfg's data release once `load` reads it.
