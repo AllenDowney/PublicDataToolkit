@@ -52,6 +52,7 @@ A design goal: someone who uses a dataset repo like pdt-nsfg should be able to p
 
 ## Decisions
 
+- 2026-11-30 (Allen), the contract's three choices: `design_weight`/`design_strata`/`design_psu`; every current release by default, stopping on overlap; `design=True` stops where a release declares no design.
 - 2026-11-30 (Allen): `load` first, then discovery; before v0.3; GitHub issues as the channel; pdt-nsfg's data release once `load` reads it.
 
 ## Findings

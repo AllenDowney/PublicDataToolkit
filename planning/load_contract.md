@@ -147,8 +147,8 @@ pytest, on small fixture repos built in the test, as `test_extract.py` does:
 
 Each error above gets a test, and so does each report field. One test runs on pdt-nsfg's real records, without data, and checks the column resolution for MarriageNSFG's variables.
 
-## Open choices
+## Decisions (Allen, 2026-11-30)
 
-1. `design_weight`, `design_strata` and `design_psu` as fixed column names. The publisher's names differ by release, so a stacked column needs a name of its own. The prefix marks them as assembled by `load`, not published.
-2. `releases="current"` as the default, stopping on overlap, rather than requiring `releases=` every time.
-3. `design=True` stops on a release with no declared design, rather than filling nulls. A null weight would silently drop rows from a weighted estimate.
+1. The stacked design columns are `design_weight`, `design_strata` and `design_psu`.
+2. `releases="current"` is the default, and `load` stops if the current releases' waves overlap.
+3. `design=True` stops on a release with no declared design rather than filling nulls.
