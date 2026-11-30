@@ -100,4 +100,37 @@ household estimates; its replicates not included).
 
 # Findings and decisions
 
-(Filled in as the work goes.)
+## Before the review (2026-11-29)
+
+Applied to the inputs (20c3ddef):
+- plain universes;
+- counts from the data, where there were none;
+- the TBIRTH_YEAR bottom code;
+- the link rule renamed from hps_same_name_same_dictionary to hps_same_name;
+- table labels without zip names;
+- the terms summary and basis split.
+
+## Review 1 (Sonnet, 2026-11-29; 12 pages)
+
+Applied, after checking each against the dictionaries, Census's user notes and the data:
+
+| # | Finding | Checked | Change |
+|---|---|---|---|
+| 2 | RRACE "not a recode" | the dictionary's question number is "Recode of D3" (or "Recode of 4"), for RRACE and RHISPANIC in all 72 releases | variable_type recode, from that column |
+| 5 | "." added and -88 dropped in week 55, even on TBIRTH_YEAR | week 55 is Census's SAS file: "." is SAS's missing value (8,524 in ANXIOUS, where other weeks have -88); 0 in TBIRTH_YEAR and RRACE | "." listed only where it occurs. The week-55 counts were wrong (ANXIOUS 72,262, counting "." as an answer): fixed, 63,738 |
+| 6 | Bottom code checked in 3 releases only | | Checked in each release's data (the earliest year at least twice the next), with that release's counts in the note: all 72 |
+| 7 | Cycles 1-3: universe ≤2006 but range ≤2005 | Phase 4.0 dictionaries: Range 1935:2005, but their own note says "Topcoded 1936-2006"; the data run 1936-2006 | Two verified corrections (min and max), cycles 1-3, not filed with Census |
+| 10 | Replicate-weight file's SCRAM "not connected" | no links were built for repwgt | Links for its key (SCRAM, WEEK, CYCLE) |
+| 12, 13 | "Census says so" next to the rule's note; "notes beyond Census's documentation in 14 variables" | every link carried the rule's explanation as a note | The rule's explanation moved to the link's origin; links carry no note |
+| 18 | Timeline | Phase 2 notes: two-week collection from week 13 "but ... call these collection periods Weeks"; Phase 3.10: two weeks on, two off from Phase 3.3 | Description rewritten |
+
+Sent to main (generator): 1 ("must carry this notice": the notice question already sent); 8 and 19 (stacking and merge examples: no release column, weights pooled, replicate columns not extracted, `validate` overstated); 11 ("the rest of the 47,841 rows", as nhanes item 5); 16 (file counts); 20, 22, 25 (wording); 23 (HWEIGHT for household-level estimates: the per-variable weight question); 24 (Census's typo "All person's" counted as a universe change).
+
+Declined:
+- 3, RRACE in weeks 58-60: Census's notes for 58 and 61 are quoted on the links ("Census says so"); the notes I read don't say how RRACE was derived from the combined question.
+- 4, "Selected Choice" fragments shown as wording changes: Census's dictionary text did change; the rule reports differences in Census's text, not judgments about them.
+- 9, SCRAM's "cycles 1-12": Census's own note, quoted; pdt-pulse covers cycles 1-9, and the pages say "latest release in pdt-pulse".
+- 14, INCOME's year: the question text on each page names the year, and Census's week 46 note is quoted.
+- 15, -88 and -99: the page says the kinds come from a rule reading the labels.
+- 17, sample sizes vary: a fact of the data; no Census statement found that explains it.
+- 21, the legal reading: terms, with main.
