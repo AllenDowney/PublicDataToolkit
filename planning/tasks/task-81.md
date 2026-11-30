@@ -21,6 +21,13 @@ Files: `planning/site_rollout.md`, this file, `planning/site_drafts/<dataset>.md
 
 ## Decisions
 
+- 2026-11-29 (Allen), terms:
+  - pdt-anes-cdf: ANES's FAQ is enough; the records are a dataset created from public-release data, so the link-back condition covers them, with no "not settled" caveat.
+  - Files a federal agency publishes under its name but a contractor or states produce (NLSY97/CHRR, NSDUH/RTI, HINTS/Westat, BRFSS/states, FARS/states): the agency's publication, with the contractor's or states' role stated in the basis as a caveat, dated.
+  - Notices: only where the publisher requires one, in its words, with "must"; where it only asks for credit, the page says so and shows the credit line; otherwise no notice (as for the CPS ASEC).
+  - pdt-chicago-crimes: purple's basis, naming CPD only as the publisher, with the reading of the "unauthorized use" clause noted.
+  - Drafted bases approved as dated judgments: NHANES, MEPS, Pulse, CES (CC0), ATUS (BLS's copyright page, quoted 2026-11-20), NHIS (the NSFG reading of CDC's policy).
+
 - 2026-11-29 (Allen): internal review only, outside review on request; calibrate on pdt-cps-asec first; red and blue pause Tasks 78 and 79 and join; each site pushed on its own with Allen's OK. The assignment is in the plan.
 
 ## Findings
