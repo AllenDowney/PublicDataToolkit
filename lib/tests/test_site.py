@@ -274,7 +274,7 @@ def test_code_of_links_column_and_code(tmp_path):
     assert 'href="../variables/TRCODEP.html#code-010101"' in column
     codes = read(root, "variables/TRCODEP.html")
     assert 'id="code-010101"' in codes
-    assert 'Column: <a href="../variables/t010101.html">t010101</a>' in codes
+    assert '(column: <a href="../variables/t010101.html">t010101</a>)' in codes
 
 
 def test_universe_by_wave_is_a_table(tmp_path):
