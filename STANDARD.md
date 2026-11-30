@@ -49,6 +49,8 @@ pdt-<dataset-id>/
     annotations/<name>.jsonl             topics, aliases, summaries   schema/annotation.schema.json
   references/                publisher documentation that the terms let us commit
   AGENT_NOTES.md             optional, hand-written: what an agent must know that the records can't say; copied into agent/SKILL.md
+  USING.md                   generated (§7): how a client gets the data (`load`), finds variables and reports problems
+  .github/ISSUE_TEMPLATE/    generated (§7): forms for reporting a problem or asking for something
   docs/                      generated site (§7); served by GitHub Pages
   agent/                     generated (§7)
   export/data-dict/<release>.yaml        generated (§7)
@@ -68,7 +70,7 @@ The names `data/raw`, `data/interim`, `data/processed`, `references/` and `docs/
 | `derived/` | the shared library's rules | no |
 | `lineages.jsonl` | `pdt views` (the shared library), first by rule, then kept | only to rename a variable (the old name moves to `aliases`) |
 | `annotations/` | people, rules or models | yes, with origin recorded |
-| `docs/`, `agent/`, `export/` | the shared library | no |
+| `docs/`, `agent/`, `export/`, `USING.md`, `.github/ISSUE_TEMPLATE/` | the shared library | no |
 
 **Large views.** `agent/` and `export/` are committed, because agents and data-dict read them from a clone. `docs/` may be left out of git (listed in `.gitignore`) and built and published to GitHub Pages instead; a repo should do that once `docs/` passes about 25 MB, as the full GSS's 123 MB does. C8 then checks `docs/` only where it exists.
 

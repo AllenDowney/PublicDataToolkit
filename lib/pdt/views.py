@@ -534,6 +534,11 @@ def build(root, out=None, release_shards=RELEASE_SHARDS):
     (out / "index.md").write_text(index_text)
     signatures = sorted({d["value"] for d in index.derived if d["property"] == "scale_signature"})
     (out / "SKILL.md").write_text(render_skill(repo, header, tokens(index_text), signatures))
+    if Path(out).resolve() == (Path(root) / "agent").resolve():
+        # The client's contract, at the repo's root (Task 85 step 6): USING.md and the issue forms.
+        from .using import render_using, write_issue_forms
+        (Path(root) / "USING.md").write_text(render_using(repo, header))
+        manifest["using"] = ["USING.md"] + [f".github/ISSUE_TEMPLATE/{n}" for n in write_issue_forms(root, header)]
     (out / "manifest.json").write_text(json.dumps(manifest, indent=1, ensure_ascii=False) + "\n")
     return manifest
 
@@ -703,6 +708,7 @@ def render_index(repo, index, shards, header, waves, release_shards=None):
         out.append("Dimensions: " + "; ".join(
             f"`{k}` is the {v.get('label', k)}" for k, v in dims.items()) + ".\n")
 
+    out += render_lineage_overview(repo)
     out.append("## Releases\n")
     out.append("| Release | Table | Variables | Label |\n|---|---|---|---|")
     for r in ds.get("releases", []):
@@ -785,11 +791,11 @@ def render_index(repo, index, shards, header, waves, release_shards=None):
     return "\n".join(out)
 
 
-SKILL = """{generated}# Using the {title} metadata
+SKILL = """{generated}# Using {title}: data and metadata
 
 These files describe the variables of {title} (`{id}`). Use them to find variables, read their
 question text, codes and missing codes, and see which waves and forms asked them.
-
+{using}
 ## Steps
 
 1. If you can run `pdt search` (below), search first: a subject, a scale signature or an
@@ -845,17 +851,14 @@ page of a `complete` result is still `complete`, provided you read every page.
 Scale signatures name a response format by rule{signatures_note}. Searching by one gives a
 `complete_by_rule` list, and combining it with `available` or `waves` keeps that label:
 
-    pdt search PATH --filter '{{"derived": {{"scale_signature": "yes_no"}}, "available": {{"wave": 2024}}}}'
-
+{sig_example}
 Finding the same variables by text search or by reading gives the same list but is
 `approximate`.
 
-For a question about when or to whom a variable was asked ("every item on form A in 1988",
-"thermometers asked in 1978"), use `available`, not your own reading of the shards:
+For a question about when or to whom a variable was asked ("every item asked in {wave_eg}"),
+use `available`, not your own reading of the shards:
 
-    pdt search PATH --filter '{{"available": {{"wave": 1988, "form": "A"}}}}'
-    pdt search PATH --filter '{{"derived": {{"scale_signature": "thermometer"}}, "available": {{"wave": 1978}}}}'
-
+{avail_examples}
 `available` matches a variable with an availability entry for that wave on that form, or with
 no form (everyone in that wave was asked); leave out `form` for "asked at all in that wave".
 `sample`, `mode`, `phase` and `geography` work the same way, when the dataset's
@@ -872,6 +875,81 @@ the selection; if you can't run `pdt search`, say so and label it `approximate`.
 - Never treat an `approximate` source as complete: `topic` shards are annotations.
 - These files are generated; don't edit them.
 """
+
+
+def skill_examples(repo, signatures):
+    """SKILL.md's "Using the data" section and search examples, from this dataset's own variables,
+    waves and forms (not another dataset's)."""
+    import json as _json
+    from .using import examples, load_example, repo_spec, data_tag
+    ex = examples(repo)
+    spec, _ = repo_spec(repo.root, repo.dataset)
+    tag = data_tag(repo.root)
+    ships = (repo.dataset.get("terms") or {}).get("data") == "ship"
+    call = load_example(spec, ex, tag if ships else None, local=not (ships and tag))
+    using = (
+        "\n## Using the data\n\n"
+        "Start with `USING.md` at the repository's root: how to install the library, get data, and report a "
+        "problem. In short:\n\n"
+        "| You want to | Use |\n|---|---|\n"
+        "| Get data for variables you know, across releases | `load` (below) |\n"
+        "| Find variables, or read their questions, codes and history | these files, as the steps below say |\n"
+        "| See the publisher's values exactly, one file at a time | `scripts/extract.py`, or "
+        "`pdt.extract.extract(..., original=True)` |\n\n"
+        "    from pdt import load\n    " + call.replace("\n", "\n    ") + "\n\n"
+        "Variables have one name across releases (`metadata/lineages.jsonl`; `index.md` lists them first). "
+        "`load` stacks the releases, types missing values, and returns a report saying where each column "
+        "came from; read its cautions before combining releases. Don't write your own loop over releases "
+        "or your own name map: `load` does that, from the records.\n")
+    waves = ex["waves"] or [ex["latest"]]
+    wave = waves[-1]
+    wave_js = _json.dumps(wave)
+    sig_example = ""
+    if signatures:
+        sig_example = (f"    pdt search PATH --filter '{{\"derived\": {{\"scale_signature\": \"{signatures[0]}\"}}, "
+                       f"\"available\": {{\"wave\": {wave_js}}}}}'\n")
+    forms = ((repo.dataset.get("dimensions") or {}).get("form") or {}).get("codes") or {}
+    lines = [f"    pdt search PATH --filter '{{\"available\": {{\"wave\": {wave_js}}}}}'"]
+    if forms:
+        form = next(iter(forms.values()))
+        lines.append(f"    pdt search PATH --filter '{{\"available\": {{\"wave\": {wave_js}, \"form\": "
+                     f"{_json.dumps(form)}}}}}'")
+    return using, sig_example, str(wave), "\n".join(lines) + "\n"
+
+
+def render_lineage_overview(repo, limit=300):
+    """index.md's first sections: where to get data, and the variables across releases by their one name."""
+    from . import lineages as lineages_mod
+    entries = lineages_mod.read(repo.root) or lineages_mod.update(repo)[0]
+    active = [e for e in entries if e.get("status", "active") == "active"]
+    order = release_order(repo.dataset)
+    records = {(r, t, rec["name"]): rec for r, ts in repo.tables.items() for t, recs in ts.items() for rec in recs}
+    out = ["## Getting the data\n",
+           "`USING.md`, at the repository's root, says how: `from pdt import load`, then `load(...)` with the "
+           "names below gives every release stacked, one column per variable, with a report.\n",
+           "## Variables across releases\n"]
+    if len(active) > limit:
+        out.append(f"{len(active):,} variables; one line each in `variables.txt` (below), and each one's members "
+                   "in `metadata/lineages.jsonl`.\n")
+        return out
+    out.append("Each variable's one name, the name `load` and the site use, whatever each release called it, "
+               "and the releases it's in (records in `metadata/lineages.jsonl`).\n")
+    from .chains import span
+    tables = list(dict.fromkeys(e.get("table") for e in active))
+    for tab in tables:
+        rows = [e for e in active if e.get("table") == tab]
+        if tab:
+            out.append(f"### {tab}\n")
+        out.append("| Name | Releases | Names in releases | Label |\n|---|---|---|---|")
+        for e in rows:
+            rels = [m["release"] for m in e["members"]]
+            last = e["members"][-1]
+            rec = records.get((last["release"], last.get("table"), last["name"]), {})
+            others = list(dict.fromkeys(m["name"] for m in e["members"] if m["name"] != e["name"]))
+            out.append(f"| `{e['name']}` | {span(rels, order)} | {', '.join(others) or '-'} | "
+                       f"{(rec.get('label') or '').replace('|', '/')} |")
+        out.append("")
+    return out
 
 
 # index.md is "large" above this many tokens: SKILL.md then says to search before reading it.
@@ -896,7 +974,9 @@ def render_skill(repo, header, index_tokens=None, signatures=()):
     current = default_releases(ds)
     releases_note = f" ({', '.join(f'`{r}`' for r in current)})" if current else ""
     signatures_note = (f"; this dataset has {', '.join(f'`{v}`' for v in signatures)}" if signatures else "")
+    using, sig_example, wave_eg, avail_examples = skill_examples(repo, signatures)
     text = SKILL.format(generated=GENERATED.format(**header), title=ds.get("title", ds.get("id")),
+                        using=using, sig_example=sig_example, wave_eg=wave_eg, avail_examples=avail_examples,
                         id=ds.get("id"), names_note=names_note, index_note=index_note,
                         releases_note=releases_note, signatures_note=signatures_note)
     notes = Path(repo.root) / AGENT_NOTES

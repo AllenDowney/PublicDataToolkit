@@ -1,0 +1,289 @@
+"""USING.md and the issue forms: the contract a client reads (Task 85, step 6; planning/client_access.md §5).
+
+A client agent should need nothing outside the dataset repo to use it: not the toolkit's planning
+notes, not the library's source. `pdt views` writes, at the repo's root:
+
+- USING.md: how to get data (`load`), find variables (search, the agent files) and see the
+  publisher's data (`extract`); what the repo does for a client and what it leaves to them; how to
+  report a problem. Its examples are this dataset's own variables.
+- .github/ISSUE_TEMPLATE/: forms for reporting a problem or asking for something, structured
+  enough to reproduce a problem without another round of questions.
+
+`examples(repo)` picks the variables both USING.md and agent/SKILL.md show.
+"""
+
+import re
+import subprocess
+from pathlib import Path
+
+from . import __version__, lineages
+from .design import effective_design, weight_names
+from .views import release_order
+
+TOOLKIT = "https://github.com/AllenDowney/PublicDataToolkit"
+INSTALL = f'pip install "publicdatatoolkit[data] @ git+{TOOLKIT}@v{{version}}"'
+
+
+def repo_spec(root, dataset):
+    """("owner/name", url) from the git remote, or a placeholder."""
+    from .daaf import git_remote
+    url = git_remote(root)
+    m = re.match(r"https://github\.com/([^/]+/[^/]+?)/?$", url or "")
+    if m:
+        return m.group(1), url
+    return f"OWNER/pdt-{dataset.get('id')}", None
+
+
+def data_tag(root):
+    """The newest data-YYYY-MM-DD tag in the repo, or None."""
+    try:
+        done = subprocess.run(["git", "-C", str(root), "tag", "-l", "data-*"], capture_output=True, text=True,
+                              timeout=10)
+    except (OSError, subprocess.TimeoutExpired):
+        return None
+    tags = sorted(t for t in done.stdout.split() if re.match(r"^data-\d{4}-\d{2}-\d{2}", t))
+    return tags[-1] if tags else None
+
+
+def examples(repo):
+    """What the examples use: table, key, two variables (one with missing codes), the weights, the
+    wave column and the latest waves, and whether the current releases stack (no overlap)."""
+    ds = repo.dataset
+    order = release_order(ds)
+    status = {r["id"]: r.get("status") for r in ds.get("releases", [])}
+    current = [r for r in order if status.get(r) == "current"] or order          # oldest first
+    latest = current[-1] if current else None
+    tables = [t for t in repo.tables.get(latest, {})] if latest else []
+    # the table in the most current releases (NSFG: female), else the first
+    # ties go to the table with the most variables (CPS ASEC: person, not household)
+    table = max(tables, key=lambda t: (sum(t in repo.tables.get(r, {}) for r in current),
+                                       len(repo.tables[latest][t]))) if tables else None
+    entries = lineages.read(repo.root) or lineages.update(repo)[0]
+    rel_def = next((r for r in ds.get("releases", []) if r["id"] == latest), {})
+    tdef = next((t for t in rel_def.get("tables") or [] if t["id"] == table), rel_def) if table else rel_def
+    key = list(tdef.get("key") or [])
+    design = effective_design(ds, latest, table) or {}
+    weights = weight_names(design)
+    skip = set(key) | set(weights) | {design.get("strata"), design.get("psu")}
+    records = {(r, t, rec["name"]): rec for r, ts in repo.tables.items() for t, recs in ts.items() for rec in recs}
+
+    def score(e):
+        members = [m for m in e["members"] if m["release"] in current]
+        last = records.get((e["members"][-1]["release"], e["members"][-1].get("table"), e["members"][-1]["name"]), {})
+        missing = any(v.get("kind") == "missing" for v in last.get("values") or [])
+        labeled = sum(v.get("kind") == "valid" for v in last.get("values") or [])
+        return (len(members), missing, 0 < labeled <= 12, -len(e["name"]))
+    mine = [e for e in entries if e.get("status", "active") == "active" and e.get("table") == table
+            and e["name"] not in skip and "@" not in e["name"]
+            and any(m["release"] == latest for m in e["members"])]
+    mine.sort(key=score, reverse=True)
+    variables = [e["name"] for e in mine[:2]]
+    wave = (ds.get("dimensions") or {}).get("wave") or {}
+    wave_col = wave.get("column")
+    waves = []
+    if wave_col and latest:
+        seen = {a.get("wave") for rec in repo.tables[latest].get(table, []) for a in rec.get("availability") or []}
+        waves = sorted(w for w in seen if w is not None)[-2:]
+    stack = not wave_col or len(current) == 1
+    return {"table": table, "key": key, "variables": variables, "weights": weights, "wave_col": wave_col,
+            "waves": waves, "current": current, "latest": latest, "stack": stack, "wave_label": wave.get("label")}
+
+
+def load_example(spec, ex, tag=None, local=False):
+    args = [repr(spec) if not local else '"path/to/' + spec.split("/")[-1] + '"', repr(ex["variables"])]
+    if ex["table"]:
+        args.append(f"table={ex['table']!r}")
+    if not ex["stack"]:
+        args.append(f"releases={ex['latest']!r}")
+    if ex["wave_col"] and ex["waves"]:
+        args.append(f"waves={ex['waves']!r}")
+    if len(ex["weights"]) == 1:
+        args.append("design=True")
+    elif ex["weights"]:
+        args.append(f"design=True, weight={ex['weights'][0]!r}")
+    if tag and not local:
+        args.append(f"version={tag!r}")
+    call = "result = load(" + ", ".join(args) + ")"
+    if len(call) > 100:
+        call = "result = load(\n    " + ",\n    ".join(args) + ",\n)"
+    return call.replace("'", '"')
+
+
+def render_using(repo, header):
+    from .views import GENERATED
+    ds = repo.dataset
+    root = Path(repo.root)
+    title = ds.get("title", ds.get("id"))
+    pub = (ds.get("publisher") or {}).get("short_name") or (ds.get("publisher") or {}).get("name") or "the publisher"
+    spec, url = repo_spec(root, ds)
+    ex = examples(repo)
+    tag = data_tag(root)
+    ships = (ds.get("terms") or {}).get("data") == "ship"
+    terms = ds.get("terms") or {}
+    name = f"pdt-{ds.get('id')}"
+    out = [GENERATED.format(**header), f"# Using {name}\n"]
+    out.append(f"{name} documents a public dataset, {title}, and gives you its data in one form across "
+               "releases. Everything you need to use it is in this file and the files it names.\n")
+
+    out.append("## Get the data\n")
+    out.append("Install the shared library, then load variables by name:\n")
+    out.append("```\n" + INSTALL.format(version=__version__) + "\n```\n")
+    if ships and tag:
+        out.append("```python\nfrom pdt import load\n" + load_example(spec, ex, tag) +
+                   "\nresult.data      # a pandas DataFrame\nprint(result.report)\n```\n")
+        out.append(f"`load` downloads the files it needs from this repository's data release `{tag}` (a GitHub "
+                   "release), checks each against the release's `manifest.json`, and caches it. Keep "
+                   "`version=` in your code so it reads the same data later; without it, `load` reads the "
+                   "latest data release and says so.\n")
+    else:
+        why = ("the publisher's terms don't allow redistributing the data" if not ships
+               else "there is no data release yet")
+        out.append(f"Here {why}, so build the data from {pub}'s files in a clone of this repository "
+                   "(`make download`, then `make data`), and load from the clone:\n")
+        out.append("```python\nfrom pdt import load\n" + load_example(spec, ex, local=True) +
+                   "\nresult.data      # a pandas DataFrame\nprint(result.report)\n```\n")
+    if ex["stack"] and len(ex["current"]) > 1:
+        out.append(f"With no `releases=`, `load` reads every current release ({', '.join(ex['current'])}) and "
+                   "stacks them: one row per record, one column per variable, and a `release` column.\n")
+    elif not ex["stack"]:
+        out.append(f"The releases here hold overlapping {ex['wave_col']} values (a cumulative file, or revisions "
+                   f"of one), so `load` reads one release at a time; choose {ex['wave_col']} values with "
+                   "`waves=`.\n")
+    key_text = ", ".join(ex["key"])
+    if ex["key"]:
+        out.append(f"Every frame includes the table's key ({key_text})" + (
+            f" and `release`. A key value in one release isn't the same record in another, so a stacked "
+            f"frame's key is (release, {key_text})." if ex["stack"] and len(ex["current"]) > 1 else ".") + "\n")
+    out.append("**The report** (`result.report`; `.to_dict()` for code) says, for every column, which "
+               f"of {pub}'s columns each release supplied, or why there is none (`availability`: `present`, "
+               "`not_in_repo`, `not_connected`), what was done to the values, the corrections used, and the "
+               "cautions to read before combining releases. A null in the data is a missing answer only "
+               "where `availability` says `present`.\n")
+
+    out.append("## Which tool\n")
+    out.append("| You want to | Use |\n|---|---|")
+    out.append("| Get data for variables you know, across releases | `load` (above) |")
+    out.append("| Find variables, or read their questions, codes and history | the site, `agent/index.md` "
+               "(variables across releases first), or `pdt search . --filter '{...}'`; see `agent/SKILL.md` |")
+    out.append(f"| See {pub}'s values exactly, one release and file at a time, or check your own reader against "
+               "them | `python scripts/extract.py --help`, or `pdt.extract.extract(..., original=True)` |")
+    out.append("")
+
+    out.append("## Names\n")
+    naming = ds.get("naming") or {}
+    if naming.get("standard_case"):
+        text = (f"Each variable has one name across releases, written in {naming['standard_case']}case, "
+                f"whatever each release called it. Where {pub} spells a name otherwise, the record keeps "
+                "its spelling in `published_name`, and `load` accepts it too.")
+    else:
+        text = "Each variable has one name across releases, whatever each release called it."
+    out.append(text + " The names are kept in `metadata/lineages.jsonl` and don't change when releases are "
+               "added: a renamed variable keeps its old name as an alias, and a name that turns out to cover "
+               "two variables is retired, and `load` names its successors instead of guessing.\n")
+
+    out.append("## What this repository does for you, and what it leaves to you\n")
+    out.append(f"Done for you, and listed in the report when it applies:\n")
+    out.append(f"- {pub}'s files read exactly; each common-format file is checked against the original.")
+    out.append(f"- Missing-value codes typed (refused, don't know, inapplicable, ...) from {pub}'s "
+               "documentation, by named rules where the documentation doesn't mark them; null by default, "
+               "or replaced as you choose with `missing=`.")
+    out.append("- One name per variable across releases, and one spelling.")
+    out.append("- Numbers stored without their decimal point divided out; padding stripped from text; a "
+               "variable stored as text in one release and as numbers in others read as numbers.")
+    out.append(f"- Corrections to {pub}'s documentation, each with its evidence and confidence.")
+    if ex["weights"]:
+        out.append("- Each release's declared weight, strata and PSU, with `design=True` (columns "
+                   "`design_weight`, `design_strata`, `design_psu`).")
+    out.append("\nLeft to you:\n")
+    out.append("- Recodes and category changes across releases: the report's cautions say what changed, "
+               "and you decide whether and how to combine.")
+    out.append("- Pooled survey designs: the design columns are each release's own, and strata and PSU codes "
+               "can repeat across releases; follow the publisher's guidance for pooling.")
+    out.append("- Anything an analysis decides: which respondents, which weight, how to treat partial dates.\n")
+
+    out.append("## Terms and citation\n")
+    if terms.get("notice"):
+        out.append(" ".join(terms["notice"].split()) + "\n")
+    elif terms.get("url"):
+        out.append(f"Terms: {terms['url']}\n")
+    out.append("The site's About page gives the citation.\n")
+
+    out.append("## Report a problem or ask for something\n")
+    issues = f"{url}/issues/new/choose" if url else "this repository's issue tracker"
+    out.append(f"Open an issue at {issues}. The forms ask for what's needed to reproduce a problem: the data "
+               "release, release, table, variable and code, what the repository says, what you found, and how. "
+               "You don't need to know the fix; report what you see. Agents may file issues with `gh issue create`.\n")
+    return "\n".join(out)
+
+
+ISSUE_FORMS = {
+    "data-problem.yml": """name: A wrong code, value or label
+description: A code typed wrongly (valid vs missing), a wrong label or value, a number with the wrong scale.
+body:
+  - type: input
+    id: version
+    attributes: {label: "Data release or commit", description: "e.g. data-2026-11-30, or the commit you used"}
+    validations: {required: true}
+  - type: input
+    id: where
+    attributes: {label: "Release, table and variable", description: "e.g. 1982 / female / AGEBABY1"}
+    validations: {required: true}
+  - type: input
+    id: code
+    attributes: {label: "Code or value, if it's about one", description: "e.g. 9999"}
+  - type: textarea
+    id: current
+    attributes: {label: "What the repository says", description: "the classification, label or value, and where you saw it (record, site page, load report)"}
+    validations: {required: true}
+  - type: textarea
+    id: found
+    attributes: {label: "What you found, and how", description: "the publisher's documentation (page or file), a count in the data, code you ran"}
+    validations: {required: true}
+  - type: textarea
+    id: proposed
+    attributes: {label: "What it should be, if you know", description: "optional: report what you see even if you don't know the fix"}
+  - type: textarea
+    id: effect
+    attributes: {label: "What it does to your work", description: "optional"}
+""",
+    "link-problem.yml": """name: A wrong or missing connection between releases
+description: Two variables that should be one across releases, or one that should be two; a change between releases not listed.
+body:
+  - type: input
+    id: version
+    attributes: {label: "Data release or commit"}
+    validations: {required: true}
+  - type: textarea
+    id: variables
+    attributes: {label: "The variables", description: "release, table and name of each, e.g. 1988 QDICMO and 2002 CMINTVW"}
+    validations: {required: true}
+  - type: textarea
+    id: found
+    attributes: {label: "What's wrong, and the evidence", description: "the publisher's documentation, the data, or code you ran"}
+    validations: {required: true}
+  - type: textarea
+    id: proposed
+    attributes: {label: "What it should be, if you know"}
+""",
+    "request.yml": """name: Something to add
+description: A variable, table or release to include; a recode or derived variable worth sharing with other users.
+body:
+  - type: textarea
+    id: what
+    attributes: {label: "What to add", description: "variables (release, table, name), a release, or a recode with its recipe"}
+    validations: {required: true}
+  - type: textarea
+    id: why
+    attributes: {label: "Why", description: "what you're doing that needs it"}
+""",
+    "config.yml": "blank_issues_enabled: true\n",
+}
+
+
+def write_issue_forms(root, header):
+    out = Path(root) / ".github" / "ISSUE_TEMPLATE"
+    out.mkdir(parents=True, exist_ok=True)
+    stamp = f"# Generated by pdt {header['pdt_version']}. Do not edit; run `make views`.\n"
+    for name, text in ISSUE_FORMS.items():
+        (out / name).write_text(stamp + text)
+    return sorted(ISSUE_FORMS)
