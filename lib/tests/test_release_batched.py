@@ -178,7 +178,7 @@ def test_package_ships_current_releases_by_default(tmp_path):
     (root / "data" / "raw" / "cb.pdf").write_text("publisher file")
     release.write_release(root, lambda rel, tab, names: (raw_frame(), "cb"), releases=["r1"], log=lambda *a: None)
     out = release.package(root, log=lambda *a: None)                       # r1 only, by default
-    assert sorted(p.name for p in out.iterdir()) == ["SHA256SUMS", "cb.pdf", "toy-r1.parquet"]
+    assert sorted(p.name for p in out.iterdir()) == ["SHA256SUMS", "cb.pdf", "manifest.json", "toy-r1.parquet"]
     with pytest.raises(ValueError, match="toy-r0.parquet is missing"):
         release.package(root, log=lambda *a: None, all_releases=True)
     with pytest.raises(ValueError, match="no release"):

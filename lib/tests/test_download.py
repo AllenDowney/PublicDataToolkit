@@ -240,7 +240,7 @@ def test_package_ship(tmp_path):
     (root / "data" / "raw" / "cb.pdf").write_text("publisher file")
     release.write_release(root, lambda rel, tab, names: (raw_frame(), "cb"), log=lambda *a: None)
     out = release.package(root, log=lambda *a: None)
-    assert sorted(p.name for p in out.iterdir()) == ["SHA256SUMS", "cb.pdf", "toy-r1.parquet"]
+    assert sorted(p.name for p in out.iterdir()) == ["SHA256SUMS", "cb.pdf", "manifest.json", "toy-r1.parquet"]
     assert sha("publisher file") + "  cb.pdf" in (out / "SHA256SUMS").read_text()
 
 
