@@ -459,20 +459,29 @@ metadata, not by the publisher. Corrections to the publisher's documentation are
             body.append(f"<p><b>The current collection is a subset of the {esc(short)}:</b> {n}, "
                         f"{esc(' '.join(ds['scope'].split()))}. More variables can be added.</p>")
 
+        has_weights = any(rec.get("measure") == "weight" for _, _, rec in self.index.entries) or any(
+            self.design_of(r["id"], t.get("id"))["weights"] for r in ds.get("releases", []) for t in (r.get("tables") or [{}]))
+        has_missing = any(v.get("kind") == "missing" for _, _, rec in self.index.entries for v in rec.get("values") or [])
+        choices = (["weights"] if has_weights else []) + ([self.plural("wave")] if self.waves_in_file else []) \
+            + ([self.plural("form")] if "form" in self.dims else []) + ["recodes"] + ([] if self.waves_in_file else ["cases"])
+        chosen = ", ".join(choices[:-1]) + " or " + choices[-1]
         body.append(
-            f"<p><b>Research decisions stay with you.</b> {esc(repo)} keeps {esc(pub_short)}\'s original response "
-            f"codes{' and' if self.waves_in_file else ','} classifies the different kinds of missing data{self.missing_examples()}"
-            + (f". It doesn\'t choose weights, {self.plural('wave')}"
-               + (f", {self.plural('form')}" if "form" in self.dims else "") + " or recodes for you."
+            f"<p><b>Research decisions stay with you.</b> {esc(repo)} keeps {esc(pub_short)}\'s original "
+            + ("response codes" if self.survey else "codes")
+            + (f"{' and' if self.waves_in_file else ','} classifies the different kinds of missing data{self.missing_examples()}"
+               if has_missing else "")
+            + (f". It doesn\'t choose {chosen} for you."
                if self.waves_in_file else
                ", and records what changed between releases. That helps you judge whether variables from "
                "different releases are comparable, but it doesn\'t assume they are, and it doesn\'t harmonize them "
-               "or choose recodes, weights or cases for you." if multi else
-               ". It doesn\'t choose recodes, weights or cases for you.") + "</p>")
+               f"or choose {chosen} for you." if multi else
+               f". It doesn\'t choose {chosen} for you.") + "</p>")
         if ds.get("description"):
             body.append(f"<p>{esc(' '.join(ds['description'].split()))}</p>")
 
-        starts = ['<li><b>Find a variable</b> by name, label or question text:\n<input id="q" type="search" '
+        starts = ['<li><b>Find a variable</b> by name, label'
+                  + (" or question text" if any(rec.get("questions") for _, _, rec in self.index.entries) else "")
+                  + ':\n<input id="q" type="search" '
                   f'placeholder="For example: {esc(self.search_examples())}" autofocus>\n<ul id="hits"></ul>'
                   + (f"Or browse the {self.link(here, 'variables.html', 'list of all variables')}, A to Z."
                      if self.long_lists else "") + "</li>",
@@ -517,8 +526,9 @@ metadata, not by the publisher. Corrections to the publisher's documentation are
         if multi:
             changed = self.changed_pairs()
             body.append('<h2 id="changes">Changes between releases</h2><p>Each page compares two releases: what '
-                        "changed in the variables in both (response codes, who was asked, question wording, names and "
-                        "labels), and which variables are in only one of them. The changes most likely to break "
+                        "changed in the variables in both (codes, who is included, "
+                        + ("question wording, " if any(rec.get("questions") for _, _, rec in self.index.entries) else "")
+                        + "names and labels), and which variables are in only one of them. The changes most likely to break "
                         "code, such as renumbered codes, come first.</p><p>"
                         + " · ".join(self.link(here, f"changes/{a}--{b}.html", f"{a} → {b}") for a, b in changed)
                         + "</p>")
@@ -582,8 +592,14 @@ metadata, not by the publisher. Corrections to the publisher's documentation are
         q = [f"\u201c{n}\u201d" for n in names]
         return " (such as " + (q[0] if len(q) == 1 else ", ".join(q[:-1]) + " and " + q[-1]) + ")"
 
+    @property
+    def survey(self):
+        return self.ds.get("kind", "survey") == "survey"
+
     def documents_what(self):
         """'question, response codes' when every record has question text; otherwise say where it's partial."""
+        if not self.survey and not any(rec.get("questions") for _, _, rec in self.index.entries):
+            return "label, codes"
         recs = [rec for _, _, rec in self.index.entries if rec.get("variable_type", "response") == "response"]
         with_q = {r for r, _, rec in self.index.entries if rec.get("questions")}
         if recs and all(rec.get("questions") for rec in recs):
@@ -829,7 +845,7 @@ metadata, not by the publisher. Corrections to the publisher's documentation are
         "dk": "The respondent didn’t know",
         "refused": "The respondent refused",
         "inap": "Inapplicable: the question didn’t apply, or was skipped by design",
-        "no_answer": "No answer was recorded, for an unknown reason",
+        "no_answer": "No value was recorded, for an unknown reason",
         "skipped": "The respondent skipped it",
         "not_asked": "Not asked of this respondent",
         "not_available": "Asked, but not released in this file",
@@ -1014,9 +1030,9 @@ metadata, not by the publisher. Corrections to the publisher's documentation are
             f"<p><code>make data</code> writes one file per release and data file, such as "
             f"<code>{esc(example)}</code>, and checks each one against {esc(pub_short)}’s file, cell by "
             "cell, so nothing is lost or changed in conversion.</p><p>Each variable has a value column and a "
-            f"companion <code>__code</code> column (<code>{esc(self.code_example())}</code>). Answers are in the "
-            f"value column; where an answer is missing, the value column is empty and {esc(pub_short)}’s code is "
-            "in the companion column, so a missing-value code is never read as an answer.</p>")
+            f"companion <code>__code</code> column (<code>{esc(self.code_example())}</code>). Values are in the "
+            f"value column; where a value is missing, the value column is empty and {esc(pub_short)}’s code is "
+            "in the companion column, so a missing-value code is never read as a value.</p>")
 
         # Make an extract
         names = list(dict.fromkeys(n for n in [*ex.get("ids", []), *ex["vars"], *ex.get("weights", []),
@@ -1231,7 +1247,8 @@ metadata, not by the publisher. Corrections to the publisher's documentation are
                                                  for d in AVAIL_DIMS) else "")])
         if any(r.get("notes") for r in recs):
             rows.append(["Notes", f"{esc(pub_short)}’s notes on the variable"])
-        rows.append(["Get the data", "a command to copy, which extracts the variable with the file’s ID and weight"])
+        rows.append(["Get the data", "a command to copy, which extracts the variable with the columns that identify a "
+                     "row, and the file’s weight and design variables where it has them"])
         if self.index.corrected:
             rows.append(["Corrections", f"errors in {esc(pub_short)}’s documentation that {esc(name)} "
                                         "corrects, with the evidence"])
@@ -1270,7 +1287,10 @@ metadata, not by the publisher. Corrections to the publisher's documentation are
             key_example = f"{key}=" + shlex.quote("DK" if key == "dk" else self.PLAIN_MISSING.get(key, key).capitalize())
             body.append(
                 '<h2 id="missing">Missing values</h2><p>Each missing-value code has a kind, so you can treat '
-                "“don’t know” differently from “inapplicable” instead of turning every "
+                + (f"“{esc(self.PLAIN_MISSING.get(used[0], used[0]))}” differently from "
+                   f"“{esc(self.PLAIN_MISSING.get(used[1], used[1]))}”" if len(used) > 1 else
+                   "each kind of missing value your own way")
+                + " instead of turning every "
                 f"missing code into the same blank. Every kind {esc(name)}\'s records use:</p>"
                 + table(["Kind", "Meaning"] + ([f"{pub_short}’s codes"] if show_codes else []),
                         [[f"<code>{esc(t)}</code>",
@@ -1682,7 +1702,7 @@ metadata, not by the publisher. Corrections to the publisher's documentation are
             if coded:
                 items.append("<b>Missing-value codes in their own column.</b> Where a variable has missing-value "
                              f"codes, the codes are in a column beside it (<code>{esc(coded)}__code</code>) and the "
-                             "variable’s column is empty there, so a code is never read as an answer.")
+                             "variable’s column is empty there, so a code is never read as a value.")
             text = (f'<h2 id="converted">{esc(repo)}’s file and {esc(pub_short)}’s</h2><p><code>make data</code> '
                     f"writes <code>{esc(path)}</code> from {esc(pub_short)}’s data file (see "
                     f"{self.link(here, 'using.html#data', f'Using {repo}')}). Compared with "
