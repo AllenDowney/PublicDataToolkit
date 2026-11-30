@@ -2044,6 +2044,10 @@ metadata, not by the publisher. Corrections to the publisher's documentation are
 
         # The facts at a glance
         facts = [("Release", self.link(here, self.release_path(rel, tab), rel + (f" / {tab}" if tab else "")))]
+        if rec.get("published_name"):
+            facts.append(("Name in the file", f"<code>{esc(rec['published_name'])}</code>, as {esc(pub_short)} "
+                          f"spells it; {esc(repo)} writes every name in {esc(self.ds['naming']['standard_case'])}"
+                          f"case, so the records and extracts call it <code>{esc(rec['name'])}</code>"))
         if self.waves_in_file and self.years_text(rec, rel):
             facts.append((esc(self.plural("wave").capitalize()), esc(self.years_text(rec, rel))))
         answers = self.answers_text(rec)
@@ -3023,6 +3027,8 @@ metadata, not by the publisher. Corrections to the publisher's documentation are
             answers = (av[0]["n"] if len(av) == 1 and isinstance(av[0].get("n"), int)
                        else "" if line == m[0] else esc(line))
             name_cell = f"<code>{esc(m[2])}</code>"
+            if self.records[m].get("published_name"):
+                name_cell += f" (file: <code>{esc(self.records[m]['published_name'])}</code>)"
             if self.index.corrected.get(m):
                 name_cell += marker([c.get("confidence") for c in self.index.corrected[m]])
             if i == 0:

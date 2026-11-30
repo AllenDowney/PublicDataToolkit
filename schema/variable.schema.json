@@ -18,6 +18,10 @@
     "name": {
       "$ref": "common.schema.json#/$defs/name"
     },
+    "published_name": {
+      "description": "The publisher's spelling of the name, when the dataset declares a standard case (naming.standard_case) and the publisher's differs from name only in case (STANDARD.md \u00a73, rule 2). The publisher's file is read by this name.",
+      "$ref": "common.schema.json#/$defs/name"
+    },
     "label": {
       "description": "The publisher's short label or description, verbatim.",
       "type": "string"

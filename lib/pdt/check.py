@@ -230,6 +230,32 @@ def check_ref(repo, result, what, name, release=None, table=None):
         result.fail("C2", f"{what}: {name} is in several tables of release {hits[0][0]}; name the table")
 
 
+def check_standard_names(repo, result, where, recs):
+    """C2: with naming.standard_case, every name is in that case and a published_name differs
+    from it only in case (STANDARD.md §3, rule 2); without it, no record has a published_name."""
+    from .names import standard_case, standard_name
+    case = standard_case(repo.dataset)
+    for r in recs:
+        pub = r.get("published_name")
+        if case is None:
+            if pub is not None:
+                result.fail("C2", f"{where} {r['name']}: has a published_name, but dataset.yaml declares "
+                                  "no naming.standard_case")
+            continue
+        if standard_name(r["name"], repo.dataset) != r["name"]:
+            result.fail("C2", f"{where} {r['name']}: not in the standard case ({case}); write it as "
+                              f"{standard_name(r['name'], repo.dataset)} with published_name: {r['name']}")
+        if pub is not None and (pub == r["name"] or standard_name(pub, repo.dataset) != r["name"]):
+            result.fail("C2", f"{where} {r['name']}: published_name {pub!r} must differ from the name "
+                              "in case only")
+    if case is not None:
+        spellings = collections.Counter((r.get("published_name") or r["name"]).casefold() for r in recs)
+        clash = sorted(n for n, k in spellings.items() if k > 1)
+        if clash:
+            result.fail("C2", f"{where}: publisher's names that differ only in case would share a standard "
+                              f"name: {clash}")
+
+
 def check_references(repo, result):
     """C2: unique ids and references that resolve."""
     dataset_id = repo.dataset.get("id")
@@ -244,6 +270,7 @@ def check_references(repo, result):
             reserved = sorted(n for n in seen if n.endswith("__code") or n == "_row")
             if reserved:
                 result.fail("C2", f"names reserved by the common data format in {where}: {reserved}")
+            check_standard_names(repo, result, where, recs)
             for r in recs:
                 if r.get("release") != release or r.get("dataset") != dataset_id:
                     result.fail("C2", f"{r['name']}: dataset or release doesn't match its file")

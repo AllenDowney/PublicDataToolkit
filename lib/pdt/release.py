@@ -453,13 +453,34 @@ def write_release(root, reader, releases=None, log=print, batch_size=BATCH_COLUM
             log(f"  skipped {release}" + (f"/{table}" if table else "") + ": no records")
             continue
         path = write_batched(root, repo, release, table,
-                             lambda cols, release=release, table=table: reader(release, table, cols),
+                             _by_published_name(reader, release, table, repo.tables[release][table]),
                              log=log, batch_size=batch_size)
         if path is None:
             log(f"  skipped {release}" + (f"/{table}" if table else "") + ": the reader can't read its source")
             continue
         written.append(path)
     return written
+
+
+def _by_published_name(reader, release, table, records):
+    """read(names) for write_batched: asks the reader for the publisher's spelling of each name
+    (a record's published_name, STANDARD.md §3, rule 2) and gives the columns back under the records'
+    names, for a frame or an iterator of frames."""
+    from .names import published
+    spelled = {r["name"]: published(r) for r in records if published(r) != r["name"]}
+    if not spelled:
+        return lambda cols: reader(release, table, cols)
+    back = {v: k for k, v in spelled.items()}
+
+    def read(cols):
+        got = reader(release, table, [spelled.get(c, c) for c in cols])
+        if got is None:
+            return None
+        raw, source_id = got
+        if isinstance(raw, pd.DataFrame):
+            return raw.rename(columns=back), source_id
+        return (frame.rename(columns=back) for frame in raw), source_id
+    return read
 
 
 RELEASE = Path("data") / "release"

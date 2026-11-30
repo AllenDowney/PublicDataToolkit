@@ -145,11 +145,18 @@
       "type": "object",
       "properties": {
         "case": {
-          "description": "How the publisher writes variable names. Names are stored as published; lookup in the library is case-insensitive.",
+          "description": "How the publisher writes variable names. Names are stored as published, unless standard_case is declared; lookup in the library is case-insensitive.",
           "enum": [
             "lower",
             "upper",
             "mixed"
+          ]
+        },
+        "standard_case": {
+          "description": "One spelling for every name (STANDARD.md \u00a73, rule 2): records write name in this case and keep the publisher's spelling, where it differs, in published_name.",
+          "enum": [
+            "lower",
+            "upper"
           ]
         },
         "note": {
