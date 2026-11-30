@@ -343,3 +343,7 @@ Several Claude threads work at once. The coordinator is the thread named **"main
 ### Task 81 — Roll out the rewritten sites, in parallel, with internal review
 
 `DOING (main)`. Apply what Task 80 learned to the other 16 published sites: worker threads do one site each from a brief, main owns the generator, and an internal review (a fresh reviewer subagent, then verification of each finding) replaces the outside review. Plan, with Allen's decisions: [`planning/site_rollout.md`](planning/site_rollout.md). Details: [`planning/tasks/task-81.md`](planning/tasks/task-81.md).
+
+### Task 82 — v0.3: declare instead of infer, a site model, snapshot tests
+
+`TODO (main)`. Restructure the site generator so a new kind of dataset needs fields in dataset.yaml, not generator changes: declared release kinds, variable roles and per-variable weights; a site model computed once and tested, separate from the prose; snapshot tests of key pages. Phase 1 reproduces v0.2.9's pages exactly. Design, for Allen's review: [`planning/v03_refactor.md`](planning/v03_refactor.md).
