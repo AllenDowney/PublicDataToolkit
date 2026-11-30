@@ -34,6 +34,13 @@ A design goal: someone who uses a dataset repo like pdt-nsfg should be able to p
   - the reviewer's order of work.
 - Checked for the review: NSFG CASEIDs recur across releases (1,898 of 1988's are in 1982; 5,131 of 2002's are in 1988). Every NSFG source is `redistribution: ship`.
 
+- 2026-11-30: step 1 done, locally (toolkit main f94b9df, version 0.2.10; pdt-nsfg main 863583c; neither pushed nor tagged):
+  - **Standard names (Task 83):** `naming.standard_case`, a record's `published_name`, the publisher's file read by that spelling, `extract --published-names`, and C2 checks.
+  - **Lineage names:** `pdt.lineages` keeps `metadata/lineages.jsonl`. A first rule names lineages as the site names pages, then the names stay fixed. A merge aliases the smaller lineage's name; a split retires a name with its successors, and a retired name is never reused; a hand rename keeps the old name as an alias. `pdt views` refreshes the file; C1 validates it (schema/lineage.schema.json); C2 fails if it's stale. Site pages are named from it. STANDARD §5.5.
+  - **Regression:** all 17 other sites regenerated with the new code: pages identical, lineage files valid (9,509 lines), `pdt check` clean.
+  - **pdt-nsfg:** 147 lineages. The CaseID, agebaby1 and other pages are now CASEID, AGEBABY1 and so on, with NCHS's spelling shown on each page. Its data files were rebuilt with standard names; values unchanged, round trip exact.
+  - **Noticed:** some rule-made names are awkward as public names (BRFSS `ADDEPEV2@2016`, where two lineages end in the same name). These are the existing page names; hand renames with aliases fix them later.
+
 ## Decisions
 
 - 2026-11-30 (Allen): `load` first, then discovery; before v0.3; GitHub issues as the channel; pdt-nsfg's data release once `load` reads it.

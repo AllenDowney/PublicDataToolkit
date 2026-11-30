@@ -95,7 +95,7 @@ Both stay public. `load` is a higher-level view of the same records and files, n
 | Standard | `CASEID` | One spelling in a release (Task 83, tier 1) |
 | Chain | `FMARITAL` | A variable's identity across releases: the public name `load` takes |
 
-Chain names are a public API, so they're data, not computed at each build. `metadata/chains.jsonl` holds one line per chain: its name, its members (release, table, name) and any aliases. A rule generates it the first time, from the links and the latest release's standard name. After that a build keeps every existing chain's name and only adds new chains. (Today the site names each page after the latest release's name, recomputed at every build. That would break client code each time a release changed a name.)
+Chain names are a public API, so they're data, not computed at each build. (In the code and STANDARD §5.5 they're **lineage names**: the library's `Chain` is narrower, a run of releases with the same meaning, while a lineage is the whole history, including the links where the meaning changed. FMARITAL with codes changed in 2002 is one lineage of two chains, and `load` takes the lineage.) `metadata/lineages.jsonl` holds one line per chain: its name, its members (release, table, name) and any aliases. A rule generates it the first time, from the links and the latest release's standard name. After that a build keeps every existing chain's name and only adds new chains. (Today the site names each page after the latest release's name, recomputed at every build. That would break client code each time a release changed a name.)
 
 How chain names change:
 
@@ -221,7 +221,7 @@ Matching hashes shows the behavior was kept, not that it was right.
 
 | Step | What |
 |---|---|
-| 1 | Finish standard names (Task 83, built and tested); define chain identity and `metadata/chains.jsonl` |
+| 1 | Finish standard names (Task 83, built and tested); define chain identity and `metadata/lineages.jsonl`. **Done 2026-11-30** (toolkit 0.2.10, local) |
 | 2 | Specify the `load` contract: ambiguity, availability, record keys, the report, `design=`, `version=`; work through GSS and CPS ASEC calls on paper |
 | 3 | Fix the known missing-code errors (Task 84), with regression tests |
 | 4 | A minimal local `load`, as in section 3, with layer-1 tests |

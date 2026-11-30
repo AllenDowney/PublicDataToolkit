@@ -10,6 +10,8 @@ Releases of a dataset differ in ways from trivial (the NSFG's `CASEID` and `Case
 
 - 2026-11-30: Allen, working on pdt-nsfg, asked that trivial differences such as name case be harmonized, as part of the point of the project, and for a general approach. Main proposed the four tiers; Allen asked for the design and this task. Design written; Allen answered its three questions the same day.
 
+- 2026-11-30: tier 1 done for the NSFG, locally (toolkit 0.2.10, f94b9df; pdt-nsfg 863583c). Tier 2 (one name per lineage) done as Task 85 step 1, `metadata/lineages.jsonl`.
+
 ## Decisions
 
 - 2026-11-30 (Allen): the NSFG's names now, as v0.2.10; the extract writes standard names by default; derived variables take a per-dataset suffix.
