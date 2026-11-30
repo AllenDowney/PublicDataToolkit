@@ -192,3 +192,9 @@ types), #10, #11 (code 9 inside a scale: ANES lists it as Valid), #12, #13, #14.
 
 Stopping rule: the high-priority findings left in pass 2 are all generator issues; the dataset side has none. A
 final pass follows when main tags the generator fixes and the site is regenerated.
+
+**Terms (2026-11-29).** Allen's decision, approved in this session: ANES's FAQ covers the records and the converted
+file as datasets created from public-release data; the basis quotes the FAQ and says how the link-back condition is
+met (README, home page and About page link to ANES's cumulative-file page; each record names its codebook entry).
+reviewed_on 2026-11-29. ANES's "Current Release" list is quoted in the release's `note` (new in v0.2.7).
+Regenerated on v0.2.9; Pages workflow pinned at v0.2.9. READY at 129ce6c; main pushed it.

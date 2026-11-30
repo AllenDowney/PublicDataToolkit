@@ -196,3 +196,7 @@ guides' citation forms differ from Dataverse's (author order, ICPSR style); the 
 such; main to say whether to show the guides' forms instead.
 
 Stopping rule: the high-priority findings left are generator issues. A final pass follows the generator fixes.
+
+**Terms (2026-11-29).** Allen's decisions, approved in this session: no notice (CC0 requires none; the citation
+credits); the basis as a dated judgment (reviewed_on 2026-11-29). Regenerated on v0.2.9; READY at 4b5223a; main
+pushed it. The cumulative file's presentation as built from the yearly files is planned for v0.3.
