@@ -406,9 +406,9 @@ def test_changes_page_follows_links_worst_first(tmp_path):
 
 def test_correction_marker_says_whether_a_source_confirms_it():
     from pdt.site import marker
-    assert ">corrected<" in marker(["verified"])
-    assert ">proposed correction<" in marker(["inferred"])
-    assert ">proposed correction<" in marker(["verified", "inferred"])
+    assert ">confirmed<" in marker(["verified"])
+    assert ">proposed<" in marker(["inferred"])
+    assert ">proposed<" in marker(["verified", "inferred"])
 
 
 def test_group_title_drops_interviewer_instructions():
@@ -468,3 +468,11 @@ def test_value_segments_skip_labels_that_restate_the_number():
                "values": [{"code": 89, "label": "89 or older", "kind": "valid"}]}
     assert Site.value_segments(income) == [] and Site.value_segments(times) == []
     assert Site.value_segments(gss_age) == [["18–88", "the number itself"], ["89", "89 or older"]]
+
+
+def test_minor_wording_only_for_filler_words():
+    from pdt.site import minor_wording
+    assert minor_wording("Sample adults age 18+", "Sample adults 18+")
+    assert minor_wording("All person's born before 2003", "All persons born before 2003")
+    assert not minor_wording("Persons employed", "Persons not employed")
+    assert not minor_wording("Persons aged 15+", "Persons aged 18+")

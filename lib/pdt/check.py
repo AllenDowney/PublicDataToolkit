@@ -502,10 +502,14 @@ def check_design_tables(repo, result):
     """C2 for design.table (STANDARD.md §2.1): the table that holds design variables exists, its
     key has records in both tables, and each weight, stratum and PSU has a record in this table
     or in that one. A design set for the release or the dataset (not the table) applies to every
-    table, so there each name needs a record in some table of the release."""
-    from .design import effective_design, weight_names
+    table, so there each name needs a record in some table of the release. A weight given with
+    `waves` ({name: HWEIGHT, waves: [...]}) is checked only in releases whose records cover one of
+    those waves: a release before HWEIGHT begins needn't have it."""
+    from .design import effective_design
     for r in repo.dataset.get("releases", []):
         tables = [t["id"] for t in r.get("tables") or []] or [None]
+        release_waves = {str(a["wave"]) for recs in repo.tables.get(r["id"], {}).values() for x in recs
+                         for a in x.get("availability", [])}
         for tab in tables:
             design = effective_design(repo.dataset, r["id"], tab)
             if not design:
@@ -527,10 +531,22 @@ def check_design_tables(repo, result):
                         if col not in names:
                             result.fail("C2", f"{where}: design key column {col} has no record in table {t}")
                 have = have | theirs
-            for name in weight_names(design) + [design.get("strata"), design.get("psu")]:
+            for name in design_weights(design, release_waves) + [design.get("strata"), design.get("psu")]:
                 if name and name not in have:
                     result.fail("C2", f"{where}: design names {name}, which has no record in "
                                       + (f"{tab} or {other}" if other else (f"{tab}" if own and tab else "the release")))
+
+
+def design_weights(design, waves):
+    """The design's weights that apply to a release covering `waves` (wave texts): every plain
+    name, and each {name, waves} whose waves overlap them. With no waves known, every weight."""
+    out = []
+    for w in (design or {}).get("weights", []):
+        if isinstance(w, str):
+            out.append(w)
+        elif not waves or {str(x) for x in w.get("waves", [])} & waves:
+            out.append(w["name"])
+    return out
 
 
 def check_design_joins(repo, frames, result):

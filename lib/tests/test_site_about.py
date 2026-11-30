@@ -53,7 +53,7 @@ def test_pages_exist_and_every_page_links_them(root):
 def test_footer_without_notice_gives_the_terms_page(tmp_path):
     root = make_repo(tmp_path)
     build(root)
-    assert 'Terms of use: <a href="https://example.org/terms">' in read(root, "index.html").split("<footer>")[1]
+    assert '’s data: <a href="https://example.org/terms">' in read(root, "index.html").split("<footer>")[1]
 
 
 def test_about(root):
