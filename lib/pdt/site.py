@@ -188,7 +188,7 @@ class Site:
         return self.ds.get("scope_unit") == "files"
 
     def selected(self):
-        return "selected files, each taken whole" if self.whole_files else "selected variables"
+        return "selected files, each taken whole," if self.whole_files else "selected variables"
 
     @property
     def revised_releases(self):
@@ -1057,7 +1057,7 @@ metadata, not by the publisher. Corrections to the publisher's documentation are
             "make data                           # the converted files, into data/processed</pre>"
             f"<p><code>make data</code> writes one file per release and data file, such as "
             f"<code>{esc(example)}</code>, and checks each one against {esc(pub_short)}’s file, cell by "
-            "cell, so none of the variables it covers is lost or changed in conversion.</p><p>Each variable has a value column and a "
+            "cell, so none of the variables it covers is lost or changed in conversion.</p><p>Each variable with missing-value codes has a value column and a "
             f"companion <code>__code</code> column (<code>{esc(self.code_example())}</code>). Values are in the "
             f"value column; where a value is missing, the value column is empty and {esc(pub_short)}’s code is "
             "in the companion column, so a missing-value code is never read as a value.</p>")
@@ -1885,7 +1885,8 @@ metadata, not by the publisher. Corrections to the publisher's documentation are
                 f"(in {esc(rel)}):</p><ul>" + "".join(items) + "</ul>"
                 + ("<p>Each release’s file pages give the connecting columns for that release. " if len(self.order) > 1
                    else "<p>")
-                + "When the data are built, <code>pdt check</code> confirms that each row finds the row it points to"
+                + "When the data are built, <code>pdt check</code> confirms that each row the connection applies to "
+                  "(where it has a condition, the rows that meet it) finds the row it points to"
                 + (", in every release" if len(self.order) > 1 else "") + ".</p>")
         if cross:
             wave_col = (self.dims.get("wave") or {}).get("column")
@@ -2199,6 +2200,13 @@ metadata, not by the publisher. Corrections to the publisher's documentation are
                     esc(range_text(dict(r, min=scale(r.get("min")), max=scale(r.get("max"))))) for r in rs)))
             if range_notes(rec):
                 items.append(("Range note", "<br>".join(esc(n) for n in range_notes(rec))))
+            inside = lambda c: any(isinstance(c, (int, float)) and r.get("min") is not None and r.get("max") is not None
+                                   and r["min"] <= c <= r["max"] for r in rs)
+            outside = [v for v in rec.get("values") or [] if v.get("kind") == "valid"
+                       and isinstance(v.get("code"), (int, float)) and not inside(v["code"])]
+            if outside and len(outside) <= 5:      # FARS AGE 0 "Less than One Year"; ANES 97 "97-100 Degrees"
+                items.append(("Labeled values outside the range", "; ".join(
+                    f"{esc(v['code'])} = {esc(v.get('label') or '')}" for v in outside)))
             body.append(dl(items))
             segments = self.value_segments(rec)
             if segments:
@@ -2274,7 +2282,8 @@ metadata, not by the publisher. Corrections to the publisher's documentation are
         if groups:
             body.append("<h2>Groups</h2><ul>" + "".join(
                 f"<li>{esc(self.group_kind_word(g['kind']))}: "
-                f"{self.link(here, self.group_path(g['id']), self.group_title(g))} ({len(g['members'])} variables)</li>"
+                f"{self.link(here, self.group_path(g['id']), self.group_title(g))} "
+                f"({len({m.get('name', '').upper() for m in g['members']})} variables)</li>"
                 for g in groups) + "</ul>")
 
         if len(lineage.members) > 1:
@@ -2745,7 +2754,8 @@ metadata, not by the publisher. Corrections to the publisher's documentation are
                 + (f", for standard errors by {esc(method)}" if method else "") + "." + here_note
                 + " Each release’s design note gives the formula.</p>")
         if recorded and (self.root / "scripts" / "extract.py").exists():
-            cmd = self.command(rel, rtab, list(dict.fromkeys(key + cols)), "replicates.csv")
+            full = self.file_examples(rel, rtab)[1] if rtab == tab else []      # HINTS PERSON_FINWT0
+            cmd = self.command(rel, rtab, list(dict.fromkeys(key + full + cols)), "replicates.csv")
             text += f"<pre>{esc(cmd)}</pre>"
         return text
 
@@ -3600,7 +3610,7 @@ metadata, not by the publisher. Corrections to the publisher's documentation are
                         + (f"<p>{esc(what[0].upper() + what[1:])}.</p>" if what else ""))
             rows = [[self.link(here, self.group_path(g["id"]), self.group_title(g)),
                      esc(", ".join(m["name"] for m in g["members"][:3]) + (", …" if len(g["members"]) > 3 else "")),
-                     str(len(g["members"]))]
+                     str(len({m.get("name", "").upper() for m in g["members"]}))]
                     for g in sorted(kinds[kind], key=lambda g: self.group_title(g).lower())]
             body.append(table(["Group", "Variables", "Number"], rows))
         self.page(here, "Groups of related variables", "\n".join(body))
@@ -3774,9 +3784,14 @@ metadata, not by the publisher. Corrections to the publisher's documentation are
         codes = [p for p in pairs if re.search(r"codes? (added|dropped)|missing-value kinds",
                                                " | ".join(x for x, _ in p[3]["items"]))]
         revised = [p for p in pairs if "data_revised" in (p[2] or {}).get("relations", [])]
-        if revised:
-            check.append(f"<b>Data revised</b> by {esc(pub_short)} {in_some([p[1] for p in revised])}. The table "
+        said = [p for p in revised if ((p[2] or {}).get("origin") or {}).get("origin") == "publisher"]
+        judged_rev = [p for p in revised if p not in said]
+        if said:
+            check.append(f"<b>Data revised</b> by {esc(pub_short)} {in_some([p[1] for p in said])}. The table "
                          f"gives {esc(pub_short)}’s reason for each, from its release notes.")
+        if judged_rev:
+            check.append(f"<b>Data revised</b>, by {esc(self.repo_name())}’s judgment, {in_some([p[1] for p in judged_rev])}; "
+                         "the reason is on each variable’s page.")
         if codes:
             check.append(f"<b>Codes added, dropped or reclassified</b> {in_some([p[1] for p in codes])}. A "
                          "variable is counted once per file, however many of its codes changed; reclassified means "

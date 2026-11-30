@@ -197,6 +197,10 @@
               "$ref": "common.schema.json#/$defs/wave"
             }
           },
+          "caution": {
+            "description": "A caution the publisher gives about comparing this dimension's values, quoted (the Chicago Police Department: counts \"should not be used for comparison purposes over time\"). Shown beside each Years table.",
+            "type": "string"
+          },
           "column": {
             "description": "The variable in the data that holds this dimension, e.g. year or ballot. Lets availability be checked against the data.",
             "type": "string"
@@ -290,6 +294,25 @@
           "label": {
             "description": "The publisher's name for the release.",
             "type": "string"
+          },
+          "partial_waves": {
+            "description": "Waves the release holds only part of (Chicago's 2026, through the snapshot date), each with a note. Marked partial in Years tables.",
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "wave": {
+                  "$ref": "common.schema.json#/$defs/wave"
+                },
+                "note": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "wave"
+              ],
+              "additionalProperties": false
+            }
           },
           "note": {
             "description": "The publisher's own notes on the release, quoted, such as what changed from its previous version (ANES's codebook, \"Current Release\"). Shown on the release page.",
