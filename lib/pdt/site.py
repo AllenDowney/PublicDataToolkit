@@ -982,7 +982,12 @@ metadata, not by the publisher. Corrections to the publisher's documentation are
                          for x in latest.get("sources") or [])
             intro = "<p>" + (f"{esc(name)} doesn’t distribute {esc(pub_short)}’s data, so it comes from "
                              f"{esc(pub_short)}. " if terms.get("data") != "ship" else "")
-            if manual:
+            all_manual = all(srcs.get(x, {}).get("acquisition") == "manual" for x in latest.get("sources") or [])
+            if manual and all_manual:
+                intro += (f"{esc(name)} converts {esc(pub_short)}’s public files. They have to be downloaded by "
+                          "hand: <code>make download</code> says where to get each one and where to put it, and "
+                          "checks them")
+            elif manual:
                 intro += (f"{esc(name)} converts {esc(pub_short)}’s public files. {esc(pub_short)}’s data file "
                           "has to be downloaded by hand: <code>make download</code> says where to get it and "
                           "where to put it, and fetches the rest")
@@ -1619,9 +1624,11 @@ metadata, not by the publisher. Corrections to the publisher's documentation are
                 if s.get("kind") == "data" and s.get("acquisition") == "manual" and s.get("manual_steps"):
                     data_notes.append(f"{self.source_ref(s['id'])}: downloaded by hand. "
                                       + esc(" ".join(s["manual_steps"].split()))
-                                      + " The checksum in <code>sources.yaml</code> is of the file that step makes, "
-                                      f"so it won’t match {esc(pub_short)}’s download; <code>make download</code> "
-                                      "checks it.")
+                                      + (" The checksum in <code>sources.yaml</code> is of the file that step makes, "
+                                         f"so it won’t match {esc(pub_short)}’s download; <code>make download</code> "
+                                         "checks it." if s.get("convert") else
+                                         " <code>make download</code> checks it against the checksum below."))
+                exact = not s.get("convert")
                 size = f"{s['bytes']:,} bytes" if exact and isinstance(s.get("bytes"), int) else ""
                 digest = f"<code>{esc(s['sha256'][:8])}…{esc(s['sha256'][-7:])}</code>" if exact and s.get("sha256") else ""
                 data_rows = data_rows or bool(size or digest)
@@ -1645,14 +1652,24 @@ metadata, not by the publisher. Corrections to the publisher's documentation are
             path = f"data/processed/{self.ds.get('id')}-{rel}" + (f"-{tab}" if tab else "") + ".parquet"
             coded = next((rec["name"] for rec in recs
                           if any(v.get("kind") not in (None, "valid") for v in rec.get("values") or [])), None)
+            reshaped = any(len(rec.get("source_columns") or []) > 1 for rec in recs)
+            wave_col = (self.dims.get("wave") or {}).get("column")
+            row_note = any(w in x.lower() for x in data_notes for w in ("row", "record"))
             items = [
-                "<b>The same rows,</b> in the same order"
-                + (" (see the note on the data file above)" if data_notes else "") + ".",
+                (f"<b>Reshaped:</b> each of {esc(pub_short)}’s rows becomes one row per "
+                 f"{esc(self.dim_label('wave'))}. A question’s columns, one per {esc(self.dim_label('wave'))} in "
+                 f"{esc(pub_short)}’s file, become one column, and <code>{esc(wave_col or 'the wave column')}</code> "
+                 "says which; each variable’s page lists its source columns. The reshape is checked both ways "
+                 "when the file is written." if reshaped else
+                 "<b>The same rows,</b> in the same order"
+                 + (" (see the note on the data file above)" if row_note else "") + "."),
                 (f"<b>All {len(recs):,} variables,</b> under " if len(recs) > self.LONG_LIST else
                  f"<b>{'Only the' if self.ds.get('scope') else 'The'} {len(recs):,} variables above,</b> under ")
                 + f"{esc(pub_short)}’s names.",
-                f"<b>The same values.</b> Each value is checked against {esc(pub_short)}’s file, cell by cell, "
-                "when the file is written."]
+                f"<b>The same values,</b> with missing-value codes moved to a column of their own (below). Each "
+                f"value is checked against {esc(pub_short)}’s file, cell by cell, when the file is written. An "
+                "extract then changes three things by default: it divides implied decimals, leaves missing values "
+                "empty, and trims spaces from text; <code>--original</code> rebuilds the publisher’s values."]
             if coded:
                 items.append("<b>Missing-value codes in their own column.</b> Where a variable has missing-value "
                              f"codes, the codes are in a column beside it (<code>{esc(coded)}__code</code>) and the "
@@ -1992,10 +2009,11 @@ metadata, not by the publisher. Corrections to the publisher's documentation are
             cl = next((c for c in self.repo.code_lists if c["id"] == rec.get("code_list")), None)
             if cl is not None:
                 n_list = len(cl["codes"])
-                body.append(f'<p>The first {n_list:,} codes are the shared code list <code>{esc(cl["id"])}</code>, '
-                            f'{esc(cl["label"])}, used by every variable that names it'
+                own = len(values) > n_list
+                body.append(f'<p>{"The first " if own else "The "}{n_list:,} codes are the shared code list '
+                            f'{esc(cl.get("label") or cl["id"])}, used by every variable that names it'
                             + (f' (<span class="origin">{esc(origin_text(cl["origin"]))}</span>)' if cl.get("origin") else "")
-                            + "; the rest are this variable's own.</p>")
+                            + ("; the rest are this variable's own." if own else ".") + "</p>")
             counts = any("n" in v for v in values)
             origins = {}
             for v in values:
@@ -2160,8 +2178,7 @@ metadata, not by the publisher. Corrections to the publisher's documentation are
         if rows:
             body.append("<h2>Where each fact came from</h2>" + table(["Fact", "Source"], rows))
         if rec.get("extensions"):
-            body.append("<h2>Extensions</h2><pre>" + esc(json.dumps(rec["extensions"], indent=1,
-                                                                 ensure_ascii=False)) + "</pre>")
+            body.append(self.extensions_section(here, rec))
         crumbs = [(self.release_path(rel, tab), rel + (f" / {tab}" if tab else ""))]
         self.page(here, rec["name"], "\n".join(body), crumbs)
 
@@ -2282,6 +2299,28 @@ metadata, not by the publisher. Corrections to the publisher's documentation are
                          else "the number itself"])
         return rows
 
+    def extensions_section(self, here, rec):
+        """A dataset's own fields on a record (STANDARD §2.4), in words: "Built from: AMDEYR" (linked where the
+        variable has a page), "Section: Healthy Days". Keys are the dataset's; values are shown as they are."""
+        rel, tab = rec.get("release"), rec.get("table")
+        items = []
+        for ns, fields in (rec.get("extensions") or {}).items():
+            if not isinstance(fields, dict):
+                items.append((esc(ns), esc(json.dumps(fields, ensure_ascii=False))))
+                continue
+            for k, v in fields.items():
+                label = {"source_variables": "Built from", "section": "Section"}.get(k, k.replace("_", " ").capitalize())
+                vals = v if isinstance(v, list) else [v]
+                shown = ", ".join(self.link(here, self.var_path(rel, tab, x), x) if isinstance(x, str)
+                                  and (rel, tab, x) in self.records else
+                                  (f"<code>{esc(x)}</code>" if isinstance(x, str) and re.fullmatch(r"[A-Za-z_][\w]*", x)
+                                   else esc(x if isinstance(x, str) else json.dumps(x, ensure_ascii=False)))
+                                  for x in vals)
+                items.append((esc(label), shown))
+        pub = self.ds.get("publisher") or {}
+        return (f"<h2>More from {esc(pub.get('short_name') or pub.get('name') or 'the publisher')}’s documentation</h2>"
+                + dl(items)) if items else ""
+
     def kind_text(self, rec, signature):
         """"Categorical, yes or no; a direct answer or observation, not a recode; stored as whole numbers"."""
         parts = []
@@ -2291,7 +2330,9 @@ metadata, not by the publisher. Corrections to the publisher's documentation are
                 m += f", {signature_text(d['value'])}"
             parts.append(m[0].upper() + m[1:])
         if rec.get("variable_type"):
-            parts.append(self.PLAIN_VARIABLE_TYPE.get(rec["variable_type"], rec["variable_type"]))
+            vt = self.PLAIN_VARIABLE_TYPE.get(rec["variable_type"], rec["variable_type"])
+            if not (parts and parts[0].lower().split(",")[0].replace("a ", "") in vt):   # "A weight; a survey weight"
+                parts.append(vt)
         if rec.get("storage_type"):
             places = rec.get("implied_decimals")
             parts.append("stored as " + self.PLAIN_STORAGE.get(rec["storage_type"], rec["storage_type"])
