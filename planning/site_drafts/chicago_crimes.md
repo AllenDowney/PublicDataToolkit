@@ -112,3 +112,16 @@ list.
 | 28 no access date in the citation | yes | added |
 | 29 murders vs homicides | as 5 | "murders" |
 | 11, 15, 19, 24–27 | low, or the publisher's wording, or a key C12 checks | declined |
+
+## Pass 2 (2026-11-29; v0.2.7; Sonnet, new reviewer; 13 pages): 6 high, 7 medium, 7 low
+
+| Finding | Verified | Done (pdt-chicago-crimes a1f95f6) |
+|---|---|---|
+| 1 "every reported incident … not a sample" overclaims | the Department disclaims completeness | reworded: reported and recorded incidents, not all crime |
+| 2 year tables without the comparison caution | yes | to main |
+| 3 counts drift by query date; the 2,172 and the 2026-09-08 rows | live 2024 count 259,699 vs 259,696 | wave note and description say so |
+| 4 retired codes not marked | they are: 10 "(retired)" | declined |
+| 5 "PRIMARY: SECONDARY" labels shown as the City's | made by rule iucr_code_list_label; the page shows the list's source, not the rule | to main |
+| 6 merge example without id; CSV text codes | yes | v0.2.8 (b4.2, b4.5) |
+| 7–13 (medium) | case_number "unique": the publisher's text, with the release page's count; commands without related columns; "may be shared" vs "doesn't distribute"; survey wording in Switching; "divides implied decimals" | generator items to main; the rest declined |
+| 14–20 (low) | wording | declined, or to main |

@@ -177,3 +177,22 @@ Each finding checked against the manual (local text), the data, or the generator
 
 Not passed yet: the high items left (1, 5, 6, 7) wait for Allen's answer on the ARF and main's generator batches.
 Regenerate and run pass 3 when they're in.
+
+## Pass 3 (2026-11-29; v0.2.7; Sonnet, new reviewer; 14 pages): 3 high, 10 medium, 9 low
+
+| Finding | Verified | Done (pdt-fars 34ede89) |
+|---|---|---|
+| H1 ARF caveat not on DR_DRINK, changes | Appendix G lists Alcohol Test; DR_DRINK derives from it | note on DR_DRINK's link; 2024 release quotes the manual's table title |
+| H2 DR_DRINK "No" read as not drinking | labels are NHTSA's CSV labels; the derivation and "otherwise 0" are quoted | labels kept; "Answer scale" wording to main |
+| H3 "from 2017 to 2024" reads as a series | yes | scope names the two data years; the sentence is generator's (to main) |
+| M1 commands omit HELM_USE, BODY_TYP | HELM_USE isn't in pdt-fars; the notes say so | declined (generator picks example columns) |
+| M2 2017's 2020-12-18 revision not cross-referenced | it's on the 2017 release pages | declined |
+| M3 INJ_SEV example contradicts its rule | yes | to main |
+| M4 no "not applicable" kind | ROLLOVER 8, REST_USE 96, SEAT_POS 0 | rule 0.5 types them inap |
+| M5 terms heading; crashstats URL; 17 U.S.C. 105 | heading is generator's; URL in the distribution statement; the basis is Allen's (2026-11-29) | URL added; heading to main; basis kept |
+| M6 how the 2024 files were identified | zip dates 2025-11-20 | stated in the wave note |
+| M7 "nothing is lost or changed" | yes | to main |
+| M8 WEATHER derivation 2020; RUR_URB renamed 2023 | pp. 79, 55 | quoted on the links |
+| M9 non-motorists in Link the files; example key | yes | to main (v0.2.8 has the key) |
+| M10 DRINKING not reported rises | drivers 11.9% → 24.1% | dated data note |
+| L1–L9 | low | L7 and L8 to main; the rest declined (L3, AGE 0: in the codes table; L9: the 995 quote is the manual's) |
