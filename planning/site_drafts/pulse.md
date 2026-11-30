@@ -134,3 +134,31 @@ Declined:
 - 15, -88 and -99: the page says the kinds come from a rule reading the labels.
 - 17, sample sizes vary: a fact of the data; no Census statement found that explains it.
 - 21, the legal reading: terms, with main.
+
+## Decisions from main and Allen (2026-11-29)
+
+- The basis is approved as a dated judgment, and the notice is dropped: Census requires none.
+- HWEIGHT is back as `{name, waves}` (C2 fixed in v0.2.7).
+
+## Review 2 (Sonnet, 2026-11-29; v0.2.7 pages)
+
+Applied (d463658e):
+- #2: releases are compared after corrections, so Census's cycle 1-3 range error no longer shows as a change at cycle04.
+- #3: the TBIRTH_YEAR links note where the bottom code moves.
+- #6, "separate sample". Checked in all 72 files: 238,296 SCRAMs repeat, all in weeks 2-12 (Phase 1), and none from week 13 on. The description says so.
+- #9: the description quotes the Source and Accuracy Statement: "an experimental data product", weighted response rates of 4.7 to 6.8 percent in 2024, and answers "edited or imputed".
+- #5: the replicates note quotes Census's rule for pooling weeks (divide each week's weights by the number of weeks).
+- #12: Census's six documented changes carry a one-line note (for ANXIOUS etc., the reference period changed from 7 days to two weeks).
+- #18: the citation follows Census's guidance (file name, product, vintage, URL, date accessed), with a citation_note. The summary quotes Census's public-use statement.
+
+To main (generator):
+- #1: corrections of other releases not shown on the latest variable page.
+- #5, #14: replicate weights in the examples.
+- #8: "nothing is lost or changed"; implied decimals.
+- #19: the garbled "weights cover different weeks ... HWEIGHT (week13, week14, ...)" sentence.
+- #10: universe text compared where only the typo or the rolling cutoff differs.
+
+Declined:
+- #4: RRACE weeks 58-60 now carry Census's note in plain words.
+- #7: cycles 1-3 have only -99 in the data (checked); the dictionaries list no -88.
+- #11, #13, #15, #16, #17, #21: Census's text or data facts.

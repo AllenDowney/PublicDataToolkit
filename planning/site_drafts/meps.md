@@ -146,3 +146,33 @@ Declined:
 - 13, OB visits up 8% in 2024: a fact of the data, not of the documentation; no AHRQ statement explains it, so the pages don't guess.
 - 17, the 2022 panels: checked in HC-243 ("Panel 24 was extended to include Rounds 7, 8, and 9").
 - 20, payments top-coded: AHRQ's -10 covers wages and establishment size only; nothing found on payments, so the pages say nothing.
+
+## Decisions from main and Allen (2026-11-29)
+
+- The basis (the MEPS copyright notice) is approved as a dated judgment.
+- The notice is AHRQ's requested credit line, with `notice_required: false`.
+- Per-variable weights (SAQWTyyF) stay in the design note until a field exists.
+
+## Review 2 (Sonnet, 2026-11-29; v0.2.7 pages)
+
+Applied (f2cd967):
+- #6, stale files. Checked: AHRQ's "Update #1: 11/23/2026" revised HC-256 (data, codebook, documentation) and HC-254G's documentation after the 2026-11-20 fetch. The update revised POVLEV24 for 168 records, a variable pdt-meps doesn't include. Fetched again 2026-11-29; sources.yaml has the new sizes and checksums, with a note. The rebuilt 2024 records are unchanged apart from the edits below, and every round trip is exact.
+- #4, -15 on the SAQ items: typed no_answer by rule, quoting each year's sentence. 2022 and 2024 say "left missing (-15)"; 2023 says "set to Cannot be Computed (-15)". The constructed scores keep `other`.
+- #5, "who is included changed" for the six SAQ variables: the universe is now AHRQ's sentence on who completes the SAQ. The rotating panel rounds moved to the plain text, so no universe_changed.
+- #3, the -1 groups: the plain universe names children and adults who weren't eligible or didn't complete the SAQ, and says SAQELIG isn't in pdt-meps.
+- #9, pooling: the dataset design note quotes AHRQ's section 3.11 (HC-036 for pooling 2019 and later with any earlier year) and 3.13 (caution on 2020-2022 trends).
+
+To main (generator):
+- #1: the SAQ weight in commands (v0.2.8).
+- #2: positive-weight counts on a weight's page.
+- #13: zero-case codes (v0.2.8).
+- #15: implied decimals.
+- #18: the citation note rendered as "...file.: Agency"; "38–46 variables per file".
+
+Declined:
+- #7: standard errors (the dataset note now quotes AHRQ on pooling; the method is in Using).
+- #8, #10, #11: example and flag wording; generator.
+- #12, AGE24X -1: no AHRQ reason found.
+- #14: count changes are data facts AHRQ doesn't explain.
+- #16: -10 and -2 appear in no pdt-meps variable.
+- #17: HC-243 checked.

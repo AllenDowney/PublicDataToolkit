@@ -145,3 +145,34 @@ Declined:
 - M5, the weighted mean age 85 for the top-coded group: in DEMO_L's file notes, linked from the page; the top code itself is now marked.
 - M8, terms: with main since the first report (the DUA and CDC policy were read on 2026-11-29; the reviewer's fetches were blocked).
 - L5, standard errors: NCHS's files point to the Analytic Guidelines; the pages name strata and PSU and don't add a method.
+
+## Decisions from main and Allen (2026-11-29)
+
+- The terms basis is approved as a dated judgment, and the notice stays (CDC's policy: its conditions "must be followed").
+- BMI* comment codes are described as "a comment on BMX…" (rule nhanes_comment_target), not with flag_for.
+- `scope_unit: files` (v0.2.7).
+
+## Review 2 (Sonnet, 2026-11-29; v0.2.7 pages)
+
+Applied (cda3016):
+- #5, #6 strata and PSUs: the reviewer said stratum numbers aren't unique across cycles. The data say they don't repeat: 119-133, 149-172 and 173-187. Notes on the SDMVSTRA and SDMVPSU links give the ranges and counts, and quote DEMO_L's design change.
+- #16: the GHB instrument note now quotes NCHS's conclusion ("No substantial differences"; below the 3% allowable error; "did not have to be adjusted").
+- #21: the GHB 2021-2023 design note says why WTPH2YR exists (phlebotomy nonresponse by age and race/ethnicity: 67% of children, 95% of adults).
+- #3: a `citation_note` says the fill-ins for NCHS's "[appropriate year][web URL]" are pdt-nhanes's.
+
+To main (generator):
+- #4: "NCHS's weight for each file" when a design note is a judgment.
+- #7: the "0–4 the number itself" row for a top-coded continuous range.
+- #9: "WTINT2YR is the file's weight" on WTMEC2YR's own page; positive-weight counts.
+- #11: a hyphen counted as a description change.
+- #13: a link note's source and date not shown; no "Check before combining" box for a note.
+- #18: "implied decimals" shown where no variable has them; "nothing is lost or changed".
+- #15, #17: per-variable weights and zero-case codes (v0.2.8).
+
+Declined:
+- #1 notice: Allen's decision.
+- #2 DUA wording: checked on 2026-11-29 against the DUA.
+- #8 INDFMPIR missing reasons: in DEMO_L, linked.
+- #10 WTMEC2YR's link across 2017-2020: true on both pages, for different pairs.
+- #12 BMIWT blank: NCHS labels it Missing; Allen's decision on comment codes.
+- #14, #19, #20, #22, #23: low, wording.
