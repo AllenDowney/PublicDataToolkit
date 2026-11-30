@@ -21,6 +21,7 @@ On 2026-11-30 MarriageNSFG switched its 17 per-cycle readers to pdt-nsfg's commo
 ## Progress
 
 - 2026-11-30: opened from MarriageNSFG, at Allen's request. Nothing changed in pdt-nsfg.
+- 2026-11-30 (main, as Task 85 step 3): item 2 done in pdt-nsfg 525c02a. The missing-code rules are now version 0.2, and all ten codes are typed: dk for 99898, unspecified for "Missing", and dk and refused for FMARIT 0. A regression test is in `tests/`. MarriageNSFG can drop its hand null of 1982 AGEBABY1 9999 once it reads this version. Item 1, the data release, waits for `load` (Task 85 step 5).
 
 ## Findings
 

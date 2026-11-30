@@ -44,11 +44,17 @@ A design goal: someone who uses a dataset repo like pdt-nsfg should be able to p
 - 2026-11-30 (Allen): v0.2.10 tagged and pushed with pdt-nsfg; the live CASEID page serves library 0.2.10. The other 17 sites stay on v0.2.9 until their next regeneration.
 
 - 2026-11-30: step 2, the contract, written: [`../load_contract.md`](../load_contract.md). It covers the call, what `load` does in order, the errors it raises, and the structured report. Worked on paper against the NSFG, GSS and CPS ASEC, it holds for all three without dataset-specific options. It found five gaps in what the dataset repos declare:
-  - NSFG: no design declared for 1982–2015-2017;
+  - NSFG: no design declared for 1982–2015-2017 (wrong: the weights were declared at the table level; what was missing was strata and clusters for 2002–2015-2017; corrected in step 3);
   - GSS: no key;
   - CPS ASEC: no caution that households recur in consecutive years;
   - CES: its cumulative and yearly files are all `current`, so `releases="current"` overlaps;
   - NSFG: the interview date is four lineages.
+
+- 2026-11-30: step 3 done in pdt-nsfg (525c02a, local), as Task 84's second item:
+  - **The rules:** NCHS's two missing-code rules are now version 0.2, adding the labels "Missing" (unspecified), "Don't know/refused" (dk, refused) and "Don't know, don't remember" (dk). The ten codes in Task 84 are now missing, and no other code changed.
+  - **The design:** SEST and SECU (SECU_R in the 2002 female file) were added for 2002–2015-2017, with NCHS's labels quoted in each table's design note. For 1982–1995 the notes say the setup programs list no stratum and cluster.
+  - **The test:** `tests/test_missing_codes.py` fails on any valid code labeled like a missing value. Its two listed exceptions are QDICMO's "(Month unknown)" dates and STRLOPER's "type unknown" category.
+  - **Checks:** `pdt check` reports 0 failures, and every data file's round trip is exact.
 
 ## Decisions
 

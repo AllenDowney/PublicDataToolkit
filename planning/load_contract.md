@@ -11,8 +11,8 @@ Task 85, step 2: what `pdt.load` takes, returns, refuses and reports, before any
 | Tables | female, male (from 2002), pregnancy (2017–2023) | one | household, family, person |
 | Key | `CASEID`; pregnancy `CASEID, PREGORDR` | not declared (year and id) | `H_SEQ`; `FH_SEQ, FFPOS`; `PH_SEQ, P_SEQ` |
 | Same key value in two waves | a different person (independent samples): 1,898 of 1988's CASEIDs are also in 1982 | — (one file) | often the same household, under a different `H_SEQ`: the CPS keeps a household in the sample for consecutive years, and the files don't link them |
-| Weights | one per release, under a different name in each (FINALWT 1982, W5 1988, POST_WT 1995, FINALWGT 2002, WGTQ1Q16, WGT2011_2013, …); declared only for 2017-2019 and 2022-2023 | five, for different analyses and years (wtssps, wtssnrps, wtssall, wtss, wtssnr) | one per table (HSUP_WGT, FSUP_WGT, MARSUPWT), with two implied decimals |
-| Strata and PSU | per release (VEST/VECL, SEST/SECU, …) | vstrat, vpsu, from 1975 | none; replicate weights for persons, in a file the repo doesn't hold |
+| Weights | one per release, under a different name in each (FINALWT 1982, W5 1988, POST_WT 1995, FINALWGT 2002, WGTQ1Q16, WGT2011_2013, …), each declared (at the table level before 2017-2019) | five, for different analyses and years (wtssps, wtssnrps, wtssall, wtss, wtssnr) | one per table (HSUP_WGT, FSUP_WGT, MARSUPWT), with two implied decimals |
+| Strata and PSU | per release (VEST/VECL, SEST/SECU; 2002 female SECU_R); none in the public files for 1982–1995 | vstrat, vpsu, from 1975 | none; replicate weights for persons, in a file the repo doesn't hold |
 | Forms | — | ballots A–D: a variable asked on some ballots in a year | — |
 
 ## The call
@@ -95,7 +95,7 @@ r = load("AllenDowney/pdt-nsfg", ["CASEID", "FMARITAL", "AGEBABY1", "CMBIRTH"], 
 - Releases: all ten. Key: `(release, CASEID)`.
 - `FMARITAL` and `AGEBABY1` come from one lineage each, every release. The report carries their "check before combining" items (FMARITAL's codes change).
 - `CMBIRTH`: `present` where the lineage has a member; elsewhere `not_in_repo` or `not_connected`.
-- **Stops today:** `design=True` raises because 1982–2015-2017 declare no design. The weights exist as records (FINALWT, W5, POST_WT, FINALWGT, …) but `dataset.yaml` doesn't say which is the release's weight. A knowledge gap; see below.
+- `design=True`: `design_weight` is each release's declared weight (FINALWT, W5, POST_WT, FINALWGT, WGTQ1Q16, …). `design_strata` and `design_psu` are SEST and SECU from 2002 (SECU_R in the 2002 female file) and null for 1982–1995, whose public files have none; the report gives each release's design note. (Corrected in step 3: an earlier draft said these releases declared no design. They declared weights at the table level; what was missing was the strata and clusters for 2002–2015-2017, now added.)
 - **The interview date** (`R7_CM`, `QDICMO`, `A_DOI`, `CMINTVW`) is four lineages today. Asking for `CMINTVW` gives 2002–2023 and `not_connected` or `not_in_repo` before. Joining them is step 8 (hand links), not `load`'s job.
 
 ### GSS: one release, years by `waves=`
@@ -127,13 +127,13 @@ The contract holds for all three without dataset-specific options. What it expos
 
 | Gap | Repo | Effect on `load` | Where it's fixed |
 |---|---|---|---|
-| No declared design for 1982–2015-2017; each release's weight is a separate, unlinked record | pdt-nsfg | `design=True` stops | Declare each release's design (Task 84) |
+| No strata or clusters for 2002–2015-2017 | pdt-nsfg | `design_strata` and `design_psu` null there | Added in step 3 |
 | No key declared | pdt-gss | the report can't state the key | Declare `key: [year, id]` |
 | Consecutive ASEC years share households | pdt-cps-asec | no caution in the report | Declare `dimensions.wave.caution`, citing Census |
 | The cumulative file and the yearly files are all `current` | pdt-ces | `releases="current"` stops on overlap | Correct behaviour; `USING.md` should say to pick one. A later `releases[].kind` (v0.3) could choose the default |
 | The interview date is four lineages | pdt-nsfg | no single column | Hand links (step 8) |
 
-Before `load` becomes the recommended entry point, step 3 fixes the NSFG's missing-code errors (Task 84) and declares its design for every release. The GSS and CPS ASEC gaps wait until `load` reaches those datasets (step 10).
+Before `load` becomes the recommended entry point, step 3 fixes the NSFG's missing-code errors (Task 84) and adds the strata and clusters for 2002–2015-2017. The GSS and CPS ASEC gaps wait until `load` reaches those datasets (step 10).
 
 ## Tests (layer 1)
 
