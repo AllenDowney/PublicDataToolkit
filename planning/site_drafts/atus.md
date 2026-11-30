@@ -100,3 +100,27 @@ the code lists, `--accept-terms` where the publisher states no terms).
 Declined: links to TTOT, TTWK, TTHR and TRWERNAL (not in the selection); -1 "Blank" as unspecified (BLS gives no
 reason); TUELDER's "[REF_MONTH]" (BLS's label, verbatim); TELFS as derived (the type follows BLS's naming rule);
 nominal dollars (no claim made); zero minutes (the unit says minutes).
+
+**Second pass (Sonnet, 2026-11-29, toolkit v0.2.7 pages):** 6 high, 6 medium, 1 low. The v0.2.7 batch fixed A1 (weights
+as objects), A7 (commands with both weights and TUYEAR), A3/A8 (manual downloads, the checksum sentence).
+
+Verified and applied in pdt-atus:
+
+| Finding | Checked | Change |
+|---|---|---|
+| TU20FWGT's 2019 count includes non-positive weights; range starts at 1 | data: 1,466 respondents of 2019 have 0, all with diary dates 2019-03-18 to 2019-05-09; the dictionary's note says positive values only outside that window; none in 2020 | code 0 labeled "No weight: diary day from March 18 to May 9" (rule atus_tu20_zero) |
+| No rule for combining the two weights | | design note: TU20FWGT where TUYEAR is 2020, TUFNWGTP otherwise |
+| "4 files" while BLS publishes about ten | | scope names the files not included |
+| TU20FWGT's standard errors | User's Guide (pandemic replicate weights file, 2019-2020) | design and replicate notes say where they are |
+| Shutdowns unsourced on the page | User's Guide, local PDF | the two BLS notices linked |
+
+Sent to main: G13 on Using ("nothing is lost or changed in conversion"), "see the note on the data file above" (both
+sites), A12 (tier code 50 under four kinds), A10 (merge example; no activity-file example), the activity page's
+example without TUACTDUR24.
+
+Declined: tier-50 codes as "missing" in TRCODEP (the code is unknown; the duration and the summary minutes stay
+values, and no rows are dropped); -1 Blank as unspecified (BLS gives no reason); nominal dollars (no claim made);
+"Pooled" (BLS's own label).
+
+Next round in pdt-atus: a reason on the measure judgments (as in pdt-nlsy97); whether activity columns should carry
+the years a code was in use where the lexicon dates it, since a 0 in an early year may mean the code didn't exist.
