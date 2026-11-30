@@ -158,3 +158,20 @@ Each finding checked against the manual (local text), the data, or the generator
 | L1 element IDs in labels | NHTSA's titles, verbatim | declined |
 | L2 "In- Transport" | NHTSA's CSV label | declined |
 | L3–L6 rule names, judgments without reasons | rule names say what they do; the generator shows them | declined |
+
+## Pass 2 (2026-11-29; Sonnet, new reviewer; 13 pages): 7 high, 10 medium, 3 low
+
+| Finding | Verified | Done |
+|---|---|---|
+| 1 2024 is the ARF, unlabeled | yes (as pass 1) | waits for Allen (main) |
+| 2 DR_DRINK "No"; 2017 → 2024 share 18.0% → 16.5% | the labels are NHTSA's CSV labels; the share checked | labels kept; the derivation is quoted (pass 1); the ARF caveat waits for 1 |
+| 3 ROLLOVER: 8 is motored cycles; 1, 2, 9 → 3 | 2024: all 6,202 coded 8 are BODY_TYP 80-89 (of 6,365); 2017: 5,360 of 5,381 coded 0 | dated data note on the link (7f1ffdd) |
+| 4 REST_USE 20 includes motorcyclists; HELM_USE not named | 2024: of 23,865 coded 20, HELM_USE 5 for 2,301, 17 for 2,797; 2017 helmet codes 6,314 | dated data note on the link |
+| 5 Using: a release holds every data year | generator | batch 1 |
+| 6 "Notes beyond NHTSA's documentation" for quotes from the manual | generator | batch 2 |
+| 7 terms "summarized"; citation | generator | batches 1, 2 |
+| 8–17 (medium) | mostly generator (missing-values table, two-kind codes, ranges of IDs, examples, "nothing lost") or declined as in pass 1 (AGE 0, FATALS's 30 days, which the description gives) | — |
+| 18–20 (low) | internal names, judgments without reasons, both "(current)" | generator, or declined |
+
+Not passed yet: the high items left (1, 5, 6, 7) wait for Allen's answer on the ARF and main's generator batches.
+Regenerate and run pass 3 when they're in.
