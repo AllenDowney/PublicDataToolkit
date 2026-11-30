@@ -13,6 +13,12 @@ Files: `planning/site_rollout.md`, this file, `planning/site_drafts/<dataset>.md
 - 2026-11-29: task and plan written (main). Toolkit v0.2.6 tagged; pdt-cps-asec and pdt-gss build with it. The plan waits on Allen's answers to its four questions.
 - 2026-11-29: assignments sent (main): orange anes-cdf, ces, pisa, yrbss; yellow nhanes, meps, pulse; green nlsy97, atus; purple fars, chicago-crimes (Task 77 left at its wrap-up); red nsduh, hints (Task 78 paused); blue brfss, nhis (Task 79 paused).
 
+## Open, for Allen
+
+- pdt-nlsy97 terms (green): NLS's pages don't address redistribution; CHRR, a contractor, produces the files. Allen will read BLS's copyright page (bls.gov refuses automated access).
+- pdt-nhanes terms (yellow): basis drafted from NHANES's citation page ("data and materials produced by Federal agencies are in the public domain") and CDC's policy on its materials; the notice kept only if it rests on CDC's conditions, as for the NSFG.
+- pdt-fars terms (purple): basis drafted as federal publication (17 U.S.C. 105), with the caveat that states code the records under cooperative agreements; nhtsa.gov refuses automated access, so NHTSA's website terms weren't read. Also: is the 2024 file NHTSA's Annual Report File or the final file? Needs a look at NHTSA's 2024 download folder in a browser.
+
 ## Decisions
 
 - 2026-11-29 (Allen): internal review only, outside review on request; calibrate on pdt-cps-asec first; red and blue pause Tasks 78 and 79 and join; each site pushed on its own with Allen's OK. The assignment is in the plan.
