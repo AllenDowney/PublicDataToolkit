@@ -154,3 +154,14 @@ INCOME2) in a renamed lineage.
 
 Status: pdt-brfss 825392a and the pass-2 commit; pdt check 0 failures. Done on the repo side; the remaining
 high-priority items wait on main's generator batch.
+
+# Main's read, 2026-11-30
+
+- ALCDAY4's measure: categorical, as a dated judgment with its reason (each code packs a unit with a number: 101–107
+  days per week, 201–230 days in the past 30, 888 none), set in build/slice.yaml (`measure_judgment`).
+- The ALCDAY4 (2023) contradiction: the history builder joined same-name consecutive years without a link, so
+  2023's ALCDAY4 was put in the 2016–2022 history although no CDC statement connects them. Rule 0.2 joins years only
+  through links. The 2023 page still showed the 2016–2022 code table on v0.2.8, because the generator keys histories
+  by name; fixed for v0.2.9 on v029-blue (eb3b12a), which picks the history whose names cover the release.
+
+Status: pdt-brfss f6012ec, regenerated on v0.2.8, `pdt check` 0 failures.
