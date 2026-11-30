@@ -299,7 +299,7 @@ def test_same_name_without_a_link_is_listed_not_joined(tmp_path):
     site.build(root)
     latest, older = read(root, "variables/q1.html"), read(root, "variables/q1@r1.html")
     assert "The same name in other releases" in latest and 'q1@r1.html"' in latest
-    assert "doesn't connect it to this page" in latest
+    assert "doesn't connect to this page" in latest
     assert 'variables/q1.html"' in older
     assert "The same name in other releases" not in read(root, "variables/q2.html")
 

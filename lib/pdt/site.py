@@ -92,6 +92,13 @@ class Site:
             found = {a["wave"] for recs in ts.values() for rec in recs
                      for a in rec.get("availability") or [] if "wave" in a}
             self.waves[rel] = sorted(found, key=sort_key)
+        # A wave outside the declared values (NLS's "XRND", for variables across rounds) isn't a survey year.
+        declared = {str(v) for v in (self.dims.get("wave") or {}).get("values") or []}
+        self.other_waves = {}
+        if declared:
+            for rel, ws in list(self.waves.items()):
+                self.other_waves[rel] = [w for w in ws if w is not None and str(w) not in declared]
+                self.waves[rel] = [w for w in ws if w is None or str(w) in declared]
         self.corrections = {c["id"]: c for c in self.repo.corrections}
         self.histories = {}
         hist = self.root / "metadata" / "histories.jsonl"
@@ -208,6 +215,9 @@ class Site:
         all_w = [w for w in self.waves.get(rel, []) if w is not None]
         waves = [w for w in all_w if any(a.get("wave") == w for a in av)]
         if not waves:
+            other = [w for w in getattr(self, "other_waves", {}).get(rel, []) if any(a.get("wave") == w for a in av)]
+            if other:
+                return f"across all {self.plural('wave')} (the publisher’s {', '.join(map(str, other))})"
             return ""
         years = self.plural("wave")
         span = f"{waves[0]}–{waves[-1]}" if len(waves) > 1 else str(waves[0])
@@ -410,7 +420,8 @@ metadata, not by the publisher. Corrections to the publisher's documentation are
         years = sorted(int(y) for r in releases for y in re.findall(r"(?<!\d)(?:19|20)\d\d(?!\d)", str(r)))
         if self.waves_in_file and releases:
             years = sorted(int(w) for w in self.waves.get(releases[-1], []) if str(w).isdigit())
-        span = (f" from {years[0]} to {years[-1]}" if years and years[0] != years[-1]
+        span = (f" for {years[0]} and {years[1]}" if len(releases) == 2 and len(years) == 2 and not self.waves_in_file
+                else f" from {years[0]} to {years[-1]}" if years and years[0] != years[-1]
                 else f" for {years[0]}" if years else "")
         held = self.data_waves(releases[-1]) if releases else None
         if held:
@@ -509,7 +520,7 @@ metadata, not by the publisher. Corrections to the publisher's documentation are
         body.append('<h2 id="find">Start here</h2><ul class="starts">' + "".join(starts) + "</ul>")
 
         body.append("<h2>Releases</h2>")
-        intro = (f"{esc(pub_short)} releases the data several times, correcting it each time. Each release has a "
+        intro = (f"{esc(pub_short)} releases the data several times, as it updates or corrects it. Each release has a "
                  + ("page describing its file and the variables new, revised or corrected in it." if self.long_lists
                     else "page listing its variables.") if self.revised_releases else
                  "Each data file has a page listing the variables documented for it.")
@@ -562,7 +573,7 @@ metadata, not by the publisher. Corrections to the publisher's documentation are
         notice = " ".join((terms.get("notice") or "").split())
         about = self.link(here, "about.html#terms", "About")
         if notice:                  # here instead of in the footer, so the page says it once
-            text += " " + self.notice_lead(pub_short) + f" The {about} page says what {esc(pub_short)}’s terms say.</p>" \
+            text += " " + self.notice_lead(pub_short) + f" The {about} page says what {esc(pub_short)} says about using its data.</p>" \
                 + f'<p class="notice">{esc(notice)}</p>'
         elif terms.get("url"):
             text += (f' The {about} page summarizes what <a href="{esc(terms["url"])}">{esc(pub_short)}</a> says '
@@ -571,8 +582,9 @@ metadata, not by the publisher. Corrections to the publisher's documentation are
             text += "</p>"
         citation = " ".join((ds.get("citation") or "").split())
         if citation and citation.rstrip(".") not in notice:
-            text += (f"<p><b>To cite {esc(pub_short)}’s data:</b> "
-                     + (f"{esc(' '.join(ds['citation_note'].split()))}: " if ds.get("citation_note") else "")
+            # With a citation_note ("NCI gives none for the data"), "To cite NCI's data" would contradict it.
+            text += ((f"<p><b>Suggested citation:</b> {esc(' '.join(ds['citation_note'].split()).rstrip('.'))}: "
+                      if ds.get("citation_note") else f"<p><b>To cite {esc(pub_short)}’s data:</b> ")
                      + f"{esc(citation)} How to cite {esc(repo)} as well is "
                      f"on the {self.link(here, 'about.html#cite', 'About')} page.</p>")
         body.append("<h2>Source and terms</h2>" + text)
@@ -729,8 +741,9 @@ metadata, not by the publisher. Corrections to the publisher's documentation are
                    ["The data files", "Counted or read from the publisher\'s data files, such as which releases "
                     "have a variable" if multi else "Counted or read from the publisher\'s data files"],
                    ["A rule", "Derived by applying a documented rule the same way everywhere, such as classifying a "
-                    "code labeled \u201cREFUSED\u201d as a refusal, or connecting variables with the same name and "
-                    "documentation in two releases"],
+                    "code labeled \u201cREFUSED\u201d as a refusal"
+                    + (", or connecting variables with the same name in two releases and listing what differs"
+                       if multi else "")],
                    ["A judgment", "Decided case by case, with its reason and date"]]
         text = (f"<h2>Where each piece of information comes from</h2><p>Every fact in {esc(name)} is labeled with "
                 "where it came from, and each variable\'s page shows the label next to the fact:</p>"
@@ -746,7 +759,10 @@ metadata, not by the publisher. Corrections to the publisher's documentation are
             f"<h2>How it\'s checked</h2><p>Before changes are published, <code>pdt check</code> and the data "
             f"build confirm that:</p><ul><li>{esc(name)}\'s converted files hold exactly the variables it has records "
             f"for: every column has a record, and every record has a column;</li><li>every code the conversion sets aside as missing appears in the variable\'s record, with its "
-            "label and kind, and the releases each variable is listed in match the data;</li><li>the records follow the same structure as every other "
+            "label and kind, and the " + (f"releases each variable is listed in" if multi else
+                                         f"{esc(self.plural('wave'))} each variable is listed in"
+                                         if self.waves_in_file else "counts of its values")
+            + " match the data;</li><li>the records follow the same structure as every other "
             "PublicDataToolkit repository;</li><li>for the variables it covers, the converted data, with the "
             "missing-value codes put back, give the publisher\'s original values, cell by cell.</li></ul><p>These checks show that "
             f"{esc(name)} is consistent with the publisher\'s files. They don\'t show that every judgment is right, "
@@ -788,7 +804,7 @@ metadata, not by the publisher. Corrections to the publisher's documentation are
 
         body.append('<h2 id="terms">Terms of use</h2>')
         link = (f' The terms: <a href="{esc(terms["url"])}">{esc(terms["url"])}</a>.' if terms.get("url") else "")
-        body.append(f"<h3>What {esc(pub_short)}\'s terms say</h3>")
+        body.append(f"<h3>What {esc(pub_short)} says about using its data</h3>")
         if terms.get("summary") or link:
             body.append(f"<p>{esc(' '.join((terms.get('summary') or '').split()))}{link}</p>".replace("<p> ", "<p>"))
         if terms.get("notice"):
@@ -806,7 +822,7 @@ metadata, not by the publisher. Corrections to the publisher's documentation are
             if data:
                 dr = self.ds.get("data_release") or {}
                 what.append(("it shares the converted data in a data release" if data == "ship" and dr.get("url")
-                             else f"it doesn\'t distribute the data: they come from {esc(pub_short)}"))
+                             else f"it has no data release of its own: you get the data from {esc(pub_short)}"))
             text = "<p>" + ", and ".join(what) + ".</p>"
             if terms.get("basis"):
                 when = f", {esc(str(terms['reviewed_on']))}" if terms.get("reviewed_on") else ""
@@ -819,8 +835,8 @@ metadata, not by the publisher. Corrections to the publisher's documentation are
 
         cites = []
         if ds.get("citation"):
-            cites.append(f"<li><b>The data:</b> "
-                         + (f"{esc(' '.join(ds['citation_note'].split()))}: " if ds.get("citation_note") else "")
+            cites.append((f"<li><b>Suggested citation:</b> {esc(' '.join(ds['citation_note'].split()).rstrip('.'))}: "
+                          if ds.get("citation_note") else "<li><b>The data:</b> ")
                          + f"{esc(' '.join(ds['citation'].split()))}"
                          + (" Name each release you use." if multi else "") + "</li>")
         url = f", {esc(self.repo_url)}" if self.repo_url else ""
@@ -853,7 +869,7 @@ metadata, not by the publisher. Corrections to the publisher's documentation are
         "inap": "Inapplicable: the question didn’t apply, or was skipped by design",
         "no_answer": "No value was recorded, for an unknown reason",
         "skipped": "The respondent skipped it",
-        "not_asked": "Not asked of this respondent",
+        "not_asked": "Not asked of this respondent, including a round or interview the respondent missed",
         "not_available": "Asked, but not released in this file",
         "uncodeable": "Answered, but the answer couldn’t be coded",
         "unknown": "The source records the value as unknown",
@@ -936,7 +952,8 @@ metadata, not by the publisher. Corrections to the publisher's documentation are
                           for t in v.get("missing_types") or [])
         top = [t for t in ("dk", "refused") if present.get(t)]
         top += [t for t, _ in present.most_common() if t not in top and t not in ("inap", "not_asked")][:2 - len(top)]
-        labels = {t: "DK" if t == "dk" else self.PLAIN_MISSING.get(t, t).capitalize() for t in top[:2]}
+        labels = same_text_for_shared_codes(
+            {t: "DK" if t == "dk" else self.PLAIN_MISSING.get(t, t).capitalize() for t in top[:2]}, vars_)
         earlier = next((r for r in reversed(rels[:-1]) if tab in self.repo.tables.get(r, {})), None)
         prev = [rec for r, t, rec in self.index.entries if r == earlier and t == tab] if earlier else []
         e_ids, e_weights, e_sp, _ = self.file_examples(earlier, tab) if earlier else ([], [], [], {})
@@ -1025,9 +1042,11 @@ metadata, not by the publisher. Corrections to the publisher's documentation are
             else:
                 intro += f"{esc(name)} downloads {esc(pub_short)}’s public files and converts them"
         if terms.get("url"):
-            intro += f'. First read <a href="{esc(terms["url"])}">{esc(pub_short)}’s terms</a>; then:</p>'
+            intro += (f'. First read what <a href="{esc(terms["url"])}">{esc(pub_short)} says about using its data</a> '
+                      "(the About page summarizes it); <code>--accept-terms</code> says you have:</p>")
         else:
-            intro += ". First read the publisher’s terms; then:</p>"
+            intro += (f". First read what {esc(pub_short)} says about using its data (the About page summarizes it); "
+                      "<code>--accept-terms</code> says you have:</p>")
         example = f"data/processed/{ds.get('id')}-{rel}" + (f"-{tab}" if tab else "") + ".parquet"
         body.append(
             '<h2 id="data">Get the data</h2>' + intro
@@ -1035,7 +1054,7 @@ metadata, not by the publisher. Corrections to the publisher's documentation are
             "make data                           # the converted files, into data/processed</pre>"
             f"<p><code>make data</code> writes one file per release and data file, such as "
             f"<code>{esc(example)}</code>, and checks each one against {esc(pub_short)}’s file, cell by "
-            "cell, so nothing is lost or changed in conversion.</p><p>Each variable has a value column and a "
+            "cell, so none of the variables it covers is lost or changed in conversion.</p><p>Each variable has a value column and a "
             f"companion <code>__code</code> column (<code>{esc(self.code_example())}</code>). Values are in the "
             f"value column; where a value is missing, the value column is empty and {esc(pub_short)}’s code is "
             "in the companion column, so a missing-value code is never read as a value.</p>")
@@ -1050,7 +1069,8 @@ metadata, not by the publisher. Corrections to the publisher's documentation are
                 + join_and(["the release"] + (["the data file"] if tab else []) + ["the variables"]
                            + (["what each kind of missing value should become"] if ex["missing"] else []))
                 + f":</p><pre>{esc(cmd)}</pre>"
-                "<p>The result is a CSV file you can read in Python, R or anything else. Missing values of the "
+                + (self.design_elsewhere(rel, tab, self.design_of(rel, tab), ex.get("ids", [])) if tab else "")
+                + "<p>The result is a CSV file you can read in Python, R or anything else. Missing values of the "
                 "kinds you name are replaced with the text you give; other missing values are left empty. The "
                 "extract doesn’t recode answers or harmonize variables. It also prints what it relied on, including any correction to "
                 f"{esc(pub_short)}’s documentation that is {esc(name)}’s best reading rather than "
@@ -1079,6 +1099,9 @@ metadata, not by the publisher. Corrections to the publisher's documentation are
         weights_section = self.weights_section(here, rel, ex.get("tab"))
         if weights_section:
             body.append(weights_section)
+        reps = self.replicates_text(rel, ex.get("tab"), pub_short)
+        if reps:
+            body.append(reps)
 
         # Combine releases (one wave per release), or years, ballots and releases (waves in the file)
         if multi and self.waves_in_file and self.revised_releases:
@@ -1131,11 +1154,17 @@ metadata, not by the publisher. Corrections to the publisher's documentation are
                 rename = {i: canon for i in ids if i != canon}
                 weights = ex["earlier_weight"] and ex["weight"]
                 lines = ["import pandas as pd", "from pdt.extract import extract", ""]
-                both = set(ex.get("earlier_ids", [])) | set(ex.get("earlier_sp", []))
-                extra = [x for x in ex.get("ids", [])[1:] + ex.get("sp", []) if x in both]
+                both = {x.upper() for x in ex.get("earlier_ids", []) + ex.get("earlier_sp", [])}
+                extra = [x for x in ex.get("ids", [])[1:] + ex.get("sp", []) if x.upper() in both]
+                for n_ in [var] + extra:        # an extract matches names regardless of case, but its columns keep
+                    e_ = ex["earlier_names"].get(n_.upper())   # each release's spelling (NSDUH irmarit, IRMARIT)
+                    if e_ and e_ != n_:
+                        rename[e_] = n_
                 cols = ([f'"{canon}"'] if canon else []) + [f'"{x}"' for x in extra] + [f'"{var}"']
                 tab_arg = f', table="{tab}"' if tab else ""
-                miss_arg = f",\n                 missing={{{miss_dict}}}" if miss_dict else ""
+                var_rec = next((x for r_, t_, x in self.index.entries if r_ == rel and t_ == tab and x["name"] == var), {})
+                numeric = var_rec.get("measure") in ("continuous", "count", "weight", "identifier")
+                miss_arg = f",\n                 missing={{{miss_dict}}}" if miss_dict and not numeric else ""
                 if weights:
                     lines += [f'weights = {{"{earlier}": "{ex["earlier_weight"]}", "{rel}": "{ex["weight"]}"}}',
                               "frames = []", "for release, weight in weights.items():",
@@ -1187,7 +1216,14 @@ metadata, not by the publisher. Corrections to the publisher's documentation are
             + ", choosing weights, and choosing cases.</p><ol>"
             "<li><b>Replace only the reading.</b> Where your code reads a file (column positions, a dictionary "
             "file, or a SAS, Stata or SPSS reader), make an extract of the same variables instead, and leave the "
-            "rest of your code as it is.</li>"
+            "rest of your code as it is."
+            + (f" One exception: {esc(name)}’s file is reshaped, one row per {esc(self.dim_label('wave'))}, with a "
+               f"question’s columns from {esc(pub_short)}’s wide file (one per {esc(self.dim_label('wave'))}) "
+               "made into one column under the question’s name. Code that reads the wide file’s columns by their "
+               "reference numbers has to change where it picks a column: each variable’s page lists its source "
+               f"columns by {esc(self.dim_label('wave'))}, so you can map them."
+               if any(len(rec.get("source_columns") or []) > 1 for _, _, rec in self.index.entries) else "")
+            + "</li>"
             "<li><b>Check that your results don’t change.</b> Make the extract with <code>--original</code> "
             f"(<code>original=True</code> from Python): it puts {esc(pub_short)}’s missing-value codes back into "
             f"the variable columns, so every value is as {esc(pub_short)}’s file has it and your own "
@@ -1410,15 +1446,25 @@ metadata, not by the publisher. Corrections to the publisher's documentation are
         if lineage is None:
             return ""
         rels = [r for r in self.order if r in {m[0] for m in lineage.members}]
-        text = "only this release" if len(rels) == 1 else f"{rels[0]} to {rels[-1]} ({len(rels)})"
+        pos = {r: i for i, r in enumerate(self.order)}
+        gaps = len(rels) > 1 and pos[rels[-1]] - pos[rels[0]] + 1 != len(rels)
+        # With gaps (rotating content: SLPHOURS_A in 2020, 2022 and 2024), name the releases; a range
+        # with a count that disagrees with it reads as a mistake.
+        text = ("only this release" if len(rels) == 1 else
+                f"{span(rels, self.order)} ({len(rels)})" if gaps else f"{rels[0]} to {rels[-1]} ({len(rels)})")
         names = list(dict.fromkeys(m[2] for m in lineage.members if m[2].upper() != key[2].upper()))
         if names:
             text += ", also named " + ", ".join(names)
         self.by_name()
         others = [o for o in self._by_name.get((key[1], key[2].upper()), []) if o is not lineage]
         if others:
-            text += "; the same name in " + span({m[0] for o in others for m in o.members}, self.order) \
-                + ", not connected"
+            # Only the releases with this name: a renamed lineage's earlier name (ALCDAY5) isn't counted.
+            same = {m[0] for o in others for m in o.members if m[2].upper() == key[2].upper()}
+            found = [self.same_name_why(lineage, o, key[2]) for o in others]
+            words = list(dict.fromkeys(w for c, ws in found if not c and ws for w in ws))
+            whys = list(dict.fromkeys(c for c, _ in found if c)) + ([differs_in(words)] if words else [])
+            text += "; the same name in " + span(same, self.order) + ", not connected" \
+                + (f" ({'; '.join(whys)})" if whys else "")
         return esc(text)
 
     def rows_of(self, recs, key):
@@ -1534,14 +1580,29 @@ metadata, not by the publisher. Corrections to the publisher's documentation are
                 ws = dz[field]
                 if ws:
                     word = (word + "s") if field == "weights" and len(ws) > 1 else word
+                    split = dz["table"] and any(not w.get("elsewhere") for k in ("weights", "strata", "psu")
+                                                for w in dz[k])
                     parts.append(f"{word} " + ", ".join(
-                        self.column(here, rel, where, w["name"])
+                        self.column(here, rel, dz["table"] if w.get("elsewhere") else tab, w["name"])
+                        + ((" (in this file)" if not w.get("elsewhere") else "") if split else "")
                         + (" (" + esc("; ".join(x for x in [self.waves_text(w.get("waves")) if w.get("waves") else "",
                                                             note_phrase(w.get("note"))] if x)) + ")"
                            if w.get("waves") or w.get("note") else "") for w in ws))
             text = "; ".join(parts)
             text = (text[0].upper() + text[1:] + ".") if text else ""
-            if dz["table"] and text:
+            split = dz["table"] and any(not w.get("elsewhere") for k in ("weights", "strata", "psu") for w in dz[k])
+            if split and text:
+                o = next((x for x in tables if x["id"] == dz["table"]), {})
+                away = [f"{word} " + ", ".join(self.column(here, rel, dz["table"], w["name"]) for w in dz[field] if w.get("elsewhere"))
+                        for field, word in (("weights", "weight"), ("strata", "variance strata"), ("psu", "clusters"))
+                        if any(w.get("elsewhere") for w in dz[field])]
+                local = [p for p in parts if "(in this file)" in p]
+                text = ("; ".join(local) + "; " + " and ".join(away) + " in the "
+                        + self.link(here, self.release_path(rel, dz['table']), file_text(lower_first(o.get('label') or dz['table'])))
+                        + (", joined on " + " and ".join(f"<code>{esc(k)}</code>" for k in dz["key"]) if dz.get("key") else "")
+                        + ".")
+                text = text[0].upper() + text[1:]
+            elif dz["table"] and text:
                 o = next((x for x in tables if x["id"] == dz["table"]), {})
                 text = (f"In the {self.link(here, self.release_path(rel, dz['table']), file_text(lower_first(o.get('label') or dz['table'])))}"
                         + (", joined on " + " and ".join(f"<code>{esc(k)}</code>" for k in dz["key"]) if dz.get("key") else "")
@@ -1694,7 +1755,8 @@ metadata, not by the publisher. Corrections to the publisher's documentation are
                           and any(v.get("kind") == "missing" for v in rec.get("values") or [])), None)
             reshaped = any(len(rec.get("source_columns") or []) > 1 for rec in recs)
             wave_col = (self.dims.get("wave") or {}).get("column")
-            row_note = any(w in x.lower() for x in data_notes for w in ("row", "record"))
+            row_note = any(re.search(r"\b(order|sorted|record type|rows? (are|were) (dropped|removed|added))\b", x.lower())
+                           for x in data_notes)
             items = [
                 (f"<b>Reshaped:</b> each of {esc(pub_short)}’s rows becomes one row per "
                  f"{esc(self.dim_label('wave'))}. A question’s columns, one per {esc(self.dim_label('wave'))} in "
@@ -1707,9 +1769,11 @@ metadata, not by the publisher. Corrections to the publisher's documentation are
                  f"<b>{'Only the' if self.ds.get('scope') else 'The'} {len(recs):,} variables above,</b> under ")
                 + f"{esc(pub_short)}’s names.",
                 f"<b>The same values,</b> with missing-value codes moved to a column of their own (below). Each "
-                f"value is checked against {esc(pub_short)}’s file, cell by cell, when the file is written. An "
-                "extract then changes three things by default: it divides implied decimals, leaves missing values "
-                "empty, and trims spaces from text; <code>--original</code> rebuilds the publisher’s values."]
+                f"value is checked against {esc(pub_short)}’s file, cell by cell, when the file is written. An extract then changes "
+                + ("three things by default: it divides implied decimals, leaves missing values empty, and trims "
+                   "spaces from text" if any(x.get("implied_decimals") for x in recs) else
+                   "two things by default: it leaves missing values empty and trims spaces from text")
+                + "; <code>--original</code> rebuilds the publisher’s values."]
             if coded:
                 items.append("<b>Missing-value codes in their own column.</b> Where a variable has missing-value "
                              f"codes, the codes are in a column beside it (<code>{esc(coded)}__code</code>) and the "
@@ -1718,7 +1782,7 @@ metadata, not by the publisher. Corrections to the publisher's documentation are
                     f"writes <code>{esc(path)}</code> from {esc(pub_short)}’s data file (see "
                     f"{self.link(here, 'using.html#data', f'Using {repo}')}). Compared with "
                     f"{esc(pub_short)}’s file:</p><ul>" + "".join(f"<li>{x}</li>" for x in items) + "</ul>")
-            ids, weights, sp, _ = self.file_examples(rel, tab)
+            ids, weights, sp, rel_design = self.file_examples(rel, tab)
             skip = {*ids, *weights, *sp}
             example = next((rec["name"] for rec in recs if rec["name"] not in skip
                             and rec.get("measure") in ("categorical", "ordinal")), None) \
@@ -1726,7 +1790,8 @@ metadata, not by the publisher. Corrections to the publisher's documentation are
             names = list(dict.fromkeys(x for x in [*ids, example, *weights, *sp] if x))
             if (self.root / "scripts" / "extract.py").exists() and names:
                 code = self.command(rel, tab, names, "extract.csv")
-                text += f"<p>To get some of these variables as a CSV file:</p><pre>{esc(code)}</pre>"
+                text += (f"<p>To get some of these variables as a CSV file:</p><pre>{esc(code)}</pre>"
+                         + self.design_elsewhere(rel, tab, rel_design, ids))
             body.append(text)
 
         if r.get("revisions"):
@@ -1772,7 +1837,7 @@ metadata, not by the publisher. Corrections to the publisher's documentation are
         items = "".join(f"<li><b>{esc(short(t))}:</b> " + ", ".join(self.column(here, rel, t["id"], n) for n in names)
                         + "</li>" for t, names in files)
         text = (f'<h2 id="weights">Weights and standard errors</h2><p>{esc(self.repo_name())} includes '
-                f"{esc(pub_short)}’s weight for each file (in {esc(rel)}):</p><ul>{items}</ul>")
+                f"the weight for each file (in {esc(rel)}; each file’s page says whether {esc(pub_short)} names it):</p><ul>{items}</ul>")
         main_t = next((t for t, _ in files if t["id"] == main), files[0][0])
         note = (main_t.get("design") or {}).get("note")
         if note:
@@ -1842,17 +1907,30 @@ metadata, not by the publisher. Corrections to the publisher's documentation are
             src, ref = max(cross, key=score)
             dst = ref["table"]
             cols, tcols = ref.get("columns", []), ref.get("target_columns") or ref.get("columns", [])
-            a, b = example_var(src, cols), example_var(dst, tcols)
+            a = example_var(src, cols)
+            src_names = {x["name"] for x in self.repo.tables.get(rel, {}).get(src, [])}
+            b = example_var(dst, list(tcols) + sorted(src_names))      # not a column src already has (TEAGE)
+            s_ids, s_w, _, _ = self.file_examples(rel, src)
+            d_ids, _, _, _ = self.file_examples(rel, dst)
+            s_cols = list(dict.fromkeys(s_ids + cols + ([a] if a else []) + s_w))
+            d_cols = list(dict.fromkeys(tcols + ([b] if b else [])))
+            one = set(tcols) == set(d_ids) and set(cols) == set(s_ids)
+            validate = "one_to_one" if one else "many_to_one"
             on = (f"on={cols!r}" if cols == tcols else f"left_on={cols!r}, right_on={tcols!r}")
             code = ("from pdt.extract import extract" + "\n\n"
-                    + f'{src} = extract(".", "{rel}", {cols + ([a] if a else [])!r}, table="{src}").frame' + "\n"
-                    + f'{dst} = extract(".", "{rel}", {tcols + ([b] if b else [])!r}, table="{dst}").frame' + "\n"
-                    + f'rows = {src}.merge({dst}, {on}, how="left", validate="many_to_one")')
+                    + f'{src} = extract(".", "{rel}", {s_cols!r}, table="{src}").frame' + "\n"
+                    + f'{dst} = extract(".", "{rel}", {d_cols!r}, table="{dst}").frame' + "\n"
+                    + f'rows = {src}.merge({dst}, {on}, how="left", validate="{validate}")')
+            when = (f" Rows where the connection doesn’t apply (it holds only when {esc(when_text(ref['when']))}) "
+                    "match none." if ref.get("when") else "")
             text += (f"<p>To put variables from two files on one row, make an extract of each, with the columns "
                      f"that connect them, and merge them. For example, to add {esc(dst)} variables to "
                      f"{esc(src)} rows, from Python:</p><pre>{esc(code)}</pre><p>Each {esc(src)} row gets the "
-                     f"values of the one {esc(dst)} row it belongs to; <code>validate</code> stops with an error if the columns match more than "
-                     "one.</p>")
+                     f"values of the {esc(dst)} row it belongs to. <code>how=\"left\"</code> keeps the {esc(src)} rows "
+                     f"that match no {esc(dst)} row, with the {esc(dst)} columns empty.{when} <code>validate</code> stops with an "
+                     + ("error unless each row matches at most one on each side" if one else
+                        f"error if a {esc(src)} row matches more than one {esc(dst)} row")
+                     + "; it doesn’t report rows that match none.</p>")
         return text
 
     def match_text(self, here, rel, src, dst, ref, whose):
@@ -2025,7 +2103,10 @@ metadata, not by the publisher. Corrections to the publisher's documentation are
                     if q.get(k):
                         where.append(f"{self.dim_label(dim)}s {', '.join(map(str, q[k]))}")
                 if len(rec["questions"]) > 1 or where:
-                    body.append(f"<h3>Wording {i + 1}{': ' + esc('; '.join(where)) if where else ''}</h3>")
+                    head = ("Text" if rec.get("variable_type") in ("computed", "recode") else "Wording") + (
+                        f" in {self.waves_text(q['waves'])}" if q.get("waves") else f" {i + 1}")
+                    rest = [w for w in where if not w.startswith(self.dim_label("wave"))] if q.get("waves") else where
+                    body.append(f"<h3>{esc(head)}{': ' + esc('; '.join(rest)) if rest else ''}</h3>")
                 text = q.get("text", "")
                 if q.get("number") and not str(text).startswith(str(q["number"])):
                     text = f"{q['number']}. {text}"
@@ -2056,7 +2137,7 @@ metadata, not by the publisher. Corrections to the publisher's documentation are
                 own = len(values) > n_list
                 body.append(f'<p>{"The first " if own else "The "}{n_list:,} codes are the shared code list '
                             f'{esc(cl.get("label") or cl["id"])}, used by every variable that names it'
-                            + (f' (<span class="origin">{self.plain_origin(cl["origin"], short=True)}</span>)' if cl.get("origin") else "")
+                            + (f' (<span class="origin">{self.plain_origin(cl["origin"])}</span>)' if cl.get("origin") else "")
                             + ("; the rest are this variable's own." if own else ".") + "</p>")
             counts = any("n" in v for v in values)
             origins = {}
@@ -2091,9 +2172,9 @@ metadata, not by the publisher. Corrections to the publisher's documentation are
                 notes.append("Which codes are missing values, and of what kind: "
                              + self.plain_origin(next(iter(origins.values()))))
             if any(v.get("kind") == "missing" for v in values):
-                notes.append((f"With <code>--codes</code>" if has_script else "With <code>codes=True</code>")
-                             + ", an extract keeps each missing-value code in a column beside the values, "
-                             f"<code>{esc(rec['name'])}__code</code>.")
+                notes.append(f"The converted file keeps each missing-value code in the companion column "
+                             f"<code>{esc(rec['name'])}__code</code>; an extract leaves it out unless you ask for it "
+                             + ("with <code>--codes</code>." if has_script else "with <code>codes=True</code>."))
             body.append("".join(f"<p>{n}</p>" for n in notes))
         if valid_ranges(rec) and rec.get("measure") != "identifier":
             rs = valid_ranges(rec)
@@ -2127,7 +2208,7 @@ metadata, not by the publisher. Corrections to the publisher's documentation are
                     a.get("form") is not None for a in av) else "")
                 body.append(f"<h2>{esc(head)}</h2>")
             else:
-                body.append(f"<h2>Availability</h2><p>{esc(availability_line(rec, self.waves[rel], self.dim_label("form")))}</p>")
+                body.append(f"<h2>Availability</h2><p>{esc(self.availability_summary(rec, rel))}</p>")
             body.append(self.availability_table(rec, self.waves[rel]))
 
         history = self.histories.get((tab, rec["name"]))
@@ -2140,10 +2221,16 @@ metadata, not by the publisher. Corrections to the publisher's documentation are
 
         body.append(self.get_data_section(rec, rel, tab, has_script, repo, here))
 
-        if applied:
+        others = [(m, a) for m in lineage.members if m != key for a in self.index.corrected.get(m, [])]
+        if applied or others:
             body.append("<h2>Corrections</h2>")
-            for a in applied.values():
+            if others and not applied:
+                body.append(f"<p>None in {esc(rel)}. These are in other releases on this page.</p>")
+            for m, a in [(key, a) for a in applied.values()] + others:
                 c = self.corrections[a["id"]]
+                if m != key:
+                    body.append(f'<p class="label">In {esc(m[0])}' + (f" / {esc(m[1])}" if m[1] else "")
+                                + (f" (as <code>{esc(m[2])}</code>)" if m[2] != rec["name"] else "") + ":</p>")
                 ev = "".join(f"<li>{esc(e.get('citation'))}"
                              + (f' — <a href="{esc(e["url"])}">{esc(e["url"])}</a>' if e.get("url") else "")
                              + (f'<blockquote>{esc(e["quote"])}</blockquote>' if e.get("quote") else "")
@@ -2219,7 +2306,7 @@ metadata, not by the publisher. Corrections to the publisher's documentation are
                 label += f" ({plain_value[f].get(rec[f], rec[f])})"
             rows.append([esc(label), self.plain_origin(o)])
         for prop, d in sorted(self.signature.get(key, {}).items()):
-            rows.append([("Answer scale" if prop == "scale_signature" else esc(prop.replace("_", " ").capitalize()))
+            rows.append([(("Answer scale" if self.is_asked(rec) else "Scale") if prop == "scale_signature" else esc(prop.replace("_", " ").capitalize()))
                          + f" ({esc(signature_text(d['value']))})",
                          self.plain_origin({"origin": "rule", "rule": d.get("rule"),
                                             "rule_version": d.get("rule_version"), "note": d.get("note")})])
@@ -2318,8 +2405,8 @@ metadata, not by the publisher. Corrections to the publisher's documentation are
         """Rows [values, meaning] for a numeric variable whose one integer range holds codes with their own
         labels (age 80 = "80-84 years of age"): the plain stretches and the labeled codes, in order."""
         rs = valid_ranges(rec)
-        if rec.get("measure") not in ("continuous", "count") or len(rs) != 1:
-            return []
+        if rec.get("measure") not in ("continuous", "count") or len(rs) != 1 or rec.get("storage_type") == "float":
+            return []       # a float range (INDFMPIR 0-5 with values to 4.99) isn't a run of whole numbers
         lo, hi = rs[0].get("min"), rs[0].get("max")
         if not all(isinstance(x, int) for x in (lo, hi)):
             return []
@@ -2399,14 +2486,20 @@ metadata, not by the publisher. Corrections to the publisher's documentation are
         rels = [r for r in self.order if r in {m[0] for m in lineage.members}]
         if len(rels) > 1:
             return f"In {len(rels)} releases, {esc(span(rels, self.order))}; see Across releases below."
+        self.by_name()
+        tab = lineage.members[0][1]
+        twins = [o for o in self._by_name.get((tab, rec["name"].upper()), []) if o is not lineage]
+        if twins:
+            # Another variable has this name in other releases: "only in" would read as no other release
+            # having the name (ALCDAY4 2022, not connected to ALCDAY4 2023).
+            same = {m[0] for o in twins for m in o.members if m[2].upper() == rec["name"].upper()}
+            return (f"{esc(repo)} connects {esc(rec['name'])} here to no other release. A variable with this name "
+                    f"in {esc(span(same, self.order))} isn’t connected to it; see “The same name in other "
+                    "releases” below.")
         text = f"{esc(repo)} has {esc(rec['name'])} only in {esc(rel)}."
         if self.ds.get("scope") and not self.whole_files:
             text += (f" It covers selected variables ({esc(' '.join(self.ds['scope'].split()))}), so "
                      f"{esc(pub_short)} may have this variable, or one like it, in other releases.")
-        self.by_name()
-        tab = lineage.members[0][1]
-        if any(o is not lineage for o in self._by_name.get((tab, rec["name"].upper()), [])):
-            text += " Other releases have a variable with this name; see “The same name in other releases” below."
         return text
 
     def means_text(self, v):
@@ -2455,6 +2548,15 @@ metadata, not by the publisher. Corrections to the publisher's documentation are
         out["note"] = d.get("note")
         out["table"] = d.get("table") if d.get("table") and d.get("table") != tab else None
         out["key"] = d.get("key")
+        if out["table"]:
+            # design.table holds the design variables this file has no record of: NLSY97's person_year has
+            # its weight (SAMPLING_WEIGHT_CC) and only the strata and PSU are in person. NHANES's files have
+            # none of them, so all are in demo.
+            here = {x["name"] for r_, t_, x in self.index.entries if r_ == rel and t_ == tab}
+            for k in ("weights", "strata", "psu"):
+                out[k] = [{**w, "elsewhere": w["name"] not in here} for w in out[k]]
+            if not any(w["elsewhere"] for k in ("weights", "strata", "psu") for w in out[k]):
+                out["table"] = None
         return out
 
     @staticmethod
@@ -2462,7 +2564,7 @@ metadata, not by the publisher. Corrections to the publisher's documentation are
         """[2003, ..., 2019, 2021, ...] -> "2003–2019, 2021–2025"."""
         ws = list(waves or [])
         if not all(isinstance(w, int) or str(w).isdigit() for w in ws):
-            return ", ".join(map(str, ws))
+            return ", ".join(map(str, ws)) if len(ws) <= 3 else f"{ws[0]} to {ws[-1]}"
         ns = sorted(int(w) for w in ws)
         runs, start = [], None
         for i, n in enumerate(ns):
@@ -2495,8 +2597,8 @@ metadata, not by the publisher. Corrections to the publisher's documentation are
             if ids and wave_col and wave_col in names and wave_col not in ids and self.multi_wave(rel):
                 ids.append(wave_col)
         design = self.design_of(rel, tab)
-        ws = [] if design["table"] else design["weights"]      # in another file: design_elsewhere says so
-        if not ws and not design["table"]:
+        ws = [w for w in design["weights"] if not w.get("elsewhere")]    # in another file: design_elsewhere
+        if not design["weights"]:
             ws = [{"name": x["name"]} for x in recs if x.get("measure") == "weight"][:1]
         if any(w.get("waves") for w in ws):
             weights = [w["name"] for w in ws]
@@ -2505,7 +2607,7 @@ metadata, not by the publisher. Corrections to the publisher's documentation are
                 ids.append(wave_col)
         else:
             weights = [w["name"] for w in ws[:1]]
-        sp = [] if design["table"] else [x["name"] for x in design["strata"] + design["psu"]]
+        sp = [x["name"] for x in design["strata"] + design["psu"] if not x.get("elsewhere")]
         if len(sp) < 2:
             sp = []
         return ids, weights, sp, design
@@ -2544,20 +2646,63 @@ metadata, not by the publisher. Corrections to the publisher's documentation are
                 + (" \\\n    --missing " + " ".join(f"{t}={self.shell_word(l)}" for t, l in labels.items())
                    if labels else "") + f" --out {out}")
 
+    def replicates_text(self, rel, tab, pub_short):
+        """Using: the replicate weights, where the design names them (Pulse: PWEIGHT1-80 in the repwgt file),
+        with a command that extracts them and how they join."""
+        from .design import replicate_columns
+        if not rel:
+            return ""
+        r = next((r for r in self.ds.get("releases", []) if r["id"] == rel), {})
+        t = next((x for x in r.get("tables") or [] if x.get("id") == tab), {})
+        rep = next((d.get("replicates") for d in (t.get("design"), r.get("design"), self.ds.get("design"))
+                    if d and d.get("replicates")), None)
+        if not rep:
+            return ""
+        d = {"replicates": rep}
+        rtab = rep.get("table") or tab
+        names = [x["name"] for r_, t_, x in self.index.entries if r_ == rel and t_ == rtab]
+        _, cols = replicate_columns(d, names or None)
+        recorded = bool(cols)
+        if not cols:                # the file's records don't list them one by one (Pulse): the declared names
+            _, cols = replicate_columns(d, None)
+        if not cols:
+            return ""
+        key = list(rep.get("key") or self.file_examples(rel, rtab)[0])
+        here_note = ("" if names else f" {esc(self.repo_name())} doesn’t include them; they’re in {esc(pub_short)}’s files.")
+        if names and not recorded:
+            here_note = f" {esc(self.repo_name())} doesn’t document them one by one."
+        method = {"sdr": "successive difference replication", "brr": "balanced repeated replication",
+                  "fay": "Fay’s method", "jk1": "the jackknife", "jk2": "the paired jackknife",
+                  "bootstrap": "the bootstrap"}.get(rep.get("method"), rep.get("method") or "")
+        text = (f'<p id="replicates"><b>Replicate weights.</b> {esc(pub_short)} publishes {len(cols)} replicate '
+                f"weights, <code>{esc(cols[0])}</code> to <code>{esc(cols[-1])}</code>"
+                + (f", in the <code>{esc(rtab)}</code> file, joined on " + " and ".join(f"<code>{esc(k)}</code>" for k in key)
+                   if rtab != tab else "")
+                + (f", for standard errors by {esc(method)}" if method else "") + "." + here_note
+                + " Each release’s design note gives the formula.</p>")
+        if recorded and (self.root / "scripts" / "extract.py").exists():
+            cmd = self.command(rel, rtab, list(dict.fromkeys(key + cols)), "replicates.csv")
+            text += f"<pre>{esc(cmd)}</pre>"
+        return text
+
     def design_elsewhere(self, rel, tab, design, ids):
         """A sentence and command for a file whose design variables are in another file (NHANES: in demo)."""
         other = design["table"]
         if not other:
             return ""
-        names = [w["name"] for w in design["weights"]] + [x["name"] for x in design["strata"] + design["psu"]]
+        away = [w for k in ("weights", "strata", "psu") for w in design[k] if w.get("elsewhere")]
+        names = [w["name"] for w in away]
         if not names:
             return ""
+        some_here = any(not w.get("elsewhere") for k in ("weights", "strata", "psu") for w in design[k])
         key = design.get("key") or ids
         r = next((r for r in self.ds.get("releases", []) if r["id"] == rel), {})
         t = next((x for x in r.get("tables") or [] if x.get("id") == other), {})
         label = lower_first(re.split(r":| \(", t.get("label") or other)[0].strip())
         cmd = self.command(rel, other, list(dict.fromkeys([*key, *names])), f"{other}_design.csv")
-        return (f"<p>The weights and design variables for this file are in the {esc(label)} "
+        what = ("The design variables " + ", ".join(f"<code>{esc(n)}</code>" for n in names) + " for this file are"
+                if some_here else "The weights and design variables for this file are")
+        return (f"<p>{what} in the {esc(label)} "
                 f"(<code>{esc(other)}</code>): extract them and join on "
                 + " and ".join(f"<code>{esc(k)}</code>" for k in key) + f":</p><pre>{esc(cmd)}</pre>")
 
@@ -2565,6 +2710,8 @@ metadata, not by the publisher. Corrections to the publisher's documentation are
         """A command that extracts this variable with the file's ID and weight, keeping the kinds of
         missing value a reader most often separates (any but inapplicable) as text."""
         ids, weights, sp, design = self.file_examples(rel, tab)
+        if rec.get("measure") == "weight":        # a weight's own page uses it (NHANES WTMEC2YR, not WTINT2YR)
+            weights = [rec["name"]]
         flagged = [f for f in rec.get("flag_for") or [] if (rel, tab, f) in self.records]
         flags = self.flags_of(rel, tab, rec["name"])
         names = list(dict.fromkeys(n for n in [*ids, *flagged, rec["name"], *flags, *weights, *sp] if n))
@@ -2577,7 +2724,8 @@ metadata, not by the publisher. Corrections to the publisher's documentation are
         types = sorted(types, key=lambda t: rank.get(t, len(rank)))[:2]
         if rec.get("measure") in ("continuous", "count", "weight", "identifier"):
             types = []      # a numeric column stays numeric: missing codes become empty
-        labels = {t: "DK" if t == "dk" else self.PLAIN_MISSING.get(t, t).capitalize() for t in types}
+        labels = same_text_for_shared_codes(
+            {t: "DK" if t == "dk" else self.PLAIN_MISSING.get(t, t).capitalize() for t in types}, [rec])
         out = f"{rec['name'].lower()}.csv"
         if has_script:
             code = self.command(rel, tab, names, out, labels)
@@ -2591,7 +2739,8 @@ metadata, not by the publisher. Corrections to the publisher's documentation are
         ws = [w for w in design["weights"] if w["name"] in weights]
         if len(ws) > 1:
             text += ("The weights cover different " + esc(self.plural("wave")) + ": "
-                     + "; ".join(self.weight_text(w) for w in ws) + ". ")
+                     + "; ".join(self.weight_text(w) + ("" if w.get("waves") else f" (every {esc(self.dim_label('wave'))})")
+                                 for w in ws) + ". ")
         elif weights and weights[0] != rec["name"]:
             text += f"<code>{esc(weights[0])}</code> is the file’s weight"
             text += (", and " + " and ".join(f"<code>{esc(x)}</code>" for x in sp) + " are its variance strata and "
@@ -2665,10 +2814,21 @@ metadata, not by the publisher. Corrections to the publisher's documentation are
             return ", ".join(str(c) for c in cs)
         if renumbered:
             items.append((f"codes renumbered ({codes_text(sorted({c for _, o, n in renumbered for c in (o, n)}, key=lambda c: natural_code(str(c))))})", True))
+        # A code listed with no cases (the codebook's n is 0 where it appears) changes no data: it's marked,
+        # and ranked with the minor changes, after codes that have cases.
+        empty_added = [c for c in added if (vb.get(c) or {}).get("n") == 0]
+        empty_dropped = [c for c in dropped if (va.get(c) or {}).get("n") == 0]
+        added = [c for c in added if c not in empty_added]
+        dropped = [c for c in dropped if c not in empty_dropped]
         if added:
             items.append((f"codes added ({codes_text(added)})", True))
         if dropped:
             items.append((f"codes dropped ({codes_text(dropped)})", True))
+        if empty_added:
+            items.append((f"added with no cases ({codes_text(empty_added)})", False))
+        if empty_dropped:
+            items.append((f"dropped with no cases ({codes_text(empty_dropped)})", False))
+        added, dropped = added + empty_added, dropped + empty_dropped
         if kinds:
             items.append((f"missing-value kinds ({codes_text(kinds)})", True))
         if relabeled:
@@ -2764,7 +2924,7 @@ metadata, not by the publisher. Corrections to the publisher's documentation are
                      f"{self.link(here, 'using.html#combine', self.combine_title())}).")
         out = ['<h2 id="across">Across releases</h2>', f"<p>{text}</p>"]
 
-        rows, blocks, check, nothing, quiet_notes = [], [], {}, False, []
+        rows, blocks, check, nothing, quiet_notes, noted_pairs = [], [], {}, False, [], []
         absent_rels = {"universe": [], "question": []}
         for i, m in enumerate(members):
             rec = self.records[m]
@@ -2783,6 +2943,8 @@ metadata, not by the publisher. Corrections to the publisher's documentation are
                 continue
             prev = members[i - 1]
             link = self.link_between(prev, m)
+            if link and link.get("note"):
+                noted_pairs.append(f"{prev[0]} → {m[0]}")
             c = self.compare_records(self.records[prev], rec, link)
             real = [(t, imp) for t, imp in c["items"] if not t.endswith("first documented")
                     and not t.endswith("not documented")]
@@ -2833,6 +2995,9 @@ metadata, not by the publisher. Corrections to the publisher's documentation are
         # What to check before combining, from the comparisons: what the documentation shows, the
         # repository's judgments beyond it, and what the documentation doesn't let anyone compare
         items, judged_items, absent_items = [], [], []
+        if noted_pairs:
+            items.append(f"<b>A note on the connection</b> for {esc(join_and(noted_pairs))}: read it below "
+                         "before combining.")
         for m_rel, c, link, p_rel in check.get("codes renumbered", []):
             (l0, o0, n0), *more = c["renumbered"]
             moves = f"{esc(l0)} is {esc(o0)} in {esc(p_rel)} and {esc(n0)} in {esc(m_rel)}" + "".join(
@@ -2860,8 +3025,14 @@ metadata, not by the publisher. Corrections to the publisher's documentation are
         if absent_rels["question"] and len(absent_rels["question"]) < len(rels):
             absent_items.append(f"The question text isn’t in {esc(pub_short)}’s documentation for "
                          f"{esc(span(absent_rels['question'], self.order))}, so changes in it there can’t be seen.")
-        elif absent_rels["question"] and latest.get("variable_type") in ("recode", "computed"):
-            absent_items.append(f"{esc(name)} is a recode, so there’s no question text to compare.")
+        if latest.get("variable_type") in ("recode", "computed"):
+            inputs = self.recode_inputs(lineage)
+            absent_items.append(
+                f"{esc(name)} is a recode"
+                + (", so there’s no question text to compare" if absent_rels["question"] else "")
+                + ". The comparison covers its own documentation (its label, description and codes), not the variables "
+                + "it’s built from" + (f" ({esc(', '.join(inputs))}), which have their own pages" if inputs else "")
+                + ": a change in them can change it without a change here.")
         if items or judged_items or absent_items:
             out.append("<p><b>" + ("Check before moving to a new release:" if self.waves_in_file
                                    else "Check before combining:") + "</b></p>")
@@ -2927,6 +3098,59 @@ metadata, not by the publisher. Corrections to the publisher's documentation are
                         found.append(other)
         return self._by_name
 
+    def recode_inputs(self, lineage):
+        """The variables a recode is built from, by its links (derived_from) and its record's
+        source_variables extension, in the order first found."""
+        mine = set(lineage.members)
+        out = []
+        for link in self.repo.links:
+            f, t = link.get("from") or {}, link.get("to") or {}
+            if "derived_from" in link.get("relations", []) and (f.get("release"), f.get("table"), f.get("name")) in mine:
+                out.append(t.get("name"))
+        for m in lineage.members:
+            for ext in ((self.records.get(m) or {}).get("extensions") or {}).values():
+                if isinstance(ext, dict):
+                    v = ext.get("source_variables")
+                    out += v if isinstance(v, list) else [v] if v else []
+        return [x for x in dict.fromkeys(out) if x]
+
+    def same_name_reason(self, lineage, other, name):
+        """same_name_why as words for a page."""
+        counterpart, words = self.same_name_why(lineage, other, name)
+        if counterpart:
+            return counterpart
+        if words is None:
+            return ""
+        return differs_in(words) if words else "no documented difference, but no source or rule connects them"
+
+    def same_name_why(self, lineage, other, name):
+        """Why `other`, a variable with the same name as `lineage`'s, isn't connected to it, in a few
+        words: a different variable that continues under another name in a release both cover
+        (YRBS sadc-2021 q26 is sadc-2023's q27), or the documented attributes that differ between the
+        two nearest releases ("question wording, codes added")."""
+        mine = {m[0]: m for m in lineage.members}
+        theirs = {m[0]: m for m in other.members}
+        for rel in self.order:
+            if rel in mine and rel in theirs and theirs[rel][2].upper() != name.upper():
+                return f"a different variable, {theirs[rel][2]} in {rel}", None
+        pos = {r: i for i, r in enumerate(self.order)}
+        same = [m for m in other.members if m[2].upper() == name.upper()]
+        best = None
+        for o in same:
+            for m in lineage.members:
+                if o[1] == m[1] and o[0] in pos and m[0] in pos:
+                    d = abs(pos[o[0]] - pos[m[0]])
+                    if best is None or d < best[0]:
+                        best = (d, o, m)
+        if best is None:
+            return None, None
+        _, o, m = best
+        a, b = (o, m) if pos[o[0]] < pos[m[0]] else (m, o)
+        ra, rb = self.records.get(a), self.records.get(b)
+        if not (ra and rb):
+            return None, None
+        return None, list(dict.fromkeys(text.split(" (")[0] for text, _ in self.compare_records(ra, rb, None)["items"]))
+
     def same_name_section(self, here, lineage):
         """Pages for other releases of a variable with the same name (any case) in the same table
         that no link joins to this one: navigation only, saying plainly that they aren't connected."""
@@ -2943,13 +3167,17 @@ metadata, not by the publisher. Corrections to the publisher's documentation are
             return ""
         pos = {r: i for i, r in enumerate(self.order)}
         others.sort(key=lambda o: -pos[o.latest.last[0]])
-        items = "".join(
-            f"<li>{self.link(here, self.lineage_page[id(o)], span([m[0] for m in o.members], self.order))}</li>"
-            for o in others)
-        return ("<h2>The same name in other releases</h2><p>These releases have a variable with this name, but "
-                "this repository doesn\'t connect it to this page: their documentation differs (in the labels, "
-                "codes, question or who was asked) in a way that a rule can\'t judge, and no source says they are "
-                "the same. Compare the pages before combining them.</p><ul>" + items + "</ul>")
+        name = lineage.latest.last[2]
+        items = ""
+        for o in others:
+            why = self.same_name_reason(lineage, o, name)
+            items += (f"<li>{self.link(here, self.lineage_page[id(o)], span([m[0] for m in o.members if m[2].upper() == name.upper()] or [m[0] for m in o.members], self.order))}"
+                      + (f": {esc(why)}" if why else "") + "</li>")
+        intro = ("These releases have a variable with this name that this repository doesn\'t connect to this "
+                 "page, for the reason given with each: a different variable that continues under another name, "
+                 "or documentation that differs (in the labels, codes, question or who was asked) where no source "
+                 "or rule says they are the same. Compare the pages before combining them.")
+        return f"<h2>The same name in other releases</h2><p>{intro}</p><ul>" + items + "</ul>"
 
     def alias_page(self, path, target):
         """A page at an older name that sends the reader to the variable's page."""
@@ -2992,6 +3220,29 @@ metadata, not by the publisher. Corrections to the publisher's documentation are
                 changed.append((k, fields))
         return added, removed, changed
 
+    def availability_summary(self, rec, rel):
+        """The line above the availability table. Counts by geography (BRFSS states) are summed for
+        each wave, with the number of places, rather than listing each place by its code; the table
+        names them. Anything else is the agent view's wave summary."""
+        av = rec.get("availability") or []
+        if not any("geography" in a for a in av):
+            return availability_line(rec, self.waves[rel], self.dim_label("form"))
+        by_wave = {}
+        for a in av:
+            places, n = by_wave.setdefault(a.get("wave"), (set(), [0]))
+            if "geography" in a:
+                places.add(str(a["geography"]))
+            if a.get("n") is not None:
+                n[0] += a["n"]
+        order = [w for w in self.waves[rel] if w in by_wave] + [w for w in by_wave if w not in self.waves[rel]]
+        parts = []
+        for w in order:
+            places, n = by_wave[w]
+            where = (f"{len(places)} {self.plural('geography') if len(places) != 1 else self.dim_label('geography')}"
+                     if places else f"every {self.dim_label('geography')}")
+            parts.append(f"{w}: {where}" + (f", {n[0]:,} nonmissing values" if n[0] else ""))
+        return "; ".join(parts)
+
     def availability_table(self, rec, all_waves):
         """Waves down, forms (and other dimensions) across; cells hold n when known.
 
@@ -3016,6 +3267,7 @@ metadata, not by the publisher. Corrections to the publisher's documentation are
             cells[(a.get("wave"), col)] = a.get("n")
         cols.sort(key=lambda c: (c != "nonmissing values", sort.get(c, ())))
         present = {w for w, _ in cells if w is not None}
+        all_waves = list(all_waves) + sorted((w for w in present if w not in all_waves), key=str)   # XRND, last
         order = [w for w in all_waves if w in present]
         span = all_waves[all_waves.index(order[0]):all_waves.index(order[-1]) + 1] if order else []
         waves = span + ([None] if (None, "all") in cells or any(w is None for w, _ in cells) else [])
@@ -3488,7 +3740,9 @@ metadata, not by the publisher. Corrections to the publisher's documentation are
                 legend_done = True
                 body.append(self.changes_legend(old, pub_short, repo, revised=bool(revised), renamed=renamed))
             if mine:
-                body.append(f"<p>{len(mine):,} variable{'s' if len(mine) > 1 else ''} in both releases.")
+                n_vars = len({p[1] for p in mine})      # link pairs, counted by the newer variable (CES)
+                body.append(f"<p>{n_vars:,} variable{'s' if n_vars > 1 else ''} in both releases"
+                            + (f", in {len(mine):,} connections" if len(mine) != n_vars else "") + ".")
                 if len(shown) < len(mine):
                     body[-1] += (f" The {len(unchanged):,} with nothing changed in the documentation aren’t listed; "
                                  "each variable’s page has its history.")
@@ -3504,7 +3758,11 @@ metadata, not by the publisher. Corrections to the publisher's documentation are
                 for k in sorted(keys, key=lambda k: (k[2] in design_names, k[2].upper())):
                     text = var_link(k)
                     if k[2].upper() in names:
-                        text += f" (the same name in {esc(other)}, not connected)"
+                        twin = next(x for x in (only_new if which == old else only_old)
+                                    if x[1] == tab and x[2].upper() == k[2].upper())
+                        la, lb = self.lineage_of(k), self.lineage_of(twin)
+                        why = self.same_name_reason(la, lb, k[2]) if la and lb else ""
+                        text += f" (the same name in {esc(other)}, not connected" + (f"; {esc(why)}" if why else "") + ")"
                     items.append(text)
                 note = " (see Weight and design above)" if any(k[2] in design_names for k in keys) else ""
                 body.append(f"<p><b>Only in {esc(which)}:</b> " + ", ".join(items) + f"{note}.</p>")
@@ -3604,6 +3862,12 @@ def natural_code(text):
         return (0, float(text), "")
     except ValueError:
         return (1, 0.0, text)
+
+
+def differs_in(words):
+    """"its documentation differs in question wording and code labels"."""
+    words = list(words)
+    return "its documentation differs in " + (", ".join(words[:-1]) + " and " + words[-1] if len(words) > 1 else words[0])
 
 
 def availability_line(rec, all_waves, form_label="form"):
@@ -3706,6 +3970,20 @@ def file_text(label):
 def autolink(text):
     """Escaped text with bare http(s) URLs as links."""
     return re.sub(r"(https?://[^\s)]+?)([.,;]?(?:\s|$))", r'<a href="\1">\1</a>\2', esc(text))
+
+
+def same_text_for_shared_codes(labels, recs):
+    """A code with several kinds (FARS INJ_SEV 9, "Unknown/Not Reported") is replaced only when every kind
+    gets the same text, so the kinds it shares get the first one's text, and its other kinds are added."""
+    out = dict(labels)
+    for rec in recs:
+        for v in rec.get("values") or []:
+            ts = v.get("missing_types") or []
+            if len(ts) > 1 and any(t in out for t in ts):
+                text = next(out[t] for t in ts if t in out)
+                for t in ts:
+                    out[t] = text
+    return out
 
 
 def join_and(xs):
