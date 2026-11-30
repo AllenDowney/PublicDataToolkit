@@ -560,12 +560,10 @@ source confirms them, and <span class="corrected">proposed correction</span> whe
         return f" (in {self.repo_name()}, for {where})"
 
     def is_asked(self, rec):
-        """Whether a variable is an answer to a question (so the page says "who was asked"), rather than a weight,
-        an ID, an imputation flag or a recode ("who is included")."""
-        if self.has_question(rec):
-            return True
-        return bool(rec.get("universe")) and rec.get("variable_type") not in ("recode", "computed", "imputation_flag") \
-            and rec.get("measure") not in ("weight", "identifier")
+        """Whether a variable is an answer to a question (so the page says "who was asked"): it has question
+        text. A weight, an ID, a flag, a derived classification, or any variable whose question isn't documented
+        says "who is included"."""
+        return self.has_question(rec)
 
     @staticmethod
     def has_question(rec):
@@ -1021,7 +1019,7 @@ source confirms them, and <span class="corrected">proposed correction</span> whe
                         f"{esc(name)} leaves combining them to you, because deciding whether and how to combine "
                         "releases involves analytical choices.</p><p>Before combining releases, check the page of "
                         "every variable you plan to stack. A shared name, or a connection between releases, "
-                        "doesn’t mean the variables are equivalent: the question, the codes, and who was asked "
+                        "doesn’t mean the variables are equivalent: the question, the codes, and who is included "
                         "may have changed.</p>")
             earlier = ex["earlier"]
             var = next((v for v in ex["vars"] if v.upper() in ex["earlier_names"]), None)
@@ -1060,7 +1058,7 @@ source confirms them, and <span class="corrected">proposed correction</span> whe
                 f"spelling{spelled}{weights_named}. Where {esc(name)} "
                 "connects the variable across releases, its “Across releases” section compares each release with "
                 "the one before and lists what to check before combining, such as renumbered codes, changed "
-                "wording, or a change in who was asked."
+                "wording, or a change in who is included."
                 + (" Where it doesn’t, because the documentation differs in a way a rule can’t judge, "
                    "the variable has a separate page for each group of releases, and each page lists the others "
                    "under “The same name in other releases”." if split else "")
@@ -1096,8 +1094,9 @@ source confirms them, and <span class="corrected">proposed correction</span> whe
                "divide twice)"
                if decimals else "")
             + ", and compare the results again. Where a result changes, your code and the documentation may "
-            "disagree about whether a code is an answer; the variable’s page shows the code, its label, and what "
-            f"kind of missing value {esc(pub_short)} says it is.</li></ol>"
+            "disagree about whether a code is an answer; the variable’s page shows the code, "
+            f"{esc(pub_short)}’s label, and how {esc(self.repo_name())} classified it, with the source of that "
+            "classification.</li></ol>"
             "<p>Two things to check when you switch:</p><ul>"
             f"<li><b>Names.</b> An extract uses {esc(pub_short)}’s names. Where your code gave columns its own "
             "names, which is common with fixed-width files, map them once: "
@@ -1107,8 +1106,9 @@ source confirms them, and <span class="corrected">proposed correction</span> whe
                "column positions in your code" if any(rec.get("data_location") for _, _, rec in self.index.entries)
                else "") + ".</li>"
             f"<li><b>Types.</b> From Python, or as a Parquet file (<code>--out extract.parquet</code>), an extract "
-            f"keeps the type {esc(pub_short)} declares, so an ID declared as text stays text where your reader may "
-            "have turned it into a number. A CSV file doesn’t record types, so tell your reader which columns are "
+            "keeps each column’s type in the converted file, so an ID stored as text stays text where your reader may "
+            "have turned it into a number. A variable’s page says how its type was decided (under "
+            "“Where each fact came from”). A CSV file doesn’t record types, so tell your reader which columns are "
             "text. The extract removes the spaces a fixed-width file pads text with, and the report says where "
             "(<code>--original</code> keeps them).</li></ul>")
 
@@ -1116,8 +1116,8 @@ source confirms them, and <span class="corrected">proposed correction</span> whe
         recs = [rec for _, _, rec in self.index.entries]
         rows = [["Summary (the top of the page)", ("the label, release, the " + esc(self.plural("wave"))
                              + (f" and {esc(self.plural('form'))}" if "form" in self.dims else "")
-                             + " " + self.asked() + ", kind of answer" if self.waves_in_file else
-                             "the label, release, data file, number of answers, kind of answer")
+                             + " " + self.asked() + ", kind of value" if self.waves_in_file else
+                             "the label, release, data file, nonmissing values, kind of value")
                             + f", links to other releases, and where the variable is in {esc(pub_short)}’s documentation"]]
         if any(r.get("description") for r in recs):
             rows.append(["Description", f"what the variable is, as {esc(pub_short)} describes it"])
@@ -1427,11 +1427,11 @@ source confirms them, and <span class="corrected">proposed correction</span> whe
             if i > 0:
                 a = releases[i - 1]
                 parts.append(self.link(here, f"changes/{a}--{rel}.html", f"What changed from {a}")
-                             if (a, rel) in pairs else f"Nothing changed from {esc(a)}")
+                             if (a, rel) in pairs else f"No documented changes found from {esc(a)}")
             if i < len(releases) - 1:
                 b = releases[i + 1]
                 parts.append(self.link(here, f"changes/{rel}--{b}.html", f"{'W' if i == 0 else 'w'}hat changed in {b}")
-                             if (rel, b) in pairs else f"{'N' if i == 0 else 'n'}othing changed in {esc(b)}")
+                             if (rel, b) in pairs else f"{'N' if i == 0 else 'n'}o documented changes found in {esc(b)}")
             text = "; ".join(parts) + "."
             if i == 0:
                 text += f" {esc(rel)} is the earliest release in {esc(repo)}."
@@ -1574,12 +1574,12 @@ source confirms them, and <span class="corrected">proposed correction</span> whe
                     f"writes <code>{esc(path)}</code> from {esc(pub_short)}’s data file (see "
                     f"{self.link(here, 'using.html#data', f'Using {repo}')}). Compared with "
                     f"{esc(pub_short)}’s file:</p><ul>" + "".join(f"<li>{x}</li>" for x in items) + "</ul>")
-            idv, weights = self.file_examples(rel, tab)
-            skip = {idv, *weights, *(design.get("strata") or []), *(design.get("psu") or [])}
+            ids, weights = self.file_examples(rel, tab)
+            skip = {*ids, *weights, *(design.get("strata") or []), *(design.get("psu") or [])}
             example = next((rec["name"] for rec in recs if rec["name"] not in skip
                             and rec.get("measure") in ("categorical", "ordinal")), None) \
                 or next((rec["name"] for rec in recs if rec["name"] not in skip), None)
-            names = list(dict.fromkeys(x for x in [idv, example, weights[0] if weights else None] if x))
+            names = list(dict.fromkeys(x for x in [*ids, example, weights[0] if weights else None] if x))
             if (self.root / "scripts" / "extract.py").exists() and names:
                 code = (f"python scripts/extract.py --release {rel}" + (f" --table {tab}" if tab else "")
                         + f" \\\n    --vars {','.join(names)} --out extract.csv")
@@ -1835,20 +1835,14 @@ source confirms them, and <span class="corrected">proposed correction</span> whe
         for flagged in rec.get("flag_for") or []:
             target = self.link(here, self.var_path(rel, tab, flagged), flagged) \
                 if (rel, tab, flagged) in self.records else f"<code>{esc(flagged)}</code>"
-            facts.append(("Flag for", (f"{target}: it marks the values of {target} that {esc(pub_short)} filled in "
-                                       "(imputed) instead of collecting them"
+            facts.append(("Flag for", (f"{target}: it marks the values of {target} that {esc(pub_short)} imputed "
+                                       "during processing"
                                        if rec.get("variable_type") == "imputation_flag" else target) + "."))
-        if not hasattr(self, "_flags"):
-            self._flags = {}
-            for (r_rel, r_tab, r_name), r in self.records.items():
-                if r.get("variable_type") == "imputation_flag":
-                    for f in r.get("flag_for") or []:
-                        self._flags.setdefault((r_rel, r_tab, f), []).append(r_name)
-        flags = self._flags.get(key, [])
+        flags = self.flags_of(*key)
         if flags:
-            facts.append(("Imputed values", f"{esc(pub_short)} filled in some values instead of collecting them; "
+            facts.append(("Imputed values", f"{esc(pub_short)} imputed some values during processing; "
                           + ", ".join(self.link(here, self.var_path(rel, tab, f), f) for f in flags)
-                          + (" marks" if len(flags) == 1 else " mark") + " which. An extract keeps them as answers."))
+                          + (" marks" if len(flags) == 1 else " mark") + " which. An extract keeps the imputed values."))
         if rec.get("code_of"):
             facts.append(("Stands for", self.code_of_text(here, rec)))
         if rec.get("data_location"):
@@ -1893,7 +1887,11 @@ source confirms them, and <span class="corrected">proposed correction</span> whe
 
         if rec.get("universe"):
             parts = universe_by_wave(rec["universe"])
-            head = f"<h2>{who[0].upper() + who[1:]}{mark(applied, '/universe')}</h2><p>As {esc(pub_short)} states it:</p>"
+            head = f"<h2>{who[0].upper() + who[1:]}{mark(applied, '/universe')}</h2>"
+            if rec.get("universe_plain"):
+                head += (f"<p>{esc(rec['universe_plain'])} <span class=\"origin\">("
+                         + self.plain_origin(fields_prov.get("universe_plain") or {}, short=True) + ")</span></p>")
+            head += f"<p>As {esc(pub_short)} states it:</p>"
             if len(parts) == 1 and parts[0][1] is None:
                 body.append(head + text_block(parts[0][0]))
             else:  # a universe by wave (STANDARD.md §4.1)
@@ -1945,16 +1943,29 @@ source confirms them, and <span class="corrected">proposed correction</span> whe
                              + self.plain_origin(next(iter(origins.values()))))
             if any(v.get("kind") == "missing" for v in values):
                 notes.append((f"With <code>--codes</code>" if has_script else "With <code>codes=True</code>")
-                             + ", an extract keeps each missing-value code in a column beside the answers, "
+                             + ", an extract keeps each missing-value code in a column beside the values, "
                              f"<code>{esc(rec['name'])}__code</code>.")
             body.append("".join(f"<p>{n}</p>" for n in notes))
         if valid_ranges(rec):
             rs = valid_ranges(rec)
-            items = [("Valid range" if len(rs) == 1 else "Valid ranges",
-                      "<br>".join(esc(range_text(r)) for r in rs))]
+            places = rec.get("implied_decimals")
+            head = "Valid range" if len(rs) == 1 else "Valid ranges"
+            items = [(head + (", as stored" if places else ""), "<br>".join(esc(range_text(r)) for r in rs))]
+            if places:
+                scale = lambda x: x / 10 ** places if isinstance(x, (int, float)) else x
+                items.append((f"{head}, after an extract divides by {10 ** places:,}", "<br>".join(
+                    esc(range_text(dict(r, min=scale(r.get("min")), max=scale(r.get("max"))))) for r in rs)))
             if range_notes(rec):
                 items.append(("Range note", "<br>".join(esc(n) for n in range_notes(rec))))
             body.append(dl(items))
+            segments = self.value_segments(rec)
+            if segments:
+                body.append("<p>Some values in the range have their own labels, so not every value is a plain "
+                            "number:</p>" + table(["Values", "Meaning"], segments)
+                            + "<p>An extract keeps these values as they are, including the labeled ones.</p>")
+            if places:
+                body.append(f'<p class="origin">The ranges are {esc(pub_short)}’s documented bounds, not the '
+                            "smallest and largest values in the data.</p>")
 
         av = rec.get("availability") or []
         if av and not (answers and len(av) == 1 and not any(d in av[0] for d in AVAIL_DIMS)):
@@ -2076,9 +2087,10 @@ source confirms them, and <span class="corrected">proposed correction</span> whe
     PLAIN_STORAGE = {"integer": "whole numbers", "float": "numbers", "string": "text", "date": "dates",
                      "datetime": "dates and times", "boolean": "true or false", "geometry": "shapes"}
     PLAIN_FIELDS = {"record": "Everything not listed below", "codes": "Which codes are missing values",
-                    "values": "Codes and labels", "availability": "Number of answers", "questions": "Question text",
-                    "universe": "Who was asked", "label": "Label", "storage_type": "Stored as",
-                    "measure": "Kind of answer", "variable_type": "How it was produced", "data_location": "Columns",
+                    "values": "Codes and labels", "availability": "Nonmissing count", "questions": "Question text",
+                    "universe": "Who is included", "universe_plain": "Who is included, in plain words",
+                    "label": "Label", "storage_type": "Stored as",
+                    "measure": "Kind of value", "variable_type": "How it was produced", "data_location": "Columns",
                     "description": "Description", "notes": "Notes", "units": "Units"}
 
     def source_ref(self, sid):
@@ -2122,7 +2134,7 @@ source confirms them, and <span class="corrected">proposed correction</span> whe
         if o.get("note"):
             text += f" {esc(o['note'])}"
         if kind == "rule":
-            text += f' <span class="origin">({esc(o.get("rule"))} {esc(o.get("rule_version"))})</span>'
+            text += f'<br><span class="origin">Rule: <code>{esc(o.get("rule"))}</code>, version {esc(o.get("rule_version"))}</span>'
         return text
 
     def answers_text(self, rec):
@@ -2140,6 +2152,44 @@ source confirms them, and <span class="corrected">proposed correction</span> whe
             text += f"; {sum(v['n'] for v in miss):,} missing values ({', '.join(parts)})"
         return text
 
+    @staticmethod
+    def value_segments(rec):
+        """Rows [values, meaning] for a numeric variable whose one integer range holds codes with their own
+        labels (age 80 = "80-84 years of age"): the plain stretches and the labeled codes, in order."""
+        rs = valid_ranges(rec)
+        if rec.get("measure") not in ("continuous", "count") or len(rs) != 1:
+            return []
+        lo, hi = rs[0].get("min"), rs[0].get("max")
+        if not all(isinstance(x, int) for x in (lo, hi)):
+            return []
+        def restates(code, label):      # "1 TIME MARRIED", "0 = none": the number itself, not a group
+            if not label.strip():
+                return True
+            m = re.match(r"\s*(-?[\d,]+)(\s*[-+–]|\s+or\b|\s+to\b)?", label)
+            if m and not m.group(2):
+                return m.group(1).replace(",", "") == str(code)
+            return code == 0 and re.match(r"\s*(none|zero|no\b)", label, re.I) is not None
+        inside = sorted((v["code"], v.get("label") or "") for v in rec.get("values") or []
+                        if v.get("kind") == "valid" and isinstance(v.get("code"), int) and lo <= v["code"] <= hi
+                        and not restates(v["code"], v.get("label") or ""))
+        # Only a few labeled codes beside a stretch of plain numbers at either end (top-coded age); a range
+        # whose codes are all labeled (NSFG ADDEXP's 0, 5, 10, ...) is already clear from the codes table.
+        if not inside or len(inside) > 5 or not (lo < inside[0][0] or inside[-1][0] < hi):
+            return []
+        rows, start = [], lo
+        n = lambda x: f"{x:,}" if abs(x) >= 100_000 else str(x)
+        span = lambda a, b: esc(f"{n(a)} to {n(b)}" if b > a and a < 0 else f"{n(a)}–{n(b)}" if b > a else n(a))
+        for i, (code, label) in enumerate(inside):
+            if code > start:      # a stretch between two labeled codes may not occur at all (80 = 80-84)
+                rows.append([span(start, code - 1), "the number itself" if i == 0
+                             else "no label in the documentation"])
+            rows.append([esc(n(code)), esc(label)])
+            start = code + 1
+        if start <= hi:     # after a top code ("29 or greater") there may be no values at all
+            rows.append([span(start, hi), "no label in the documentation" if lo < inside[0][0]
+                         else "the number itself"])
+        return rows
+
     def kind_text(self, rec, signature):
         """"Categorical, yes or no; a direct answer or observation, not a recode; stored as whole numbers"."""
         parts = []
@@ -2151,7 +2201,9 @@ source confirms them, and <span class="corrected">proposed correction</span> whe
         if rec.get("variable_type"):
             parts.append(self.PLAIN_VARIABLE_TYPE.get(rec["variable_type"], rec["variable_type"]))
         if rec.get("storage_type"):
-            parts.append("stored as " + self.PLAIN_STORAGE.get(rec["storage_type"], rec["storage_type"]))
+            places = rec.get("implied_decimals")
+            parts.append("stored as " + self.PLAIN_STORAGE.get(rec["storage_type"], rec["storage_type"])
+                         + (f" with {places} implied decimal place{'s' if places > 1 else ''}" if places else ""))
         text = "; ".join(parts)
         return esc(text[0].upper() + text[1:]) if text else ""
 
@@ -2174,7 +2226,7 @@ source confirms them, and <span class="corrected">proposed correction</span> whe
 
     def means_text(self, v):
         if v.get("kind") == "valid":
-            return "an answer"
+            return "not missing"
         if v.get("kind") == "unresolved":
             return "unresolved: the sources don’t say"
         types = [self.PLAIN_MISSING.get(t, t) for t in v.get("missing_types") or []]
@@ -2189,19 +2241,36 @@ source confirms them, and <span class="corrected">proposed correction</span> whe
             return f"empty, or your value with <code>{esc(how)}</code>"
         return "empty"
 
+    def flags_of(self, rel, tab, name):
+        """The imputation flags that mark a variable's values, by their flag_for."""
+        if not hasattr(self, "_flags"):
+            self._flags = {}
+            for (r_rel, r_tab, r_name), r in self.records.items():
+                if r.get("variable_type") == "imputation_flag":
+                    for f in r.get("flag_for") or []:
+                        self._flags.setdefault((r_rel, r_tab, f), []).append(r_name)
+        return self._flags.get((rel, tab, name), [])
+
     def file_examples(self, rel, tab):
-        """The ID and weight variables of one release's file, and how many weights it has."""
+        """The columns that identify a row of one release's file (its declared key, else its first ID) and
+        its weights."""
         recs = [rec for r, t, rec in self.index.entries if r == rel and t == tab]
-        ids = [x["name"] for x in recs if x.get("measure") == "identifier"]
+        tdef = next((x for r in self.ds.get("releases", []) if r["id"] == rel for x in r.get("tables") or []
+                     if x.get("id") == tab), {})
+        ids = list(tdef.get("key") or []) or [x["name"] for x in recs if x.get("measure") == "identifier"][:1]
         weights = [x["name"] for x in recs if x.get("measure") == "weight"]
-        return (ids[0] if ids else None), weights
+        return ids, weights
 
     def get_data_section(self, rec, rel, tab, has_script, repo, here):
         """A command that extracts this variable with the file's ID and weight, keeping the kinds of
         missing value a reader most often separates (any but inapplicable) as text."""
         import shlex
-        idv, weights = self.file_examples(rel, tab)
-        names = list(dict.fromkeys(n for n in [idv, rec["name"], weights[0] if weights else None] if n))
+        ids, weights = self.file_examples(rel, tab)
+        flagged = [f for f in rec.get("flag_for") or [] if (rel, tab, f) in self.records]
+        self.flags_of(rel, tab, rec["name"])
+        flags = self._flags.get((rel, tab, rec["name"]), [])
+        names = list(dict.fromkeys(n for n in [*ids, *flagged, rec["name"], *flags, weights[0] if weights else None]
+                                   if n))
         types = []
         for v in rec.get("values") or []:
             for t in v.get("missing_types") or []:
@@ -2209,6 +2278,8 @@ source confirms them, and <span class="corrected">proposed correction</span> whe
                     types.append(t)
         rank = {t: i for i, (t, *_) in enumerate(vocab.MISSING_TYPES)}
         types = sorted(types, key=lambda t: rank.get(t, len(rank)))[:2]
+        if rec.get("measure") in ("continuous", "count", "weight", "identifier"):
+            types = []      # a numeric column stays numeric: missing codes become empty
         labels = {t: "DK" if t == "dk" else self.PLAIN_MISSING.get(t, t).capitalize() for t in types}
         out = f"{rec['name'].lower()}.csv"
         if has_script:
@@ -2255,7 +2326,7 @@ source confirms them, and <span class="corrected">proposed correction</span> whe
             items.append((f"name ({a['name']} → {b['name']})", True))
         for field, getter, word in (("label", lambda r: r.get("label"), "label"),
                                     ("question", question, "question wording"),
-                                    ("universe", lambda r: universe_text(r.get("universe")) or None, "who was asked"),
+                                    ("universe", lambda r: universe_text(r.get("universe")) or None, "who is included"),
                                     ("description", lambda r: r.get("description"), "description")):
             x, y = getter(a), getter(b)
             if not x and not y:
@@ -2314,10 +2385,13 @@ source confirms them, and <span class="corrected">proposed correction</span> whe
             items.append(("valid range", True))
             texts.append(("valid range", "; ".join(range_text(r) for r in valid_ranges(a)) or "none",
                           "; ".join(range_text(r) for r in valid_ranges(b)) or "none"))
+        if "implied_decimals" in changes:
+            d = changes["implied_decimals"]
+            items.append((f"implied decimals ({d['from'] or 0} → {d['to'] or 0})", True))
         if "measure" in changes:
-            items.append(("kind of answer", False))
+            items.append(("kind of value", False))
         # Relations the link states that the documentation doesn't show: a judgment, or the publisher's word.
-        shown = {"universe_changed": "who was asked" in {w for w, _, _ in texts},
+        shown = {"universe_changed": "who is included" in {w for w, _, _ in texts},
                  "wording_changed": "question wording" in {w for w, _, _ in texts},
                  "codes_changed": bool(renumbered or added or dropped or kinds),
                  "labels_changed": bool(relabeled or renumbered) or any(w == "label" for w, _, _ in texts)
@@ -2378,8 +2452,9 @@ source confirms them, and <span class="corrected">proposed correction</span> whe
                      f"{esc(pub_short)}’s documentation and data.")
         else:
             text += (f" {esc(repo)} connects each release to the next and lists what changed in {esc(pub_short)}’s "
-                     "documentation. It doesn’t make the releases comparable: recoding them to one set of codes is "
-                     f"yours to do (see {self.link(here, 'using.html#combine', self.combine_title())}).")
+                     "documentation. These connections document continuity and changes across releases; they don’t "
+                     "establish that the variables are comparable, or decide how you should combine the data (see "
+                     f"{self.link(here, 'using.html#combine', self.combine_title())}).")
         out = ['<h2 id="across">Across releases</h2>', f"<p>{text}</p>"]
 
         rows, blocks, check, nothing = [], [], {}, False
@@ -2458,7 +2533,7 @@ source confirms them, and <span class="corrected">proposed correction</span> whe
                             ("codes dropped", "Codes dropped"),
                             ("missing-value kinds", "Missing-value kinds changed"),
                             ("code labels", "Code labels changed"), ("question wording", "Question wording changed"),
-                            ("who was asked", "Who was asked changed"), ("valid range", "Valid range changed"),
+                            ("who is included", "Who is included changed"), ("valid range", "Valid range changed"),
                             ("name", "Renamed")):
             if check.get(kind):
                 items.append(f"<b>{label}</b> in {esc(', '.join(e[0] for e in check[kind]))}.")
@@ -2470,7 +2545,7 @@ source confirms them, and <span class="corrected">proposed correction</span> whe
                                             f"({esc(self.how_linked(link))})"
                                             + (f": {esc(link['note'])}" if link.get("note") else "."))
         if absent_rels["universe"] and len(absent_rels["universe"]) < len(rels):
-            absent_items.append(f"Who was asked isn’t in {esc(pub_short)}’s documentation for "
+            absent_items.append(f"Who is included isn’t in {esc(pub_short)}’s documentation for "
                          f"{esc(span(absent_rels['universe'], self.order))}, so changes in it there can’t be seen.")
         if absent_rels["question"] and len(absent_rels["question"]) < len(rels):
             absent_items.append(f"The question text isn’t in {esc(pub_short)}’s documentation for "
@@ -2513,14 +2588,14 @@ source confirms them, and <span class="corrected">proposed correction</span> whe
             else:
                 a_cell = ""
             cells.append([rel_cell, name_cell, a_cell, what, how])
-        headers = ["Release", "Name", "Answers", "What changed from the release before", "How the connection was made"]
+        headers = ["Release", "Name", "Nonmissing values", "What changed from the release before", "How the connection was made"]
         if not any(c[2] for c in cells):
             headers.pop(2)
             cells = [c[:2] + c[3:] for c in cells]
         out.append(table(headers, cells))
         if nothing:
             out.append('<p class="origin">“Nothing in the documentation” means the labels, codes, and (where '
-                       "given) who was asked and the question are the same apart from case, spacing and markers "
+                       "given) who is included and the question are the same apart from case, spacing and markers "
                        "like item numbers; it doesn’t mean the two releases measure the same thing.</p>")
         if blocks:
             out.append("<h3>The changes, release by release</h3>")
@@ -2901,7 +2976,7 @@ source confirms them, and <span class="corrected">proposed correction</span> whe
             return 0
         if re.search(r"codes? (added|dropped)|missing-value kinds|data revised", texts):
             return 1
-        if "who was asked" in texts:
+        if "who is included" in texts:
             return 2
         if "question wording" in texts:
             return 3
@@ -2939,7 +3014,9 @@ source confirms them, and <span class="corrected">proposed correction</span> whe
         intro = (f"This page compares the variables {esc(repo)} includes from the {esc(old)} and {esc(new)} "
                  f"releases{' of the ' + esc(short) if short else ''}. It lists the variables in both releases "
                  f"with what changed in {esc(pub_short)}’s documentation of each, and the variables in only one "
-                 "release. The comparison covers labels, codes, question wording and who was asked. A variable "
+                 "release. The comparison covers labels, codes, valid ranges, implied decimals, question wording and who "
+                 "is included (the documented universe: the people, families or households a variable applies "
+                 "to). A variable "
                  "whose documentation didn’t change isn’t shown to measure the same thing, and decisions about "
                  "recoding or combining releases are yours (see "
                  f"{self.link(here, 'using.html#combine', self.combine_title())}).")
@@ -2997,11 +3074,17 @@ source confirms them, and <span class="corrected">proposed correction</span> whe
             check.append(f"<b>Codes added, dropped or reclassified</b> {in_some([p[1] for p in codes])}. A "
                          "variable is counted once per file, however many of its codes changed; reclassified means "
                          "a code became missing or valid, or changed its kind of missing value.")
-        who = [p for p in pairs if any("who was asked" in x for x, _ in self.real_items(p[3]))]
+        noted = [p for p in pairs if (p[2] or {}).get("note")
+                 and ((p[2] or {}).get("origin") or {}).get("origin") != "publisher"]
+        if noted:
+            check.append(f"<b>Notes beyond {esc(pub_short)}’s documentation</b> {in_some([p[1] for p in noted])}. "
+                         f"{esc(repo)} recorded what it found in the data or elsewhere, dated, on each variable’s "
+                         "page under Across releases.")
+        who = [p for p in pairs if any("who is included" in x for x, _ in self.real_items(p[3]))]
         if who:
             judged = [p for p in who if "universe_changed" in p[3]["judged"]]
             stated = [p for p in who if p not in judged]
-            text = f"<b>Who was asked changed</b> {in_some([p[1] for p in stated + judged])}."
+            text = f"<b>Who is included changed</b> {in_some([p[1] for p in stated + judged])}."
             if judged:
                 dates = sorted({(p[2].get("origin") or {}).get("date") for p in judged} - {None})
                 g = grouped([p[1] for p in judged])
@@ -3102,15 +3185,15 @@ source confirms them, and <span class="corrected">proposed correction</span> whe
             + ("<i>data revised</i>, the publisher says it changed values in the data; " if revised else "")
             + "<i>new labels for N codes</i>, "
             "codes whose labels were reworded; <i>label</i>, the variable’s label; <i>nothing in the "
-            "documentation</i>, the labels, codes, and (where given) who was asked and the question are the same "
+            "documentation</i>, the labels, codes, and (where given) who is included and the question are the same "
             "apart from case, spacing and markers like item numbers. That doesn’t mean the two releases measure "
             "the same thing.</li>"
-            f"<li><b>How connected:</b> why {esc(repo)} treats the two as one variable. <i>{esc(pub_short)} says "
+            f"<li><b>How connected:</b> the basis for linking the variables across releases. <i>{esc(pub_short)} says "
             f"so</i>: {esc(pub_short)}’s documentation names them as one variable. <i>A rule</i>: a written rule, "
             f"such as “the same name”, applied the same way everywhere; not a statement by {esc(pub_short)}. "
             "<i>A judgment</i>: dated, with the reason on the variable’s page.</li>"
             "<li><b>Order:</b> by the kind of change, the kinds most likely to need recoding first: renumbered "
-            "codes; codes added, dropped or reclassified; who was asked; question wording; names; other changes; "
+            "codes; codes added, dropped or reclassified; who is included; question wording; names; other changes; "
             "nothing. It isn’t a measure of how much the meaning changed.</li></ul>")
 
     def design_pairs(self, old, new):
@@ -3307,7 +3390,7 @@ def columns_text(loc):
 
 
 CORRECTED_FIELD = {"questions": "Question text", "label": "Label", "values": "Codes", "availability": "Years asked",
-                   "universe": "Who was asked", "description": "Description"}
+                   "universe": "Who is included", "description": "Description"}
 STATUS = {True: "Confirmed", False: "Proposed"}
 
 

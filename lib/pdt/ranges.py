@@ -62,7 +62,11 @@ def without_notes(record):
 def range_text(r):
     """One range for people: "101-107 (days per week), top-coded"."""
     def num(x):
-        return f"{x:,.4f}".rstrip("0").rstrip(".") if isinstance(x, float) and not x.is_integer() else str(x)
+        if isinstance(x, float) and x.is_integer():
+            x = int(x)
+        if isinstance(x, float):
+            return f"{x:,.4f}".rstrip("0").rstrip(".")
+        return f"{x:,}" if isinstance(x, int) and abs(x) >= 100_000 else str(x)
     text = f"{num(r.get('min', ''))}–{num(r.get('max', ''))}"
     if r.get("label"):
         text += f" ({r['label']})"

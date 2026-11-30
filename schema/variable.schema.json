@@ -152,6 +152,11 @@
       "type": "integer",
       "minimum": 1
     },
+    "universe_plain": {
+      "description": "A plain-language reading of a universe the publisher states as an expression (\"H_HHTYPE = 1\"), by a rule or by hand; its origin goes in provenance.fields.universe_plain. universe keeps the publisher's text.",
+      "type": "string",
+      "minLength": 1
+    },
     "universe": {
       "description": "Who was asked, verbatim from the publisher when available. A list of {text, waves} when it differs by wave.",
       "oneOf": [
@@ -242,6 +247,7 @@
               "valid_range",
               "units",
               "universe",
+              "universe_plain",
               "availability",
               "notes",
               "source_location",

@@ -311,7 +311,7 @@ def test_variable_page_for_one_release(repo_dir):
     page = read(repo_dir, "variables/q1.html")
     assert "This page documents <code>" in page and "shows where each fact came from" in page
     assert "<h2>Get the data</h2>" in page and ("--vars" in page or "extract(" in page)
-    assert "In an extract" in page and "an answer" in page
+    assert "In an extract" in page and "not missing" in page
     assert "<dt>Storage type</dt>" not in page and "<h2>Provenance" not in page
     assert "hand:" not in page and "rule:" not in page
 
@@ -437,3 +437,34 @@ def test_long_release_links_to_the_variables_index(repo_dir, monkeypatch):
     index = read(repo_dir, "variables.html")
     assert index.index('href="variables/q1.html"') < index.index('href="variables/q2.html"')
     assert 'href="variables.html"' in read(repo_dir, "index.html")
+
+
+def test_value_segments_show_labeled_values_inside_a_range():
+    """CPS ASEC A_AGE: 0-85, with 80 = 80-84 and 85 = 85+; between two labeled codes nothing is claimed."""
+    from pdt.site import Site
+    rec = {"measure": "continuous", "valid_range": {"min": 0, "max": 85},
+           "values": [{"code": 80, "label": "80-84 years of age", "kind": "valid"},
+                      {"code": 85, "label": "85+ years of age", "kind": "valid"}]}
+    assert Site.value_segments(rec) == [["0–79", "the number itself"], ["80", "80-84 years of age"],
+                                        ["81–84", "no label in the documentation"], ["85", "85+ years of age"]]
+    assert Site.value_segments(dict(rec, measure="categorical")) == []
+    assert Site.value_segments(dict(rec, values=[])) == []
+
+
+def test_range_text_groups_large_bounds():
+    from pdt.ranges import range_text
+    assert range_text({"min": 0, "max": 9999999999}) == "0–9,999,999,999"
+    assert range_text({"min": 0.0, "max": 99999999.99}) == "0–99,999,999.99"
+    assert range_text({"min": 1972, "max": 2024}) == "1972–2024"
+
+
+def test_value_segments_skip_labels_that_restate_the_number():
+    from pdt.site import Site
+    income = {"measure": "continuous", "valid_range": {"min": -999999, "max": 99999999},
+              "values": [{"code": 0, "label": "none", "kind": "valid"}]}
+    times = {"measure": "count", "valid_range": {"min": 1, "max": 95},
+             "values": [{"code": c, "label": f"{c} TIMES MARRIED", "kind": "valid"} for c in (1, 2, 3)]}
+    gss_age = {"measure": "continuous", "valid_range": {"min": 18, "max": 89},
+               "values": [{"code": 89, "label": "89 or older", "kind": "valid"}]}
+    assert Site.value_segments(income) == [] and Site.value_segments(times) == []
+    assert Site.value_segments(gss_age) == [["18–88", "the number itself"], ["89", "89 or older"]]
