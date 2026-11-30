@@ -2215,10 +2215,16 @@ metadata, not by the publisher. Corrections to the publisher's documentation are
 
         body.append(self.get_data_section(rec, rel, tab, has_script, repo, here))
 
-        if applied:
+        others = [(m, a) for m in lineage.members if m != key for a in self.index.corrected.get(m, [])]
+        if applied or others:
             body.append("<h2>Corrections</h2>")
-            for a in applied.values():
+            if others and not applied:
+                body.append(f"<p>None in {esc(rel)}. These are in other releases on this page.</p>")
+            for m, a in [(key, a) for a in applied.values()] + others:
                 c = self.corrections[a["id"]]
+                if m != key:
+                    body.append(f'<p class="label">In {esc(m[0])}' + (f" / {esc(m[1])}" if m[1] else "")
+                                + (f" (as <code>{esc(m[2])}</code>)" if m[2] != rec["name"] else "") + ":</p>")
                 ev = "".join(f"<li>{esc(e.get('citation'))}"
                              + (f' — <a href="{esc(e["url"])}">{esc(e["url"])}</a>' if e.get("url") else "")
                              + (f'<blockquote>{esc(e["quote"])}</blockquote>' if e.get("quote") else "")
