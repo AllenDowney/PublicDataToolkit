@@ -341,6 +341,11 @@ def check_references(repo, result):
         for s in r.get("sources", []):
             if s not in source_ids:
                 result.fail("C2", f"release {r['id']}: unknown source {s}")
+        if r.get("key") and not r.get("tables"):
+            names_here = {rec["name"] for rec in repo.tables[r["id"]].get(None, [])}
+            for col in r["key"]:
+                if names_here and col not in names_here:
+                    result.fail("C2", f"release {r['id']}: key column {col} has no record")
         table_ids = {t["id"] for t in r.get("tables", [])}
         for t in r.get("tables", []):
             for s in t.get("sources", []):

@@ -294,6 +294,12 @@
       "items": {
         "type": "object",
         "properties": {
+            "key": {
+              "description": "For a release without tables: the columns that identify a row (GSS: year and id). A release with tables gives each table's key instead.",
+              "type": "array",
+              "items": { "$ref": "common.schema.json#/$defs/name" },
+              "minItems": 1
+            },
           "id": {
             "description": "Directory name under metadata/releases/, e.g. 7224r3a or 20260205.",
             "$ref": "common.schema.json#/$defs/id"
