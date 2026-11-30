@@ -224,7 +224,7 @@ Matching hashes shows the behavior was kept, not that it was right.
 | 1 | Finish standard names (Task 83, built and tested); define chain identity and `metadata/lineages.jsonl`. **Done 2026-11-30** (v0.2.10 tagged; pdt-nsfg live on it) |
 | 2 | Specify the `load` contract: ambiguity, availability, record keys, the report, `design=`, `version=`; work through GSS and CPS ASEC calls on paper. **Written 2026-11-30:** [`load_contract.md`](load_contract.md) |
 | 3 | Fix the known missing-code errors (Task 84), with regression tests. **Done 2026-11-30** (pdt-nsfg 525c02a; plus strata and clusters for 2002–2015-2017) |
-| 4 | A minimal local `load`, as in section 3, with layer-1 tests |
+| 4 | A minimal local `load`, as in section 3, with layer-1 tests. **Done 2026-11-30** (`lib/pdt/loader.py`, 0.2.11, local) |
 | 5 | pdt-nsfg's versioned data release with its manifest (Allen's OK); downloading and caching |
 | 6 | `USING.md`, the agent skill, the index led by chains, issue templates |
 | 7 | Layer-1 tests, then a fresh-agent discovery test (layer 2), before any knowledge moves out of MarriageNSFG, to measure what the abstraction alone gains |

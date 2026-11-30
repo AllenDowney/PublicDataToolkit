@@ -56,6 +56,20 @@ A design goal: someone who uses a dataset repo like pdt-nsfg should be able to p
   - **The test:** `tests/test_missing_codes.py` fails on any valid code labeled like a missing value. Its two listed exceptions are QDICMO's "(Month unknown)" dates and STRLOPER's "type unknown" category.
   - **Checks:** `pdt check` reports 0 failures, and every data file's round trip is exact.
 
+- 2026-11-30: step 4 done, locally: `pdt.load` v1 in `lib/pdt/loader.py`, version 0.2.11 (not tagged). It follows the contract except `version=`, which waits for the data release (step 5):
+  - the call and the refusals as specified;
+  - the structured `LoadReport`;
+  - numeric columns stay numeric after stacking;
+  - one representation transform the contract didn't list: a release that stores a numeric variable as text (the NSFG's 2002 CASEID) is read as numbers when the other releases store numbers, and the report says so.
+
+  Tests: 10 layer-1 tests in `lib/tests/test_load.py`, 414 in all.
+- Run on pdt-nsfg's real data: FMARITAL, AGEBABY1, CMBIRTH, CMINTVW, AGE_R and PARITY across ten releases with `design=True` give 75,769 rows, all numeric, key (release, CASEID). Strata and clusters are filled from 2002 on and null before.
+- Gaps the availability matrix shows:
+  - 1982 CMBIRTH isn't linked to the later CMBIRTH (`not_connected`);
+  - AGEBABY1 is stored without its decimal point (2408 is 24.08 years), with no `implied_decimals` declared.
+
+  Both are step 8 items.
+
 ## Decisions
 
 - 2026-11-30 (Allen), the contract's three choices: `design_weight`/`design_strata`/`design_psu`; every current release by default, stopping on overlap; `design=True` stops where a release declares no design.
