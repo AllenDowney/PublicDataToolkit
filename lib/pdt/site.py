@@ -741,8 +741,9 @@ metadata, not by the publisher. Corrections to the publisher's documentation are
                    ["The data files", "Counted or read from the publisher\'s data files, such as which releases "
                     "have a variable" if multi else "Counted or read from the publisher\'s data files"],
                    ["A rule", "Derived by applying a documented rule the same way everywhere, such as classifying a "
-                    "code labeled \u201cREFUSED\u201d as a refusal, or connecting variables with the same name in "
-                    "two releases and listing what differs"],
+                    "code labeled \u201cREFUSED\u201d as a refusal"
+                    + (", or connecting variables with the same name in two releases and listing what differs"
+                       if multi else "")],
                    ["A judgment", "Decided case by case, with its reason and date"]]
         text = (f"<h2>Where each piece of information comes from</h2><p>Every fact in {esc(name)} is labeled with "
                 "where it came from, and each variable\'s page shows the label next to the fact:</p>"
@@ -758,7 +759,10 @@ metadata, not by the publisher. Corrections to the publisher's documentation are
             f"<h2>How it\'s checked</h2><p>Before changes are published, <code>pdt check</code> and the data "
             f"build confirm that:</p><ul><li>{esc(name)}\'s converted files hold exactly the variables it has records "
             f"for: every column has a record, and every record has a column;</li><li>every code the conversion sets aside as missing appears in the variable\'s record, with its "
-            "label and kind, and the releases each variable is listed in match the data;</li><li>the records follow the same structure as every other "
+            "label and kind, and the " + (f"releases each variable is listed in" if multi else
+                                         f"{esc(self.plural('wave'))} each variable is listed in"
+                                         if self.waves_in_file else "counts of its values")
+            + " match the data;</li><li>the records follow the same structure as every other "
             "PublicDataToolkit repository;</li><li>for the variables it covers, the converted data, with the "
             "missing-value codes put back, give the publisher\'s original values, cell by cell.</li></ul><p>These checks show that "
             f"{esc(name)} is consistent with the publisher\'s files. They don\'t show that every judgment is right, "
@@ -2558,7 +2562,7 @@ metadata, not by the publisher. Corrections to the publisher's documentation are
         """[2003, ..., 2019, 2021, ...] -> "2003–2019, 2021–2025"."""
         ws = list(waves or [])
         if not all(isinstance(w, int) or str(w).isdigit() for w in ws):
-            return ", ".join(map(str, ws))
+            return ", ".join(map(str, ws)) if len(ws) <= 3 else f"{ws[0]} to {ws[-1]}"
         ns = sorted(int(w) for w in ws)
         runs, start = [], None
         for i, n in enumerate(ns):
@@ -2733,7 +2737,8 @@ metadata, not by the publisher. Corrections to the publisher's documentation are
         ws = [w for w in design["weights"] if w["name"] in weights]
         if len(ws) > 1:
             text += ("The weights cover different " + esc(self.plural("wave")) + ": "
-                     + "; ".join(self.weight_text(w) for w in ws) + ". ")
+                     + "; ".join(self.weight_text(w) + ("" if w.get("waves") else f" (every {esc(self.dim_label('wave'))})")
+                                 for w in ws) + ". ")
         elif weights and weights[0] != rec["name"]:
             text += f"<code>{esc(weights[0])}</code> is the file’s weight"
             text += (", and " + " and ".join(f"<code>{esc(x)}</code>" for x in sp) + " are its variance strata and "
