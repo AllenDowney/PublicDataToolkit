@@ -631,18 +631,22 @@ metadata, not by the publisher. Corrections to the publisher's documentation are
         """"<code>.d</code> don't know (4,230 variables), <code>.d</code> can't choose (863)": the publisher's
         codes for a kind of missing value, as labeled, most used first."""
         from collections import Counter
-        c, shown = Counter(), {}
+        c, shown, others = Counter(), {}, {}
         for r, _, rec in self.index.entries:
             if r != release_order(self.ds)[-1]:
                 continue
             for v in rec.get("values") or []:
-                if (v.get("missing_types") or [None])[0] == mtype and len(v.get("missing_types")) == 1:
+                ts = v.get("missing_types") or []
+                if mtype in ts:
                     k = (str(v.get("code")), (v.get("label") or "").lower())       # NIU and niu are one code
                     c[k] += 1
                     shown.setdefault(k, v.get("label") or "")
-        top = c.most_common(3)
-        return "; ".join(f"<code>{esc(code)}</code> {esc(shown[(code, low)])} ({n:,} variable{'s' if n > 1 else ''})"
+                    others[k] = [self.PLAIN_MISSING.get(t, t) for t in ts if t != mtype]
+        top = c.most_common(5)
+        text = "; ".join(f"<code>{esc(code)}</code> {esc(shown[(code, low)])} ({n:,} variable{'s' if n > 1 else ''}"
+                         + (f"; also {esc(', '.join(others[(code, low)]))}" if others[(code, low)] else "") + ")"
                          for (code, low), n in top)
+        return text + (f"; and {len(c) - len(top)} more" if len(c) > len(top) else "")
 
     def combine_title(self):
         if not (self.waves_in_file and (self.revised_releases or len(self.order) < 2)):
@@ -2256,8 +2260,12 @@ metadata, not by the publisher. Corrections to the publisher's documentation are
         miss = [v for v in rec.get("values") or [] if v.get("kind") != "valid" and isinstance(v.get("n"), int)
                 and v["n"]]
         if miss:
-            parts = [f"{v['n']:,} {esc(self.PLAIN_MISSING.get((v.get('missing_types') or [''])[0]) or v.get('label') or v.get('code'))}"
-                     for v in miss]
+            by = {}         # by kind (several kinds on one code: "skipped or inapplicable"), not by code
+            for v in miss:
+                ts = v.get("missing_types") or []
+                kind = " or ".join(self.PLAIN_MISSING.get(t, t) for t in ts) or str(v.get("label") or v.get("code"))
+                by[kind] = by.get(kind, 0) + v["n"]
+            parts = [f"{n:,} {esc(k)}" for k, n in by.items()]
             text += f"; {sum(v['n'] for v in miss):,} missing values ({', '.join(parts)})"
         return text
 
@@ -2369,6 +2377,11 @@ metadata, not by the publisher. Corrections to the publisher's documentation are
         if v.get("kind") == "valid":
             return f"<code>{esc(v.get('code'))}</code>"
         types = v.get("missing_types") or []
+        if v.get("kind") == "missing" and len(types) > 1:
+            how = ("--missing " + " ".join(f"{t}=X" for t in types) if has_script
+                   else "missing={" + ", ".join(f'"{t}": X' for t in types) + "}")
+            return (f"empty; the file can’t tell its {len(types)} kinds apart, so it gets your value X only when "
+                    f"every kind is given the same one (<code>{esc(how)}</code>)")
         if v.get("kind") == "missing" and types:
             how = f"--missing {types[0]}=…" if has_script else f'missing={{"{types[0]}": …}}'
             return f"empty, or your value with <code>{esc(how)}</code>"
