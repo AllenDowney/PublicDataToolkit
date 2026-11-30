@@ -17,12 +17,17 @@ Files: `planning/site_rollout.md`, this file, `planning/site_drafts/<dataset>.md
 
 Saved for Allen (2026-11-29); work continues around them.
 
+0. **Publish v0.2.7 and pdt-nsfg.** The toolkit's v0.2.7 is merged locally (79c8fcc), not tagged or pushed. The live pdt-nsfg site names the tool and a task ("Claude (PublicDataToolkit Task 35/75)") on 17 pages, in corrections and one link note. pdt-nsfg is regenerated with v0.2.7 and committed locally (05238a4 records, ca73ff8 views), with none. Pushing needs Allen's OK: tag v0.2.7 and push the toolkit, then push pdt-nsfg; pdt-gss and pdt-cps-asec move to v0.2.7 when their next changes go out.
 1. **Orange's blocked edits.** Orange's session refused its edits recording terms decisions in pdt-anes-cdf (Allen's ANES decision) and earlier in pdt-chicago-crimes. Main didn't make them from its own session (that would get around the check). Approve them in orange's session, or tell main to make them.
 2. **NSDUH Data Users' Guides** (red): SAMHSA's PDFs sit behind a bot check. Downloading the 2024 and 2025 guides by hand into ~/pdt-nsduh/data/raw/ would let red check pooling across 2024–2025 (strata 4xxxx → 5xxxx) and why 2025 has 50,400 rows against 58,633 in 2024.
 3. **BLS copyright page** (optional now): Allen's contractor rule settles pdt-nlsy97's basis. Reading https://www.bls.gov/opub/copyright-information.htm would confirm the quote pdt-atus and pdt-nlsy97 use (read 2026-11-20).
 5. **PISA, the OECD's sub-licence clause** (orange): "When sharing or licensing work created using the Data, you agree to include the same acknowledgment requirement in any sub-licenses that you grant." Does pdt-pisa need anything beyond the site and README saying so (a LICENSE clause)?
 6. **PISA, adaptation** (orange): the OECD's terms (section 1.2) require a disclaimer on adaptations of its written content ("This is an adaptation of an original work by the OECD..."). The records quote and reformat codebook labels. Does that count as an adaptation needing the disclaimer?
 4. **FARS ARF:** settled from NHTSA's April 2026 manual (2024 is the Annual Report File); a look at NHTSA's 2024 folder would confirm it.
+
+## Progress, continued
+
+- 2026-11-29: the first round of sites came back with about 90 generator requests (planning/generator_batch_027.md). Main wrote v0.2.7 in a separate worktree (~/pdt-toolkit-v027, branch v027) after a worker's build picked up half-finished code from the shared checkout; blue fixed C2 and the extract on its own branch. All 19 sites build; the NSFG, GSS and CPS ASEC diffs against v0.2.6 are the intended changes. Merged into the shared checkout as version 0.2.7 (79c8fcc), not tagged. Workers told to regenerate and run their next review passes.
 
 ## Decisions
 
