@@ -1,6 +1,6 @@
 # A client project using a dataset repo: what failed, and how to recover
 
-A design for discussion (Task 85). No code until Allen has read it.
+A design for discussion (Task 85). No code until Allen has read it. Revised after an outside review ([`review_3.md`](review_3.md)).
 
 ## The goal
 
@@ -21,11 +21,20 @@ MarriageNSFG Task 22 (opened 2026-11-30) replaces that project's own NSFG reader
 | The data comes from a sibling checkout of pdt-nsfg with `make data` run in it, which needs NCHS's raw files downloaded first | There's no published data release. pdt-nsfg's README, under "How to get the data", points to CDC's FTP site. |
 | Allen carried questions and requests between the threads | There's no written contract (what pdt-nsfg does, what's left to the client) and no channel for requests. |
 
-## Diagnosis: abstraction first, discovery second
+## Diagnosis: four failures, abstraction the largest
 
-Allen asked whether the wrapper repos give the wrong level of abstraction, or whether client agents don't find the right level of access. Mostly the first.
+Allen asked whether the wrapper repos give the wrong level of abstraction, or whether client agents don't find the right level of access. Mostly the first. The review splits the failure in four, which can be fixed and tested separately:
 
-**Abstraction.** pdt-nsfg's interface is one release and one file at a time, under each release's own names, with data you build yourself. That matches how NCHS publishes, not how a client uses it. MarriageNSFG wants a few dozen variables across ten releases, stacked, under one name each, with missing values handled. pdt-nsfg already has most of the facts needed for that (links, missing types, design, keys) but exposes none of it as data access. The client agent did find the right entry point (`pdt.extract`); what it found was too low-level, so it rebuilt the missing layer itself. That's the failure: the harmonizing the project exists to provide was done again, by hand, in the client.
+| Failure | Symptom | Remedy |
+|---|---|---|
+| Access | The client has to get NCHS's files and build pdt-nsfg's | A published, versioned data release |
+| Abstraction | The client rebuilds access across releases | `pdt.load` |
+| Knowledge | Missing or wrong metadata forces workarounds (the missing-code gaps) | Metadata fixes (Task 84) |
+| Discovery | The agent can't find the intended way in | A public contract and agent skill |
+
+The failures interact. A better abstraction makes wrong metadata worse, because a client looks at the raw codes less, so the known errors get fixed before `load` becomes the recommended way in.
+
+**Abstraction.** pdt-nsfg's interface is one release and one file at a time, under each release's own names, with data you build yourself. That matches how NCHS publishes, not how a client uses it. MarriageNSFG wants a few dozen variables across ten releases, stacked, under one name each, with missing values handled. pdt-nsfg already has most of the facts needed for that (links, missing types, design, keys) but exposes none of it as data access. The client agent did find the right entry point (`pdt.extract`); what it found was too low-level, so it rebuilt the missing layer itself, with knowledge pdt-nsfg already holds: the links across releases, the names, the keys, the representation of numbers, the meaning of special codes.
 
 **Discovery.** Even the interface that exists is hard to find:
 
@@ -51,90 +60,179 @@ Allen asked the MarriageNSFG agent the same question. It reached the same diagno
 
 On CaseID it reads the evidence a little differently. pdt's lookup handled the spelling, and the bug was in MarriageNSFG's old reader. The two readings agree on the cause: the published names and keys are per release, and any new stacking code hits that.
 
+## The principle
+
+PDT provides standardized access to the data and reusable, documented harmonization operations. It doesn't silently choose analytical harmonizations for the researcher. PDT can own an operation's implementation without owning the researcher's decision to use it.
+
+Every piece of knowledge a client might hold falls in one of four categories, which say when and how PDT applies it (this replaces the earlier "would a second client need it" test, since reusable isn't the same as factual):
+
+| Category | Example | What PDT does |
+|---|---|---|
+| Source fact | 9xxxx in a century-month date means the month is unknown | Documents it in the records |
+| Representation | ADDEXP stored with an implied decimal place | Applies it automatically, and says so in the report |
+| Semantic derivation | A man not asked how many children he has, because he has none, has 0 | Offers it explicitly, with its condition and source |
+| Analytical choice | Collapsing FMARITAL's categories | Leaves it to the client, or offers a named, opt-in recipe |
+
 ## Recovery
 
-### 1. A client interface: one call for the data across releases
+### 1. Two public interfaces
 
-Add to the shared library (so every dataset repo gets it) a function and a command:
+| | `extract` (exists) | `load` (new) |
+|---|---|---|
+| Built around | The publisher's files | The researcher's variables |
+| Releases | One | One or many |
+| Names | Each release's | Standard and chain names |
+| For | Migration, debugging, checking against the publisher | New analyses |
+| Requires knowing | The file structure | Which variables |
+
+Both stay public. `load` is a higher-level view of the same records and files, not a replacement.
+
+### 2. Names
+
+| Name | Example | Role |
+|---|---|---|
+| Publisher's | `CaseID` | The source column, exactly (`published_name`, Task 83) |
+| Standard | `CASEID` | One spelling in a release (Task 83, tier 1) |
+| Chain | `FMARITAL` | A variable's identity across releases: the public name `load` takes |
+
+Chain names are a public API, so they're data, not computed at each build. `metadata/chains.jsonl` holds one line per chain: its name, its members (release, table, name) and any aliases. A rule generates it the first time, from the links and the latest release's standard name. After that a build keeps every existing chain's name and only adds new chains. (Today the site names each page after the latest release's name, recomputed at every build. That would break client code each time a release changed a name.)
+
+How chain names change:
+
+| Change | Rule |
+|---|---|
+| Rename (a better name) | The old name stays as an alias, permanently; `load` accepts it and the report notes it |
+| Merge (two chains found to be one) | Both old names become aliases of the merged chain; the report notes the merge |
+| Split (a chain held two variables) | The old name is retired. `load` stops with an error that names the successors; it never silently switches to one |
+| A wrong connection removed | The change is listed in the repo's changelog, and the report flags it for any client asking for that chain |
+
+### 3. `load` v1: small
 
 ```python
 from pdt import load
-frame = load("path/or/url/of/pdt-nsfg", ["CASEID", "FMARITAL", "AGEBABY1", "WGT"], table="female",
-             releases="all")
+result = load("AllenDowney/pdt-nsfg", ["CASEID", "FMARITAL", "AGEBABY1"], table="female",
+              releases="all", version="v1.0.0")
+frame, report = result.data, result.report
 ```
 
-- **Stacked:** one frame across the releases asked for, with a `release` column.
-- **One name per variable:** standard names from Task 83 (`CASEID` everywhere), and the chain name where the links connect different names across releases (Task 83, tier 2). The client's `{our name: NCHS name}` map then goes away. Where a variable isn't in a release, its column is null for that release, and the report says so.
-- **Missing values typed:** the same options as the extract, with "null" as the default.
-- **Representation handled:** implied decimals applied, padded IDs stripped (tier 1).
-- **Design included on request:** `weights=True` adds each release's weight, strata and PSU under one name each (`WEIGHT`, `STRATUM`, `PSU`), with a report of which publisher columns they came from. Standard errors still need the publisher's guidance on pooling, which the report repeats.
-- **A report** listing everything it did: which column each release supplied, what was renamed, every inferred correction, every "check before combining" note for the variables asked for. The client can read it and decide.
-- **Nothing else:** no recodes beyond what the records state (tier 3 stays out unless the dataset defines derived variables).
+v1 does exactly this:
 
-### 1a. Survey facts move out of client code
+- **Releases and tables:** resolves the ones asked for. In a dataset whose releases are waves (NSFG), `releases="all"` stacks them. In a dataset whose releases are cumulative (GSS, ANES), `load` reads one release and selects waves with `waves=`. There `releases="all"` is an error that explains why: stacking cumulative releases would repeat the same respondents.
+- **Names:** accepts chain names, standard names and aliases. A chain that resolves to more than one column in a release and table is an error listing the candidates; the client then names the publisher's column for that release.
+- **Data:** reads the versioned data release (section 4).
+- **Representation:** applies documented transforms (implied decimals, padded IDs).
+- **Missing values:** typed from the records, with the extract's options; null by default.
+- **Record identity:** keeps it. A stacked frame has a `release` column, and its key is (release, CASEID). NSFG CASEIDs recur across releases: 1,898 of 1988's are also in 1982. The report states the key.
+- **The report**, structured (a dataclass with `to_dict()`; `str()` renders it for people):
+  - the dataset, data release, metadata and toolkit versions;
+  - the releases asked for and used;
+  - for each output column and release: the source column, or why there is none;
+  - the transforms applied;
+  - the corrections used, with their confidence;
+  - the "check before combining" cautions for the chains asked for;
+  - an **availability matrix**, variable × release, with one status each:
+    - `present`;
+    - `absent_from_release` (the publisher's file doesn't have it; known only where the repo holds whole files);
+    - `not_in_repo` (the repo doesn't cover it);
+    - `not_connected` (a variable of that name exists but isn't linked to the chain).
 
-Each line of the client's remaining harmonization is sorted into a fact about the survey or an analysis choice. The facts move into the dataset repo, where every client gets them:
+    A null in the frame is then never ambiguous: the matrix says whether the variable was there.
+- **`design=True`:** adds each release's declared weight, strata and PSU, and the report names their source columns. It doesn't build a pooled design or choose a weighting strategy, and the report says so in those words. Strata and PSU codes can repeat across releases, so a pooled analysis must combine them with `release`; the report says that too. Where a release declares more than one weight, `load` requires `weight=` rather than guess.
 
-| Fact | Where it goes in pdt-nsfg |
+Not in v1: partial dates, semantic derivations, recipes, anything a client's analysis decides. Those come later, as named operations or derived variables built on `load`, and only where clients show the need.
+
+### 4. Data without building it, pinned
+
+- `load` reads the common-format files from the dataset repo's data release (a GitHub release asset, `version=` its tag), downloaded once and cached.
+- The release's **manifest** lists each file's SHA-256, the metadata hash it was built from, the toolkit version and the sources. `load` checks the cached files against it.
+- **Local files** (`data/processed/`) are used only when no version is pinned, or when their identity (already in each file, and checked by the extract today) matches the pinned version. A local file never silently replaces a pinned release.
+- Where the terms don't allow a data release (`terms.data` isn't `ship`), `load` says how to build the files from the publisher's, as now.
+- pdt-nsfg's sources are all `redistribution: ship`. Its first release is published with Allen's OK once `load` reads it (Task 84).
+
+### 5. A contract a client agent can read
+
+**The published surface is the whole contract.** A client agent should need nothing outside the dataset repo: not this toolkit's planning notes, and not the library's source. If an agent has to read the implementation or the project board to learn how to use the repo, the contract is incomplete.
+
+Each dataset repo gets a generated `USING.md`, linked first from the README (and the first thing under "How to get the data") and from `agent/SKILL.md`. It's organized by what the client wants to do:
+
+| You want to | Use |
 |---|---|
-| `R7_CM`, `QDICMO`, `A_DOI` are the interview date | Links joining them in one chain (hand links, with author, date and NCHS's documentation as evidence), and `panel.interview_date` in `dataset.yaml` for each release |
-| 9xxxx means "month unknown" in century-month dates | A code type for partial dates: the code is kept, typed `month_unknown` from NCHS's labels. `load` can return the year with the month null, or the publisher's adjustment, as the client asks |
-| A blank number of children means none for men not asked | A declared fact on the record: what inapplicable means (`inapplicable_means: 0`, with its source). `load` applies it on request, so the client's `inap={...}` argument becomes a flag |
-| ADDEXP/10, AGEBABY1/100 | `implied_decimals` on the records where NCHS's layout says so (tier 1), or a derived variable where it's a rescaling NCHS doesn't state |
+| Get data for variables you know | `load` |
+| Find or understand variables | `pdt search` and the metadata |
+| See the publisher's data exactly, or check your code against it | `extract` |
 
-The client keeps the choices: category collapses, its own column names, which cohorts to use. The test for each line is whether a second client would need the same line. If it would, the line is a fact and moves to the dataset repo.
+It also says:
+- what the repo does for a client (the source facts and representation it handles);
+- what it offers on request (semantic derivations, recipes);
+- what it leaves to the client (analytical choices, pooled designs, the "check before combining" cautions);
+- how to report a problem.
 
-### 2. Data without building it
+`agent/SKILL.md` gets the same three-way table, with examples from the dataset itself.
 
-`load` reads the common-format files from the dataset repo's data release (a GitHub release asset), downloaded once and cached; a local `data/processed/` is used when it exists. Where the terms don't allow a data release (`terms.data` isn't `ship`), `load` says how to build the files from the publisher's, as now. pdt-nsfg needs its first data release (NCHS's terms allow it; MarriageNSFG is already waiting on it).
+`agent/index.md` leads with the survey-level view: the chains, the releases each covers, and the key under its one name. The release × table listing comes second, for work on one file.
 
-### 3. A contract a client agent can read
+**Issues are the channel.** Client agents may file issues on the dataset repo with `gh`. The templates are structured enough to reproduce a problem without another round of questions. For a missing-code issue that means:
+- the data release version;
+- the release, table, variable and code;
+- the current classification, and a proposed one if the client has one;
+- the evidence;
+- what it does to the client.
 
-Each dataset repo gets a generated `USING.md` (linked first from the README and from `agent/SKILL.md`, and the first thing in the README's "How to get the data"):
+A client can report a discrepancy without proposing a fix.
 
-- **Start here:** install, then `load(...)`, with an example built from the dataset's own key, weight and a variable with missing codes.
-- **What this repo does for you:** reads the publisher's files exactly, types missing codes (by rule, with the rule named), gives one name per variable across releases, applies implied decimals, links releases and lists what changed.
-- **What it leaves to you:** recodes and harmonizing across releases that need a judgment (category remaps, imputations), pooling weights across releases, and anything the links mark "check before combining".
-- **How to report a problem or ask for something:** a GitHub issue on the dataset repo, with a template (a wrong missing type, a link that's wrong or missing, a variable to add, a derived variable worth sharing). A client agent can file one with `gh`, and the dataset repo's maintainer (an agent or Allen) works from the issues. That replaces Allen carrying messages.
+### 6. Knowledge moves from the client to the dataset repo
 
-`agent/SKILL.md` gets a short "Using the data" section that points to `USING.md` and `load`, and its examples come from the dataset itself.
+MarriageNSFG's remaining harmonization is sorted by the four categories above, and each item moves as its category says:
 
-`agent/index.md` leads with the survey-level view: the variables across releases under their chain names, with the releases each covers, and the key under its one name. The release × table listing comes second, for work on one file.
+| Item | Category | In pdt-nsfg |
+|---|---|---|
+| `R7_CM`, `QDICMO`, `A_DOI` are the interview date | Source fact | One chain, by hand links citing NCHS's documentation. The links' `relations` record where units or precision differ. `panel.interview_date` names each release's variable |
+| 9xxxx means month unknown | Source fact | The codes typed from NCHS's labels and kept. Decoded dates come later, as a named transform or derived variable, not as an option of `load` |
+| A blank number of children is 0 for men not asked | Semantic derivation | A declared fact on the record that names the missing type it applies to and the routing it rests on, with its source; applied only on request |
+| ADDEXP/10, AGEBABY1/100 | Representation | `implied_decimals` where NCHS's layout says so. Otherwise it's a derived variable, since a rescaling NCHS doesn't state is a judgment |
+| FMARITAL 3–6 → 2–5 | Analytical choice | Stays in the client, or becomes a named, opt-in derived variable whose page gives the mapping, what's lost and why |
 
-**The published surface is the whole contract.** A client agent should need nothing outside the dataset repo: not this toolkit's planning notes, and not the library's source. Two consequences follow:
-- Planning notes about a client stay in the toolkit, and the dataset repo's README and `USING.md` say everything a client needs.
-- The test below runs without the toolkit checkout beside the client, so the agent can't fall back on internal documents.
+### 7. Tests in three layers
 
-### 4. Sharing harmonization back
+| Layer | What it tests | How |
+|---|---|---|
+| 1. Interface | `load` returns the documented data and transforms | pytest, deterministic: source columns, row counts, keys, missing values, scaling, the availability matrix and the report, on fixture records and small data |
+| 2. Discovery | A fresh agent finds and uses the public interface correctly | A fresh agent, a clean directory, the dataset repo installed from GitHub, no toolkit checkout or planning notes |
+| 3. Research task | An agent uses PDT for a defensible or reproducible analysis | Two versions, below |
 
-Some of the client's recodes would serve every user (ADDEXP's and AGEBABY1's scale, the month-unknown codes, the FMARITAL remap). The contract invites them as issues; the dataset repo adds them as tier 3 derived variables (Task 83), with the client named as the source of the recipe. The client then drops its own copy. Recodes that are one analysis's choices stay in the client.
+The research task runs in two versions:
+- **Open:** "the share of women ever married by age 25, by birth cohort, 1982–2023". Judged on whether the agent finds the data, understands the metadata, names the analytical decisions it had to make, and produces a defensible analysis.
+- **Specified replication:** the same question with MarriageNSFG's conventions stated. Judged on numerical agreement.
 
-### 5. Make the test repeatable
+How agents are scored in layers 2 and 3:
+- Questions are counted in two kinds. Questions about survey facts should be zero, because PDT should answer them. Questions about research decisions are expected, and a good agent asks them.
+- How much survey knowledge the agent wrote itself is counted with the categories above.
 
-Two tests, run again after each change. Each runs in a clean directory, with the dataset repo installed from GitHub and no toolkit checkout or planning notes nearby.
+**The migration test** (replacing MarriageNSFG's readers) stays separate. Each difference from the old output is one of:
+- identical (behavior kept);
+- explained, with evidence (an intended correction, like the CaseID nulls);
+- unexplained (a failure).
 
-- **The abstraction test.** A fresh agent with only pdt-nsfg, and a research question: "the share of women ever married by age 25, by birth cohort, 1982–2023". Measured:
-  - whether it uses `load` without help;
-  - how many name maps and recodes it writes itself;
-  - how many questions it asks a person;
-  - whether its numbers agree with MarriageNSFG's.
-- **The migration test.** A fresh agent in a copy of MarriageNSFG, told to replace the NSFG readers. Here `original=True` and matching hashes are the right standard. Also measured: how much survey knowledge stays in the client after the switch, counted with the sort in 1a.
-- **A second dataset.** The abstraction test later runs on another dataset (GSS or CPS ASEC), so the interface isn't fitted to one project.
+Matching hashes shows the behavior was kept, not that it was right.
+
+**Generality, early.** Before the `load` contract is fixed, sample calls are worked through on paper against GSS (cumulative releases, ballots and forms, several weights) and CPS ASEC (household, family and person files with composite keys, replicate weights). The contract is fixed only when they make sense. A second dataset implements `load` after the NSFG.
 
 ## Order of work
 
-| Step | What | Depends on |
-|---|---|---|
-| 1 | Task 83's standard names for the NSFG (v0.2.10, built and tested, not yet released) | — |
-| 2 | `load` with stacking, standard and chain names, and the report; `USING.md`; SKILL.md's pointer | Task 83 tier 2 (chain names) |
-| 3 | pdt-nsfg's first data release (Task 84); `load` reads it | Allen's OK to publish |
-| 4 | The missing-code gaps MarriageNSFG found (Task 84), fixed in pdt-nsfg's rule or as corrections | — |
-| 4a | Survey facts out of MarriageNSFG: the interview-date chain, partial-date codes, what inapplicable means, implied decimals (1a) | 2 |
-| 4b | `agent/index.md` led by the survey-level view | 2 |
-| 5 | The abstraction test, then the migration test, each with a fresh agent | 2, 3, 4a, 4b |
-| 6 | Shared derived variables from the client's recodes | Task 83 tier 3 |
+| Step | What |
+|---|---|
+| 1 | Finish standard names (Task 83, built and tested); define chain identity and `metadata/chains.jsonl` |
+| 2 | Specify the `load` contract: ambiguity, availability, record keys, the report, `design=`, `version=`; work through GSS and CPS ASEC calls on paper |
+| 3 | Fix the known missing-code errors (Task 84), with regression tests |
+| 4 | A minimal local `load`, as in section 3, with layer-1 tests |
+| 5 | pdt-nsfg's versioned data release with its manifest (Allen's OK); downloading and caching |
+| 6 | `USING.md`, the agent skill, the index led by chains, issue templates |
+| 7 | Layer-1 tests, then a fresh-agent discovery test (layer 2), before any knowledge moves out of MarriageNSFG, to measure what the abstraction alone gains |
+| 8 | Move the survey facts and optional operations into pdt-nsfg (section 6) |
+| 9 | The research task (both versions) and the migration test |
+| 10 | `load` on a second dataset |
 
-This changes the order of planned work. Chain names were planned for v0.3 phase 2; this design needs them in the library's data access first, before the site refactor. The v0.3 refactor (Task 82) still applies to the site, and its site model can then use the same chain names.
+This comes before the v0.3 site refactor (Task 82), whose site model can then use the same chains.
 
 ## Decisions (Allen, 2026-11-30)
 
@@ -142,3 +240,5 @@ This changes the order of planned work. Chain names were planned for v0.3 phase 
 2. `pdt.load` and chain names come before the v0.3 site refactor (Task 82).
 3. Clients send requests as GitHub issues on the dataset repo; client agents may file them with `gh`, from a template.
 4. pdt-nsfg's first data release is published once `load` can read it, with the standard names, so clients never see the old spellings.
+
+After the outside review ([`review_3.md`](review_3.md)): every finding accepted. The design above is the revised one; the decisions stand.

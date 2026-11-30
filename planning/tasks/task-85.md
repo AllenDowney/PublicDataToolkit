@@ -23,6 +23,17 @@ A design goal: someone who uses a dataset repo like pdt-nsfg should be able to p
 
   The design gains: survey facts move to the dataset repo (1a); an index led by the survey-level view; the published surface as the whole contract; two isolated tests (a research question, and the migration).
 
+- 2026-11-30: outside review (Allen asked for it), triaged in [`../review_3.md`](../review_3.md): 23 findings, all accepted. The design now has:
+  - four failures (access, abstraction, knowledge, discovery);
+  - the principle: PDT owns operations, not the researcher's decision to use them;
+  - four categories of knowledge in place of the second-client test;
+  - chain names as a public API, kept in `metadata/chains.jsonl`, with rename, merge and split rules;
+  - a small `load` v1: a structured report with an availability matrix, an error on ambiguity, (release, CASEID) as the key, `design=` and `version=`;
+  - three layers of tests;
+  - GSS and CPS ASEC worked through on paper before the contract is fixed;
+  - the reviewer's order of work.
+- Checked for the review: NSFG CASEIDs recur across releases (1,898 of 1988's are in 1982; 5,131 of 2002's are in 1988). Every NSFG source is `redistribution: ship`.
+
 ## Decisions
 
 - 2026-11-30 (Allen): `load` first, then discovery; before v0.3; GitHub issues as the channel; pdt-nsfg's data release once `load` reads it.
