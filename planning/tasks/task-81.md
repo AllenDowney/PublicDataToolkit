@@ -55,6 +55,13 @@ A site that passes goes to Allen to push. v0.2.8 is tagged (2026-11-30); a site'
 
 - 2026-11-29 (Allen): internal review only, outside review on request; calibrate on pdt-cps-asec first; red and blue pause Tasks 78 and 79 and join; each site pushed on its own with Allen's OK. The assignment is in the plan.
 
+## After the rollout: v0.3 (proposed, 2026-11-30)
+
+Allen asked whether site revisions needing generator changes is a code smell. Partly: one generator for every site is the point, but most fixes were the generator inferring what dataset.yaml doesn't declare (revision vs. year vs. cumulative releases; which weight goes with which variables; answer vs. derived vs. ID; where design variables live). Proposal for after the rollout:
+1. Declare instead of infer: dataset.yaml fields for what a release is, per-variable weights, and a variable's role.
+2. A site model (each page's facts, computed once and tested) separate from short prose templates, replacing the one large site.py.
+3. Snapshot tests of key pages on several sites, run by pytest, replacing the hand diffs of 19 builds.
+
 ## Findings
 
 - 2026-11-29: **calibration passed.** A Sonnet reviewer with only the prompt in [`../site_review_prompt.md`](../site_review_prompt.md) read pdt-cps-asec's pages from 7de14ad (what the second outside review saw). It found the second review's high-priority items: PERLIS 2019 (and asked for the same data check), stored vs. extracted ranges, top codes inside A_AGE's range, the missing P_SEQ in examples, "who was asked" on derived variables, H_HHTYPE unexplained, the flag missing from the command, "nothing changed", internal rule names. It read Census's PDFs itself. It also raised items no outside review did, to verify on pdt-cps-asec (main, later): households interviewed for the basic CPS but not the ASEC (about 8,700 in 2025, per the source and accuracy statement) and whether the file holds them; the 2023 disclosure-avoidance changes and Vintage 2024 controls, which the documentation comparison can't show; joining the replicate weights (PPPOS vs. P_SEQ); top coding and swapping of income totals; Census's FTYPE = 3 caution for person-family merges; PEPAR1/2 -1 ("no parent present") classification; military members in civilian households; the citation string is the repository's, not Census's; pooled weights and overlapping samples in the combine example. Some of its claims were wrong or outdated (it called the household GVF claim unverified, and Table 14 settles it), which is why every finding is verified before it's applied.
