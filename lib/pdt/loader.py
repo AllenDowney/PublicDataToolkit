@@ -1,0 +1,411 @@
+"""Load variables across releases, by their names across releases (planning/load_contract.md).
+
+`extract` reads one release's file, under that release's names. `load` is the researcher's
+view of the same records and files: name the variables (lineage names, STANDARD.md §5.5),
+and get one frame for every release asked for, one column per variable, with a structured
+report of where each column came from and what was done to it.
+
+    result = load("../pdt-nsfg", ["CASEID", "FMARITAL", "AGEBABY1"], table="female")
+    result.data        # pandas DataFrame: release, the table's key, then the variables
+    result.report      # LoadReport; str() for people, .to_dict() for code
+
+v1 reads a local clone's `data/processed/` files (`make data`); reading a published data
+release by `version=` comes next (Task 85, step 5). What `load` does, refuses and reports is
+in the contract; in short:
+
+- `releases="current"` (default) is every release with status current. Releases whose waves
+  overlap (two revisions of a cumulative file; a cumulative file and its yearly files) are
+  refused, since stacking them would repeat respondents.
+- A name resolves, in its table, to one lineage: its name or alias, then any member's name,
+  its publisher's spelling, or the same ignoring case. A retired name, a name that resolves
+  to nothing, and a lineage with two records in one release are refused.
+- Values are as `extract` gives them: missing values typed (null unless `missing=`), implied
+  decimals applied, padding stripped.
+- The frame always has `release`, the table's key and the wave column (when the dataset has
+  one). Releases are independent files, so a stacked frame's key is (release, key).
+- `design=True` adds `design_weight`, `design_strata` and `design_psu` from each release's
+  declared design. It doesn't build a pooled design: strata and PSU codes can repeat across
+  releases. A release with several weights needs `weight=`; one with no design is refused.
+
+Nothing else: no recodes, partial dates, joins across tables or pooled designs.
+"""
+
+import difflib
+import warnings
+from dataclasses import asdict, dataclass, field
+from pathlib import Path
+
+import pandas as pd
+
+from . import __version__, lineages
+from .check import Repo
+from .design import effective_design, weight_names
+from .extract import corrected, extract
+from .views import release_order
+
+DESIGN_COLUMNS = ("design_weight", "design_strata", "design_psu")
+SAME_MEANING = {"same_item", "renamed"}
+
+
+class LoadError(Exception):
+    """A request `load` won't guess at; the message says what to do instead."""
+
+
+@dataclass
+class LoadReport:
+    dataset: str
+    toolkit_version: str
+    data_version: str
+    table: str = None
+    releases: dict = field(default_factory=dict)        # {"asked": ..., "used": [...], "skipped": {id: why}}
+    key: dict = field(default_factory=dict)             # {"columns": [...], "why": "..."}
+    columns: dict = field(default_factory=dict)         # {name: {"lineage": ..., "by_release": {rel: {...}}}}
+    availability: dict = field(default_factory=dict)    # {name: {rel: status}}
+    transforms: list = field(default_factory=list)      # [{"column", "release", "kind", "detail"}]
+    corrections: list = field(default_factory=list)     # [{"id", "column", "release", "field", "confidence"}]
+    cautions: list = field(default_factory=list)        # [{"column", "kind", "text"}]
+    design: dict = field(default_factory=dict)          # {rel: {"weight", "strata", "psu", "note"}}
+    warnings: list = field(default_factory=list)
+    extract_notes: dict = field(default_factory=dict)   # {rel: [extract's report lines]}
+
+    def to_dict(self):
+        return asdict(self)
+
+    def __str__(self):
+        lines = [f"{self.dataset}" + (f"/{self.table}" if self.table else "")
+                 + f": {', '.join(self.releases.get('used', []))} (toolkit {self.toolkit_version}, "
+                 f"data {self.data_version})"]
+        for rel, why in self.releases.get("skipped", {}).items():
+            lines.append(f"  skipped {rel}: {why}")
+        if self.key.get("columns"):
+            lines.append(f"key: ({', '.join(self.key['columns'])}): {self.key['why']}")
+        elif self.key:
+            lines.append(f"key: {self.key['why']}")
+        for name, col in self.columns.items():
+            src = []
+            for rel, b in col["by_release"].items():
+                src.append(f"{rel} {b['source']}" if b.get("source") else f"{rel} -- {b['status']}")
+            lines.append(f"{name}: " + "; ".join(src))
+        for t in self.transforms:
+            lines.append(f"  {t['column']} ({t['release']}): {t['kind']}: {t['detail']}")
+        for c in self.corrections:
+            lines.append(f"  {c['column']} ({c['release']}): correction {c['id']} ({c['confidence']}) to {c['field']}")
+        for c in self.cautions:
+            lines.append(f"caution, {c['column']}: {c['text']}")
+        for rel, d in self.design.items():
+            lines.append(f"design {rel}: weight {d['weight']}, strata {d['strata'] or 'none'}, "
+                         f"psu {d['psu'] or 'none'}")
+        if self.design:
+            lines.append("design: the design columns are each release's own; they don't make a pooled design, and "
+                         "strata and PSU codes can repeat across releases, so combine them with release to pool.")
+        lines += [f"warning: {w}" for w in self.warnings]
+        return "\n".join(lines)
+
+
+@dataclass
+class LoadResult:
+    data: pd.DataFrame
+    report: LoadReport
+
+
+# ------------------------------------------------------------------ helpers
+
+
+def _table_def(ds, rel, tab):
+    release = next((r for r in ds.get("releases", []) if r["id"] == rel), {})
+    if tab is None:
+        return release
+    return next((t for t in release.get("tables") or [] if t["id"] == tab), None)
+
+
+def _releases(ds, repo, releases, table):
+    order = release_order(ds)
+    status = {r["id"]: r.get("status") for r in ds.get("releases", [])}
+    if releases == "current":
+        chosen = [r for r in order if status.get(r) == "current"]
+    elif isinstance(releases, str):
+        chosen = [releases]
+    else:
+        chosen = [r for r in order if r in set(map(str, releases))]
+        unknown = set(map(str, releases)) - set(order)
+        if unknown:
+            raise LoadError(f"no release {sorted(unknown)}; releases: {order}")
+    for r in chosen:
+        if r not in repo.tables:
+            raise LoadError(f"no release {r!r}; releases: {order}")
+    has_tables = {r: any(t is not None for t in repo.tables[r]) for r in chosen}
+    if any(has_tables.values()) and table is None:
+        tables = sorted({t for r in chosen for t in repo.tables[r] if t is not None})
+        raise LoadError(f"these releases have tables; name one with table=: {tables}")
+    used, skipped = [], {}
+    for r in chosen:
+        if table is not None and table not in repo.tables[r]:
+            skipped[r] = f"no {table} table"
+        else:
+            used.append(r)
+    if not used:
+        raise LoadError(f"none of the releases {chosen} has a {table} table")
+    return used, skipped
+
+
+def _waves_held(repo, rel, tab, wave_col):
+    """The waves a release's file holds, from its records' availability (a wave column's dataset)."""
+    waves = set()
+    for rec in repo.tables[rel].get(tab, []):
+        for a in rec.get("availability") or []:
+            if a.get("wave") is not None:
+                waves.add(str(a["wave"]))
+    return waves
+
+
+def _check_overlap(ds, repo, used, tab):
+    wave_col = ((ds.get("dimensions") or {}).get("wave") or {}).get("column")
+    if not wave_col or len(used) < 2:
+        return
+    held = {r: _waves_held(repo, r, tab, wave_col) for r in used}
+    for i, a in enumerate(used):
+        for b in used[i + 1:]:
+            both = held[a] & held[b]
+            if both:
+                raise LoadError(
+                    f"releases {a} and {b} both hold {len(both)} of the same {wave_col} values (e.g. "
+                    f"{sorted(both)[0]}), so stacking them would repeat respondents. Pick one release, and "
+                    f"use waves= to choose {wave_col} values.")
+
+
+def _resolve(entries, repo, used, tab, name):
+    """The lineage entry for a name in a table, or LoadError."""
+    try:
+        return lineages.resolve(entries, name, tab)
+    except KeyError as e:
+        if "retired" in str(e):
+            raise LoadError(str(e)) from None
+    mine = [e for e in entries if e.get("table") == tab and e.get("status", "active") == "active"]
+    # Any release's records: an old name (MAR in 1982) finds its lineage even when only later releases are loaded.
+    recs = {(r, t, rec["name"]): rec for r, ts in repo.tables.items() for t, recs in ts.items() if t == tab
+            for rec in recs}
+
+    def owner(pred):
+        found = [e for e in mine for m in e["members"]
+                 if (m["release"], m.get("table"), m["name"]) in recs and pred(m, recs[(m["release"], m.get("table"), m["name"])])]
+        return list({id(e): e for e in found}.values())
+    for pred in (lambda m, rec: m["name"] == name,
+                 lambda m, rec: rec.get("published_name") == name,
+                 lambda m, rec: m["name"].lower() == name.lower() or
+                 (rec.get("published_name") or "").lower() == name.lower()):
+        hits = owner(pred)
+        if len(hits) == 1:
+            return hits[0]
+        if len(hits) > 1:
+            raise LoadError(f"{name} names records in {len(hits)} different variables across these releases: "
+                            f"{', '.join(e['name'] for e in hits)}; ask for one of those names")
+    close = difflib.get_close_matches(name, [e["name"] for e in mine], n=5)
+    raise LoadError(f"no variable {name}" + (f" in table {tab}" if tab else "")
+                    + (f"; close: {', '.join(close)}" if close else ""))
+
+
+def _availability(entry, repo, ds, rel, tab):
+    """present, not_connected, absent_from_release or not_in_repo, for a release without a member."""
+    names = {m["name"].lower() for m in entry["members"]}
+    for rec in repo.tables[rel].get(tab, []):
+        if rec["name"].lower() in names:
+            return "not_connected"
+    return "absent_from_release" if ds.get("scope_unit") == "files" else "not_in_repo"
+
+
+def _cautions(repo, entry, column):
+    members = {(m["release"], m.get("table"), m["name"]) for m in entry["members"]}
+    out = []
+    for link in repo.links:
+        a = (link["from"].get("release"), link["from"].get("table"), link["from"]["name"])
+        b = (link["to"].get("release"), link["to"].get("table"), link["to"]["name"])
+        rels = set(link.get("relations", []))
+        if a in members and b in members and a[0] != b[0] and not rels <= SAME_MEANING:
+            note = link.get("note") or (link.get("origin") or {}).get("note")
+            out.append({"column": column, "kind": "link",
+                        "text": f"{a[0]} {a[2]} -> {b[0]} {b[2]}: {', '.join(sorted(rels))}"
+                                + (f". {note}" if note else "")})
+    return out
+
+
+def _design(ds, rel, tab, weight):
+    d = effective_design(ds, rel, tab)
+    if not d or not weight_names(d):
+        raise LoadError(f"release {rel}" + (f" ({tab})" if tab else "") + " declares no design (weights) in "
+                        "dataset.yaml, so design=True can't fill design_weight there; leave it out, or ask the "
+                        "dataset repo to declare it (an issue)")
+    names = weight_names(d)
+    if weight is None:
+        if len(names) > 1:
+            raise LoadError(f"release {rel} declares {len(names)} weights: {', '.join(names)}; choose one with "
+                            "weight=" + (f". {' '.join(d['note'].split())}" if d.get("note") else ""))
+        weight = names[0]
+    elif weight not in names:
+        raise LoadError(f"weight {weight} isn't declared for release {rel}; its weights: {', '.join(names)}")
+    return {"weight": weight, "strata": d.get("strata"), "psu": d.get("psu"),
+            "note": " ".join((d.get("note") or "").split()) or None}
+
+
+def _is_number(x):
+    return pd.api.types.is_number(x) and not isinstance(x, bool)
+
+
+def _numeric(series, release):
+    """(column, releases read from text): a stacked column as numbers when every value is one, whole
+    numbers as Int64 (nullable, as the extract gives them), others as float. Releases without the
+    variable give nulls, and stacking numbers with them otherwise leaves an object column. A release
+    that stores the same variable as text of numbers (the NSFG's 2002 CASEID, "2298") is read as
+    numbers when other releases store numbers; the releases are returned for the report."""
+    cells = series.tolist()
+    values = [x for x in cells if x is not None and not pd.isna(x)]
+    numbers = [x for x in values if _is_number(x)]
+    texts = [x for x in values if isinstance(x, str)]
+    if not values or not numbers or len(numbers) + len(texts) != len(values):
+        return series, []
+    try:
+        parsed = [float(x) for x in texts]
+    except ValueError:
+        return series, []
+    out = pd.to_numeric(series.astype(object).where(series.notna(), None), errors="coerce")
+    text_releases = sorted({r for x, r in zip(cells, release.tolist()) if isinstance(x, str)}) if texts else []
+    if all(float(x).is_integer() for x in numbers + parsed):
+        return out.astype("Int64"), text_releases
+    return out.astype(float), text_releases
+
+
+# ------------------------------------------------------------------ load
+
+
+def load(repo, variables, table=None, releases="current", waves=None, version=None, design=False, weight=None,
+         missing=None, unresolved=None, codes=False):
+    """Variables from every release asked for, stacked, under their names across releases.
+    See the module docstring and planning/load_contract.md."""
+    root = Path(repo)
+    if version is not None:
+        raise LoadError("version= reads a published data release, which comes in the next version of load; "
+                        "for now, pass a local clone with its data built (make data)")
+    if not (root / "dataset.yaml").exists():
+        raise LoadError(f"{repo} isn't a local dataset repo (no dataset.yaml); clone it and run `make data`")
+    names = [variables] if isinstance(variables, str) else list(variables)
+    r = Repo.load(root)
+    ds = r.dataset
+    used, skipped = _releases(ds, r, releases, table)
+    _check_overlap(ds, r, used, table)
+    entries = lineages.read(root)
+    if entries is None:
+        entries, _ = lineages.update(r)
+    wave_col = ((ds.get("dimensions") or {}).get("wave") or {}).get("column")
+
+    report = LoadReport(dataset=ds.get("id"), toolkit_version=__version__, data_version="local", table=table,
+                        releases={"asked": releases, "used": used, "skipped": skipped})
+    report.warnings.append("read the local data/processed/ files, not a pinned data release; record the "
+                           "repository's commit to reproduce this")
+
+    resolved = []
+    for name in names:
+        entry = _resolve(entries, r, used, table, name)
+        if entry["name"] in [e["name"] for e in resolved]:
+            continue
+        resolved.append(entry)
+        if name != entry["name"]:
+            report.transforms.append({"column": entry["name"], "release": "all", "kind": "name",
+                                      "detail": f"asked for as {name}"})
+
+    tdefs = {rel: _table_def(ds, rel, table) or {} for rel in used}
+    keys = {rel: list(tdefs[rel].get("key") or []) for rel in used}
+    designs = {rel: _design(ds, rel, table, weight) for rel in used} if design else {}
+    report.design = designs
+
+    frames = []
+    for rel in used:
+        records, applied = corrected(r, rel, table)
+        want, rename = [], {}
+        for entry in resolved:
+            here = [m for m in entry["members"] if m["release"] == rel and m.get("table") == table]
+            col = report.columns.setdefault(entry["name"], {"lineage": entry["name"], "by_release": {}})
+            if len(here) > 1:
+                raise LoadError(f"{entry['name']} has {len(here)} records in release {rel}: "
+                                f"{', '.join(m['name'] for m in here)}; ask for one of them by name")
+            if not here:
+                status = _availability(entry, r, ds, rel, table)
+                col["by_release"][rel] = {"status": status, "source": None}
+                report.availability.setdefault(entry["name"], {})[rel] = status
+                continue
+            m = here[0]["name"]
+            rec = records[m]
+            col["by_release"][rel] = {"status": "present", "source": rec.get("published_name") or m,
+                                      "record": m}
+            report.availability.setdefault(entry["name"], {})[rel] = "present"
+            want.append(m)
+            rename[m] = entry["name"]
+            if rec.get("published_name"):
+                report.transforms.append({"column": entry["name"], "release": rel, "kind": "name",
+                                          "detail": f"the publisher's {rec['published_name']} is {m} "
+                                                    "in the dataset's standard case"})
+            if rec.get("implied_decimals"):
+                report.transforms.append({"column": entry["name"], "release": rel, "kind": "implied_decimals",
+                                          "detail": f"divided by {10 ** rec['implied_decimals']:,}"})
+            for a in applied.get(m, []):
+                report.corrections.append({"id": a.get("id"), "column": entry["name"], "release": rel,
+                                           "field": a.get("field"), "confidence": a.get("confidence")})
+        extra = [k for k in keys[rel] if k in records] + ([wave_col] if wave_col and wave_col in records else [])
+        if design:
+            d = designs[rel]
+            extra += [c for c in (d["weight"], d["strata"], d["psu"]) if c]
+        cols = list(dict.fromkeys(want + [c for c in extra if c not in want]))
+        for c in cols:
+            if c not in want and records[c].get("published_name"):
+                report.transforms.append({"column": c, "release": rel, "kind": "name",
+                                          "detail": f"the publisher's {records[c]['published_name']} is {c} "
+                                                    "in the dataset's standard case"})
+        with warnings.catch_warnings(record=True) as caught:
+            warnings.simplefilter("always")
+            ex = extract(root, rel, cols, table=table, missing=missing, unresolved=unresolved,
+                         waves=waves if wave_col else None, codes=codes)
+        report.extract_notes[rel] = ex.report[2:] + [f"{w.category.__name__}: {w.message}" for w in caught]
+        frame = ex.frame
+        out = pd.DataFrame(index=frame.index)
+        out["release"] = rel
+        if wave_col and wave_col in frame:
+            out[wave_col] = frame[wave_col]
+        for k in keys[rel]:
+            if k in frame:
+                out[k] = frame[k]
+        for entry in resolved:
+            src = next((m for m, n in rename.items() if n == entry["name"]), None)
+            out[entry["name"]] = frame[src] if src else pd.Series([None] * len(frame), index=frame.index, dtype=object)
+            if codes and src and src + "__code" in frame:
+                out[entry["name"] + "__code"] = frame[src + "__code"]
+        if design:
+            d = designs[rel]
+            for name, c in zip(DESIGN_COLUMNS, (d["weight"], d["strata"], d["psu"])):
+                out[name] = frame[c] if c else None
+        frames.append(out.reset_index(drop=True))
+
+    data = pd.concat(frames, ignore_index=True) if len(frames) > 1 else frames[0]
+    for c in data.columns:
+        if c != "release":
+            data[c], texts = _numeric(data[c], data["release"])
+            for rel in texts:
+                report.transforms.append({"column": c, "release": rel, "kind": "text_to_number",
+                                          "detail": "stored as text in this release, as numbers in others; "
+                                                    "read as numbers"})
+    table_key = next((keys[rel] for rel in used if keys[rel]), [])
+    if not table_key:
+        report.key = {"columns": [], "why": "the dataset declares no key for this table"}
+        report.warnings.append("no key is declared, so rows can't be identified or joined reliably")
+    elif wave_col:
+        report.key = {"columns": table_key, "why": "the table's declared key"}
+    else:
+        report.key = {"columns": ["release"] + table_key,
+                      "why": "each release is its own file, and the same key value in two releases isn't the "
+                             "same record"}
+    for entry in resolved:
+        report.cautions += _cautions(r, entry, entry["name"])
+    wave = (ds.get("dimensions") or {}).get("wave") or {}
+    if wave.get("caution") and len(used) > 1:
+        report.cautions.append({"column": "all", "kind": "waves", "text": " ".join(wave["caution"].split())})
+    for rel, d in designs.items():
+        if d["note"]:
+            report.cautions.append({"column": "design", "kind": "design", "text": f"{rel}: {d['note']}"})
+    return LoadResult(data, report)

@@ -1,0 +1,200 @@
+"""Tests for pdt.load (planning/load_contract.md): the layer-1 interface tests of Task 85."""
+
+import json
+
+import pandas as pd
+import pytest
+import yaml
+
+from pdt.loader import LoadError, load
+from pdt.release import write_release
+
+PUB = {"origin": "publisher", "source": "cb"}
+
+
+def rec(rel, tab, name, **extra):
+    return {"dataset": "toy", "release": rel, **({"table": tab} if tab else {}), "name": name,
+            "storage_type": "integer", "provenance": {"record": PUB}, **extra}
+
+
+def dk(code):
+    return {"code": code, "label": "DK", "kind": "missing", "missing_types": ["dk"], "origin": PUB}
+
+
+def make(root, releases, records, data, links=(), design=None, dims=None, extra=None):
+    """releases: [(id, status, [tables or None], {table: key}, {table: design})]; records and data by (rel, tab)."""
+    ds = {"id": "toy", "standard_version": "0.1", "naming": {"case": "mixed", "standard_case": "upper"},
+          "terms": {"data": "ship", "documentation": "ship", "metadata": "ship"}, "releases": [], **(extra or {})}
+    if design:
+        ds["design"] = design
+    if dims:
+        ds["dimensions"] = dims
+    for rid, status, tabs, keys, designs in releases:
+        r = {"id": rid, "status": status, "sources": ["dat"]}
+        if tabs:
+            r["tables"] = [{"id": t, "sources": ["dat"], **({"key": keys[t]} if t in keys else {}),
+                            **({"design": designs[t]} if t in designs else {})} for t in tabs]
+        elif None in keys:
+            r["key"] = keys[None]
+        ds["releases"].append(r)
+    (root / "metadata").mkdir(parents=True)
+    (root / "dataset.yaml").write_text(yaml.safe_dump(ds))
+    (root / "sources.yaml").write_text(yaml.safe_dump({"sources": [
+        {"id": "dat", "kind": "data", "redistribution": "ship", "acquisition": "manual"}]}))
+    for (rel, tab), recs in records.items():
+        d = root / "metadata" / "releases" / rel / (tab or "")
+        d.mkdir(parents=True, exist_ok=True)
+        (d / "variables.jsonl").write_text("".join(json.dumps(x) + "\n" for x in recs))
+    (root / "metadata" / "links.jsonl").write_text("".join(json.dumps(x) + "\n" for x in links))
+    write_release(root, lambda rel, tab, names: (data[(rel, tab)][names], "dat"), log=lambda *a: None)
+    return root
+
+
+def link(a, b, rels, tab="f"):
+    return {"from": {"release": a[0], "table": tab, "name": a[1]}, "to": {"release": b[0], "table": tab, "name": b[1]},
+            "relations": rels, "origin": {"origin": "rule", "rule": "t", "rule_version": "1", "source": "cb"}}
+
+
+@pytest.fixture
+def nsfg_like(tmp_path):
+    """Three releases, a female table in each, a male table in the last two. MAR in r1 is MARITAL later
+    (renamed); AGE has an implied decimal in r2; WT is each release's weight under its own name; CaseID
+    is the publisher's spelling in r3; KID is only in r3."""
+    rels = [("r1", "current", ["f"], {"f": ["CASEID"]}, {"f": {"weights": ["W1"]}}),
+            ("r2", "current", ["f", "m"], {"f": ["CASEID"], "m": ["CASEID"]},
+             {"f": {"weights": ["W2"], "strata": "SEST", "psu": "SECU"}, "m": {"weights": ["W2"]}}),
+            ("r3", "current", ["f", "m"], {"f": ["CASEID"], "m": ["CASEID"]},
+             {"f": {"weights": ["W3"], "strata": "SEST", "psu": "SECU", "note": "Final weight."},
+              "m": {"weights": ["W3"]}})]
+    records = {
+        ("r1", "f"): [rec("r1", "f", "CASEID"), rec("r1", "f", "MAR", values=[dk(9)]), rec("r1", "f", "AGE"),
+                      rec("r1", "f", "W1")],
+        ("r2", "f"): [rec("r2", "f", "CASEID"), rec("r2", "f", "MARITAL", values=[dk(9)]),
+                      rec("r2", "f", "AGE", implied_decimals=1), rec("r2", "f", "W2"), rec("r2", "f", "SEST"),
+                      rec("r2", "f", "SECU")],
+        ("r2", "m"): [rec("r2", "m", "CASEID"), rec("r2", "m", "W2")],
+        ("r3", "f"): [rec("r3", "f", "CASEID", published_name="CaseID"), rec("r3", "f", "MARITAL", values=[dk(9)]),
+                      rec("r3", "f", "AGE"), rec("r3", "f", "KID"), rec("r3", "f", "W3"), rec("r3", "f", "SEST"),
+                      rec("r3", "f", "SECU")],
+        ("r3", "m"): [rec("r3", "m", "CASEID", published_name="CaseID"), rec("r3", "m", "W3")],
+    }
+    data = {
+        ("r1", "f"): pd.DataFrame({"CASEID": [1, 2], "MAR": [1, 9], "AGE": [20, 30], "W1": [100, 200]}, dtype=object),
+        ("r2", "f"): pd.DataFrame({"CASEID": [1, 2, 3], "MARITAL": [2, 1, 9], "AGE": [215, 305, 400],
+                                   "W2": [10, 20, 30], "SEST": [1, 1, 2], "SECU": [1, 2, 1]}, dtype=object),
+        ("r2", "m"): pd.DataFrame({"CASEID": [7], "W2": [5]}, dtype=object),
+        ("r3", "f"): pd.DataFrame({"CaseID": [5, 6], "MARITAL": [1, 2], "AGE": [25, 35], "KID": [0, 2],
+                                   "W3": [7, 8], "SEST": [1, 2], "SECU": [1, 1]}, dtype=object),
+        ("r3", "m"): pd.DataFrame({"CaseID": [8], "W3": [6]}, dtype=object),
+    }
+    links = [link(("r1", "MAR"), ("r2", "MARITAL"), ["renamed"]), link(("r2", "MARITAL"), ("r3", "MARITAL"), ["same_item"]),
+             link(("r1", "AGE"), ("r2", "AGE"), ["same_item"]), link(("r2", "AGE"), ("r3", "AGE"), ["codes_changed"]),
+             link(("r1", "CASEID"), ("r2", "CASEID"), ["same_item"]), link(("r2", "CASEID"), ("r3", "CASEID"), ["same_item"])]
+    return make(tmp_path / "toy", rels, records, data, links)
+
+
+def test_stacks_releases_under_one_name(nsfg_like):
+    res = load(nsfg_like, ["MARITAL", "AGE", "KID"], table="f")
+    df, rep = res.data, res.report
+    assert list(df.columns) == ["release", "CASEID", "MARITAL", "AGE", "KID"]
+    assert df["release"].tolist() == ["r1", "r1", "r2", "r2", "r2", "r3", "r3"]
+    assert df["CASEID"].tolist() == [1, 2, 1, 2, 3, 5, 6]               # r3's CaseID, under the standard name
+    assert pd.isna(df["MARITAL"].tolist()[1]) and pd.isna(df["MARITAL"].tolist()[4])   # dk 9 is null
+    assert df["AGE"].tolist()[2:5] == [21.5, 30.5, 40.0]                 # r2's implied decimal applied
+    assert rep.key == {"columns": ["release", "CASEID"], "why": rep.key["why"]}
+    assert rep.columns["MARITAL"]["by_release"]["r1"]["source"] == "MAR"
+    assert rep.availability["KID"] == {"r1": "not_in_repo", "r2": "not_in_repo", "r3": "present"}
+    kinds = {(t["column"], t["release"], t["kind"]) for t in rep.transforms}
+    assert ("AGE", "r2", "implied_decimals") in kinds and ("CASEID", "r3", "name") in kinds
+    assert any(c["column"] == "AGE" and "codes_changed" in c["text"] for c in rep.cautions)
+    assert "MARITAL" in str(rep) and rep.to_dict()["dataset"] == "toy"
+    assert str(df["KID"].dtype) == "Int64" and str(df["AGE"].dtype) == "float64"   # numbers, nulls where absent
+
+
+def test_any_member_name_or_spelling_resolves(nsfg_like):
+    for name, column in [("MAR", "MARITAL"), ("marital", "MARITAL"), ("CaseID", "CASEID"), ("caseid", "CASEID")]:
+        res = load(nsfg_like, [name], table="f", releases=["r3"])
+        assert list(res.data.columns) == ["release", "CASEID"] + ([column] if column != "CASEID" else [])
+
+
+def test_refusals(nsfg_like):
+    with pytest.raises(LoadError, match="name one with table="):
+        load(nsfg_like, ["AGE"])
+    with pytest.raises(LoadError, match="no variable NOPE"):
+        load(nsfg_like, ["NOPE"], table="f")
+    with pytest.raises(LoadError, match="version="):
+        load(nsfg_like, ["AGE"], table="f", version="v1")
+
+
+def test_a_table_missing_from_a_release_is_skipped(nsfg_like):
+    res = load(nsfg_like, ["CASEID"], table="m")
+    assert res.report.releases["used"] == ["r2", "r3"]
+    assert res.report.releases["skipped"] == {"r1": "no m table"}
+
+
+def test_design_columns(nsfg_like):
+    res = load(nsfg_like, ["AGE"], table="f", design=True)
+    df = res.data
+    assert df["design_weight"].tolist() == [100, 200, 10, 20, 30, 7, 8]
+    assert df["design_strata"].isna().tolist()[:2] == [True, True] and df["design_strata"].tolist()[2:] == [1, 1, 2, 1, 2]
+    assert res.report.design["r1"] == {"weight": "W1", "strata": None, "psu": None, "note": None}
+    assert "pooled design" in str(res.report)
+
+
+def test_design_refusals(tmp_path):
+    rels = [("a", "current", None, {None: ["ID"]}, {})]
+    recs = {("a", None): [rec("a", None, "ID"), rec("a", None, "X"), rec("a", None, "WA"), rec("a", None, "WB")]}
+    data = {("a", None): pd.DataFrame({"ID": [1], "X": [2], "WA": [3], "WB": [4]}, dtype=object)}
+    root = make(tmp_path / "two", rels, recs, data, design={"weights": ["WA", "WB"], "note": "Pick one."})
+    with pytest.raises(LoadError, match="declares 2 weights: WA, WB"):
+        load(root, ["X"], design=True)
+    assert load(root, ["X"], design=True, weight="WB").data["design_weight"].tolist() == [4]
+    root2 = make(tmp_path / "none", rels, recs, data)
+    with pytest.raises(LoadError, match="declares no design"):
+        load(root2, ["X"], design=True)
+
+
+def test_cumulative_revisions_overlap(tmp_path):
+    """A GSS-like dataset: two revisions of one cumulative file, waves in a column."""
+    rels = [("v1", "superseded", None, {}, {}), ("v2", "current", None, {}, {})]
+    avail = [{"wave": 2020, "n": 1}, {"wave": 2022, "n": 1}]
+    recs = {(v, None): [rec(v, None, "YEAR", availability=avail), rec(v, None, "X", availability=avail)]
+            for v in ("v1", "v2")}
+    data = {(v, None): pd.DataFrame({"YEAR": [2020, 2022], "X": [1, 2]}, dtype=object) for v in ("v1", "v2")}
+    root = make(tmp_path / "cum", rels, recs, data, dims={"wave": {"label": "year", "column": "YEAR"}})
+    res = load(root, ["X"])                                    # current: v2 alone
+    assert res.report.releases["used"] == ["v2"] and list(res.data.columns) == ["release", "YEAR", "X"]
+    assert load(root, ["X"], waves=[2022]).data["X"].tolist() == [2]
+    with pytest.raises(LoadError, match="would repeat respondents"):
+        load(root, ["X"], releases=["v1", "v2"])
+    assert "no key is declared" in " ".join(res.report.warnings)
+
+
+def test_two_records_in_one_release_is_ambiguous(tmp_path):
+    rels = [("a", "current", None, {None: ["ID"]}, {}), ("b", "current", None, {None: ["ID"]}, {})]
+    recs = {("a", None): [rec("a", None, "ID"), rec("a", None, "X")],
+            ("b", None): [rec("b", None, "ID"), rec("b", None, "X1"), rec("b", None, "X2")]}
+    data = {("a", None): pd.DataFrame({"ID": [1], "X": [1]}, dtype=object),
+            ("b", None): pd.DataFrame({"ID": [1], "X1": [1], "X2": [2]}, dtype=object)}
+    links = [{"from": {"release": "a", "name": "X"}, "to": {"release": "b", "name": n}, "relations": ["same_item"],
+              "origin": {"origin": "rule", "rule": "t", "rule_version": "1", "source": "cb"}} for n in ("X1", "X2")]
+    root = make(tmp_path / "amb", rels, recs, data, links)
+    with pytest.raises(LoadError, match="has 2 records in release b"):
+        load(root, ["X"])
+
+
+def test_text_ids_in_one_release_become_numbers(tmp_path):
+    rels = [("a", "current", None, {None: ["ID"]}, {}), ("b", "current", None, {None: ["ID"]}, {})]
+    recs = {("a", None): [rec("a", None, "ID", storage_type="string"), rec("a", None, "X")],
+            ("b", None): [rec("b", None, "ID"), rec("b", None, "X")]}
+    data = {("a", None): pd.DataFrame({"ID": ["  12", "  13"], "X": [1, 2]}, dtype=object),
+            ("b", None): pd.DataFrame({"ID": [12, 14], "X": [3, 4]}, dtype=object)}
+    root = make(tmp_path / "txt", rels, recs, data)
+    res = load(root, ["X"])
+    assert str(res.data["ID"].dtype) == "Int64" and res.data["ID"].tolist() == [12, 13, 12, 14]
+    assert [(t["column"], t["release"]) for t in res.report.transforms if t["kind"] == "text_to_number"] == [("ID", "a")]
+
+
+def test_import_from_the_package():
+    import pdt
+    assert pdt.load is load and pdt.LoadError is LoadError
