@@ -866,7 +866,7 @@ the selection; if you can't run `pdt search`, say so and label it `approximate`.
 
 ## Rules
 
-- Names are as the publisher spells them{case_note}.
+- {names_note}
 - Fields marked corrected (`*` in the line form, `view.corrected` in JSONL) differ from the
   source; mention the correction when you quote the text.
 - Never treat an `approximate` source as complete: `topic` shards are annotations.
@@ -881,7 +881,13 @@ LARGE_INDEX = 5000
 def render_skill(repo, header, index_tokens=None, signatures=()):
     ds = repo.dataset
     naming = ds.get("naming", {})
-    case_note = f" ({naming['case']}case in this dataset)" if naming.get("case") else ""
+    if naming.get("standard_case"):
+        names_note = (f"Names are written in {naming['standard_case']}case, so a variable has one spelling in "
+                      "every release; where the publisher spells one otherwise, its record's `published_name` "
+                      "has the publisher's spelling.")
+    else:
+        names_note = "Names are as the publisher spells them" + (
+            f" ({naming['case']}case in this dataset)." if naming.get("case") else ".")
     index_note = ""
     if index_tokens and index_tokens > LARGE_INDEX:
         index_note = (f"\n   **It is about {index_tokens:,} tokens here,** so read it in parts (its first lines\n"
@@ -891,7 +897,7 @@ def render_skill(repo, header, index_tokens=None, signatures=()):
     releases_note = f" ({', '.join(f'`{r}`' for r in current)})" if current else ""
     signatures_note = (f"; this dataset has {', '.join(f'`{v}`' for v in signatures)}" if signatures else "")
     text = SKILL.format(generated=GENERATED.format(**header), title=ds.get("title", ds.get("id")),
-                        id=ds.get("id"), case_note=case_note, index_note=index_note,
+                        id=ds.get("id"), names_note=names_note, index_note=index_note,
                         releases_note=releases_note, signatures_note=signatures_note)
     notes = Path(repo.root) / AGENT_NOTES
     if notes.exists():
