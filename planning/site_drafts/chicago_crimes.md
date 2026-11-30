@@ -72,10 +72,39 @@ list.
 - The IUCR table label and description; the reference's description.
 - Build notes and rule names, to read.
 
-# Changes made
+# Changes made (2026-11-29, pdt-chicago-crimes 2145c6b, 4f3bdd3)
 
-(Filled in after the inputs are fixed.)
+- dataset.yaml: `short_title` Chicago crimes; `publisher.short_name` City of Chicago (the terms and the notice are
+  the City's; "CPD's notice" was wrong); `scope` (the 22 named columns; the 2024 rows); `description` (murders per
+  victim; the seven-day lag; block-level addresses; the Police Department's warning, quoted); the wave label "year"
+  (a multi-word label broke the generator's sentences) and its note (2026 partial; year equals the year of date);
+  a design note on the crimes table (no weights); table labels; the IUCR reference's description (the descriptions
+  agree in every 2024 row); the crimes description (54 shared case numbers, all IUCR 0110; 2,172 rows without
+  coordinates; the portal's change notes); the citation's access date.
+- sources.yaml: titles without "SODA API" or "Socrata view". Build notes without portal jargon.
+- README: no personal names or task number.
+- Terms: waiting for main (basis draft sent 2026-11-29).
 
 # Internal review
 
-(Filled in after each pass.)
+## Pass 1 (2026-11-29; Sonnet; 12 pages, no brief): 9 high, 12 medium, 8 low
+
+| Finding | Verified | Done |
+|---|---|---|
+| 1, 2, 9 "2001–2026" read as converted; extracts imply other years; count tables | yes (generator: data_waves) | batch 3 |
+| 3, 4 "every column": the portal also has 9 computed-region columns | yes: 31 in the metadata, 22 in the API's CSV | scope says the 22 named columns |
+| 5 case_number repeats only for murders? | the 54 rows that share one are all IUCR 0110 | "murders", with the check |
+| 6 iucr "the rest are this variable's own" | yes (no own codes) | generator, batch 4 |
+| 7 the IUCR link's descriptions | match in every 2024 row | in the reference's description |
+| 8 merge example without the key | yes | generator, batch 4 |
+| 10 latitude blanks unexplained | 2,172 in 2024; the change notes | in the crimes description |
+| 12 year "from its date" unchecked | equal in every 2024 row | stated with the check |
+| 13, 14 no values shown for arrest, primary_type | yes | generator, batch 4 |
+| 16, 20, 22 generic survey wording | yes | generator, batches 1 and 4 |
+| 17 terms name a person; data "ship" vs "doesn't distribute" | yes | terms wait for main; no data release exists, so the About page is right |
+| 18 "anything built … must carry" broader than the terms | yes | generator, batch 4 |
+| 21 CSV text columns not named | yes | generator, batch 4 |
+| 23 iucr page's design note says "incidents" | yes | moved to the crimes table |
+| 28 no access date in the citation | yes | added |
+| 29 murders vs homicides | as 5 | "murders" |
+| 11, 15, 19, 24–27 | low, or the publisher's wording, or a key C12 checks | declined |
