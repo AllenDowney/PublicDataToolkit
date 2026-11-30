@@ -46,12 +46,14 @@ Saved for Allen (2026-11-29); work continues around them.
 | pdt-hints | live on v0.2.9 (2026-11-30) |
 | pdt-anes-cdf | live on v0.2.9 (2026-11-30) |
 | pdt-ces | live on v0.2.9 (2026-11-30) |
-| pdt-pisa | orange: terms, inputs, review, then READY on v0.2.9 |
+| pdt-pisa | live on v0.2.9 (2026-11-30) |
 | pdt-ncvs | not published (ICPSR's terms) |
 
 Pushing a ready site: move its `_commit` (or its workflow's tag) to the current tag, push, and check the deploy serves that version.
 
 ## Decisions
+
+- 2026-11-30: the rollout is done. pdt-anes-cdf, pdt-ces and pdt-pisa (orange) are live on v0.2.9, so all 18 sites are; pdt-ncvs stays unpublished. Left for a later task: hand links between PISA 2012 and 2015 names (ST87→ST034, ST04Q01→ST004D01T), which no source maps.
 
 - 2026-11-30: batch 2 published on v0.2.9: 13 READY sites plus pdt-nsfg and pdt-gss; every deploy checked.
 
