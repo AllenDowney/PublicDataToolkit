@@ -128,3 +128,5 @@ Status: **done**, **deferred** (with the reason), or blank (to do).
 **v0.2.9 in progress (2026-11-29):** blue owns lib/pdt/site.py on branch v029-blue for P4, HHInc, 5.7, text columns, folding provenance rows, the codes-table separator, codes listed only when they occur, and Chicago's caution and partial wave. Main keeps the schema items (per-variable weights) and the CES cumulative file, after blue's branch.
 
 **For v0.2.9, main (purple's batch 6, 2026-11-30, low):** example commands include the variables a link note names (ROLLOVER's BODY_TYP, DRINKING's PER_TYP); a labeled value just outside the valid range (FARS AGE 0, "Less than One Year") named beside the range, as with ANES's 97 (5.12); Link the files: C12 checks only the rows that meet a conditional reference's condition.
+
+**For v0.2.9 (yellow, 2026-11-30):** "converts selected files, each taken whole from the NHANES releases" needs a comma after "whole".
