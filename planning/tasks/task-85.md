@@ -78,6 +78,7 @@ A design goal: someone who uses a dataset repo like pdt-nsfg should be able to p
   - **The standard:** STANDARD §8 describes the tag scheme and the manifest.
   - **Tests:** a fake-GitHub test covers download, cache, latest, and tampered files.
   - **Releases:** toolkit v0.2.12 is tagged and pushed. pdt-nsfg's first data release, `data-2026-11-30`, is on 525c02a: 19 common-format files, 22 of NCHS's data files, SHA256SUMS and manifest.json, 679 MB. The release notes carry NCHS's notice.
+- Checked from GitHub with an empty cache: `load("AllenDowney/pdt-nsfg", ["CASEID", "FMARITAL", "AGEBABY1"], table="female", version="data-2026-11-30")` gives 75,769 rows from ten releases, with no warnings. It downloaded 4.3 MB (the ten female files and the metadata), not the 679 MB release.
 - A process note: one commit went in with two failing tests, because a `| tail` hid pytest's exit code; it was fixed in the next commit. Test commands now gate on pytest's own status.
 
 ## Decisions
