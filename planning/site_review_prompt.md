@@ -28,4 +28,4 @@ Look in particular for:
 - **Plain language:** internal names, implementation wording, jargon, questions a reader would have that the page doesn't answer.
 - **Inconsistencies** between pages (a count, a name, a claim).
 
-Be specific and skeptical. Don't praise or summarize what works except in one short paragraph at the start. Don't propose a redesign. End with your findings in a table ranked by priority, and a list of what you couldn't verify.
+Be specific and skeptical. Don't praise or summarize what works except in one short paragraph at the start. Don't propose a redesign. Don't modify any files. End with your findings in a table ranked by priority, and a list of what you couldn't verify.
