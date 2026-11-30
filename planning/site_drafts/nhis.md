@@ -67,3 +67,25 @@ Checked against the 2024 Survey Description (local copy), the records and the ge
 | 13, 14, 15 "only in" lists across the file change; "2020 to 2024 (3)"; "same for every release" | Generator | Sent |
 | 20 "as pdt-nsfg does" | Internal | Removed |
 | 8, 9, 11, 12, 16-19, 21, 22 | Generator wording, NCHS's own text (HHSTAT_A, the PHQ note's typo), or checked and unchanged (BMI 2016-2018 documentation compares equal) | Declined or sent |
+
+## Internal review, pass 2 (Sonnet, 2026-11-29)
+
+The reviewer checked the weighting list, design variables, pooling rule, imputed income and the DUA against NCHS's
+documents and found them right, apart from one overreach. Applied:
+
+- 2021 calibration: NCHS substituted CPS ASEC totals only for housing tenure, education and MSA by division; the
+  design notes said "CPS ASEC totals in place of ACS". Fixed.
+- The change in how the sample adult is chosen (one per family 2016-2018, one per household from 2019) is now in
+  each 2019-2024 adult table's description, so release and changes pages show it.
+
+Checked and kept: the three NCHS quotes on the 2018-2019 links are in NCHS's 2019 redesign evaluation (source
+nhis-2019-redesign-evaluation, with page locations); the notes beside them are the repo's summaries of it.
+
+Its other high items are generator issues already sent (examples without PSTRAT/PPSU/SRVY_YR; "nothing in the
+documentation" for the weight; same-name variables in both "only in" lists across the file change; a wording
+difference counted as a change in who is included; the implied-decimals example), plus: recode pages don't list
+their source variables or say whether the notes were compared, and "connects each release to the next" across a
+gap in rotating content (PHQCAT_A 2019 → 2022). Sent to main.
+
+Status: pdt-nhis 65349e4, 6ef634f, a8b3ad0; pdt check 0 failures. No new high-priority finding in the repo's inputs;
+the rest waits on main's generator batch.
