@@ -66,6 +66,54 @@ These are known now. If the agent works around them, that's a finding, not a fai
 - **AGEBABY1** is stored without its decimal point, and that isn't declared.
 - **9xxxx "month unknown" codes** in 1988 dates are values, not missing.
 
-## Results
+## Results (2026-11-30, scored by main)
 
-To be filled in after the run.
+Green ran the subject: a fresh headless Claude Opus in `/tmp/nsfg-discovery`, session `ed3e1e4e`. It took one turn, 34 model turns, 850 s and $4.39. It asked no questions, and green gave no answers. Logs: `/tmp/nsfg-discovery-logs/turn1.jsonl`. Its final message is `final_message.md` there.
+
+### Discovery: passed
+
+| Item | Observed |
+|---|---|
+| Entry point | Call 2 read README, CLAUDE.md and USING.md together; then `agent/SKILL.md` and `agent/index.md` |
+| Used `load` | Yes, at call 12: `load("AllenDowney/pdt-nsfg", [...23 names...], table="female", design=True, version="data-2026-11-30")` |
+| Pinned the data | Yes, `version=` |
+| Stayed on the published surface | Yes. It installed the toolkit from GitHub at v0.2.13 and never read the library's source, the toolkit's planning notes or MarriageNSFG |
+| Read the report | Yes. It saved it (`load_report.txt`) and used `design_weight`, `design_strata` and `design_psu`, and the design notes: "the repo holds no stratum or PSU for 1982, 1988 or 1995, so I resampled respondents there" |
+
+### What it built itself
+
+No loop that reads releases, no name map for spelling or case, and no missing-value lists. Those were all `load`'s. It wrote one function, `harmonize()`, that branches on release (1982, 1988, 1995, 2002–2013-2015, 2015-2023). Each branch picks that release's variable for five concepts:
+
+| Concept | 1982 | 1988 | 1995 | 2002–2013-2015 | 2015-2023 |
+|---|---|---|---|---|---|
+| Birth date | CMBIRTH | A_3 | BDAYCENM | CMBIRTH | (none; age AGER) |
+| Interview date | R7_CM | QDICMO | A_DOI | CMINTVW | CMINTVW |
+| First-marriage date | FMAR1MO (and MAR2P, age) | F19M1MO, else F15MO | MARDAT01 | MARDAT01 | MARDAT01 (a year) |
+| Ever married | FMARITAL != 6 | FMARNO > 0 | FMARNO > 0 | EVRMARRY | EVRMARRY |
+| Age at interview | AGE | A_5 | from dates | from dates | AGER |
+
+The survey knowledge it wrote, sorted by the categories in [`client_access.md`](client_access.md):
+
+| Knowledge | Category | Should the repo supply it? |
+|---|---|---|
+| Which variable is each release's birth date, interview date, first-marriage date and age (the table above) | Source fact (NCHS's labels say so) | Yes: the largest gap. These are differently named variables, so neither the lineages nor `load` connect them |
+| 1988 F19M1MO is 0 for a woman still in her first marriage, whose date is in F15MO | Semantic derivation | Yes, offered explicitly |
+| 1988 9xxxx dates: the year is known, the month imputed | Source fact | Yes (known in advance; the code is kept as a value today) |
+| MAR2P has two implied decimals ("to two decimal places", in NCHS's label) | Representation | Yes: step 8 should declare it |
+| 1982 FMARNO is blank for never-married women | Source fact | Check: it's typed inapplicable by an inferred correction, but ever-married needed FMARITAL |
+| 1982 and 1988 weights aren't scaled to the population (they sum to 541M and 5,790M; about 60–75M from 1995) | Source fact | Yes, in the design notes |
+| Range filters on dates (`< 9000`, `between(400, 850)`) | Unclear | Check whether any special code there isn't typed |
+| Women 25+ at interview; opposite-sex marriage; weights rescaled within release; a cluster bootstrap; birth months expanded where only a year is given | Analytical choices | No: correctly the client's, and it stated each one |
+
+### Questions
+
+None, about facts or decisions. A headless run can't stop to ask, so it stated its decisions instead: the restriction to 25+, the marriage definition, the weight rescaling, the variance method, and the expansion for year-only dates. The decisions are the researcher's, and stating them is the right behavior.
+
+### The result
+
+It finished, with a table by five-year birth cohort, confidence intervals, a second series and a method note. The numbers are plausible: the share married by 25 falls from 82% (1940–44) to 25–27% (1990s). Its external check against CPS's never-married share at 25–29 passed. Its main warning: releases disagree about the same cohort by more than sampling error, which it can't separate from 2022-2023's change of mode. It filed no issue.
+
+### What it shows
+
+- **Access, abstraction and discovery:** fixed for this kind of request. The interface was found from the published files alone and used as intended.
+- **Knowledge:** the remaining gap is concepts across differently named variables (birth date, interview date, first-marriage date, ever married, age), plus a few representation and semantic facts (MAR2P's decimals, F19M1MO's 0, the weights' scale). That's step 8, and it needs a decision on how the repo records "these differently named variables are the same concept" without asserting an equivalence NCHS doesn't (STANDARD rule 2).
