@@ -92,6 +92,13 @@ class Site:
             found = {a["wave"] for recs in ts.values() for rec in recs
                      for a in rec.get("availability") or [] if "wave" in a}
             self.waves[rel] = sorted(found, key=sort_key)
+        # A wave outside the declared values (NLS's "XRND", for variables across rounds) isn't a survey year.
+        declared = {str(v) for v in (self.dims.get("wave") or {}).get("values") or []}
+        self.other_waves = {}
+        if declared:
+            for rel, ws in list(self.waves.items()):
+                self.other_waves[rel] = [w for w in ws if w is not None and str(w) not in declared]
+                self.waves[rel] = [w for w in ws if w is None or str(w) in declared]
         self.corrections = {c["id"]: c for c in self.repo.corrections}
         self.histories = {}
         hist = self.root / "metadata" / "histories.jsonl"
@@ -208,6 +215,9 @@ class Site:
         all_w = [w for w in self.waves.get(rel, []) if w is not None]
         waves = [w for w in all_w if any(a.get("wave") == w for a in av)]
         if not waves:
+            other = [w for w in getattr(self, "other_waves", {}).get(rel, []) if any(a.get("wave") == w for a in av)]
+            if other:
+                return f"across all {self.plural('wave')} (the publisher’s {', '.join(map(str, other))})"
             return ""
         years = self.plural("wave")
         span = f"{waves[0]}–{waves[-1]}" if len(waves) > 1 else str(waves[0])
@@ -2632,17 +2642,23 @@ metadata, not by the publisher. Corrections to the publisher's documentation are
             return ""
         r = next((r for r in self.ds.get("releases", []) if r["id"] == rel), {})
         t = next((x for x in r.get("tables") or [] if x.get("id") == tab), {})
-        d = t.get("design") or r.get("design") or self.ds.get("design") or {}
-        rep = d.get("replicates")
+        rep = next((d.get("replicates") for d in (t.get("design"), r.get("design"), self.ds.get("design"))
+                    if d and d.get("replicates")), None)
         if not rep:
             return ""
+        d = {"replicates": rep}
         rtab = rep.get("table") or tab
         names = [x["name"] for r_, t_, x in self.index.entries if r_ == rel and t_ == rtab]
         _, cols = replicate_columns(d, names or None)
+        recorded = bool(cols)
+        if not cols:                # the file's records don't list them one by one (Pulse): the declared names
+            _, cols = replicate_columns(d, None)
         if not cols:
             return ""
         key = list(rep.get("key") or self.file_examples(rel, rtab)[0])
         here_note = ("" if names else f" {esc(self.repo_name())} doesn’t include them; they’re in {esc(pub_short)}’s files.")
+        if names and not recorded:
+            here_note = f" {esc(self.repo_name())} doesn’t document them one by one."
         method = {"sdr": "successive difference replication", "brr": "balanced repeated replication",
                   "fay": "Fay’s method", "jk1": "the jackknife", "jk2": "the paired jackknife",
                   "bootstrap": "the bootstrap"}.get(rep.get("method"), rep.get("method") or "")
@@ -2652,7 +2668,7 @@ metadata, not by the publisher. Corrections to the publisher's documentation are
                    if rtab != tab else "")
                 + (f", for standard errors by {esc(method)}" if method else "") + "." + here_note
                 + " Each release’s design note gives the formula.</p>")
-        if names and (self.root / "scripts" / "extract.py").exists():
+        if recorded and (self.root / "scripts" / "extract.py").exists():
             cmd = self.command(rel, rtab, list(dict.fromkeys(key + cols)), "replicates.csv")
             text += f"<pre>{esc(cmd)}</pre>"
         return text
@@ -3238,6 +3254,7 @@ metadata, not by the publisher. Corrections to the publisher's documentation are
             cells[(a.get("wave"), col)] = a.get("n")
         cols.sort(key=lambda c: (c != "nonmissing values", sort.get(c, ())))
         present = {w for w, _ in cells if w is not None}
+        all_waves = list(all_waves) + sorted((w for w in present if w not in all_waves), key=str)   # XRND, last
         order = [w for w in all_waves if w in present]
         span = all_waves[all_waves.index(order[0]):all_waves.index(order[-1]) + 1] if order else []
         waves = span + ([None] if (None, "all") in cells or any(w is None for w, _ in cells) else [])
