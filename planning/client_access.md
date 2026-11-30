@@ -95,9 +95,9 @@ The MarriageNSFG handoff becomes an acceptance test for the interface, run again
 
 This changes the order of planned work. Chain names were planned for v0.3 phase 2; this design needs them in the library's data access first, before the site refactor. The v0.3 refactor (Task 82) still applies to the site, and its site model can then use the same chain names.
 
-## Questions for Allen
+## Decisions (Allen, 2026-11-30)
 
-1. Is the diagnosis right: build the higher-level `load` first, then fix discovery?
-2. Should step 2 come before the v0.3 refactor (Task 82)?
-3. Should the client-to-repo channel be GitHub issues, with client agents allowed to file them?
-4. Should pdt-nsfg's first data release be published once `load` can read it?
+1. The diagnosis holds: build `pdt.load` first, then fix discovery (`USING.md`, the agent skill).
+2. `pdt.load` and chain names come before the v0.3 site refactor (Task 82).
+3. Clients send requests as GitHub issues on the dataset repo; client agents may file them with `gh`, from a template.
+4. pdt-nsfg's first data release is published once `load` can read it, with the standard names, so clients never see the old spellings.

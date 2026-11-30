@@ -15,6 +15,10 @@ A design goal: someone who uses a dataset repo like pdt-nsfg should be able to p
   - sharing the client's recodes back as derived variables;
   - the handoff as a repeatable test.
 
+## Decisions
+
+- 2026-11-30 (Allen): `load` first, then discovery; before v0.3; GitHub issues as the channel; pdt-nsfg's data release once `load` reads it.
+
 ## Findings
 
 - 2026-11-30: MarriageNSFG's `read_pdt` calls `pdt.extract(original=True)` once per release and table. It keeps a `{our name: NCHS name}` map for 1982–1995, lowercases every column, and applies ADDEXP/10, AGEBABY1/100, the +9000/+90000 adjustments and the FMARITAL remap itself. It found codes labeled missing that pdt-nsfg types as valid (1982 AGEBABY1 9999, 1988 QDICMO 0, 99898 in date variables, FMARIT 0).
