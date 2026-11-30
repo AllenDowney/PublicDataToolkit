@@ -17,9 +17,7 @@ Files: `planning/site_rollout.md`, this file, `planning/site_drafts/<dataset>.md
 
 Saved for Allen (2026-11-29); work continues around them.
 
-0. **Publish v0.2.8 and pdt-nsfg.** The toolkit's v0.2.8 (v0.2.7 and the second batch) is merged locally (0b5da55), not tagged or pushed. The live pdt-nsfg site names the tool and a task ("Claude (PublicDataToolkit Task 35/75)") on 17 pages. pdt-nsfg is regenerated with v0.2.8 and committed locally (05238a4 records, 129cc25 views), with none. Pushing needs Allen's OK: tag v0.2.8 and push the toolkit, then push pdt-nsfg; the other sites follow as each passes review.
 0b. **Pages for pdt-fars and pdt-anes-cdf** (purple): each now has a local .github/workflows/pages.yml pinned to v0.2.7 (pdt-fars f58156d, pdt-anes-cdf 054fc69). To go live: tag and push v0.2.7, push the repo, and set its Settings > Pages > Source to "GitHub Actions" (https://github.com/AllenDowney/pdt-fars/settings/pages, https://github.com/AllenDowney/pdt-anes-cdf/settings/pages).
-0c. **Publishers' updates since our downloads** (yellow): AHRQ revised MEPS files on 2026-11-23, after pdt-meps's 2026-11-20 download; yellow refetched and rebuilt. Other repos downloaded before late November may be stale. Proposal: before each site is pushed, its worker runs `make download` (which checks sizes and checksums against sources.yaml) and reports any file the publisher changed. Yes or no?
 1. **Orange's blocked edits.** Orange's session refused its edits recording terms decisions in pdt-anes-cdf (Allen's ANES decision) and earlier in pdt-chicago-crimes. Main didn't make them from its own session (that would get around the check). Approve them in orange's session, or tell main to make them.
 2. **NSDUH Data Users' Guides** (red): SAMHSA's PDFs sit behind a bot check. Downloading the 2024 and 2025 guides by hand into ~/pdt-nsduh/data/raw/ would let red check pooling across 2024–2025 (strata 4xxxx → 5xxxx) and why 2025 has 50,400 rows against 58,633 in 2024.
 3. **BLS copyright page** (optional now): Allen's contractor rule settles pdt-nlsy97's basis. Reading https://www.bls.gov/opub/copyright-information.htm would confirm the quote pdt-atus and pdt-nlsy97 use (read 2026-11-20).
@@ -35,13 +33,15 @@ Saved for Allen (2026-11-29); work continues around them.
 
 | Site | Worker | Status | Commit (local) |
 |---|---|---|---|
-| pdt-nhis | blue | internal review and main's read passed (v0.2.8) | 744021a |
-| pdt-yrbss | blue | internal review and main's read passed (v0.2.8) | 69fcf76 |
+| pdt-nhis | blue | published 2026-11-30 on v0.2.8 | 54af345 |
+| pdt-yrbss | blue | published 2026-11-30 on v0.2.8 | 73674bd |
 | pdt-brfss | blue | main's read: ALCDAY4's kind of value and its link to ALCDAY5, to fix | b31b521 |
 
-A site here goes to Allen to push; publishing needs v0.2.8 tagged first, since each site's Pages build pins a toolkit tag.
+A site that passes goes to Allen to push. v0.2.8 is tagged (2026-11-30); a site's Pages build moves to it when the site is pushed (the template is unchanged since v0.2.1, so `_commit` is edited by hand). pdt-nsfg, regenerated on v0.2.8, was pushed the same day: its live pages no longer name the tool or a task.
 
 ## Decisions
+
+- 2026-11-30 (Allen): tag v0.2.8 and push it, pdt-nsfg, pdt-nhis and pdt-yrbss (done, live sites checked). No check of each site's files against the publisher before pushing.
 
 - 2026-11-29 (Allen), terms:
   - pdt-anes-cdf: ANES's FAQ is enough; the records are a dataset created from public-release data, so the link-back condition covers them, with no "not settled" caveat.
