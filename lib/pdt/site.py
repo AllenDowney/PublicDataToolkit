@@ -1927,7 +1927,7 @@ metadata, not by the publisher. Corrections to the publisher's documentation are
                      f"that connect them, and merge them. For example, to add {esc(dst)} variables to "
                      f"{esc(src)} rows, from Python:</p><pre>{esc(code)}</pre><p>Each {esc(src)} row gets the "
                      f"values of the {esc(dst)} row it belongs to. <code>how=\"left\"</code> keeps the {esc(src)} rows "
-                     f"that match no {esc(dst)} row, with its columns empty.{when} <code>validate</code> stops with an "
+                     f"that match no {esc(dst)} row, with the {esc(dst)} columns empty.{when} <code>validate</code> stops with an "
                      + ("error unless each row matches at most one on each side" if one else
                         f"error if a {esc(src)} row matches more than one {esc(dst)} row")
                      + "; it doesn’t report rows that match none.</p>")
