@@ -339,3 +339,7 @@ Several Claude threads work at once. The coordinator is the thread named **"main
 ### Task 80 — Rewrite the dataset sites to explain purpose, motivation and use
 
 `TODO (main, with Allen)`. Every page should say what it is, why it's useful and how to use it; now they're facts only. Go through the NSFG site page by page, with Allen asking questions as a user persona (an existing NSFG user with their own loading and harmonizing scripts), revise the text, and collect guidelines to apply to the other sites. Plan, out for review: [`planning/site_docs_rewrite.md`](planning/site_docs_rewrite.md). Details: [`planning/tasks/task-80.md`](planning/tasks/task-80.md).
+
+### Task 81 — Roll out the rewritten sites, in parallel, with internal review
+
+`TODO (main)`. Apply what Task 80 learned to the other 16 published sites: worker threads do one site each from a brief, main owns the generator, and an internal review (a fresh reviewer subagent, then verification of each finding) replaces the outside review. Plan, waiting on Allen's answers: [`planning/site_rollout.md`](planning/site_rollout.md). Details: [`planning/tasks/task-81.md`](planning/tasks/task-81.md).
