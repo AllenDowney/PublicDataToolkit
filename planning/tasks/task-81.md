@@ -15,9 +15,12 @@ Files: `planning/site_rollout.md`, this file, `planning/site_drafts/<dataset>.md
 
 ## Open, for Allen
 
-- pdt-nlsy97 terms (green): NLS's pages don't address redistribution; CHRR, a contractor, produces the files. Allen will read BLS's copyright page (bls.gov refuses automated access).
-- pdt-nhanes terms (yellow): basis drafted from NHANES's citation page ("data and materials produced by Federal agencies are in the public domain") and CDC's policy on its materials; the notice kept only if it rests on CDC's conditions, as for the NSFG.
-- pdt-fars terms (purple): basis drafted as federal publication (17 U.S.C. 105), with the caveat that states code the records under cooperative agreements; nhtsa.gov refuses automated access, so NHTSA's website terms weren't read. Also: is the 2024 file NHTSA's Annual Report File or the final file? Needs a look at NHTSA's 2024 download folder in a browser.
+Saved for Allen (2026-11-29); work continues around them.
+
+1. **Orange's blocked edits.** Orange's session refused its edits recording terms decisions in pdt-anes-cdf (Allen's ANES decision) and earlier in pdt-chicago-crimes. Main didn't make them from its own session (that would get around the check). Approve them in orange's session, or tell main to make them.
+2. **NSDUH Data Users' Guides** (red): SAMHSA's PDFs sit behind a bot check. Downloading the 2024 and 2025 guides by hand into ~/pdt-nsduh/data/raw/ would let red check pooling across 2024–2025 (strata 4xxxx → 5xxxx) and why 2025 has 50,400 rows against 58,633 in 2024.
+3. **BLS copyright page** (optional now): Allen's contractor rule settles pdt-nlsy97's basis. Reading https://www.bls.gov/opub/copyright-information.htm would confirm the quote pdt-atus and pdt-nlsy97 use (read 2026-11-20).
+4. **FARS ARF:** settled from NHTSA's April 2026 manual (2024 is the Annual Report File); a look at NHTSA's 2024 folder would confirm it.
 
 ## Decisions
 
