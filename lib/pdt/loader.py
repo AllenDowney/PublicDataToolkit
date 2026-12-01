@@ -61,10 +61,12 @@ class LoadReport:
     key: dict = field(default_factory=dict)             # {"columns": [...], "why": "..."}
     columns: dict = field(default_factory=dict)         # {name: {"lineage": ..., "by_release": {rel: {...}}}}
     availability: dict = field(default_factory=dict)    # {name: {rel: status}}
+    availability_by_wave: dict = field(default_factory=dict)   # {name: {wave: {"n", "forms"}}}, wave-column datasets
     transforms: list = field(default_factory=list)      # [{"column", "release", "kind", "detail"}]
     corrections: list = field(default_factory=list)     # [{"id", "column", "release", "field", "confidence"}]
     cautions: list = field(default_factory=list)        # [{"column", "kind", "text"}]
     design: dict = field(default_factory=dict)          # {rel: {"weight", "strata", "psu", "note"}}
+    references: list = field(default_factory=list)      # the table's references: how to join another table
     warnings: list = field(default_factory=list)
     extract_notes: dict = field(default_factory=dict)   # {rel: [extract's report lines]}
 
@@ -92,6 +94,10 @@ class LoadReport:
             lines.append(f"  {c['column']} ({c['release']}): correction {c['id']} ({c['confidence']}) to {c['field']}")
         for c in self.cautions:
             lines.append(f"caution, {c['column']}: {c['text']}")
+        for ref in self.references:
+            target = ", ".join(ref.get("target_columns") or ref["columns"])
+            lines.append(f"join: ({', '.join(ref['columns'])}) -> table {ref['table']} ({target}), within each release"
+                         + (" (only some rows)" if ref.get("when") else ""))
         for rel, d in self.design.items():
             lines.append(f"design {rel}: weight {d['weight']}, strata {d['strata'] or 'none'}, "
                          f"psu {d['psu'] or 'none'}")
@@ -277,7 +283,9 @@ def _numeric(series, release):
     values = [x for x in cells if x is not None and not pd.isna(x)]
     numbers = [x for x in values if _is_number(x)]
     texts = [x for x in values if isinstance(x, str)]
-    if not values or not numbers or len(numbers) + len(texts) != len(values):
+    if not values:
+        return series.astype("Float64"), []        # all null (a release without strata): numeric, not object
+    if not numbers or len(numbers) + len(texts) != len(values):
         return series, []
     try:
         parsed = [float(x) for x in texts]
@@ -294,7 +302,7 @@ def _numeric(series, release):
 
 
 def load(repo, variables, table=None, releases="current", waves=None, version=None, design=False, weight=None,
-         missing=None, unresolved=None, codes=False):
+         missing=None, unresolved=None, codes=False, not_asked_from_availability=False):
     """Variables from every release asked for, stacked, under their names across releases.
     See the module docstring and planning/load_contract.md."""
     from . import remote
@@ -399,10 +407,35 @@ def load(repo, variables, table=None, releases="current", waves=None, version=No
                 report.transforms.append({"column": c, "release": rel, "kind": "name",
                                           "detail": f"the publisher's {records[c]['published_name']} is {c} "
                                                     "in the dataset's standard case"})
+            if c not in want and records[c].get("implied_decimals"):
+                report.transforms.append({"column": c, "release": rel, "kind": "implied_decimals",
+                                          "detail": f"divided by {10 ** records[c]['implied_decimals']:,}"})
+        if wave_col:
+            # Availability by wave (and form): a null in a wave or on a form that didn't ask the question is
+            # "not asked", not a missing answer (contract: the report's availability).
+            for entry in resolved:
+                m = next((m["name"] for m in entry["members"] if m["release"] == rel and m.get("table") == table), None)
+                if not m:
+                    continue
+                by_wave = {}
+                for a in records[m].get("availability") or []:
+                    w = a.get("wave")
+                    if w is None or (waves is not None and w not in waves and str(w) not in map(str, waves)):
+                        continue
+                    slot = by_wave.setdefault(str(w), {"n": None, "forms": []})
+                    if a.get("n") is not None:
+                        slot["n"] = (slot["n"] or 0) + a["n"]
+                    if a.get("form") is not None:
+                        slot["forms"].append(a["form"])
+                asked = {w: {**({"n": v["n"]} if v["n"] is not None else {}),
+                             **({"forms": sorted(set(map(str, v["forms"])))} if v["forms"] else {})}
+                         for w, v in by_wave.items()}
+                report.availability_by_wave.setdefault(entry["name"], {}).update(asked)
         with warnings.catch_warnings(record=True) as caught:
             warnings.simplefilter("always")
             ex = extract(root, rel, cols, table=table, missing=missing, unresolved=unresolved,
-                         waves=waves if wave_col else None, codes=codes)
+                         waves=waves if wave_col else None, codes=codes,
+                         not_asked_from_availability=not_asked_from_availability and bool(wave_col))
         report.extract_notes[rel] = ex.report[2:] + [f"{w.category.__name__}: {w.message}" for w in caught]
         frame = ex.frame
         out = pd.DataFrame(index=frame.index)
@@ -424,6 +457,13 @@ def load(repo, variables, table=None, releases="current", waves=None, version=No
         frames.append(out.reset_index(drop=True))
 
     data = pd.concat(frames, ignore_index=True) if len(frames) > 1 else frames[0]
+    if design and data["design_weight"].isna().any():
+        group = [wave_col] if wave_col and wave_col in data else ["release"]
+        nulls = data[data["design_weight"].isna()].groupby(group).size()
+        report.warnings.append(f"design_weight is null in {int(nulls.sum()):,} rows ("
+                               + ", ".join(f"{k}: {v:,}" for k, v in nulls.items())
+                               + "); the weight may not cover those " + (f"{wave_col} values" if wave_col else "releases")
+                               + ", or the publisher left it blank")
     for c in data.columns:
         if c != "release":
             data[c], texts = _numeric(data[c], data["release"])
@@ -441,6 +481,16 @@ def load(repo, variables, table=None, releases="current", waves=None, version=No
         report.key = {"columns": ["release"] + table_key,
                       "why": "each release is its own file, and the same key value in two releases isn't the "
                              "same record"}
+    refs = []
+    for rel in used:
+        for ref in tdefs[rel].get("references") or []:
+            item = {"columns": ref["columns"], "table": ref.get("table"),
+                    **({"target_columns": ref["target_columns"]} if ref.get("target_columns") else {}),
+                    **({"when": ref["when"]} if ref.get("when") else {}),
+                    **({"description": " ".join(ref["description"].split())} if ref.get("description") else {})}
+            if item not in refs:
+                refs.append(item)
+    report.references = refs
     for entry in resolved:
         report.cautions += _cautions(r, entry, entry["name"])
         c = entry.get("concept")
