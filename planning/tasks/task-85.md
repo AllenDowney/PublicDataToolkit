@@ -118,6 +118,8 @@ A design goal: someone who uses a dataset repo like pdt-nsfg should be able to p
 
 - 2026-11-30 (Allen): published. Toolkit v0.2.14 is tagged. pdt-nsfg, pdt-gss and pdt-cps-asec are merged and pushed, GSS's workflow and CPS's `_commit` pinned to v0.2.14; all three sites serve library 0.2.14. NSFG data release `data-2026-11-30.1` is on ab20e02 (43 assets), and pdt-nsfg's examples now read it. Unpinned, `load` from GitHub reads it as the latest, and AGEBABY1 is in years in every release.
 
+- 2026-11-30 (Allen): step 9 handed to green, from the brief [`../research_test.md`](../research_test.md). Run A: the open task again. Run B: the specified replication against MarriageNSFG's numbers. Run C: migrating MarriageNSFG's pre-switch commit.
+
 ## Decisions
 
 - 2026-11-30 (Allen), the contract's three choices: `design_weight`/`design_strata`/`design_psu`; every current release by default, stopping on overlap; `design=True` stops where a release declares no design.
