@@ -173,9 +173,9 @@ def render_using(repo, header):
                "then the design columns if you asked for them.")
     out.append("- `missing=` replaces missing types with values, e.g. `missing={\"inap\": 0}` or "
                "`{\"dk\": \"DK\", \"refused\": \"DK\"}`; every other missing value is null. The types are those in "
-               "each record's `missing_types` (refused, dk, inap, no_answer, not_asked, unspecified, ...). One call "
-               "applies to every variable it loads; for a value only one variable needs, load that variable in a "
-               "second call.")
+               "each record's `missing_types` (refused, dk, inap, no_answer, not_asked, unspecified, ...), and it applies "
+               "to every variable. For a replacement one variable needs, use `missing_by`, keyed by the names you "
+               "asked for: `missing_by={\"EVRCHILN\": {\"inap\": 0}}`.")
     out.append("- Downloads are cached under `$PDT_CACHE`, else `$XDG_CACHE_HOME/pdt`, else `~/.cache/pdt`, as "
                "`<owner>/<repo>/<version>/`, and checked against the release's `manifest.json` on every load.\n")
     out.append("## Which tool\n")

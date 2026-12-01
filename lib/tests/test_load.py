@@ -331,3 +331,16 @@ def test_cache_location_and_retry(monkeypatch, tmp_path):
     monkeypatch.setattr(remote.urllib.request, "urlopen", urlopen)
     monkeypatch.setattr("time.sleep", lambda s: None)
     assert remote._get("https://example.org/x") == b"ok" and len(calls) == 2
+
+
+def test_missing_by_and_checks(nsfg_like):
+    """missing_by: one variable's own replacements (pdt-nsfg #4); bad forms are refused."""
+    res = load(nsfg_like, ["MARITAL", "AGE"], table="f", releases=["r1"], missing_by={"MARITAL": {"dk": -1}})
+    assert res.data["MARITAL"].tolist() == [1, -1] and res.data["AGE"].tolist() == [20, 30]
+    assert any(t["kind"] == "missing_by" for t in res.report.transforms)
+    with pytest.raises(LoadError, match="must be one value"):
+        load(nsfg_like, ["MARITAL"], table="f", missing={"dk": {"MARITAL": 0}})
+    with pytest.raises(LoadError, match="isn't a missing type"):
+        load(nsfg_like, ["MARITAL"], table="f", missing={"MARITAL": 0})
+    with pytest.raises(LoadError, match="isn't among the variables"):
+        load(nsfg_like, ["MARITAL"], table="f", missing_by={"AGE": {"dk": 0}})

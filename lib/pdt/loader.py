@@ -225,6 +225,22 @@ def _concept(repo, tab, name):
     return None
 
 
+def _check_missing(spec, what):
+    """A {missing type: value} mapping: known types, scalar values (pdt-nsfg #4: a nested
+    {"inap": {"EVRCHILN": 0}} was taken as the value and filled the column with dicts)."""
+    from .vocab import MISSING_TYPES
+    types = {t for t, _, _ in MISSING_TYPES}
+    for t, v in (spec or {}).items():
+        if t not in types:
+            raise LoadError(f"{what}: {t!r} isn't a missing type; the types are {', '.join(sorted(types))}"
+                            + (". For one variable's replacements, use missing_by={name: {type: value}}"
+                               if what == "missing" else ""))
+        if isinstance(v, (dict, list, tuple, set)):
+            raise LoadError(f"{what}[{t!r}] must be one value (a number, text or None), not {type(v).__name__}"
+                            + ("; for one variable's replacements, use missing_by={name: {type: value}}"
+                               if what == "missing" else ""))
+
+
 def _availability(entry, repo, ds, rel, tab):
     """present, not_connected, absent_from_release or not_in_repo, for a release without a member."""
     if entry.get("concept"):
@@ -302,7 +318,7 @@ def _numeric(series, release):
 
 
 def load(repo, variables, table=None, releases="current", waves=None, version=None, design=False, weight=None,
-         missing=None, unresolved=None, codes=False, not_asked_from_availability=False):
+         missing=None, unresolved=None, codes=False, not_asked_from_availability=False, missing_by=None):
     """Variables from every release asked for, stacked, under their names across releases.
 
     repo: "owner/name" on GitHub (reads its data release), or a local clone's path (reads its
@@ -315,10 +331,12 @@ def load(repo, variables, table=None, releases="current", waves=None, version=No
     version: the data release's tag (data-YYYY-MM-DD); without it, the latest, with a warning.
     design: add design_weight, design_strata and design_psu from each release's declared design.
     weight: which declared weight, where a release declares several.
-    missing: {missing type: value} for the types to replace, e.g. {"inap": 0} or {"dk": "DK",
+    missing: {missing type: value} for the types to replace in every variable, e.g. {"dk": "DK",
         "refused": "DK"}; every other missing value is null. The types are refused, dk, inap,
-        no_answer, not_asked, unspecified and the others in each record's `missing_types`. One
-        call applies to every variable; for a value just one variable needs, load it separately.
+        no_answer, not_asked, unspecified and the others in each record's `missing_types`.
+    missing_by: {variable: {missing type: value}} for replacements one variable needs, e.g.
+        {"EVRCHILN": {"inap": 0}}: a man not asked how many children he has has none. Keys are
+        names you asked for; they add to `missing` for that variable.
     unresolved: a value for codes the documentation doesn't explain (default null).
     codes: also give each variable's code column (<name>__code).
     not_asked_from_availability: in a dataset with a wave column, read a code typed not_asked as
@@ -353,6 +371,11 @@ def load(repo, variables, table=None, releases="current", waves=None, version=No
             raise LoadError(f"{repo} isn't a local dataset repo (no dataset.yaml), nor \"owner/name\" on GitHub")
         data_version = "local"
     names = [variables] if isinstance(variables, str) else list(variables)
+    _check_missing(missing, "missing")
+    for var, replace in (missing_by or {}).items():
+        if not isinstance(replace, dict):
+            raise LoadError(f"missing_by[{var!r}] must be {{missing type: value}}, e.g. {{\"inap\": 0}}")
+        _check_missing(replace, f"missing_by[{var!r}]")
     r = Repo.load(root)
     ds = r.dataset
     used, skipped = _releases(ds, r, releases, table)
@@ -388,6 +411,12 @@ def load(repo, variables, table=None, releases="current", waves=None, version=No
             report.transforms.append({"column": entry["name"], "release": "all", "kind": "name",
                                       "detail": f"asked for as {name}"})
 
+    by_entry = {}
+    for key, replace in (missing_by or {}).items():
+        entry = _resolve(entries, r, used, table, key)
+        if entry["name"] not in [e["name"] for e in resolved]:
+            raise LoadError(f"missing_by names {key}, which isn't among the variables asked for")
+        by_entry[entry["name"]] = {**(missing or {}), **replace}
     tdefs = {rel: _table_def(ds, rel, table) or {} for rel in used}
     keys = {rel: list(tdefs[rel].get("key") or []) for rel in used}
     designs = {rel: _design(ds, rel, table, weight) for rel in used} if design else {}
@@ -466,6 +495,19 @@ def load(repo, variables, table=None, releases="current", waves=None, version=No
                          not_asked_from_availability=not_asked_from_availability and bool(wave_col))
         report.extract_notes[rel] = ex.report[2:] + [f"{w.category.__name__}: {w.message}" for w in caught]
         frame = ex.frame
+        for name, replace in by_entry.items():               # one variable's own replacements
+            m = source.get(name)
+            if not m:
+                continue
+            with warnings.catch_warnings():
+                warnings.simplefilter("ignore")
+                one = extract(root, rel, [m], table=table, missing=replace, unresolved=unresolved,
+                              waves=waves if wave_col else None, codes=False,
+                              not_asked_from_availability=not_asked_from_availability and bool(wave_col))
+            frame[m] = one.frame[m].to_numpy()
+            report.transforms.append({"column": name, "release": rel, "kind": "missing_by",
+                                      "detail": "missing types replaced for this variable: "
+                                                + ", ".join(f"{k}={v!r}" for k, v in replace.items())})
         out = pd.DataFrame(index=frame.index)
         out["release"] = rel
         if wave_col and wave_col in frame:
