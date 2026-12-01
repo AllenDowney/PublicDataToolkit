@@ -229,8 +229,8 @@ Matching hashes shows the behavior was kept, not that it was right.
 | 6 | `USING.md`, the agent skill, the index led by chains, issue templates. **Done 2026-11-30** (0.2.13, local; pdt-nsfg b67aca2, 153749b) |
 | 7 | Layer-1 tests, then a fresh-agent discovery test (layer 2), before any knowledge moves out of MarriageNSFG, to measure what the abstraction alone gains |
 | 8 | Move the survey facts and optional operations into pdt-nsfg (section 6). **Done 2026-11-30**, locally (0.2.14): declared concepts instead of hand links (Allen), implied decimals, gap links, 1982's design, a correction |
-| 9 | The research task (both versions) and the migration test |
-| 10 | `load` on a second dataset |
+| 9 | The research task (both versions) and the migration test. **Done 2026-11-30**: both research versions pass (the replication matches within 0.3 points); the migration succeeded but wasn't isolated, so it needs a clean rerun |
+| 10 | `load` on a second dataset. **Done 2026-11-30**: CPS ASEC and GSS (v0.2.15); CPS ASEC's data release `data-2026-11-30`; GSS is build-only |
 
 This comes before the v0.3 site refactor (Task 82), whose site model can then use the same chains.
 

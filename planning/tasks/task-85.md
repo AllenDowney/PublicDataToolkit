@@ -138,6 +138,17 @@ A design goal: someone who uses a dataset repo like pdt-nsfg should be able to p
   - CPS ASEC's household file includes noninterview households (HTOTVAL 0, weight 0), which its table description warns about but the report doesn't relay.
 - GSS's terms are `build-only`, so `load` reads a local build. CPS ASEC's are `ship`, so it can have a data release.
 
+- 2026-11-30: step 9 done; green ran it and main scored it ([`../research_test.md`](../research_test.md), Results).
+  - **Run A (open):** used the concepts by name. Its per-release code is down to tier 3 items: 1988's first-marriage date, 1982's ever-married, and birth months where NCHS gives only years.
+  - **Run B (replication):** matches MarriageNSFG within 0.3 points in every birth decade, inside every percentile band.
+  - **Run C (migration):** succeeded, with every difference explained and one regression it fixed. But it wasn't isolated: it used the machine's `MarriageNSFG` conda environment (an editable install of ~/MarriageNSFG), so its baseline `make data` rewrote `~/MarriageNSFG/data/interim` (ignored files). It also read the local ~/pdt-nsfg data through library internals. That's for Allen; the toolkit doesn't modify MarriageNSFG.
+- 2026-11-30 (Allen): after step 9, publish step 10. Done:
+  - toolkit v0.2.15 tagged and pushed;
+  - pdt-cps-asec's first data release, `data-2026-11-30` (30 assets, 1.1 GB). `load` from GitHub with an empty cache downloaded 28 MB for the person files of all seven years;
+  - pdt-cps-asec's README and CLAUDE.md point to USING.md;
+  - pdt-nsfg, pdt-gss and pdt-cps-asec regenerated with 0.2.15 and live on it.
+- Task 85's ten steps are done, except a clean rerun of the migration test (Run C) in an isolated environment.
+
 ## Decisions
 
 - 2026-11-30 (Allen), the contract's three choices: `design_weight`/`design_strata`/`design_psu`; every current release by default, stopping on overlap; `design=True` stops where a release declares no design.
