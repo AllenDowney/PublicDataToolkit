@@ -181,6 +181,9 @@ A design goal: someone who uses a dataset repo like pdt-nsfg should be able to p
   - **Results:** fixing the null handling found 5 respondents miscounted as never married. With them and `first_marriage_date` (81 more dates), married by 25 moves by at most 0.07 points for women.
 - Open on pdt-nsfg: issues #4–#7, all tier 3 or concept work.
 
+- 2026-12-01: marriagensfg-3a switched MarriageNSFG to pdt-nsfg's derived variables (d60c522, not pushed). Only 4 women in 1988 changed, each married more than once, whose old fallback took a later marriage's date. The cohort tables moved at most 0.04 points. It also added 2024–2025 as cycle 13, on purpose (609193b).
+- It noted that `releases="current"` picks up a new release silently when a client moves to a newer data release. `USING.md` now says so, and says to name releases or check the report (toolkit 4eacc36, local; goes out with the next tag).
+
 ## Decisions
 
 - 2026-11-30 (Allen), the contract's three choices: `design_weight`/`design_strata`/`design_psu`; every current release by default, stopping on overlap; `design=True` stops where a release declares no design.
