@@ -120,6 +120,24 @@ A design goal: someone who uses a dataset repo like pdt-nsfg should be able to p
 
 - 2026-11-30 (Allen): step 9 handed to green, from the brief [`../research_test.md`](../research_test.md). Run A: the open task again. Run B: the specified replication against MarriageNSFG's numbers. Run C: migrating MarriageNSFG's pre-switch commit.
 
+- 2026-11-30: step 10, `load` on CPS ASEC and GSS with real data, done locally (toolkit branch `v0215`, c506554, not pushed while step 9 runs). The contract held:
+  - CPS ASEC persons: 1,086,858 rows over seven years in 6 s, key (release, PH_SEQ, P_SEQ), MARSUPWT divided by 100, Census's caution about consecutive years in the report;
+  - GSS: one release; it refuses to stack the two revisions, names the overlap, asks for one of five weights, and keys by (year, id).
+
+  Fixed:
+  - the report's `availability_by_wave` (years and ballots, from the records), which the contract promised;
+  - `not_asked_from_availability` passed through to the extract;
+  - implied decimals reported for key and design columns too;
+  - a warning when `design_weight` is null (GSS wtssall ends in 2018);
+  - all-null design columns are numeric;
+  - the report lists the table's references, so a client knows how to join household or family to person;
+  - `USING.md` examples prefer variables in many waves with a question (GSS: `age`, `sex`, not `dk`).
+
+  Noticed:
+  - GSS types a ballot's unasked items as inapplicable, not not-asked, so `not_asked_from_availability` doesn't split them (the records' typing, not `load`);
+  - CPS ASEC's household file includes noninterview households (HTOTVAL 0, weight 0), which its table description warns about but the report doesn't relay.
+- GSS's terms are `build-only`, so `load` reads a local build. CPS ASEC's are `ship`, so it can have a data release.
+
 ## Decisions
 
 - 2026-11-30 (Allen), the contract's three choices: `design_weight`/`design_strata`/`design_psu`; every current release by default, stopping on overlap; `design=True` stops where a release declares no design.

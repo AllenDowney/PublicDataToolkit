@@ -79,6 +79,8 @@ A dataclass, `LoadReport`, with `to_dict()` (JSON-ready) and `__str__` (for peop
 | `corrections` | each correction used: id, column, release, field, confidence |
 | `cautions` | the "check before combining" items for each lineage (the links' relations and notes), the dataset's wave caution, and each release's design note |
 | `design` | per release: the weight, strata and PSU used, and the publisher's columns |
+| `availability_by_wave` | for a dataset with a wave column: per column, per wave, the respondent count where the records give one, and the forms (ballots) that asked it (added in step 10) |
+| `references` | the table's references: which columns join another table, within each release (added in step 10) |
 | `warnings` | anything else, e.g. an unpinned version |
 
 A null in the frame is never ambiguous: `availability` says whether the variable was there.
