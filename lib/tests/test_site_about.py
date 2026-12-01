@@ -38,8 +38,7 @@ def read(root, path):
 def test_pages_exist_and_every_page_links_them(root):
     m = build(root)
     assert "about.html" in m["files"] and "using.html" in m["files"]
-    # 404.html is served at whatever path was missing, so it has no relative links (test_site_not_found)
-    pages = [f for f in m["files"] if f.endswith(".html") and f != "404.html"]
+    pages = [f for f in m["files"] if f.endswith(".html")]
     for f in pages:
         text = read(root, f)
         up = "../" * f.count("/")
