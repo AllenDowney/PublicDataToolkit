@@ -442,7 +442,15 @@ class SiteVariablePages:
             if real or evidence:
                 parts = []
                 if c["codes"]:
-                    parts.append(table(["Code", esc(prev[0]), esc(m[0])], c["codes"]))
+                    def cell(v):
+                        if v is None:
+                            return "—"
+                        text = esc(v.get("label") or "")
+                        if v.get("kind") != "valid":
+                            text += f' <span class="origin">({esc(self.means_text(v))})</span>'
+                        return text
+                    parts.append(table(["Code", esc(prev[0]), esc(m[0])],
+                                       [[f"<code>{esc(k)}</code>", cell(x), cell(y)] for k, x, y in c["codes"]]))
                 for word, x, y in c["texts"]:
                     parts.append(f"<p>{esc(word.capitalize())}: “{esc(x)}” in {esc(prev[0])}; "
                                  f"“{esc(y)}” in {esc(m[0])}.</p>")

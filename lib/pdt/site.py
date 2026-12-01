@@ -142,8 +142,6 @@ class Site(SiteHomePages, SiteAboutPages, SiteUsingPages, SiteReleasePages, Site
             return (stem[:90].rsplit(" ", 1)[0] + "…") if len(stem) > 90 else stem
         return g["id"]
 
-    LONG_LIST = 300     # a release page with more variables than this links to variables.html instead of listing them
-
     def page(self, path, title, body, crumbs=(), notice=True):
         depth = path.count("/")
         up = "../" * depth
@@ -340,22 +338,6 @@ metadata, not by the publisher. Corrections to the publisher's documentation are
         "uncodeable": "Answered, but the answer couldn’t be coded",
         "unknown": "The source records the value as unknown",
         "unspecified": "The source marks the value missing but gives no reason",
-    }
-
-    PLAIN_RELATIONS = {
-        "same_item": ("Same", "no differences found in the documented attributes compared"),
-        "renamed": ("Renamed", "the name changed"),
-        "codes_changed": ("Codes changed", "the documented codes changed"),
-        "labels_changed": ("Labels changed", "the variable or value labels changed"),
-        "wording_changed": ("Wording changed", "the question text changed"),
-        "universe_changed": ("Who is included changed", "the documented universe (who is included) changed"),
-        "range_changed": ("Range changed", "the valid range or a top code moved, and every code kept its meaning"),
-        "data_revised": ("Data revised", "the values in the data were revised between releases"),
-        "derived_from": ("Built from", "one variable is built from the other"),
-        "split_from": ("Split or merged", "one variable became several, or several became one"),
-        "merged_into": ("Split or merged", "one variable became several, or several became one"),
-        "rescaled": ("Rescaled", "the scale was re-estimated, so values aren’t comparable without the "
-                                 "publisher’s linking file"),
     }
 
     def examples(self):
@@ -899,21 +881,6 @@ metadata, not by the publisher. Corrections to the publisher's documentation are
                  + " to set up, get the data, and load it from Python.</p>")
         return text
 
-    def how_linked(self, link, short=True):
-        """How a connection was made, in words: the publisher says so, a rule, or a judgment."""
-        o = (link or {}).get("origin") or {}
-        if o.get("origin") == "hand":
-            return "a judgment" + (f", {o['date']}" if o.get("date") else "")
-        if o.get("origin") == "model":
-            return "a model’s judgment" + ("" if o.get("reviewed") else ", not reviewed")
-        if o.get("origin") == "rule":
-            return "a rule"
-        pub = self.ds.get("publisher") or {}
-        src = next((s for s in self.repo.sources.get("sources", []) if s.get("id") == o.get("source")), {})
-        if src.get("kind") == "code":       # the CES cumulative file's build code, not the documentation
-            return "the build code says so (" + esc(re.split(r":", src.get("title") or src["id"])[0]) + ")"
-        return f"{pub.get('short_name') or pub.get('name') or 'the publisher'} says so"
-
     def same_name_reason(self, lineage, other, name):
         """same_name_why as words for a page."""
         counterpart, words = self.same_name_why(lineage, other, name)
@@ -1084,8 +1051,6 @@ metadata, not by the publisher. Corrections to the publisher's documentation are
                     names.append(f"{c[kind]:,} {plural.lower()}" + (f" ({what})" if what else ""))
             return join(names)
         return parts[0] if len(parts) == 1 else ", ".join(parts[:-1]) + " and " + parts[-1]
-
-    CHANGE_RANK = ("renumbered", "codes", "universe", "wording", "renamed", "other", "nothing")
 
     @staticmethod
     def short_item(text):

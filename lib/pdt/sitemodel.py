@@ -485,8 +485,8 @@ class SiteModel:
     def compare_records(self, a, b, link):
         """What changed from record a to the next release's record b, for a reader combining releases.
 
-        Returns a dict: items [(short text, important)], renumbered [(label, old, new)], codes (rows for a
-        side-by-side table, or []), texts [(what, before, after)], absent {field: side}, judged [relation]."""
+        Returns a dict: items [(short text, important)], renumbered [(label, old, new)], codes [(code, value
+        in a, value in b)] for a side-by-side table (or []), texts [(what, before, after)], absent {field: side}, judged [relation]."""
         from .compare import compare_text, strip_refs
         from .diff import code_changes, compare_pair, question
         changes = compare_pair(a, b)
@@ -568,15 +568,8 @@ class SiteModel:
         rows = []
         if renumbered or added or dropped or kinds or relabeled:
             show = set(va) | set(vb) if renumbered else set(added + dropped + kinds + relabeled)
-            def cell(v):
-                if v is None:
-                    return "—"
-                text = esc(v.get("label") or "")
-                if v.get("kind") != "valid":
-                    text += f' <span class="origin">({esc(self.means_text(v))})</span>'
-                return text
             for c in sorted(show, key=lambda c: natural_code(str(c))):
-                rows.append([f"<code>{esc(c)}</code>", cell(va.get(c)), cell(vb.get(c))])
+                rows.append((c, va.get(c), vb.get(c)))
         if (changes.get("valid_range") or {}).get("how") == "documented":
             items.append(("valid range", True))
             texts.append(("valid range", "; ".join(range_text(r) for r in valid_ranges(a)) or "none",
@@ -604,6 +597,42 @@ class SiteModel:
         return {"items": items, "renumbered": renumbered, "codes": rows, "texts": texts, "absent": absent,
                 "recoded": [(c, va[c].get("label"), vb[c].get("label")) for c in recoded],
                 "judged": judged}
+
+    # ------------------------------------------------------------- terms the facts use
+
+    LONG_LIST = 300     # a release page with more variables than this links to variables.html instead of listing them
+    CHANGE_RANK = ("renumbered", "codes", "universe", "wording", "renamed", "other", "nothing")
+
+    PLAIN_RELATIONS = {
+        "same_item": ("Same", "no differences found in the documented attributes compared"),
+        "renamed": ("Renamed", "the name changed"),
+        "codes_changed": ("Codes changed", "the documented codes changed"),
+        "labels_changed": ("Labels changed", "the variable or value labels changed"),
+        "wording_changed": ("Wording changed", "the question text changed"),
+        "universe_changed": ("Who is included changed", "the documented universe (who is included) changed"),
+        "range_changed": ("Range changed", "the valid range or a top code moved, and every code kept its meaning"),
+        "data_revised": ("Data revised", "the values in the data were revised between releases"),
+        "derived_from": ("Built from", "one variable is built from the other"),
+        "split_from": ("Split or merged", "one variable became several, or several became one"),
+        "merged_into": ("Split or merged", "one variable became several, or several became one"),
+        "rescaled": ("Rescaled", "the scale was re-estimated, so values aren’t comparable without the "
+                                 "publisher’s linking file"),
+    }
+
+    def how_linked(self, link, short=True):
+        """How a connection was made, in words: the publisher says so, a rule, or a judgment."""
+        o = (link or {}).get("origin") or {}
+        if o.get("origin") == "hand":
+            return "a judgment" + (f", {o['date']}" if o.get("date") else "")
+        if o.get("origin") == "model":
+            return "a model’s judgment" + ("" if o.get("reviewed") else ", not reviewed")
+        if o.get("origin") == "rule":
+            return "a rule"
+        pub = self.ds.get("publisher") or {}
+        src = next((s for s in self.repo.sources.get("sources", []) if s.get("id") == o.get("source")), {})
+        if src.get("kind") == "code":       # the CES cumulative file's build code, not the documentation
+            return "the build code says so (" + esc(re.split(r":", src.get("title") or src["id"])[0]) + ")"
+        return f"{pub.get('short_name') or pub.get('name') or 'the publisher'} says so"
 
     # ------------------------------------------------------------- facts for a variable's page
 
@@ -681,6 +710,75 @@ class SiteModel:
         )
 
 
+    # ------------------------------------------------------------- facts for a release's page
+
+    def release_facts(self, r, tab, recs):
+        """ReleaseFacts for one file of a release (or a release without files): what its page states,
+        as data (pdt.site_release writes the words)."""
+        rel = r["id"]
+        tables = r.get("tables") or []
+        t = next((t for t in tables if t["id"] == tab), {}) if tab else {}
+        order = release_order(self.ds)
+        i = order.index(rel) if rel in order else -1
+        ident = next((x for x in recs if x.get("measure") == "identifier"), None)
+        ns = [a.get("n") for a in (ident or {}).get("availability") or []]
+        pairs = set(self.changed_pairs()) if i >= 0 and len(order) > 1 else set()
+        corrected = [(rec, self.index.corrected[(rel, tab, rec["name"])]) for rec in recs
+                     if (rel, tab, rec["name"]) in self.index.corrected]
+        unsure = [rec for rec, cs in corrected if any(c.get("confidence") != "verified" for c in cs)]
+        srcs = {s.get("id"): s for s in self.repo.sources.get("sources", [])}
+        sids = list(t.get("sources") or r.get("sources") or [])
+        sids += [s for s in r.get("sources") or [] if s not in sids
+                 and srcs.get(s, {}).get("kind") in ("release_notes", "user_guide")]   # the release's, not a table's
+        everywhere = {}
+        for rec in recs:
+            lin = self.lineage_of((rel, tab, rec["name"]))
+            everywhere[rec["name"]] = lin is not None and len({m[0] for m in lin.members}) == len(self.order)
+        ids, weights, sp, rel_design = self.file_examples(rel, tab)
+        skip = {*ids, *weights, *sp}
+        example = next((rec["name"] for rec in recs if rec["name"] not in skip
+                        and rec.get("measure") in ("categorical", "ordinal")), None) \
+            or next((rec["name"] for rec in recs if rec["name"] not in skip), None)
+        counts = {rec["name"]: c for rec in recs if (c := self.single_n(rec)) is not None}
+        return ReleaseFacts(
+            rel=rel, tab=tab, here=self.release_path(rel, tab), table=t, tables=tables,
+            table_label=t.get("label") or tab,
+            release_note=" ".join((r.get("note") or "").split()),
+            other_tables=[o for o in tables if o["id"] != tab and o["id"] in self.repo.tables.get(rel, {})],
+            replaces=order[i - 1] if i > 0 else None,
+            replaced_by=order[i + 1] if 0 <= i < len(order) - 1 else None,
+            respondent_rows=sum(ns) if ns and all(isinstance(x, int) for x in ns) else None,
+            waves=[w for w in self.waves.get(rel, []) if w is not None],
+            wave_column=(self.dims.get("wave") or {}).get("column"),
+            form=self.dims.get("form") or {},
+            n_rows=self.rows_of(recs, t.get("key")), key=t.get("key"), held_waves=self.data_waves(rel, tab),
+            references=t.get("references") or [],
+            referenced_by=[(o, ref) for o in tables for ref in o.get("references") or []
+                           if ref.get("table") == tab and not ref.get("dataset") and tab and o["id"] != tab],
+            design=self.design_of(rel, tab),
+            earlier=(order[i - 1], (order[i - 1], rel) in pairs) if i > 0 and len(order) > 1 else None,
+            later=(order[i + 1], (rel, order[i + 1]) in pairs) if 0 <= i < len(order) - 1 and len(order) > 1 else None,
+            first=i == 0 and len(order) > 1, last=i == len(order) - 1 and len(order) > 1,
+            in_order=i >= 0 and len(order) > 1,
+            n_corrected=len(corrected), n_confirmed=len(corrected) - len(unsure), n_proposed=len(unsure),
+            located=any(rec.get("data_location") for rec in recs),
+            counts=counts,
+            counted_in_data=all(((rec.get("provenance") or {}).get("fields") or {}).get("availability", {}).get("origin")
+                                == "data_file" for rec in recs if rec["name"] in counts),
+            in_every_release=everywhere,
+            sources=[srcs[s] for s in sids if s in srcs],
+            converted=(self.root / "scripts" / "build_data.py").exists() or self.has_script,
+            data_path=f"data/processed/{self.ds.get('id')}-{rel}" + (f"-{tab}" if tab else "") + ".parquet",
+            coded_example=next((rec["name"] for rec in recs if rec.get("measure") not in ("weight", "identifier")
+                                and any(v.get("kind") == "missing" for v in rec.get("values") or [])), None),
+            reshaped=any(len(rec.get("source_columns") or []) > 1 for rec in recs),
+            implied_decimals=any(x.get("implied_decimals") for x in recs),
+            example_ids=ids, example_design=rel_design,
+            example_names=list(dict.fromkeys(x for x in [*ids, example, *weights, *sp] if x)),
+            revisions=r.get("revisions") or [],
+        )
+
+
 from dataclasses import dataclass, field  # noqa: E402
 
 
@@ -725,3 +823,50 @@ class VariableFacts:
     other_corrections: list             # [(member, applied)] in the lineage's other releases
     groups: list
     topics: list = field(default_factory=list)
+
+
+@dataclass
+class ReleaseFacts:
+    """What a release's page (one file of it) states, as data."""
+    rel: str
+    tab: object
+    here: str
+    table: dict                         # the table's definition, {} for a release without tables
+    tables: list                        # the release's tables
+    table_label: object
+    release_note: str
+    other_tables: list                  # the release's other tables that the repository has
+    replaces: object                    # the release before it, in order
+    replaced_by: object
+    respondent_rows: object             # rows of a file with waves: the identifier's counts, summed
+    waves: list
+    wave_column: object
+    form: dict                          # the form dimension (ballots)
+    n_rows: object
+    key: object
+    held_waves: list                    # the waves the converted file holds, when not all
+    references: list                    # this file's rows point to other files' rows
+    referenced_by: list                 # [(table, reference)]: other files' rows point here
+    design: dict                        # design_of
+    earlier: object                     # (release, changes found) before it
+    later: object                       # (release, changes found) after it
+    first: bool
+    last: bool
+    in_order: bool
+    n_corrected: int                    # variables with corrections
+    n_confirmed: int
+    n_proposed: int
+    located: bool                       # columns in a fixed-width file
+    counts: dict                        # {name: single nonmissing count}
+    counted_in_data: bool               # the counts are from the data file, not the documentation
+    in_every_release: dict              # {name: in every release}
+    sources: list                       # the publisher's files for it, unsorted
+    converted: bool                     # the repo writes a converted file
+    data_path: str
+    coded_example: object               # a variable with missing-value codes
+    reshaped: bool
+    implied_decimals: bool
+    example_ids: list
+    example_design: object
+    example_names: list
+    revisions: list

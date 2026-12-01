@@ -22,19 +22,15 @@ class SiteReleasePages:
     def release_page(self, r, tab, recs):
         """What the repository has for one file of a release, the publisher's files it comes from, and how
         the converted file compares with the publisher's (planning/site_drafts/nsfg_release.md)."""
-        rel = r["id"]
-        here = self.release_path(rel, tab)
-        pub = self.ds.get("publisher") or {}
-        pub_short = pub.get("short_name") or pub.get("name") or "the publisher"
+        F = self.release_facts(r, tab, recs)   # the facts (pdt.sitemodel); this method writes the words
+        rel, here, tables, t, tlabel = F.rel, F.here, F.tables, F.table, F.table_label
+        pub_short = self.pub_short
         repo = self.repo_name()
-        tables = r.get("tables") or []
-        t = next((t for t in tables if t["id"] == tab), {}) if tab else {}
-        tlabel = t.get("label") or tab
         title = rel + (f" ({r['short_label']})" if r.get("short_label") else "") + (f": {tlabel}" if tab else "")
         body = []
         if r.get("label"):
             body.append(f'<p class="label">{esc(r["label"])}</p>')
-        release_note = " ".join((r.get("note") or "").split())
+        release_note = F.release_note
         what = (f"the {rel} {file_text(lower_first(tlabel))}" if tab
                 else f"release {rel}, {r['label']}" if r.get("label") else f"release {rel}")
         intro = (f"This page documents {esc(what)}: the variables {esc(repo)} includes, their "
@@ -50,49 +46,46 @@ class SiteReleasePages:
         facts = []
         if tab:
             others = [self.link(here, self.release_path(rel, o["id"]), lower_first(o.get("label") or o["id"]))
-                      for o in tables if o["id"] != tab and o["id"] in self.repo.tables.get(rel, {})]
+                      for o in F.other_tables]
             text = (f"{esc(rel)}, one of {len(others) + 1} files: {esc(lower_first(tlabel))} (this page), "
                     + ", ".join(others)) if others else f"{esc(rel)}, one file: {esc(lower_first(tlabel))}"
             facts.append(("Release", text))
         elif r.get("status") and len(release_order(self.ds)) > 1 and self.revised_releases:
-            order = release_order(self.ds)
-            i = order.index(rel)
             text = f"{esc(rel)}, {esc(r['status'])}"
-            if i > 0:
-                text += f"; it replaces {esc(order[i - 1])}"
-            if i < len(order) - 1:
-                text += f"; replaced by {esc(order[i + 1])}"
+            if F.replaces:
+                text += f"; it replaces {esc(F.replaces)}"
+            if F.replaced_by:
+                text += f"; replaced by {esc(F.replaced_by)}"
             facts.append(("Release", text))
         if self.waves_in_file and not tab:
-            ident = next((x for x in recs if x.get("measure") == "identifier"), None)
-            ns = [a.get("n") for a in (ident or {}).get("availability") or []]
-            if ns and all(isinstance(x, int) for x in ns):
-                facts.append(("Rows", f"{sum(ns):,}, one for each respondent in each {esc(self.dim_label('wave'))}"))
-            waves = [w for w in self.waves.get(rel, []) if w is not None]
-            col = (self.dims.get("wave") or {}).get("column")
+            if F.respondent_rows is not None:
+                facts.append(("Rows", f"{F.respondent_rows:,}, one for each respondent in each "
+                              f"{esc(self.dim_label('wave'))}"))
+            waves = F.waves
+            col = F.wave_column
             if waves:
                 facts.append((esc(self.plural("wave").capitalize()),
                               f"{len(waves)} {esc(self.plural('wave'))}, {esc(waves[0])}–{esc(waves[-1])}, in the "
                               f"{self.column(here, rel, tab, col)} column"))
-            form = self.dims.get("form") or {}
+            form = F.form
             if form.get("column"):
                 facts.append((esc(self.plural("form").capitalize()),
                               (esc(" ".join(form["note"].split())) + " " if form.get("note") else "")
                               + f"In the {self.column(here, rel, tab, form['column'])} column."))
-        n = self.rows_of(recs, t.get("key"))
-        if t.get("key") or n:
+        n = F.n_rows
+        if F.key or n:
             text = f"{n:,} rows" if n else "One row"
-            held = self.data_waves(rel, tab)
-            if t.get("key"):
-                keys = [self.column(here, rel, tab, k) for k in t["key"]]
-                text += (", one for each " if n else " for each ") + ("combination of " if len(t["key"]) > 1 else "value of ") + (
+            held = F.held_waves
+            if F.key:
+                keys = [self.column(here, rel, tab, k) for k in F.key]
+                text += (", one for each " if n else " for each ") + ("combination of " if len(F.key) > 1 else "value of ") + (
                     keys[0] if len(keys) == 1 else ", ".join(keys[:-1]) + " and " + keys[-1])
             if held:
                 text += (f". The converted file holds the {esc(', '.join(held))} rows only; the "
                          f"{esc(self.plural('wave'))} shown for each variable are what the documentation covers")
             facts.append(("Rows", text))
         links = []
-        for ref in t.get("references") or []:
+        for ref in F.references:
             target = ref.get("table", "?")
             if ref.get("dataset"):
                 other = esc(f"{ref['dataset']}: {target}")
@@ -107,17 +100,15 @@ class SiteReleasePages:
             else:
                 links.append(f"Each row belongs to the row of the {other} with {match}"
                              + self.when_clause(here, rel, tab, ref) + (f" ({what})" if what else "") + ".")
-        for o in tables:
-            for ref in o.get("references") or []:
-                if ref.get("table") == tab and not ref.get("dataset") and tab and o["id"] != tab:
-                    other = self.link(here, self.release_path(rel, o["id"]),
-                                      file_text(lower_first(o.get("label") or o["id"])))
-                    match = self.match_text(here, rel, o["id"], tab, ref, "its")
-                    links.append(f"Each row of the {other} belongs to the row here with {match}"
-                                 + self.when_clause(here, rel, o["id"], ref) + ".")
+        for o, ref in F.referenced_by:
+            other = self.link(here, self.release_path(rel, o["id"]),
+                              file_text(lower_first(o.get("label") or o["id"])))
+            match = self.match_text(here, rel, o["id"], tab, ref, "its")
+            links.append(f"Each row of the {other} belongs to the row here with {match}"
+                         + self.when_clause(here, rel, o["id"], ref) + ".")
         if links:
             facts.append(("Connects to", " ".join(links)))
-        dz = self.design_of(rel, tab)
+        dz = F.design
         design = {k: [w["name"] for w in dz[k]] for k in ("weights", "strata", "psu") if dz[k]}
         if dz["note"]:
             design["note"] = [dz["note"]]
@@ -158,37 +149,31 @@ class SiteReleasePages:
             if design.get("note"):
                 text += " " + autolink(" ".join(design["note"][0].split()))
             facts.append(("Weight and design", text))
-        releases = release_order(self.ds)
-        i = releases.index(rel) if rel in releases else -1
-        if i >= 0 and len(releases) > 1:
-            pairs = set(self.changed_pairs())
+        if F.in_order:
             parts = []
-            if i > 0:
-                a = releases[i - 1]
+            if F.earlier:
+                a, found = F.earlier
                 parts.append(self.link(here, f"changes/{a}--{rel}.html", f"What changed from {a}")
-                             if (a, rel) in pairs else f"No documented changes found from {esc(a)}")
-            if i < len(releases) - 1:
-                b = releases[i + 1]
-                parts.append(self.link(here, f"changes/{rel}--{b}.html", f"{'W' if i == 0 else 'w'}hat changed in {b}")
-                             if (rel, b) in pairs else f"{'N' if i == 0 else 'n'}o documented changes found in {esc(b)}")
+                             if found else f"No documented changes found from {esc(a)}")
+            if F.later:
+                b, found = F.later
+                parts.append(self.link(here, f"changes/{rel}--{b}.html", f"{'W' if F.first else 'w'}hat changed in {b}")
+                             if found else f"{'N' if F.first else 'n'}o documented changes found in {esc(b)}")
             text = "; ".join(parts) + "."
-            if i == 0:
+            if F.first:
                 text += f" {esc(rel)} is the earliest release in {esc(repo)}."
-            if i == len(releases) - 1:
+            if F.last:
                 text += f" {esc(rel)} is the latest release in {esc(repo)}."
             facts.append(("Changes", text))
-        corrected = [(rec, self.index.corrected[(rel, tab, rec["name"])]) for rec in recs
-                     if (rel, tab, rec["name"]) in self.index.corrected]
-        if corrected:
-            unsure = [rec for rec, cs in corrected if any(c.get("confidence") != "verified" for c in cs)]
-            sure = len(corrected) - len(unsure)
+        if F.n_corrected:
+            sure = F.n_confirmed
             parts = []
             if sure:
                 parts.append(f"{sure} variable{'s have' if sure > 1 else ' has'} corrections to "
                              f"{esc(pub_short)}’s documentation that the cited evidence confirms (marked "
                              "<span class=\"corrected\">confirmed</span> below).")
-            if unsure:
-                k = len(unsure)
+            if F.n_proposed:
+                k = F.n_proposed
                 parts.append(f"{k} variable{'s have' if k > 1 else ' has'} proposed corrections (marked "
                              f"<span class=\"corrected\">proposed</span> below): {esc(repo)}’s reading "
                              f"of {esc(pub_short)}’s documentation, not confirmed by evidence. An extract lists "
@@ -204,8 +189,8 @@ class SiteReleasePages:
         # The variables: all of them, or, when there are too many to list, those specific to this release
         if len(recs) <= self.LONG_LIST:
             rows = []
-            located = any(rec.get("data_location") for rec in recs)
-            counts = {rec["name"]: c for rec in recs if (c := self.single_n(rec)) is not None}
+            located = F.located
+            counts = F.counts
             for rec in recs:
                 key = (rel, tab, rec["name"])
                 name = self.link(here, self.var_path(*key), rec["name"])
@@ -219,8 +204,7 @@ class SiteReleasePages:
                 elif counts:
                     row.append(f"{counts[rec['name']]:,}" if rec["name"] in counts else "")
                 if len(self.order) > 1:
-                    lin = self.lineage_of(key)
-                    everywhere = lin is not None and len({m[0] for m in lin.members}) == len(self.order)
+                    everywhere = F.in_every_release[rec["name"]]
                     row.append("" if self.waves_in_file and everywhere else self.in_releases_text(key))
                 rows.append(row)
             same_everywhere = len(self.order) > 1 and len({row[-1] for row in rows}) == 1
@@ -235,8 +219,7 @@ class SiteReleasePages:
             if located:
                 notes.append(f"Columns are the positions in {esc(pub_short)}’s fixed-width data file, counting from 1.")
             if counts and not self.waves_in_file:
-                counted = all(((rec.get("provenance") or {}).get("fields") or {}).get("availability", {}).get("origin")
-                              == "data_file" for rec in recs if rec["name"] in counts)
+                counted = F.counted_in_data
                 notes.append(("Nonmissing values are the values that aren’t a missing-value code, counted in "
                               + f"{esc(pub_short)}’s data file" if counted else
                               f"Nonmissing values are {esc(pub_short)}’s counts, from its documentation")
@@ -257,13 +240,9 @@ class SiteReleasePages:
             body.append(self.release_variables_long(here, rel, tab, recs))
 
         # The publisher's files
-        srcs = {s.get("id"): s for s in self.repo.sources.get("sources", [])}
-        sids = list(t.get("sources") or r.get("sources") or [])
-        sids += [s for s in r.get("sources") or [] if s not in sids
-                 and srcs.get(s, {}).get("kind") in ("release_notes", "user_guide")]   # the release's, not a table's
         order = list(self.SOURCE_KINDS)
         data_notes = []
-        found = sorted([srcs[s] for s in sids if s in srcs],
+        found = sorted(F.sources,
                        key=lambda s: order.index(s.get("kind")) if s.get("kind") in order else len(order))
         if found:
             data_rows, srows = False, []
@@ -297,12 +276,11 @@ class SiteReleasePages:
                             f"says so if {esc(pub_short)}’s file has changed.</p>")
 
         # The converted file
-        if (self.root / "scripts" / "build_data.py").exists() or (self.root / "scripts" / "extract.py").exists():
-            path = f"data/processed/{self.ds.get('id')}-{rel}" + (f"-{tab}" if tab else "") + ".parquet"
-            coded = next((rec["name"] for rec in recs if rec.get("measure") not in ("weight", "identifier")
-                          and any(v.get("kind") == "missing" for v in rec.get("values") or [])), None)
-            reshaped = any(len(rec.get("source_columns") or []) > 1 for rec in recs)
-            wave_col = (self.dims.get("wave") or {}).get("column")
+        if F.converted:
+            path = F.data_path
+            coded = F.coded_example
+            reshaped = F.reshaped
+            wave_col = F.wave_column
             row_note = any(re.search(r"\b(order|sorted|record type|rows? (are|were) (dropped|removed|added))\b", x.lower())
                            for x in data_notes)
             items = [
@@ -319,7 +297,7 @@ class SiteReleasePages:
                 f"<b>The same values,</b> with missing-value codes moved to a column of their own (below). Each "
                 f"value is checked against {esc(pub_short)}’s file, cell by cell, when the file is written. An extract then changes "
                 + ("three things by default: it divides implied decimals, leaves missing values empty, and trims "
-                   "spaces from text" if any(x.get("implied_decimals") for x in recs) else
+                   "spaces from text" if F.implied_decimals else
                    "two things by default: it leaves missing values empty and trims spaces from text")
                 + "; <code>--original</code> rebuilds the publisher’s values."]
             if coded:
@@ -330,25 +308,20 @@ class SiteReleasePages:
                     f"writes <code>{esc(path)}</code> from {esc(pub_short)}’s data file (see "
                     f"{self.link(here, 'using.html#data', f'Using {repo}')}). Compared with "
                     f"{esc(pub_short)}’s file:</p><ul>" + "".join(f"<li>{x}</li>" for x in items) + "</ul>")
-            ids, weights, sp, rel_design = self.file_examples(rel, tab)
-            skip = {*ids, *weights, *sp}
-            example = next((rec["name"] for rec in recs if rec["name"] not in skip
-                            and rec.get("measure") in ("categorical", "ordinal")), None) \
-                or next((rec["name"] for rec in recs if rec["name"] not in skip), None)
-            names = list(dict.fromkeys(x for x in [*ids, example, *weights, *sp] if x))
-            if (self.root / "scripts" / "extract.py").exists() and names:
+            names = F.example_names
+            if self.has_script and names:
                 code = self.command(rel, tab, names, "extract.csv")
                 text += (f"<p>To get some of these variables as a CSV file:</p><pre>{esc(code)}</pre>"
-                         + self.design_elsewhere(rel, tab, rel_design, ids))
+                         + self.design_elsewhere(rel, tab, F.example_design, F.example_ids))
             body.append(text)
 
-        if r.get("revisions"):
+        if F.revisions:
             body.append(f"<h2>Revisions</h2><p>{esc(pub_short)} reissued this release’s files without "
                         "a new release.</p>" + table(
                             ["Date", "What changed", "Source"],
                             [[esc(v["date"]), esc(" ".join(v["description"].split())),
                               self.source_ref(v["source"]) if v.get("source") else ""]
-                             for v in r["revisions"]]))
+                             for v in F.revisions]))
         self.page(here, title, "\n".join(body), crumbs=[])
 
     def weights_section(self, here, rel, main):

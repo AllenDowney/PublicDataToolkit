@@ -107,3 +107,39 @@ def test_variable_facts_labeled_outside_range(model):
     """FARS AGE: code 0, "Less than One Year", is labeled and outside the valid range."""
     f = facts_for(model("pdt-fars"), "AGE", "person")
     assert [v["code"] for v in f.outside_labeled] == [0] and not f.range_observed
+
+
+def release_facts(m, rel, tab):
+    r = next(r for r in m.ds["releases"] if r["id"] == rel)
+    return m.release_facts(r, tab, [m.records[k] for k in m.records if k[0] == rel and k[1] == tab])
+
+
+def test_release_facts_nsfg(model):
+    """NSFG: 1982 is the first release, its file fixed-width with corrections; 2024-2025 the latest,
+    changed from 2022-2023, with the male and pregnancy files beside it."""
+    m = model("pdt-nsfg")
+    first = release_facts(m, "1982", "female")
+    assert first.first and not first.last and first.earlier is None and first.later == ("1988", True)
+    assert first.located and first.n_corrected == 7 and first.n_rows == 7969
+    last = release_facts(m, "2024-2025", "female")
+    assert last.last and last.earlier == ("2022-2023", True) and last.later is None
+    assert [o["id"] for o in last.other_tables] == ["male", "pregnancy"]
+    assert [o["id"] for o, _ in last.referenced_by] == ["pregnancy"]
+    assert last.example_names[0] == "CASEID" and "WGT2024_2025" in last.example_names
+
+
+def test_release_facts_cps_and_nlsy97(model):
+    """CPS ASEC's person file points to its household and family; NLSY97's person_year file is
+    reshaped from one row per person, and keyed on PUBID and SURVEY_YEAR."""
+    cps = release_facts(model("pdt-cps-asec"), "2025", "person")
+    assert cps.key == ["PH_SEQ", "P_SEQ"] and {"household", "family"} <= {x.get("table") for x in cps.references}
+    nlsy = release_facts(model("pdt-nlsy97"), "1997-2023", "person_year")
+    assert nlsy.reshaped and nlsy.key == ["PUBID", "SURVEY_YEAR"] and nlsy.design["table"] == "person"
+
+
+def test_release_facts_gss(model):
+    """The GSS's cumulative file: waves in a column, rows counted from the identifier, corrections
+    confirmed and proposed."""
+    f = release_facts(model("pdt-gss"), "7224r3a", None)
+    assert f.respondent_rows and f.waves and f.wave_column == "year"
+    assert f.n_corrected == f.n_confirmed + f.n_proposed and f.n_proposed >= 1
