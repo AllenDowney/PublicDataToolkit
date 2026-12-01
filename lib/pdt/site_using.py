@@ -25,14 +25,14 @@ class SiteUsingPages:
         missing values, following a variable across releases, then reference material."""
         ds, here = self.ds, "using.html"
         name = self.repo_name()
-        pub = ds.get("publisher") or {}
-        pub_short = pub.get("short_name") or pub.get("name") or "the publisher"
+        F = self.using_facts()                 # the facts (pdt.sitemodel); this method writes the words
+        pub_short = self.pub_short
         terms = ds.get("terms") or {}
-        multi = len(release_order(ds)) > 1
-        types, kinds, origins, relations = self.counts()
-        ex = self.examples()
-        rel, tab = ex["rel"], ex["tab"]
-        has_script = (self.root / "scripts" / "extract.py").exists()
+        multi = F.multi
+        types, kinds, relations = F.types, F.kinds, F.relations
+        ex = F.examples
+        rel, tab = F.rel, F.tab
+        has_script = self.has_script
         import shlex
         miss_args = " ".join(f"{t}={shlex.quote(label)}" for t, label in ex["missing"].items())
         miss_dict = ", ".join(f'"{t}": "{label}"' for t, label in ex["missing"].items())
@@ -71,20 +71,16 @@ class SiteUsingPages:
                     "commands can use it.</p>")
 
         # Get the data
-        dr = ds.get("data_release") or {}
-        if terms.get("data") == "ship" and dr.get("url"):
+        dr = F.data_release
+        if dr:
             intro = (f"<p>The converted files are in this repository’s data release, "
                      f'<a href="{esc(dr["url"])}">{esc(dr.get("tag") or dr["url"])}</a>. Or build them from '
                      f"{esc(pub_short)}’s files")
         else:
-            srcs = {x.get("id"): x for x in self.repo.sources.get("sources", [])}
-            latest = next((r for r in ds.get("releases", []) if r["id"] == rel), {})
-            manual = any(srcs.get(x, {}).get("kind") == "data" and srcs.get(x, {}).get("acquisition") == "manual"
-                         for x in latest.get("sources") or [])
+            manual = F.manual_data
             intro = "<p>" + (f"{esc(name)} doesn’t distribute {esc(pub_short)}’s data, so it comes from "
                              f"{esc(pub_short)}. " if terms.get("data") != "ship" else "")
-            all_manual = all(srcs.get(x, {}).get("acquisition") == "manual" for x in latest.get("sources") or [])
-            if manual and all_manual:
+            if manual and F.all_manual:
                 intro += (f"{esc(name)} converts {esc(pub_short)}’s public files. They have to be downloaded by "
                           "hand: <code>make download</code> says where to get each one and where to put it, and "
                           "checks them")
@@ -100,7 +96,7 @@ class SiteUsingPages:
         else:
             intro += (f". First read what {esc(pub_short)} says about using its data (the About page summarizes it); "
                       "<code>--accept-terms</code> says you have:</p>")
-        example = f"data/processed/{ds.get('id')}-{rel}" + (f"-{tab}" if tab else "") + ".parquet"
+        example = F.data_example
         body.append(
             '<h2 id="data">Get the data</h2>' + intro
             + f"<pre>make download ARGS=--accept-terms   # {esc(pub_short)}’s files, into data/raw\n"
@@ -113,8 +109,7 @@ class SiteUsingPages:
             "in the companion column, so a missing-value code is never read as a value.</p>")
 
         # Make an extract
-        names = list(dict.fromkeys(n for n in [*ex.get("ids", []), *ex["vars"], *ex.get("weights", []),
-                                               *ex.get("sp", [])] if n))
+        names = F.extract_names
         if has_script:
             cmd = self.command(rel, tab, names or ["NAME1", "NAME2"], "extract.csv", ex["missing"])
             body.append(
@@ -139,10 +134,7 @@ class SiteUsingPages:
                 + "</pre><p>Missing values of the kinds you name are replaced with the value you give; other "
                 "missing values are left empty. The extract doesn’t recode answers or harmonize variables.</p>")
 
-        divisor = {rec["name"]: 10 ** rec["implied_decimals"] for _, _, rec in self.index.entries
-                   if rec.get("implied_decimals")}
-        decimals = sorted({rec["name"] for _, _, rec in self.index.entries if rec.get("implied_decimals")},
-                          key=lambda n: (n != ex.get("weight"), n))
+        divisor, decimals = F.divisor, F.decimals
         if decimals:
             body.append(f"<p>Some variables, such as <code>{esc(decimals[0])}</code>, are stored without their "
                         f"decimal point ({esc(decimal_example(divisor[decimals[0]]))}). An extract divides them, and the report says so; "
@@ -159,7 +151,7 @@ class SiteUsingPages:
         # Combine releases (one wave per release), or years, ballots and releases (waves in the file)
         if multi and self.waves_in_file and self.revised_releases:
             years, forms = self.plural("wave"), self.plural("form")
-            waves = [w for w in self.waves.get(rel, []) if w is not None]
+            waves = F.waves
             span = f", {waves[0]}–{waves[-1]}" if len(waves) > 1 else ""
             var = (ex["vars"] or names or ["NAME"])[0]
             cmd = (f"python scripts/extract.py --release {rel} \\\n    --vars {var}"
@@ -188,8 +180,7 @@ class SiteUsingPages:
                      f"question meant the same thing in every {esc(self.dim_label('wave'))}.</p>")
             body.append(text)
         elif multi:
-            period = next((r.get("reference_period", {}).get("note") for r in reversed(ds.get("releases", []))
-                           if (r.get("reference_period") or {}).get("note")), None)
+            period = F.reference_period
             body.append('<h2 id="combine">Combine releases</h2>'
                         + (f"<p>Check each release’s reference period before comparing releases. In {esc(rel)}: "
                            f"{esc(' '.join(period.split()))}</p>" if period else "") + '<p>Each release is a separate file. '
@@ -200,7 +191,7 @@ class SiteUsingPages:
                         + ("the question" if self.survey else "the definition") + ", the codes, and who is included "
                         "may have changed.</p>")
             earlier = ex["earlier"]
-            var = next((v for v in ex["vars"] if v.upper() in ex["earlier_names"]), None)
+            var = F.stack_var
             if earlier and var:
                 ids = [x for x in (ex["earlier_id"], ex["id"]) if x]
                 canon = ids[0] if ids else None
@@ -215,8 +206,7 @@ class SiteUsingPages:
                         rename[e_] = n_
                 cols = ([f'"{canon}"'] if canon else []) + [f'"{x}"' for x in extra] + [f'"{var}"']
                 tab_arg = f', table="{tab}"' if tab else ""
-                var_rec = next((x for r_, t_, x in self.index.entries if r_ == rel and t_ == tab and x["name"] == var), {})
-                numeric = var_rec.get("measure") in ("continuous", "count", "weight", "identifier")
+                numeric = F.stack_var_numeric
                 miss_arg = f",\n                 missing={{{miss_dict}}}" if miss_dict and not numeric else ""
                 if weights:
                     lines += [f'weights = {{"{earlier}": "{ex["earlier_weight"]}", "{rel}": "{ex["weight"]}"}}',
@@ -243,7 +233,7 @@ class SiteUsingPages:
             weights_named = (", and some variables, like the weights, have a different name in each release"
                              if ex["earlier_weight"] and ex["weight"] and ex["earlier_weight"] != ex["weight"]
                              else "")
-            split = any(len(v) > 1 for v in self.by_name().values())
+            split = F.names_split
             body.append(
                 "<p>Variable names are matched regardless of case, but the columns keep each release’s "
                 f"spelling{spelled}{weights_named}. Where {esc(name)} "
@@ -275,7 +265,7 @@ class SiteUsingPages:
                "made into one column under the question’s name. Code that reads the wide file’s columns by their "
                "reference numbers has to change where it picks a column: each variable’s page lists its source "
                f"columns by {esc(self.dim_label('wave'))}, so you can map them."
-               if any(len(rec.get("source_columns") or []) > 1 for _, _, rec in self.index.entries) else "")
+               if F.reshaped else "")
             + "</li>"
             "<li><b>Check that your results don’t change.</b> Make the extract with <code>--original</code> "
             f"(<code>original=True</code> from Python): it puts {esc(pub_short)}’s missing-value codes back into "
@@ -301,8 +291,7 @@ class SiteUsingPages:
             + (f"the {self.link(here, 'variables.html', 'list of all variables')} gives their labels"
                if self.long_lists else "each release’s page lists its variables with their labels")
             + (", and, for a fixed-width file, the columns each one occupies, so you can match them to the "
-               "column positions in your code" if any(rec.get("data_location") for _, _, rec in self.index.entries)
-               else "") + ".</li>"
+               "column positions in your code" if F.located else "") + ".</li>"
             f"<li><b>Types.</b> From Python, or as a Parquet file (<code>--out extract.parquet</code>), an extract "
             "keeps each column’s type in the converted file, so an ID stored as text stays text where your reader may "
             "have turned it into a number. A variable’s page says how its type was decided (under "
@@ -311,27 +300,26 @@ class SiteUsingPages:
             "with, and the report says where (<code>--original</code> keeps them).</li></ul>")
 
         # Reading a variable page
-        recs = [rec for _, _, rec in self.index.entries]
         rows = [["Summary (the top of the page)", ("the label, release, the " + esc(self.plural("wave"))
                              + (f" and {esc(self.plural('form'))}" if "form" in self.dims else "")
                              + " " + self.asked() + ", kind of value" if self.waves_in_file else
                              "the label, release, data file, nonmissing values, kind of value")
                             + f", links to other releases, and where the variable is in {esc(pub_short)}’s documentation"]]
-        if any(r.get("description") for r in recs):
+        if F.has["description"]:
             rows.append(["Description", f"what the variable is, as {esc(pub_short)} describes it"])
-        if any(r.get("universe") for r in recs):
-            both = any(r.get("universe") and not self.is_asked(r) for r in recs)
+        if F.has["universe"]:
+            both = F.universe_not_asked
             rows.append(["Who was asked" + (" (or who is included)" if both else ""),
                          f"the universe, as {esc(pub_short)} states it" + (": who a variable covers" if both else "")])
-        if any(r.get("questions") for r in recs):
+        if F.has["questions"]:
             rows.append(["Question", f"the question text, word for word, where {esc(pub_short)} published it"
                          + esc(self.question_coverage())])
         rows.append(["Codes", "each code, its label, whether it is an answer or a kind of missing value, and how "
                               "that was decided; what an extract gives for it; the number of cases, where the "
                               "codebook gives it"])
-        if any(r.get("valid_range") for r in recs):
+        if F.has["valid_range"]:
             rows.append(["Valid range", "the range of valid values, for numeric variables"])
-        if any(len(r.get("availability") or []) > 1 for r in recs):
+        if F.several_availability:
             if self.waves_in_file:
                 rows.append([esc(self.plural("wave").capitalize())
                              + (f" and {esc(self.plural('form'))}" if "form" in self.dims else ""),
@@ -339,9 +327,8 @@ class SiteUsingPages:
                              + (f", and the {esc(self.plural('form'))} it was asked on" if "form" in self.dims else "")])
             else:
                 rows.append(["Availability", "the number of answers in each " + esc(self.dim_label("wave"))
-                             + (" or form" if any(d in a for r in recs for a in r.get("availability") or []
-                                                 for d in AVAIL_DIMS) else "")])
-        if any(r.get("notes") for r in recs):
+                             + (" or form" if F.availability_dims else "")])
+        if F.has["notes"]:
             rows.append(["Notes", f"{esc(pub_short)}’s notes on the variable"])
         rows.append(["Get the data", "a command to copy, which extracts the variable with the columns that identify a "
                      "row, and the file’s weight and design variables where it has them"])
@@ -355,10 +342,10 @@ class SiteUsingPages:
             rows.append(["Across releases (the variable’s history)", "a summary of the variable’s history, what to check before combining, "
                                             "and each release compared with the one before, with how the "
                                             "connection was made"])
-            if any(len(v) > 1 for v in self.by_name().values()):
+            if F.names_split:
                 rows.append(["The same name in other releases", "variables with the same name that "
                              f"{esc(name)} doesn’t connect to this one, to compare before combining"])
-        if any(r.get("topics") for r in recs):
+        if F.has["topics"]:
             rows.append(["Topics", "subjects, for finding variables; not facts about the data"])
         rows.append(["Where each fact came from (sources)", f"the source of each fact: {esc(pub_short)}’s documentation, the "
                                                   "data, a rule, or a judgment"])
@@ -367,18 +354,9 @@ class SiteUsingPages:
 
         # Missing values
         vocab_missing = {t: m for t, m, _ in vocab.MISSING_TYPES}
-        used = [t for t, _, _ in vocab.MISSING_TYPES if types.get(t)]
+        used = F.missing_used
         if used:
-            from collections import Counter
-            latest = release_order(self.ds)[-1] if self.ds.get("releases") else None
-            variety = Counter((v.get("missing_types") or [None])[0] for r, _, rec in self.index.entries if r == latest
-                              for v in {(str(x.get("code")), x.get("label")): x for x in rec.get("values") or []
-                                        if x.get("kind") == "missing"}.values())
-            show_codes = self.waves_in_file or (used and max(variety.get(t, 0) for t in used) <= 12
-                                                and len({(str(v.get("code")), (v.get("label") or "").lower())
-                                                         for r, _, rec in self.index.entries if r == latest
-                                                         for v in rec.get("values") or []
-                                                         if v.get("kind") == "missing"}) <= 6)
+            show_codes = F.show_missing_codes
             key = used[0]
             key_example = f"{key}=" + shlex.quote("DK" if key == "dk" else self.PLAIN_MISSING.get(key, key).capitalize())
             body.append(
@@ -401,8 +379,7 @@ class SiteUsingPages:
                         "doesn’t guess. They aren’t necessarily missing for the same reason. An extract leaves them "
                         "empty unless you ask for them.</p>")
 
-        flags = [(rec["name"], rec["flag_for"][0]) for _, _, rec in self.index.entries
-                 if rec.get("variable_type") == "imputation_flag" and rec.get("flag_for")]
+        flags = F.flags
         if flags:
             flag, target = flags[0]
             body.append(f"<p><b>Imputed values aren’t missing.</b> {esc(pub_short)} fills in some answers that "
@@ -414,8 +391,7 @@ class SiteUsingPages:
         # Following a variable across releases
         if multi:
             vocab_rel = dict(vocab.RELATIONS)
-            rule_links = any((l.get("origin") or {}).get("origin") == "rule" for l in self.repo.links)
-            same_name = any("same_name" in str((l.get("origin") or {}).get("rule", "")) for l in self.repo.links)
+            rule_links, same_name = F.rule_links, F.same_name_links
             text = (f"<p>{esc(name)} records connections between corresponding variables in successive releases, "
                     "and each connection says what changed in the documentation. A connection is evidence for "
                     "comparing them, not a finding that they measure the same thing. ")
@@ -468,5 +444,5 @@ class SiteUsingPages:
             f"vocabularies are in the toolkit’s <a href=\"{esc(self.toolkit_url)}\">standard</a>.</p>"
             + ("<p>The repository’s <code>AGENT_NOTES.md</code>, copied into <code>agent/SKILL.md</code>, "
                f"says what the records can’t; it’s also on the {self.link(here, 'about.html', 'About')} "
-               "page.</p>" if (self.root / "AGENT_NOTES.md").exists() else ""))
+               "page.</p>" if F.agent_notes else ""))
         self.page(here, f"Using {name}", "\n".join(body))

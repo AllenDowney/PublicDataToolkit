@@ -236,10 +236,6 @@ metadata, not by the publisher. Corrections to the publisher's documentation are
         (self.out / "manifest.json").write_text(json.dumps(manifest, indent=1) + "\n")
         return manifest
 
-    PLAIN_MISSING = {"dk": "don\u2019t know", "refused": "refused", "not_asked": "not asked",
-                     "inap": "inapplicable", "no_answer": "no answer", "skipped": "skipped",
-                     "not_available": "not released", "uncodeable": "uncodeable", "unknown": "unknown"}
-
     def missing_examples(self):
         """' (such as "don't know", "refused" and "inapplicable")': up to three of the dataset's own
         missing types, most used first, so the home page claims only what the records have."""
@@ -339,60 +335,6 @@ metadata, not by the publisher. Corrections to the publisher's documentation are
         "unknown": "The source records the value as unknown",
         "unspecified": "The source marks the value missing but gives no reason",
     }
-
-    def examples(self):
-        """Names for the Using page's examples, taken from the records so every example can be run: the
-        latest release and its first table, the ID and weight variables, two variables with missing codes
-        (the longest history first, categorical before numeric), and two missing types (dk and refused
-        when the dataset has them, otherwise the most used)."""
-        from collections import Counter
-        rels = release_order(self.ds)
-        rel = rels[-1] if rels else "<release>"
-        tabs = self.repo.tables.get(rel, {})                # the file with the most variables (CPS: person),
-        wave_col = (self.dims.get("wave") or {}).get("column")     # preferring one with the wave column (NLSY97)
-        tab = max(tabs, key=lambda t: (any(x["name"] == wave_col for x in tabs[t]), len(tabs[t]),
-                                       -list(tabs).index(t))) if tabs else None
-        recs = [rec for r, t, rec in self.index.entries if r == rel and t == tab]
-
-        def first(measure, rs):
-            return next((x["name"] for x in rs if x.get("measure") == measure), None)
-
-        def categorical(x):
-            return any(v.get("kind") == "valid" and v.get("label") for v in x.get("values") or [])
-
-        history = Counter(rec["name"].upper() for r, t, rec in self.index.entries if t == tab)
-        order = {id(x): i for i, x in enumerate(recs)}
-        chosen = sorted((x for x in recs if x.get("variable_type", "response") in ("response", "recode")
-                         and any(v.get("kind") == "missing" for v in x.get("values") or [])),
-                        key=lambda x: (-history[x["name"].upper()], not categorical(x), order[id(x)]))
-        ids, weights, sp, _ = self.file_examples(rel, tab) if rels else ([], [], [], {})
-        skip = {*ids, *weights, *sp}
-        chosen = [x for x in chosen if x["name"] not in skip]
-        if len(chosen) < 2:     # nothing with missing codes (ATUS summary minutes): any substantive variable
-            chosen += [x for x in recs if x not in chosen and x["name"] not in skip
-                       and x.get("measure") not in ("identifier", "weight") and x.get("variable_type") != "imputation_flag"
-                       ][:2 - len(chosen)]
-        vars_ = chosen[:2]
-        # the kinds of missing value the chosen variables have, if they're categorical (a numeric column given
-        # text for its missing values becomes a text column)
-        present = Counter(t for x in vars_ if x.get("measure") not in ("continuous", "count", "weight", "identifier")
-                          for v in x.get("values") or [] if v.get("kind") == "missing"
-                          for t in v.get("missing_types") or [])
-        top = [t for t in ("dk", "refused") if present.get(t)]
-        top += [t for t, _ in present.most_common() if t not in top and t not in ("inap", "not_asked")][:2 - len(top)]
-        labels = same_text_for_shared_codes(
-            {t: "DK" if t == "dk" else self.PLAIN_MISSING.get(t, t).capitalize() for t in top[:2]}, vars_)
-        earlier = next((r for r in reversed(rels[:-1]) if tab in self.repo.tables.get(r, {})), None)
-        prev = [rec for r, t, rec in self.index.entries if r == earlier and t == tab] if earlier else []
-        e_ids, e_weights, e_sp, _ = self.file_examples(earlier, tab) if earlier else ([], [], [], {})
-        return {"rel": rel, "tab": tab, "id": ids[0] if ids else first("identifier", recs),
-                "ids": ids, "weights": weights, "sp": sp,
-                "weight": weights[0] if weights else first("weight", recs),
-                "vars": [x["name"] for x in vars_], "missing": labels, "earlier": earlier,
-                "earlier_id": e_ids[0] if e_ids else first("identifier", prev),
-                "earlier_ids": e_ids, "earlier_sp": e_sp,
-                "earlier_weight": e_weights[0] if e_weights else first("weight", prev),
-                "earlier_names": {x["name"].upper(): x["name"] for x in prev}}
 
     SOURCE_KINDS = {"data": "Data", "codebook": "Codebook", "questionnaire": "Questionnaire",
                     "release_notes": "Release notes", "user_guide": "User guide",

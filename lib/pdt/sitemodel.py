@@ -634,6 +634,10 @@ class SiteModel:
             return "the build code says so (" + esc(re.split(r":", src.get("title") or src["id"])[0]) + ")"
         return f"{pub.get('short_name') or pub.get('name') or 'the publisher'} says so"
 
+    PLAIN_MISSING = {"dk": "don\u2019t know", "refused": "refused", "not_asked": "not asked",
+                     "inap": "inapplicable", "no_answer": "no answer", "skipped": "skipped",
+                     "not_available": "not released", "uncodeable": "uncodeable", "unknown": "unknown"}
+
     # ------------------------------------------------------------- facts for a variable's page
 
     @property
@@ -779,6 +783,128 @@ class SiteModel:
         )
 
 
+    # ------------------------------------------------------------- facts for the Using page
+
+    def examples(self):
+        """Names for the Using page's examples, taken from the records so every example can be run: the
+        latest release and its first table, the ID and weight variables, two variables with missing codes
+        (the longest history first, categorical before numeric), and two missing types (dk and refused
+        when the dataset has them, otherwise the most used)."""
+        from collections import Counter
+        rels = release_order(self.ds)
+        rel = rels[-1] if rels else "<release>"
+        tabs = self.repo.tables.get(rel, {})                # the file with the most variables (CPS: person),
+        wave_col = (self.dims.get("wave") or {}).get("column")     # preferring one with the wave column (NLSY97)
+        tab = max(tabs, key=lambda t: (any(x["name"] == wave_col for x in tabs[t]), len(tabs[t]),
+                                       -list(tabs).index(t))) if tabs else None
+        recs = [rec for r, t, rec in self.index.entries if r == rel and t == tab]
+
+        def first(measure, rs):
+            return next((x["name"] for x in rs if x.get("measure") == measure), None)
+
+        def categorical(x):
+            return any(v.get("kind") == "valid" and v.get("label") for v in x.get("values") or [])
+
+        history = Counter(rec["name"].upper() for r, t, rec in self.index.entries if t == tab)
+        order = {id(x): i for i, x in enumerate(recs)}
+        chosen = sorted((x for x in recs if x.get("variable_type", "response") in ("response", "recode")
+                         and any(v.get("kind") == "missing" for v in x.get("values") or [])),
+                        key=lambda x: (-history[x["name"].upper()], not categorical(x), order[id(x)]))
+        ids, weights, sp, _ = self.file_examples(rel, tab) if rels else ([], [], [], {})
+        skip = {*ids, *weights, *sp}
+        chosen = [x for x in chosen if x["name"] not in skip]
+        if len(chosen) < 2:     # nothing with missing codes (ATUS summary minutes): any substantive variable
+            chosen += [x for x in recs if x not in chosen and x["name"] not in skip
+                       and x.get("measure") not in ("identifier", "weight") and x.get("variable_type") != "imputation_flag"
+                       ][:2 - len(chosen)]
+        vars_ = chosen[:2]
+        # the kinds of missing value the chosen variables have, if they're categorical (a numeric column given
+        # text for its missing values becomes a text column)
+        present = Counter(t for x in vars_ if x.get("measure") not in ("continuous", "count", "weight", "identifier")
+                          for v in x.get("values") or [] if v.get("kind") == "missing"
+                          for t in v.get("missing_types") or [])
+        top = [t for t in ("dk", "refused") if present.get(t)]
+        top += [t for t, _ in present.most_common() if t not in top and t not in ("inap", "not_asked")][:2 - len(top)]
+        labels = same_text_for_shared_codes(
+            {t: "DK" if t == "dk" else self.PLAIN_MISSING.get(t, t).capitalize() for t in top[:2]}, vars_)
+        earlier = next((r for r in reversed(rels[:-1]) if tab in self.repo.tables.get(r, {})), None)
+        prev = [rec for r, t, rec in self.index.entries if r == earlier and t == tab] if earlier else []
+        e_ids, e_weights, e_sp, _ = self.file_examples(earlier, tab) if earlier else ([], [], [], {})
+        return {"rel": rel, "tab": tab, "id": ids[0] if ids else first("identifier", recs),
+                "ids": ids, "weights": weights, "sp": sp,
+                "weight": weights[0] if weights else first("weight", recs),
+                "vars": [x["name"] for x in vars_], "missing": labels, "earlier": earlier,
+                "earlier_id": e_ids[0] if e_ids else first("identifier", prev),
+                "earlier_ids": e_ids, "earlier_sp": e_sp,
+                "earlier_weight": e_weights[0] if e_weights else first("weight", prev),
+                "earlier_names": {x["name"].upper(): x["name"] for x in prev}}
+
+    def using_facts(self):
+        """UsingFacts for the Using page: the examples and what the records have, as data
+        (pdt.site_using writes the words)."""
+        from collections import Counter
+        ds = self.ds
+        terms = ds.get("terms") or {}
+        dr = ds.get("data_release") or {}
+        ex = self.examples()
+        rel, tab = ex["rel"], ex["tab"]
+        srcs = {x.get("id"): x for x in self.repo.sources.get("sources", [])}
+        latest_rel = next((r for r in ds.get("releases", []) if r["id"] == rel), {})
+        entries = self.index.entries
+        recs = [rec for _, _, rec in entries]
+        types, kinds, origins, relations = self.counts()
+        used = [t for t, _, _ in vocab.MISSING_TYPES if types.get(t)]
+        latest = release_order(ds)[-1] if ds.get("releases") else None
+        show_codes = False
+        if used:
+            variety = Counter((v.get("missing_types") or [None])[0] for r, _, rec in entries if r == latest
+                              for v in {(str(x.get("code")), x.get("label")): x for x in rec.get("values") or []
+                                        if x.get("kind") == "missing"}.values())
+            show_codes = self.waves_in_file or (used and max(variety.get(t, 0) for t in used) <= 12
+                                                and len({(str(v.get("code")), (v.get("label") or "").lower())
+                                                         for r, _, rec in entries if r == latest
+                                                         for v in rec.get("values") or []
+                                                         if v.get("kind") == "missing"}) <= 6)
+        names = list(dict.fromkeys(n for n in [*ex.get("ids", []), *ex["vars"], *ex.get("weights", []),
+                                               *ex.get("sp", [])] if n))
+        stack_var = next((v for v in ex["vars"] if v.upper() in ex["earlier_names"]), None)
+        stack_rec = next((x for r_, t_, x in entries if r_ == rel and t_ == tab and x["name"] == stack_var), {})
+        flags = [(rec["name"], rec["flag_for"][0]) for rec in recs
+                 if rec.get("variable_type") == "imputation_flag" and rec.get("flag_for")]
+        return UsingFacts(
+            examples=ex, rel=rel, tab=tab, latest=latest,
+            multi=len(release_order(ds)) > 1,
+            types=types, kinds=kinds, relations=relations,
+            data_release=dr if terms.get("data") == "ship" and dr.get("url") else None,
+            manual_data=any(srcs.get(x, {}).get("kind") == "data" and srcs.get(x, {}).get("acquisition") == "manual"
+                            for x in latest_rel.get("sources") or []),
+            all_manual=all(srcs.get(x, {}).get("acquisition") == "manual" for x in latest_rel.get("sources") or []),
+            data_example=f"data/processed/{ds.get('id')}-{rel}" + (f"-{tab}" if tab else "") + ".parquet",
+            extract_names=names,
+            divisor={rec["name"]: 10 ** rec["implied_decimals"] for rec in recs if rec.get("implied_decimals")},
+            decimals=sorted({rec["name"] for rec in recs if rec.get("implied_decimals")},
+                            key=lambda n: (n != ex.get("weight"), n)),
+            waves=[w for w in self.waves.get(rel, []) if w is not None],
+            reference_period=next((r.get("reference_period", {}).get("note") for r in reversed(ds.get("releases", []))
+                                   if (r.get("reference_period") or {}).get("note")), None),
+            stack_var=stack_var,
+            stack_var_numeric=stack_rec.get("measure") in ("continuous", "count", "weight", "identifier"),
+            names_split=any(len(v) > 1 for v in self.by_name().values()),
+            reshaped=any(len(rec.get("source_columns") or []) > 1 for rec in recs),
+            located=any(rec.get("data_location") for rec in recs),
+            has={f: any(r.get(f) for r in recs)
+                 for f in ("description", "universe", "questions", "valid_range", "notes", "topics")},
+            universe_not_asked=any(r.get("universe") and not self.is_asked(r) for r in recs),
+            several_availability=any(len(r.get("availability") or []) > 1 for r in recs),
+            availability_dims=any(d in a for r in recs for a in r.get("availability") or [] for d in AVAIL_DIMS),
+            missing_used=used, show_missing_codes=show_codes,
+            flags=flags,
+            rule_links=any((l.get("origin") or {}).get("origin") == "rule" for l in self.repo.links),
+            same_name_links=any("same_name" in str((l.get("origin") or {}).get("rule", "")) for l in self.repo.links),
+            agent_notes=(self.root / "AGENT_NOTES.md").exists(),
+        )
+
+
 from dataclasses import dataclass, field  # noqa: E402
 
 
@@ -870,3 +996,40 @@ class ReleaseFacts:
     example_design: object
     example_names: list
     revisions: list
+
+
+@dataclass
+class UsingFacts:
+    """What the Using page states about the repository, as data."""
+    examples: dict                      # SiteModel.examples
+    rel: str                            # the examples' release and table
+    tab: object
+    latest: object
+    multi: bool                         # more than one release
+    types: dict                         # counts of missing types, kinds and relations (SiteModel.counts)
+    kinds: dict
+    relations: dict
+    data_release: object                # the repo's data release, when its terms let it ship the data
+    manual_data: bool                   # the latest release's data file is downloaded by hand
+    all_manual: bool
+    data_example: str
+    extract_names: list
+    divisor: dict                       # {name: 10 ** implied decimals}
+    decimals: list                      # names with implied decimals, the example's weight first
+    waves: list
+    reference_period: object
+    stack_var: object                   # a variable in both releases of the stacking example
+    stack_var_numeric: bool
+    names_split: bool                   # a name in more than one lineage
+    reshaped: bool
+    located: bool
+    has: dict                           # {field: any record has it}
+    universe_not_asked: bool            # a universe on a variable that isn't a question
+    several_availability: bool
+    availability_dims: bool
+    missing_used: list                  # the missing types the records use, in vocabulary order
+    show_missing_codes: bool            # few enough codes per kind to list them
+    flags: list                         # [(flag, variable it flags)]
+    rule_links: bool
+    same_name_links: bool
+    agent_notes: bool

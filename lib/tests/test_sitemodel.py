@@ -143,3 +143,15 @@ def test_release_facts_gss(model):
     f = release_facts(model("pdt-gss"), "7224r3a", None)
     assert f.respondent_rows and f.waves and f.wave_column == "year"
     assert f.n_corrected == f.n_confirmed + f.n_proposed and f.n_proposed >= 1
+
+
+def test_using_facts(model):
+    """The Using page's facts: the GSS's data file is downloaded by hand; NSFG's examples stack two
+    releases and its records have an imputation flag; NLSY97's file is reshaped from wide columns."""
+    gss = model("pdt-gss").using_facts()
+    assert gss.multi and gss.manual_data and gss.show_missing_codes and gss.tab is None
+    nsfg = model("pdt-nsfg").using_facts()
+    assert nsfg.examples["earlier"] and nsfg.stack_var in nsfg.examples["vars"]
+    assert nsfg.located and nsfg.flags and nsfg.same_name_links and "dk" in nsfg.missing_used
+    nlsy = model("pdt-nlsy97").using_facts()
+    assert nlsy.reshaped and not nlsy.multi and nlsy.decimals == ["SAMPLING_WEIGHT_CC"]
