@@ -382,7 +382,15 @@ class SiteVariablePages:
         gaps = [r for r in self.order[pos[rels[0]]:pos[rels[-1]] + 1] if r not in rels]
         if gaps:
             text += f" It isn’t in {esc(', '.join(gaps))}."
-        if self.waves_in_file:
+        derived = self.is_derived(lineage)
+        nothing_text = "nothing in its label or codes" if derived else "nothing in the documentation"
+        if derived:
+            text += (f" {esc(repo)} defines it in each release (see “Derived by” above), and lists what changed "
+                     "in its label and codes from one release to the next. These are "
+                     f"{esc(repo)}’s records, not {esc(pub_short)}’s documentation; they don’t establish that the "
+                     "releases are comparable, or decide how you should combine the data (see "
+                     f"{self.link(here, 'using.html#combine', self.combine_title())}).")
+        elif self.waves_in_file:
             text += (f" {esc(repo)} connects each release to the next and lists what changed in "
                      f"{esc(pub_short)}’s documentation and data.")
         else:
@@ -421,14 +429,14 @@ class SiteVariablePages:
             what = "; ".join(f"<b>{esc(t)}</b>" if t.startswith("codes renumbered") else esc(t)
                              for t, _ in c["items"])
             if not real:
-                what = "nothing in the documentation" + (f"; {what}" if what else "")
+                what = nothing_text + (f"; {what}" if what else "")
                 nothing = True
                 if link and link.get("note"):
                     what += "; a note (below)"
                     quiet_notes.append((f"{prev[0]} → {m[0]}", link))
             how = (self.how_linked(link) + (f' <span class="origin">({esc(link["origin"].get("rule"))})</span>'
                                              if (link.get("origin") or {}).get("origin") == "rule" else "")
-                   if link else "not connected directly")
+                   if link else f"the same name, defined by {esc(repo)}" if derived else "not connected directly")
             rows.append([m, name_cell, answers, what, how])
             pair = f"{prev[0]} → {m[0]}"
             for t, imp in real:
@@ -515,7 +523,8 @@ class SiteVariablePages:
         if items or judged_items or absent_items:
             out.append("<p><b>" + ("Check before moving to a new release:" if self.waves_in_file
                                    else "Check before combining:") + "</b></p>")
-            for head, xs in ((f"Changes in {esc(pub_short)}’s documentation"
+            for head, xs in (("Changes in its label and codes:" if derived else
+                              f"Changes in {esc(pub_short)}’s documentation"
                               + (" and data" if any("Data revised" in x for x in items) else "") + ":", items),
                              (f"{esc(repo)}’s judgments, beyond what {esc(pub_short)}’s documentation shows:",
                               judged_items),
@@ -527,7 +536,7 @@ class SiteVariablePages:
         merged = []
         for r in rows:
             last = merged[-1] if merged else None
-            if (last and r[3] == "nothing in the documentation" and last[0][-1] is not None
+            if (last and r[3] == nothing_text and last[0][-1] is not None
                     and last[3] == r[3] and last[1] == r[1] and last[4] == r[4]):
                 last[0].append(r[0])
                 last[2].append(r[2])
@@ -555,7 +564,11 @@ class SiteVariablePages:
         out.append(table(headers, cells))
         for pair, link in quiet_notes:
             out.append(f'<p><b>Note on {esc(pair)}</b> ({esc(self.how_linked(link))}): {esc(link["note"])}</p>')
-        if nothing:
+        if nothing and derived:
+            out.append('<p class="origin">“Nothing in its label or codes” means they are the same apart from case '
+                       "and spacing. Its recipe, which can differ between releases because their inputs differ, isn’t "
+                       "compared here. It doesn’t mean the two releases measure the same thing.</p>")
+        elif nothing:
             out.append('<p class="origin">“Nothing in the documentation” means the labels, codes, and (where '
                        "given) who is included and the question are the same apart from case, spacing and markers "
                        "like item numbers; it doesn’t mean the two releases measure the same thing.</p>")

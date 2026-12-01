@@ -140,6 +140,12 @@ class SiteModel:
             out[k] = next(iter(pages)) if len(pages) == 1 else {r: p for r, p in by_rel.items() if r}
         return out
 
+    def is_derived(self, lineage):
+        """True when every record of the lineage is a variable the repository derives (`derived` in the
+        record, STANDARD §5.7: the NSFG's EVRMARRY_H), so its records are the repository's, not the
+        publisher's documentation, and one derived name in a table is one variable across releases."""
+        return all(self.records[m].get("derived") for m in lineage.members)
+
     def concepts(self):
         """The concepts the repository declares (`concepts` in dataset.yaml, STANDARD §5.6): one thing
         in every release under a different variable in each (the NSFG's interview date). Each member

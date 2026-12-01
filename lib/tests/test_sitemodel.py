@@ -189,3 +189,11 @@ def test_concepts(model):
     assert m[0]["release"] == "1982" and m[0]["name"] == "R7_CM_H" and m[0]["path"] == "variables/female/R7_CM_H.html"
     assert all(x["path"] for c in cs.values() for x in c["members"])
     assert model("pdt-gss").concepts() == []
+
+
+def test_derived_lineage(model):
+    """EVRMARRY_H is the NSFG repository's own variable in every release; FMARITAL is NCHS's."""
+    m = model("pdt-nsfg")
+    by_name = {m.records[l.latest.last]["name"]: l for l in m.lineages if l.latest.last[1] == "female"}
+    assert m.is_derived(by_name["EVRMARRY_H"]) and m.is_derived(by_name["FIRST_MARRIAGE_CM_H"])
+    assert not m.is_derived(by_name["FMARITAL"]) and not m.is_derived(by_name["CASEID"])
