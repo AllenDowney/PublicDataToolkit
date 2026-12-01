@@ -66,6 +66,7 @@ class LoadReport:
     corrections: list = field(default_factory=list)     # [{"id", "column", "release", "field", "confidence"}]
     cautions: list = field(default_factory=list)        # [{"column", "kind", "text"}]
     design: dict = field(default_factory=dict)          # {rel: {"weight", "strata", "psu", "note"}}
+    references: list = field(default_factory=list)      # the table's references: how to join another table
     warnings: list = field(default_factory=list)
     extract_notes: dict = field(default_factory=dict)   # {rel: [extract's report lines]}
 
@@ -93,6 +94,10 @@ class LoadReport:
             lines.append(f"  {c['column']} ({c['release']}): correction {c['id']} ({c['confidence']}) to {c['field']}")
         for c in self.cautions:
             lines.append(f"caution, {c['column']}: {c['text']}")
+        for ref in self.references:
+            target = ", ".join(ref.get("target_columns") or ref["columns"])
+            lines.append(f"join: ({', '.join(ref['columns'])}) -> table {ref['table']} ({target}), within each release"
+                         + (" (only some rows)" if ref.get("when") else ""))
         for rel, d in self.design.items():
             lines.append(f"design {rel}: weight {d['weight']}, strata {d['strata'] or 'none'}, "
                          f"psu {d['psu'] or 'none'}")
@@ -476,6 +481,16 @@ def load(repo, variables, table=None, releases="current", waves=None, version=No
         report.key = {"columns": ["release"] + table_key,
                       "why": "each release is its own file, and the same key value in two releases isn't the "
                              "same record"}
+    refs = []
+    for rel in used:
+        for ref in tdefs[rel].get("references") or []:
+            item = {"columns": ref["columns"], "table": ref.get("table"),
+                    **({"target_columns": ref["target_columns"]} if ref.get("target_columns") else {}),
+                    **({"when": ref["when"]} if ref.get("when") else {}),
+                    **({"description": " ".join(ref["description"].split())} if ref.get("description") else {})}
+            if item not in refs:
+                refs.append(item)
+    report.references = refs
     for entry in resolved:
         report.cautions += _cautions(r, entry, entry["name"])
         c = entry.get("concept")
