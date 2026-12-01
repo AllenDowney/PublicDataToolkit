@@ -54,9 +54,12 @@ def examples(repo):
     current = [r for r in order if status.get(r) == "current"] or order          # oldest first
     latest = current[-1] if current else None
     tables = [t for t in repo.tables.get(latest, {})] if latest else []
-    # the table in the most current releases (NSFG: female), else the first
-    # ties go to the table with the most variables (CPS ASEC: person, not household)
-    table = max(tables, key=lambda t: (sum(t in repo.tables.get(r, {}) for r in current),
+    wave = (ds.get("dimensions") or {}).get("wave") or {}
+    has_wave = {t: any(rec["name"] == wave.get("column") for rec in repo.tables[latest][t]) for t in tables}
+    # a table with the wave column, when the dataset has one (NLSY97: person_year, not person, whose
+    # waves= would fail); then the table in the most current releases (NSFG: female); ties go to the
+    # table with the most variables (CPS ASEC: person, not household)
+    table = max(tables, key=lambda t: (has_wave[t], sum(t in repo.tables.get(r, {}) for r in current),
                                        len(repo.tables[latest][t]))) if tables else None
     entries = lineages.read(repo.root) or lineages.update(repo)[0]
     rel_def = next((r for r in ds.get("releases", []) if r["id"] == latest), {})
@@ -82,8 +85,7 @@ def examples(repo):
             and any(m["release"] == latest for m in e["members"])]
     mine.sort(key=score, reverse=True)
     variables = [e["name"] for e in mine[:2]]
-    wave = (ds.get("dimensions") or {}).get("wave") or {}
-    wave_col = wave.get("column")
+    wave_col = wave.get("column") if has_wave.get(table) else None
     waves = []
     if wave_col and latest:
         seen = {a.get("wave") for rec in repo.tables[latest].get(table, []) for a in rec.get("availability") or []}

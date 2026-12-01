@@ -19,15 +19,16 @@ Here there is no data release yet, so build the data from NLS's files in a clone
 from pdt import load
 result = load(
     "path/to/pdt-nlsy97",
-    ["MAR_STATUS_1994.01", "MAR_STATUS_1994.02"],
-    table="person",
-    waves=[1997],
+    ["YHEA-100", "CV_MARSTAT_COLLAPSED"],
+    table="person_year",
+    waves=[2021, 2023],
+    design=True,
 )
 result.data      # a pandas DataFrame
 print(result.report)
 ```
 
-Every frame includes the table's key (PUBID).
+Every frame includes the table's key (PUBID, SURVEY_YEAR).
 
 **The report** (`result.report`; `.to_dict()` for code) says, for every column, which of NLS's columns each release supplied, or why there is none (`availability`: `present`, `not_in_repo`, `not_connected`), what was done to the values, the corrections used, and the cautions to read before combining releases. A null in the data is a missing answer only where `availability` says `present`.
 
@@ -58,6 +59,7 @@ Done for you, and listed in the report when it applies:
 - One name per variable across releases, and one spelling.
 - Numbers stored without their decimal point divided out; padding stripped from text; a variable stored as text in one release and as numbers in others read as numbers.
 - Corrections to NLS's documentation, each with its evidence and confidence.
+- Each release's declared weight, strata and PSU, with `design=True` (columns `design_weight`, `design_strata`, `design_psu`).
 
 Left to you:
 

@@ -282,7 +282,8 @@ def _design(ds, rel, tab, weight):
     elif weight not in names:
         raise LoadError(f"weight {weight} isn't declared for release {rel}; its weights: {', '.join(names)}")
     return {"weight": weight, "strata": d.get("strata"), "psu": d.get("psu"),
-            "note": " ".join((d.get("note") or "").split()) or None}
+            "note": " ".join((d.get("note") or "").split()) or None,
+            **({"table": d["table"], "key": list(d.get("key") or [])} if d.get("table") else {})}
 
 
 def _is_number(x):
@@ -460,9 +461,20 @@ def load(repo, variables, table=None, releases="current", waves=None, version=No
                 report.corrections.append({"id": a.get("id"), "column": entry["name"], "release": rel,
                                            "field": a.get("field"), "confidence": a.get("confidence")})
         extra = [k for k in keys[rel] if k in records] + ([wave_col] if wave_col and wave_col in records else [])
+        elsewhere = []                 # design columns in the table the design names (NLSY97: VSTRAT, VPSU in person)
         if design:
             d = designs[rel]
-            extra += [c for c in (d["weight"], d["strata"], d["psu"]) if c]
+            here_ = [c for c in (d["weight"], d["strata"], d["psu"]) if c]
+            elsewhere = [c for c in here_ if c not in records]
+            if elsewhere:
+                other = r.tables.get(rel, {}).get(d.get("table"), [])
+                if (not d.get("table") or d["table"] == table or not d.get("key")
+                        or any(c not in {x["name"] for x in other} for c in elsewhere)
+                        or any(k not in records for k in d["key"])):
+                    raise LoadError(f"release {rel}: {', '.join(elsewhere)} isn't in table {table}, and its design "
+                                    "doesn't name a table and key that hold it (design.table and design.key "
+                                    "in dataset.yaml); leave out design=True, or ask the dataset repo (an issue)")
+            extra += [c for c in here_ if c not in elsewhere] + (d["key"] if elsewhere else [])
         cols = list(dict.fromkeys(want + [c for c in extra if c not in want]))
         for c in cols:
             if c not in want and records[c].get("published_name"):
@@ -500,6 +512,15 @@ def load(repo, variables, table=None, releases="current", waves=None, version=No
                          not_asked_from_availability=not_asked_from_availability and bool(wave_col))
         report.extract_notes[rel] = ex.report[2:] + [f"{w.category.__name__}: {w.message}" for w in caught]
         frame = ex.frame
+        if elsewhere:
+            d = designs[rel]
+            with warnings.catch_warnings():
+                warnings.simplefilter("ignore")
+                joined = extract(root, rel, d["key"] + elsewhere, table=d["table"], unresolved=unresolved).frame
+            frame = frame.merge(joined[d["key"] + elsewhere], on=d["key"], how="left", validate="many_to_one")
+            report.transforms.append({"column": "design", "release": rel, "kind": "design_join",
+                                      "detail": f"{', '.join(elsewhere)} from table {d['table']}, joined on "
+                                                f"{', '.join(d['key'])}, as the design declares"})
         for name, replace in by_entry.items():               # one variable's own replacements
             m = source.get(name)
             if not m:
