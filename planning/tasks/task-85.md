@@ -149,6 +149,24 @@ A design goal: someone who uses a dataset repo like pdt-nsfg should be able to p
   - pdt-nsfg, pdt-gss and pdt-cps-asec regenerated with 0.2.15 and live on it.
 - Task 85's ten steps are done, except a clean rerun of the migration test (Run C) in an isolated environment.
 
+- 2026-11-30: the other 15 sites are on the client contract and live:
+  - each regenerated, with a lineage file, `USING.md`, issue forms, and a pointer to `USING.md` in its README and CLAUDE.md;
+  - 0 check failures, and pages unchanged apart from the generator's comment;
+  - 14 pinned to v0.2.15, and NLSY97 to v0.2.16. NLSY97's mixed waves crashed `USING.md`'s example picker, so v0.2.16 fixes that with a test (Allen OK'd the tag);
+  - NHIS's DAAF export regenerated;
+  - every deploy checked.
+- 2026-11-30: marriagensfg-56 finished MarriageNSFG's Task 22 cleanup, locally:
+  - `read_pdt` goes over `pdt.load` with `data-2026-11-30.1`;
+  - the double scaling of ADDEXP and AGEBABY1 is removed;
+  - the cohort tables are identical to f30073b.
+
+  It filed three issues on pdt-nsfg, the issue channel working as designed:
+  - #1, 1988's date code 0 typed valid: fixed in pdt-nsfg (`declared_codes` in build/slice.yaml, a hand origin with the evidence), locally;
+  - #2, a concept and its variable asked together nulled the variable: a `load` bug, fixed in 0.2.17 with a test;
+  - #3, client docs: `help(load)` pointed to this planning file; `missing=`, the column order and the cache were undocumented; no retry on an expired download URL. Fixed in 0.2.17: `help(load)` and `USING.md` document them, `$XDG_CACHE_HOME` is honored, and downloads are retried.
+
+  0.2.17 and the pdt-nsfg fix are local, waiting for Allen's OK.
+
 ## Decisions
 
 - 2026-11-30 (Allen), the contract's three choices: `design_weight`/`design_strata`/`design_psu`; every current release by default, stopping on overlap; `design=True` stops where a release declares no design.
