@@ -344,3 +344,12 @@ def test_missing_by_and_checks(nsfg_like):
         load(nsfg_like, ["MARITAL"], table="f", missing={"MARITAL": 0})
     with pytest.raises(LoadError, match="isn't among the variables"):
         load(nsfg_like, ["MARITAL"], table="f", missing_by={"AGE": {"dk": 0}})
+
+
+def test_a_spec_is_local_only_when_it_holds_a_repo(tmp_path, monkeypatch):
+    from pdt import remote
+    monkeypatch.chdir(tmp_path)
+    (tmp_path / "someone" / "pdt-toy" / "data-2026-01-01").mkdir(parents=True)     # a cache in the working dir
+    assert remote.parse_spec("someone/pdt-toy") == ("someone", "pdt-toy")
+    (tmp_path / "someone" / "pdt-toy" / "dataset.yaml").write_text("id: toy\n")
+    assert remote.parse_spec("someone/pdt-toy") is None
