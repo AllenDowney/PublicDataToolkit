@@ -346,7 +346,7 @@ Several Claude threads work at once. The coordinator is the thread named **"main
 
 ### Task 82 — v0.3: declare instead of infer, a site model, snapshot tests
 
-`DOING (main)`. Snapshot tests in place (63 pages, six fixture sites); next, the site model. Restructure the site generator so a new kind of dataset needs fields in dataset.yaml, not generator changes: declared release kinds, variable roles and per-variable weights; a site model computed once and tested, separate from the prose; snapshot tests of key pages. Phase 1 reproduces v0.2.9's pages exactly. Not started: Allen will say when. Design, with his decisions: [`planning/v03_refactor.md`](planning/v03_refactor.md).
+`DOING (main)`. Phase 1 done and released as v0.3.0 (2026-12-01): snapshot tests, the site split into page modules, and a site model; every page of all 19 sites unchanged. Next, phase 2 (declared fields). Restructure the site generator so a new kind of dataset needs fields in dataset.yaml, not generator changes: declared release kinds, variable roles and per-variable weights; a site model computed once and tested, separate from the prose; snapshot tests of key pages. Phase 1 reproduces v0.2.9's pages exactly. Not started: Allen will say when. Design, with his decisions: [`planning/v03_refactor.md`](planning/v03_refactor.md).
 
 ### Task 83 — Harmonize differences between releases
 
@@ -363,3 +363,7 @@ Several Claude threads work at once. The coordinator is the thread named **"main
 ### Task 86 — Ingest NSFG 2024–2025
 
 `DONE (2026-12-01)`: published in pdt-nsfg, data release data-2026-12-01. NCHS published the 2024–2025 NSFG public-use files on 2026-12-01: female, pregnancy and male, SAS and CSV, with codebooks, guides and a summary of changes since 2022–2023. Add them to pdt-nsfg as a current release, from sources through a new data release, and let clients know. Plan: [`planning/nsfg_2024_2025.md`](planning/nsfg_2024_2025.md). Details: [`planning/tasks/task-86.md`](planning/tasks/task-86.md).
+
+### Task 87 — NSFG pregnancy files for the earlier cycles
+
+`TODO`. pdt-nsfg has pregnancy files for its three latest releases only; the earlier cycles were added for MarriageNSFG, which doesn't need them. NCHS publishes one for every cycle from 1982 to 2015–2017. Add a `pregnancy` table to each, with the recent releases' variables, through a new data release. Plan: [`planning/nsfg_pregnancy_files.md`](planning/nsfg_pregnancy_files.md). Details: [`planning/tasks/task-87.md`](planning/tasks/task-87.md).
