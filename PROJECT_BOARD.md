@@ -359,3 +359,7 @@ Several Claude threads work at once. The coordinator is the thread named **"main
 ### Task 85 — A client project using a dataset repo: the failed handoff, and recovery
 
 `DOING (main)`. MarriageNSFG's switch to pdt-nsfg needed Allen to carry questions between two agents, and `CaseID` was one of the first barriers. Diagnosis: mostly the wrong level of abstraction (one release and one file at a time), then discovery (the agent skill covers only metadata). Proposed: `pdt.load` across releases with one name per variable, data from a release, a `USING.md` contract with issues as the channel, the handoff as a repeatable test. Allen agreed (2026-11-30): `load` first, before v0.3. Steps 1–10 done (v0.2.15; NSFG and CPS ASEC data releases); open: an isolated rerun of the migration test, and tier 3 derived variables. Design, with his decisions: [`planning/client_access.md`](planning/client_access.md). Details: [`planning/tasks/task-85.md`](planning/tasks/task-85.md).
+
+### Task 86 — Ingest NSFG 2024–2025
+
+`TODO (main)`. NCHS published the 2024–2025 NSFG public-use files on 2026-12-01: female, pregnancy and male, SAS and CSV, with codebooks, guides and a summary of changes since 2022–2023. Add them to pdt-nsfg as a current release, from sources through a new data release, and let clients know. Plan: [`planning/nsfg_2024_2025.md`](planning/nsfg_2024_2025.md). Details: [`planning/tasks/task-86.md`](planning/tasks/task-86.md).
