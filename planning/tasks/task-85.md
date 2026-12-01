@@ -99,6 +99,23 @@ A design goal: someone who uses a dataset repo like pdt-nsfg should be able to p
 
 - 2026-11-30 (Allen): v0.2.13 tagged and pushed with pdt-nsfg. The live site serves library 0.2.13, and `USING.md` is on GitHub. Step 7 will be run by Allen in a fresh session, away from the local checkouts, from the brief in [`../discovery_test.md`](../discovery_test.md). The brief has a prompt with no hint of the interface, a scoring sheet, and the problems the agent is expected to meet.
 
+- 2026-11-30: step 7 done. Green ran a fresh headless agent from the brief, and main scored it ([`../discovery_test.md`](../discovery_test.md), Results).
+  - **Discovery passed:** USING.md was read on its second call; `load` with `version=` from GitHub; nothing read outside the published repo; no loops over releases, no name maps.
+  - **The remaining gap:** concepts whose variable has a different name in each release (birth date, interview date, first-marriage date, ever married, age), plus a few representation and semantic facts.
+- 2026-11-30 (Allen): such concepts are declared by the repo (`concepts` in dataset.yaml), not hand links, so STANDARD rule 2 stands.
+- 2026-11-30: step 8 done, locally, as toolkit 0.2.14 and pdt-nsfg ab20e02 (branch `step8`):
+  - **Toolkit:** declared concepts (schema, C2, `load` takes a concept's id and quotes each variable's label in the report, index.md and USING.md list them, STANDARD §5.6), and a key for a release without tables.
+  - **pdt-nsfg, concepts:** `interview_date`, `birth_date`, `first_marriage_date` and `age_at_interview`, with each release's variable and its quirks noted, and what's left out and why. `ever_married` isn't a concept, because its coding differs by release; it's a derived variable for later.
+  - **pdt-nsfg, decimals:** implied decimals for AGEBABY1 (2 places through 2013-2015; NCHS switched to whole years in 2015-2017), ADDEXP (1) and MAR2P (2), with NCHS's words where it states the scale and dated judgments elsewhere.
+  - **pdt-nsfg, gap links:** same-named variables linked across gaps (1982 CMBIRTH to 2002, STRLOPER, MARSTAT), the old lineage names kept as aliases.
+  - **pdt-nsfg, design:** 1982's strata and clusters (PSEUDOST, PSUCODE), which the step 3 note wrongly said it lacked. The 1982 and 1988 weights sum to about 10× and 100× later releases, which their notes now say. The 1995 note names COL_STR.
+  - **pdt-nsfg, correction:** 1982 FMAR1MO's code 0, "Never been married", is now inapplicable.
+  - **pdt-gss:** key (year, id), unique over 75,699 rows (branch `key`).
+  - **pdt-cps-asec:** a caution quoting Census, "only fifty percent of the sample is included in two consecutive years" (branch `caution`). The site doesn't show a wave caution where the waves are releases; that's for the generator list.
+- Open from the test:
+  - 1982 CMBIRTH's 21 values from 9486 up, and R7_CM's 9995, look like dates with the month unknown, but the setup program doesn't say. Their notes flag them.
+  - Partial dates in general (1988's 9xxxx) and an `ever_married` derived variable wait for tier 3.
+
 ## Decisions
 
 - 2026-11-30 (Allen), the contract's three choices: `design_weight`/`design_strata`/`design_psu`; every current release by default, stopping on overlap; `design=True` stops where a release declares no design.

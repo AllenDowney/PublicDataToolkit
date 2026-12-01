@@ -228,7 +228,7 @@ Matching hashes shows the behavior was kept, not that it was right.
 | 5 | pdt-nsfg's versioned data release with its manifest (Allen's OK); downloading and caching. **Done 2026-11-30** (toolkit v0.2.12; pdt-nsfg `data-2026-11-30`) |
 | 6 | `USING.md`, the agent skill, the index led by chains, issue templates. **Done 2026-11-30** (0.2.13, local; pdt-nsfg b67aca2, 153749b) |
 | 7 | Layer-1 tests, then a fresh-agent discovery test (layer 2), before any knowledge moves out of MarriageNSFG, to measure what the abstraction alone gains |
-| 8 | Move the survey facts and optional operations into pdt-nsfg (section 6) |
+| 8 | Move the survey facts and optional operations into pdt-nsfg (section 6). **Done 2026-11-30**, locally (0.2.14): declared concepts instead of hand links (Allen), implied decimals, gap links, 1982's design, a correction |
 | 9 | The research task (both versions) and the migration test |
 | 10 | `load` on a second dataset |
 
