@@ -354,7 +354,7 @@ Several Claude threads work at once. The coordinator is the thread named **"main
 
 ### Task 84 — pdt-nsfg: what MarriageNSFG needs from it
 
-`TODO`. MarriageNSFG now reads the NSFG through pdt-nsfg (its Task 22). It needs a pdt-nsfg data release to download, so a clone of it doesn't also need pdt-nsfg built from NCHS's files; and ten codes whose labels say missing but that pdt-nsfg types valid, one of which (1982 AGEBABY1 9999) MarriageNSFG has to null by hand. The harmonized case ID it also asked for is Task 83. Details: [`planning/tasks/task-84.md`](planning/tasks/task-84.md).
+`DONE (2026-12-01)`: data releases from data-2026-11-30 on; the missing codes typed (rules 0.2, a 1988 declared code); later requests are pdt-nsfg issues. MarriageNSFG now reads the NSFG through pdt-nsfg (its Task 22). It needs a pdt-nsfg data release to download, so a clone of it doesn't also need pdt-nsfg built from NCHS's files; and ten codes whose labels say missing but that pdt-nsfg types valid, one of which (1982 AGEBABY1 9999) MarriageNSFG has to null by hand. The harmonized case ID it also asked for is Task 83. Details: [`planning/tasks/task-84.md`](planning/tasks/task-84.md).
 
 ### Task 85 — A client project using a dataset repo: the failed handoff, and recovery
 
