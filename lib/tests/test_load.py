@@ -279,3 +279,20 @@ def test_a_declared_concept(nsfg_like):
     check_concepts(Repo.load(nsfg_like), result)
     text = " | ".join(result.failures)
     assert "no variable NOPE in release r2" in text and "a variable in table f has that name" in text
+
+
+def test_waves_forms_and_null_weights(tmp_path):
+    """A cumulative file with ballots: availability by wave and form, and a weight that doesn't cover a wave."""
+    rels = [("v", "current", None, {None: ["YEAR", "ID"]}, {})]
+    avail = [{"wave": 2020, "form": "A"}, {"wave": 2022, "form": "A"}, {"wave": 2022, "form": "B"}]
+    recs = {("v", None): [rec("v", None, "YEAR", availability=[{"wave": 2020, "n": 2}, {"wave": 2022, "n": 2}]),
+                          rec("v", None, "ID"), rec("v", None, "X", availability=avail),
+                          rec("v", None, "W1"), rec("v", None, "W2")]}
+    data = {("v", None): pd.DataFrame({"YEAR": [2020, 2020, 2022, 2022], "ID": [1, 2, 1, 2], "X": [1, None, 2, 3],
+                                       "W1": [1.0, 1.0, None, None], "W2": [2.0, 2.0, 2.0, 2.0]}, dtype=object)}
+    root = make(tmp_path / "cum", rels, recs, data, design={"weights": ["W1", "W2"]},
+                dims={"wave": {"label": "year", "column": "YEAR"}})
+    res = load(root, ["X"], design=True, weight="W1")
+    assert res.report.availability_by_wave["X"] == {"2020": {"forms": ["A"]}, "2022": {"forms": ["A", "B"]}}
+    assert any("design_weight is null in 2 rows (2022: 2)" in w for w in res.report.warnings)
+    assert res.report.key["columns"] == ["YEAR", "ID"]
