@@ -165,7 +165,7 @@ A design goal: someone who uses a dataset repo like pdt-nsfg should be able to p
   - #2, a concept and its variable asked together nulled the variable: a `load` bug, fixed in 0.2.17 with a test;
   - #3, client docs: `help(load)` pointed to this planning file; `missing=`, the column order and the cache were undocumented; no retry on an expired download URL. Fixed in 0.2.17: `help(load)` and `USING.md` document them, `$XDG_CACHE_HOME` is honored, and downloads are retried.
 
-  0.2.17 and the pdt-nsfg fix are local, waiting for Allen's OK.
+  Published (Allen): toolkit v0.2.17; pdt-nsfg data release `data-2026-11-30.2`, whose examples now pin it. Checked from GitHub: F19M1MO has no zeros, and R7_CM and `interview_date` both fill. Issues #1–#3 closed with notes. marriagensfg-56 told to move to v0.2.17 and `data-2026-11-30.2` and drop its 1988 hand fix.
 
 ## Decisions
 
