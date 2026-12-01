@@ -15,3 +15,4 @@ Then let clients know.
 ## Progress
 
 - 2026-12-01: task and plan written (main), from NCHS's 2024–2025 page, read with a headless browser (cdc.gov serves it by JavaScript). The FTP data files answer to scripts (SAS: 89 MB female, 7 MB pregnancy, 44 MB male). The codebooks and guides on www.cdc.gov return 403 to scripts.
+- 2026-12-01 (Allen): the same variable lists as 2022–2023. The ingest is handed to blue, with the female SAS file, codebook, recode specifications and file index from ~/Downloads. Blue fetches the male and pregnancy files from the FTP site and the PDFs with a headless browser. It works on a branch in pdt-nsfg and doesn't push; main reviews and publishes with Allen's OK.
