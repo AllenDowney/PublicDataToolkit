@@ -35,7 +35,9 @@ class RemoteError(Exception):
 def parse_spec(spec):
     """(owner, repo) for "owner/repo" that isn't a local path, else None."""
     m = SPEC.match(str(spec))
-    if not m or Path(spec).exists():
+    # a local dataset repo of that name wins; a folder that only looks like it (a cache under the
+    # working directory, <owner>/<repo>/<version>/) doesn't
+    if not m or (Path(spec) / "dataset.yaml").exists():
         return None
     return m.group(1), m.group(2)
 
