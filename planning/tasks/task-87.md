@@ -9,3 +9,4 @@ pdt-nsfg has pregnancy files for 2017–2019, 2022–2023 and 2024–2025 only. 
 ## Progress
 
 - 2026-12-01 (Allen): add a task and a plan. Plan written; NCHS's files listed from its FTP site. Not started.
+- 2026-12-01 (Allen): the recent releases' variables are enough; include every cycle, 1982 through 2015–2017.

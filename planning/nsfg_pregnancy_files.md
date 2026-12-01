@@ -57,7 +57,7 @@ That gives the table a consistent shape across cycles. Adding more variables lat
 6. **Data.** `make data` under the memory cap, `pdt check`, then a new data release, with Allen's OK. The views are made with a tagged toolkit (v0.3.0 or later).
 7. **Site.** The release pages list the new files; the home page's description of what the repository covers changes from "selected for one research project" to say which pregnancy variables it has.
 
-## Open questions for Allen
+## Decisions (Allen, 2026-12-01)
 
-- **Which variables.** Are the recent releases' pregnancy variables enough, or should the earlier cycles get more (dates of pregnancy end, gestation, wantedness)?
-- **Old cycles.** Include 1982–1995, whose files differ most, or start from 2002?
+- **Variables:** the recent releases' pregnancy variables are enough. No more for the earlier cycles.
+- **Cycles:** all of them, 1982 through 2015–2017.
