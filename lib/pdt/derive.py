@@ -244,8 +244,9 @@ def describe(recipe):
         return f"{recipe['input']} with its codes mapped: {pairs}"
     if op == "coalesce":
         parts = []
-        for opt in recipe["inputs"]:
+        for i, opt in enumerate(recipe["inputs"]):
             w = opt.get("when")
-            parts.append(opt["input"] + (f" when {w['input']} {w['test']} {w['value']}" if w else ""))
-        return "the first of " + ", then ".join(parts) + " that has a value"
+            parts.append(("" if i == 0 else "else ") + opt["input"] + (f" where {w['input']} {w['test']} {w['value']}"
+                                                                       if w else "") + " where it has a value")
+        return "; ".join(parts)
     return str(recipe)
