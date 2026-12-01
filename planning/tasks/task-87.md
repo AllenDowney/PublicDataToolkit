@@ -72,3 +72,4 @@ Added for the pregnancy table, following the female and male pattern (one variab
   - pregnancy AGEPREG 2013-2015 -> 2015-2017: same_item -> codes_changed
   - pregnancy BABYSEX 2002 -> 2022-2023: codes_changed, labels_changed -> + universe_changed (rule -> hand)
 - Other notes that changed: 8 count-rule links cite rule 0.8 instead of 0.7. The 5 existing hand links' origin note now says "both releases' NCHS documentation" instead of "both cycles' codebooks". Records, corrections and lineages are unchanged, so `make data` wasn't rerun. `pdt check`: 0 failures. Views made with v0.3.0.
+- 2026-12-01 (main): published, with Allen's OK. pdt-nsfg pushed (a149623, then 6a05086, the examples on the new version). Data release [data-2026-12-01.3](https://github.com/AllenDowney/pdt-nsfg/releases/tag/data-2026-12-01.3): 64 assets, packaged with v0.3.0. `load` from GitHub with an empty cache gives 139,833 pregnancies across all 11 releases.
