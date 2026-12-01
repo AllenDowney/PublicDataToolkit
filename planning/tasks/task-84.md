@@ -28,6 +28,13 @@ On 2026-11-30 MarriageNSFG switched its 17 per-cycle readers to pdt-nsfg's commo
   - **Item 2, the missing codes:** the ten codes and 1988's code 0 (issue #1) are typed.
   - **What came after:** later requests arrived as pdt-nsfg issues #1–#7. #1, #2, #3 and #6 are closed; #4 (the divorce and separation date concepts), #5 (male concepts) and #7 (documenting MARDAT01 vs CMMARRHX) are open.
 
+- 2026-12-01: pdt-nsfg #4, #5 and #7 answered and closed (data release `data-2026-12-01.2`):
+  - female `first_divorce_date` and `first_separation_date`;
+  - six male concepts and a male `MAREND01_H`;
+  - `first_marriage_date`'s note on MARDAT01 vs CMMARRHX, with the issue's counts reproduced.
+
+  All seven of MarriageNSFG's issues are closed.
+
 ## Findings
 
 - From the switch, for the record: comparing pdt-nsfg's `original=True` values with MarriageNSFG's old readers found them identical except that `read_fwf`'s fast float parser was one ULP off on 2002 and 2006-2010 weights (pdt-nsfg is right), and that the old SAS and fixed-width reads had silently dropped `CaseID` and 2022-2023 male `mar1diss` because of their case. pdt's case-insensitive lookup is what fixed those.

@@ -11,6 +11,12 @@ The design, with Allen's decisions: [`../v03_refactor.md`](../v03_refactor.md).
   - **Tests:** 491 in all.
 - Noticed in the snapshots, to fix after the refactor as reviewed diffs: a derived variable's page says pdt-nsfg "lists what changed in NCHS's documentation" across releases, which doesn't fit a variable the repository defines.
 
+- 2026-12-01: phase 1, step 2a done, locally (branch v03-split, 2ff28fe):
+  - `site.py` (4,349 lines) is split into `sitecommon.py` (helpers), six page modules (`site_home`, `site_about`, `site_using`, `site_release`, `site_variable`, `site_changes`) mixed into `Site`, and the `Site` core (1,614 lines).
+  - The source moved as is; all 63 snapshots match, and all 491 tests pass.
+  - `GENERATOR_MODULES` now lists every module the views depend on. It had missed using.py, lineages.py, derive.py, universe.py, design.py and names.py.
+- Also on the branch: `remote.parse_spec` no longer mistakes a cache folder under the working directory for a local repo (4b25070).
+
 ## Next
 
-Phase 1, step 2: move the facts into `lib/pdt/sitemodel.py` and the prose into page modules, page by page, until every snapshot matches.
+Phase 1, step 2b: move the facts into `lib/pdt/sitemodel.py` and the prose into page modules, page by page, until every snapshot matches.
