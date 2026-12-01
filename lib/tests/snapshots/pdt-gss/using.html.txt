@@ -1,0 +1,100 @@
+Using pdt-gss
+General Social Survey About · Using pdt-gss
+Using pdt-gss
+This page is for researchers ready to use pdt-gss in their own work: how to set it up, get the data, make an extract, choose years and ballots, and move existing GSS code over one piece at a time. The last section is reference material for writing code against the documentation and for AI assistants.
+Set up
+Get the data
+Make an extract
+Years, ballots and releases
+Switching from your own code
+Reading a variable page
+Missing values
+Following a variable across releases
+Reference: using the documentation from code and AI assistants
+Set up
+You need Python 3.10 or later and git. Clone pdt-gss and PublicDataToolkit side by side, and install the toolkit from the folder that holds both:
+git clone https://github.com/AllenDowney/pdt-gss
+git clone https://github.com/AllenDowney/PublicDataToolkit
+pip install -e "PublicDataToolkit[data]"
+cd pdt-gss
+The pip command installs the toolkit in editable mode, with the packages it needs to read and write data, so pdt-gss's commands can use it.
+Get the data
+pdt-gss doesn’t distribute NORC’s data, so it comes from NORC. pdt-gss converts NORC’s public files. They have to be downloaded by hand: make download says where to get each one and where to put it, and checks them. First read what NORC says about using its data (the About page summarizes it); --accept-terms says you have:
+make download ARGS=--accept-terms # NORC’s files, into data/raw
+make data # the converted files, into data/processed
+make data writes one file per release and data file, such as data/processed/gss-7224r3a.parquet , and checks each one against NORC’s file, cell by cell, so none of the variables it covers is lost or changed in conversion.
+Each variable with missing-value codes has a value column and a companion __code column ( age__code ). Values are in the value column; where a value is missing, the value column is empty and NORC’s code is in the companion column, so a missing-value code is never read as a value.
+Make an extract
+From Python, name the release, the data file, the variables, and what each kind of missing value should become:
+from pdt.extract import extract
+ex = extract(".", "7224r3a", ['id', 'year', 'age', 'sex', 'wtssps', 'vstrat', 'vpsu'], missing={"dk": "DK", "no_answer": "No answer"})
+ex.frame # a pandas DataFrame
+ex.report # what the extract relied on
+Missing values of the kinds you name are replaced with the value you give; other missing values are left empty. The extract doesn’t recode answers or harmonize variables.
+Years, ballots and releases
+A release and a year are different things. A release is a version of NORC’s data, issued as NORC updates or corrects it; the years are inside each release, in the year column. The latest release holds every year, 1972–2024, so you don’t combine releases: use the latest, 7224r3a. The earlier ones are here so you can see what NORC changed ( Changes between releases ).
+To keep some years, name them with --waves ; the extract includes the year column:
+python scripts/extract.py --release 7224r3a \
+--vars age,wtssps --waves 2006-2024 --out extract.csv
+Before using a variable, check its “Years and ballots” table. In a year when it was asked on some ballots only, respondents on the others weren’t asked the question. Their missing values aren’t item nonresponse: NORC codes them .i (inapplicable), the code it also uses for other questions skipped by design, so use the ballot column to tell them apart. Whether to compare years with different ballots is yours to judge.
+Questions and codes can change over the years. pdt-gss documents each variable as NORC’s documentation describes it now; it doesn’t say whether a question meant the same thing in every year.
+Switching from your own code
+If you already have code that reads GSS files, you can switch one analysis at a time and check that your results don’t change. Two different things are checked: that the converted data keep NORC’s values ( make data checks this for every file; see Get the data ), and that your results are the same when your code reads an extract instead of NORC’s file (steps 2 and 3). pdt-gss replaces the step that reads the files and the lists of missing-value codes. Everything after that stays yours: recodes, harmonizing variables across years, choosing weights, and choosing cases.
+Replace only the reading. Where your code reads a file (column positions, a dictionary file, or a SAS, Stata or SPSS reader), make an extract of the same variables instead, and leave the rest of your code as it is.
+Check that your results don’t change. Make the extract with --original ( original=True from Python): it puts NORC’s missing-value codes back into the variable columns, so every value is as NORC’s file has it and your own missing-value handling still works. Run your code on it and compare its results with the old ones. They should match; if they don’t, check the differences in names, types and spaces below.
+Then adopt the extract’s defaults. Make the extract without --original . It separates missing-value codes from answers (missing values are empty or the text you give), and trims leading and trailing spaces from text answers. Remove the steps in your own code that did the same, and compare the results again. Where a result changes, your code and the documentation may disagree about whether a code is an answer; the variable’s page shows the code, NORC’s label, and how pdt-gss classified it, with the source of that classification.
+Two things to check when you switch:
+Names. An extract uses NORC’s names. Where your code gave columns its own names, which is common with fixed-width files, map them once: each release’s page lists its variables with their labels.
+Types. From Python, or as a Parquet file ( --out extract.parquet ), an extract keeps each column’s type in the converted file, so an ID stored as text stays text where your reader may have turned it into a number. A variable’s page says how its type was decided (under “Where each fact came from”). A CSV file doesn’t record types, so tell your reader which columns are text. The extract removes the spaces a fixed-width file pads text with, and the report says where ( --original keeps them).
+Reading a variable page
+Most of what pdt-gss knows about a variable is on its page:
+Section What it shows
+Summary (the top of the page) the label, release, the years and ballots it was asked in, kind of value, links to other releases, and where the variable is in NORC’s documentation
+Description what the variable is, as NORC describes it
+Question the question text, word for word, where NORC published it
+Codes each code, its label, whether it is an answer or a kind of missing value, and how that was decided; what an extract gives for it; the number of cases, where the codebook gives it
+Valid range the range of valid values, for numeric variables
+Years and ballots the nonmissing values in each year, and the ballots it was asked on
+Notes NORC’s notes on the variable
+Get the data a command to copy, which extracts the variable with the columns that identify a row, and the file’s weight and design variables where it has them
+Corrections errors in NORC’s documentation that pdt-gss corrects, with the evidence
+Groups the sets of related variables it belongs to, such as questions with a shared stem
+Across releases (the variable’s history) a summary of the variable’s history, what to check before combining, and each release compared with the one before, with how the connection was made
+Where each fact came from (sources) the source of each fact: NORC’s documentation, the data, a rule, or a judgment
+Missing values
+Each missing-value code has a kind, so you can treat “don’t know” differently from “no answer” instead of turning every missing code into the same blank. Every kind pdt-gss's records use:
+Kind Meaning NORC’s codes
+dk The respondent didn’t know .d don't know (23 variables)
+no_answer No value was recorded, for an unknown reason .n no answer (26 variables)
+inap Inapplicable: the question didn’t apply, or was skipped by design .i iap (28 variables)
+skipped The respondent skipped it .s skipped on web (6 variables)
+not_asked Not asked of this respondent, including a round or interview the respondent missed .y not available in this year (23 variables)
+not_available Asked, but not released in this file .x not available in this release (1 variable)
+Use these names as the keys of missing= .
+A few codes are unresolved : the sources don’t say what they mean, and pdt-gss doesn’t guess. They aren’t necessarily missing for the same reason. An extract leaves them empty unless you ask for them.
+Following a variable across releases
+pdt-gss records connections between corresponding variables in successive releases, and each connection says what changed in the documentation. A connection is evidence for comparing them, not a finding that they measure the same thing. When NORC says the two are the same, or their documentation is identical, the connection says so. Where the documentation differs, a variable that kept its name is still connected, and the connection lists the differences the comparison of the documentation finds, quoting both versions:
+Change Meaning
+Same no differences found in the documented attributes compared
+Data revised the values in the data were revised between releases
+Built from one variable is built from the other
+Split or merged one variable became several, or several became one
+A connection with a change is a signal to check before combining releases, not a judgment that the variables can’t be compared.
+Reference: using the documentation from code and AI assistants
+Everything on this site is generated from files in the repository, which you can use directly:
+What Where For
+This site docs/ reading
+The documentation as data dataset.yaml , sources.yaml , metadata/ (one JSON record per line) code
+Views for AI assistants agent/ : SKILL.md , index.md , and small files by release and topic AI assistants, which read SKILL.md first
+From Python, the toolkit reads the records with corrections applied, and searches them:
+from pdt.check import Repo
+from pdt.search import Index, search
+index = Index.from_repo(Repo.load("."))
+result = search(index, {"name": "age"})
+Every search result says whether it is complete (every matching variable, found from NORC’s documentation and the data), complete by rule (the same, but using rules too), or approximate (a text search, or anything else that might miss something). An answer from an AI assistant using the agent/ files should say the same. The difference matters when you use the documentation to answer a question: a complete search finds every matching variable among those pdt-gss documents, by the search’s criteria, and an approximate one may miss some. The agent/ files give an assistant the facts and these rules; they don’t guarantee that it reads them correctly. The full vocabularies are in the toolkit’s standard .
+Using NORC’s data: https://gss.norc.org/terms-and-conditions.html
+Generated by the PublicDataToolkit library <version> from this repository's
+metadata, not by the publisher. Corrections to the publisher's documentation are marked
+confirmed when the evidence cited on the variable's page supports them, and
+proposed when they are the repository's reading.
+About this site .

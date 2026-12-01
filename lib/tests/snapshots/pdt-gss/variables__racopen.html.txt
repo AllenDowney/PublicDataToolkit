@@ -1,0 +1,137 @@
+racopen
+General Social Survey › 7224r3a About · Using pdt-gss
+racopen
+Vote on open housing law
+This page documents racopen in GSS 1972-2024 Cross-Sectional Cumulative Data, Release 3a (release 7224r3a): the question, the response codes, the years and ballots it was asked in, and how to load it. It also traces how it changed across releases and shows where each fact came from.
+Release
+7224r3a
+Years
+26 of the 35 years, 1973–2024; on some ballots from 1988
+Kind of answer
+Categorical; stored as whole numbers
+Other releases
+In 2 releases, 7224r3–7224r3a; see Across releases below.
+NORC’s documentation
+gssdataexplorer.norc.org, racopen
+Question
+Suppose there is a community-wide vote on the general housing issue. There are two possible laws to vote on: One law says that a homeowner can decide whom to sell his house to, even if that homeowner prefers not to sell to someone because of their race or color. The second law says that a homeowner cannot refuse to sell to someone because of their race or color. Which law would you vote for?
+confirmed
+Codes
+Code Label Status In an extract
+1 first law not missing 1
+2 second law not missing 2
+3 neither not missing 3
+.d don't know missing: don’t know empty, or your value with missing={"dk": …}
+.i iap missing: inapplicable empty, or your value with missing={"inap": …}
+.n no answer missing: no answer empty, or your value with missing={"no_answer": …}
+.y not available in this year missing: not asked empty, or your value with missing={"not_asked": …}
+Which codes are missing values, and of what kind: A rule reading GSS 1972-2024 cumulative file, Stata, Release 3a . Stata extended missing values that occur in this variable; types from their gssrdoc labels.
+Rule: gss_extended_missing_types , version 0.3
+The converted file keeps each missing-value code in the companion column racopen__code ; an extract leaves it out unless you ask for it with codes=True .
+Years and ballots
+year nonmissing values ballot A ballot B ballot C
+1973 1,296
+1974 not in this year
+1975 1,304
+1976 1,346
+1977 not in this year
+1978 1,499
+1980 1,441
+1982 not in this year
+1983 1,557
+1984 1,442
+1985 not in this year
+1986 1,448
+1987 1,774
+1988 ✓ ✓
+1989 ✓ ✓
+1990 ✓ ✓ ✓
+1991 ✓ ✓
+1993 ✓ ✓
+1994 ✓ ✓
+1996 ✓ ✓
+1998 not in this year
+2000 not in this year
+2002 not in this year
+2004 ✓ ✓
+2006 ✓ ✓
+2008 ✓ ✓
+2010 ✓ ✓
+2012 ✓ ✓
+2014 ✓ ✓
+2016 ✓ ✓
+2018 ✓ ✓
+2021 not in this year
+2022 ✓ ✓
+2024 462
+Numbers are nonmissing values; ✓ means asked on that ballot, where the documentation gives no count.
+Get the data
+from pdt.extract import extract
+ex = extract(".", "7224r3a", ['id', 'year', 'racopen', 'wtssps', 'vstrat', 'vpsu'], missing={"dk": "DK", "no_answer": "No answer"})
+ex.frame
+wtssps is the file’s weight, and vstrat and vpsu are its variance strata and clusters. See Using pdt-gss to set up, get the data, and load it from Python.
+Corrections
+/questions/0/text : The text of the two laws is missing, so the codes 'first law' and 'second law' can't be interpreted.
+Original
+Suppose there is a community-wide vote on the general housing issue. There are two possible laws to vote on (READ CATEGORIES A & B). Which law would you vote for?
+Corrected
+Suppose there is a community-wide vote on the general housing issue. There are two possible laws to vote on: One law says that a homeowner can decide whom to sell his house to, even if that homeowner prefers not to sell to someone because of their race or color. The second law says that a homeowner cannot refuse to sell to someone because of their race or color. Which law would you vote for?
+Status
+Confirmed
+Evidence
+GSS Data Explorer, racopen — https://gssdataexplorer.norc.org/variables/387/vshow
+Reported upstream
+reported to NORC — https://github.com/kjhealy/gssrdoc/issues/1
+Date
+2026-11-19
+In 7224r3:
+/questions/0/text : The text of the two laws is missing, so the codes 'first law' and 'second law' can't be interpreted.
+Original
+Suppose there is a community-wide vote on the general housing issue. There are two possible laws to vote on (READ CATEGORIES A & B). Which law would you vote for?
+Corrected
+Suppose there is a community-wide vote on the general housing issue. There are two possible laws to vote on: One law says that a homeowner can decide whom to sell his house to, even if that homeowner prefers not to sell to someone because of their race or color. The second law says that a homeowner cannot refuse to sell to someone because of their race or color. Which law would you vote for?
+Status
+Confirmed
+Evidence
+GSS Data Explorer, racopen — https://gssdataexplorer.norc.org/variables/387/vshow
+Reported upstream
+reported to NORC — https://github.com/kjhealy/gssrdoc/issues/1
+Date
+2026-11-19
+Groups
+Subject: Race (4 variables)
+Group: A starter set of commonly used variables (13 variables)
+Across releases
+racopen is in 2 releases, from 7224r3 to 7224r3a, always under this name. pdt-gss connects each release to the next and lists what changed in NORC’s documentation and data.
+Check before moving to a new release:
+Changes in NORC’s documentation and data:
+A note on the connection for 7224r3 → 7224r3a: read it below before combining.
+Data revised in 7224r3a.
+Release Name Nonmissing values What changed from the release before How the connection was made
+7224r3 racopen confirmed all 1973, 1975-1976, 1978-1980, 1983-1984, 1986-1987, 2024; ballot B 1988-1996; ballot C 1988-1996, 2004-2018, 2022; ballot A 1990, 2004-2018, 2022 (not 8 waves) (first release)
+7224r3a racopen confirmed all 1973, 1975-1976, 1978-1980, 1983-1984, 1986-1987, 2024; ballot B 1988-1996; ballot C 1988-1996, 2004-2018, 2022; ballot A 1990, 2004-2018, 2022 (not 8 waves) data revised (NORC says so) NORC says so
+The changes, release by release
+7224r3 → 7224r3a: data revised (NORC says so)
+How the connection was made: NORC says so.
+Note: Years affected: 2024. NORC's fix: Included. The relations are pdt-gss's reading of NORC's entry.
+Where each fact came from
+Fact Source
+Everything not listed below Another package: gssrdoc's gss_doc table (GSS Data Explorer documentation), version 0.9 . gssrdoc 0.9 documents release 7224r3, not 7224r3a: question text, value labels, availability and subjects describe 7224r3. The variable label and the missing codes that occur come from this release's Stata file. NORC's release notes list what changed (metadata/links.jsonl).
+Which codes are missing values A rule reading GSS 1972-2024 cumulative file, Stata, Release 3a . Stata extended missing values that occur in this variable; types from their gssrdoc labels.
+Rule: gss_extended_missing_types , version 0.3
+Label The data: GSS 1972-2024 cumulative file, Stata, Release 3a .
+Codes and labels Another package: gssrdoc's gss_doc table (GSS Data Explorer documentation), version 0.9 . Valid codes and labels from gssrdoc; missing codes are the Stata extended missing values that occur in this variable in the data file.
+Stored as (whole numbers) A rule reading GSS 1972-2024 cumulative file, Stata, Release 3a . string for Stata strings; else integer if every value in the data is whole, else float.
+Rule: storage_type_from_values , version 0.1
+Question text A rule reading gssrdoc's gss_doc table (GSS Data Explorer documentation), version 0.9 . gssrdoc's question text with doubled apostrophes undoubled; stem and item split by rule.
+Rule: gssrdoc_text , version 0.1
+Kind of value (categorical) A judgment, 2026-11-19.
+More from NORC’s documentation
+Modules
+Core
+Using NORC’s data: https://gss.norc.org/terms-and-conditions.html
+Generated by the PublicDataToolkit library <version> from this repository's
+metadata, not by the publisher. Corrections to the publisher's documentation are marked
+confirmed when the evidence cited on the variable's page supports them, and
+proposed when they are the repository's reading.
+About this site .

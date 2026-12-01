@@ -1,0 +1,147 @@
+sources:
+  - id: gssrdoc
+    title: gssrdoc's gss_doc table (GSS Data Explorer documentation), version 0.9
+    kind: upstream_package
+    format: rda
+    url: https://raw.githubusercontent.com/kjhealy/gssrdoc/112286deecd7e11b605afda8734ac1c08304726c/data/gss_doc.rda
+    path: data/raw/gssrdoc-0.9/gss_doc.rda
+    releases: [7224r3, 7224r3a]
+    version: "0.9 (commit 112286deecd7e11b605afda8734ac1c08304726c, 2026-03-12)"
+    redistribution: ship
+    acquisition: manual
+    manual_steps: >
+      Run `make gssrdoc` (needs curl and an Rscript with jsonlite, e.g. the
+      pdt-xlang conda env: make gssrdoc RSCRIPT=.../envs/pdt-xlang/bin/Rscript).
+      It downloads the file at the pinned commit, checks its SHA-256, and
+      converts it with build/convert_gssrdoc.R to data/interim/gssrdoc-0.9.json.
+    fetched_on: "2026-11-19"
+    sha256: 2e55bf5640ca8f291332c4d6a0485f4cecdbe9d64164baa6e2da7e87bb4661fe
+    bytes: 825552
+    note: >
+      gssrdoc scrapes GSS Data Explorer. Commit 112286d ("1972-2024 R3") is the
+      last change to data/gss_doc.rda: its 6,942 names are exactly those of the
+      R3 Stata file, so it documents Release 3. No gssrdoc version documents
+      Release 3a yet; 7224r3a records use this one and say so in provenance.
+      Pinned on Allen Downey's decision of 2026-11-19 (PublicDataToolkit plan
+      §10 item 3). Replaced gssrdoc 0.8.2 (commit 26faf3f, Release 2
+      documentation), used until then via CultureWar's gssrdoc_full.json.
+  - id: gss-stata-7224r3a
+    title: GSS 1972-2024 cumulative file, Stata, Release 3a
+    url: "https://gss.norc.org/content/dam/gss/get-the-data/documents/stata/GSS_stata.zip"
+    kind: data
+    format: stata
+    path: data/raw/gss7224_r3a.dta.gz
+    releases: [7224r3a]
+    redistribution: build-only
+    acquisition: manual
+    manual_steps: >
+      Download the 1972-2024 cross-sectional cumulative Stata file from
+      https://gss.norc.org/get-the-data/stata, unzip it, and gzip
+      gss7224_r3a.dta to data/raw/gss7224_r3a.dta.gz.
+    fetched_on: "2026-09-07"
+    sha256: 99c44a51d828f4c6b36028739b04f7dda9585206c2a9eba708e4ea64ff158458
+    bytes: 45268562
+  - id: gss-codebook-2024r3a
+    title: GSS 2024 Cross-Section Codebook, Release 3a
+    url: "https://gss.norc.org/content/dam/gss/get-documentation/pdf/codebook/GSS%202024%20Codebook%20R3a.pdf"
+    kind: codebook
+    format: pdf
+    path: data/raw/GSS 2024 Codebook R3a.pdf
+    releases: [7224r3a]
+    redistribution: ship
+    acquisition: manual
+    manual_steps: Download from the documentation page at https://gss.norc.org/.
+    fetched_on: "2026-09-07"
+    sha256: cc4e7e15de7cc95db9e4ddbdad2902683caec61321eef8c96df369feda596df2
+    bytes: 3356354
+    note: Source of the license in NOTICE.md. Not yet parsed.
+  - id: gss-stata-7224r3
+    title: GSS 1972-2024 cumulative file, Stata, Release 3
+    kind: data
+    format: stata
+    path: data/raw/gss7224_r3.dta.gz
+    releases: [7224r3]
+    redistribution: build-only
+    acquisition: manual
+    manual_steps: >
+      NORC's download page offers only the current release. This copy was
+      downloaded while Release 3 was current (CultureWar data/raw/GSS_stata_r3.zip),
+      unzipped and gzipped. build/build_links.py reads only its variable names.
+    fetched_on: "2026-03-06"
+    sha256: 8a4984a368c74947562f51ee5e87c9ea42baed78359f242f67f0ba62274ad945
+    bytes: 45046066
+  - id: gss-stata-7224r2
+    title: GSS 1972-2024 cumulative file, Stata, Release 2
+    kind: data
+    format: stata
+    path: data/raw/gss7224_r2.dta.gz
+    releases: [7224r2]
+    redistribution: build-only
+    acquisition: manual
+    manual_steps: >
+      NORC's download page offers only the current release. This copy was
+      downloaded while Release 2 was current (CultureWar data/raw/gss7224_r2.dta.gz).
+      build/build_links.py reads only its variable names.
+    fetched_on: "2026-03-21"
+    sha256: eebd26a35fa425ef4a0706429d5591ce2082418bb717ef68b0e33aeb40baea63
+    bytes: 44475859
+    note: fetched_on is the file's date on disk; the download date isn't recorded.
+  - id: gss-release-notes-7224r3a
+    title: Release Notes for GSS 1972-2024 Release 3a (July 2026), with the notes for Releases 3, 2 and 1
+    url: "https://gss.norc.org/content/dam/gss/get-documentation/pdf/other/Release%20Notes%207224%20R3a.pdf"
+    kind: release_notes
+    format: pdf
+    path: data/raw/Release Notes 7224 R3a.pdf
+    releases: [7224r3a]
+    redistribution: ship
+    acquisition: manual
+    manual_steps: Download from the documentation page at https://gss.norc.org/.
+    fetched_on: "2026-09-07"
+    sha256: 67a5cde4086cd191c12a0b0cc1d3018119cac29ba4cd1f77a647b138d59755fa
+    bytes: 206127
+    note: Transcribed by hand into build/release_notes_7224.yaml, the input to build/build_links.py.
+  - id: gss-release-variables-7224r3a
+    title: Quick Guide to Variables in the 2024 GSS Cross-section (Release 3a)
+    kind: other
+    format: pdf
+    path: data/raw/GSS 2024 Release Variables R3a.pdf
+    releases: [7224r3a]
+    redistribution: ship
+    acquisition: manual
+    manual_steps: Download from the documentation page at https://gss.norc.org/.
+    fetched_on: "2026-09-07"
+    sha256: 3019c7259b51e04b67a3930a1ad974be2e112b52f177437f9968575dc8cb6b24
+    bytes: 170090
+    note: >
+      Marks each 2024 variable as released, coming later or dropped, with
+      bold, red and strike-through styling. Only its differences from the R3
+      guide are recorded (build/release_notes_7224.yaml); not parsed per variable.
+  - id: gss-release-variables-7224r3
+    title: Quick Guide to Variables in the 2024 GSS Cross-section (Release 3)
+    kind: other
+    format: pdf
+    path: data/raw/GSS 2024 Release Variables R3.pdf
+    releases: [7224r3]
+    redistribution: ship
+    acquisition: manual
+    manual_steps: Downloaded from https://gss.norc.org/ while Release 3 was current.
+    fetched_on: "2026-03-11"
+    sha256: 889074f2aa52b0a490264c38c5c9fc638b97569ef117829bb1065269bf359229
+    bytes: 168239
+  - id: gss-whats-new-7224r3a
+    title: What's New in 2024 - The Latest on GSS Methodology, Release 3a
+    url: "https://gss.norc.org/content/dam/gss/get-documentation/pdf/other/GSS%202024%20-%20Whats%20New%20R3a.pdf"
+    kind: release_notes
+    format: pdf
+    path: data/raw/GSS 2024 - Whats New R3a.pdf
+    releases: [7224r3a]
+    redistribution: ship
+    acquisition: manual
+    manual_steps: Download from the documentation page at https://gss.norc.org/.
+    fetched_on: "2026-09-07"
+    sha256: adf8e3d4212a076e1b74cf38a747c55f9511e32c0fbdacd609c4e57147a5bb83
+    bytes: 383171
+    note: >
+      FAQs for R3a, R3, R2 and R1. Its variable-level content (renames,
+      historical preservation, coarsening) is the same as the release notes',
+      which are the source for links.

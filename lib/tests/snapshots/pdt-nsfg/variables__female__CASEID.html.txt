@@ -1,0 +1,65 @@
+CASEID
+National Survey of Family Growth › 2024-2025 / female About · Using pdt-nsfg
+CASEID
+Respondent ID number
+This page documents CASEID in the 2024-2025 female respondents file: who is included, its values, and how to load it. It also traces how it changed across releases and shows where each fact came from.
+Release
+2024-2025 / female
+Name in the file
+CaseID , as NCHS spells it; pdt-nsfg writes every name in uppercase, so the records and extracts call it CASEID
+Nonmissing values
+5,782
+Kind of value
+An identifier; a direct answer or observation, not a recode; stored as whole numbers
+Other releases
+In 11 releases, 1982–2024-2025; see Across releases below.
+NCHS’s documentation
+2024-2025 NSFG Female Respondent public-use codebook (PDF) , under CASEID
+Who is included
+As NCHS states it:
+Applicable for all respondents
+Get the data
+from pdt.extract import extract
+ex = extract(".", "2024-2025", ['CASEID', 'WGT2024_2025', 'VEST', 'VECL'], table="female")
+ex.frame
+WGT2024_2025 is the file’s weight, and VEST and VECL are its variance strata and clusters. See Using pdt-nsfg to set up, get the data, and load it from Python.
+Across releases
+CASEID is in 11 releases, from 1982 to 2024-2025, always under this name. pdt-nsfg connects each release to the next release that has it and lists what changed in NCHS’s documentation. These connections document continuity and changes across releases; they don’t establish that the variables are comparable, or decide how you should combine the data (see Combine releases ).
+Check before combining:
+What the documentation doesn’t let you compare:
+Who is included isn’t in NCHS’s documentation for 1982–2015-2017, so changes in it there can’t be seen.
+Release Name Nonmissing values What changed from the release before How the connection was made
+1982 CASEID 7,969 (first release)
+1988 CASEID 8,450 label a rule (nsfg_identical_documentation)
+1995 CASEID 10,847 label a rule (nsfg_identical_documentation)
+2002 CASEID 7,643 label a rule (nsfg_identical_documentation)
+2006-2010 – 2015-2017 CASEID 5,554 to 12,279 nothing in the documentation a rule (nsfg_identical_documentation)
+2017-2019 CASEID 6,141 nothing in the documentation; who is included first documented a rule (nsfg_identical_documentation)
+2022-2023 – 2024-2025 CASEID (file: CaseID ) 5,586 to 5,782 nothing in the documentation a rule (nsfg_identical_documentation)
+“Nothing in the documentation” means the labels, codes, and (where given) who is included and the question are the same apart from case, spacing and markers like item numbers; it doesn’t mean the two releases measure the same thing.
+The changes, release by release
+1982 → 1988: label
+Label: “ID number” in 1982; “Case ID number” in 1988.
+How the connection was made: a rule (nsfg_identical_documentation 0.7) . Same name (ignoring case), and the same universe, question text and value labels where both cycles' NCHS documentation (nsfg-1982-female-sas and nsfg-1988-female-sas) gives them. NCHS doesn't assert this. The variable's label changed: 'ID number' in 1982, 'Case ID number' in 1988. Allowed by the rule: universe isn't in 1982 or 1988's documentation, so it isn't compared; question text isn't in 1982 or 1988's documentation, so it isn't compared.
+1988 → 1995: label
+Label: “Case ID number” in 1988; “Case identification number” in 1995.
+How the connection was made: a rule (nsfg_identical_documentation 0.7) . Same name (ignoring case), and the same universe, question text and value labels where both cycles' NCHS documentation (nsfg-1988-female-sas and nsfg-1995-female-sas) gives them. NCHS doesn't assert this. The variable's label changed: 'Case ID number' in 1988, 'Case identification number' in 1995. Allowed by the rule: universe isn't in 1988 or 1995's documentation, so it isn't compared; question text isn't in 1988 or 1995's documentation, so it isn't compared.
+1995 → 2002: label
+Label: “Case identification number” in 1995; “RESPONDENT ID NUMBER” in 2002.
+How the connection was made: a rule (nsfg_identical_documentation 0.7) . Same name (ignoring case), and the same universe, question text and value labels where both cycles' NCHS documentation (nsfg-1995-female-sas and nsfg-2002-female-sas-input) gives them. NCHS doesn't assert this. The variable's label changed: 'Case identification number' in 1995, 'RESPONDENT ID NUMBER' in 2002. Allowed by the rule: universe isn't in 1995 or 2002's documentation, so it isn't compared; question text isn't in 1995 or 2002's documentation, so it isn't compared.
+Where each fact came from
+Fact Source
+Everything not listed below NCHS’s 2024-2025 NSFG Female Respondent public-use codebook (PDF) .
+Codes and labels from the codebook's distribution table; which are missing by rule (see each code).
+Nonmissing count: n is the codebook's count of valid answers.
+Stored as (whole numbers) A rule reading 2024-2025 NSFG Female Respondent public-use data, SAS . integer if every value in the data is whole, else float.
+Rule: storage_type_from_values , version 0.1
+Kind of value (an identifier) A judgment, 2026-12-01.
+How it was produced (a direct answer or observation, not a recode) A rule reading 2024-2025 NSFG Female Respondent public-use codebook (PDF) . From the codebook's VARIABLE TYPE 'raw'.
+Rule: nsfg_variable_type , version 0.1
+Source: National Center for Health Statistics, National Survey of Family Growth, public-use data files. Use is subject to the NCHS Data User Agreement (https://www.cdc.gov/nchs/policy/data-user-agreement.html): the data may be used only for statistical reporting and analysis, and users must not attempt to identify any person or link the data to identifiable data.
+Generated by the PublicDataToolkit library <version> from this repository's
+metadata, not by the publisher. Corrections to the publisher's documentation are marked
+confirmed when the evidence cited on the variable's page supports them, and
+proposed when they are the repository's reading.
+About this site .

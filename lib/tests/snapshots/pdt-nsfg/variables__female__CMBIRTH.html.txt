@@ -1,0 +1,92 @@
+CMBIRTH
+National Survey of Family Growth › 2013-2015 / female About · Using pdt-nsfg
+CMBIRTH
+Century month for R's birth
+This page documents CMBIRTH in the 2013-2015 female respondents file: its values, and how to load it. It also traces how it changed across releases and shows where each fact came from.
+Release
+2013-2015 / female
+Nonmissing values
+5,699
+Kind of value
+A number; stored as whole numbers
+Columns
+15–18 in 2013-2015’s fixed-width data file
+Other releases
+In 5 releases, 1982, 2002–2013-2015; see Across releases below.
+NCHS’s documentation
+NSFG 2013-2015 female respondent file, SAS setup program (2013_2015_FemRespSetup.sas) , under CMBIRTH
+Codes
+Code Label Status In an extract
+9997 Not ascertained missing: no answer empty, or your value with missing={"no_answer": …}
+9998 Refused missing: refused empty, or your value with missing={"refused": …}
+9999 Don't know missing: don’t know empty, or your value with missing={"dk": …}
+Which codes are missing values, and of what kind: A rule reading NSFG 2013-2015 female respondent file, SAS setup program (2013_2015_FemRespSetup.sas) . The setup program doesn't mark missing codes; kind and type from the label.
+Rule: nsfg_missing_from_setup_labels , version 0.2
+The converted file keeps each missing-value code in the companion column CMBIRTH__code ; an extract leaves it out unless you ask for it with codes=True .
+Valid range
+826–1206
+Range note
+The setup program labels only the special codes; min and max of the other values in the data.
+The range is observed: the smallest and largest values in NCHS’s data file, not documented bounds.
+Get the data
+from pdt.extract import extract
+ex = extract(".", "2013-2015", ['CASEID', 'CMBIRTH', 'WGT2013_2015', 'SEST', 'SECU'], table="female")
+ex.frame
+WGT2013_2015 is the file’s weight, and SEST and SECU are its variance strata and clusters. See Using pdt-nsfg to set up, get the data, and load it from Python.
+Across releases
+CMBIRTH is in 5 releases, from 1982 to 2013-2015, always under this name. It isn’t in 1988, 1995. pdt-nsfg connects each release to the next release that has it and lists what changed in NCHS’s documentation. These connections document continuity and changes across releases; they don’t establish that the variables are comparable, or decide how you should combine the data (see Combine releases ).
+Check before combining:
+Changes in NCHS’s documentation:
+Codes added in 2002, 2006-2010, 2013-2015.
+Codes dropped in 2002, 2011-2013.
+Release Name Nonmissing values What changed from the release before How the connection was made
+1982 CMBIRTH 7,969 (first release)
+2002 CMBIRTH 7,643 codes added (.); codes dropped (9797, 9898, 9999); label a rule (nsfg_identical_documentation)
+2006-2010 CMBIRTH 12,279 codes added (9997, 9998, 9999); label a rule (nsfg_identical_documentation)
+2011-2013 CMBIRTH 5,601 codes dropped (9997, 9998, 9999, .) a rule (nsfg_identical_documentation)
+2013-2015 CMBIRTH 5,699 codes added (9997, 9998, 9999) a rule (nsfg_identical_documentation)
+The changes, release by release
+1982 → 2002: codes added (.); codes dropped (9797, 9898, 9999); label
+Code 1982 2002
+9797 Date refused (missing: refused) —
+9898 Date unknown (missing: don’t know) —
+9999 Date not ascertained (missing: no answer) —
+. — INAPPLICABLE (missing: inapplicable)
+Label: “Century month of birth” in 1982; “CENTURY MONTH OF R S BIRTH” in 2002.
+How the connection was made: a rule (nsfg_identical_documentation 0.7) . Same name (ignoring case), and the same universe, question text and value labels where both cycles' NCHS documentation (nsfg-1982-female-sas and nsfg-2002-female-sas-input) gives them. NCHS doesn't assert this. Not in 1988, 1995; linked across them. Codes changed: 9797 only in 1982; 9898 only in 1982; 9999 only in 1982. The variable's label changed: 'Century month of birth' in 1982, 'CENTURY MONTH OF R S BIRTH' in 2002. Allowed by the rule: universe isn't in 1982 or 2002's documentation, so it isn't compared; question text isn't in 1982 or 2002's documentation, so it isn't compared.
+2002 → 2006-2010: codes added (9997, 9998, 9999); label
+Code 2002 2006-2010
+9997 — Not Ascertained (missing: no answer)
+9998 — Refused (missing: refused)
+9999 — Don't know (missing: don’t know)
+Label: “CENTURY MONTH OF R S BIRTH” in 2002; “Century month for R's birth” in 2006-2010.
+How the connection was made: a rule (nsfg_identical_documentation 0.7) . Same name (ignoring case), and the same universe, question text and value labels where both cycles' NCHS documentation (nsfg-2002-female-sas-input and nsfg-2006-2010-female-sas) gives them. NCHS doesn't assert this. Codes changed: 9997 only in 2006-2010; 9998 only in 2006-2010; 9999 only in 2006-2010. The variable's label changed: 'CENTURY MONTH OF R S BIRTH' in 2002, "Century month for R's birth" in 2006-2010. Allowed by the rule: universe isn't in 2002 or 2006-2010's documentation, so it isn't compared; question text isn't in 2002 or 2006-2010's documentation, so it isn't compared.
+2006-2010 → 2011-2013: codes dropped (9997, 9998, 9999, .)
+Code 2006-2010 2011-2013
+9997 Not Ascertained (missing: no answer) —
+9998 Refused (missing: refused) —
+9999 Don't know (missing: don’t know) —
+. Inapplicable (missing: inapplicable) —
+How the connection was made: a rule (nsfg_identical_documentation 0.7) . Same name (ignoring case), and the same universe, question text and value labels where both cycles' NCHS documentation (nsfg-2006-2010-female-sas and nsfg-2011-2013-female-sas) gives them. NCHS doesn't assert this. Codes changed: 9997 only in 2006-2010; 9998 only in 2006-2010; 9999 only in 2006-2010. Allowed by the rule: universe isn't in 2006-2010 or 2011-2013's documentation, so it isn't compared; question text isn't in 2006-2010 or 2011-2013's documentation, so it isn't compared; label differs only in case, spacing or dashes.
+2011-2013 → 2013-2015: codes added (9997, 9998, 9999)
+Code 2011-2013 2013-2015
+9997 — Not ascertained (missing: no answer)
+9998 — Refused (missing: refused)
+9999 — Don't know (missing: don’t know)
+How the connection was made: a rule (nsfg_identical_documentation 0.7) . Same name (ignoring case), and the same universe, question text and value labels where both cycles' NCHS documentation (nsfg-2011-2013-female-sas and nsfg-2013-2015-female-sas) gives them. NCHS doesn't assert this. Codes changed: 9997 only in 2013-2015; 9998 only in 2013-2015; 9999 only in 2013-2015. Allowed by the rule: universe isn't in 2011-2013 or 2013-2015's documentation, so it isn't compared; question text isn't in 2011-2013 or 2013-2015's documentation, so it isn't compared; label differs only in case, spacing or dashes.
+Where each fact came from
+Fact Source
+Everything not listed below NCHS’s NSFG 2013-2015 female respondent file, SAS setup program (2013_2015_FemRespSetup.sas) .
+Codes and labels from the SAS setup program's PROC FORMAT value labels, for the format its FORMAT statement gives the variable; which are missing by rule (see each code).
+Label: The setup program's LABEL statement.
+Nonmissing count The data: NSFG 2013-2015 female respondent file, data, fixed-width text . n counts the values that aren't missing or unresolved codes (the setup program prints no counts).
+Stored as (whole numbers) A rule reading NSFG 2013-2015 female respondent file, data, fixed-width text . integer if every value in the data is whole, else float.
+Rule: storage_type_from_values , version 0.1
+Kind of value (a number) A judgment, 2026-11-20.
+Valid range The data: NSFG 2013-2015 female respondent file, data, fixed-width text . Min and max of the values that occur.
+Source: National Center for Health Statistics, National Survey of Family Growth, public-use data files. Use is subject to the NCHS Data User Agreement (https://www.cdc.gov/nchs/policy/data-user-agreement.html): the data may be used only for statistical reporting and analysis, and users must not attempt to identify any person or link the data to identifiable data.
+Generated by the PublicDataToolkit library <version> from this repository's
+metadata, not by the publisher. Corrections to the publisher's documentation are marked
+confirmed when the evidence cited on the variable's page supports them, and
+proposed when they are the repository's reading.
+About this site .

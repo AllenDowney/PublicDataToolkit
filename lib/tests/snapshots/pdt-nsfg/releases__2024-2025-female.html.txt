@@ -1,0 +1,81 @@
+2024-2025: Female respondents
+National Survey of Family Growth About · Using pdt-nsfg
+2024-2025: Female respondents
+NSFG 2024-2025 public-use files
+This page documents the 2024-2025 female respondents file: the variables pdt-nsfg includes, their NCHS sources, and how the converted file compares with the original. pdt-nsfg includes selected variables, mostly about marriage, divorce and childbearing, selected for one research project; NCHS’s file has many more.
+Release
+2024-2025, one of 3 files: female respondents (this page), male respondents , pregnancies reported by female respondents
+Rows
+5,782 rows, one for each value of CASEID
+Connects to
+Each row of the pregnancies reported by female respondents file belongs to the row here with the same CASEID .
+Weight and design
+Weight WGT2024_2025 ; variance strata VEST ; clusters VECL . The codebook labels: "Final weight for the 2024-2025 NSFG", "Randomized version of Variance Estimation Stratum" (the male and pregnancy codebooks: "of the Variance Estimation Stratum"), "Randomized version of Variance Estimation Cluster". The same names in all three tables, and the same names as 2022-2023's strata and clusters, so pooling the two releases needs the release in the design. The weights were calibrated to the ACS 2024 1-Year PUMS (User's Guide, p. 14). NCHS's variance estimation examples are at https://www.cdc.gov/nchs/data/nsfg/usingthensfg/2024-2025-NSFG-VarEst-all.pdf ; its methods reports for 2024-2025 are expected by summer 2027.
+Changes
+What changed from 2022-2023 . 2024-2025 is the latest release in pdt-nsfg.
+Corrections
+None to NCHS’s documentation of this file.
+NCHS’s notes on this release
+NCHS published these files on 2026-12-01. Its 2024-2025 FAQ (question 13): "Given the changes in survey design in 2022, NCHS advises that users should not combine data for 2022-2023 or 2024-2025 with prior NSFG data releases. ... However, data for 2022-2023, 2024-2025, and later releases can be combined to bolster analytic sample sizes and power. If your goal is to estimate population sizes for the combined survey period of 2022-2025, you must divide the sample weights by 2 to scale them down appropriately." The User's Guide (p. 14) gives the reason: from 2022-2023 the releases "were collected using a similar survey and sample design" (web, then face to face). The questionnaires changed little (NCHS's summary of changes since 2022-2023); some variables were newly suppressed for disclosure risk, among them two of this repository's 2022-2023 variables, NCHILDHH (female) and BABYSEX (pregnancy), which are restricted-use in 2024-2025.
+Variables
+41 variables, in the order of the records.
+Name Label Nonmissing values In releases
+CASEID Respondent ID number 5,782 1982 to 2024-2025 (11)
+WGT2024_2025 Final weight for the 2024-2025 NSFG 5,782 only this release
+VEST Randomized version of Variance Estimation Stratum 5,782 2022-2023 to 2024-2025 (2)
+VECL Randomized version of Variance Estimation Cluster 5,782 2022-2023 to 2024-2025 (2)
+AGE_R R's age at interview or survey (FC A-2b) 5,782 2017-2019 to 2024-2025 (3)
+RSCRAGE R's age as reported in screener 5,782 2017-2019 to 2024-2025 (3)
+HISPRACE2 Race and Hispanic origin - based on 1997 OMB guidelines 5,782 2017-2019 to 2024-2025 (3)
+HIEDUC Highest completed year of school or highest degree received (bottom-coded) 5,782 1995 to 2024-2025 (9)
+HIEDUC_I HIEDUC imputation flag 5,782 2017-2019 to 2024-2025 (3)
+MARSTAT AD-7b R's marital or cohabiting status 5,775 1995, 2017-2019–2024-2025 (4)
+LMARSTAT AD-7c R's legal marital status relative to opposite-sex spouses 3,738 2022-2023 to 2024-2025 (2)
+EVRMARRY Ever married to an opposite-sex spouse (computed in FC A-17) 5,782 2002 to 2024-2025 (8)
+FMARITAL Formal (legal) marital status relative to opposite-sex spouses 5,782 1982 to 2024-2025 (11)
+RMARITAL Informal marital status relative to opposite-sex spouses 5,782 1988 to 2024-2025 (10)
+FMARIT Formal marital status at time of survey relative to opposite-sex spouses (computed in FC A-37) 5,752 2017-2019 to 2024-2025 (3)
+RMARIT Informal marital or cohabiting status relative to opposite-sex partners (computed in FC A-17) 5,782 2022-2023 to 2024-2025 (2)
+SSMARCOH R currently in same-sex marriage or cohabitation (computed in FC A-17) 5,782 2022-2023 to 2024-2025 (2)
+CURRPRTS Number of Current Nonmarital, Noncoresidential Male Sexual Partners (computed in FC C-83) 5,782 2017-2019 to 2024-2025 (3)
+RELIGION Current religious affiliation 5,782 2017-2019 to 2024-2025 (3)
+ATTND14 IC-3 How often R attended religious services at age 14 1,470 2017-2019 to 2024-2025 (3)
+RELDLIFE IC-7 How important is religion in R's daily life 3,660 2017-2019 to 2024-2025 (3)
+ATTNDNOW IC-8 How often R attends religious services 5,722 2017-2019 to 2024-2025 (3)
+POT12 JC-6 Last 12 mos: how often smoked marijuana 5,710 2017-2019 to 2024-2025 (3)
+SAMLIFENUM Number of same-sex partners in lifetime (computed in FC J-19d) (top-coded) 958 2017-2019 to 2024-2025 (3)
+CMINTVW Century month for date of interview or time of survey (computed in FC A-1) 5,782 2002 to 2024-2025 (8)
+AGER R's age at interview or survey 5,782 2015-2017 to 2024-2025 (4)
+PARITY Number of live births 5,782 1982 to 2024-2025 (11)
+MARDAT01 Year of R's marriage to 1st husband 2,477 1995 to 2024-2025 (9)
+MAREND01 How the marriage to 1st husband ended 733 1995 to 2024-2025 (9)
+MARDIS01 Year R's marriage to 1st husband ended 725 2002 to 2024-2025 (8)
+FMARNO Number of times R has been married to a man 5,782 1982 to 2024-2025 (11)
+INTENT Intentions for additional births 5,782 1982 to 2024-2025 (11)
+ADDEXP Central number of additional births expected 5,782 1982 to 2024-2025 (11)
+AGEBABY1 R's age at first live birth 2,743 1982 to 2024-2025 (11)
+STRLOPER Type of sterilization operation in effect 5,782 1982–1988, 2002–2024-2025 (10)
+TUBS R is surgically sterile at interview due to tubal sterilization, either unreversed or reversal failure (computed in FC D-16) 5,782 2002 to 2024-2025 (8)
+HYST R is surgically sterile at interview due to hysterectomy (computed in FC D-2) 5,782 2002 to 2024-2025 (8)
+RWANT GA-1 R wants a(another) baby at some time 5,638 2002 to 2024-2025 (8)
+FTFMODE Interview mode for this case 5,782 2022-2023 to 2024-2025 (2)
+EVRMARRY_H Ever married (derived) 1982 to 2024-2025 (11)
+MAREND01_H How the first marriage ended (derived) 1982 to 2024-2025 (11)
+Nonmissing values are NCHS’s counts, from its documentation; the rest of the 5,782 rows have a missing-value code. “In releases” counts only the releases in pdt-nsfg, so “only this release” means only in pdt-nsfg: other releases of NCHS’s data may have the variable, or one like it.
+NCHS’s files
+Role File from NCHS Size SHA-256 Fetched
+Data 2024-2025 NSFG Female Respondent public-use data, SAS 89,333,760 bytes a59967f4…d8eb2ce 2026-12-01
+Codebook 2024-2025 NSFG Female Respondent public-use codebook (PDF) 2026-12-01
+Questionnaire 2024-2025 NSFG Female Questionnaire, CAPI-lite format (PDF) 2026-12-01
+Release notes Summary of NSFG Questionnaire Changes Since 2022-2023 (2024-2025 NSFG) (PDF) 2026-12-01
+Release notes 2024-2025 NSFG User's Guide (PDF) 2026-12-01
+Release notes 2024-2025 NSFG Frequently Asked Questions (PDF) 2026-12-01
+Release notes 2024-2025 NSFG Topic-Specific Notes (PDF) 2026-12-01
+2024-2025 NSFG Female Respondent public-use data, SAS : Downloaded by hand on 2026-12-01; its size matches the FTP file's (Last-Modified 2026-10-19).
+If your copy of the data file has the same size and SHA-256 ( sha256sum on Linux, shasum -a 256 on macOS; the full value is in sources.yaml ), it’s the file pdt-nsfg was built from. make download checks each file it fetches against this checksum and says so if NCHS’s file has changed.
+Source: National Center for Health Statistics, National Survey of Family Growth, public-use data files. Use is subject to the NCHS Data User Agreement (https://www.cdc.gov/nchs/policy/data-user-agreement.html): the data may be used only for statistical reporting and analysis, and users must not attempt to identify any person or link the data to identifiable data.
+Generated by the PublicDataToolkit library <version> from this repository's
+metadata, not by the publisher. Corrections to the publisher's documentation are marked
+confirmed when the evidence cited on the variable's page supports them, and
+proposed when they are the repository's reading.
+About this site .

@@ -1,0 +1,75 @@
+7224r3a
+General Social Survey About · Using pdt-gss
+7224r3a
+GSS 1972-2024 Cross-Sectional Cumulative Data, Release 3a
+This page documents release 7224r3a, GSS 1972-2024 Cross-Sectional Cumulative Data, Release 3a: the variables pdt-gss includes, their NORC sources, and how the converted file compares with the original.
+Release
+7224r3a, current; it replaces 7224r3
+Rows
+75,699, one for each respondent in each year
+Years
+35 years, 1972–2024, in the year column
+Ballots
+From 1988 on, the sample is split across ballots A, B and C (and D from 2002), and many items are asked on some ballots only. In the ballot column.
+Weight and design
+Weights wtssps , wtssnrps , wtssall , wtss , wtssnr ; variance strata vstrat ; clusters vpsu . Which weight suits an analysis is your choice. wtssps and wtssnrps cover 1972-2024 and 2004-2024; wtssall, wtss and wtssnr end in 2018. The 2024 follow-on items have their own weights (wtssps_next, wtssnrps_next). The variance strata (vstrat) and clusters (vpsu) start in 1975.
+Changes
+What changed from 7224r3 . 7224r3a is the latest release in pdt-gss.
+Corrections
+3 variables have corrections to NORC’s documentation that the cited evidence confirms (marked confirmed below). 1 variable has proposed corrections (marked proposed below): pdt-gss’s reading of NORC’s documentation, not confirmed by evidence. An extract lists them when it uses them.
+Variables
+37 variables, in the order of the records.
+Name Label Years In releases
+year GSS year for this respondent 1972–2024 (35 years)
+id Respondent ID number 1972–2024 (35 years)
+industry R's industry code (1970) 1972–1990 (17 years)
+age Age of respondent 1972–2024 (35 years)
+sex Respondents sex 1972–2024 (35 years)
+vote68 Did R vote in 1968 election 1972–1973 (2 years)
+vote72 Did R vote in 1972 election 1973–1977 (5 years)
+vote76 Did R vote in 1976 election 1977–1982 (4 years)
+vote80 Did R vote in 1980 election 1982–1987 (5 years)
+vote84 Did R vote in 1984 election 1985–1989 (5 years)
+vote88 Did R vote in 1988 election 1989–1993 (4 years)
+vote92 Did R vote in 1992 election 1993–1998 (4 years)
+natfare Welfare 1973–2024 (34 years)
+racopen confirmed Vote on open housing law 1973–2024 (26 years)
+racschol confirmed Should whites & blacks go to same school 1972–1985 (7 years)
+racfew proposed Children to school with opposite race 1972–1996 (16 years)
+rachaf confirmed Children to school half opposite race 1972–1996 (16 years)
+abdefect Strong chance of serious defect 1972–2024 (34 years)
+abany Abortion if woman wants for any reason 1977–2024 (29 years)
+abcon1 1st argument against abortion 1982
+abcon2 2nd argument against abortion 1982
+abcon3 3rd argument against abortion 1982
+agape1 Would suffer than let the one R love suffer 2004
+agape2 Not happy unless the one s happiness is before R 2004
+agape3 Willing to sacrifice wish to let the one achieve 2004
+agape4 Would endure all things for the one R love 2004
+ballot Ballot used for interview 1988–2024 (21 years)
+dwellpre Type of structure in which the respondent lives 2016–2022 (3 years)
+wtss Weight variable 2004–2018 (8 years)
+wtssnr Weight variable 2004–2018 (8 years)
+wtssall Weight variable 1972–2018 (32 years)
+vstrat Variance stratum 1975–2024 (32 years)
+vpsu Variance primary sampling unit 1975–2024 (32 years)
+strvbias Priority for criminal justice system 2021
+wtssps Person post-stratification weight 1972–2024 (35 years)
+wtssnrps Person post-stratification weight, nonrespondents adjusted 2004–2024 (11 years)
+vote_ts Did R vote in most recent election 1972–2024 (35 years) only this release
+“In releases” is empty for a variable in every release in pdt-gss.
+NORC’s files
+Role File from NORC Size SHA-256 Fetched
+Data GSS 1972-2024 cumulative file, Stata, Release 3a 45,268,562 bytes 99c44a51…f158458 2026-09-07
+Codebook GSS 2024 Cross-Section Codebook, Release 3a (PDF) 3,356,354 bytes cc4e7e15…a596df2 2026-09-07
+Release notes Release Notes for GSS 1972-2024 Release 3a (July 2026), with the notes for Releases 3, 2 and 1 (PDF) 206,127 bytes 67a5cde4…59755fa 2026-09-07
+Release notes What's New in 2024 - The Latest on GSS Methodology, Release 3a (PDF) 383,171 bytes adf8e3d4…7a5bb83 2026-09-07
+Documentation package (third party) gssrdoc's gss_doc table (GSS Data Explorer documentation), version 0.9 825,552 bytes 2e55bf56…b4661fe 2026-11-19
+GSS 1972-2024 cumulative file, Stata, Release 3a : downloaded by hand. Download the 1972-2024 cross-sectional cumulative Stata file from https://gss.norc.org/get-the-data/stata, unzip it, and gzip gss7224_r3a.dta to data/raw/gss7224_r3a.dta.gz. make download checks it against the checksum below.
+If your copy of the data file has the same size and SHA-256 ( sha256sum on Linux, shasum -a 256 on macOS; the full value is in sources.yaml ), it’s the file pdt-gss was built from. make download checks each file it fetches against this checksum and says so if NORC’s file has changed.
+Using NORC’s data: https://gss.norc.org/terms-and-conditions.html
+Generated by the PublicDataToolkit library <version> from this repository's
+metadata, not by the publisher. Corrections to the publisher's documentation are marked
+confirmed when the evidence cited on the variable's page supports them, and
+proposed when they are the repository's reading.
+About this site .

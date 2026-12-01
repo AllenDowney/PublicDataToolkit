@@ -1,0 +1,78 @@
+FMARITAL
+National Survey of Family Growth › 2024-2025 / male About · Using pdt-nsfg
+FMARITAL
+Formal (legal) marital status relative to opposite-sex spouses
+This page documents FMARITAL in the 2024-2025 male respondents file: who is included, its definition and codes, and how to load it. It also traces how it changed across releases and shows where each fact came from.
+Release
+2024-2025 / male
+Nonmissing values
+4,624
+Kind of value
+Categorical; a recode of another variable; stored as whole numbers
+Other releases
+In 8 releases, 2002–2024-2025; see Across releases below.
+NCHS’s documentation
+2024-2025 NSFG Male Respondent public-use codebook (PDF) , under FMARITAL
+Who is included
+As NCHS states it:
+Applicable for all respondents
+Codes
+Code Label Cases Status In an extract
+1 Married to a person of the opposite sex 1,289 not missing 1
+2 Widowed 12 not missing 2
+3 Divorced or annulled 267 not missing 3
+4 Separated 37 not missing 4
+5 Never married 3,019 not missing 5
+Cases are the counts in NCHS’s codebook for this release.
+Get the data
+from pdt.extract import extract
+ex = extract(".", "2024-2025", ['CASEID', 'FMARITAL', 'WGT2024_2025', 'VEST', 'VECL'], table="male")
+ex.frame
+WGT2024_2025 is the file’s weight, and VEST and VECL are its variance strata and clusters. See Using pdt-nsfg to set up, get the data, and load it from Python.
+Across releases
+FMARITAL is in 8 releases, from 2002 to 2024-2025, always under this name. pdt-nsfg connects each release to the next release that has it and lists what changed in NCHS’s documentation. These connections document continuity and changes across releases; they don’t establish that the variables are comparable, or decide how you should combine the data (see Combine releases ).
+Check before combining:
+Changes in NCHS’s documentation:
+A note on the connection for 2017-2019 → 2022-2023: read it below before combining.
+Code labels changed in 2011-2013.
+pdt-nsfg’s judgments, beyond what NCHS’s documentation shows:
+Who is included changed in 2022-2023 (a judgment, 2026-11-19): Label in 2017-2019: 'Formal (legal) marital status (RECODE)'; in 2022-2023: 'Formal (legal) marital status relative to opposite-sex spouses'. Who counts as married changed: the 2022-2023 label counts only opposite-sex spouses, while NCHS's universe text is the same in both releases.
+What the documentation doesn’t let you compare:
+Who is included isn’t in NCHS’s documentation for 2002–2015-2017, so changes in it there can’t be seen.
+FMARITAL is a recode, so there’s no question text to compare. The comparison covers its own documentation (its label, description and codes), not the variables it’s built from: a change in them can change it without a change here.
+Release Name Nonmissing values What changed from the release before How the connection was made
+2002 FMARITAL 4,928 (first release)
+2006-2010 FMARITAL 10,403 nothing in the documentation a rule (nsfg_identical_documentation)
+2011-2013 FMARITAL 4,815 code labels (1, 3) a rule (nsfg_same_name)
+2013-2015 – 2015-2017 FMARITAL 4,506 to 4,540 nothing in the documentation a rule (nsfg_identical_documentation)
+2017-2019 FMARITAL 5,206 nothing in the documentation; who is included first documented a rule (nsfg_identical_documentation)
+2022-2023 FMARITAL 4,371 who is included changed (a judgment, 2026-11-19); label a judgment, 2026-11-19
+2024-2025 FMARITAL 4,624 nothing in the documentation a rule (nsfg_identical_documentation)
+“Nothing in the documentation” means the labels, codes, and (where given) who is included and the question are the same apart from case, spacing and markers like item numbers; it doesn’t mean the two releases measure the same thing.
+The changes, release by release
+2006-2010 → 2011-2013: code labels (1, 3)
+Code 2006-2010 2011-2013
+1 MARRIED MARRIED TO A PERSON OF THE OPPOSITE SEX
+3 DIVORCED DIVORCED OR ANNULLED
+How the connection was made: a rule (nsfg_same_name 0.2) . NCHS uses the same name (ignoring case) in both cycles (nsfg-2006-2010-male-sas and nsfg-2011-2013-male-sas), but the documentation differs as listed. This says what changed, not that the two can be combined. NCHS doesn't assert this. Value labels that differ: 1: 'MARRIED' in 2006-2010, 'MARRIED TO A PERSON OF THE OPPOSITE SEX' in 2011-2013; 3: 'DIVORCED' in 2006-2010, 'DIVORCED OR ANNULLED' in 2011-2013. Allowed by the rule: universe isn't in 2006-2010 or 2011-2013's documentation, so it isn't compared; question text isn't in 2006-2010 or 2011-2013's documentation, so it isn't compared; label differs only in case, spacing or dashes.
+2017-2019 → 2022-2023: who is included changed (a judgment, 2026-11-19); label
+Label: “Formal (legal) marital status (RECODE)” in 2017-2019; “Formal (legal) marital status relative to opposite-sex spouses” in 2022-2023.
+Who is included changed: a judgment, 2026-11-19; NCHS’s documentation doesn’t show it.
+How the connection was made: a judgment, 2026-11-19. The labels quoted are from both cycles' codebooks.
+Note: Label in 2017-2019: 'Formal (legal) marital status (RECODE)'; in 2022-2023: 'Formal (legal) marital status relative to opposite-sex spouses'. Who counts as married changed: the 2022-2023 label counts only opposite-sex spouses, while NCHS's universe text is the same in both releases.
+Where each fact came from
+Fact Source
+Everything not listed below NCHS’s 2024-2025 NSFG Male Respondent public-use codebook (PDF) .
+Codes and labels from the codebook's distribution table; which are missing by rule (see each code).
+Nonmissing count: n is the codebook's count of valid answers.
+Stored as (whole numbers) A rule reading 2024-2025 NSFG Male Respondent public-use data, SAS . integer if every value in the data is whole, else float.
+Rule: storage_type_from_values , version 0.1
+Kind of value (categorical) A judgment, 2026-12-01.
+How it was produced (a recode of another variable) A rule reading 2024-2025 NSFG Male Respondent public-use codebook (PDF) . From the codebook's VARIABLE TYPE 'recode'.
+Rule: nsfg_variable_type , version 0.1
+Source: National Center for Health Statistics, National Survey of Family Growth, public-use data files. Use is subject to the NCHS Data User Agreement (https://www.cdc.gov/nchs/policy/data-user-agreement.html): the data may be used only for statistical reporting and analysis, and users must not attempt to identify any person or link the data to identifiable data.
+Generated by the PublicDataToolkit library <version> from this repository's
+metadata, not by the publisher. Corrections to the publisher's documentation are marked
+confirmed when the evidence cited on the variable's page supports them, and
+proposed when they are the repository's reading.
+About this site .

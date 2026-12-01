@@ -1,0 +1,49 @@
+About pdt-gss
+General Social Survey About · Using pdt-gss
+About pdt-gss
+If you're considering using pdt-gss in your research, this page explains where its information comes from, how the data and documentation are checked, what the checks establish and what they don't, and how to cite and use the results.
+How the repository was built
+pdt-gss is part of PublicDataToolkit , an open-source project that turns public datasets into well-documented repositories with the same structure, so the same tools work with each of them. Contributions are welcome: corrections and other datasets.
+pdt-gss was built with AI assistance, following the toolkit's instructions. AI tools read NORC's documentation and data files and recorded what they say in structured records, with the source of each fact and each judgment labeled. Automated checks (below) test that the records are consistent with the data and that the conversion is faithful; they don't guarantee that every interpretation is right. The aim is work that anyone can inspect, share and correct.
+Where each piece of information comes from
+Every fact in pdt-gss is labeled with where it came from, and each variable's page shows the label next to the fact:
+Source What it means
+NORC's documentation Copied from the publisher's codebooks, questionnaires or other documentation, word for word
+The data files Counted or read from the publisher's data files, such as which releases have a variable
+A rule Derived by applying a documented rule the same way everywhere, such as classifying a code labeled “REFUSED” as a refusal, or connecting variables with the same name in two releases and listing what differs
+A judgment Decided case by case, with its reason and date
+How it's checked
+Before changes are published, pdt check and the data build confirm that:
+pdt-gss's converted files hold exactly the variables it has records for: every column has a record, and every record has a column;
+every code the conversion sets aside as missing appears in the variable's record, with its label and kind, and the releases each variable is listed in match the data;
+the records follow the same structure as every other PublicDataToolkit repository;
+for the variables it covers, the converted data, with the missing-value codes put back, give the publisher's original values, cell by cell.
+These checks show that pdt-gss is consistent with the publisher's files. They don't show that every judgment is right, or that every code meaning a missing answer was recognized as one, which is why judgments are labeled and corrections carry their evidence.
+Relationship to NORC
+pdt-gss is not a product of NORC, and NORC has not reviewed or endorsed it. NORC's documentation remains the authoritative record of what NORC published. pdt-gss doesn't change it silently: where it finds an error or an ambiguity, it keeps the original and records a correction separately, with the evidence. The publisher's own page for the dataset is https://gss.norc.org/ .
+Corrections
+The variables with corrections to NORC's documentation, by problem. Confirmed : the evidence cited on the variable's page (NORC's own documentation or data) supports it. Proposed : it is pdt-gss's reading, not confirmed by evidence. Whether NORC has been told is on each variable's page. Each variable's page shows the original, the corrected text, and the evidence.
+Problem What was corrected Variables Status
+The question text stops mid-sentence. Question text racfew Proposed
+A stray space after the hyphen in 'African- Americans'. Question text rachaf Confirmed
+The text of the two laws is missing, so the codes 'first law' and 'second law' can't be interpreted. Question text racopen Confirmed
+The question text belongs to a different item; the value labels ('same schools', 'separate schools') don't match it. Question text racschol Confirmed
+Terms of use
+What NORC says about using its data
+NORC's terms ask anyone who uses GSS data in publications or presentations to cite it (the citation is below), and to make responsible use of the data, software and documentation; NORC provides them as is, without warranty. The terms: https://gss.norc.org/terms-and-conditions.html .
+What pdt-gss shares, and why
+pdt-gss shares its documentation of the variables, which quotes NORC's labels and codes word for word, and it has no data release of its own: you get the data from NORC.
+A judgment, 2026-11-29: pdt-gss's documentation of the variables quotes NORC's text from two places: the variable labels from NORC's Stata data file, and the question text and value labels from the GSS Data Explorer, through the gssrdoc R package. The 2024 GSS codebook (Release 3a) grants permission to use, copy, modify, publish and distribute it, free of charge, if NORC's copyright and permission notice is included, and NOTICE.md carries the notice. But that codebook documents only the variables in the 2024 survey, and only part of pdt-gss's text appears in it. For the rest, NORC's terms don't say whether it may be quoted, and NORC's website copyright notice asks for written consent to reproduce the site's contents, so whether pdt-gss may share it is not settled. NORC's terms don't address redistributing the public-use data files either, so pdt-gss doesn't distribute the data: get it from NORC. This is pdt-gss's reading of the terms, not legal advice.
+pdt-gss's own code is under the MIT License, and its documentation (this site included) is under CC BY 4.0, for what the repository wrote. Material quoted or copied from the publisher keeps its own status and terms.
+How to cite
+The data: Davern, Michael; Bautista, Rene; Freese, Jeremy; Herd, Pamela; and Morgan, Stephen L.; General Social Survey 1972-2024. [Machine-readable data file]. Principal Investigator, Michael Davern; Co-Principal Investigators, Rene Bautista, Jeremy Freese, Pamela Herd, and Stephen L. Morgan. NORC ed. Chicago, 2026. 1 datafile (Release 3a) and 1 codebook (2024 Release 3a). Name each release you use.
+This repository: pdt-gss: documentation and data for the General Social Survey, PublicDataToolkit, https://github.com/AllenDowney/pdt-gss. Add the year and the Git commit or tagged release you used, so your results can be reproduced.
+Reporting an error
+An error in NORC's documentation (a wrong label, a missing code): open an issue at https://github.com/AllenDowney/pdt-gss/issues with where you found it. The maintainers will look into it and, where it holds up, record a correction with the evidence and say whether it was reported to NORC.
+An error in pdt-gss (a wrong link between releases, a code classified wrongly, a variable left out): open an issue at the same place.
+Using NORC’s data: https://gss.norc.org/terms-and-conditions.html
+Generated by the PublicDataToolkit library <version> from this repository's
+metadata, not by the publisher. Corrections to the publisher's documentation are marked
+confirmed when the evidence cited on the variable's page supports them, and
+proposed when they are the repository's reading.
+About this site .

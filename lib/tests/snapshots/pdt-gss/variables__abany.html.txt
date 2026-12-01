@@ -1,0 +1,101 @@
+abany
+General Social Survey › 7224r3a About · Using pdt-gss
+abany
+Abortion if woman wants for any reason
+This page documents abany in GSS 1972-2024 Cross-Sectional Cumulative Data, Release 3a (release 7224r3a): the question, the response codes, the years and ballots it was asked in, and how to load it. It also traces how it changed across releases and shows where each fact came from.
+Release
+7224r3a
+Years
+29 of the 35 years, 1977–2024 (not 1986); on ballots A and C from 1988
+Kind of answer
+Categorical, yes or no; stored as whole numbers
+Other releases
+In 2 releases, 7224r3–7224r3a; see Across releases below.
+NORC’s documentation
+gssdataexplorer.norc.org, abany
+Question
+Please tell me whether or not you think it should be possible for a pregnant woman to obtain a legal abortion if. . .READ EACH STATEMENT, AND CIRCLE ONE CODE FOR EACH.
+G. The woman wants it for any reason?
+Codes
+Code Label Status In an extract
+1 yes not missing 1
+2 no not missing 2
+.d don't know missing: don’t know empty, or your value with missing={"dk": …}
+.i iap missing: inapplicable empty, or your value with missing={"inap": …}
+.n no answer missing: no answer empty, or your value with missing={"no_answer": …}
+.s skipped on web missing: skipped empty, or your value with missing={"skipped": …}
+Which codes are missing values, and of what kind: A rule reading GSS 1972-2024 cumulative file, Stata, Release 3a . Stata extended missing values that occur in this variable; types from their gssrdoc labels.
+Rule: gss_extended_missing_types , version 0.3
+The converted file keeps each missing-value code in the companion column abany__code ; an extract leaves it out unless you ask for it with codes=True .
+Years and ballots
+year nonmissing values ballot A ballot C
+1977 1,479
+1978 1,484
+1980 1,406
+1982 1,760
+1983 1,515
+1984 1,420
+1985 1,481
+1986 not in this year
+1987 1,730
+1988 ✓ ✓
+1989 ✓ ✓
+1990 ✓ ✓
+1991 ✓ ✓
+1993 ✓ ✓
+1994 ✓ ✓
+1996 ✓ ✓
+1998 ✓ ✓
+2000 ✓ ✓
+2002 ✓ ✓
+2004 ✓ ✓
+2006 ✓ ✓
+2008 ✓ ✓
+2010 ✓ ✓
+2012 ✓ ✓
+2014 ✓ ✓
+2016 ✓ ✓
+2018 ✓ ✓
+2021 ✓ ✓
+2022 ✓ ✓
+2024 ✓ ✓
+Numbers are nonmissing values; ✓ means asked on that ballot, where the documentation gives no count.
+Get the data
+from pdt.extract import extract
+ex = extract(".", "7224r3a", ['id', 'year', 'abany', 'wtssps', 'vstrat', 'vpsu'], missing={"dk": "DK", "no_answer": "No answer"})
+ex.frame
+wtssps is the file’s weight, and vstrat and vpsu are its variance strata and clusters. See Using pdt-gss to set up, get the data, and load it from Python.
+Groups
+Battery: Please tell me whether or not you think it should be possible for a pregnant woman to… (2 variables)
+Subject: Abortion (5 variables)
+Subject: Split Ballots (6 variables)
+Group: A starter set of commonly used variables (13 variables)
+Across releases
+abany is in 2 releases, from 7224r3 to 7224r3a, always under this name. pdt-gss connects each release to the next and lists what changed in NORC’s documentation and data.
+Release Name Nonmissing values What changed from the release before How the connection was made
+7224r3 abany all 1977-1985, 1987; ballot A, C 1988-2024 (not 1986) (first release)
+7224r3a abany all 1977-1985, 1987; ballot A, C 1988-2024 (not 1986) nothing in the documentation a rule (gss_same_name_same_item)
+“Nothing in the documentation” means the labels, codes, and (where given) who is included and the question are the same apart from case, spacing and markers like item numbers; it doesn’t mean the two releases measure the same thing.
+Where each fact came from
+Fact Source
+Everything not listed below Another package: gssrdoc's gss_doc table (GSS Data Explorer documentation), version 0.9 . gssrdoc 0.9 documents release 7224r3, not 7224r3a: question text, value labels, availability and subjects describe 7224r3. The variable label and the missing codes that occur come from this release's Stata file. NORC's release notes list what changed (metadata/links.jsonl).
+Which codes are missing values A rule reading GSS 1972-2024 cumulative file, Stata, Release 3a . Stata extended missing values that occur in this variable; types from their gssrdoc labels.
+Rule: gss_extended_missing_types , version 0.3
+Label The data: GSS 1972-2024 cumulative file, Stata, Release 3a .
+Codes and labels Another package: gssrdoc's gss_doc table (GSS Data Explorer documentation), version 0.9 . Valid codes and labels from gssrdoc; missing codes are the Stata extended missing values that occur in this variable in the data file.
+Stored as (whole numbers) A rule reading GSS 1972-2024 cumulative file, Stata, Release 3a . string for Stata strings; else integer if every value in the data is whole, else float.
+Rule: storage_type_from_values , version 0.1
+Question text A rule reading gssrdoc's gss_doc table (GSS Data Explorer documentation), version 0.9 . gssrdoc's question text with doubled apostrophes undoubled; stem and item split by rule.
+Rule: gssrdoc_text , version 0.1
+Kind of value (categorical) A judgment, 2026-11-19.
+Answer scale (yes or no) A rule.
+Rule: scale_signature_from_valid_labels , version 0.2
+More from NORC’s documentation
+Modules
+Core
+Using NORC’s data: https://gss.norc.org/terms-and-conditions.html
+Generated by the PublicDataToolkit library <version> from this repository's
+metadata, not by the publisher. Corrections to the publisher's documentation are marked
+confirmed when the evidence cited on the variable's page supports them, and
+proposed when they are the repository's reading.
+About this site .

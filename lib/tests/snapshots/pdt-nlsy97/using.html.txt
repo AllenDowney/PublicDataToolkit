@@ -1,0 +1,92 @@
+Using pdt-nlsy97
+National Longitudinal Survey of Youth 1997 (NLSY97) About · Using pdt-nlsy97
+Using pdt-nlsy97
+This page is for researchers ready to use pdt-nlsy97 in their own work: how to set it up, get the data, make an extract, choose survey years, and move existing NLSY97 code over one piece at a time. The last section is reference material for writing code against the documentation and for AI assistants.
+Set up
+Get the data
+Make an extract
+Link the files
+Switching from your own code
+Reading a variable page
+Missing values
+Reference: using the documentation from code and AI assistants
+Set up
+You need Python 3.10 or later and git. Clone pdt-nlsy97 and PublicDataToolkit side by side, and install the toolkit from the folder that holds both:
+git clone https://github.com/AllenDowney/pdt-nlsy97
+git clone https://github.com/AllenDowney/PublicDataToolkit
+pip install -e "PublicDataToolkit[data]"
+cd pdt-nlsy97
+The pip command installs the toolkit in editable mode, with the packages it needs to read and write data, so pdt-nlsy97's commands can use it.
+Get the data
+pdt-nlsy97 downloads NLS’s public files and converts them. First read what NLS says about using its data (the About page summarizes it); --accept-terms says you have:
+make download ARGS=--accept-terms # NLS’s files, into data/raw
+make data # the converted files, into data/processed
+make data writes one file per release and data file, such as data/processed/nlsy97-1997-2023-person_year.parquet , and checks each one against NLS’s file, cell by cell, so none of the variables it covers is lost or changed in conversion.
+Each variable with missing-value codes has a value column and a companion __code column ( YHEA-100__code ). Values are in the value column; where a value is missing, the value column is empty and NLS’s code is in the companion column, so a missing-value code is never read as a value.
+Make an extract
+From Python, name the release, the data file, the variables, and what each kind of missing value should become:
+from pdt.extract import extract
+ex = extract(".", "1997-2023", ['PUBID', 'SURVEY_YEAR', 'YHEA-100', 'YSAQ-282C', 'SAMPLING_WEIGHT_CC'], table="person_year", missing={"dk": "DK", "refused": "Refused"})
+ex.frame # a pandas DataFrame
+ex.report # what the extract relied on
+Missing values of the kinds you name are replaced with the value you give; other missing values are left empty. The extract doesn’t recode answers or harmonize variables.
+Some variables, such as SAMPLING_WEIGHT_CC , are stored without their decimal point (2345 means 23.45). An extract divides them, and the report says so; --original keeps NLS’s number.
+Link the files
+Each release has 2 files, and an extract reads one file at a time. The files connect through these columns (in 1997-2023):
+person-round file → person file: PUBID (the respondent's row in the person file)
+When the data are built, pdt check confirms that each row the connection applies to (where it has a condition, the rows that meet it) finds the row it points to.
+To put variables from two files on one row, make an extract of each, with the columns that connect them, and merge them. For example, to add person variables to person_year rows, from Python:
+from pdt.extract import extract
+person_year = extract(".", "1997-2023", ['PUBID', 'SURVEY_YEAR', 'CV_INTERVIEW_CMONTH', 'SAMPLING_WEIGHT_CC'], table="person_year").frame
+person = extract(".", "1997-2023", ['PUBID', 'KEY!SEX'], table="person").frame
+rows = person_year.merge(person, on=['PUBID'], how="left", validate="many_to_one")
+Each person_year row gets the values of the person row it belongs to. how="left" keeps the person_year rows that match no person row, with the person columns empty. validate stops with an error if a person_year row matches more than one person row; it doesn’t report rows that match none.
+Switching from your own code
+If you already have code that reads NLSY97 files, you can switch one analysis at a time and check that your results don’t change. Two different things are checked: that the converted data keep NLS’s values ( make data checks this for every file; see Get the data ), and that your results are the same when your code reads an extract instead of NLS’s file (steps 2 and 3). pdt-nlsy97 replaces the step that reads the files and the lists of missing-value codes. Everything after that stays yours: recodes, harmonizing variables across survey years, choosing weights, and choosing cases.
+Replace only the reading. Where your code reads a file (column positions, a dictionary file, or a SAS, Stata or SPSS reader), make an extract of the same variables instead, and leave the rest of your code as it is. One exception: pdt-nlsy97’s file is reshaped, one row per survey year, with a question’s columns from NLS’s wide file (one per survey year) made into one column under the question’s name. Code that reads the wide file’s columns by their reference numbers has to change where it picks a column: each variable’s page lists its source columns by survey year, so you can map them.
+Check that your results don’t change. Make the extract with --original ( original=True from Python): it puts NLS’s missing-value codes back into the variable columns, so every value is as NLS’s file has it and your own missing-value handling still works. Run your code on it and compare its results with the old ones. They should match; if they don’t, check the differences in names, types and spaces below.
+Then adopt the extract’s defaults. Make the extract without --original . It separates missing-value codes from answers (missing values are empty or the text you give), divides numbers stored without their decimal point (such as SAMPLING_WEIGHT_CC ), and trims leading and trailing spaces from text answers. Remove the steps in your own code that did the same (a line such as df["SAMPLING_WEIGHT_CC"] / 100 would now divide twice), and compare the results again. Where a result changes, your code and the documentation may disagree about whether a code is an answer; the variable’s page shows the code, NLS’s label, and how pdt-nlsy97 classified it, with the source of that classification.
+Two things to check when you switch:
+Names. An extract uses NLS’s names. Where your code gave columns its own names, which is common with fixed-width files, map them once: the list of all variables gives their labels.
+Types. From Python, or as a Parquet file ( --out extract.parquet ), an extract keeps each column’s type in the converted file, so an ID stored as text stays text where your reader may have turned it into a number. A variable’s page says how its type was decided (under “Where each fact came from”). A CSV file doesn’t record types, so tell your reader which columns are text. The extract removes the spaces a fixed-width file pads text with, and the report says where ( --original keeps them).
+Reading a variable page
+Most of what pdt-nlsy97 knows about a variable is on its page:
+Section What it shows
+Summary (the top of the page) the label, release, the survey years it was asked in, kind of value, links to other releases, and where the variable is in NLS’s documentation
+Description what the variable is, as NLS describes it
+Who was asked (or who is included) the universe, as NLS states it: who a variable covers
+Question the question text, word for word, where NLS published it
+Codes each code, its label, whether it is an answer or a kind of missing value, and how that was decided; what an extract gives for it; the number of cases, where the codebook gives it
+Valid range the range of valid values, for numeric variables
+Survey years the nonmissing values in each survey year
+Notes NLS’s notes on the variable
+Get the data a command to copy, which extracts the variable with the columns that identify a row, and the file’s weight and design variables where it has them
+Groups the sets of related variables it belongs to, such as questions with a shared stem
+Where each fact came from (sources) the source of each fact: NLS’s documentation, the data, a rule, or a judgment
+Missing values
+Each missing-value code has a kind, so you can treat “don’t know” differently from “refused” instead of turning every missing code into the same blank. Every kind pdt-nlsy97's records use:
+Kind Meaning NLS’s codes
+dk The respondent didn’t know -2 Don't know (10 variables)
+refused The respondent refused -1 Refusal (10 variables)
+no_answer No value was recorded, for an unknown reason -3 Invalid skip (311 variables)
+inap Inapplicable: the question didn’t apply, or was skipped by design -4 Valid skip (382 variables)
+not_asked Not asked of this respondent, including a round or interview the respondent missed -5 Non-interview (16 variables)
+Use these names as the keys of missing= .
+Reference: using the documentation from code and AI assistants
+Everything on this site is generated from files in the repository, which you can use directly:
+What Where For
+This site docs/ reading
+The documentation as data dataset.yaml , sources.yaml , metadata/ (one JSON record per line) code
+Views for AI assistants agent/ : SKILL.md , index.md , and small files by release and topic AI assistants, which read SKILL.md first
+From Python, the toolkit reads the records with corrections applied, and searches them:
+from pdt.check import Repo
+from pdt.search import Index, search
+index = Index.from_repo(Repo.load("."))
+result = search(index, {"name": "YHEA-100"})
+Every search result says whether it is complete (every matching variable, found from NLS’s documentation and the data), complete by rule (the same, but using rules too), or approximate (a text search, or anything else that might miss something). An answer from an AI assistant using the agent/ files should say the same. The difference matters when you use the documentation to answer a question: a complete search finds every matching variable among those pdt-nlsy97 documents, by the search’s criteria, and an approximate one may miss some. A complete search doesn’t show that NLS has no other relevant variables: pdt-nlsy97 covers selected ones. The agent/ files give an assistant the facts and these rules; they don’t guarantee that it reads them correctly. The full vocabularies are in the toolkit’s standard .
+Using NLS’s data: https://www.nlsinfo.org/content/getting-started/accessing-data
+Generated by the PublicDataToolkit library <version> from this repository's
+metadata, not by the publisher. Corrections to the publisher's documentation are marked
+confirmed when the evidence cited on the variable's page supports them, and
+proposed when they are the repository's reading.
+About this site .

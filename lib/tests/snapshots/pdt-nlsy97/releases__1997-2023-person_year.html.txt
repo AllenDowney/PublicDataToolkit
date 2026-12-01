@@ -1,0 +1,53 @@
+1997-2023: Person-round file
+National Longitudinal Survey of Youth 1997 (NLSY97) About · Using pdt-nlsy97
+1997-2023: Person-round file
+NLSY97 cohort data, 1997-2023 (rounds 1-21)
+This page documents the 1997-2023 person-round file: the variables pdt-nlsy97 includes, their NLS sources, and how the converted file compares with the original. pdt-nlsy97 includes selected variables, chosen to show how the panel's files work: the identifiers, the weight and design variables, the interview date, age and reason for non-interview in each round, a few created variables on schooling, income, marital status and work, questions on health, mood, smoking and drinking, and the monthly marital-status array; NLS’s file has many more.
+One row per respondent and round: 21 rows for each of the 8,984 respondents (188,664), whether or not they were interviewed in that round. In a round a respondent missed, every question holds NLS's code -5 (non-interview) and the weight is 0. RNI is the exception: it gives the reason for a missed round (codes 80-121), and from 1999 it also marks completed interviews (codes 60-69); in 1998 it is -4 (valid skip) for everyone interviewed, and in 1997, when everyone was interviewed, it is empty. A question not asked in a round is empty in that round's rows. NLS's wide file has a separate column (reference number) for each question in each round; here each question is one column, and SURVEY_YEAR says the round.
+Release
+1997-2023, one of 2 files: person-round file (this page), person file
+Rows
+One row for each combination of PUBID and SURVEY_YEAR
+Connects to
+Each row belongs to the row of the person file with the same PUBID (the respondent's row in the person file).
+Weight and design
+Weight SAMPLING_WEIGHT_CC (in this file); variance strata VSTRAT and clusters VPSU in the person file , joined on PUBID . SAMPLING_WEIGHT_CC is the weight for one round: each round's row has that round's weight, and it is 0 for a respondent who didn't take part in the round. Weights have two implied decimal places, which an extract divides out; each round's weights then sum to about 19.38 million (NLS's Table 1 gives 19,378,452 to 19,378,455 by round; the data agree, checked 2026-11-29). NLS says its weights are specific to one round and offers a custom weighting program for analyses that use several rounds; NLS's other round weights, SAMPLING_PANEL_WEIGHT (for respondents in every round) and MORTADJ_SAMPWEIGHT (adjusted for mortality), aren't in this repository; summed over the rows of several rounds, SAMPLING_WEIGHT_CC counts each person once for each round they took part in. The variance stratum and PSU, VSTRAT and VPSU, are in the person file, one pair per respondent; join them on PUBID. NLS: "Without these design variables, statistical software will assume a simple random sample and underestimate standard errors" (Sample Weights & Design Effects).
+Corrections
+None to NLS’s documentation of this file.
+NLS’s notes on this release
+NLS's NLSY97 cohort page ( https://www.nlsinfo.org/content/cohorts/nlsy97 , read 2026-11-29): "Data are now available from Round 1 (1997-1998) to Round 21 (2023-2024). A brief COVID-19 supplement was fielded in spring 2021; these data are also included in the NLSY97 data release."
+Variables
+20 variables, in the order of the records.
+Name Label Survey years
+PUBID PUBID, YOUTH CASE IDENTIFICATION CODE 1997–2023 (21 survey years)
+SURVEY_YEAR Survey year of the row 1997–2023 (21 survey years)
+SAMPLING_WEIGHT_CC SAMPLING WEIGHT CUMULATIVE CASES METHOD 1997–2023 (21 survey years)
+RNI REASON FOR NON INTERVIEW - CASE DISPOSITION 1998–2023 (20 survey years)
+CV_INTERVIEW_CMONTH MONTH INTERVIEWED 1997–2023 (21 survey years)
+CV_AGE_INT_DATE RS AGE AT INTERVIEW DATE 1997–2023 (21 survey years)
+CV_HGC_EVER_EDT RS HIGHEST GRADE COMPLETED 1998–2023 (20 survey years)
+CV_INCOME_FAMILY GROSS FAMILY INCOME 2004–2023 (14 survey years)
+CV_MARSTAT_COLLAPSED RS COLLAPSED MARITAL STATUS 1997–2023 (21 survey years)
+CV_WKSWK_DLI_ALL # WEEKS R WORKED IN ANY JOB SINCE DLI 2019–2023 (3 survey years)
+YHEA-100 HOW IS R'S GENERAL HEALTH? 1997–2023 (21 survey years)
+YSAQ-282C HOW OFTEN R HAS BEEN A NERVOUS PERSON IN PAST MONTH 2000–2015 (7 survey years)
+YSAQ-282D HOW OFTEN R FELT CALM AND PEACEFUL IN PAST MONTH 2000–2015 (7 survey years)
+YSAQ-282E HOW OFTEN R FELT DOWN OR BLUE IN PAST MONTH 2000–2015 (7 survey years)
+YSAQ-282F HOW OFTEN R HAS BEEN A HAPPY PERSON IN PAST MONTH 2000–2015 (7 survey years)
+YSAQ-282G HOW OFTEN R DEPRESSED IN LAST MONTH 2000–2015 (7 survey years)
+YSAQ-359 R EVER SMOKED? 1997–2005 (6 survey years)
+YSAQ-360C HAS R SMOKED SINCE DLI? 1998–2015 (16 survey years)
+YSAQ-361 # DAYS SMOKED IN LAST 30 DAYS 1997–2015 (17 survey years)
+YSAQ-363 R EVER DRINK ALCOHOL? 1997–2005 (6 survey years)
+NLS’s files
+Role File from NLS Size SHA-256 Fetched
+Data NLSY97 cohort data, 1997-2023 (rounds 1-21): the whole-cohort download 475,462,343 bytes 8c513e48…6d23c28 2026-11-20
+Codebook NLSY97 1997-2023 codebook (nlsy97_all_1997-2023.cdb, in the cohort zip) 475,462,343 bytes 8c513e48…6d23c28 2026-11-20
+NLSY97 cohort data, 1997-2023 (rounds 1-21): the whole-cohort download : A zip of 475 MB (Last-Modified 2026-01-23): nlsy97_all_1997-2023.csv (8.1 GB, 8,984 rows x 305,325 reference-number columns), a .dat version, the codebook (.cdb), SAS and R read programs, and the tagset (.NLSY97). pdt-nlsy97 copies out the columns it documents (scripts/extract_slice.py).
+If your copy of the data file has the same size and SHA-256 ( sha256sum on Linux, shasum -a 256 on macOS; the full value is in sources.yaml ), it’s the file pdt-nlsy97 was built from. make download checks each file it fetches against this checksum and says so if NLS’s file has changed.
+Using NLS’s data: https://www.nlsinfo.org/content/getting-started/accessing-data
+Generated by the PublicDataToolkit library <version> from this repository's
+metadata, not by the publisher. Corrections to the publisher's documentation are marked
+confirmed when the evidence cited on the variable's page supports them, and
+proposed when they are the repository's reading.
+About this site .

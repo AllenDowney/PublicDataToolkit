@@ -1,0 +1,182 @@
+AGEBABY1
+National Survey of Family Growth › 2024-2025 / female About · Using pdt-nsfg
+AGEBABY1
+R's age at first live birth
+This page documents AGEBABY1 in the 2024-2025 female respondents file: who is included, its definition and codes, and how to load it. It also traces how it changed across releases and shows where each fact came from.
+Release
+2024-2025 / female
+Name in the file
+agebaby1 , as NCHS spells it; pdt-nsfg writes every name in uppercase, so the records and extracts call it AGEBABY1
+Nonmissing values
+2,743; 3,039 missing values (1 no answer, 3,038 inapplicable)
+Kind of value
+A number; computed from other variables; stored as whole numbers
+Other releases
+In 11 releases, 1982–2024-2025; see Across releases below.
+NCHS’s documentation
+2024-2025 NSFG Female Respondent public-use codebook (PDF) , under AGEBABY1
+Who is included
+As NCHS states it:
+Applicable if R has ever had a live birth (PARITY > 0)
+Codes
+Code Label Cases Status In an extract
+97 Not ascertained 1 missing: no answer empty, or your value with missing={"no_answer": …}
+. Inapplicable 3,038 missing: inapplicable empty, or your value with missing={"inap": …}
+Cases are the counts in NCHS’s codebook for this release.
+Which codes are missing values, and of what kind: A rule reading 2024-2025 NSFG Female Respondent public-use codebook (PDF) . The codebook doesn't mark missing codes; kind and type from the label.
+Rule: nsfg_missing_from_labels , version 0.2
+The converted file keeps each missing-value code in the companion column AGEBABY1__code ; an extract leaves it out unless you ask for it with codes=True .
+Valid range
+0–49
+Range note
+0-19: Under 20 years; 20-24: 20-24 years; 25-29: 25-29 years; 30-34: 30-34 years; 35-39: 35-39 years; 40-49: 40-49 years. From the distribution in the codebook, which rounds it.
+The range is from NCHS’s documentation: its bounds, not the smallest and largest values in the data.
+Get the data
+from pdt.extract import extract
+ex = extract(".", "2024-2025", ['CASEID', 'AGEBABY1', 'WGT2024_2025', 'VEST', 'VECL'], table="female")
+ex.frame
+WGT2024_2025 is the file’s weight, and VEST and VECL are its variance strata and clusters. See Using pdt-nsfg to set up, get the data, and load it from Python.
+Corrections
+None in 2024-2025. These are in other releases on this page.
+In 1982 / female:
+/values/1 : A blank field in the data, which the setup program doesn't label. NCHS labels '.' (a blank) INAPPLICABLE in 2002's value labels and the 2017-2019 codebooks.
+Original
+., unresolved
+Corrected
+. Inapplicable, missing (inap)
+Status
+Proposed: pdt-nsfg’s reading, not confirmed by evidence
+Evidence
+NSFG 2002 female respondent file, SAS value labels (2002FemRespValueLabel.sas): '. = "INAPPLICABLE"' in 82 value-label formats, e.g. line 55
+2017-2019 NSFG codebooks (NCHS): the '.' row of a variable's distribution is labeled INAPPLICABLE (the 2017-2019 records in this repo)
+Reported upstream
+not reported to NCHS
+Date
+2026-11-20
+In 1988 / female:
+/values/0 : A blank field in the data, which the setup program doesn't label. NCHS labels '.' (a blank) INAPPLICABLE in 2002's value labels and the 2017-2019 codebooks.
+Original
+., unresolved
+Corrected
+. Inapplicable, missing (inap)
+Status
+Proposed: pdt-nsfg’s reading, not confirmed by evidence
+Evidence
+NSFG 2002 female respondent file, SAS value labels (2002FemRespValueLabel.sas): '. = "INAPPLICABLE"' in 82 value-label formats, e.g. line 55
+2017-2019 NSFG codebooks (NCHS): the '.' row of a variable's distribution is labeled INAPPLICABLE (the 2017-2019 records in this repo)
+Reported upstream
+not reported to NCHS
+Date
+2026-11-20
+In 1995 / female:
+/values/0 : A blank field in the data, which the setup program doesn't label. NCHS labels '.' (a blank) INAPPLICABLE in 2002's value labels and the 2017-2019 codebooks.
+Original
+., unresolved
+Corrected
+. Inapplicable, missing (inap)
+Status
+Proposed: pdt-nsfg’s reading, not confirmed by evidence
+Evidence
+NSFG 2002 female respondent file, SAS value labels (2002FemRespValueLabel.sas): '. = "INAPPLICABLE"' in 82 value-label formats, e.g. line 55
+2017-2019 NSFG codebooks (NCHS): the '.' row of a variable's distribution is labeled INAPPLICABLE (the 2017-2019 records in this repo)
+Reported upstream
+not reported to NCHS
+Date
+2026-11-20
+In 2011-2013 / female:
+/values/0 : A blank field in the data, which the setup program doesn't label. NCHS labels '.' (a blank) INAPPLICABLE in 2002's value labels and the 2017-2019 codebooks.
+Original
+., unresolved
+Corrected
+. Inapplicable, missing (inap)
+Status
+Proposed: pdt-nsfg’s reading, not confirmed by evidence
+Evidence
+NSFG 2002 female respondent file, SAS value labels (2002FemRespValueLabel.sas): '. = "INAPPLICABLE"' in 82 value-label formats, e.g. line 55
+2017-2019 NSFG codebooks (NCHS): the '.' row of a variable's distribution is labeled INAPPLICABLE (the 2017-2019 records in this repo)
+Reported upstream
+not reported to NCHS
+Date
+2026-11-20
+In 2013-2015 / female:
+/values/0 : A blank field in the data, which the setup program doesn't label. NCHS labels '.' (a blank) INAPPLICABLE in 2002's value labels and the 2017-2019 codebooks.
+Original
+., unresolved
+Corrected
+. Inapplicable, missing (inap)
+Status
+Proposed: pdt-nsfg’s reading, not confirmed by evidence
+Evidence
+NSFG 2002 female respondent file, SAS value labels (2002FemRespValueLabel.sas): '. = "INAPPLICABLE"' in 82 value-label formats, e.g. line 55
+2017-2019 NSFG codebooks (NCHS): the '.' row of a variable's distribution is labeled INAPPLICABLE (the 2017-2019 records in this repo)
+Reported upstream
+not reported to NCHS
+Date
+2026-11-20
+In 2015-2017 / female:
+/values/0 : A blank field in the data, which the setup program doesn't label. NCHS labels '.' (a blank) INAPPLICABLE in 2002's value labels and the 2017-2019 codebooks.
+Original
+., unresolved
+Corrected
+. Inapplicable, missing (inap)
+Status
+Proposed: pdt-nsfg’s reading, not confirmed by evidence
+Evidence
+NSFG 2002 female respondent file, SAS value labels (2002FemRespValueLabel.sas): '. = "INAPPLICABLE"' in 82 value-label formats, e.g. line 55
+2017-2019 NSFG codebooks (NCHS): the '.' row of a variable's distribution is labeled INAPPLICABLE (the 2017-2019 records in this repo)
+Reported upstream
+not reported to NCHS
+Date
+2026-11-20
+Across releases
+AGEBABY1 is in 11 releases, from 1982 to 2024-2025, always under this name. pdt-nsfg connects each release to the next release that has it and lists what changed in NCHS’s documentation. These connections document continuity and changes across releases; they don’t establish that the variables are comparable, or decide how you should combine the data (see Combine releases ).
+Check before combining:
+Changes in NCHS’s documentation:
+Codes dropped in 1988.
+What the documentation doesn’t let you compare:
+Who is included isn’t in NCHS’s documentation for 1982–2015-2017, so changes in it there can’t be seen.
+AGEBABY1 is a recode, so there’s no question text to compare. The comparison covers its own documentation (its label, description and codes), not the variables it’s built from: a change in them can change it without a change here.
+Release Name Nonmissing values What changed from the release before How the connection was made
+1982 AGEBABY1 proposed 4,607 (first release)
+1988 AGEBABY1 proposed 5,328 codes dropped (9999) a rule (nsfg_identical_documentation)
+1995 AGEBABY1 proposed 6,911 label a rule (nsfg_identical_documentation)
+2002 AGEBABY1 4,413 label a rule (nsfg_identical_documentation)
+2006-2010 AGEBABY1 6,683 nothing in the documentation a rule (nsfg_identical_documentation)
+2011-2013 – 2013-2015 AGEBABY1 proposed 3,067 to 3,141 nothing in the documentation a rule (nsfg_identical_documentation)
+2015-2017 AGEBABY1 proposed 3,150 implied decimals (2 → 0) a rule (nsfg_identical_documentation)
+2017-2019 AGEBABY1 3,315 nothing in the documentation; who is included first documented a rule (nsfg_identical_documentation)
+2022-2023 AGEBABY1 (file: agebaby1 ) 2,752 label a rule (nsfg_identical_documentation)
+2024-2025 AGEBABY1 (file: agebaby1 ) 2,743 nothing in the documentation a rule (nsfg_identical_documentation)
+“Nothing in the documentation” means the labels, codes, and (where given) who is included and the question are the same apart from case, spacing and markers like item numbers; it doesn’t mean the two releases measure the same thing.
+The changes, release by release
+1982 → 1988: codes dropped (9999)
+Code 1982 1988
+9999 Missing (missing: unspecified) —
+How the connection was made: a rule (nsfg_identical_documentation 0.7) . Same name (ignoring case), and the same universe, question text and value labels where both cycles' NCHS documentation (nsfg-1982-female-sas and nsfg-1988-female-sas) gives them. NCHS doesn't assert this. Codes changed: 9999 only in 1982. Allowed by the rule: universe isn't in 1982 or 1988's documentation, so it isn't compared; question text isn't in 1982 or 1988's documentation, so it isn't compared.
+1988 → 1995: label
+Label: “Age at first birth” in 1988; “Age at First Live Birth” in 1995.
+How the connection was made: a rule (nsfg_identical_documentation 0.7) . Same name (ignoring case), and the same universe, question text and value labels where both cycles' NCHS documentation (nsfg-1988-female-sas and nsfg-1995-female-sas) gives them. NCHS doesn't assert this. The variable's label changed: 'Age at first birth' in 1988, 'Age at First Live Birth' in 1995. Allowed by the rule: universe isn't in 1988 or 1995's documentation, so it isn't compared; question text isn't in 1988 or 1995's documentation, so it isn't compared.
+1995 → 2002: label
+Label: “Age at First Live Birth” in 1995; “AGE AT 1ST LIVE BIRTH” in 2002.
+How the connection was made: a rule (nsfg_identical_documentation 0.7) . Same name (ignoring case), and the same universe, question text and value labels where both cycles' NCHS documentation (nsfg-1995-female-sas and nsfg-2002-female-sas-input) gives them. NCHS doesn't assert this. The variable's label changed: 'Age at First Live Birth' in 1995, 'AGE AT 1ST LIVE BIRTH' in 2002. Allowed by the rule: universe isn't in 1995 or 2002's documentation, so it isn't compared; question text isn't in 1995 or 2002's documentation, so it isn't compared.
+2013-2015 → 2015-2017: implied decimals (2 → 0)
+How the connection was made: a rule (nsfg_identical_documentation 0.7) . Same name (ignoring case), and the same universe, question text and value labels where both cycles' NCHS documentation (nsfg-2013-2015-female-sas and nsfg-2015-2017-female-sas) gives them. NCHS doesn't assert this. Allowed by the rule: universe isn't in 2013-2015 or 2015-2017's documentation, so it isn't compared; question text isn't in 2013-2015 or 2015-2017's documentation, so it isn't compared.
+2017-2019 → 2022-2023: label
+Label: “Age at 1st live birth (RECODE)” in 2017-2019; “R's age at first live birth” in 2022-2023.
+How the connection was made: a rule (nsfg_identical_documentation 0.7) . Same name (ignoring case), and the same universe, question text and value labels where both cycles' NCHS documentation (nsfg-2017-2019-female-codebook-recodes and nsfg-female-codebook) gives them. NCHS doesn't assert this, and its 2022-2023 FAQ cautions against comparing 2022-2023 with earlier cycles because of the multimode design. The variable's label changed: 'Age at 1st live birth (RECODE)' in 2017-2019, "R's age at first live birth" in 2022-2023. Allowed by the rule: code 97 isn't in the 2017-2019 codebook (1 case(s) in 2022-2023, so none there is plausible).
+Where each fact came from
+Fact Source
+Everything not listed below NCHS’s 2024-2025 NSFG Female Respondent public-use codebook (PDF) .
+Codes and labels from the codebook's distribution table; which are missing by rule (see each code).
+Nonmissing count: n is the codebook's count of valid answers.
+Stored as (whole numbers) A rule reading 2024-2025 NSFG Female Respondent public-use data, SAS . integer if every value in the data is whole, else float.
+Rule: storage_type_from_values , version 0.1
+Kind of value (a number) A judgment, 2026-12-01.
+How it was produced (computed from other variables) A rule reading 2024-2025 NSFG Female Respondent public-use codebook (PDF) . From the codebook's VARIABLE TYPE 'computed in post-processing'.
+Rule: nsfg_variable_type , version 0.1
+Source: National Center for Health Statistics, National Survey of Family Growth, public-use data files. Use is subject to the NCHS Data User Agreement (https://www.cdc.gov/nchs/policy/data-user-agreement.html): the data may be used only for statistical reporting and analysis, and users must not attempt to identify any person or link the data to identifiable data.
+Generated by the PublicDataToolkit library <version> from this repository's
+metadata, not by the publisher. Corrections to the publisher's documentation are marked
+confirmed when the evidence cited on the variable's page supports them, and
+proposed when they are the repository's reading.
+About this site .

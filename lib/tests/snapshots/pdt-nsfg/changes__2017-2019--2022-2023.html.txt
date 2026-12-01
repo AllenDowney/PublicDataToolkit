@@ -1,0 +1,106 @@
+What changed from 2017-2019 to 2022-2023
+National Survey of Family Growth About · Using pdt-nsfg
+What changed from 2017-2019 to 2022-2023
+This page compares the variables pdt-nsfg includes from the 2017-2019 and 2022-2023 releases of the NSFG. It lists the variables in both releases with what changed in NCHS’s documentation of each, and the variables in only one release. The comparison covers labels, codes, valid ranges, implied decimals, question wording and who is included (the documented universe: the people, families or households a variable applies to). A variable whose documentation didn’t change isn’t shown to measure the same thing, and decisions about recoding or combining releases are yours (see Combine releases ).
+pdt-nsfg includes selected variables (mostly about marriage, divorce and childbearing, selected for one research project), so “only in one release” means only in pdt-nsfg’s selection, not that the variable is missing from NCHS’s files.
+NCHS’s own account: Summary of NSFG Questionnaire Changes for 2022-2023 (relative to 2017-2019 NSFG) (PDF) .
+Check first
+Codes renumbered in MARSTAT (male), HIEDUC (female, male): the same labels have different codes, for example “Bachelor's degree” is 12 in 2017-2019 and 8 in 2022-2023.
+Codes relabeled as others were added in HIEDUC (female, male): the categories may have been redrawn, so the same code can mean something else, for example 5 is “9TH GRADE OR LESS” in 2017-2019 and “Some college, no degree” in 2022-2023.
+Codes added, dropped or reclassified in 15 variables, such as MARSTAT (female, male), HIEDUC (female, male), HIEDUC_I (female), and others. A variable is counted once per file, however many of its codes changed; reclassified means a code became missing or valid, or changed its kind of missing value.
+Notes on the connection in 5 variables: EVRMARRY (female, male), FMARITAL (female, male), FMARIT (female): from NCHS’s documentation, from the data, or a dated judgment, on each variable’s page under Across releases.
+Who is included changed in 17 variables, such as FMARNO (female), MARDAT01 (female), MARDIS01 (female), and others. For EVRMARRY (female, male), FMARITAL (female, male) and FMARIT (female), the change is pdt-nsfg’s judgment (2026-11-19), not a difference in NCHS’s universe text; each variable’s page gives the reason.
+Question wording changed in 11 variables, such as MARSTAT (female, male), ATTND14 (female, male), ATTNDNOW (female, male), and others.
+Weight and design: the weight is WGT2017_2019 in 2017-2019 and WGT2022_2023 in 2022-2023 (pdt-nsfg doesn’t connect them, so they appear below as in one release only); the variance stratum variable is SEST in 2017-2019 and VEST in 2022-2023 (pdt-nsfg doesn’t connect them, so they appear below as in one release only); the cluster (PSU) variable is SECU in 2017-2019 and VECL in 2022-2023 (pdt-nsfg doesn’t connect them, so they appear below as in one release only).
+Female respondents
+How to read the tables:
+What changed: codes renumbered , the same label has a different code; code added or dropped , a code in only one release; kind of missing value changed , a code that became missing or valid, or changed its kind of missing value; new labels for N codes , codes whose labels were reworded; label , the variable’s label; nothing in the documentation , the labels, codes, and (where given) who is included and the question are the same apart from case, spacing and markers like item numbers. That doesn’t mean the two releases measure the same thing.
+How connected: the basis for linking the variables across releases. NCHS says so : NCHS’s documentation names them as one variable. A rule : a written rule, such as “the same name”, applied the same way everywhere; not a statement by NCHS. A judgment : dated, with the reason on the variable’s page.
+Order: by the kind of change, the kinds most likely to need recoding first: renumbered codes; codes added, dropped or reclassified; who is included; question wording; names; other changes; nothing. It isn’t a measure of how much the meaning changed.
+33 variables in both releases.
+Variable What changed How connected
+HIEDUC codes renumbered (8, 9, 10, 12, 13, 15) ; codes added (1, 2, 3, 4); code dropped (14); codes relabeled as others were added (5, 6, 7, 11); label A rule
+HIEDUC_I code added (2) A rule
+INTENT code added (4) A rule
+MARDAT01 who is included; code added (9997); valid range; label A rule
+MARSTAT question wording; codes dropped (4, 5, 6); new labels for 3 codes; label NCHS says so
+wording_changed is what the summary states. codes_changed is from the two codebooks: 1-6 (married, cohabiting, widowed, divorced, separated, never married) in 2017-2019; 1-3 (married, living together, neither) in 2022-2023.
+POT12 question wording; code added (.); code dropped (7); label A rule
+RWANT question wording; code added (.); label A rule
+SAMLIFENUM code dropped (997); new labels for 10 codes; label A rule
+EVRMARRY who is included changed (a judgment, 2026-11-19); label; a note on the variable’s page A judgment, 2026-11-19
+FMARIT who is included changed (a judgment, 2026-11-19); label; a note on the variable’s page A judgment, 2026-11-19
+FMARITAL who is included changed (a judgment, 2026-11-19); label; a note on the variable’s page A judgment, 2026-11-19
+FMARNO who is included; new labels for 5 codes; label A rule
+MARDIS01 who is included; valid range; label A rule
+MAREND01 who is included; label A rule
+PARITY who is included; new labels for 5 codes; label A rule
+RELDLIFE who is included A rule
+ATTND14 question wording A rule
+ATTNDNOW question wording; label A rule
+ADDEXP new label for 1 code A rule
+AGEBABY1 label A rule
+AGER new labels for 34 codes A rule
+AGE_R new labels for 34 codes A rule
+CMINTVW valid range; label A rule
+CURRPRTS new labels for 2 codes; label A rule
+HISPRACE2 new label for 1 code; label A rule
+NCHILDHH new labels for 3 codes; label A rule
+RELIGION new label for 1 code A rule
+RMARITAL new labels for 3 codes; label A rule
+RSCRAGE new labels for 35 codes A rule
+STRLOPER new label for 1 code A rule
+TUBS label A rule
+CASEID nothing in the documentation A rule
+HYST nothing in the documentation A rule
+Only in 2017-2019: EVRMARRY_H (the same name in 2022-2023, not connected; no documented difference, but no source or rule connects them), MAREND01_H (the same name in 2022-2023, not connected; no documented difference, but no source or rule connects them), SECU , SEST , WGT2017_2019 (see Weight and design above).
+Only in 2022-2023: EVRMARRY_H (the same name in 2017-2019, not connected; no documented difference, but no source or rule connects them), FTFMODE , LMARSTAT , MAREND01_H (the same name in 2017-2019, not connected; no documented difference, but no source or rule connects them), RMARIT , SSMARCOH , VECL , VEST , WGT2022_2023 (see Weight and design above).
+Male respondents
+24 variables in both releases.
+Variable What changed How connected
+HIEDUC codes renumbered (8, 9, 10, 12, 13, 15) ; codes added (1, 2, 3, 4); code dropped (14); codes relabeled as others were added (5, 6, 7, 11); label A rule
+MARSTAT question wording; codes renumbered (8, 9) ; codes dropped (4, 5, 6); kind of missing value changed (8); new labels for 3 codes; label NCHS says so
+wording_changed is what the summary states. codes_changed is from the two codebooks: 1-6 (married, cohabiting, widowed, divorced, separated, never married) in 2017-2019; 1-3 (married, living together, neither) in 2022-2023.
+ATTND14 question wording; code added (8) A rule
+INTENT code added (4) A rule
+MFLASTP who is included; code dropped (7); label A rule
+POT12 question wording; code added (.); code dropped (7); label A rule
+EVRMARRY who is included changed (a judgment, 2026-11-19); label; a note on the variable’s page A judgment, 2026-11-19
+FMARITAL who is included changed (a judgment, 2026-11-19); label; a note on the variable’s page A judgment, 2026-11-19
+MAR1DISS who is included; new label for 1 code; label A rule
+MAREND01 who is included; label A rule
+RELDLIFE who is included A rule
+ATTNDNOW question wording; label A rule
+EVEROPER question wording A rule
+RWANT question wording; label A rule
+ADDEXP new label for 1 code A rule
+AGER new labels for 34 codes A rule
+AGE_R new labels for 34 codes A rule
+CMINTVW valid range; label A rule
+FMARNO new labels for 6 codes; label A rule
+HISPRACE2 new label for 1 code; label A rule
+MARDAT01 valid range; label A rule
+RMARITAL new labels for 3 codes; label A rule
+CASEID nothing in the documentation A rule
+RELIGION nothing in the documentation A rule
+Only in 2017-2019: BIOKIDS , SECU , SEST , WGT2017_2019 (see Weight and design above).
+Only in 2022-2023: EVBIOKID , FTFMODE , LMARSTAT , NUMBIOKID , VECL , VEST , WGT2022_2023 (see Weight and design above).
+Pregnancies reported by female respondents
+8 variables in both releases.
+Variable What changed How connected
+OUTCOME_I code dropped (1) A rule
+BIRTHORD who is included; new labels for 11 codes A rule
+CASEID who is included; label A rule
+AGEPREG label A rule
+OUTCOME new label for 1 code A rule
+PMARPREG label A rule
+PREGORDR new labels for 14 codes; label A rule
+RELIGION new label for 1 code A rule
+Only in 2017-2019: SECU , SEST , WGT2017_2019 (see Weight and design above).
+Only in 2022-2023: BABYSEX , BIRTHWGT , VECL , VEST , WGT2022_2023 (see Weight and design above).
+Source: National Center for Health Statistics, National Survey of Family Growth, public-use data files. Use is subject to the NCHS Data User Agreement (https://www.cdc.gov/nchs/policy/data-user-agreement.html): the data may be used only for statistical reporting and analysis, and users must not attempt to identify any person or link the data to identifiable data.
+Generated by the PublicDataToolkit library <version> from this repository's
+metadata, not by the publisher. Corrections to the publisher's documentation are marked
+confirmed when the evidence cited on the variable's page supports them, and
+proposed when they are the repository's reading.
+About this site .

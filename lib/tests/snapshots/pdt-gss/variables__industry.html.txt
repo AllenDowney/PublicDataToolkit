@@ -1,0 +1,304 @@
+industry
+General Social Survey › 7224r3a About · Using pdt-gss
+industry
+R's industry code (1970)
+This page documents industry in GSS 1972-2024 Cross-Sectional Cumulative Data, Release 3a (release 7224r3a): the question, the response codes, the years it was asked in, and how to load it. It also traces how it changed across releases and shows where each fact came from.
+Release
+7224r3a
+Years
+17 of the 35 years, 1972–1990
+Kind of answer
+Stored as whole numbers
+Other releases
+In 2 releases, 7224r3–7224r3a; see Across releases below.
+NORC’s documentation
+gssdataexplorer.norc.org, industry
+Question
+A. What kind of work do you (did you normally) do? That is, what (is/was) your job called?
+OCCUPATION: [See REMARKS]
+B. What (do/did) you actually do in that job? Tell me, what (are/were) some of your main duties?
+C. What kind of place (do/did) you work for?
+INDUSTRY: [See REMARKS]
+D. What (do/did) they (make/do)?
+E. (Are/Were) you self employed or (do/did) you work for someone else?
+F. (Are/Were) you employed by the federal, state or local government or by a private employer (including non-profit organizations)?
+G. About how much time (does/did) it usually take you to travel to work - about how many minutes?
+Codes
+The first 213 codes are the shared code list Codes shared by industry, spind, paind16, used by every variable that names it ( Another package: gssrdoc's gss_doc table (GSS Data Explorer documentation), version 0.9 . Valid codes and labels, identical in each variable that names this list; stored once by rule gss_shared_code_lists 0.1. ); the rest are this variable's own.
+Code Label Status In an extract
+17 agricultural production not missing 17
+18 agricultural services, except horticultural not missing 18
+19 horticultural services not missing 19
+27 forestry not missing 27
+28 fisheries not missing 28
+47 metal mining not missing 47
+48 coal mining not missing 48
+49 crude petroleum and natural gas extractions not missing 49
+57 nonmetallic mining and quarrying, except fuel not missing 57
+67 general building contractors not missing 67
+68 general contractors, except building not missing 68
+69 special trade contractors not missing 69
+77 not specified construction not missing 77
+107 logging not missing 107
+108 sawmills, planing mills, and mill work not missing 108
+109 miscellaneous wood products not missing 109
+118 furniture fixtures not missing 118
+119 glass and glass products not missing 119
+127 cement concrete, gypsum, and plaster products not missing 127
+128 structural clay products not missing 128
+137 pottery and related products not missing 137
+138 miscellaneous nonmetallic mineral and stone products not missing 138
+139 blast furnaces, steel works, rolling and finishing mills not missing 139
+147 other primary iron and steel industries not missing 147
+148 primary aluminum industries not missing 148
+149 other primary nonferrous industries not missing 149
+157 cutlery, hand tools, and other hardware not missing 157
+158 fabricated structural metal products not missing 158
+159 screw machine products not missing 159
+167 metal stamping not missing 167
+168 miscellaneous fabricated metal products not missing 168
+169 not specified metal industries not missing 169
+177 engines and turbines not missing 177
+178 farm machinery and equipment not missing 178
+179 construction and material handling machines not missing 179
+187 metalworking machinery not missing 187
+188 office and accounting machines not missing 188
+189 electronic computing equipment not missing 189
+197 machinery, except electrical, n.e.c. not missing 197
+198 not specified machinery not missing 198
+199 household appliances not missing 199
+207 radio, t.v., and communication equipment not missing 207
+208 electrical machinery, equipment, and supplies, n.e.c. not missing 208
+209 not specified electrical machinery, equipment, and supplies not missing 209
+219 motor vehicles and motor vehicle equipment not missing 219
+227 aircraft and parts not missing 227
+228 ship and boat building and repairing not missing 228
+229 railroad locomotives and equipment not missing 229
+237 mobile dwellings and campers not missing 237
+238 cycles and miscellaneous transportation equipment not missing 238
+239 scientific and controlling instruments not missing 239
+247 optical and health services supplies not missing 247
+248 photographic equipment and supplies not missing 248
+249 watches, clocks, and clockwork-operated devices not missing 249
+257 not specified professional equipment not missing 257
+258 ordinance not missing 258
+259 miscellaneous manufacturing industries not missing 259
+268 meat products not missing 268
+269 dairy products not missing 269
+278 canning and preserving fruits, vegetables, and sea foods not missing 278
+279 grain-mill products not missing 279
+287 bakery products not missing 287
+288 confectionery and related products not missing 288
+289 beverage industries not missing 289
+297 miscellaneous food preparation and kindred products not missing 297
+298 not specified food industries not missing 298
+299 tobacco manufactures not missing 299
+307 knitting mills not missing 307
+308 dyeing and finishing textiles, except wool and knit goods not missing 308
+309 floor coverings, except hard surface not missing 309
+317 yarn, thread, and fabric mills not missing 317
+318 miscellaneous textile mill products not missing 318
+319 apparel and accessories not missing 319
+327 miscellaneous fabricated textile products not missing 327
+328 pulp, paper and paperboard mills not missing 328
+329 miscellaneous paper and pulp products not missing 329
+337 paperboard containers and boxes not missing 337
+338 newspaper publishing and printing not missing 338
+339 printing, publishing, and allied industries, except newspapers not missing 339
+347 industrial chemicals not missing 347
+348 plastics, synthetics and resins, except fibers not missing 348
+349 synthetic fibers not missing 349
+357 drugs and medicines not missing 357
+358 soaps and cosmetics not missing 358
+359 paints, varnishes, and related products not missing 359
+367 agricultural chemicals not missing 367
+368 miscellaneous chemicals not missing 368
+369 not specified chemicals and allied products not missing 369
+377 petroleum refining not missing 377
+378 miscellaneous petroleum and coal products not missing 378
+379 rubber products not missing 379
+387 miscellaneous plastic products not missing 387
+388 tanned, curried, and finished leather not missing 388
+389 footwear, except rubber not missing 389
+397 leather products, except footwear not missing 397
+398 not specified manufacturing industries not missing 398
+407 railroads and railway express not missing 407
+408 street railways and bus lines not missing 408
+409 taxicab service not missing 409
+417 trucking service not missing 417
+418 warehousing and storage not missing 418
+419 water transportation not missing 419
+427 air transportation not missing 427
+428 pipe lines, except natural gas not missing 428
+429 services incidental to transportation not missing 429
+447 radio broadcasting and television not missing 447
+448 telephone (wire and radio) not missing 448
+449 telegraph and miscellaneous communication services not missing 449
+467 electric light and power not missing 467
+468 electric-gas utilities not missing 468
+469 gas and steam supply systems not missing 469
+477 water supply not missing 477
+478 sanitary services not missing 478
+479 other and not specified utilities not missing 479
+507 motor vehicles and equipment not missing 507
+508 drugs, chemicals, and allied products not missing 508
+509 dry goods and apparel not missing 509
+527 food and related products not missing 527
+528 farm products-raw materials not missing 528
+529 electrical goods not missing 529
+537 hardware, plumbing, and heating supplies not missing 537
+538 not specified electrical and hardware products not missing 538
+539 machinery equipment and supplies not missing 539
+557 metals and minerals, n.e.c. not missing 557
+558 petroleum products not missing 558
+559 scrap and waste materials not missing 559
+567 alcoholic beverages not missing 567
+568 paper and its products not missing 568
+569 lumber and construction materials not missing 569
+587 wholesalers, n.e.c. not missing 587
+588 not specified wholesale trade not missing 588
+607 lumber and building material retailing not missing 607
+608 hardware and farm equipment stores not missing 608
+609 department and mail order establishments not missing 609
+617 limited price variety stores not missing 617
+618 vending machine operators not missing 618
+619 direct selling establishments not missing 619
+627 misc. general merchandise stores not missing 627
+628 grocery stores not missing 628
+629 dairy product stores not missing 629
+637 retail bakeries not missing 637
+638 food stores, n.e.c. not missing 638
+639 motor vehicle dealers not missing 639
+647 tire, battery, and accessory dealers not missing 647
+648 gasoline service stations not missing 648
+649 miscellaneous vehicle dealers not missing 649
+657 apparel and accessories stores, except shoe stores not missing 657
+658 shoe stores not missing 658
+667 furniture and home furnishing stores not missing 667
+668 household appliances, tv, and radio stores not missing 668
+669 eating and drinking places not missing 669
+677 drug stores not missing 677
+678 liquor stores not missing 678
+679 farm and garden supply stores not missing 679
+687 jewelry stores not missing 687
+688 fuel and ice dealers not missing 688
+689 retail florists not missing 689
+697 miscellaneous retail stores not missing 697
+698 not specified retail trade not missing 698
+707 banking not missing 707
+708 credit agencies not missing 708
+709 security, commodity brokerage, and investment companies not missing 709
+717 insurance not missing 717
+718 real estate, incl. real estate-insurance-law offices not missing 718
+727 advertising not missing 727
+728 services to dwellings and other buildings not missing 728
+729 commercial research, development, and testing labs not missing 729
+737 employment and temporary help agencies not missing 737
+738 business management and consulting services not missing 738
+739 computer programming services not missing 739
+747 detective and protective services not missing 747
+748 business services, n.e.c. not missing 748
+749 automobile services, except repair not missing 749
+757 automobile repair and related services not missing 757
+758 electrical repair shops not missing 758
+759 miscellaneous repair services not missing 759
+769 private households not missing 769
+777 hotels and motels not missing 777
+778 lodging places, except hotels and motels not missing 778
+779 laundering, cleaning, and other garment services not missing 779
+787 beauty shops not missing 787
+788 barber shops not missing 788
+789 shoe repair shops not missing 789
+797 dressmaking shops not missing 797
+798 miscellaneous personal services not missing 798
+807 theaters and motion pictures not missing 807
+808 bowling alleys, billiard and pool parlors not missing 808
+809 miscellaneous entertainment and recreation services not missing 809
+828 offices of physicians not missing 828
+829 offices of dentists not missing 829
+837 offices of chiropractors not missing 837
+838 hospitals not missing 838
+839 convalescent institutions not missing 839
+847 offices of health practitioners,n.e.c. not missing 847
+848 health services, n.e.c. not missing 848
+849 legal services not missing 849
+857 elementary and secondary schools not missing 857
+858 colleges and universities not missing 858
+859 libraries not missing 859
+867 educational services, n.e.c. not missing 867
+868 not specified educational services not missing 868
+869 museums, art galleries, and zoos not missing 869
+877 religious organizations not missing 877
+878 welfare services not missing 878
+879 residential welfare facilities not missing 879
+887 nonprofit membership organizations not missing 887
+888 engineering and architectural services not missing 888
+889 accounting, auditing, and bookkeeping services not missing 889
+897 miscellaneous professional and related services not missing 897
+907 postal service not missing 907
+917 federal public administration not missing 917
+927 state public administration not missing 927
+937 local public administration not missing 937
+.m unresolved: the sources don’t say empty
+.n unresolved: the sources don’t say empty
+.y unresolved: the sources don’t say empty
+Which codes are missing values, and of what kind: A rule reading GSS 1972-2024 cumulative file, Stata, Release 3a . Occurs 49434 times; no label, or a label the rule doesn't know.
+Rule: gss_extended_missing_types , version 0.3
+Years
+year nonmissing values
+1972 1,420
+1973 1,338
+1974 1,344
+1975 1,344
+1976 1,352
+1977 1,416
+1978 1,404
+1980 1,345
+1982 1,720
+1983 1,486
+1984 1,379
+1985 1,453
+1986 1,365
+1987 1,716
+1988 1,393
+1989 1,438
+1990 1,294
+Numbers are nonmissing values.
+Get the data
+from pdt.extract import extract
+ex = extract(".", "7224r3a", ['id', 'year', 'industry', 'wtssps', 'vstrat', 'vpsu'])
+ex.frame
+wtssps is the file’s weight, and vstrat and vpsu are its variance strata and clusters. See Using pdt-gss to set up, get the data, and load it from Python.
+Groups
+Battery: What kind of work do you (did you normally) do? That is, what (is/was) your job called? (1 variables)
+Subject: Industry (1 variables)
+Subject: Occupation (1 variables)
+Across releases
+industry is in 2 releases, from 7224r3 to 7224r3a, always under this name. pdt-gss connects each release to the next and lists what changed in NORC’s documentation and data.
+Release Name Nonmissing values What changed from the release before How the connection was made
+7224r3 industry 1972-1990 (first release)
+7224r3a industry 1972-1990 nothing in the documentation a rule (gss_same_name_same_item)
+“Nothing in the documentation” means the labels, codes, and (where given) who is included and the question are the same apart from case, spacing and markers like item numbers; it doesn’t mean the two releases measure the same thing.
+Where each fact came from
+Fact Source
+Everything not listed below Another package: gssrdoc's gss_doc table (GSS Data Explorer documentation), version 0.9 . gssrdoc 0.9 documents release 7224r3, not 7224r3a: question text, value labels, availability and subjects describe 7224r3. The variable label and the missing codes that occur come from this release's Stata file. NORC's release notes list what changed (metadata/links.jsonl).
+Which codes are missing values A rule reading GSS 1972-2024 cumulative file, Stata, Release 3a . Stata extended missing values that occur in this variable; types from their gssrdoc labels.
+Rule: gss_extended_missing_types , version 0.3
+Label The data: GSS 1972-2024 cumulative file, Stata, Release 3a .
+Codes and labels Another package: gssrdoc's gss_doc table (GSS Data Explorer documentation), version 0.9 . Valid codes and labels from gssrdoc; missing codes are the Stata extended missing values that occur in this variable in the data file.
+Stored as (whole numbers) A rule reading GSS 1972-2024 cumulative file, Stata, Release 3a . string for Stata strings; else integer if every value in the data is whole, else float.
+Rule: storage_type_from_values , version 0.1
+Question text A rule reading gssrdoc's gss_doc table (GSS Data Explorer documentation), version 0.9 . gssrdoc's question text with doubled apostrophes undoubled; stem and item split by rule.
+Rule: gssrdoc_text , version 0.1
+Nonmissing count The data: GSS 1972-2024 cumulative file, Stata, Release 3a . gssrdoc has no per-year counts for this variable; years and n counted in the data.
+Code list A rule reading gssrdoc's gss_doc table (GSS Data Explorer documentation), version 0.9 .
+Rule: gss_shared_code_lists , version 0.1
+More from NORC’s documentation
+Modules
+Core
+Using NORC’s data: https://gss.norc.org/terms-and-conditions.html
+Generated by the PublicDataToolkit library <version> from this repository's
+metadata, not by the publisher. Corrections to the publisher's documentation are marked
+confirmed when the evidence cited on the variable's page supports them, and
+proposed when they are the repository's reading.
+About this site .

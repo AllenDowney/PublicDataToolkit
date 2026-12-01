@@ -1,0 +1,67 @@
+PERLIS
+Current Population Survey, Annual Social and Economic Supplement (CPS ASEC) › 2025 / person About · Using pdt-cps-asec
+PERLIS
+POVERTY LEVEL OF PERSONS (SUBFAMILY MEMBERS HAVE PRIMARY FAMILY RECODE)
+This page documents PERLIS in the 2025 person file: who is included, its codes, and how to load it. It also traces how it changed across releases and shows where each fact came from.
+Release
+2025 / person
+Nonmissing values
+141,922
+Kind of value
+Ordered categories; stored as whole numbers
+Other releases
+In 7 releases, 2019–2025; see Across releases below.
+Census’s documentation
+CPS ASEC 2025 public-use data dictionary (PDF) , page 63, under PERLIS
+Who is included
+As Census states it:
+All people in families and unrelated individuals aged 15 and older
+Codes
+Code Label Status In an extract
+-1 NOT IN POVERTY UNIVERSE missing: inapplicable empty, or your value with missing={"inap": …}
+1 BELOW POVERTY LEVEL not missing 1
+2 100 - 124 PERCENT OF THE POVERTY LEVEL not missing 2
+3 125 - 149 PERCENT OF THE POVERTY LEVEL not missing 3
+4 150 AND ABOVE THE POVERTY LEVEL not missing 4
+Which codes are missing values, and of what kind: A rule reading CPS ASEC 2025 public-use data dictionary (PDF) . Census's dictionary doesn't mark which codes are missing values; the code's label (such as “niu” or “Not in universe”) says it is one, and of which kind.
+Rule: cps_missing_from_labels , version 0.1
+The converted file keeps each missing-value code in the companion column PERLIS__code ; an extract leaves it out unless you ask for it with codes=True .
+Get the data
+from pdt.extract import extract
+ex = extract(".", "2025", ['PH_SEQ', 'P_SEQ', 'PERLIS', 'MARSUPWT'], table="person")
+ex.frame
+MARSUPWT is the file’s weight. See Using pdt-cps-asec to set up, get the data, and load it from Python.
+Across releases
+PERLIS is in 7 releases, from 2019 to 2025, always under this name. pdt-cps-asec connects each release to the next release that has it and lists what changed in Census’s documentation. These connections document continuity and changes across releases; they don’t establish that the variables are comparable, or decide how you should combine the data (see Combine releases ).
+Check before combining:
+Changes in Census’s documentation:
+A note on the connection for 2019 → 2020: read it below before combining.
+Codes added in 2020.
+Who is included changed in 2020.
+Release Name Nonmissing values What changed from the release before How the connection was made
+2019 PERLIS 180,101 (first release)
+2020 PERLIS 157,662 who is included; codes added (-1) a rule (cps_same_name)
+2021 – 2025 PERLIS 141,922 to 163,253 nothing in the documentation a rule (cps_same_name)
+“Nothing in the documentation” means the labels, codes, and (where given) who is included and the question are the same apart from case, spacing and markers like item numbers; it doesn’t mean the two releases measure the same thing.
+The changes, release by release
+2019 → 2020: who is included; codes added (-1)
+Code 2019 2020
+-1 — NOT IN POVERTY UNIVERSE (missing: inapplicable)
+Who is included: “All Persons” in 2019; “All people in families and unrelated individuals aged 15 and older” in 2020.
+How the connection was made: a rule (cps_same_name 0.2) . Census keeps a variable's name from one ASEC year to the next but publishes no crosswalk, so the rule links the variables with the same name, then compares their entries in the 2019 and 2020 data dictionaries (cps-asec-2019-dictionary, cps-asec-2020-dictionary): range, label, universe, and codes with their labels, ignoring case and spacing. Every difference it finds is listed as a change; the shared name is the basis for the link, not that the entries match.
+Note: Counted in Census's data files on 2026-11-29; Census doesn't state this. The 2019 file has no -1 code. The 239 children under 15 in it whose relationship to the reference person (A_EXPRRP) is foster child (11), partner or roommate (13), or nonrelative without relatives (14) are all coded 1, below poverty level. In 2020 the same groups are coded -1, not in poverty universe: 213 of the 297 people coded -1. The other 84 are nonrelatives with relatives (12) under 15. So a 2019 count of people below poverty from PERLIS includes children that the 2020 universe leaves out.
+Where each fact came from
+Fact Source
+Everything not listed below Census’s CPS ASEC 2025 public-use data dictionary (PDF) .
+Codes and labels A rule reading CPS ASEC 2025 public-use data dictionary (PDF) . Codes and labels as listed under Values in Census's data dictionary. Where the dictionary describes a stretch of values instead of listing codes, it's under Valid range.
+Rule: cps_dictionary_values , version 0.1
+Nonmissing count The data: CPS ASEC 2025 public-use file, CSV (household, family and person files, and replicate weights) . The number of values in Census's data file that aren't missing-value codes.
+Kind of value (ordered categories) A judgment, 2026-11-19.
+Stored as (whole numbers) A rule reading CPS ASEC 2025 public-use file, CSV (household, family and person files, and replicate weights) . Census's dictionary doesn't declare a type. Whole numbers when every value in Census's data file is a whole number, otherwise decimal numbers.
+Rule: storage_type_from_values , version 0.1
+Using Census’s data: https://www.census.gov/about/policies.html
+Generated by the PublicDataToolkit library <version> from this repository's
+metadata, not by the publisher. Corrections to the publisher's documentation are marked
+confirmed when the evidence cited on the variable's page supports them, and
+proposed when they are the repository's reading.
+About this site .

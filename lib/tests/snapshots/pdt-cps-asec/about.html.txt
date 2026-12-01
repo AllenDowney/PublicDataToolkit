@@ -1,0 +1,44 @@
+About pdt-cps-asec
+Current Population Survey, Annual Social and Economic Supplement (CPS ASEC) About · Using pdt-cps-asec
+About pdt-cps-asec
+If you're considering using pdt-cps-asec in your research, this page explains where its information comes from, how the data and documentation are checked, what the checks establish and what they don't, and how to cite and use the results.
+How the repository was built
+pdt-cps-asec is part of PublicDataToolkit , an open-source project that turns public datasets into well-documented repositories with the same structure, so the same tools work with each of them. Contributions are welcome: more CPS ASEC variables, corrections, and other datasets.
+pdt-cps-asec was built with AI assistance, following the toolkit's instructions. AI tools read Census's documentation and data files and recorded what they say in structured records, with the source of each fact and each judgment labeled. Automated checks (below) test that the records are consistent with the data and that the conversion is faithful; they don't guarantee that every interpretation is right. The aim is work that anyone can inspect, share and correct.
+Where each piece of information comes from
+Every fact in pdt-cps-asec is labeled with where it came from, and each variable's page shows the label next to the fact:
+Source What it means
+Census's documentation Copied from the publisher's codebooks, questionnaires or other documentation, word for word
+The data files Counted or read from the publisher's data files, such as which releases have a variable
+A rule Derived by applying a documented rule the same way everywhere, such as classifying a code labeled “REFUSED” as a refusal, or connecting variables with the same name in two releases and listing what differs
+A judgment Decided case by case, with its reason and date
+How it's checked
+Before changes are published, pdt check and the data build confirm that:
+pdt-cps-asec's converted files hold exactly the variables it has records for: every column has a record, and every record has a column;
+every code the conversion sets aside as missing appears in the variable's record, with its label and kind, and the releases each variable is listed in match the data;
+the records follow the same structure as every other PublicDataToolkit repository;
+for the variables it covers, the converted data, with the missing-value codes put back, give the publisher's original values, cell by cell.
+These checks show that pdt-cps-asec is consistent with the publisher's files. They don't show that every judgment is right, or that every code meaning a missing answer was recognized as one, which is why judgments are labeled and corrections carry their evidence.
+Relationship to Census
+pdt-cps-asec is not a product of Census, and Census has not reviewed or endorsed it. Census's documentation remains the authoritative record of what Census published. pdt-cps-asec doesn't change it silently: where it finds an error or an ambiguity, it keeps the original and records a correction separately, with the evidence. The publisher's own page for the dataset is https://www.census.gov/data/datasets/time-series/demo/cps/cps-asec.html .
+Releases
+Each release is one ASEC year. Income, poverty and work experience refer to the calendar year before it (the 2024 ASEC asks about 2023).
+Terms of use
+What Census says about using its data
+Census states no terms of use on the CPS ASEC download page. Its citation guidance (https://www.census.gov/about/policies/citation.html) recommends citing the data and says that conclusions drawn from them are the user's own responsibility. Its data API terms (https://www.census.gov/data/developers/about/terms-of-service.html), which cover data taken through the API rather than downloaded files, bar using the data, alone or with other data, to identify any person or household. The terms: https://www.census.gov/about/policies.html .
+What pdt-cps-asec shares, and why
+pdt-cps-asec shares its documentation of the variables, which quotes Census's labels and codes word for word, and it has no data release of its own: you get the data from Census.
+A judgment, 2026-11-29: The public-use files and their documentation are works of the US government, which copyright doesn't protect (17 U.S.C. 105), and the ASEC pages state no restriction on use or redistribution, so the data, the documentation and pdt-cps-asec's records of them may be shared, citing Census as the source. This is pdt-cps-asec's reading of the terms, not legal advice.
+pdt-cps-asec's own code is under the MIT License, and its documentation (this site included) is under CC BY 4.0, for what the repository wrote. Material quoted or copied from the publisher keeps its own status and terms.
+How to cite
+Suggested citation: Census gives none for the ASEC files; its citation guidance recommends citing the data, and this is one way to do that: U.S. Census Bureau and U.S. Bureau of Labor Statistics, Current Population Survey, Annual Social and Economic Supplement (CPS ASEC), public-use file, [ASEC year], https://www.census.gov/data/datasets/time-series/demo/cps/cps-asec.html, accessed on [date]. Name each release you use.
+This repository: pdt-cps-asec: documentation and data for the Current Population Survey, Annual Social and Economic Supplement (CPS ASEC), PublicDataToolkit, https://github.com/AllenDowney/pdt-cps-asec. Add the year and the Git commit or tagged release you used, so your results can be reproduced.
+Reporting an error
+An error in Census's documentation (a wrong label, a missing code): open an issue at https://github.com/AllenDowney/pdt-cps-asec/issues with where you found it. The maintainers will look into it and, where it holds up, record a correction with the evidence and say whether it was reported to Census.
+An error in pdt-cps-asec (a wrong link between releases, a code classified wrongly, a variable left out): open an issue at the same place.
+Using Census’s data: https://www.census.gov/about/policies.html
+Generated by the PublicDataToolkit library <version> from this repository's
+metadata, not by the publisher. Corrections to the publisher's documentation are marked
+confirmed when the evidence cited on the variable's page supports them, and
+proposed when they are the repository's reading.
+About this site .

@@ -1,0 +1,66 @@
+What changed from 7224r3 to 7224r3a
+General Social Survey About · Using pdt-gss
+What changed from 7224r3 to 7224r3a
+This page compares the variables pdt-gss includes from the 7224r3 and 7224r3a releases of the GSS. It lists the variables in both releases with what changed in NORC’s documentation of each, and the variables in only one release. The comparison covers labels, codes, valid ranges, implied decimals, question wording and who is included (the documented universe: the people, families or households a variable applies to). A variable whose documentation didn’t change isn’t shown to measure the same thing, and decisions about recoding or combining releases are yours (see Years, ballots and releases ).
+NORC’s own account: Release Notes for GSS 1972-2024 Release 3a (July 2026), with the notes for Releases 3, 2 and 1 (PDF) ; What's New in 2024 - The Latest on GSS Methodology, Release 3a (PDF) .
+Check first
+Data revised by NORC in 3 variables: dwellpre , racopen , strvbias . The table gives NORC’s reason for each, from its release notes.
+Codes added, dropped or reclassified in 1 variable: dwellpre . A variable is counted once per file, however many of its codes changed; reclassified means a code became missing or valid, or changed its kind of missing value.
+Question wording changed in 1 variable: strvbias .
+Renamed: strvbiasy → strvbias .
+Variables
+How to read the tables:
+Name in 7224r3: the variable’s name in the earlier release, in code style where the spelling differs.
+What changed: codes renumbered , the same label has a different code; code added or dropped , a code in only one release; kind of missing value changed , a code that became missing or valid, or changed its kind of missing value; data revised , the publisher says it changed values in the data; new labels for N codes , codes whose labels were reworded; label , the variable’s label; nothing in the documentation , the labels, codes, and (where given) who is included and the question are the same apart from case, spacing and markers like item numbers. That doesn’t mean the two releases measure the same thing.
+How connected: the basis for linking the variables across releases. NORC says so : NORC’s documentation names them as one variable. A rule : a written rule, such as “the same name”, applied the same way everywhere; not a statement by NORC. A judgment : dated, with the reason on the variable’s page.
+Order: by the kind of change, the kinds most likely to need recoding first: renumbered codes; codes added, dropped or reclassified; who is included; question wording; names; other changes; nothing. It isn’t a measure of how much the meaning changed.
+36 variables in both releases, in 37 connections.
+Variable Name in 7224r3 What changed How connected
+dwellpre dwellpre code dropped (.x); data revised (NORC says so) NORC says so
+Years affected: 2024. NORC's fix: Recoded to .y "Not available in this year". The relations are pdt-gss's reading of NORC's entry.
+racopen racopen data revised (NORC says so) NORC says so
+Years affected: 2024. NORC's fix: Included. The relations are pdt-gss's reading of NORC's entry.
+strvbias strvbias data revised (NORC says so) NORC says so
+Years affected: 2021. NORC's fix: STRVBIAS expanded, STRVBIASY removed. The relations are pdt-gss's reading of NORC's entry.
+strvbias strvbiasy name (strvbiasy → strvbias); question wording; label NORC says so
+Years affected: 2021. NORC's fix: STRVBIAS expanded, STRVBIASY removed. The relations are pdt-gss's reading of NORC's entry.
+abany abany nothing in the documentation A rule
+abcon1 abcon1 nothing in the documentation A rule
+abcon2 abcon2 nothing in the documentation A rule
+abcon3 abcon3 nothing in the documentation A rule
+abdefect abdefect nothing in the documentation A rule
+agape1 agape1 nothing in the documentation A rule
+agape2 agape2 nothing in the documentation A rule
+agape3 agape3 nothing in the documentation A rule
+agape4 agape4 nothing in the documentation A rule
+age age nothing in the documentation A rule
+ballot ballot nothing in the documentation A rule
+id id nothing in the documentation A rule
+industry industry nothing in the documentation A rule
+natfare natfare nothing in the documentation A rule
+racfew racfew nothing in the documentation A rule
+rachaf rachaf nothing in the documentation A rule
+racschol racschol nothing in the documentation A rule
+sex sex nothing in the documentation A rule
+vote68 vote68 nothing in the documentation A rule
+vote72 vote72 nothing in the documentation A rule
+vote76 vote76 nothing in the documentation A rule
+vote80 vote80 nothing in the documentation A rule
+vote84 vote84 nothing in the documentation A rule
+vote88 vote88 nothing in the documentation A rule
+vote92 vote92 nothing in the documentation A rule
+vpsu vpsu nothing in the documentation A rule
+vstrat vstrat nothing in the documentation A rule
+wtss wtss nothing in the documentation A rule
+wtssall wtssall nothing in the documentation A rule
+wtssnr wtssnr nothing in the documentation A rule
+wtssnrps wtssnrps nothing in the documentation A rule
+wtssps wtssps nothing in the documentation A rule
+year year nothing in the documentation A rule
+Only in 7224r3a: vote_ts .
+Using NORC’s data: https://gss.norc.org/terms-and-conditions.html
+Generated by the PublicDataToolkit library <version> from this repository's
+metadata, not by the publisher. Corrections to the publisher's documentation are marked
+confirmed when the evidence cited on the variable's page supports them, and
+proposed when they are the repository's reading.
+About this site .

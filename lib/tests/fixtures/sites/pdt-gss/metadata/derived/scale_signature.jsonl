@@ -1,0 +1,3 @@
+{"target": {"variable": "natfare"}, "property": "scale_signature", "value": "spending_3", "rule": "scale_signature_from_valid_labels", "rule_version": "0.2"}
+{"target": {"variable": "abdefect"}, "property": "scale_signature", "value": "yes_no", "rule": "scale_signature_from_valid_labels", "rule_version": "0.2"}
+{"target": {"variable": "abany"}, "property": "scale_signature", "value": "yes_no", "rule": "scale_signature_from_valid_labels", "rule_version": "0.2"}

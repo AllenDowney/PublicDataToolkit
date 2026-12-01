@@ -1,0 +1,81 @@
+standard_version: "0.1"
+id: gss
+title: General Social Survey
+short_title: GSS
+kind: survey   # STANDARD.md §2.1: survey, administrative or portal
+publisher:
+  name: NORC at the University of Chicago
+  short_name: NORC
+  url: https://www.norc.org/
+url: https://gss.norc.org/
+description: >
+  The General Social Survey (GSS) is a repeated cross-sectional survey of US
+  adults about their attitudes, behaviors and attributes, conducted by NORC at
+  the University of Chicago since 1972. From 1988 on, the sample is split
+  across ballots, so many questions were asked of only part of the sample in a
+  given year.
+citation: >
+  Davern, Michael; Bautista, Rene; Freese, Jeremy; Herd, Pamela; and Morgan,
+  Stephen L.; General Social Survey 1972-2024. [Machine-readable data file].
+  Principal Investigator, Michael Davern; Co-Principal Investigators, Rene
+  Bautista, Jeremy Freese, Pamela Herd, and Stephen L. Morgan. NORC ed.
+  Chicago, 2026. 1 datafile (Release 3a) and 1 codebook (2024 Release 3a).
+terms:
+  url: https://gss.norc.org/terms-and-conditions.html
+  summary: >
+    NORC's terms ask anyone who uses GSS data in publications or presentations
+    to cite it (the citation is below), and to make responsible use of the data,
+    software and documentation; NORC provides them as is, without warranty.
+  basis: >
+    pdt-gss's documentation of the variables quotes NORC's text from two
+    places: the variable labels from NORC's Stata data file, and the question
+    text and value labels from the GSS Data Explorer, through the gssrdoc R
+    package. The 2024 GSS codebook (Release 3a) grants permission to use, copy,
+    modify, publish and distribute it, free of charge, if NORC's copyright and
+    permission notice is included, and NOTICE.md carries the notice. But that
+    codebook documents only the variables in the 2024 survey, and only part of
+    pdt-gss's text appears in it. For the rest, NORC's terms don't say whether
+    it may be quoted, and NORC's website copyright notice asks for written
+    consent to reproduce the site's contents, so whether pdt-gss may share it
+    is not settled. NORC's terms don't address redistributing the public-use
+    data files either, so pdt-gss doesn't distribute the data: get it from NORC.
+  data: build-only
+  documentation: ship
+  metadata: ship
+  llm_processing: allowed
+  reviewed_by: Allen Downey
+  reviewed_on: "2026-11-29"
+naming:
+  case: lower
+  note: The Stata file and gssrdoc use lowercase names; NORC's PDF codebook uses uppercase.
+dimensions:
+  wave:
+    label: year
+    column: year
+  form:
+    label: ballot
+    column: ballot
+    codes: {"1": A, "2": B, "3": C, "4": D}
+    note: >
+      From 1988 on, the sample is split across ballots A, B and C (and D from
+      2002), and many items are asked on some ballots only.
+design:
+  weights: [wtssps, wtssnrps, wtssall, wtss, wtssnr]
+  strata: vstrat
+  psu: vpsu
+  note: >
+    Which weight suits an analysis is your choice. wtssps and wtssnrps cover
+    1972-2024 and 2004-2024; wtssall, wtss and wtssnr end in 2018. The 2024
+    follow-on items have their own weights (wtssps_next, wtssnrps_next). The
+    variance strata (vstrat) and clusters (vpsu) start in 1975.
+releases:
+  - id: 7224r3a
+    label: GSS 1972-2024 Cross-Sectional Cumulative Data, Release 3a
+    status: current
+    key: [year, id]
+    sources: [gssrdoc, gss-stata-7224r3a, gss-codebook-2024r3a, gss-release-notes-7224r3a, gss-whats-new-7224r3a]
+  - id: 7224r3
+    label: GSS 1972-2024 Cross-Sectional Cumulative Data, Release 3
+    status: superseded
+    key: [year, id]
+    sources: [gssrdoc, gss-stata-7224r3]

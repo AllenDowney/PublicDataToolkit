@@ -1,0 +1,44 @@
+About pdt-nlsy97
+National Longitudinal Survey of Youth 1997 (NLSY97) About · Using pdt-nlsy97
+About pdt-nlsy97
+If you're considering using pdt-nlsy97 in your research, this page explains where its information comes from, how the data and documentation are checked, what the checks establish and what they don't, and how to cite and use the results.
+How the repository was built
+pdt-nlsy97 is part of PublicDataToolkit , an open-source project that turns public datasets into well-documented repositories with the same structure, so the same tools work with each of them. Contributions are welcome: more NLSY97 variables, corrections, and other datasets.
+pdt-nlsy97 was built with AI assistance, following the toolkit's instructions. AI tools read NLS's documentation and data files and recorded what they say in structured records, with the source of each fact and each judgment labeled. Automated checks (below) test that the records are consistent with the data and that the conversion is faithful; they don't guarantee that every interpretation is right. The aim is work that anyone can inspect, share and correct.
+Where each piece of information comes from
+Every fact in pdt-nlsy97 is labeled with where it came from, and each variable's page shows the label next to the fact:
+Source What it means
+NLS's documentation Copied from the publisher's codebooks, questionnaires or other documentation, word for word
+The data files Counted or read from the publisher's data files
+A rule Derived by applying a documented rule the same way everywhere, such as classifying a code labeled “REFUSED” as a refusal
+A judgment Decided case by case, with its reason and date
+How it's checked
+Before changes are published, pdt check and the data build confirm that:
+pdt-nlsy97's converted files hold exactly the variables it has records for: every column has a record, and every record has a column;
+every code the conversion sets aside as missing appears in the variable's record, with its label and kind, and the survey years each variable is listed in match the data;
+the records follow the same structure as every other PublicDataToolkit repository;
+for the variables it covers, the converted data, with the missing-value codes put back, give the publisher's original values, cell by cell.
+These checks show that pdt-nlsy97 is consistent with the publisher's files. They don't show that every judgment is right, or that every code meaning a missing answer was recognized as one, which is why judgments are labeled and corrections carry their evidence.
+Relationship to NLS
+pdt-nlsy97 is not a product of NLS, and NLS has not reviewed or endorsed it. NLS's documentation remains the authoritative record of what NLS published. pdt-nlsy97 doesn't change it silently: where it finds an error or an ambiguity, it keeps the original and records a correction separately, with the evidence. The publisher's own page for the dataset is https://www.nlsinfo.org/content/cohorts/nlsy97 .
+Releases
+Each survey year is one round: rounds 1-15 were annual (1997-2011), rounds 16-21 every two years (2013-2023). Each codebook entry gives its survey year; a question asked each round has a different reference number (column) in each.
+Terms of use
+What NLS says about using its data
+NLS makes its public-use data available at no cost, through its NLS Investigator or as whole-cohort downloads (https://www.nlsinfo.org/content/getting-started/accessing-data, read 2026-11-29). It suggests citations for the data (https://www.nlsinfo.org/bibliography/citing-nls-data). Its System Use Notification (https://www.nlsinfo.org/system-use-notification) limits use of CHRR's website and Investigator to their "intended, lawful purposes". None of these pages says whether the public-use files may be redistributed. Geocode data are restricted-use, available only by application, and aren't used here. The terms: https://www.nlsinfo.org/content/getting-started/accessing-data .
+What pdt-nlsy97 shares, and why
+pdt-nlsy97 shares its documentation of the variables, which quotes NLS's labels and codes word for word, and it has no data release of its own: you get the data from NLS.
+A judgment, 2026-11-29: The NLSY97 is a program of the Bureau of Labor Statistics, which sponsors and directs it; the Center for Human Resource Research (CHRR) at The Ohio State University produces and distributes the public-use files and their codebook under contract with BLS. They are treated here as BLS's publication. BLS's copyright page (https://www.bls.gov/opub/copyright-information.htm, read 2026-11-20) says "everything that we publish, both in hard copy and electronically, is in the public domain, except for previously copyrighted photographs and illustrations" and "You are free to use our public domain material without specific permission, although we do ask that you cite the Bureau of Labor Statistics as the source." So the data, the documentation and pdt-nlsy97's records of them may be shared, citing BLS. Caveat: neither NLS's pages nor BLS's say in so many words that files produced by a contractor fall under that statement; this reading was decided on 2026-11-29. This is pdt-nlsy97's reading of the terms, not legal advice.
+pdt-nlsy97's own code is under the MIT License, and its documentation (this site included) is under CC BY 4.0, for what the repository wrote. Material quoted or copied from the publisher keeps its own status and terms.
+How to cite
+The data: Bureau of Labor Statistics, U.S. Department of Labor. National Longitudinal Survey of Youth 1997 cohort, 1997-2023 (rounds 1-21). Produced and distributed by the Center for Human Resource Research (CHRR), The Ohio State University. Columbus, OH: 2026.
+This repository: pdt-nlsy97: documentation and data for the National Longitudinal Survey of Youth 1997 (NLSY97), PublicDataToolkit, https://github.com/AllenDowney/pdt-nlsy97. Add the year and the Git commit or tagged release you used, so your results can be reproduced.
+Reporting an error
+An error in NLS's documentation (a wrong label, a missing code): open an issue at https://github.com/AllenDowney/pdt-nlsy97/issues with where you found it. The maintainers will look into it and, where it holds up, record a correction with the evidence and say whether it was reported to NLS.
+An error in pdt-nlsy97 (a wrong link between releases, a code classified wrongly, a variable left out): open an issue at the same place.
+Using NLS’s data: https://www.nlsinfo.org/content/getting-started/accessing-data
+Generated by the PublicDataToolkit library <version> from this repository's
+metadata, not by the publisher. Corrections to the publisher's documentation are marked
+confirmed when the evidence cited on the variable's page supports them, and
+proposed when they are the repository's reading.
+About this site .

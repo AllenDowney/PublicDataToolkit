@@ -1,0 +1,97 @@
+Using pdt-ces
+Cooperative Election Study (CES) About · Using pdt-ces
+Using pdt-ces
+This page is for researchers ready to use pdt-ces in their own work: how to set it up, get the data, make an extract, choose years, and move existing CES code over one piece at a time. The last section is reference material for writing code against the documentation and for AI assistants.
+Set up
+Get the data
+Make an extract
+Combine releases
+Switching from your own code
+Reading a variable page
+Missing values
+Following a variable across releases
+Reference: using the documentation from code and AI assistants
+Set up
+You need Python 3.10 or later and git. Clone pdt-ces and PublicDataToolkit side by side, and install the toolkit from the folder that holds both:
+git clone https://github.com/AllenDowney/pdt-ces
+git clone https://github.com/AllenDowney/PublicDataToolkit
+pip install -e "PublicDataToolkit[data]"
+cd pdt-ces
+The pip command installs the toolkit in editable mode, with the packages it needs to read and write data, so pdt-ces's commands can use it.
+Get the data
+pdt-ces downloads CES’s public files and converts them. First read what CES says about using its data (the About page summarizes it); --accept-terms says you have:
+make download ARGS=--accept-terms # CES’s files, into data/raw
+make data # the converted files, into data/processed
+make data writes one file per release and data file, such as data/processed/ces-cumulative-cumulative.parquet , and checks each one against CES’s file, cell by cell, so none of the variables it covers is lost or changed in conversion.
+Each variable with missing-value codes has a value column and a companion __code column ( gender__code ). Values are in the value column; where a value is missing, the value column is empty and CES’s code is in the companion column, so a missing-value code is never read as a value.
+Make an extract
+From Python, name the release, the data file, the variables, and what each kind of missing value should become:
+from pdt.extract import extract
+ex = extract(".", "cumulative", ['year', 'case_id', 'gender', 'gender4', 'weight'], table="cumulative", missing={"unspecified": "Unspecified"})
+ex.frame # a pandas DataFrame
+ex.report # what the extract relied on
+Missing values of the kinds you name are replaced with the value you give; other missing values are left empty. The extract doesn’t recode answers or harmonize variables.
+Combine releases
+Each release is a separate file. pdt-ces leaves combining them to you, because deciding whether and how to combine releases involves analytical choices.
+Before combining releases, check the page of every variable you plan to stack. A shared name, or a connection between releases, doesn’t mean the variables are equivalent: the question, the codes, and who is included may have changed.
+Variable names are matched regardless of case, but the columns keep each release’s spelling. Where pdt-ces connects the variable across releases, its “Across releases” section compares each release with the one before and lists what to check before combining, such as renumbered codes, changed wording, or a change in who is included. Where it doesn’t, because the documentation differs in a way a rule can’t judge, the variable has a separate page for each group of releases, and each page lists the others under “The same name in other releases”. Whether to combine them is yours to judge.
+Switching from your own code
+If you already have code that reads CES files, you can switch one analysis at a time and check that your results don’t change. Two different things are checked: that the converted data keep CES’s values ( make data checks this for every file; see Get the data ), and that your results are the same when your code reads an extract instead of CES’s file (steps 2 and 3). pdt-ces replaces the step that reads the files and the lists of missing-value codes. Everything after that stays yours: recodes, harmonizing variables across years, choosing weights, and choosing cases.
+Replace only the reading. Where your code reads a file (column positions, a dictionary file, or a SAS, Stata or SPSS reader), make an extract of the same variables instead, and leave the rest of your code as it is.
+Check that your results don’t change. Make the extract with --original ( original=True from Python): it puts CES’s missing-value codes back into the variable columns, so every value is as CES’s file has it and your own missing-value handling still works. Run your code on it and compare its results with the old ones. They should match; if they don’t, check the differences in names, types and spaces below.
+Then adopt the extract’s defaults. Make the extract without --original . It separates missing-value codes from answers (missing values are empty or the text you give), and trims leading and trailing spaces from text answers. Remove the steps in your own code that did the same, and compare the results again. Where a result changes, your code and the documentation may disagree about whether a code is an answer; the variable’s page shows the code, CES’s label, and how pdt-ces classified it, with the source of that classification.
+Two things to check when you switch:
+Names. An extract uses CES’s names. Where your code gave columns its own names, which is common with fixed-width files, map them once: each release’s page lists its variables with their labels.
+Types. From Python, or as a Parquet file ( --out extract.parquet ), an extract keeps each column’s type in the converted file, so an ID stored as text stays text where your reader may have turned it into a number. A variable’s page says how its type was decided (under “Where each fact came from”). A CSV file doesn’t record types, so tell your reader which columns are text: in pdt-ces’s current releases, case_id (in pandas, pd.read_csv(path, dtype={"case_id": str}) ). The extract removes the spaces a fixed-width file pads text with, and the report says where ( --original keeps them).
+Reading a variable page
+Most of what pdt-ces knows about a variable is on its page:
+Section What it shows
+Summary (the top of the page) the label, release, the years it was asked in, kind of value, links to other releases, and where the variable is in CES’s documentation
+Description what the variable is, as CES describes it
+Question the question text, word for word, where CES published it
+Codes each code, its label, whether it is an answer or a kind of missing value, and how that was decided; what an extract gives for it; the number of cases, where the codebook gives it
+Valid range the range of valid values, for numeric variables
+Years the nonmissing values in each year
+Notes CES’s notes on the variable
+Get the data a command to copy, which extracts the variable with the columns that identify a row, and the file’s weight and design variables where it has them
+Corrections errors in CES’s documentation that pdt-ces corrects, with the evidence
+Across releases (the variable’s history) a summary of the variable’s history, what to check before combining, and each release compared with the one before, with how the connection was made
+The same name in other releases variables with the same name that pdt-ces doesn’t connect to this one, to compare before combining
+Where each fact came from (sources) the source of each fact: CES’s documentation, the data, a rule, or a judgment
+Missing values
+Each missing-value code has a kind, so you can treat “don’t know” differently from “refused” instead of turning every missing code into the same blank. Every kind pdt-ces's records use:
+Kind Meaning CES’s codes
+dk The respondent didn’t know 6 Not Sure (2 variables); 5 Not Sure (1 variable); 8 Not Sure (1 variable); 9 Don't Know (1 variable); 7 Don't Know (1 variable); and 2 more
+refused The respondent refused 13 Prefer not to say (1 variable)
+skipped The respondent skipped it 14 Skipped (1 variable)
+not_asked Not asked of this respondent, including a round or interview the respondent missed
+unspecified The source marks the value missing but gives no reason . (Missing) (16 variables); -2147483648 NA (1 variable)
+Use these names as the keys of missing= .
+Following a variable across releases
+pdt-ces records connections between corresponding variables in successive releases, and each connection says what changed in the documentation. A connection is evidence for comparing them, not a finding that they measure the same thing. When CES says the two are the same, or their documentation is identical, the connection says so. Where the documentation differs, a variable that kept its name is still connected, and the connection lists the differences the comparison of the documentation finds, quoting both versions:
+Change Meaning
+Same no differences found in the documented attributes compared
+Renamed the name changed
+Wording changed the question text changed
+Codes changed the documented codes changed
+Labels changed the variable or value labels changed
+Built from one variable is built from the other
+A connection with a change is a signal to check before combining releases, not a judgment that the variables can’t be compared.
+Reference: using the documentation from code and AI assistants
+Everything on this site is generated from files in the repository, which you can use directly:
+What Where For
+This site docs/ reading
+The documentation as data dataset.yaml , sources.yaml , metadata/ (one JSON record per line) code
+Views for AI assistants agent/ : SKILL.md , index.md , and small files by release and topic AI assistants, which read SKILL.md first
+From Python, the toolkit reads the records with corrections applied, and searches them:
+from pdt.check import Repo
+from pdt.search import Index, search
+index = Index.from_repo(Repo.load("."))
+result = search(index, {"name": "gender"})
+Every search result says whether it is complete (every matching variable, found from CES’s documentation and the data), complete by rule (the same, but using rules too), or approximate (a text search, or anything else that might miss something). An answer from an AI assistant using the agent/ files should say the same. The difference matters when you use the documentation to answer a question: a complete search finds every matching variable among those pdt-ces documents, by the search’s criteria, and an approximate one may miss some. A complete search doesn’t show that CES has no other relevant variables: pdt-ces covers selected ones. The agent/ files give an assistant the facts and these rules; they don’t guarantee that it reads them correctly. The full vocabularies are in the toolkit’s standard .
+Using CES’s data: https://creativecommons.org/publicdomain/zero/1.0/
+Generated by the PublicDataToolkit library <version> from this repository's
+metadata, not by the publisher. Corrections to the publisher's documentation are marked
+confirmed when the evidence cited on the variable's page supports them, and
+proposed when they are the repository's reading.
+About this site .

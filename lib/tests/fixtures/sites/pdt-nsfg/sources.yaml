@@ -1,0 +1,1362 @@
+sources:
+  - id: nsfg-female-codebook
+    title: 2022-2023 NSFG Female Respondent public-use codebook, as text
+    kind: codebook
+    lists_only_occurring_codes: true
+    format: text
+    url: https://www.cdc.gov/nchs/data/nsfg/codebooks/2022-2023-NSFG-FemRespPUFCodebook.pdf
+    path: data/raw/2022-2023-FemResp-Codebook.txt
+    convert: "pdftotext -layout (poppler 24.02)"
+    releases: ["2022-2023"]
+    redistribution: ship
+    acquisition: automated
+    fetched_on: "2026-09-20"
+    sha256: 5c1dad64cf33da4ce92b917cf6426a4268db88bbdacd2dba3bc0fd1980174ab8
+    bytes: 2008504
+    note: >
+      Converted from the PDF with `pdftotext -layout` by MarriageNSFG's
+      scripts/fetch_codebooks.py; the checksum is of the text.
+  - id: nsfg-female-sas
+    title: 2022-2023 NSFG Female Respondent public-use data, SAS
+    kind: data
+    format: sas7bdat
+    url: https://ftp.cdc.gov/pub/Health_Statistics/NCHS/NSFG/NSFG-2022-2023-FemRespPUFData.sas7bdat
+    path: data/raw/NSFG-2022-2023-FemRespPUFData.sas7bdat
+    releases: ["2022-2023"]
+    redistribution: ship
+    acquisition: automated
+    fetched_on: "2024-12-11"
+    sha256: a4666d3e35234cde35c17d411c665597b62e2c076c7c48c7a21b3bc49a343315
+    bytes: 86384640
+  - id: nsfg-male-codebook
+    title: 2022-2023 NSFG Male Respondent public-use codebook, as text
+    kind: codebook
+    lists_only_occurring_codes: true
+    format: text
+    url: https://www.cdc.gov/nchs/data/nsfg/codebooks/2022-2023-NSFG-MalePUFCodebook.pdf
+    path: data/raw/2022-2023-Male-Codebook.txt
+    convert: "pdftotext -layout (poppler 24.02)"
+    releases: ["2022-2023"]
+    redistribution: ship
+    acquisition: automated
+    fetched_on: "2026-09-20"
+    sha256: a8129e2af7e3330da58b629dc5414803676a71d216894eac48d7078a85d5a597
+    bytes: 1091536
+    note: Converted from the PDF with `pdftotext -layout`, as above.
+  - id: nsfg-male-sas
+    title: 2022-2023 NSFG Male Respondent public-use data, SAS
+    kind: data
+    format: sas7bdat
+    url: https://ftp.cdc.gov/pub/Health_Statistics/NCHS/NSFG/NSFG-2022-2023-MaleRespPUFData.sas7bdat
+    path: data/raw/NSFG-2022-2023-MaleRespPUFData.sas7bdat
+    releases: ["2022-2023"]
+    redistribution: ship
+    acquisition: automated
+    fetched_on: "2024-12-11"
+    sha256: 3262fd49174fbb834e0102f60e0aacfd9b069045f26ef808e3a2c9d76fa00c9e
+    bytes: 41287680
+  - id: nsfg-pregnancy-codebook
+    title: 2022-2023 NSFG Female Pregnancy public-use codebook, as text
+    kind: codebook
+    lists_only_occurring_codes: true
+    format: text
+    url: https://www.cdc.gov/nchs/data/nsfg/codebooks/2022-2023-NSFG-FemPregPUFCodebook.pdf
+    path: data/raw/2022-2023-FemPreg-Codebook.txt
+    convert: "pdftotext -layout (poppler 24.02)"
+    releases: ["2022-2023"]
+    redistribution: ship
+    acquisition: automated
+    fetched_on: "2026-09-20"
+    sha256: 1bf5717488a76058e8c164f9f57f508a87df5c42e58b8b86248d07ae55be7e26
+    bytes: 113618
+    note: Converted from the PDF with `pdftotext -layout`, as above.
+  - id: nsfg-pregnancy-sas
+    title: 2022-2023 NSFG Female Pregnancy public-use data, SAS
+    kind: data
+    format: sas7bdat
+    url: https://ftp.cdc.gov/pub/Health_Statistics/NCHS/NSFG/NSFG-2022-2023-FemPregPUFData.sas7bdat
+    path: data/raw/NSFG-2022-2023-FemPregPUFData.sas7bdat
+    releases: ["2022-2023"]
+    redistribution: ship
+    acquisition: automated
+    fetched_on: "2026-11-19"
+    sha256: c55562924c1cf6c6f0be2b7cb264fd7febf5dbfd76bb024c6e3b63ab843bbac5
+    bytes: 7299072
+  - id: nsfg-2022-2023-female-capilite
+    title: 2022-2023 NSFG Female Questionnaire, CAPI-lite format, as text
+    kind: questionnaire
+    format: text
+    url: https://www.cdc.gov/nchs/data/nsfg/capilite/2022-2023-NSFG-Capilite-FemaleQuestionnaire.pdf
+    path: data/raw/cdc/2022-2023-NSFG-Capilite-FemaleQuestionnaire.txt
+    convert: "pdftotext -layout (poppler 24.02)"
+    releases:
+    - 2022-2023
+    redistribution: ship
+    acquisition: manual
+    manual_steps: cdc.gov returns 403 to scripts. Open the URL in a browser (a headless Chromium worked
+      on 2026-11-19, after first loading the NSFG documentation page for the cycle), save the PDF in data/raw/cdc/,
+      and convert it with `pdftotext -layout` to the path.
+    fetched_on: '2026-11-19'
+    sha256: 97b6c0e4fce4f976e50dbcfda396e567038508d5c23a9150a1fb8fd9759a59f6
+    bytes: 452431
+    note: Converted from the PDF with `pdftotext -layout`; the checksum is of the text.
+  - id: nsfg-2022-2023-male-capilite
+    title: 2022-2023 NSFG Male Questionnaire, CAPI-lite format, as text
+    kind: questionnaire
+    format: text
+    url: https://www.cdc.gov/nchs/data/nsfg/capilite/2022-2023-NSFG-Capilite-MaleQuestionnaire.pdf
+    path: data/raw/cdc/2022-2023-NSFG-Capilite-MaleQuestionnaire.txt
+    convert: "pdftotext -layout (poppler 24.02)"
+    releases:
+    - 2022-2023
+    redistribution: ship
+    acquisition: manual
+    manual_steps: cdc.gov returns 403 to scripts. Open the URL in a browser (a headless Chromium worked
+      on 2026-11-19, after first loading the NSFG documentation page for the cycle), save the PDF in data/raw/cdc/,
+      and convert it with `pdftotext -layout` to the path.
+    fetched_on: '2026-11-19'
+    sha256: 76b25c33ca8ea55d7c4c5a0dec2c52220328ff7abfffb3a759e1814e52424a01
+    bytes: 315142
+    note: Converted from the PDF with `pdftotext -layout`; the checksum is of the text.
+  - id: nsfg-2022-2023-quex-changes
+    title: Summary of NSFG Questionnaire Changes for 2022-2023 (relative to 2017-2019 NSFG), as text
+    kind: release_notes
+    format: text
+    url: https://www.cdc.gov/nchs/data/nsfg/quexnotes/2022-2023-NSFG-QuexChangeSummary-Since2017-2019.pdf
+    path: data/raw/cdc/2022-2023-NSFG-QuexChangeSummary-Since2017-2019.txt
+    convert: "pdftotext -layout (poppler 24.02)"
+    releases:
+    - 2022-2023
+    documents:
+    - 2017-2019
+    - 2022-2023
+    redistribution: ship
+    acquisition: manual
+    manual_steps: cdc.gov returns 403 to scripts. Open the URL in a browser (a headless Chromium worked
+      on 2026-11-19, after first loading the NSFG documentation page for the cycle), save the PDF in data/raw/cdc/,
+      and convert it with `pdftotext -layout` to the path.
+    fetched_on: '2026-11-19'
+    sha256: 1cc1694484c457e1f37dff76af5a6de0704a5a14f533f5aa17898bb5a98f57df
+    bytes: 20910
+    note: Converted from the PDF with `pdftotext -layout`; the checksum is of the text. The source of the
+      links NCHS asserts between the two cycles (metadata/links.jsonl).
+  - id: nsfg-2017-2019-female-codebook-screener
+    title: 2017-2019 NSFG codebook, FemResp Screener, as text
+    kind: codebook
+    lists_only_occurring_codes: true
+    format: text
+    url: https://www.cdc.gov/nchs/data/nsfg/2017-2019_NSFG_FemResp_Screener_Codebook-508.pdf
+    path: data/raw/cdc/2017-2019_NSFG_FemResp_Screener_Codebook-508.txt
+    convert: "pdftotext -layout (poppler 24.02)"
+    releases:
+    - 2017-2019
+    redistribution: ship
+    acquisition: manual
+    manual_steps: cdc.gov returns 403 to scripts. Open the URL in a browser (a headless Chromium worked
+      on 2026-11-19, after first loading the NSFG documentation page for the cycle), save the PDF in data/raw/cdc/,
+      and convert it with `pdftotext -layout` to the path.
+    fetched_on: '2026-11-19'
+    sha256: 96ea3b9773f6c1ba2b053cbf37598ce98d9a25605299f08779a73e1925cda9b8
+    bytes: 3181
+    note: Converted from the PDF with `pdftotext -layout`; the checksum is of the text.
+  - id: nsfg-2017-2019-female-codebook-a
+    title: 2017-2019 NSFG codebook, FemResp SectionA, as text
+    kind: codebook
+    lists_only_occurring_codes: true
+    format: text
+    url: https://www.cdc.gov/nchs/data/nsfg/2017-2019_NSFG_FemResp_SectionA_Codebook-508.pdf
+    path: data/raw/cdc/2017-2019_NSFG_FemResp_SectionA_Codebook-508.txt
+    convert: "pdftotext -layout (poppler 24.02)"
+    releases:
+    - 2017-2019
+    redistribution: ship
+    acquisition: manual
+    manual_steps: cdc.gov returns 403 to scripts. Open the URL in a browser (a headless Chromium worked
+      on 2026-11-19, after first loading the NSFG documentation page for the cycle), save the PDF in data/raw/cdc/,
+      and convert it with `pdftotext -layout` to the path.
+    fetched_on: '2026-11-19'
+    sha256: 161c88c2167ef81f4a415492074ba58162a24b038ac67bfa03ccf7d780e18548
+    bytes: 46431
+    note: Converted from the PDF with `pdftotext -layout`; the checksum is of the text. The PDF's text layer
+      is OCR, with recognition errors in names and column numbers (H1SP for HISP); the build's counts match
+      the data for every slice variable.
+  - id: nsfg-2017-2019-female-codebook-c
+    title: 2017-2019 NSFG codebook, FemResp SectionC, as text
+    kind: codebook
+    lists_only_occurring_codes: true
+    format: text
+    url: https://www.cdc.gov/nchs/data/nsfg/2017-2019_NSFG_FemResp_SectionC_Codebook-508.pdf
+    path: data/raw/cdc/2017-2019_NSFG_FemResp_SectionC_Codebook-508.txt
+    convert: "pdftotext -layout (poppler 24.02)"
+    releases:
+    - 2017-2019
+    redistribution: ship
+    acquisition: manual
+    manual_steps: cdc.gov returns 403 to scripts. Open the URL in a browser (a headless Chromium worked
+      on 2026-11-19, after first loading the NSFG documentation page for the cycle), save the PDF in data/raw/cdc/,
+      and convert it with `pdftotext -layout` to the path.
+    fetched_on: '2026-11-19'
+    sha256: 5241188de3969c3da6b71b74d3b2d0fc9af45c8ae1be594409a2c82621b50f49
+    bytes: 222921
+    note: Converted from the PDF with `pdftotext -layout`; the checksum is of the text.
+  - id: nsfg-2017-2019-female-codebook-i
+    title: 2017-2019 NSFG codebook, FemResp SectionI, as text
+    kind: codebook
+    lists_only_occurring_codes: true
+    format: text
+    url: https://www.cdc.gov/nchs/data/nsfg/2017-2019_NSFG_FemResp_SectionI_Codebook-508.pdf
+    path: data/raw/cdc/2017-2019_NSFG_FemResp_SectionI_Codebook-508.txt
+    convert: "pdftotext -layout (poppler 24.02)"
+    releases:
+    - 2017-2019
+    redistribution: ship
+    acquisition: manual
+    manual_steps: cdc.gov returns 403 to scripts. Open the URL in a browser (a headless Chromium worked
+      on 2026-11-19, after first loading the NSFG documentation page for the cycle), save the PDF in data/raw/cdc/,
+      and convert it with `pdftotext -layout` to the path.
+    fetched_on: '2026-11-19'
+    sha256: a599ce9b9bf6f7f97ed946ac93f16ed844873ad6bda75476d82806ea7fdfe29f
+    bytes: 45854
+    note: Converted from the PDF with `pdftotext -layout`; the checksum is of the text.
+  - id: nsfg-2017-2019-female-codebook-j
+    title: 2017-2019 NSFG codebook, FemResp SectionJ, as text
+    kind: codebook
+    lists_only_occurring_codes: true
+    format: text
+    url: https://www.cdc.gov/nchs/data/nsfg/2017-2019_NSFG_FemResp_SectionJ_Codebook-508.pdf
+    path: data/raw/cdc/2017-2019_NSFG_FemResp_SectionJ_Codebook-508.txt
+    convert: "pdftotext -layout (poppler 24.02)"
+    releases:
+    - 2017-2019
+    redistribution: ship
+    acquisition: manual
+    manual_steps: cdc.gov returns 403 to scripts. Open the URL in a browser (a headless Chromium worked
+      on 2026-11-19, after first loading the NSFG documentation page for the cycle), save the PDF in data/raw/cdc/,
+      and convert it with `pdftotext -layout` to the path.
+    fetched_on: '2026-11-19'
+    sha256: cc75a4d088611a8df9936fcce740d7e42f212691fc71362103e17ead6b44ac89
+    bytes: 83966
+    note: Converted from the PDF with `pdftotext -layout`; the checksum is of the text.
+  - id: nsfg-2017-2019-female-codebook-recodes
+    title: 2017-2019 NSFG codebook, FemResp SectionRecodes, as text
+    kind: codebook
+    lists_only_occurring_codes: true
+    format: text
+    url: https://www.cdc.gov/nchs/data/nsfg/2017-2019_NSFG_FemResp_SectionRecodes_Codebook-508.pdf
+    path: data/raw/cdc/2017-2019_NSFG_FemResp_SectionRecodes_Codebook-508.txt
+    convert: "pdftotext -layout (poppler 24.02)"
+    releases:
+    - 2017-2019
+    redistribution: ship
+    acquisition: manual
+    manual_steps: cdc.gov returns 403 to scripts. Open the URL in a browser (a headless Chromium worked
+      on 2026-11-19, after first loading the NSFG documentation page for the cycle), save the PDF in data/raw/cdc/,
+      and convert it with `pdftotext -layout` to the path.
+    fetched_on: '2026-11-19'
+    sha256: 5d5e53b4ced598632cb9b7412c2e11a13156212b9f3c1b608973cc1b3fcd70cc
+    bytes: 408641
+    note: Converted from the PDF with `pdftotext -layout`; the checksum is of the text.
+  - id: nsfg-2017-2019-female-codebook-weights
+    title: 2017-2019 NSFG codebook, FemResp SectionWeights, as text
+    kind: codebook
+    lists_only_occurring_codes: true
+    format: text
+    url: https://www.cdc.gov/nchs/data/nsfg/2017-2019_NSFG_FemResp_SectionWeights_Codebook-508.pdf
+    path: data/raw/cdc/2017-2019_NSFG_FemResp_SectionWeights_Codebook-508.txt
+    convert: "pdftotext -layout (poppler 24.02)"
+    releases:
+    - 2017-2019
+    redistribution: ship
+    acquisition: manual
+    manual_steps: cdc.gov returns 403 to scripts. Open the URL in a browser (a headless Chromium worked
+      on 2026-11-19, after first loading the NSFG documentation page for the cycle), save the PDF in data/raw/cdc/,
+      and convert it with `pdftotext -layout` to the path.
+    fetched_on: '2026-11-19'
+    sha256: c54e228b06dd56d7b51248925b2985733fb35b0ffbb1c2039a253abf6081d69b
+    bytes: 5063
+    note: Converted from the PDF with `pdftotext -layout`; the checksum is of the text.
+  - id: nsfg-2017-2019-male-codebook-screener
+    title: 2017-2019 NSFG codebook, Male Screener, as text
+    kind: codebook
+    lists_only_occurring_codes: true
+    format: text
+    url: https://www.cdc.gov/nchs/data/nsfg/2017-2019_NSFG_Male_Screener_Codebook-508.pdf
+    path: data/raw/cdc/2017-2019_NSFG_Male_Screener_Codebook-508.txt
+    convert: "pdftotext -layout (poppler 24.02)"
+    releases:
+    - 2017-2019
+    redistribution: ship
+    acquisition: manual
+    manual_steps: cdc.gov returns 403 to scripts. Open the URL in a browser (a headless Chromium worked
+      on 2026-11-19, after first loading the NSFG documentation page for the cycle), save the PDF in data/raw/cdc/,
+      and convert it with `pdftotext -layout` to the path.
+    fetched_on: '2026-11-19'
+    sha256: b8c9cfe60b2acf40aec3b9f6c2eeac99b5244c271932647568010e624fa3ba89
+    bytes: 3183
+    note: Converted from the PDF with `pdftotext -layout`; the checksum is of the text.
+  - id: nsfg-2017-2019-male-codebook-a
+    title: 2017-2019 NSFG codebook, Male SectionA, as text
+    kind: codebook
+    lists_only_occurring_codes: true
+    format: text
+    url: https://www.cdc.gov/nchs/data/nsfg/2017-2019_NSFG_Male_SectionA_Codebook-508.pdf
+    path: data/raw/cdc/2017-2019_NSFG_Male_SectionA_Codebook-508.txt
+    convert: "pdftotext -layout (poppler 24.02)"
+    releases:
+    - 2017-2019
+    redistribution: ship
+    acquisition: manual
+    manual_steps: cdc.gov returns 403 to scripts. Open the URL in a browser (a headless Chromium worked
+      on 2026-11-19, after first loading the NSFG documentation page for the cycle), save the PDF in data/raw/cdc/,
+      and convert it with `pdftotext -layout` to the path.
+    fetched_on: '2026-11-19'
+    sha256: 28fb54b8a40e2e17825dc737319180ed2190471506485e334feea533c3724203
+    bytes: 46253
+    note: Converted from the PDF with `pdftotext -layout`; the checksum is of the text.
+  - id: nsfg-2017-2019-male-codebook-j
+    title: 2017-2019 NSFG codebook, Male SectionJ, as text
+    kind: codebook
+    lists_only_occurring_codes: true
+    format: text
+    url: https://www.cdc.gov/nchs/data/nsfg/2017-2019_NSFG_Male_SectionJ_Codebook-508.pdf
+    path: data/raw/cdc/2017-2019_NSFG_Male_SectionJ_Codebook-508.txt
+    convert: "pdftotext -layout (poppler 24.02)"
+    releases:
+    - 2017-2019
+    redistribution: ship
+    acquisition: manual
+    manual_steps: cdc.gov returns 403 to scripts. Open the URL in a browser (a headless Chromium worked
+      on 2026-11-19, after first loading the NSFG documentation page for the cycle), save the PDF in data/raw/cdc/,
+      and convert it with `pdftotext -layout` to the path.
+    fetched_on: '2026-11-19'
+    sha256: e8ef24cb6575efbd38745c1620bc7fb414fafb510ab64e54baf747e93b7dd281
+    bytes: 37237
+    note: Converted from the PDF with `pdftotext -layout`; the checksum is of the text.
+  - id: nsfg-2017-2019-male-codebook-k
+    title: 2017-2019 NSFG codebook, Male SectionK, as text
+    kind: codebook
+    lists_only_occurring_codes: true
+    format: text
+    url: https://www.cdc.gov/nchs/data/nsfg/2017-2019_NSFG_Male_SectionK_Codebook-508.pdf
+    path: data/raw/cdc/2017-2019_NSFG_Male_SectionK_Codebook-508.txt
+    convert: "pdftotext -layout (poppler 24.02)"
+    releases:
+    - 2017-2019
+    redistribution: ship
+    acquisition: manual
+    manual_steps: cdc.gov returns 403 to scripts. Open the URL in a browser (a headless Chromium worked
+      on 2026-11-19, after first loading the NSFG documentation page for the cycle), save the PDF in data/raw/cdc/,
+      and convert it with `pdftotext -layout` to the path.
+    fetched_on: '2026-11-19'
+    sha256: 5ef025b24301c8096220886c5c5200defa4082285bb9b4925a38acd5b351d591
+    bytes: 107286
+    note: Converted from the PDF with `pdftotext -layout`; the checksum is of the text.
+  - id: nsfg-2017-2019-male-codebook-recodes
+    title: 2017-2019 NSFG codebook, Male SectionRecodes, as text
+    kind: codebook
+    lists_only_occurring_codes: true
+    format: text
+    url: https://www.cdc.gov/nchs/data/nsfg/2017-2019_NSFG_Male_SectionRecodes_Codebook-508.pdf
+    path: data/raw/cdc/2017-2019_NSFG_Male_SectionRecodes_Codebook-508.txt
+    convert: "pdftotext -layout (poppler 24.02)"
+    releases:
+    - 2017-2019
+    redistribution: ship
+    acquisition: manual
+    manual_steps: cdc.gov returns 403 to scripts. Open the URL in a browser (a headless Chromium worked
+      on 2026-11-19, after first loading the NSFG documentation page for the cycle), save the PDF in data/raw/cdc/,
+      and convert it with `pdftotext -layout` to the path.
+    fetched_on: '2026-11-19'
+    sha256: 896218a009344ad0bfe0bb354f1b367c7d759d9a6ecd8ccb94f3ef094433bff5
+    bytes: 167294
+    note: Converted from the PDF with `pdftotext -layout`; the checksum is of the text.
+  - id: nsfg-2017-2019-male-codebook-weights
+    title: 2017-2019 NSFG codebook, Male SectionWeights, as text
+    kind: codebook
+    lists_only_occurring_codes: true
+    format: text
+    url: https://www.cdc.gov/nchs/data/nsfg/2017-2019_NSFG_Male_SectionWeights_Codebook-508.pdf
+    path: data/raw/cdc/2017-2019_NSFG_Male_SectionWeights_Codebook-508.txt
+    convert: "pdftotext -layout (poppler 24.02)"
+    releases:
+    - 2017-2019
+    redistribution: ship
+    acquisition: manual
+    manual_steps: cdc.gov returns 403 to scripts. Open the URL in a browser (a headless Chromium worked
+      on 2026-11-19, after first loading the NSFG documentation page for the cycle), save the PDF in data/raw/cdc/,
+      and convert it with `pdftotext -layout` to the path.
+    fetched_on: '2026-11-19'
+    sha256: 78345a71c3d40d58be83c897aedaec390503a78debedf4c15f00ef2d76a57b24
+    bytes: 4352
+    note: Converted from the PDF with `pdftotext -layout`; the checksum is of the text.
+  - id: nsfg-2017-2019-pregnancy-codebook
+    title: 2017-2019 NSFG codebook, FemPregFile, as text
+    kind: codebook
+    lists_only_occurring_codes: true
+    format: text
+    url: https://www.cdc.gov/nchs/data/nsfg/2017-2019_NSFG_FemPregFile_Codebook-508.pdf
+    path: data/raw/cdc/2017-2019_NSFG_FemPregFile_Codebook-508.txt
+    convert: "pdftotext -layout (poppler 24.02)"
+    releases:
+    - 2017-2019
+    redistribution: ship
+    acquisition: manual
+    manual_steps: cdc.gov returns 403 to scripts. Open the URL in a browser (a headless Chromium worked
+      on 2026-11-19, after first loading the NSFG documentation page for the cycle), save the PDF in data/raw/cdc/,
+      and convert it with `pdftotext -layout` to the path.
+    fetched_on: '2026-11-19'
+    sha256: 3c4fbcfbe9df397a051f332a60d8710268f0a798c8b5ca544313ede4641902b3
+    bytes: 133711
+    note: Converted from the PDF with `pdftotext -layout`; the checksum is of the text.
+  - id: nsfg-2017-2019-female-dat
+    title: 2017-2019 NSFG female file, data, fixed-width text
+    kind: data
+    format: fixed-width
+    url: https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Datasets/NSFG/2017_2019_FemRespData.dat
+    path: data/raw/2017_2019_FemRespData.dat
+    releases:
+    - 2017-2019
+    redistribution: ship
+    acquisition: automated
+    fetched_on: '2026-11-19'
+    sha256: 84494c833b85b93954164c56288aa7ccafe6c469eae33fa6a8f2a7f60f9400fc
+    bytes: 23581440
+  - id: nsfg-2017-2019-female-dct
+    title: '2017-2019 NSFG female file, Stata dictionary (.dct): columns and variable labels'
+    kind: data
+    format: stata-dictionary
+    url: https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Datasets/NSFG/stata/2017_2019_FemRespSetup.dct
+    path: data/raw/2017_2019_FemRespSetup.dct
+    releases:
+    - 2017-2019
+    redistribution: ship
+    acquisition: automated
+    fetched_on: '2026-11-19'
+    sha256: d204b4ed1d0d432655e07a69d60adafa440e04dadc685beb6f73a2ddcae5c9e5
+    bytes: 326787
+  - id: nsfg-2017-2019-male-dat
+    title: 2017-2019 NSFG male file, data, fixed-width text
+    kind: data
+    format: fixed-width
+    url: https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Datasets/NSFG/2017_2019_MaleData.dat
+    path: data/raw/2017_2019_MaleData.dat
+    releases:
+    - 2017-2019
+    redistribution: ship
+    acquisition: automated
+    fetched_on: '2026-11-19'
+    sha256: 1e11d5a59d3c6a4ab8e50c67a1c67524bc33c8bb839330154c6db759e83c2506
+    bytes: 21287334
+  - id: nsfg-2017-2019-male-dct
+    title: '2017-2019 NSFG male file, Stata dictionary (.dct): columns and variable labels'
+    kind: data
+    format: stata-dictionary
+    url: https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Datasets/NSFG/stata/2017_2019_MaleSetup.dct
+    path: data/raw/2017_2019_MaleSetup.dct
+    releases:
+    - 2017-2019
+    redistribution: ship
+    acquisition: automated
+    fetched_on: '2026-11-19'
+    sha256: 50cfbb0e3c46b216fe4274d6e36c64cca430c79a97eedaff707f7704605e97a2
+    bytes: 402579
+  - id: nsfg-2017-2019-pregnancy-dat
+    title: 2017-2019 NSFG pregnancy file, data, fixed-width text
+    kind: data
+    format: fixed-width
+    url: https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Datasets/NSFG/2017_2019_FemPregData.dat
+    path: data/raw/2017_2019_FemPregData.dat
+    releases:
+    - 2017-2019
+    redistribution: ship
+    acquisition: automated
+    fetched_on: '2026-11-19'
+    sha256: ca7ab5cd728169cf12020adee811949ee1c808fb0a0a8ca546c0dcae2d2023ed
+    bytes: 2574180
+  - id: nsfg-2017-2019-pregnancy-dct
+    title: '2017-2019 NSFG pregnancy file, Stata dictionary (.dct): columns and variable labels'
+    kind: data
+    format: stata-dictionary
+    url: https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Datasets/NSFG/stata/2017_2019_FemPregSetup.dct
+    path: data/raw/2017_2019_FemPregSetup.dct
+    releases:
+    - 2017-2019
+    redistribution: ship
+    acquisition: automated
+    fetched_on: '2026-11-19'
+    sha256: 983a7ffcbe90f5043288d9a1600d7b7aba09de79f88443099c39e04c66e004ab
+    bytes: 20405
+  - id: nsfg-2015-2017-female-sas
+    title: NSFG 2015-2017 female respondent file, SAS setup program (2015_2017_FemRespSetup.sas)
+    kind: codebook
+    format: sas
+    url: https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Datasets/NSFG/sas/2015_2017_FemRespSetup.sas
+    path: data/raw/sas/2015_2017_FemRespSetup.sas
+    releases:
+    - 2015-2017
+    redistribution: ship
+    acquisition: automated
+    fetched_on: '2026-11-20'
+    sha256: 9144d9a3f28048796b23426640b6bed68da909f78d7544b5e68bff18aaad96be
+    bytes: 541277
+  - id: nsfg-2015-2017-female-dat
+    title: NSFG 2015-2017 female respondent file, data, fixed-width text
+    kind: data
+    format: fixed-width
+    url: https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Datasets/NSFG/2015_2017_FemRespData.dat
+    path: data/raw/2015_2017_FemRespData.dat
+    releases:
+    - 2015-2017
+    redistribution: ship
+    acquisition: automated
+    fetched_on: '2026-11-20'
+    sha256: 27e6e281eaf11d54cbab6c7b60ab284f822e40da630d825f7a00765c83eef173
+    bytes: 25120742
+  - id: nsfg-2015-2017-male-sas
+    title: NSFG 2015-2017 male respondent file, SAS setup program (2015_2017_MaleSetup.sas)
+    kind: codebook
+    format: sas
+    url: https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Datasets/NSFG/sas/2015_2017_MaleSetup.sas
+    path: data/raw/sas/2015_2017_MaleSetup.sas
+    releases:
+    - 2015-2017
+    redistribution: ship
+    acquisition: automated
+    fetched_on: '2026-11-20'
+    sha256: bf3dba5e419fe26c960c8b4011ab729dd65e0f8bbd16344f116627093debdbc0
+    bytes: 545322
+  - id: nsfg-2015-2017-male-dat
+    title: NSFG 2015-2017 male respondent file, data, fixed-width text
+    kind: data
+    format: fixed-width
+    url: https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Datasets/NSFG/2015_2017_MaleData.dat
+    path: data/raw/2015_2017_MaleData.dat
+    releases:
+    - 2015-2017
+    redistribution: ship
+    acquisition: automated
+    fetched_on: '2026-11-20'
+    sha256: c10250d2832b18cb83a138398d0a2edc7bcc1461b53f861708ad9f1bc71d534e
+    bytes: 18936340
+  - id: nsfg-2013-2015-female-sas
+    title: NSFG 2013-2015 female respondent file, SAS setup program (2013_2015_FemRespSetup.sas)
+    kind: codebook
+    format: sas
+    url: https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Datasets/NSFG/sas/2013_2015_FemRespSetup.sas
+    path: data/raw/sas/2013_2015_FemRespSetup.sas
+    releases:
+    - 2013-2015
+    redistribution: ship
+    acquisition: automated
+    fetched_on: '2026-11-20'
+    sha256: 78bb9d054be71bd00304273d51cd3a8c83d2cb1efd8609039fdc9cf6106b7ddc
+    bytes: 561170
+  - id: nsfg-2013-2015-female-dat
+    title: NSFG 2013-2015 female respondent file, data, fixed-width text
+    kind: data
+    format: fixed-width
+    url: https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Datasets/NSFG/2013_2015_FemRespData.dat
+    path: data/raw/2013_2015_FemRespData.dat
+    releases:
+    - 2013-2015
+    redistribution: ship
+    acquisition: automated
+    fetched_on: '2026-11-20'
+    sha256: 56471e497101c1daf24009f5325f7bd7950dd8bdfa86bfca4137f149e2c2808f
+    bytes: 28979415
+  - id: nsfg-2013-2015-male-sas
+    title: NSFG 2013-2015 male respondent file, SAS setup program (2013_2015_MaleSetup.sas)
+    kind: codebook
+    format: sas
+    url: https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Datasets/NSFG/sas/2013_2015_MaleSetup.sas
+    path: data/raw/sas/2013_2015_MaleSetup.sas
+    releases:
+    - 2013-2015
+    redistribution: ship
+    acquisition: automated
+    fetched_on: '2026-11-20'
+    sha256: 8eebcff21a7e157adba245163fdb3e870b2ddd27179a075ba16dcc6e77d807f5
+    bytes: 528044
+  - id: nsfg-2013-2015-male-dat
+    title: NSFG 2013-2015 male respondent file, data, fixed-width text
+    kind: data
+    format: fixed-width
+    url: https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Datasets/NSFG/2013_2015_MaleData.dat
+    path: data/raw/2013_2015_MaleData.dat
+    releases:
+    - 2013-2015
+    redistribution: ship
+    acquisition: automated
+    fetched_on: '2026-11-20'
+    sha256: 1452c35869a82cf90ac925dc8685c3741b9dd4fd7a035af77c8f37d2133e2d90
+    bytes: 20191386
+  - id: nsfg-2011-2013-female-sas
+    title: NSFG 2011-2013 female respondent file, SAS setup program (2011_2013_FemRespSetup.sas)
+    kind: codebook
+    format: sas
+    url: https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Datasets/NSFG/sas/2011_2013_FemRespSetup.sas
+    path: data/raw/sas/2011_2013_FemRespSetup.sas
+    releases:
+    - 2011-2013
+    redistribution: ship
+    acquisition: automated
+    fetched_on: '2026-11-20'
+    sha256: a07688d9765ef31c399aec3870f74accffad4d5cc3d397dc3fd621caf065d9f9
+    bytes: 719240
+  - id: nsfg-2011-2013-female-dat
+    title: NSFG 2011-2013 female respondent file, data, fixed-width text
+    kind: data
+    format: fixed-width
+    url: https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Datasets/NSFG/2011_2013_FemRespData.dat
+    path: data/raw/2011_2013_FemRespData.dat
+    releases:
+    - 2011-2013
+    redistribution: ship
+    acquisition: automated
+    fetched_on: '2026-11-20'
+    sha256: ae9b0a7eb8d816d01ddb2c2263c4d249d91102cfcae8fcbdbf8c0413c6c8415d
+    bytes: 27769758
+  - id: nsfg-2011-2013-male-sas
+    title: NSFG 2011-2013 male respondent file, SAS setup program (2011_2013_MaleSetup.sas)
+    kind: codebook
+    format: sas
+    url: https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Datasets/NSFG/sas/2011_2013_MaleSetup.sas
+    path: data/raw/sas/2011_2013_MaleSetup.sas
+    releases:
+    - 2011-2013
+    redistribution: ship
+    acquisition: automated
+    fetched_on: '2026-11-20'
+    sha256: bfa53305335fdf5a38ab55ba7b5dd5714103e03df01df49780bc4961a00a66d2
+    bytes: 580783
+  - id: nsfg-2011-2013-male-dat
+    title: NSFG 2011-2013 male respondent file, data, fixed-width text
+    kind: data
+    format: fixed-width
+    url: https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Datasets/NSFG/2011_2013_MaleData.dat
+    path: data/raw/2011_2013_MaleData.dat
+    releases:
+    - 2011-2013
+    redistribution: ship
+    acquisition: automated
+    fetched_on: '2026-11-20'
+    sha256: 9df68074ab360a889c5d0995ce35d7e38e8b0a09489d1f29562a00026e9f1d13
+    bytes: 22327155
+  - id: nsfg-2006-2010-female-sas
+    title: NSFG 2006-2010 female respondent file, SAS setup program (2006_2010_FemRespSetup.sas)
+    kind: codebook
+    format: sas
+    url: https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Datasets/NSFG/sas/2006_2010_FemRespSetup.sas
+    path: data/raw/sas/2006_2010_FemRespSetup.sas
+    releases:
+    - 2006-2010
+    redistribution: ship
+    acquisition: automated
+    fetched_on: '2026-11-20'
+    sha256: c7de854558a852eb7cc82e6a9a31dac7edcb7c77749fa24315b7dcad40c83e90
+    bytes: 661221
+  - id: nsfg-2006-2010-female-dat
+    title: NSFG 2006-2010 female respondent file, data, fixed-width text
+    kind: data
+    format: fixed-width
+    url: https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Datasets/NSFG/2006_2010_FemResp.dat
+    path: data/raw/2006_2010_FemResp.dat
+    releases:
+    - 2006-2010
+    redistribution: ship
+    acquisition: automated
+    fetched_on: '2026-11-20'
+    sha256: 8ef438f59afc6266c9d288142191b14ecb9bb72f965e60f592a2fa1c24b19174
+    bytes: 76780587
+  - id: nsfg-2006-2010-male-sas
+    title: NSFG 2006-2010 male respondent file, SAS setup program (2006_2010_MaleSetup.sas)
+    kind: codebook
+    format: sas
+    url: https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Datasets/NSFG/sas/2006_2010_MaleSetup.sas
+    path: data/raw/sas/2006_2010_MaleSetup.sas
+    releases:
+    - 2006-2010
+    redistribution: ship
+    acquisition: automated
+    fetched_on: '2026-11-20'
+    sha256: ba4ac67141dd31f0650979a7a437a5594e42a19aa2ee59633b058560fbb0ea24
+    bytes: 507611
+  - id: nsfg-2006-2010-male-dat
+    title: NSFG 2006-2010 male respondent file, data, fixed-width text
+    kind: data
+    format: fixed-width
+    url: https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Datasets/NSFG/2006_2010_Male.dat
+    path: data/raw/2006_2010_Male.dat
+    releases:
+    - 2006-2010
+    redistribution: ship
+    acquisition: automated
+    fetched_on: '2026-11-20'
+    sha256: fbb5d226b5493fd07a9f87ff917a779dbef42538aa764320ce39a0d7c5629426
+    bytes: 47281635
+  - id: nsfg-2002-female-sas-input
+    title: NSFG Cycle 6 female respondent file, SAS setup program (2002FemRespInput.sas)
+    kind: codebook
+    format: sas
+    url: https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Datasets/NSFG/sas/2002FemRespInput.sas
+    path: data/raw/sas/2002FemRespInput.sas
+    releases:
+    - '2002'
+    redistribution: ship
+    acquisition: automated
+    fetched_on: '2026-11-20'
+    sha256: 60a344d5f1a9eea52c5bfa6afc3c4a30c0fd736c53c5795dbf3699fb15ee1967
+    bytes: 80085
+  - id: nsfg-2002-female-sas-valuelabel
+    title: NSFG Cycle 6 female respondent file, SAS setup program (2002FemRespValueLabel.sas)
+    kind: codebook
+    format: sas
+    url: https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Datasets/NSFG/sas/2002FemRespValueLabel.sas
+    path: data/raw/sas/2002FemRespValueLabel.sas
+    releases:
+    - '2002'
+    redistribution: ship
+    acquisition: automated
+    fetched_on: '2026-11-20'
+    sha256: 2bc850b6a4d247fd1747709ad38cb3c0f366dfe8ab32d6fd151cfde1ab0e6772
+    bytes: 140331
+  - id: nsfg-2002-female-sas-varlabel
+    title: NSFG Cycle 6 female respondent file, SAS setup program (2002FemRespVarLabel.sas)
+    kind: codebook
+    format: sas
+    url: https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Datasets/NSFG/sas/2002FemRespVarLabel.sas
+    path: data/raw/sas/2002FemRespVarLabel.sas
+    releases:
+    - '2002'
+    redistribution: ship
+    acquisition: automated
+    fetched_on: '2026-11-20'
+    sha256: 4b26d227de3f7fa5af7bfea1479d3c6de8a6d2fd4c6c2c4710581a76b2fedbfe
+    bytes: 224816
+  - id: nsfg-2002-female-dat
+    title: NSFG Cycle 6 female respondent file, data, fixed-width text
+    kind: data
+    format: fixed-width
+    url: https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Datasets/NSFG/2002FemResp.dat
+    path: data/raw/2002FemResp.dat
+    releases:
+    - '2002'
+    redistribution: ship
+    acquisition: automated
+    fetched_on: '2026-11-20'
+    sha256: d63bc94891ebd58072ee01017c4693b5d7150cf85aa79bc9d365a6e8dd328d5d
+    bytes: 37664704
+  - id: nsfg-2002-male-sas-input
+    title: NSFG Cycle 6 male respondent file, SAS setup program (2002MaleInput.sas)
+    kind: codebook
+    format: sas
+    url: https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Datasets/NSFG/sas/2002MaleInput.sas
+    path: data/raw/sas/2002MaleInput.sas
+    releases:
+    - '2002'
+    redistribution: ship
+    acquisition: automated
+    fetched_on: '2026-11-20'
+    sha256: 491ecec224d4710c8df15a4e6c9d386a524f1a98023ef5bcf3a9668839b6863c
+    bytes: 51656
+  - id: nsfg-2002-male-sas-valuelabel
+    title: NSFG Cycle 6 male respondent file, SAS setup program (2002MaleValueLabel.sas)
+    kind: codebook
+    format: sas
+    url: https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Datasets/NSFG/sas/2002MaleValueLabel.sas
+    path: data/raw/sas/2002MaleValueLabel.sas
+    releases:
+    - '2002'
+    redistribution: ship
+    acquisition: automated
+    fetched_on: '2026-11-20'
+    sha256: 58f51444b7515182e63233a5139955ce6feb09fa85cb14e681647f52e42e433a
+    bytes: 101769
+  - id: nsfg-2002-male-sas-varlabel
+    title: NSFG Cycle 6 male respondent file, SAS setup program (2002MaleVarLabel.sas)
+    kind: codebook
+    format: sas
+    url: https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Datasets/NSFG/sas/2002MaleVarLabel.sas
+    path: data/raw/sas/2002MaleVarLabel.sas
+    releases:
+    - '2002'
+    redistribution: ship
+    acquisition: automated
+    fetched_on: '2026-11-20'
+    sha256: 902931f21d5bc47d40792a0274829e0b4f9b52448daa243484011dd72178e0d0
+    bytes: 163994
+  - id: nsfg-2002-male-dat
+    title: NSFG Cycle 6 male respondent file, data, fixed-width text
+    kind: data
+    format: fixed-width
+    url: https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Datasets/NSFG/2002Male.dat
+    path: data/raw/2002Male.dat
+    releases:
+    - '2002'
+    redistribution: ship
+    acquisition: automated
+    fetched_on: '2026-11-20'
+    sha256: b750a716889105738f2f314b98fa016df008dc4b585bff24962b441d7e61f248
+    bytes: 14719936
+  - id: nsfg-1995-female-sas
+    title: NSFG Cycle 5 female respondent file, SAS setup program (1995FemRespSetup.sas)
+    kind: codebook
+    format: sas
+    url: https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Datasets/NSFG/sas/1995FemRespSetup.sas
+    path: data/raw/sas/1995FemRespSetup.sas
+    releases:
+    - '1995'
+    redistribution: ship
+    acquisition: automated
+    fetched_on: '2026-11-20'
+    sha256: 0235b7aa7de4465e85415a3d91f3206b8a18c3124e1d3947b6913c8dcc2aedb5
+    bytes: 1483811
+  - id: nsfg-1995-female-dat
+    title: NSFG Cycle 5 female respondent file, data, fixed-width text
+    kind: data
+    format: fixed-width
+    url: https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Datasets/NSFG/1995FemRespData.dat
+    path: data/raw/1995FemRespData.dat
+    releases:
+    - '1995'
+    redistribution: ship
+    acquisition: automated
+    fetched_on: '2026-11-20'
+    sha256: 700bf310d51e975f3b465842d0cd5ed7b9b7c8ac4ab579ef6ec3e5c9d0cfa56d
+    bytes: 141726902
+  - id: nsfg-1988-female-sas
+    title: NSFG Cycle 4 female respondent file, SAS setup program (1988FemRespSetup.sas)
+    kind: codebook
+    format: sas
+    url: https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Datasets/NSFG/sas/1988FemRespSetup.sas
+    path: data/raw/sas/1988FemRespSetup.sas
+    releases:
+    - '1988'
+    redistribution: ship
+    acquisition: automated
+    fetched_on: '2026-11-20'
+    sha256: 8214197672bd533ea61d9f2d381bbe13c21e9e12568e4f8730dc2e6956ac4c2e
+    bytes: 612193
+  - id: nsfg-1988-female-dat
+    title: NSFG Cycle 4 female respondent file, data, fixed-width text
+    kind: data
+    format: fixed-width
+    url: https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Datasets/NSFG/1988FemRespData.dat
+    path: data/raw/1988FemRespData.dat
+    releases:
+    - '1988'
+    redistribution: ship
+    acquisition: automated
+    fetched_on: '2026-11-20'
+    sha256: 04e06e5c84a3a959f4b12a2ee3e974dc56e997da70a9b179fda71b9f6f331756
+    bytes: 30022850
+    note: 'No line breaks: fixed 3,553-byte records (the setup program''s recfm=f lrecl=3553).'
+  - id: nsfg-1982-female-sas
+    title: NSFG Cycle 3 female respondent file, SAS setup program (1982FemRespSetup.sas)
+    kind: codebook
+    format: sas
+    url: https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Datasets/NSFG/sas/1982FemRespSetup.sas
+    path: data/raw/sas/1982FemRespSetup.sas
+    releases:
+    - '1982'
+    redistribution: ship
+    acquisition: automated
+    fetched_on: '2026-11-20'
+    sha256: 6a27ca4d9e9930c81705ef258e99cab7d6a335c5e8d9e746416aa2d89e061caa
+    bytes: 362083
+  - id: nsfg-1982-female-dat
+    title: NSFG Cycle 3 female respondent file, data, fixed-width text
+    kind: data
+    format: fixed-width
+    url: https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Datasets/NSFG/1982NSFGData.dat
+    path: data/raw/1982NSFGData.dat
+    releases:
+    - '1982'
+    redistribution: ship
+    acquisition: automated
+    fetched_on: '2026-11-20'
+    sha256: 056be91d9ad52c8cdad7ba5b2b790304c02141c6a351798b8be53983295d1a69
+    bytes: 32648974
+    note: Holds several record types; respondents are rec_type 0 (columns 1499-1500), as the setup program reads it.
+  - id: nsfg-2017-2019-female-codebook-d
+    title: 2017-2019 NSFG female respondent file codebook, Section D
+    kind: codebook
+    format: pdf
+    url: https://www.cdc.gov/nchs/data/nsfg/2017-2019_NSFG_FemResp_SectionD_Codebook-508.pdf
+    path: data/raw/cdc/2017-2019_NSFG_FemResp_SectionD_Codebook-508.pdf
+    releases:
+    - 2017-2019
+    redistribution: ship
+    acquisition: automated
+    fetched_on: '2026-11-20'
+    sha256: 5c4ebcaa0cdb8dd0007368eefc49d6db6e42572f3ea538babc7d7c496240a2f8
+    bytes: 625754
+    convert: pdftotext -layout (poppler 24.02)
+  - id: nsfg-2017-2019-female-codebook-g
+    title: 2017-2019 NSFG female respondent file codebook, Section G
+    kind: codebook
+    format: pdf
+    url: https://www.cdc.gov/nchs/data/nsfg/2017-2019_NSFG_FemResp_SectionG_Codebook-508.pdf
+    path: data/raw/cdc/2017-2019_NSFG_FemResp_SectionG_Codebook-508.pdf
+    releases:
+    - 2017-2019
+    redistribution: ship
+    acquisition: automated
+    fetched_on: '2026-11-20'
+    sha256: 5b12f9955de4565bc1c387361f4d468bb3a2877b60ee0995b7ff4e807be64124
+    bytes: 170565
+    convert: pdftotext -layout (poppler 24.02)
+  - id: nsfg-2017-2019-male-codebook-b
+    title: 2017-2019 NSFG male respondent file codebook, Section B
+    kind: codebook
+    format: pdf
+    url: https://www.cdc.gov/nchs/data/nsfg/2017-2019_NSFG_Male_SectionB_Codebook-508.pdf
+    path: data/raw/cdc/2017-2019_NSFG_Male_SectionB_Codebook-508.pdf
+    releases:
+    - 2017-2019
+    redistribution: ship
+    acquisition: automated
+    fetched_on: '2026-11-20'
+    sha256: 9acca2b4f10b582c26ab520c25214ffe5bb951f65bc942c0d8bcb6f7564abb1b
+    bytes: 1081958
+    convert: pdftotext -layout (poppler 24.02)
+  - id: nsfg-2017-2019-male-codebook-f
+    title: 2017-2019 NSFG male respondent file codebook, Section F
+    kind: codebook
+    format: pdf
+    url: https://www.cdc.gov/nchs/data/nsfg/2017-2019_NSFG_Male_SectionF_Codebook-508.pdf
+    path: data/raw/cdc/2017-2019_NSFG_Male_SectionF_Codebook-508.pdf
+    releases:
+    - 2017-2019
+    redistribution: ship
+    acquisition: automated
+    fetched_on: '2026-11-20'
+    sha256: ab30276a19f5be7c483c4a13bf1fb4ec6798681aae84c590b2d22639024e7b90
+    bytes: 3390393
+    convert: pdftotext -layout (poppler 24.02)
+  - id: nsfg-2017-2019-male-codebook-h
+    title: 2017-2019 NSFG male respondent file codebook, Section H
+    kind: codebook
+    format: pdf
+    url: https://www.cdc.gov/nchs/data/nsfg/2017-2019_NSFG_Male_SectionH_Codebook-508.pdf
+    path: data/raw/cdc/2017-2019_NSFG_Male_SectionH_Codebook-508.pdf
+    releases:
+    - 2017-2019
+    redistribution: ship
+    acquisition: automated
+    fetched_on: '2026-11-20'
+    sha256: e21f47c9b94dced56df67414f3dd1bf0bf5fed4f57f6d3e594b6a27458b66cd9
+    bytes: 419620
+    convert: pdftotext -layout (poppler 24.02)
+  - id: nsfg-2002-female-codebook
+    title: NSFG Cycle 6 (2002) female respondent file codebook
+    kind: codebook
+    format: pdf
+    url: https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Dataset_Documentation/NSFG/Cycle6Codebook-Female.pdf
+    path: data/raw/cdc/Cycle6Codebook-Female.pdf
+    releases:
+    - '2002'
+    redistribution: ship
+    acquisition: automated
+    fetched_on: '2026-11-20'
+    sha256: 7b3f709e2d1d1507dfd750f10489392ef898d5f8cdbdf4eb985040f581c2d144
+    bytes: 8076643
+    convert: pdftotext -layout (poppler 24.02)
+    note: Used only for codes the 2002 setup program doesn't label (refused, don't know, a blank).
+  - id: nsfg-2002-male-codebook
+    title: NSFG Cycle 6 (2002) male respondent file codebook
+    kind: codebook
+    format: pdf
+    url: https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Dataset_Documentation/NSFG/Cycle6Codebook-Male.pdf
+    path: data/raw/cdc/Cycle6Codebook-Male.pdf
+    releases:
+    - '2002'
+    redistribution: ship
+    acquisition: automated
+    fetched_on: '2026-11-20'
+    sha256: 8019de3635a26a5bdfb7bee6bf41cb3bd0176444cf74ef638da42832261cf1cf
+    bytes: 4230710
+    convert: pdftotext -layout (poppler 24.02)
+    note: Used only for codes the 2002 setup program doesn't label (refused, don't know, a blank).
+  - id: nsfg-2024-2025-female-codebook
+    title: 2024-2025 NSFG Female Respondent public-use codebook, as text
+    kind: codebook
+    lists_only_occurring_codes: true
+    format: text
+    url: https://www.cdc.gov/nchs/data/nsfg/femresp/2024-2025-NSFG-FemRespPUFCodebook.pdf
+    path: data/raw/cdc/2024-2025-NSFG-FemRespPUFCodebook.txt
+    convert: pdftotext -layout (poppler 24.02)
+    releases:
+    - 2024-2025
+    redistribution: ship
+    acquisition: manual
+    manual_steps: 'cdc.gov returns 403 to scripts. Open the URL in a browser (a headless Chromium worked on 2026-12-01:
+      load https://www.cdc.gov/nchs/nsfg/documentation/2024-2025.html, then fetch the PDF from that page), save the
+      PDF in data/raw/cdc/, and convert it with `pdftotext -layout` to the path.'
+    fetched_on: '2026-12-01'
+    sha256: eadbbf8dc164f589d8bdb84f7470d4eb9964607b38603f57cf40377556d7dccd
+    bytes: 1983106
+    note: Converted from the PDF with `pdftotext -layout`; the checksum is of the text. Downloaded by hand from the
+      same URL on 2026-12-01 and copied from there.
+  - id: nsfg-2024-2025-female-sas
+    title: 2024-2025 NSFG Female Respondent public-use data, SAS
+    kind: data
+    format: sas7bdat
+    url: https://ftp.cdc.gov/pub/Health_Statistics/NCHS/NSFG/NSFG_2024_2025_FemRespPUFData.sas7bdat
+    path: data/raw/NSFG_2024_2025_FemRespPUFData.sas7bdat
+    releases:
+    - 2024-2025
+    redistribution: ship
+    acquisition: automated
+    fetched_on: '2026-12-01'
+    sha256: a59967f416dbf31c7e2459f5125a267e965d4a9673f0fbe199b4cfe6cd8eb2ce
+    bytes: 89333760
+    note: Downloaded by hand on 2026-12-01; its size matches the FTP file's (Last-Modified 2026-10-19).
+  - id: nsfg-2024-2025-male-codebook
+    title: 2024-2025 NSFG Male Respondent public-use codebook, as text
+    kind: codebook
+    lists_only_occurring_codes: true
+    format: text
+    url: https://www.cdc.gov/nchs/data/nsfg/malefile/2024-2025-NSFG-MalePUFCodebook.pdf
+    path: data/raw/cdc/2024-2025-NSFG-MalePUFCodebook.txt
+    convert: pdftotext -layout (poppler 24.02)
+    releases:
+    - 2024-2025
+    redistribution: ship
+    acquisition: manual
+    manual_steps: 'cdc.gov returns 403 to scripts. Open the URL in a browser (a headless Chromium worked on 2026-12-01:
+      load https://www.cdc.gov/nchs/nsfg/documentation/2024-2025.html, then fetch the PDF from that page), save the
+      PDF in data/raw/cdc/, and convert it with `pdftotext -layout` to the path.'
+    fetched_on: '2026-12-01'
+    sha256: 1c26e5b8363f46de2c9ed0ef05e43c8389e802ef29d0f87de19fb0d88dbf6120
+    bytes: 1065265
+    note: Converted from the PDF with `pdftotext -layout`; the checksum is of the text.
+  - id: nsfg-2024-2025-male-sas
+    title: 2024-2025 NSFG Male Respondent public-use data, SAS
+    kind: data
+    format: sas7bdat
+    url: https://ftp.cdc.gov/pub/Health_Statistics/NCHS/NSFG/NSFG_2024_2025_MaleRespPUFData.sas7bdat
+    path: data/raw/NSFG_2024_2025_MaleRespPUFData.sas7bdat
+    releases:
+    - 2024-2025
+    redistribution: ship
+    acquisition: automated
+    fetched_on: '2026-12-01'
+    sha256: 47bf639cf9a64ea9909d62a0b9d2cb93fb0b0a2d7ff9ec06b696275a80b717a3
+    bytes: 43646976
+  - id: nsfg-2024-2025-pregnancy-codebook
+    title: 2024-2025 NSFG Female Pregnancy public-use codebook, as text
+    kind: codebook
+    lists_only_occurring_codes: true
+    format: text
+    url: https://www.cdc.gov/nchs/data/nsfg/fempreg/2024-2025-NSFG-FemPregPUFCodebook.pdf
+    path: data/raw/cdc/2024-2025-NSFG-FemPregPUFCodebook.txt
+    convert: pdftotext -layout (poppler 24.02)
+    releases:
+    - 2024-2025
+    redistribution: ship
+    acquisition: manual
+    manual_steps: 'cdc.gov returns 403 to scripts. Open the URL in a browser (a headless Chromium worked on 2026-12-01:
+      load https://www.cdc.gov/nchs/nsfg/documentation/2024-2025.html, then fetch the PDF from that page), save the
+      PDF in data/raw/cdc/, and convert it with `pdftotext -layout` to the path.'
+    fetched_on: '2026-12-01'
+    sha256: c24fea86166661c8dc923f2113859b885fa4be8065d202daebde4e92dd082b7b
+    bytes: 118606
+    note: Converted from the PDF with `pdftotext -layout`; the checksum is of the text. Downloaded by hand from the
+      same URL on 2026-12-01 and copied from there.
+  - id: nsfg-2024-2025-pregnancy-sas
+    title: 2024-2025 NSFG Female Pregnancy public-use data, SAS
+    kind: data
+    format: sas7bdat
+    url: https://ftp.cdc.gov/pub/Health_Statistics/NCHS/NSFG/NSFG_2024_2025_FemPregPUFData.sas7bdat
+    path: data/raw/NSFG_2024_2025_FemPregPUFData.sas7bdat
+    releases:
+    - 2024-2025
+    redistribution: ship
+    acquisition: automated
+    fetched_on: '2026-12-01'
+    sha256: 26a0568db1197d411b69aa2036f6f83e55015aedf2b7f1fcd88fb0a2a36d78d4
+    bytes: 7299072
+    note: Downloaded by hand on 2026-12-01; its size matches the FTP file's (Last-Modified 2026-10-19).
+  - id: nsfg-2024-2025-female-recode-specs
+    title: 2024-2025 NSFG Female Respondent File recode specifications, as text
+    kind: codebook
+    format: text
+    url: https://www.cdc.gov/nchs/data/nsfg/femresp/2024-2025-NSFG-FemResp-RecodeSpecs.pdf
+    path: data/raw/cdc/2024-2025-NSFG-FemResp-RecodeSpecs.txt
+    convert: pdftotext -layout (poppler 24.02)
+    releases:
+    - 2024-2025
+    redistribution: ship
+    acquisition: manual
+    manual_steps: 'cdc.gov returns 403 to scripts. Open the URL in a browser (a headless Chromium worked on 2026-12-01:
+      load https://www.cdc.gov/nchs/nsfg/documentation/2024-2025.html, then fetch the PDF from that page), save the
+      PDF in data/raw/cdc/, and convert it with `pdftotext -layout` to the path.'
+    fetched_on: '2026-12-01'
+    sha256: ea5897f0322668f70904f380b48a65b97b160f9d21acade1845229c319eaf71f
+    bytes: 222703
+    note: Converted from the PDF with `pdftotext -layout`; the checksum is of the text. Downloaded by hand from the
+      same URL on 2026-12-01 and copied from there.
+  - id: nsfg-2024-2025-female-file-index
+    title: 2024-2025 NSFG Female Respondent public-use file index, as text
+    kind: codebook
+    format: text
+    url: https://www.cdc.gov/nchs/data/nsfg/femresp/2024-2025-NSFG-FileIndex-FemRespPUF.pdf
+    path: data/raw/cdc/2024-2025-NSFG-FileIndex-FemRespPUF.txt
+    convert: pdftotext -layout (poppler 24.02)
+    releases:
+    - 2024-2025
+    redistribution: ship
+    acquisition: manual
+    manual_steps: 'cdc.gov returns 403 to scripts. Open the URL in a browser (a headless Chromium worked on 2026-12-01:
+      load https://www.cdc.gov/nchs/nsfg/documentation/2024-2025.html, then fetch the PDF from that page), save the
+      PDF in data/raw/cdc/, and convert it with `pdftotext -layout` to the path.'
+    fetched_on: '2026-12-01'
+    sha256: 436df77ebfdaacabe7ebd87a78261b725ecde6a9135731a0f94940a93dc0c845
+    bytes: 284778
+    note: Converted from the PDF with `pdftotext -layout`; the checksum is of the text. Marks with * the variables
+      changed for disclosure risk reduction. Downloaded by hand from the same URL on 2026-12-01 and copied from there.
+  - id: nsfg-2024-2025-male-recode-specs
+    title: 2024-2025 NSFG Male Respondent File recode specifications, as text
+    kind: codebook
+    format: text
+    url: https://www.cdc.gov/nchs/data/nsfg/malefile/2024-2025-NSFG-Male-RecodeSpecs.pdf
+    path: data/raw/cdc/2024-2025-NSFG-Male-RecodeSpecs.txt
+    convert: pdftotext -layout (poppler 24.02)
+    releases:
+    - 2024-2025
+    redistribution: ship
+    acquisition: manual
+    manual_steps: 'cdc.gov returns 403 to scripts. Open the URL in a browser (a headless Chromium worked on 2026-12-01:
+      load https://www.cdc.gov/nchs/nsfg/documentation/2024-2025.html, then fetch the PDF from that page), save the
+      PDF in data/raw/cdc/, and convert it with `pdftotext -layout` to the path.'
+    fetched_on: '2026-12-01'
+    sha256: 618d2a8e16badb3ecd35655ae522a6e5547785bd32c2c88e45c08b171a49f3ad
+    bytes: 133334
+    note: Converted from the PDF with `pdftotext -layout`; the checksum is of the text.
+  - id: nsfg-2024-2025-male-file-index
+    title: 2024-2025 NSFG Male Respondent public-use file index, as text
+    kind: codebook
+    format: text
+    url: https://www.cdc.gov/nchs/data/nsfg/malefile/2024-2025-NSFG-FileIndex-MalePUF.pdf
+    path: data/raw/cdc/2024-2025-NSFG-FileIndex-MalePUF.txt
+    convert: pdftotext -layout (poppler 24.02)
+    releases:
+    - 2024-2025
+    redistribution: ship
+    acquisition: manual
+    manual_steps: 'cdc.gov returns 403 to scripts. Open the URL in a browser (a headless Chromium worked on 2026-12-01:
+      load https://www.cdc.gov/nchs/nsfg/documentation/2024-2025.html, then fetch the PDF from that page), save the
+      PDF in data/raw/cdc/, and convert it with `pdftotext -layout` to the path.'
+    fetched_on: '2026-12-01'
+    sha256: 6dd4162d771efa73d8c29b6b509eaf0d54541b6583d7b21f960fde96ed31de6a
+    bytes: 159714
+    note: Converted from the PDF with `pdftotext -layout`; the checksum is of the text. Marks with * the variables
+      changed for disclosure risk reduction.
+  - id: nsfg-2024-2025-pregnancy-recode-specs
+    title: 2024-2025 NSFG Female Pregnancy File recode specifications, as text
+    kind: codebook
+    format: text
+    url: https://www.cdc.gov/nchs/data/nsfg/fempreg/2024-2025-NSFG-FemPreg-RecodeSpecs.pdf
+    path: data/raw/cdc/2024-2025-NSFG-FemPreg-RecodeSpecs.txt
+    convert: pdftotext -layout (poppler 24.02)
+    releases:
+    - 2024-2025
+    redistribution: ship
+    acquisition: manual
+    manual_steps: 'cdc.gov returns 403 to scripts. Open the URL in a browser (a headless Chromium worked on 2026-12-01:
+      load https://www.cdc.gov/nchs/nsfg/documentation/2024-2025.html, then fetch the PDF from that page), save the
+      PDF in data/raw/cdc/, and convert it with `pdftotext -layout` to the path.'
+    fetched_on: '2026-12-01'
+    sha256: d6cdc0d412308c278521eb4b49e3ac7802c429370bf4a0d025b7f69bcbbf49fe
+    bytes: 22903
+    note: Converted from the PDF with `pdftotext -layout`; the checksum is of the text. Downloaded by hand from the
+      same URL on 2026-12-01 and copied from there.
+  - id: nsfg-2024-2025-pregnancy-file-index
+    title: 2024-2025 NSFG Female Pregnancy public-use file index, as text
+    kind: codebook
+    format: text
+    url: https://www.cdc.gov/nchs/data/nsfg/fempreg/2024-2025-NSFG-FileIndex-FemPregPUF.pdf
+    path: data/raw/cdc/2024-2025-NSFG-FileIndex-FemPregPUF.txt
+    convert: pdftotext -layout (poppler 24.02)
+    releases:
+    - 2024-2025
+    redistribution: ship
+    acquisition: manual
+    manual_steps: 'cdc.gov returns 403 to scripts. Open the URL in a browser (a headless Chromium worked on 2026-12-01:
+      load https://www.cdc.gov/nchs/nsfg/documentation/2024-2025.html, then fetch the PDF from that page), save the
+      PDF in data/raw/cdc/, and convert it with `pdftotext -layout` to the path.'
+    fetched_on: '2026-12-01'
+    sha256: 3e7ce0bb568121dde711b76fc0e30941de5de91cf5cebe8eba183278f9f73f78
+    bytes: 24707
+    note: Converted from the PDF with `pdftotext -layout`; the checksum is of the text. Marks with * the variables
+      changed for disclosure risk reduction. Downloaded by hand from the same URL on 2026-12-01 and copied from there.
+  - id: nsfg-2024-2025-female-capilite
+    title: 2024-2025 NSFG Female Questionnaire, CAPI-lite format, as text
+    kind: questionnaire
+    format: text
+    url: https://www.cdc.gov/nchs/data/nsfg/capilites/2024-2025-NSFG-Capilite-FemaleQuestionnaire.pdf
+    path: data/raw/cdc/2024-2025-NSFG-Capilite-FemaleQuestionnaire.txt
+    convert: pdftotext -layout (poppler 24.02)
+    releases:
+    - 2024-2025
+    redistribution: ship
+    acquisition: manual
+    manual_steps: 'cdc.gov returns 403 to scripts. Open the URL in a browser (a headless Chromium worked on 2026-12-01:
+      load https://www.cdc.gov/nchs/nsfg/documentation/2024-2025.html, then fetch the PDF from that page), save the
+      PDF in data/raw/cdc/, and convert it with `pdftotext -layout` to the path.'
+    fetched_on: '2026-12-01'
+    sha256: 4cd7bd31a2273d582bbf31f0046562605c2fd104b4a274682cd8331abd8bb3ff
+    bytes: 451143
+    note: Converted from the PDF with `pdftotext -layout`; the checksum is of the text.
+  - id: nsfg-2024-2025-male-capilite
+    title: 2024-2025 NSFG Male Questionnaire, CAPI-lite format, as text
+    kind: questionnaire
+    format: text
+    url: https://www.cdc.gov/nchs/data/nsfg/capilites/2024-2025-NSFG-Capilite-MaleQuestionnaire.pdf
+    path: data/raw/cdc/2024-2025-NSFG-Capilite-MaleQuestionnaire.txt
+    convert: pdftotext -layout (poppler 24.02)
+    releases:
+    - 2024-2025
+    redistribution: ship
+    acquisition: manual
+    manual_steps: 'cdc.gov returns 403 to scripts. Open the URL in a browser (a headless Chromium worked on 2026-12-01:
+      load https://www.cdc.gov/nchs/nsfg/documentation/2024-2025.html, then fetch the PDF from that page), save the
+      PDF in data/raw/cdc/, and convert it with `pdftotext -layout` to the path.'
+    fetched_on: '2026-12-01'
+    sha256: fa961cfb3dd3f30bf244cbb9e45fa3f07c66581e9f5b4915d6dc238d36b92011
+    bytes: 316280
+    note: Converted from the PDF with `pdftotext -layout`; the checksum is of the text.
+  - id: nsfg-2024-2025-quex-changes
+    title: Summary of NSFG Questionnaire Changes Since 2022-2023 (2024-2025 NSFG), as text
+    kind: release_notes
+    format: text
+    url: https://www.cdc.gov/nchs/data/nsfg/usingthensfg/2024-2025-NSFG-QuexChangeSummary-Since2022-2023.pdf
+    path: data/raw/cdc/2024-2025-NSFG-QuexChangeSummary-Since2022-2023.txt
+    convert: pdftotext -layout (poppler 24.02)
+    releases:
+    - 2024-2025
+    documents:
+    - 2022-2023
+    - 2024-2025
+    redistribution: ship
+    acquisition: manual
+    manual_steps: 'cdc.gov returns 403 to scripts. Open the URL in a browser (a headless Chromium worked on 2026-12-01:
+      load https://www.cdc.gov/nchs/nsfg/documentation/2024-2025.html, then fetch the PDF from that page), save the
+      PDF in data/raw/cdc/, and convert it with `pdftotext -layout` to the path.'
+    fetched_on: '2026-12-01'
+    sha256: 7774b6b4743650fd7069de36270de393700cfee926c0fc6fedb03183a035174d
+    bytes: 5115
+    note: Converted from the PDF with `pdftotext -layout`; the checksum is of the text.
+  - id: nsfg-2024-2025-users-guide
+    title: 2024-2025 NSFG User's Guide, as text
+    kind: release_notes
+    format: text
+    url: https://www.cdc.gov/nchs/data/nsfg/usingthensfg/2024-2025-NSFG-UsersGuide.pdf
+    path: data/raw/cdc/2024-2025-NSFG-UsersGuide.txt
+    convert: pdftotext -layout (poppler 24.02)
+    releases:
+    - 2024-2025
+    redistribution: ship
+    acquisition: manual
+    manual_steps: 'cdc.gov returns 403 to scripts. Open the URL in a browser (a headless Chromium worked on 2026-12-01:
+      load https://www.cdc.gov/nchs/nsfg/documentation/2024-2025.html, then fetch the PDF from that page), save the
+      PDF in data/raw/cdc/, and convert it with `pdftotext -layout` to the path.'
+    fetched_on: '2026-12-01'
+    sha256: 6e8f3c96fd38d60a1623a7e578d08777c359f81dfff9bcaed89e4c8c55964538
+    bytes: 95074
+    note: 'Converted from the PDF with `pdftotext -layout`; the checksum is of the text. Pages 4-5: the NCHS Data
+      User''s Agreement. Page 14: comparing and combining releases. Page 15: weights and design variables.'
+  - id: nsfg-2024-2025-faq
+    title: 2024-2025 NSFG Frequently Asked Questions, as text
+    kind: release_notes
+    format: text
+    url: https://www.cdc.gov/nchs/data/nsfg/usingthensfg/2024-2025-NSFG-FAQ.pdf
+    path: data/raw/cdc/2024-2025-NSFG-FAQ.txt
+    convert: pdftotext -layout (poppler 24.02)
+    releases:
+    - 2024-2025
+    redistribution: ship
+    acquisition: manual
+    manual_steps: 'cdc.gov returns 403 to scripts. Open the URL in a browser (a headless Chromium worked on 2026-12-01:
+      load https://www.cdc.gov/nchs/nsfg/documentation/2024-2025.html, then fetch the PDF from that page), save the
+      PDF in data/raw/cdc/, and convert it with `pdftotext -layout` to the path.'
+    fetched_on: '2026-12-01'
+    sha256: 50c8ff8ef599da0cf6db18b2c90ad16bd6b07c7a6100405b83857383bba107f3
+    bytes: 18715
+    note: 'Converted from the PDF with `pdftotext -layout`; the checksum is of the text. Question 13: combining data
+      from different NSFG releases.'
+  - id: nsfg-2024-2025-topic-notes
+    title: 2024-2025 NSFG Topic-Specific Notes, as text
+    kind: release_notes
+    format: text
+    url: https://www.cdc.gov/nchs/data/nsfg/usingthensfg/2024-2025-NSFG-TopicSpecificNotes.pdf
+    path: data/raw/cdc/2024-2025-NSFG-TopicSpecificNotes.txt
+    convert: pdftotext -layout (poppler 24.02)
+    releases:
+    - 2024-2025
+    redistribution: ship
+    acquisition: manual
+    manual_steps: 'cdc.gov returns 403 to scripts. Open the URL in a browser (a headless Chromium worked on 2026-12-01:
+      load https://www.cdc.gov/nchs/nsfg/documentation/2024-2025.html, then fetch the PDF from that page), save the
+      PDF in data/raw/cdc/, and convert it with `pdftotext -layout` to the path.'
+    fetched_on: '2026-12-01'
+    sha256: 97fd0e8de4b31caf0bf2819b375a219610076576616b4c8468277d619e0f8422
+    bytes: 26489
+    note: Converted from the PDF with `pdftotext -layout`; the checksum is of the text.
+  - id: nsfg-2024-2025-varest
+    title: 2024-2025 NSFG variance estimation examples, as text
+    kind: other
+    format: text
+    url: https://www.cdc.gov/nchs/data/nsfg/usingthensfg/2024-2025-NSFG-VarEst-all.pdf
+    path: data/raw/cdc/2024-2025-NSFG-VarEst-all.txt
+    convert: pdftotext -layout (poppler 24.02)
+    releases:
+    - 2024-2025
+    redistribution: ship
+    acquisition: manual
+    manual_steps: 'cdc.gov returns 403 to scripts. Open the URL in a browser (a headless Chromium worked on 2026-12-01:
+      load https://www.cdc.gov/nchs/nsfg/documentation/2024-2025.html, then fetch the PDF from that page), save the
+      PDF in data/raw/cdc/, and convert it with `pdftotext -layout` to the path.'
+    fetched_on: '2026-12-01'
+    sha256: cd2d801d14efad271f5a6e2b8e5754f9f8c8f9e4d1a1e875dad0e69311e2dc78
+    bytes: 21657
+    note: Converted from the PDF with `pdftotext -layout`; the checksum is of the text.
+  - id: nsfg-2024-2025-female-restricted-vars
+    title: 2024-2025 NSFG List of Restricted-Use Analytic Variables, FemaleRespondentFile, as text
+    kind: other
+    format: text
+    url: https://www.cdc.gov/nchs/data/nsfg/restrictedusedata/2024-2025-NSFG-RestrictedUseAnalyticVars-FemaleRespondentFile.pdf
+    path: data/raw/cdc/2024-2025-NSFG-RestrictedUseAnalyticVars-FemaleRespondentFile.txt
+    convert: pdftotext -layout (poppler 24.02)
+    releases:
+    - 2024-2025
+    redistribution: ship
+    acquisition: manual
+    manual_steps: 'cdc.gov returns 403 to scripts. Open the URL in a browser (a headless Chromium worked on 2026-12-01:
+      load https://www.cdc.gov/nchs/nsfg/documentation/2024-2025.html, then fetch the PDF from that page), save the
+      PDF in data/raw/cdc/, and convert it with `pdftotext -layout` to the path.'
+    fetched_on: '2026-12-01'
+    sha256: 2714f9f751b7204cbf351b177891e7c2192367c2d1c2cfeb854b753c48664241
+    bytes: 43628
+    note: Converted from the PDF with `pdftotext -layout`; the checksum is of the text. Read for the slice's variables
+      that aren't in the 2024-2025 public-use files (NCHILDHH, BABYSEX).
+  - id: nsfg-2024-2025-pregnancy-restricted-vars
+    title: 2024-2025 NSFG List of Restricted-Use Analytic Variables, FemalePregnancyFile, as text
+    kind: other
+    format: text
+    url: https://www.cdc.gov/nchs/data/nsfg/restrictedusedata/2024-2025-NSFG-RestrictedUseAnalyticVars-FemalePregnancyFile.pdf
+    path: data/raw/cdc/2024-2025-NSFG-RestrictedUseAnalyticVars-FemalePregnancyFile.txt
+    convert: pdftotext -layout (poppler 24.02)
+    releases:
+    - 2024-2025
+    redistribution: ship
+    acquisition: manual
+    manual_steps: 'cdc.gov returns 403 to scripts. Open the URL in a browser (a headless Chromium worked on 2026-12-01:
+      load https://www.cdc.gov/nchs/nsfg/documentation/2024-2025.html, then fetch the PDF from that page), save the
+      PDF in data/raw/cdc/, and convert it with `pdftotext -layout` to the path.'
+    fetched_on: '2026-12-01'
+    sha256: 83519ff59048e6b14373170f94c1268d9c3c3b34ea94dc78fb54e844d06c0eb2
+    bytes: 5414
+    note: Converted from the PDF with `pdftotext -layout`; the checksum is of the text. Read for the slice's variables
+      that aren't in the 2024-2025 public-use files (NCHILDHH, BABYSEX).

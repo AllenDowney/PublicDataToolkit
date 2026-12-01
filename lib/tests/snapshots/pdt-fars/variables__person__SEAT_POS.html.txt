@@ -1,0 +1,141 @@
+SEAT_POS
+Fatality Analysis Reporting System › 2024 / person About · Using pdt-fars
+SEAT_POS
+Seating Position
+This page documents SEAT_POS in the 2024 people (PERSON data file): its codes, and how to load it. It also traces how it changed across releases and shows where each fact came from.
+Release
+2024 / person
+Nonmissing values
+78,340
+Kind of value
+Categorical; stored as whole numbers
+Other releases
+In 2 releases, 2017–2024; see Across releases below.
+NHTSA’s documentation
+Fatality Analysis Reporting System Analytical User's Manual, 1975-2024 (DOT HS 813 794) , under P9
+Description
+This data element identifies the location of this person in or on the vehicle.
+Codes
+Code Label Status In an extract
+0 Not a Motor Vehicle Occupant missing: inapplicable empty, or your value with missing={"inap": …}
+11 Front Seat, Left Side not missing 11
+12 Front Seat, Middle not missing 12
+13 Front Seat, Right Side not missing 13
+18 Front Seat, Other not missing 18
+19 Front Seat, Unknown not missing 19
+21 Second Seat, Left Side not missing 21
+22 Second Seat, Middle not missing 22
+23 Second Seat, Right Side not missing 23
+28 Second Seat, Other not missing 28
+29 Second Seat, Unknown not missing 29
+31 Third Seat, Left Side not missing 31
+32 Third Seat, Middle not missing 32
+33 Third Seat, Right Side not missing 33
+38 Third Seat, Other not missing 38
+39 Third Seat, Unknown not missing 39
+41 Fourth Seat, Left Side not missing 41
+42 Fourth Seat, Middle not missing 42
+43 Fourth Seat, Right Side not missing 43
+48 Fourth Seat, Other not missing 48
+49 Fourth Seat, Unknown not missing 49
+50 Sleeper Section of Cab (Truck) not missing 50
+51 Other Passenger in enclosed passenger or cargo area not missing 51
+52 Other Passenger in unenclosed passenger or cargo area not missing 52
+53 Other Passenger in passenger or cargo area, unknown whether or not enclosed not missing 53
+54 Trailing Unit not missing 54
+55 Riding on Exterior of Vehicle not missing 55
+56 Appended to a Motor Vehicle for Motion not missing 56
+98 Not Reported missing: no answer empty, or your value with missing={"no_answer": …}
+99 Reported as Unknown missing: unknown empty, or your value with missing={"unknown": …}
+Which codes are missing values, and of what kind: A rule reading Fatality Analysis Reporting System Analytical User's Manual, 1975-2024 (DOT HS 813 794) . The manual doesn't mark which codes are missing or define them, so the kind and type come from the label: 'Not Reported' as no value recorded, 'Unknown' and 'Reported as Unknown' as recorded as unknown in the State's records, 'Not Applicable' and 'Not a Motor Vehicle Occupant' as not applicable. A label naming a category of unknown detail, such as 'Unknown Bus Type', is a value.
+Rule: fars_missing_from_labels , version 0.5
+The converted file keeps each missing-value code in the companion column SEAT_POS__code ; an extract leaves it out unless you ask for it with codes=True .
+Code history
+Codes by data year range, as the publisher documents them; — where it shows none. NHTSA’s Fatality Analysis Reporting System Analytical User's Manual, 1975-2024 (DOT HS 813 794) , p. 301
+The manual prints 2 separate matrices; rows aren't matched across them.
+Attribute 1975–1981 1982–2009 2010–2018 2019–
+Non-Motorist 0 — — —
+Front Seat, Left Side (Driver’s Side) 1 — — —
+Front Seat, Middle 2 — — —
+Front Seat, Right Side 3 — — —
+Second Seat, Left Side (Driver’s Side) 4 — — —
+Second Seat, Middle 5 — — —
+Second Seat, Right Side 6 — — —
+Third Seat, Left Side (Driver’s Side) 7 — — —
+Third Seat, Middle 8 — — —
+Third Seat, Right Side 9 — — —
+Front Seat, Other 10 — — —
+Second Seat, Other 11 — — —
+Third Seat, Other 12 — — —
+Other Passenger 13 — — —
+Cab Sleeper 14 — — —
+Vehicle Exterior 15 — — —
+Unknown 99 — — —
+Non-Motorist (1982-2004) — 0 — —
+Not a Motor Vehicle Occupant (2005-Later) — 0 0 0
+Front Seat, Left Side (Driver’s Side) — 11 11 11
+Front Seat, Middle — 12 12 12
+Front Seat, Right Side — 13 13 13
+Front Seat, Other — 18 18 18
+Front Seat, Unknown — 19 19 19
+Second Seat, Left Side — 21 21 21
+Second Seat, Middle — 22 22 22
+Second Seat, Right Side — 23 23 23
+Second Seat, Other — 28 28 28
+Second Seat, Unknown — 29 29 29
+Third Seat, Left Side — 31 31 31
+Third Seat, Middle — 32 32 32
+Third Seat, Right Side — 33 33 33
+Third Seat, Other — 38 38 38
+Third Seat, Unknown — 39 39 39
+Fourth Seat, Left Side — 41 41 41
+Fourth Seat, Middle — 42 42 42
+Fourth Seat, Right Side — 43 43 43
+Fourth Seat, Other — 48 48 48
+Fourth Seat, Unknown — 49 49 49
+Sleeper Section of Cab (Truck) — 50 50 50
+Other Passenger in Enclosed Passenger or Cargo Area [Includes Passengers in 5th Row of 15-Seat, 5-Row Vans] [Includes Injured Full-Size-Bus Occupants] (2002-2008) — 51 — —
+Other Passenger in Enclosed Passenger or Cargo Area (Since 2009) — — 51 51
+Other Passenger in Unenclosed Passenger or Cargo Area — 52 52 52
+Other Passenger in Passenger or Cargo Area, Unknown Whether or Not Enclosed — 53 53 53
+Trailing Unit — 54 54 54
+Riding on Vehicle Exterior — 55 55 55
+Appended to a Motor Vehicle for Motion — — — 56
+Not Reported — — 98 98
+Unknown/Reported as Unknown (Since 2018) — 99 99 99
+Get the data
+from pdt.extract import extract
+ex = extract(".", "2024", ['ST_CASE', 'VEH_NO', 'PER_NO', 'SEAT_POS'], table="person", missing={"no_answer": "No answer", "unknown": "Unknown"})
+ex.frame
+See Using pdt-fars to set up, get the data, and load it from Python.
+Across releases
+SEAT_POS is in 2 releases, from 2017 to 2024, always under this name. pdt-fars connects each release to the next release that has it and lists what changed in NHTSA’s documentation. These connections document continuity and changes across releases; they don’t establish that the variables are comparable, or decide how you should combine the data (see Combine releases ).
+Check before combining:
+Changes in NHTSA’s documentation:
+Codes added in 2024.
+Code labels changed in 2024.
+Release Name Nonmissing values What changed from the release before How the connection was made
+2017 SEAT_POS 77,241 (first release)
+2024 SEAT_POS 78,340 codes added (56); code labels (99) a rule (fars_links_from_history)
+The changes, release by release
+2017 → 2024: codes added (56); code labels (99)
+Code 2017 2024
+56 — Appended to a Motor Vehicle for Motion
+99 Unknown (missing: unknown) Reported as Unknown (missing: unknown)
+How the connection was made: a rule (fars_links_from_history 0.2) . The manual's codes for SEAT_POS in 2017 and SEAT_POS in 2024, from its table of the element's codes by year.
+Where each fact came from
+Fact Source
+Everything not listed below NHTSA’s Fatality Analysis Reporting System Analytical User's Manual, 1975-2024 (DOT HS 813 794) .
+Description: The element's Definition.
+Notes: The element's Additional Information.
+Codes and labels: Codes from the manual's column for 2019-Later; labels from the 2024 CSV's NAME column where it has one, else the manual; which codes are missing by rule (see each code).
+Nonmissing count The data: FARS 2024 national data, CSV (FARS2024NationalCSV.zip). n counts rows whose value isn't a missing code.
+Stored as (whole numbers) A rule reading FARS 2024 national data, CSV (FARS2024NationalCSV.zip).
+Rule: storage_type_from_values , version 0.1
+Kind of value (categorical) A judgment, 2026-11-19.
+Using NHTSA’s data: https://www.nhtsa.gov/research-data/fatality-analysis-reporting-system-fars
+Generated by the PublicDataToolkit library <version> from this repository's
+metadata, not by the publisher. Corrections to the publisher's documentation are marked
+confirmed when the evidence cited on the variable's page supports them, and
+proposed when they are the repository's reading.
+About this site .

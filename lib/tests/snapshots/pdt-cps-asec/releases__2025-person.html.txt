@@ -1,0 +1,64 @@
+2025: Person file
+Current Population Survey, Annual Social and Economic Supplement (CPS ASEC) About · Using pdt-cps-asec
+2025: Person file
+CPS ASEC 2025 public-use file (income in 2024)
+This page documents the 2025 person file: the variables pdt-cps-asec includes, their Census sources, and how the converted file compares with the original. pdt-cps-asec includes selected variables, chosen for research on income, poverty and living arrangements, including identifiers for linking the files and survey weights; Census’s file has many more.
+Census's 2025 source and accuracy statement (cpsmar25.pdf, Appendix H, Table 1) counts, for 2025, about 8,700 households interviewed for the basic CPS whose interview ended before the ASEC questions. They are in this file as interviewed households: their people have FL_665 (supplement interview status) coded 2, "Some supplement response but not enough for interview", and Census filled in their ASEC answers by imputation. Allocation flags for supplement items mark this as code 9, "Full record imputation (FL_665 ≠ 1)" (I_HRSWK here); the income totals have no flags, so FL_665 is the way to find these people. In this file 24,383 people in 9,210 households have FL_665 = 2 (counted 2026-11-29). Armed Forces members are included when at least one civilian adult lives in the household, and aren't asked the monthly labor force questions (the technical documentation's overview). Income amounts: Census top-codes income components by rank proximity swapping above set thresholds, and rounds the swapped amounts to two significant digits (the technical documentation, "Data Disclosure Avoidance Techniques"). Its thresholds are for the components (earnings, wages, interest and so on), not for the totals here (PTOTVAL, PEARNVAL). From May 2023 Census added disclosure techniques to the CPS public-use files, in full from April 2024: synthesized substate geography, and rounding and a new top code for hourly and weekly earnings (the technical documentation, "Improved Data Disclosure Avoidance Techniques"). None of the variables here is among those it lists.
+Release
+2025, one of 3 files: person file (this page), household file , family file
+Rows
+142,125 rows, one for each combination of PH_SEQ and P_SEQ
+Connects to
+Each row belongs to the row of the household file with H_SEQ equal to this row’s PH_SEQ . Each row belongs to the row of the family file with FH_SEQ equal to this row’s PH_SEQ and FFPOS equal to this row’s PF_SEQ . Each row points to the person's first parent: the row of this file with the same PH_SEQ and A_LINENO equal to this row’s PEPAR1 , when PEPAR1 is 1–16. Each row points to the person's second parent: the row of this file with the same PH_SEQ and A_LINENO equal to this row’s PEPAR2 , when PEPAR2 is 1–16.
+Weight and design
+Weight MARSUPWT . The public-use file has no variance strata or clusters. For standard errors, Census publishes 160 replicate weights (pwwgt1-pwwgt160, in asec_csv_repwgt_2025.csv in the same download, matched to persons by H_SEQ and PPPOS), which pdt-cps-asec doesn't include: the variance is 4/160 times the sum of the squared differences between each replicate estimate and the full-sample estimate. Census also publishes generalized variance parameters (cpsmar25.pdf, "Replicate Weighting" and "Generalized Variance Parameters"). Weights have two implied decimals, which an extract divides out. PPPOS is in this file (41 to 56); P_SEQ is PPPOS minus 40 (checked in every year), so a join of the replicate weights on P_SEQ matches nothing. The replicate file's pwwgt0 is MARSUPWT divided by 100: it stores weights without implied decimals.
+Changes
+No documented changes found from 2024. 2025 is the latest release in pdt-cps-asec.
+Corrections
+None to Census’s documentation of this file.
+Variables
+30 variables, in the order of the records.
+Name Label Nonmissing values
+PH_SEQ Household seq number 142,125
+P_SEQ Sequence number of person in hhld 142,125
+PF_SEQ Pointer to the sequence number of family record in household (Related subfamilies point to primary family) 142,125
+PPPOS Person identifier. This field plus PH_SEQ results in a unique person number for the file. 142,125
+A_LINENO Roster line number 142,125
+MARSUPWT ASEC Supplement final weight 142,125
+A_AGE Age 142,125
+A_SEX Sex 142,125
+PRDTRACE Race 142,125
+PEHSPNON Are you Spanish, Hispanic, or Latino? 142,125
+A_HGA Educational attainment 142,125
+A_MARITL Marital status 142,125
+A_EXPRRP Expanded relationship code 142,125
+PEPAR1 Line number of Parent 1 142,125
+PEPAR2 Line number of Parent 2 142,125
+PEMLR Major labor force recode 113,970
+HRSWK In the weeks that ... worked how may hours did ... usually work per week? 72,460
+PTOTVAL total persons income 142,125
+PEARNVAL total persons earnings 142,125
+PERLIS POVERTY LEVEL OF PERSONS (SUBFAMILY MEMBERS HAVE PRIMARY FAMILY RECODE) 141,922
+FL_665 Supplement Interview Status 142,125
+AXAGE Allocation flag for A_AGE 142,125
+AXSEX Allocation flag for A_SEX 142,125
+AXHGA Allocation flag for A_HGA 142,125
+PXRACE1 Allocation flag for PRDTRACE 142,125
+PXHSPNON Allocation flag for PEHSPNON 142,125
+PXMARITL Allocation flag for A_MARITL 142,125
+PXPAR1 Demographics Allocation flag for PEPAR1 142,125
+PXPAR2 Allocation flag for PEPAR2 142,125
+I_HRSWK Allocation flag for HRSWK 142,125
+Nonmissing values are the values that aren’t a missing-value code, counted in Census’s data file; the rest of the 142,125 rows have a missing-value code. Every variable here is in 2019 to 2025 (7).
+Census’s files
+Role File from Census Size SHA-256 Fetched
+Data CPS ASEC 2025 public-use file, CSV (household, family and person files, and replicate weights) 147,271,429 bytes 318845a2…0deef0b 2026-11-19
+Codebook CPS ASEC 2025 public-use data dictionary (PDF) 1,307,738 bytes 5cb80973…5908a6f 2026-11-19
+CPS ASEC 2025 public-use file, CSV (household, family and person files, and replicate weights) : A zip with hhpub25.csv, ffpub25.csv, pppub25.csv and the replicate weights. Weights have 2 implied decimals (MARSUPWT 255212 is 2552.12).
+If your copy of the data file has the same size and SHA-256 ( sha256sum on Linux, shasum -a 256 on macOS; the full value is in sources.yaml ), it’s the file pdt-cps-asec was built from. make download checks each file it fetches against this checksum and says so if Census’s file has changed.
+Using Census’s data: https://www.census.gov/about/policies.html
+Generated by the PublicDataToolkit library <version> from this repository's
+metadata, not by the publisher. Corrections to the publisher's documentation are marked
+confirmed when the evidence cited on the variable's page supports them, and
+proposed when they are the repository's reading.
+About this site .

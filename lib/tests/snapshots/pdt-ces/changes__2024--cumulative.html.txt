@@ -1,0 +1,48 @@
+What changed from 2024 to cumulative
+Cooperative Election Study (CES) About · Using pdt-ces
+What changed from 2024 to cumulative
+This page compares the variables pdt-ces includes from the 2024 and cumulative releases of the CES. It lists the variables in both releases with what changed in CES’s documentation of each, and the variables in only one release. The comparison covers labels, codes, valid ranges, implied decimals, question wording and who is included (the documented universe: the people, families or households a variable applies to). A variable whose documentation didn’t change isn’t shown to measure the same thing, and decisions about recoding or combining releases are yours (see Combine releases ).
+pdt-ces includes selected variables (selected: demographics, party identification, ideology, presidential approval, views of the economy, turnout intention and the 2020 presidential vote, with the year, the case IDs and the weights), so “only in one release” means only in pdt-ces’s selection, not that the variable is missing from CES’s files.
+Check first
+Codes renumbered in faminc : the same labels have different codes, for example “Prefer not to say” is 97 in 2024 and 13 in cumulative.
+Codes relabeled as others were added in approval_pres : the categories may have been redrawn, so the same code can mean something else, for example 2 is “Somewhat approve” in 2024 and “Approve / Somewhat Approve” in cumulative.
+Codes added, dropped or reclassified in 16 variables, such as gender , gender4 , educ , and others. A variable is counted once per file, however many of its codes changed; reclassified means a code became missing or valid, or changed its kind of missing value.
+Question wording changed in 15 variables, such as gender , gender4 , birthyr , and others.
+Renamed: caseid → case_id , commonweight → weight , commonweight → weight_cumulative , gender4 → gender , faminc_new → faminc , CC24_312a → approval_pres , CC24_301 → economy_retro , CC24_363 → intent_turnout_self , presvote20post → voted_pres_20 .
+Weight and design: the weight is commonweight in 2024 and weight in cumulative (connected below).
+The cumulative common content (cumulative_2006-2025.dta), one row per respondent per year
+How to read the tables:
+Name in 2024: the variable’s name in the earlier release, in code style where the spelling differs.
+What changed: codes renumbered , the same label has a different code; code added or dropped , a code in only one release; kind of missing value changed , a code that became missing or valid, or changed its kind of missing value; new labels for N codes , codes whose labels were reworded; label , the variable’s label; nothing in the documentation , the labels, codes, and (where given) who is included and the question are the same apart from case, spacing and markers like item numbers. That doesn’t mean the two releases measure the same thing.
+How connected: the basis for linking the variables across releases. CES says so : CES’s documentation names them as one variable. A rule : a written rule, such as “the same name”, applied the same way everywhere; not a statement by CES. A judgment : dated, with the reason on the variable’s page.
+Order: by the kind of change, the kinds most likely to need recoding first: renumbered codes; codes added, dropped or reclassified; who is included; question wording; names; other changes; nothing. It isn’t a measure of how much the meaning changed.
+20 variables in both releases.
+Variable Name in 2024 What changed How connected
+approval_pres CC24_312a name (CC24_312a → approval_pres); question wording; code added (6); codes dropped (8, 9); kind of missing value changed (.); codes relabeled as others were added (2, 3); new labels for 2 codes; label The build code says so (cces_cumulative build code)
+faminc faminc_new name (faminc_new → faminc); question wording; codes renumbered (13, 14, 97, 998) ; codes dropped (15, 16, 999); kind of missing value changed (13, 14, .); new labels for 13 codes The build code says so (cces_cumulative build code)
+economy_retro CC24_301 name (CC24_301 → economy_retro); question wording; code added (-2147483648); codes dropped (8, 9); kind of missing value changed (.); new labels for 3 codes; label The build code says so (cces_cumulative build code)
+educ educ question wording; code added (.); codes dropped (8, 9) The build code says so (cces_cumulative build code)
+employ employ question wording; codes dropped (98, 99); kind of missing value changed (.); new label for 1 code The build code says so (cces_cumulative build code)
+gender gender4 name (gender4 → gender); question wording; code added (.); codes dropped (3, 4, 8, 9); new labels for 2 codes; label The build code says so (cces_cumulative build code)
+gender4 gender4 question wording; code added (.); codes dropped (8, 9) The build code says so (cces_cumulative build code)
+hispanic hispanic question wording; codes dropped (8, 9); kind of missing value changed (.); new label for 1 code The build code says so (cces_cumulative build code)
+ideo5 ideo5 question wording; codes dropped (8, 9); kind of missing value changed (.); new label for 1 code; label The build code says so (cces_cumulative build code)
+intent_turnout_self CC24_363 name (CC24_363 → intent_turnout_self); question wording; code added (.); codes dropped (8, 9); new label for 1 code; label The build code says so (cces_cumulative build code)
+marstat marstat question wording; codes dropped (8, 9); kind of missing value changed (.); new labels for 3 codes The build code says so (cces_cumulative build code)
+newsint newsint question wording; codes dropped (98, 99); kind of missing value changed (.); new label for 1 code; label The build code says so (cces_cumulative build code)
+pid3 pid3 question wording; code added (.); codes dropped (8, 9); label The build code says so (cces_cumulative build code)
+pid7 pid7 code added (.); codes dropped (98, 99); label The build code says so (cces_cumulative build code)
+race race question wording; codes dropped (98, 99); new label for 1 code The build code says so (cces_cumulative build code)
+voted_pres_20 presvote20post name (presvote20post → voted_pres_20); code added (7); codes dropped (8, 9); kind of missing value changed (.); new labels for 2 codes; label The build code says so (cces_cumulative build code)
+birthyr birthyr question wording; label The build code says so (cces_cumulative build code)
+case_id caseid name (caseid → case_id); label The build code says so (cces_cumulative build code)
+weight commonweight name (commonweight → weight); description; label The build code says so (cces_cumulative build code)
+weight_cumulative commonweight name (commonweight → weight_cumulative); description; label The build code says so (cces_cumulative build code)
+Only in cumulative: sex , year .
+The 2024 common content (CCES24_Common_OUTPUT_vv_topost_final.dta)
+Using CES’s data: https://creativecommons.org/publicdomain/zero/1.0/
+Generated by the PublicDataToolkit library <version> from this repository's
+metadata, not by the publisher. Corrections to the publisher's documentation are marked
+confirmed when the evidence cited on the variable's page supports them, and
+proposed when they are the repository's reading.
+About this site .

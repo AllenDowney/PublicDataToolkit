@@ -1,0 +1,63 @@
+1982 (Cycle 3): Female respondents
+National Survey of Family Growth About · Using pdt-nsfg
+1982 (Cycle 3): Female respondents
+NSFG Cycle 3 (1982) public-use respondent files
+This page documents the 1982 female respondents file: the variables pdt-nsfg includes, their NCHS sources, and how the converted file compares with the original. pdt-nsfg includes selected variables, mostly about marriage, divorce and childbearing, selected for one research project; NCHS’s file has many more.
+Release
+1982, one file: female respondents
+Rows
+7,969 rows, one for each value of CASEID
+Weight and design
+Weight FINALWT ; variance strata PSEUDOST ; clusters PSUCODE . The labels in NCHS's SAS setup program: "Final post-stratification weight", "Pseudostratum number" (PSEUDOST), "Primary sampling unit (PSU) code" (PSUCODE). FINALWT sums to 541 million over the file's 7,969 women, about ten times the sums from 1995 on (about 60 million); the setup program gives it no decimal places, so compare or pool weights across releases only after rescaling.
+Changes
+What changed in 1988 . 1982 is the earliest release in pdt-nsfg.
+Corrections
+7 variables have proposed corrections (marked proposed below): pdt-nsfg’s reading of NCHS’s documentation, not confirmed by evidence. An extract lists them when it uses them.
+Variables
+32 variables, in the order of the records.
+Name Label Columns Nonmissing values In releases
+CASEID ID number 1494–1498 7,969 1982 to 2024-2025 (11)
+FINALWT Final post-stratification weight 976–982 7,969 only this release
+AGE Age in Single Years 1001–1002 7,969 only this release
+MAR2P proposed Age at first marriage (to two decimal places) 1268–1271 4,821 only this release
+FMAR1MO proposed Century Month of First Formal Marriage 1037–1040 4,651 only this release
+FMARITAL Formal Marital Status 1041 7,969 1982 to 2024-2025 (11)
+R7_CM When was the date interview completed? 841–844 7,969 only this release
+CMBIRTH Century month of birth 12–15 7,969 1982, 2002–2013-2015 (5)
+F18_1 proposed Type of dissolution 606 1,635 only this release
+F21_1CM proposed Century month of divorce/annulment 619–622 1,038 only this release
+F22_1CM proposed Century month R and first husband stopped living together (separated) 625–628 360 only this release
+FMARNO proposed Number of formal marriages 1142–1143 4,821 1982 to 2024-2025 (11)
+MARITAL Marital Status 1006 7,969 only this release
+PARITY Parity (children ever born) 1034–1035 7,969 1982 to 2024-2025 (11)
+INTENT Intentions for Additional Births 1036 7,969 1982 to 2024-2025 (11)
+ADDEXP Central number of additional births expected 1211–1213 7,969 1982 to 2024-2025 (11)
+AGEBABY1 proposed Age at first birth 1451–1454 4,607 1982 to 2024-2025 (11)
+STRLOPER Type of sterilization operation 1156 7,969 1982–1988, 2002–2024-2025 (10)
+WANTKID2 Collapsed WANTKID variable 1152 7,969 1982 to 1988 (2)
+EDUCAT Education (completed years) 1010–1011 7,969 1982 to 1988 (2)
+PSEUDOST Pseudostratum number 991–992 7,969 only this release
+PSUCODE Primary sampling unit (PSU) code 989–990 7,969 only this release
+CMBIRTH_H Century month of birth (month-unknown dates decoded; derived) only this release
+CMBIRTH_MONTH_UNKNOWN_H Whether CMBIRTH's month is unknown (derived) only this release
+R7_CM_H When was the date interview completed? (month-unknown dates decoded; derived) only this release
+R7_CM_MONTH_UNKNOWN_H Whether R7_CM's month is unknown (derived) only this release
+F21_1CM_H Century month of divorce/annulment (month-unknown dates decoded; derived) only this release
+F21_1CM_MONTH_UNKNOWN_H Whether F21_1CM's month is unknown (derived) only this release
+F22_1CM_H Century month R and first husband stopped living together (separated) (month-unknown dates decoded; derived) only this release
+F22_1CM_MONTH_UNKNOWN_H Whether F22_1CM's month is unknown (derived) only this release
+EVRMARRY_H Ever married (derived) 1982 to 2024-2025 (11)
+MAREND01_H How the first marriage ended (derived) 1982 to 2024-2025 (11)
+Columns are the positions in NCHS’s fixed-width data file, counting from 1. Nonmissing values are the values that aren’t a missing-value code, counted in NCHS’s data file; the rest of the 7,969 rows have a missing-value code. “In releases” counts only the releases in pdt-nsfg, so “only this release” means only in pdt-nsfg: other releases of NCHS’s data may have the variable, or one like it.
+NCHS’s files
+Role File from NCHS Size SHA-256 Fetched
+Data NSFG Cycle 3 female respondent file, data, fixed-width text 32,648,974 bytes 056be91d…95d1a69 2026-11-20
+SAS setup program NSFG Cycle 3 female respondent file, SAS setup program (1982FemRespSetup.sas) 362,083 bytes 6a27ca4d…e061caa 2026-11-20
+NSFG Cycle 3 female respondent file, data, fixed-width text : Holds several record types; respondents are rec_type 0 (columns 1499-1500), as the setup program reads it.
+If your copy of the data file has the same size and SHA-256 ( sha256sum on Linux, shasum -a 256 on macOS; the full value is in sources.yaml ), it’s the file pdt-nsfg was built from. make download checks each file it fetches against this checksum and says so if NCHS’s file has changed.
+Source: National Center for Health Statistics, National Survey of Family Growth, public-use data files. Use is subject to the NCHS Data User Agreement (https://www.cdc.gov/nchs/policy/data-user-agreement.html): the data may be used only for statistical reporting and analysis, and users must not attempt to identify any person or link the data to identifiable data.
+Generated by the PublicDataToolkit library <version> from this repository's
+metadata, not by the publisher. Corrections to the publisher's documentation are marked
+confirmed when the evidence cited on the variable's page supports them, and
+proposed when they are the repository's reading.
+About this site .

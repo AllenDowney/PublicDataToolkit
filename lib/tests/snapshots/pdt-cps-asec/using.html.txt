@@ -1,0 +1,127 @@
+Using pdt-cps-asec
+Current Population Survey, Annual Social and Economic Supplement (CPS ASEC) About · Using pdt-cps-asec
+Using pdt-cps-asec
+This page is for researchers ready to use pdt-cps-asec in their own work: how to set it up, get the data, make an extract, combine releases, and move existing CPS ASEC code over one piece at a time. The last section is reference material for writing code against the documentation and for AI assistants.
+Set up
+Get the data
+Make an extract
+Link the files
+Weights and standard errors
+Combine releases
+Switching from your own code
+Reading a variable page
+Missing values
+Following a variable across releases
+Reference: using the documentation from code and AI assistants
+Set up
+You need Python 3.10 or later and git. Clone pdt-cps-asec and PublicDataToolkit side by side, and install the toolkit from the folder that holds both:
+git clone https://github.com/AllenDowney/pdt-cps-asec
+git clone https://github.com/AllenDowney/PublicDataToolkit
+pip install -e "PublicDataToolkit[data]"
+cd pdt-cps-asec
+The pip command installs the toolkit in editable mode, with the packages it needs to read and write data, so pdt-cps-asec's commands can use it.
+Get the data
+pdt-cps-asec downloads Census’s public files and converts them. First read what Census says about using its data (the About page summarizes it); --accept-terms says you have:
+make download ARGS=--accept-terms # Census’s files, into data/raw
+make data # the converted files, into data/processed
+make data writes one file per release and data file, such as data/processed/cps-asec-2025-person.parquet , and checks each one against Census’s file, cell by cell, so none of the variables it covers is lost or changed in conversion.
+Each variable with missing-value codes has a value column and a companion __code column ( PEMLR__code ). Values are in the value column; where a value is missing, the value column is empty and Census’s code is in the companion column, so a missing-value code is never read as a value.
+Make an extract
+From Python, name the release, the data file, the variables, and what each kind of missing value should become:
+from pdt.extract import extract
+ex = extract(".", "2025", ['PH_SEQ', 'P_SEQ', 'PEMLR', 'HRSWK', 'MARSUPWT'], table="person")
+ex.frame # a pandas DataFrame
+ex.report # what the extract relied on
+Missing values of the kinds you name are replaced with the value you give; other missing values are left empty. The extract doesn’t recode answers or harmonize variables.
+Some variables, such as MARSUPWT , are stored without their decimal point (2345 means 23.45). An extract divides them, and the report says so; --original keeps Census’s number.
+Link the files
+Each release has 3 files, and an extract reads one file at a time. The files connect through these columns (in 2025):
+family file → household file: FH_SEQ = H_SEQ
+person file → household file: PH_SEQ = H_SEQ
+person file → family file: PH_SEQ = FH_SEQ , PF_SEQ = FFPOS
+person file → person file: PH_SEQ , PEPAR1 = A_LINENO , when PEPAR1 is 1–16 (the person's first parent)
+person file → person file: PH_SEQ , PEPAR2 = A_LINENO , when PEPAR2 is 1–16 (the person's second parent)
+Each release’s file pages give the connecting columns for that release. When the data are built, pdt check confirms that each row the connection applies to (where it has a condition, the rows that meet it) finds the row it points to, in every release.
+To put variables from two files on one row, make an extract of each, with the columns that connect them, and merge them. For example, to add household variables to person rows, from Python:
+from pdt.extract import extract
+person = extract(".", "2025", ['PH_SEQ', 'P_SEQ', 'A_AGE', 'MARSUPWT'], table="person").frame
+household = extract(".", "2025", ['H_SEQ', 'HTOTVAL'], table="household").frame
+rows = person.merge(household, left_on=['PH_SEQ'], right_on=['H_SEQ'], how="left", validate="many_to_one")
+Each person row gets the values of the household row it belongs to. how="left" keeps the person rows that match no household row, with the household columns empty. validate stops with an error if a person row matches more than one household row; it doesn’t report rows that match none.
+Weights and standard errors
+pdt-cps-asec includes the weight for each file (in 2025; each file’s page says whether Census names it):
+household file: HSUP_WGT
+family file: FSUP_WGT
+person file: MARSUPWT
+The person file’s page says: The public-use file has no variance strata or clusters. For standard errors, Census publishes 160 replicate weights (pwwgt1-pwwgt160, in asec_csv_repwgt_2025.csv in the same download, matched to persons by H_SEQ and PPPOS), which pdt-cps-asec doesn't include: the variance is 4/160 times the sum of the squared differences between each replicate estimate and the full-sample estimate. Census also publishes generalized variance parameters (cpsmar25.pdf, "Replicate Weighting" and "Generalized Variance Parameters"). Weights have two implied decimals, which an extract divides out. PPPOS is in this file (41 to 56); P_SEQ is PPPOS minus 40 (checked in every year), so a join of the replicate weights on P_SEQ matches nothing. The replicate file's pwwgt0 is MARSUPWT divided by 100: it stores weights without implied decimals.
+Each file’s page gives its weight and what Census publishes for standard errors ( Weight and design ). Which weight and which method suit an analysis is your choice.
+Combine releases
+Check each release’s reference period before comparing releases. In 2025: Income, poverty and work experience are for calendar 2024; demographics and living arrangements are as of the 2025 interview (February-April).
+Each release is a separate file. pdt-cps-asec leaves combining them to you, because deciding whether and how to combine releases involves analytical choices.
+Before combining releases, check the page of every variable you plan to stack. A shared name, or a connection between releases, doesn’t mean the variables are equivalent: the question, the codes, and who is included may have changed.
+This example shows the mechanics of stacking two releases, not a recommendation to combine these variables:
+import pandas as pd
+from pdt.extract import extract
+weights = {"2024": "MARSUPWT", "2025": "MARSUPWT"}
+frames = []
+for release, weight in weights.items():
+ex = extract(".", release, ["PH_SEQ", "P_SEQ", "PEMLR", weight], table="person")
+df = ex.frame.rename(columns={weight: "weight"})
+df["release"] = release
+frames.append(df)
+combined = pd.concat(frames, ignore_index=True)
+The release column keeps the rows apart: an ID can repeat across releases. Each release’s weight is for that release alone; whether and how to rescale weights when pooling releases, and how to set up the design for standard errors, is covered by Census’s guidance (see each release’s Weight and design ).
+Variable names are matched regardless of case, but the columns keep each release’s spelling. Where pdt-cps-asec connects the variable across releases, its “Across releases” section compares each release with the one before and lists what to check before combining, such as renumbered codes, changed wording, or a change in who is included. Whether to combine them is yours to judge.
+Switching from your own code
+If you already have code that reads CPS ASEC files, you can switch one release at a time and check that your results don’t change. Two different things are checked: that the converted data keep Census’s values ( make data checks this for every file; see Get the data ), and that your results are the same when your code reads an extract instead of Census’s file (steps 2 and 3). pdt-cps-asec replaces the step that reads the files and the lists of missing-value codes. Everything after that stays yours: recodes, harmonizing variables across releases, choosing weights, and choosing cases.
+Replace only the reading. Where your code reads a file (column positions, a dictionary file, or a SAS, Stata or SPSS reader), make an extract of the same variables instead, and leave the rest of your code as it is.
+Check that your results don’t change. Make the extract with --original ( original=True from Python): it puts Census’s missing-value codes back into the variable columns, so every value is as Census’s file has it and your own missing-value handling still works. Run your code on it and compare its results with the old ones. They should match; if they don’t, check the differences in names, types and spaces below.
+Then adopt the extract’s defaults. Make the extract without --original . It separates missing-value codes from answers (missing values are empty or the text you give), divides numbers stored without their decimal point (such as MARSUPWT ), and trims leading and trailing spaces from text answers. Remove the steps in your own code that did the same (a line such as df["MARSUPWT"] / 100 would now divide twice), and compare the results again. Where a result changes, your code and the documentation may disagree about whether a code is an answer; the variable’s page shows the code, Census’s label, and how pdt-cps-asec classified it, with the source of that classification.
+Two things to check when you switch:
+Names. An extract uses Census’s names. Where your code gave columns its own names, which is common with fixed-width files, map them once: each release’s page lists its variables with their labels.
+Types. From Python, or as a Parquet file ( --out extract.parquet ), an extract keeps each column’s type in the converted file, so an ID stored as text stays text where your reader may have turned it into a number. A variable’s page says how its type was decided (under “Where each fact came from”). A CSV file doesn’t record types, so tell your reader which columns are text. The extract removes the spaces a fixed-width file pads text with, and the report says where ( --original keeps them).
+Reading a variable page
+Most of what pdt-cps-asec knows about a variable is on its page:
+Section What it shows
+Summary (the top of the page) the label, release, data file, nonmissing values, kind of value, links to other releases, and where the variable is in Census’s documentation
+Who was asked (or who is included) the universe, as Census states it: who a variable covers
+Question the question text, word for word, where Census published it
+Codes each code, its label, whether it is an answer or a kind of missing value, and how that was decided; what an extract gives for it; the number of cases, where the codebook gives it
+Valid range the range of valid values, for numeric variables
+Notes Census’s notes on the variable
+Get the data a command to copy, which extracts the variable with the columns that identify a row, and the file’s weight and design variables where it has them
+Across releases (the variable’s history) a summary of the variable’s history, what to check before combining, and each release compared with the one before, with how the connection was made
+Where each fact came from (sources) the source of each fact: Census’s documentation, the data, a rule, or a judgment
+Missing values
+Each missing-value code has a kind, so you can treat “inapplicable” differently from “not asked” instead of turning every missing code into the same blank. Every kind pdt-cps-asec's records use:
+Kind Meaning Census’s codes
+inap Inapplicable: the question didn’t apply, or was skipped by design -1 Not in poverty universe (2 variables); 0 NIU (2 variables)
+not_asked Not asked of this respondent, including a round or interview the respondent missed 0 Noninterview household (1 variable)
+Use these names as the keys of missing= .
+Imputed values aren’t missing. Census fills in some answers that weren’t collected (imputation), and an extract keeps them as answers. Where a variable has an imputation flag, such as AXAGE for A_AGE , its page links to the flag; extract the flag too if you want to tell imputed values from reported ones in your analysis.
+Following a variable across releases
+pdt-cps-asec records connections between corresponding variables in successive releases, and each connection says what changed in the documentation. A connection is evidence for comparing them, not a finding that they measure the same thing. When Census says the two are the same, or their documentation is identical, the connection says so. Where the documentation differs, a variable that kept its name is still connected, and the connection lists the differences the comparison of the documentation finds, quoting both versions:
+Change Meaning
+Same no differences found in the documented attributes compared
+Codes changed the documented codes changed
+Labels changed the variable or value labels changed
+Who is included changed the documented universe (who is included) changed
+A connection with a change is a signal to check before combining releases, not a judgment that the variables can’t be compared.
+Reference: using the documentation from code and AI assistants
+Everything on this site is generated from files in the repository, which you can use directly:
+What Where For
+This site docs/ reading
+The documentation as data dataset.yaml , sources.yaml , metadata/ (one JSON record per line) code
+Views for AI assistants agent/ : SKILL.md , index.md , and small files by release and topic AI assistants, which read SKILL.md first
+From Python, the toolkit reads the records with corrections applied, and searches them:
+from pdt.check import Repo
+from pdt.search import Index, search
+index = Index.from_repo(Repo.load("."))
+result = search(index, {"name": "PEMLR"})
+Every search result says whether it is complete (every matching variable, found from Census’s documentation and the data), complete by rule (the same, but using rules too), or approximate (a text search, or anything else that might miss something). An answer from an AI assistant using the agent/ files should say the same. The difference matters when you use the documentation to answer a question: a complete search finds every matching variable among those pdt-cps-asec documents, by the search’s criteria, and an approximate one may miss some. A complete search doesn’t show that Census has no other relevant variables: pdt-cps-asec covers selected ones. The agent/ files give an assistant the facts and these rules; they don’t guarantee that it reads them correctly. The full vocabularies are in the toolkit’s standard .
+Using Census’s data: https://www.census.gov/about/policies.html
+Generated by the PublicDataToolkit library <version> from this repository's
+metadata, not by the publisher. Corrections to the publisher's documentation are marked
+confirmed when the evidence cited on the variable's page supports them, and
+proposed when they are the repository's reading.
+About this site .
