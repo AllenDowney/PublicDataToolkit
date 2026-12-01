@@ -366,4 +366,4 @@ Several Claude threads work at once. The coordinator is the thread named **"main
 
 ### Task 87 — NSFG pregnancy files for the earlier cycles
 
-`TODO`. pdt-nsfg has pregnancy files for its three latest releases only; the earlier cycles were added for MarriageNSFG, which doesn't need them. NCHS publishes one for every cycle from 1982 to 2015–2017. Add a `pregnancy` table to each, with the recent releases' variables, through a new data release. Plan: [`planning/nsfg_pregnancy_files.md`](planning/nsfg_pregnancy_files.md). Details: [`planning/tasks/task-87.md`](planning/tasks/task-87.md).
+`DOING (red)`. pdt-nsfg has pregnancy files for its three latest releases only; the earlier cycles were added for MarriageNSFG, which doesn't need them. NCHS publishes one for every cycle from 1982 to 2015–2017. Add a `pregnancy` table to each, with the recent releases' variables, through a new data release. Plan: [`planning/nsfg_pregnancy_files.md`](planning/nsfg_pregnancy_files.md). Details: [`planning/tasks/task-87.md`](planning/tasks/task-87.md).
