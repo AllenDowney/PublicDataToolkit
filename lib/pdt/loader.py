@@ -1,4 +1,4 @@
-"""Load variables across releases, by their names across releases (planning/load_contract.md).
+"""Load variables across releases, by their names across releases.
 
 `extract` reads one release's file, under that release's names. `load` is the researcher's
 view of the same records and files: name the variables (lineage names, STANDARD.md §5.5),
@@ -304,7 +304,35 @@ def _numeric(series, release):
 def load(repo, variables, table=None, releases="current", waves=None, version=None, design=False, weight=None,
          missing=None, unresolved=None, codes=False, not_asked_from_availability=False):
     """Variables from every release asked for, stacked, under their names across releases.
-    See the module docstring and planning/load_contract.md."""
+
+    repo: "owner/name" on GitHub (reads its data release), or a local clone's path (reads its
+        data/processed files, built with `make data`).
+    variables: names across releases (agent/index.md lists them), a concept's id, or any release's
+        own name for a variable, in any case.
+    table: required when the releases have tables.
+    releases: "current" (every current release; refused if their waves overlap), a list, or one id.
+    waves: for a dataset with a wave column (GSS year), the waves to keep.
+    version: the data release's tag (data-YYYY-MM-DD); without it, the latest, with a warning.
+    design: add design_weight, design_strata and design_psu from each release's declared design.
+    weight: which declared weight, where a release declares several.
+    missing: {missing type: value} for the types to replace, e.g. {"inap": 0} or {"dk": "DK",
+        "refused": "DK"}; every other missing value is null. The types are refused, dk, inap,
+        no_answer, not_asked, unspecified and the others in each record's `missing_types`. One
+        call applies to every variable; for a value just one variable needs, load it separately.
+    unresolved: a value for codes the documentation doesn't explain (default null).
+    codes: also give each variable's code column (<name>__code).
+    not_asked_from_availability: in a dataset with a wave column, read a code typed not_asked as
+        not asked where the variable's availability says it wasn't, and as its other types elsewhere.
+
+    Returns LoadResult(data, report). data's columns: `release`, the wave column (when the dataset
+    has one), the table's key, then the variables in the order asked, under their names across
+    releases, then the design columns. report (LoadReport; str() for people, .to_dict() for code)
+    says where each column came from in each release (`columns`, `availability`), what was done to
+    the values (`transforms`), the corrections used, cautions to read before combining releases,
+    how to join other tables (`references`), and warnings.
+
+    Downloaded files are cached under $PDT_CACHE, else $XDG_CACHE_HOME/pdt, else ~/.cache/pdt,
+    as <owner>/<repo>/<version>/; each is checked against the release's manifest on every load."""
     from . import remote
     spec = remote.parse_spec(repo)
     if spec:
@@ -368,7 +396,7 @@ def load(repo, variables, table=None, releases="current", waves=None, version=No
     frames = []
     for rel in used:
         records, applied = corrected(r, rel, table)
-        want, rename = [], {}
+        want, source = [], {}          # source: output column -> its record in this release
         for entry in resolved:
             here = [m for m in entry["members"] if m["release"] == rel and m.get("table") == table]
             col = report.columns.setdefault(entry["name"], {"lineage": entry["name"], "by_release": {}})
@@ -386,7 +414,7 @@ def load(repo, variables, table=None, releases="current", waves=None, version=No
                                       "record": m}
             report.availability.setdefault(entry["name"], {})[rel] = "present"
             want.append(m)
-            rename[m] = entry["name"]
+            source[entry["name"]] = m
             if rec.get("published_name"):
                 report.transforms.append({"column": entry["name"], "release": rel, "kind": "name",
                                           "detail": f"the publisher's {rec['published_name']} is {m} "
@@ -446,7 +474,7 @@ def load(repo, variables, table=None, releases="current", waves=None, version=No
             if k in frame:
                 out[k] = frame[k]
         for entry in resolved:
-            src = next((m for m, n in rename.items() if n == entry["name"]), None)
+            src = source.get(entry["name"])
             out[entry["name"]] = frame[src] if src else pd.Series([None] * len(frame), index=frame.index, dtype=object)
             if codes and src and src + "__code" in frame:
                 out[entry["name"] + "__code"] = frame[src + "__code"]
