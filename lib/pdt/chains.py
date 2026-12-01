@@ -106,6 +106,20 @@ def build(repo, releases=None):
         else:
             related.append((sorted(rels), a, b, link))
 
+    # Derived variables (STANDARD.md §5.7) are the repository's own: one name in a table is one variable by
+    # definition, so its records in successive releases are joined without a link.
+    derived = {}
+    for rel in order:
+        for tab, recs in repo.tables.get(rel, {}).items():
+            for rec in recs:
+                if rec.get("derived"):
+                    derived.setdefault((tab, rec["name"]), []).append((rel, tab, rec["name"]))
+    for members in derived.values():
+        for a, b in zip(members, members[1:]):
+            ra, rb = find(a), find(b)
+            if ra != rb:
+                parent[rb] = ra
+
     pos = {r: i for i, r in enumerate(order)}
     groups = {}
     for n in nodes:

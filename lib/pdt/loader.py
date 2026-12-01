@@ -448,6 +448,11 @@ def load(repo, variables, table=None, releases="current", waves=None, version=No
                 report.transforms.append({"column": entry["name"], "release": rel, "kind": "name",
                                           "detail": f"the publisher's {rec['published_name']} is {m} "
                                                     "in the dataset's standard case"})
+            if rec.get("derived"):
+                from .derive import describe
+                report.transforms.append({"column": entry["name"], "release": rel, "kind": "derived",
+                                          "detail": "derived by this repository, not the publisher's: "
+                                                    + describe(rec["derived"]["recipe"])})
             if rec.get("implied_decimals"):
                 report.transforms.append({"column": entry["name"], "release": rel, "kind": "implied_decimals",
                                           "detail": f"divided by {10 ** rec['implied_decimals']:,}"})

@@ -2024,6 +2024,15 @@ metadata, not by the publisher. Corrections to the publisher's documentation are
         fields_prov = prov.get("fields") or {}
         if rec.get("label"):
             body.append(f'<p class="label">{esc(rec["label"])}{mark(applied, "/label")}</p>')
+        if rec.get("derived"):
+            # STANDARD.md §5.7: first, that it's the repository's, how it's computed, and from what
+            from .derive import describe, inputs as recipe_inputs
+            d = rec["derived"]
+            links = ", ".join(self.link(here, self.var_path(rel, tab, n), n) for n in recipe_inputs(d["recipe"])
+                              if (rel, tab, n) in self.page_of)
+            body.append(f'<p class="derived"><b>Derived by {esc(repo)}, not {esc(pub_short)}’s variable.</b> '
+                        f'Computed as {esc(describe(d["recipe"]))}, from {links}.'
+                        + (f' {esc(" ".join(d["note"].split()))}' if d.get("note") else "") + "</p>")
 
         tdef = next((t for r in ds.get("releases", []) if r["id"] == rel for t in r.get("tables") or []
                      if t["id"] == tab), {})
