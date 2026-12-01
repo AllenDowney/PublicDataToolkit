@@ -174,6 +174,13 @@ A design goal: someone who uses a dataset repo like pdt-nsfg should be able to p
   - **Next:** a refactor brief judged on the cohort results, sent to marriagensfg-56 (Allen).
 - 2026-11-30 (Allen): `missing_by={variable: {type: value}}` for one variable's replacements; `missing=` values checked (known types, scalars). In 0.2.18, local; MarriageNSFG reported that v0.2.15 silently took a nested value.
 
+- 2026-12-01 (Allen): v0.2.18 tagged and pushed; pdt-nsfg's USING.md documents `missing_by`; marriagensfg-56 told.
+- 2026-12-01: marriagensfg-56 finished phase 2 locally (79dbf62, 2a671b7, d22f88d; not pushed):
+  - **Structure:** read_female() and read_male() each make one `load` request and write every recode once, naming a release only where NCHS's codes differ. `_cycle`, the per-release map and the 17 per-cycle readers are gone; marriage.py went from 1,428 to about 570 lines.
+  - **What remains:** a table-wide name map, plus small per-release maps for the 1982–1995 marriage-end, divorce and separation variables and some male variables. Those are asked of pdt-nsfg as #4–#5; the partial dates are #6, and documenting why `first_marriage_date` uses MARDAT01 is #7.
+  - **Results:** fixing the null handling found 5 respondents miscounted as never married. With them and `first_marriage_date` (81 more dates), married by 25 moves by at most 0.07 points for women.
+- Open on pdt-nsfg: issues #4–#7, all tier 3 or concept work.
+
 ## Decisions
 
 - 2026-11-30 (Allen), the contract's three choices: `design_weight`/`design_strata`/`design_psu`; every current release by default, stopping on overlap; `design=True` stops where a release declares no design.
