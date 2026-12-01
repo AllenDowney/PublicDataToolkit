@@ -40,6 +40,13 @@ Releases of a dataset differ in ways from trivial (the NSFG's `CASEID` and `Case
 
   Toolkit additions: `subtract_above` takes an optional `below`, and `describe` reads better (0.2.19, local; 428 tests).
 
+- 2026-12-01 (Allen): phase 2 published:
+  - toolkit v0.2.19 tagged and pushed;
+  - pdt-nsfg regenerated with it and pushed (e2d2d8a, 9fcfe09);
+  - data release `data-2026-12-01.1` (49 assets, derived columns included), with USING.md and the README pinned to it.
+
+  Checked from GitHub with an empty cache: EVRMARRY_H and first_marriage_date across all eleven releases, no warnings. pdt-nsfg #6 closed; #4 commented (the derived half done; the divorce and separation date concepts still open). marriagensfg-56 told.
+
 ## Decisions
 
 - 2026-11-30 (Allen): the NSFG's names now, as v0.2.10; the extract writes standard names by default; derived variables take a per-dataset suffix.
