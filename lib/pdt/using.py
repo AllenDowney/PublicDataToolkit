@@ -151,7 +151,11 @@ def render_using(repo, header):
                    "\nresult.data      # a pandas DataFrame\nprint(result.report)\n```\n")
     if ex["stack"] and len(ex["current"]) > 1:
         out.append(f"With no `releases=`, `load` reads every current release ({', '.join(ex['current'])}) and "
-                   "stacks them: one row per record, one column per variable, and a `release` column.\n")
+                   "stacks them: one row per record, one column per variable, and a `release` column. The "
+                   "current releases are those of the data release you pin with `version=`, so they don't change "
+                   "under you; but a newer version can add one (the publisher's next survey period), so when you "
+                   "move to it, either name your releases with `releases=` or check the report's `releases` for "
+                   "what's new.\n")
     elif not ex["stack"]:
         out.append(f"The releases here hold overlapping {ex['wave_col']} values (a cumulative file, or revisions "
                    f"of one), so `load` reads one release at a time; choose {ex['wave_col']} values with "
