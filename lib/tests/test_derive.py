@@ -147,3 +147,9 @@ def test_derived_names_join_across_releases():
     cs, order = chains.build(r)
     joined = [c for c in cs if any(m[2] == "EVRMARRY_H" for m in c.members)]
     assert len(joined) == 1 and [m[0] for m in joined[0].members] == ["1", "2"]
+
+
+def test_subtract_above_with_an_upper_bound():
+    r = {"op": "subtract_above", "input": "D", "threshold": 90000, "offset": 90000, "below": 99000}
+    assert derive.compute(r, {"D": [1050, 91055, 99595]}, {}) == [1050, 1055, 99595]
+    assert "below 99,000" in derive.describe(r)

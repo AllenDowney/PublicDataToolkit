@@ -16,8 +16,9 @@ missing or unresolved, a publisher token, or a blank) passes through unchanged, 
 variable's record lists those codes as its own missing codes.
 
     copy            {"op": "copy", "input": A}
-    subtract_above  {"op": "subtract_above", "input": A, "threshold": t, "offset": o}
-                    A - o where A >= t, else A (NSFG 1988 dates: 90000 + century month)
+    subtract_above  {"op": "subtract_above", "input": A, "threshold": t, "offset": o[, "below": b]}
+                    A - o where t <= A (< b, when given), else A (NSFG 1988 dates: 90000 + century month,
+                    below the 99xxx codes)
     compare         {"op": "compare", "input": A, "test": "!=", "value": 6}
                     1 where the test holds, else 0. Tests: == != > >= < <= in not_in
     recode          {"op": "recode", "input": A, "map": {"4": 1, "5": 2, "3": 3}}
@@ -155,7 +156,8 @@ def compute(recipe, columns, records):
         if op == "copy":
             out.append(x)
         elif op == "subtract_above":
-            out.append(_out(f - recipe["offset"] if f >= recipe["threshold"] else f))
+            hit = f >= recipe["threshold"] and ("below" not in recipe or f < recipe["below"])
+            out.append(_out(f - recipe["offset"] if hit else f))
         elif op == "compare":
             out.append(1 if _test(f, recipe["test"], recipe["value"]) else 0)
         elif op == "recode":
@@ -231,7 +233,8 @@ def describe(recipe):
     if op == "copy":
         return f"{recipe['input']}, as it is"
     if op == "subtract_above":
-        return (f"{recipe['input']}, less {recipe['offset']:,} where it is {recipe['threshold']:,} or more")
+        span = f"{recipe['threshold']:,} or more" + (f" and below {recipe['below']:,}" if "below" in recipe else "")
+        return f"{recipe['input']}, less {recipe['offset']:,} where it is {span}"
     if op == "compare":
         words = {"==": "is", "!=": "isn't", ">": "is more than", ">=": "is at least", "<": "is less than",
                  "<=": "is at most", "in": "is one of", "not_in": "isn't one of"}[recipe["test"]]
