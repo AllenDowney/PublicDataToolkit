@@ -27,3 +27,10 @@ Then let clients know.
   - **Build.** `RELEASE_ORDER` ends at 2024-2025. `publisher_links` and `hand_links` moved under `changes:` in `slice.yaml`, keyed by the later release with its `source` and `rule_caveat` (and `rule_caveat_across` for gaps); `build_pair_links` applies them only to that release and the one before it. The 2022-2023 codebook parser reads 2024-2025 unchanged (same layout). `capilite.py` drops the 2024-2025 page footer ("2024-2025-NSFG-Capilite-…"), which otherwise ended up in two questions. Every record and link of the earlier releases is byte-identical to before.
   - **Lineages.** Every existing name stays; no merge, split or retirement. The 2024-2025 records join their lineages; three new lineages for WGT2024_2025 (each period's weight is its own, as before). NCHILDHH and BABYSEX end at 2022-2023. Concepts: CMINTVW (interview_date) and AGER (age_at_interview) added for 2024-2025, units unchanged.
   - **Left for main:** review, push, the data release, pinning USING.md and the README, and the MarriageNSFG note (plan steps 7-8).
+- 2026-12-01 (main): blue's branch reviewed:
+  - every earlier record and link is unchanged;
+  - lineages: 79 gained a 2024–2025 member, three new per-period weight lineages, nothing dropped, renamed or retired;
+  - the concepts gained 2024–2025 members (CMINTVW, AGER);
+  - `load` stacks 2022–2023 and 2024–2025: 5,586 and 5,782 women, weights summing to 75 and 77 million, and the design note in the report.
+
+  The views were regenerated with v0.2.18 (a7665f8), because the local 0.2.19 isn't tagged and USING.md would have named a version clients can't install. Waiting for Allen's OK to push and publish.
