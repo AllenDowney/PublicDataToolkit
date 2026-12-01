@@ -362,4 +362,4 @@ Several Claude threads work at once. The coordinator is the thread named **"main
 
 ### Task 86 — Ingest NSFG 2024–2025
 
-`DOING (blue)`. NCHS published the 2024–2025 NSFG public-use files on 2026-12-01: female, pregnancy and male, SAS and CSV, with codebooks, guides and a summary of changes since 2022–2023. Add them to pdt-nsfg as a current release, from sources through a new data release, and let clients know. Plan: [`planning/nsfg_2024_2025.md`](planning/nsfg_2024_2025.md). Details: [`planning/tasks/task-86.md`](planning/tasks/task-86.md).
+`DONE (2026-12-01)`: published in pdt-nsfg, data release data-2026-12-01. NCHS published the 2024–2025 NSFG public-use files on 2026-12-01: female, pregnancy and male, SAS and CSV, with codebooks, guides and a summary of changes since 2022–2023. Add them to pdt-nsfg as a current release, from sources through a new data release, and let clients know. Plan: [`planning/nsfg_2024_2025.md`](planning/nsfg_2024_2025.md). Details: [`planning/tasks/task-86.md`](planning/tasks/task-86.md).

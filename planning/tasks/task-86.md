@@ -34,3 +34,9 @@ Then let clients know.
   - `load` stacks 2022–2023 and 2024–2025: 5,586 and 5,782 women, weights summing to 75 and 77 million, and the design note in the report.
 
   The views were regenerated with v0.2.18 (a7665f8), because the local 0.2.19 isn't tagged and USING.md would have named a version clients can't install. Waiting for Allen's OK to push and publish.
+- 2026-12-01 (Allen): published:
+  - blue's branch merged into pdt-nsfg main and pushed;
+  - data release `data-2026-12-01` (49 assets, three new 2024–2025 common-format files plus NCHS's SAS files);
+  - USING.md and the README pinned to it, and the site live (d4d7f95).
+
+  Checked from GitHub with an empty cache: `load` gives all eleven female releases, 81,551 rows, with no warnings. marriagensfg-56 told the cycle is available; adding it is MarriageNSFG's decision.
