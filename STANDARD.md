@@ -92,7 +92,7 @@ A release whose data describe an earlier period than the collection, such as ASE
 - the `key` columns that identify a row;
 - `references` to other tables, like foreign keys: a pregnancy's `CASEID` refers to the female respondent table. A reference that holds only for some rows names them with `when`: a FARS person's (`ST_CASE`, `VEH_NO`) refers to the vehicle table only `when` `PER_TYP` is an occupant of a vehicle in transport. Columns can have several references, with different conditions and targets. `target_columns` names the other table's columns when their names differ (a CPS ASEC person's `PH_SEQ` matches the household's `H_SEQ`), and `description` says what a reference means when the columns don't (a person's `PEPAR1` points to the person's first parent).
 
-Its records go in `metadata/releases/<release>/<table>/variables.jsonl`. A release with one file lists no tables and keeps its records in `metadata/releases/<release>/variables.jsonl`. A reference can also point to a table in another dataset, such as a code list published separately.
+Its records go in `metadata/releases/<release>/<table>/variables.jsonl`. A release with one file lists no tables and keeps its records in `metadata/releases/<release>/variables.jsonl`. It can still give the `key` that identifies a row (GSS: `[year, id]`). A reference can also point to a table in another dataset, such as a code list published separately.
 
 **Names for readers.** Optional fields the site uses in its prose: `short_title`, the name readers use (`NSFG`); `publisher.short_name` (`NCHS`); a release's `short_label`, shown beside its id when the publisher has another name for it (the NSFG's `2002` is `Cycle 6`); and `scope`, when the repository covers only part of the dataset, a phrase saying which part ("mostly about marriage, divorce and childbearing, selected for one research project"). `description` is one or two sentences saying what the dataset is, for a reader who hasn't used it. `scope_unit: files` says the scope selects whole files rather than variables, so the pages don't call it "selected variables". `citation_note` says what `citation` is when it isn't the publisher's citation for the data (a manual's suggested citation, or a credit line the publisher asks for). A dimension's `caution` quotes a publisher's caution about comparing its values, shown beside each Years table; a release's `partial_waves` marks waves it holds only part of. A release's `note` quotes the publisher's notes on that release, such as what changed from its previous version.
 
@@ -368,6 +368,12 @@ A variable's records across releases, joined by links (§5.2), form its lineage:
 - **To rename a lineage**, edit its `name` by hand and keep the old name in `aliases`. Aliases are accepted wherever names are.
 
 `pdt check` fails (C2) when the file doesn't match the records and links. A repo without the file still builds, with the same names, until `pdt views` creates it.
+
+### 5.6 Concepts
+
+Some things a client needs from every release have a different variable in each: the NSFG's interview date is R7_CM in 1982, QDICMO in 1988, A_DOI in 1995 and CMINTVW from 2002. The publisher's labels say what each is, but the publisher doesn't say they're one variable, so a link would claim more than it says (rule 2). `concepts` in `dataset.yaml` declares them instead: an `id` (lowercase, so it can't be mistaken for a publisher's name), its `table`, a `label`, the `unit` every member's valid values share, each release's variable (`members`, one per release), a `note` on what's left out and why, and an `origin` (by hand, with author and date).
+
+A concept is the repository's judgment from the labels, and is labeled as one: `load` takes its id and gives each release's variable in one column, and its report quotes each variable's label. A release without a member is `not_declared` in the report's availability. Only variables in the same unit go in one concept: a release whose variable is coded differently (a year where the others give a century month) is left out and named in the note, for a derived variable to fill later. `pdt check` fails (C2) when a member isn't a record, a release has two, or an id names a variable in its table.
 
 ## 6. Derived properties and annotations
 

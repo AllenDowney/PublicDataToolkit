@@ -177,6 +177,12 @@ def render_using(repo, header):
                 "its spelling in `published_name`, and `load` accepts it too.")
     else:
         text = "Each variable has one name across releases, whatever each release called it."
+    concepts = ds.get("concepts") or []
+    if concepts:
+        text += (" Some things you'll need from every release have a different variable in each (" +
+                 ", ".join(f"`{c['id']}`" for c in concepts) + "). This repository declares them as concepts, "
+                 "listed in `agent/index.md`; `load` takes a concept's name and gives each release's variable in "
+                 "one column, and its report says which.")
     out.append(text + " The names are kept in `metadata/lineages.jsonl` and don't change when releases are "
                "added: a renamed variable keeps its old name as an alias, and a name that turns out to cover "
                "two variables is retired, and `load` names its successors instead of guessing.\n")

@@ -141,6 +141,37 @@
       ],
       "additionalProperties": false
     },
+    "concepts": {
+      "description": "Concepts whose variable has a different name in each release, declared by the repository (STANDARD.md \u00a75.6): each release's variable for the concept, in one unit, so load can give one column. A judgment from the publisher's labels, not a claim that the variables are one (links record that).",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "string", "pattern": "^[a-z][a-z0-9_]*$" },
+          "table": { "$ref": "common.schema.json#/$defs/id" },
+          "label": { "type": "string" },
+          "unit": { "description": "What every member's valid values are, e.g. century month, years.", "type": "string" },
+          "members": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "release": { "type": "string" },
+                "name": { "$ref": "common.schema.json#/$defs/name" },
+                "note": { "type": "string" }
+              },
+              "required": ["release", "name"],
+              "additionalProperties": false
+            },
+            "minItems": 1
+          },
+          "note": { "description": "What the concept leaves out, and why.", "type": "string" },
+          "origin": { "$ref": "common.schema.json#/$defs/origin" }
+        },
+        "required": ["id", "label", "unit", "members", "origin"],
+        "additionalProperties": false
+      }
+    },
     "naming": {
       "type": "object",
       "properties": {
@@ -294,6 +325,12 @@
       "items": {
         "type": "object",
         "properties": {
+            "key": {
+              "description": "For a release without tables: the columns that identify a row (GSS: year and id). A release with tables gives each table's key instead.",
+              "type": "array",
+              "items": { "$ref": "common.schema.json#/$defs/name" },
+              "minItems": 1
+            },
           "id": {
             "description": "Directory name under metadata/releases/, e.g. 7224r3a or 20260205.",
             "$ref": "common.schema.json#/$defs/id"

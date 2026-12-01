@@ -199,13 +199,30 @@ def _resolve(entries, repo, used, tab, name):
         if len(hits) > 1:
             raise LoadError(f"{name} names records in {len(hits)} different variables across these releases: "
                             f"{', '.join(e['name'] for e in hits)}; ask for one of those names")
-    close = difflib.get_close_matches(name, [e["name"] for e in mine], n=5)
+    concept = _concept(repo, tab, name)
+    if concept:
+        return concept
+    concepts = [c["id"] for c in repo.dataset.get("concepts") or [] if c.get("table") == tab]
+    close = difflib.get_close_matches(name, [e["name"] for e in mine] + concepts, n=5)
     raise LoadError(f"no variable {name}" + (f" in table {tab}" if tab else "")
                     + (f"; close: {', '.join(close)}" if close else ""))
 
 
+def _concept(repo, tab, name):
+    """A declared concept (STANDARD.md §5.6) as a lineage-like entry: its members are each release's
+    variable for it. The entry carries the concept, for the report."""
+    for c in repo.dataset.get("concepts") or []:
+        if c.get("table") == tab and c["id"] == name:
+            return {"name": c["id"], "table": tab, "concept": c,
+                    "members": [{"release": m["release"], **({"table": tab} if tab else {}), "name": m["name"]}
+                                for m in c["members"]]}
+    return None
+
+
 def _availability(entry, repo, ds, rel, tab):
     """present, not_connected, absent_from_release or not_in_repo, for a release without a member."""
+    if entry.get("concept"):
+        return "not_declared"
     names = {m["name"].lower() for m in entry["members"]}
     for rec in repo.tables[rel].get(tab, []):
         if rec["name"].lower() in names:
@@ -426,6 +443,17 @@ def load(repo, variables, table=None, releases="current", waves=None, version=No
                              "same record"}
     for entry in resolved:
         report.cautions += _cautions(r, entry, entry["name"])
+        c = entry.get("concept")
+        if c:
+            labels = []
+            for m in c["members"]:
+                rec = next((x for x in r.tables.get(m["release"], {}).get(table, []) if x["name"] == m["name"]), {})
+                labels.append(f"{m['release']} {m['name']}: {rec.get('label')!r}" + (f" ({m['note']})" if m.get("note") else ""))
+            report.cautions.append({"column": entry["name"], "kind": "concept",
+                                    "text": f"a concept this repository declares, in {c['unit']}, not one variable: "
+                                            "each release's own variable for it, as its label says: "
+                                            + "; ".join(labels) + "." + (f" {' '.join(c['note'].split())}"
+                                                                          if c.get("note") else "")})
     wave = (ds.get("dimensions") or {}).get("wave") or {}
     if wave.get("caution") and len(used) > 1:
         report.cautions.append({"column": "all", "kind": "waves", "text": " ".join(wave["caution"].split())})
