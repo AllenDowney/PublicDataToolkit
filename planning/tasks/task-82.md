@@ -24,6 +24,14 @@ The design, with Allen's decisions: [`../v03_refactor.md`](../v03_refactor.md).
   - **Sizes:** site.py is 1,160 lines, sitemodel.py 606.
   - **Checks:** snapshots unchanged; 497 tests.
 
+- 2026-12-01: phase 1, step 2b done, locally (v03-split, 384bf2f, bc0213a, 7f33149):
+  - **Per-page facts:** `SiteModel.variable_facts`, `release_facts` and `using_facts` return dataclasses (`VariableFacts`, `ReleaseFacts`, `UsingFacts`) holding what each page states. `variable_page`, `release_page` and `using` read them and only write the words.
+  - **The model stands alone:** `SiteModel(root)` no longer reaches into `Site`. `compare_records` returns its code rows as data, and the variable page formats them. `LONG_LIST`, `CHANGE_RANK`, `PLAIN_RELATIONS`, `PLAIN_MISSING`, `how_linked` and `examples` moved into the model. Before this, `SiteModel(root).changed_pairs()` failed for lack of `means_text`.
+  - **Fact tests:** 8 more in `test_sitemodel.py`. Variable: a derived variable's inputs, a lineage that ends early, corrections here and in other releases, groups, a shared code list, a labeled code outside the range. Release: first and last releases and their changes, other files and references, keys, a reshaped file, corrections. Using: the examples, manual downloads, implied decimals.
+  - **Sizes:** site.py 1,067 lines, sitemodel.py 1,035, site_using 448, site_release 489, site_variable 619.
+  - **Checks:** snapshots unchanged; 505 tests. Every page of all 19 dataset sites (13,180 pages), built with the code from before the split (2ff28fe^) and with 7f33149, is byte-identical (manifests aside).
+- Noticed: NSFG's Using page takes its first example variable, `MAREND01_H`, from the derived variables. A NCHS variable would make a better first example. This is for the generator fixes after phase 1, not now, since phase 1 leaves pages unchanged.
+
 ## Next
 
-Phase 1, step 2b, later stages: the three large page methods (`using` 451 lines, `variable_page` 362, `release_page` 331) still compute facts inline. Pull those into the model (VariableFacts, ReleaseFacts, the examples) one page at a time, each checked by the snapshots, until the page modules only format.
+Release v0.3.0 (phase 1 complete): merge v0220's 4eacc36 (the USING.md note on new data releases) into v03-split, then merge to main, tag and push with Allen's OK. Then phase 2 (declared fields).
