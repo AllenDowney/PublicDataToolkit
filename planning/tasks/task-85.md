@@ -167,6 +167,13 @@ A design goal: someone who uses a dataset repo like pdt-nsfg should be able to p
 
   Published (Allen): toolkit v0.2.17; pdt-nsfg data release `data-2026-11-30.2`, whose examples now pin it. Checked from GitHub: F19M1MO has no zeros, and R7_CM and `interview_date` both fill. Issues #1–#3 closed with notes. marriagensfg-56 told to move to v0.2.17 and `data-2026-11-30.2` and drop its 1988 hand fix.
 
+- 2026-11-30: review of MarriageNSFG's use of `load` (Allen asked).
+  - **Calls:** correct. It pins the version, uses the concepts and the design weight, makes one request per table, and filed precise issues.
+  - **Structure:** the fixed-width era's. The stacked frame is split per release, renamed through a ~200-entry per-release map, recoded by 21 per-cycle readers, and stacked again. It emulates the old dtypes and carries an old `anycoll` null bug.
+  - **Cause:** every brief, including Task 75's plan and main's cleanup prompt, asked for a hash-identical migration.
+  - **Next:** a refactor brief judged on the cohort results, sent to marriagensfg-56 (Allen).
+- 2026-11-30 (Allen): `missing_by={variable: {type: value}}` for one variable's replacements; `missing=` values checked (known types, scalars). In 0.2.18, local; MarriageNSFG reported that v0.2.15 silently took a nested value.
+
 ## Decisions
 
 - 2026-11-30 (Allen), the contract's three choices: `design_weight`/`design_strata`/`design_psu`; every current release by default, stopping on overlap; `design=True` stops where a release declares no design.
