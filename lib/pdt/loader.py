@@ -346,8 +346,8 @@ def load(repo, variables, table=None, releases="current", waves=None, version=No
     has one), the table's key, then the variables in the order asked, under their names across
     releases, then the design columns. report (LoadReport; str() for people, .to_dict() for code)
     says where each column came from in each release (`columns`, `availability`), what was done to
-    the values (`transforms`), the corrections used, cautions to read before combining releases,
-    how to join other tables (`references`), and warnings.
+    the values (`transforms`), the corrections used, cautions to read before combining releases
+    and what a row is (the table's description), how to join other tables (`references`), and warnings.
 
     Downloaded files are cached under $PDT_CACHE, else $XDG_CACHE_HOME/pdt, else ~/.cache/pdt,
     as <owner>/<repo>/<version>/; each is checked against the release's manifest on every load."""
@@ -579,6 +579,17 @@ def load(repo, variables, table=None, releases="current", waves=None, version=No
                                             "each release's own variable for it, as its label says: "
                                             + "; ".join(labels) + "." + (f" {' '.join(c['note'].split())}"
                                                                           if c.get("note") else "")})
+    # What a row is, from the table's declared description (CPS ASEC's household file includes
+    # noninterviewed households, weight 0): one caution per distinct text, naming its releases unless
+    # every release has it.
+    described = {}
+    for rel in used:
+        text = " ".join((tdefs[rel].get("description") or "").split())
+        if text:
+            described.setdefault(text, []).append(rel)
+    for text, rels in described.items():
+        report.cautions.append({"column": "rows", "kind": "rows",
+                                "text": text if len(rels) == len(used) else f"{', '.join(rels)}: {text}"})
     wave = (ds.get("dimensions") or {}).get("wave") or {}
     if wave.get("caution") and len(used) > 1:
         report.cautions.append({"column": "all", "kind": "waves", "text": " ".join(wave["caution"].split())})
