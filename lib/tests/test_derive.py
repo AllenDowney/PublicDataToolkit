@@ -134,3 +134,16 @@ def test_check_problems(tmp_path):
 def test_recipe_errors():
     with pytest.raises(derive.RecipeError, match="unknown test"):
         derive.compute({"op": "compare", "input": "A", "test": "~", "value": 1}, {"A": [1]}, {})
+
+
+def test_derived_names_join_across_releases():
+    """One derived name in a table is one variable across releases, without a link."""
+    from types import SimpleNamespace
+    from pdt import chains
+    d1 = {"name": "EVRMARRY_H", "derived": {"recipe": {"op": "copy", "input": "A"}}}
+    d2 = {"name": "EVRMARRY_H", "derived": {"recipe": {"op": "copy", "input": "B"}}}
+    r = SimpleNamespace(dataset={"releases": [{"id": "1"}, {"id": "2"}]}, links=[],
+                        tables={"1": {"f": [{"name": "A"}, d1]}, "2": {"f": [{"name": "B"}, d2]}})
+    cs, order = chains.build(r)
+    joined = [c for c in cs if any(m[2] == "EVRMARRY_H" for m in c.members)]
+    assert len(joined) == 1 and [m[0] for m in joined[0].members] == ["1", "2"]

@@ -39,6 +39,7 @@ pdt-<dataset-id>/
   metadata/
     releases/<release>/variables.jsonl   one variable per line        schema/variable.schema.json
     releases/<release>/<table>/variables.jsonl   instead, when the release has several tables (§2.1)
+    releases/<release>[/<table>]/derived_variables.jsonl   the repository's derived variables (§5.7)
     groups.jsonl                         batteries, sections, ...     schema/group.schema.json
     links.jsonl                          continuity across releases   schema/link.schema.json
     histories.jsonl                      code histories (optional)    schema/history.schema.json
@@ -374,6 +375,19 @@ A variable's records across releases, joined by links (§5.2), form its lineage:
 Some things a client needs from every release have a different variable in each: the NSFG's interview date is R7_CM in 1982, QDICMO in 1988, A_DOI in 1995 and CMINTVW from 2002. The publisher's labels say what each is, but the publisher doesn't say they're one variable, so a link would claim more than it says (rule 2). `concepts` in `dataset.yaml` declares them instead: an `id` (lowercase, so it can't be mistaken for a publisher's name), its `table`, a `label`, the `unit` every member's valid values share, each release's variable (`members`, one per release), a `note` on what's left out and why, and an `origin` (by hand, with author and date).
 
 A concept is the repository's judgment from the labels, and is labeled as one: `load` takes its id and gives each release's variable in one column, and its report quotes each variable's label. A release without a member is `not_declared` in the report's availability. Only variables in the same unit go in one concept: a release whose variable is coded differently (a year where the others give a century month) is left out and named in the note, for a derived variable to fill later. `pdt check` fails (C2) when a member isn't a record, a release has two, or an id names a variable in its table.
+
+### 5.7 Derived variables
+
+Some things a client needs aren't any one publisher's variable but follow from them by a rule that every client would otherwise write: the NSFG's 1988 dates that write 90000 plus the century month when the month is unknown, 1988's first-marriage date (one variable, or another for a woman still in her first marriage), whether a respondent ever married (a different variable and code in each early release). A derived variable is the repository's computation of such a thing from variables in the same release, labeled as the repository's (the design is [`planning/derived_variables.md`](planning/derived_variables.md)).
+
+- **Name.** It ends with the suffix the dataset declares, `naming.derived_suffix` (pdt-nsfg: `_H`), so it can't be mistaken for a publisher's name: `EVRMARRY` is NCHS's, `EVRMARRY_H` is the repository's. One derived name in a table is one variable across releases, so the lineage (§5.5) joins its records without a link.
+- **Record.** A full variable record (label, values, valid range, missing codes) in `derived_variables.jsonl` beside the release's `variables.jsonl`, never mixed with the publisher's records (rule 6). Its `derived` block holds the `recipe`, the `origin` (publisher, when the publisher's documentation states the rule, as QDICMO's labels state the 90000 convention; hand, with author and date, when it's a judgment) and a `note` with the evidence.
+- **Recipe.** Data, not code, from a short list of operations the library implements (`pdt.derive`): `copy`, `subtract_above`, `compare`, `recode` and `coalesce`. An input's missing code passes through to the derived variable, whose record lists it. What the operations can't express stays out of the repository: it's an analysis choice for the client.
+- **Values.** `make data` computes them from the publisher's values and stores them in the release's common-format file as columns; the data release ships them, so a client never runs a recipe. `load` and `extract` read them like any column, and `load`'s report lists each as `derived`, with the recipe in words.
+- **Pages.** A derived variable's page says first that it's the repository's, not the publisher's, how it's computed, and from which variables.
+- **Checks.** C2 fails a recipe that's malformed, reads a variable not in its release, reads in a cycle, or a name without the suffix. C3 recomputes each derived column from the stored inputs and fails if it differs.
+
+A concept (§5.6) can have a derived variable as a member, so a concept stays in one unit across releases (1988's `interview_date` is QDICMO decoded, not its raw codes).
 
 ## 6. Derived properties and annotations
 
