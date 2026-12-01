@@ -72,3 +72,38 @@ def test_changes_between_releases(model):
     added, removed, changed = m.changes("2022-2023", "2024-2025")
     assert any(name == "WGT2024_2025" for _, name in added)
     assert any(name in ("NCHILDHH", "BABYSEX") for _, name in removed)
+
+
+def facts_for(m, name, table=None):
+    lineage = next(l for l in m.lineages if l.latest.last[2] == name and l.latest.last[1] == table)
+    return m.variable_facts(lineage)
+
+
+def test_variable_facts_derived(model):
+    """NSFG's EVRMARRY_H: derived by the repository from EVRMARRY, which has its own page."""
+    f = facts_for(model("pdt-nsfg"), "EVRMARRY_H", "female")
+    assert f.key == ("2024-2025", "female", "EVRMARRY_H") and f.rec.get("derived")
+    assert f.derived_inputs == ["EVRMARRY"] and f.in_several
+
+
+def test_variable_facts_lineage_ends_early(model):
+    """CMBIRTH's latest record is 2013-2015; its range is observed in the data."""
+    f = facts_for(model("pdt-nsfg"), "CMBIRTH", "female")
+    assert f.rel == "2013-2015" and f.range_observed and not f.asked
+
+
+def test_variable_facts_gss(model):
+    """GSS: racopen has a correction in this release and another in an earlier one; abany belongs to
+    a battery; industry uses a shared code list."""
+    m = model("pdt-gss")
+    racopen = facts_for(m, "racopen")
+    assert racopen.asked and len(racopen.applied) == 1 and len(racopen.other_corrections) == 1
+    assert "battery-abdefect" in [g["id"] for g in facts_for(m, "abany").groups]
+    industry = facts_for(m, "industry")
+    assert industry.code_list is not None and industry.origins_shared
+
+
+def test_variable_facts_labeled_outside_range(model):
+    """FARS AGE: code 0, "Less than One Year", is labeled and outside the valid range."""
+    f = facts_for(model("pdt-fars"), "AGE", "person")
+    assert [v["code"] for v in f.outside_labeled] == [0] and not f.range_observed

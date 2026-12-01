@@ -604,3 +604,124 @@ class SiteModel:
         return {"items": items, "renumbered": renumbered, "codes": rows, "texts": texts, "absent": absent,
                 "recoded": [(c, va[c].get("label"), vb[c].get("label")) for c in recoded],
                 "judged": judged}
+
+    # ------------------------------------------------------------- facts for a variable's page
+
+    @property
+    def pub_short(self):
+        """The publisher's short name (NCHS), else its name, else "the publisher"."""
+        pub = self.ds.get("publisher") or {}
+        return pub.get("short_name") or pub.get("name") or "the publisher"
+
+    @property
+    def has_script(self):
+        """Whether the repo has scripts/extract.py, so examples can be commands rather than Python."""
+        return (self.root / "scripts" / "extract.py").exists()
+
+    def variable_facts(self, lineage):
+        """VariableFacts for a variable's page: the latest record of its lineage and what the page
+        says about it, as data (pdt.site_variable writes the words)."""
+        from .derive import inputs as recipe_inputs
+        chain = lineage.latest
+        rel, tab, _ = chain.last
+        rec = self.records[chain.last]
+        key = (rel, tab, rec["name"])
+        prov = rec.get("provenance") or {}
+        release = next((r for r in self.ds.get("releases", []) if r["id"] == rel), {})
+        tdef = next((t for t in release.get("tables") or [] if t["id"] == tab), {}) if tab else {}
+        values = rec.get("values") or []
+        default = prov.get("codes")
+        origins = {}
+        for v in values:
+            if v.get("kind") != "valid":
+                o = v.get("origin") or default
+                origins[origin_text(o) if o else ""] = o
+        rs = valid_ranges(rec)
+        inside = lambda c: any(isinstance(c, (int, float)) and r.get("min") is not None and r.get("max") is not None
+                               and r["min"] <= c <= r["max"] for r in rs)
+        loc = rec.get("source_location") or {}
+        q = (prov.get("fields") or {}).get("questions") or {}
+        return VariableFacts(
+            rel=rel, tab=tab, rec=rec, key=key, here=self.var_path(rel, tab, rec["name"]),
+            applied={a["field"]: a for a in self.index.corrected.get(key, [])},
+            provenance=prov, fields_provenance=prov.get("fields") or {},
+            table_label=tdef.get("label") or tab, release_label=release.get("label"),
+            is_recode=rec.get("variable_type") in ("recode", "computed"),
+            asked=self.is_asked(rec), has_question=self.has_question(rec),
+            has_valid_codes=any(v.get("kind") == "valid" for v in values),
+            on_forms=any(a.get("form") is not None for a in rec.get("availability") or []),
+            in_several=len(lineage.members) > 1,
+            derived_inputs=[n for n in recipe_inputs(rec["derived"]["recipe"]) if (rel, tab, n) in self.page_of]
+            if rec.get("derived") else [],
+            flag_targets=[(f, (rel, tab, f) in self.records) for f in rec.get("flag_for") or []],
+            flags=self.flags_of(*key),
+            doc_url=loc.get("url"), doc_source=loc.get("source") if loc else None,
+            doc_rest=[(f"under {v}" if k == "anchor" else f"{k.replace('_', ' ')} {v}")
+                      for k, v in loc.items() if k != "source"],
+            has_doc=bool(loc),
+            question_source=q.get("source") if q.get("source") and q.get("source") != loc.get("source") else None,
+            question_location=q.get("location"),
+            universe=universe_by_wave(rec["universe"]) if rec.get("universe") else [],
+            code_list=next((c for c in self.repo.code_lists if c["id"] == rec.get("code_list")), None),
+            has_counts=any("n" in v for v in values),
+            missing_origins=origins,
+            origins_shared=len(origins) == 1 and next(iter(origins.values())) is not None,
+            origins_per_code=len(origins) > 1,
+            counts_by_wave=[v for v in values if v.get("counts")],
+            ranges=rs,
+            outside_labeled=[v for v in values if v.get("kind") == "valid"
+                             and isinstance(v.get("code"), (int, float)) and not inside(v["code"])],
+            range_observed=((prov.get("fields") or {}).get("valid_range") or {}).get("origin") == "data_file",
+            other_corrections=[(m, a) for m in lineage.members if m != key for a in self.index.corrected.get(m, [])],
+            groups=[g for g in self.repo.groups if any(
+                m.get("name") == rec["name"] and m.get("table") in (None, tab) and m.get("release") in (None, rel)
+                for m in g["members"])],
+            topics=[a for a in self.index.topics if a["target"].get("variable") == rec["name"]
+                    and a["target"].get("release") in (None, rel) and a["target"].get("table") in (None, tab)],
+        )
+
+
+from dataclasses import dataclass, field  # noqa: E402
+
+
+@dataclass
+class VariableFacts:
+    """What a variable's page states about the latest record of its lineage, as data."""
+    rel: str
+    tab: object
+    rec: dict
+    key: tuple
+    here: str
+    applied: dict                       # {field: correction applied}
+    provenance: dict
+    fields_provenance: dict
+    table_label: object
+    release_label: object
+    is_recode: bool                     # NCHS's recode or computed variable
+    asked: bool                         # an answer to a question
+    has_question: bool
+    has_valid_codes: bool
+    on_forms: bool                      # availability names forms (ballots)
+    in_several: bool                    # the lineage has records in more than one release
+    derived_inputs: list                # a derived variable's inputs that have pages
+    flag_targets: list                  # [(name, has a record)] this variable flags
+    flags: list                         # the imputation flags that mark this variable
+    doc_url: object
+    doc_source: object
+    doc_rest: list                      # the location in the document: "under X", "page 3"
+    has_doc: bool
+    question_source: object             # the question text's source, when it isn't the record's
+    question_location: object
+    universe: list                      # [(text, waves or None)]
+    code_list: object                   # the shared code list it uses
+    has_counts: bool
+    missing_origins: dict               # {origin text: origin} of the missing codes
+    origins_shared: bool                # every missing code classified one way
+    origins_per_code: bool              # classified in different ways: said on each code
+    counts_by_wave: list                # values with counts by wave
+    ranges: list
+    outside_labeled: list               # valid labeled codes outside the ranges
+    range_observed: bool                # the range comes from the data, not the documentation
+    other_corrections: list             # [(member, applied)] in the lineage's other releases
+    groups: list
+    topics: list = field(default_factory=list)

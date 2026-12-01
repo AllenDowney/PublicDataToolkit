@@ -20,50 +20,38 @@ from .sitecommon import *  # noqa: F401,F403
 
 class SiteVariablePages:
     def variable_page(self, lineage):
-        chain = lineage.latest
-        rel, tab, name = chain.last
-        rec = self.records[chain.last]
-        here = self.var_path(rel, tab, rec["name"])
-        key = (rel, tab, rec["name"])
-        applied = {a["field"]: a for a in self.index.corrected.get(key, [])}
+        F = self.variable_facts(lineage)       # the facts (pdt.sitemodel); this method writes the words
+        rel, tab, rec, key, here, applied = F.rel, F.tab, F.rec, F.key, F.here, F.applied
         body = []
-        ds = self.ds
-        pub = ds.get("publisher") or {}
-        pub_short = pub.get("short_name") or pub.get("name") or "the publisher"
+        pub_short = self.pub_short
         repo = self.repo_name()
-        has_script = (self.root / "scripts" / "extract.py").exists()
-        prov = rec.get("provenance") or {}
-        fields_prov = prov.get("fields") or {}
+        has_script = self.has_script
+        prov, fields_prov = F.provenance, F.fields_provenance
         if rec.get("label"):
             body.append(f'<p class="label">{esc(rec["label"])}{mark(applied, "/label")}</p>')
         if rec.get("derived"):
             # STANDARD.md §5.7: first, that it's the repository's, how it's computed, and from what
-            from .derive import describe, inputs as recipe_inputs
+            from .derive import describe
             d = rec["derived"]
-            links = ", ".join(self.link(here, self.var_path(rel, tab, n), n) for n in recipe_inputs(d["recipe"])
-                              if (rel, tab, n) in self.page_of)
+            links = ", ".join(self.link(here, self.var_path(rel, tab, n), n) for n in F.derived_inputs)
             body.append(f'<p class="derived"><b>Derived by {esc(repo)}, not {esc(pub_short)}’s variable.</b> '
                         f'Computed as {esc(describe(d["recipe"]))}, from {links}.'
                         + (f' {esc(" ".join(d["note"].split()))}' if d.get("note") else "") + "</p>")
 
-        tdef = next((t for r in ds.get("releases", []) if r["id"] == rel for t in r.get("tables") or []
-                     if t["id"] == tab), {})
-        rlabel = next((r.get("label") for r in ds.get("releases", []) if r["id"] == rel), None)
-        where = (f"the {rel} {file_text(lower_first(tdef.get('label') or tab))}" if tab
+        rlabel = F.release_label
+        where = (f"the {rel} {file_text(lower_first(F.table_label))}" if tab
                  else f"{rlabel} (release {rel})" if rlabel else f"release {rel}")
-        derived = rec.get("variable_type") in ("recode", "computed")
-        asked = self.is_asked(rec)
+        asked = F.asked
         who = "who was asked" if asked else "who is included"
-        parts = (["the question"] if self.has_question(rec) else []) + ([who] if rec.get("universe") else [])
-        codes = ("the response codes" if asked else "its definition and codes" if derived
-                 else "its codes" if any(v.get("kind") == "valid" for v in rec.get("values") or []) else "its values")
+        parts = (["the question"] if F.has_question else []) + ([who] if rec.get("universe") else [])
+        codes = ("the response codes" if asked else "its definition and codes" if F.is_recode
+                 else "its codes" if F.has_valid_codes else "its values")
         what = ", ".join(parts + [codes])
         if self.waves_in_file and rec.get("availability"):
-            what += f", the {self.plural('wave')}" + (f" and {self.plural('form')}" if any(
-                a.get("form") is not None for a in rec["availability"]) else "") \
-                + (" " + self.asked() if self.has_question(rec) else " it covers")
+            what += f", the {self.plural('wave')}" + (f" and {self.plural('form')}" if F.on_forms else "") \
+                + (" " + self.asked() if F.has_question else " it covers")
         intro = (f"This page documents <code>{esc(rec['name'])}</code> in {esc(where)}: {what}, and how to load it. "
-                 "It also " + ("traces how it changed across releases and " if len(lineage.members) > 1 else "")
+                 "It also " + ("traces how it changed across releases and " if F.in_several else "")
                  + "shows where each fact came from.")
         body.append(f"<p>{intro}</p>")
 
@@ -89,8 +77,8 @@ class SiteVariablePages:
                           f"{'s' if places > 1 else ''}, so {esc(decimal_example(10 ** places))}. "
                           f"An extract divides by {10 ** places:,}; <code>--original</code> keeps "
                           f"{esc(pub_short)}’s number."))
-        targets = [self.link(here, self.var_path(rel, tab, f), f) if (rel, tab, f) in self.records
-                   else f"<code>{esc(f)}</code>" for f in rec.get("flag_for") or []]
+        targets = [self.link(here, self.var_path(rel, tab, f), f) if known else f"<code>{esc(f)}</code>"
+                   for f, known in F.flag_targets]
         if targets:
             which = targets[0] if len(targets) == 1 else ", ".join(targets) + f" ({len(targets)})"
             facts.append(("Flag for", which + (
@@ -98,7 +86,7 @@ class SiteVariablePages:
                  if len(targets) == 1 else f": it gives the imputation status of the record these values belong to, "
                  f"as {esc(pub_short)} codes it")
                 if rec.get("variable_type") == "imputation_flag" else "") + "."))
-        flags = self.flags_of(*key)
+        flags = F.flags
         if flags:
             facts.append(("Imputed values", f"{esc(pub_short)} imputed some values during processing; "
                           + ", ".join(self.link(here, self.var_path(rel, tab, f), f) for f in flags)
@@ -109,19 +97,17 @@ class SiteVariablePages:
             facts.append(("Columns", columns_text(rec["data_location"]) + f" in {esc(rel)}’s fixed-width data file"))
         if len(self.order) > 1:
             facts.append(("Other releases", self.other_releases_text(rec, rel, lineage, pub_short, repo)))
-        loc = rec.get("source_location") or {}
         docs = []
-        if loc.get("url"):
+        if F.doc_url:
             from urllib.parse import urlparse
-            docs.append(f'<a href="{esc(loc["url"])}">{esc(urlparse(loc["url"]).netloc)}, '
+            docs.append(f'<a href="{esc(F.doc_url)}">{esc(urlparse(F.doc_url).netloc)}, '
                         f'{esc(rec["name"])}</a>')
-        elif loc:
-            rest = ", ".join((f"under {v}" if k == "anchor" else f"{k.replace('_', ' ')} {v}")
-                             for k, v in loc.items() if k != "source")
-            docs.append(self.source_ref(loc.get("source")) + (f", {esc(rest)}" if rest else ""))
-        q = fields_prov.get("questions") or {}
-        if q.get("source") and q.get("source") != loc.get("source"):
-            docs.append(self.source_ref(q["source"]) + (f", {esc(q['location'])}" if q.get("location") else ""))
+        elif F.has_doc:
+            rest = ", ".join(F.doc_rest)
+            docs.append(self.source_ref(F.doc_source) + (f", {esc(rest)}" if rest else ""))
+        if F.question_source:
+            docs.append(self.source_ref(F.question_source)
+                        + (f", {esc(F.question_location)}" if F.question_location else ""))
         if docs:
             facts.append((f"{esc(pub_short)}’s documentation", "; ".join(docs)))
         body.append(dl(facts))
@@ -129,7 +115,7 @@ class SiteVariablePages:
         if rec.get("description"):
             body.append(f"<h2>Description{mark(applied, '/description')}</h2>{text_block(rec['description'])}")
 
-        if self.has_question(rec):
+        if F.has_question:
             body.append("<h2>Question</h2>" if rec.get("variable_type") not in ("computed", "recode")
                         else f"<h2>Definition</h2><p>As {esc(pub_short)} gives it:</p>")
             for i, q in enumerate(rec["questions"]):
@@ -150,7 +136,7 @@ class SiteVariablePages:
                     body.append(dl([(k.capitalize(), esc(q[k])) for k in ("instructions", "note") if q.get(k)]))
 
         if rec.get("universe"):
-            parts = universe_by_wave(rec["universe"])
+            parts = F.universe
             head = f"<h2>{who[0].upper() + who[1:]}{mark(applied, '/universe')}</h2>"
             if rec.get("universe_plain"):
                 head += (f"<p>{esc(rec['universe_plain'])} <span class=\"origin\">("
@@ -166,7 +152,7 @@ class SiteVariablePages:
         if values:
             default = prov.get("codes")
             body.append("<h2>Codes</h2>")
-            cl = next((c for c in self.repo.code_lists if c["id"] == rec.get("code_list")), None)
+            cl = F.code_list
             if cl is not None:
                 n_list = len(cl["codes"])
                 own = len(values) > n_list
@@ -174,14 +160,10 @@ class SiteVariablePages:
                             f'{esc(cl.get("label") or cl["id"])}, used by every variable that names it'
                             + (f' (<span class="origin">{self.plain_origin(cl["origin"])}</span>)' if cl.get("origin") else "")
                             + ("; the rest are this variable's own." if own else ".") + "</p>")
-            counts = any("n" in v for v in values)
-            origins = {}
-            for v in values:
-                if v.get("kind") != "valid":
-                    o = v.get("origin") or default
-                    origins[origin_text(o) if o else ""] = o
-            shared = len(origins) == 1 and next(iter(origins.values())) is not None
-            per_code = len(origins) > 1          # codes classified in different ways: say so on each row
+            counts = F.has_counts
+            origins = F.missing_origins
+            shared = F.origins_shared
+            per_code = F.origins_per_code        # codes classified in different ways: say so on each row
             rows = []
             for i, v in enumerate(values):
                 anchor = f' id="code-{esc(v.get("code"))}"' if cl is not None else ""  # code_of links here
@@ -201,7 +183,7 @@ class SiteVariablePages:
                 headers.insert(2, "Cases")
             body.append(table(headers, rows))
             notes = []
-            by_wave = [v for v in values if v.get("counts")]
+            by_wave = F.counts_by_wave
             if counts:
                 notes.append(f"Cases are the counts in {esc(pub_short)}’s codebook for this release"
                              + (f", summed over its {esc(self.plural('wave'))}; the counts for each "
@@ -218,8 +200,8 @@ class SiteVariablePages:
             body.append("".join(f"<p>{n}</p>" for n in notes))
             if by_wave and len(by_wave) <= 30:
                 body.append(self.counts_by_wave_table(by_wave, rel))
-        if valid_ranges(rec) and rec.get("measure") != "identifier":
-            rs = valid_ranges(rec)
+        if F.ranges and rec.get("measure") != "identifier":
+            rs = F.ranges
             places = rec.get("implied_decimals")
             head = "Valid range" if len(rs) == 1 else "Valid ranges"
             items = [(head + (", as stored" if places else ""), "<br>".join(esc(range_text(r)) for r in rs))]
@@ -229,10 +211,7 @@ class SiteVariablePages:
                     esc(range_text(dict(r, min=scale(r.get("min")), max=scale(r.get("max"))))) for r in rs)))
             if range_notes(rec):
                 items.append(("Range note", "<br>".join(esc(n) for n in range_notes(rec))))
-            inside = lambda c: any(isinstance(c, (int, float)) and r.get("min") is not None and r.get("max") is not None
-                                   and r["min"] <= c <= r["max"] for r in rs)
-            outside = [v for v in rec.get("values") or [] if v.get("kind") == "valid"
-                       and isinstance(v.get("code"), (int, float)) and not inside(v["code"])]
+            outside = F.outside_labeled
             if outside and len(outside) <= 5:      # FARS AGE 0 "Less than One Year"; ANES 97 "97-100 Degrees"
                 items.append(("Labeled values outside the range", "; ".join(
                     f"{esc(v['code'])} = {esc(v.get('label') or '')}" for v in outside)))
@@ -242,8 +221,7 @@ class SiteVariablePages:
                 body.append("<p>Some values in the range have their own labels, so not every value is a plain "
                             "number:</p>" + table(["Values", "Meaning"], segments)
                             + "<p>An extract keeps these values as they are, including the labeled ones.</p>")
-            vr_origin = (fields_prov.get("valid_range") or {}).get("origin")
-            if vr_origin == "data_file":
+            if F.range_observed:
                 body.append('<p class="origin">The range is observed: the smallest and largest values in '
                             f"{esc(pub_short)}’s data file, not documented bounds.</p>")
             else:
@@ -273,7 +251,7 @@ class SiteVariablePages:
 
         body.append(self.get_data_section(rec, rel, tab, has_script, repo, here))
 
-        others = [(m, a) for m in lineage.members if m != key for a in self.index.corrected.get(m, [])]
+        others = F.other_corrections
         if applied or others:
             body.append("<h2>Corrections</h2>")
             if others and not applied:
@@ -305,9 +283,7 @@ class SiteVariablePages:
                                   ("Date", esc(c.get("date")))])
                             + "</div>")
 
-        groups = [g for g in self.repo.groups if any(
-            m.get("name") == rec["name"] and m.get("table") in (None, tab) and m.get("release") in (None, rel)
-            for m in g["members"])]
+        groups = F.groups
         if groups:
             body.append("<h2>Groups</h2><ul>" + "".join(
                 f"<li>{esc(self.group_kind_word(g['kind']))}: "
@@ -315,7 +291,7 @@ class SiteVariablePages:
                 f"({len({m.get('name', '').upper() for m in g['members']})} variables)</li>"
                 for g in groups) + "</ul>")
 
-        if len(lineage.members) > 1:
+        if F.in_several:
             body.append(self.across_section(here, lineage))
         body.append(self.same_name_section(here, lineage))
 
@@ -323,10 +299,7 @@ class SiteVariablePages:
         if links:
             body.append("<h2>Other links</h2><ul>" + "".join(dict.fromkeys(links)) + "</ul>")
 
-        topics = sorted({(a["value"], self.plain_origin(a["origin"], short=True)) for a in self.index.topics
-                         if a["target"].get("variable") == rec["name"]
-                         and a["target"].get("release") in (None, rel)
-                         and a["target"].get("table") in (None, tab)})
+        topics = sorted({(a["value"], self.plain_origin(a["origin"], short=True)) for a in F.topics})
         if topics:
             body.append("<h2>Topics</h2><p>Annotations, for finding variables; not facts about "
                         "the data.</p><ul>" + "".join(
@@ -371,7 +344,7 @@ class SiteVariablePages:
         for source_text, labels in merged.items():
             rows.append([esc(", ".join([labels[0]] + [lower_first(x) for x in labels[1:]])), source_text])
         for prop, d in sorted(self.signature.get(key, {}).items()):
-            rows.append([(("Answer scale" if self.is_asked(rec) else "Scale") if prop == "scale_signature" else esc(prop.replace("_", " ").capitalize()))
+            rows.append([(("Answer scale" if asked else "Scale") if prop == "scale_signature" else esc(prop.replace("_", " ").capitalize()))
                          + f" ({esc(signature_text(d['value']))})",
                          self.plain_origin({"origin": "rule", "rule": d.get("rule"),
                                             "rule_version": d.get("rule_version"), "note": d.get("note")})])
