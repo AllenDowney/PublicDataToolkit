@@ -66,3 +66,4 @@ Small fixes to the site generator and `load`, noticed during Tasks 80, 82, 83 an
   - 518 tests pass, 1 skipped. The snapshots match without an update, apart from fix 2's two deleted pages (nsfg 404 and CMBIRTH@1982).
   - All 19 sites rebuilt and compared with 1a742d5, version numbers blanked: 13,304 files, none added or removed. The only files that differ are cps-asec about and using; nlsy97 USING.md; nsfg index, search-index.js, using, EVRMARRY_H, and MAREND01_H in female and male.
   - Internal links on all 19 rebuilt sites: 170,132, none broken.
+- 2026-12-01 (Allen): release v0.3.1. Merged into main (cbb8175), tagged v0.3.1 and pushed; 518 tests pass on the merge. No dataset site has moved to it yet: CPS ASEC, NLSY97 and NSFG are the ones whose pages change.
