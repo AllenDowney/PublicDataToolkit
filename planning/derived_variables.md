@@ -22,10 +22,10 @@ None of these is a concept: the values need a transformation, not just a differe
 
 A variable the repository computes from the publisher's variables in the same release, by a written recipe, labeled as the repository's:
 
-- **Its name** ends with the dataset's declared suffix (`naming.derived_suffix`; Allen's decision, Task 83), so it can never be mistaken for a publisher's name: `FMARITAL` is NCHS's, `EVRMARRY_PDT` is ours.
+- **Its name** ends with the dataset's declared suffix (`naming.derived_suffix`; Allen's decision, Task 83), so it can never be mistaken for a publisher's name: `FMARITAL` is NCHS's, `EVRMARRY_H` is ours. For pdt-nsfg the suffix is `_H`.
 - **Its record** is a full variable record (label, values, valid range, missing codes), so the site, the search index and `load` treat it like any variable. It also carries `derived: {recipe, inputs, origin, evidence, note}`. The record lives apart from the source records (STANDARD rule 6): `metadata/releases/<release>/<table>/derived_variables.jsonl`, beside `variables.jsonl`.
 - **Its values** are computed by `make data` and stored in the release's common-format file, as their own columns. `load` and `extract` read them like any column. The data release ships them, so a client never runs recipe code.
-- **Its lineage:** derived variables with one name in several releases are linked by the same rules as any variable, so `load(..., ["EVRMARRY_PDT"])` stacks every release.
+- **Its lineage:** derived variables with one name in several releases are linked by the same rules as any variable, so `load(..., ["EVRMARRY_H"])` stacks every release.
 - **Concepts can use them.** A concept's member in a release can be a derived variable. `interview_date` in 1988 would then be QDICMO decoded, not the raw codes. That fixes the units today's concepts only warn about in their notes.
 
 ## Recipes: a small vocabulary, not code
@@ -64,13 +64,13 @@ The page of a derived variable says first that it's the repository's, gives the 
 
 | Derived variable | Releases | Recipe | Origin |
 |---|---|---|---|
-| `QDICMO_PDT`, `A_3_PDT`, `F15MO_PDT`, `F19M1MO_PDT`, `F26M1MO_PDT`, `F27M1MO_PDT` | 1988 | `subtract_above` 90000 by 90000, and a `..._MONTH_UNKNOWN_PDT` flag | QDICMO: publisher (its labels); the others: hand, by analogy |
-| `CMBIRTH_PDT`, `R7_CM_PDT`, `FMAR1MO_PDT`, `F21_1CM_PDT`, `F22_1CM_PDT` | 1982 | `subtract_above` 9000 by 9000, and the flag | hand: the data only; the note says NCHS doesn't document it |
-| `FIRST_MARRIAGE_CM_PDT` | 1988 | `coalesce`: F19M1MO_PDT, else F15MO_PDT when FMARNO = 1 | hand: the labels ("Date of first marriage", "Date of current/only marriage") and the counts (issue #1) |
-| `EVRMARRY_PDT` | all ten | 1982: `compare` FMARITAL ≠ 6; 1988, 1995: FMARNO > 0; 2002 on: `copy` EVRMARRY | 1982–1995: hand, from the labels; 2002 on: publisher |
-| `MAREND01_PDT` | 1982–2022-2023 | `recode` F18_1 {4→1, 5→2, 3→3}, F23M1 {2→1, 3→2, 1→3}, MAREND01 as is: 1 divorced or annulled, 2 separated, 3 widowed | publisher: each release's labels |
+| `QDICMO_H`, `A_3_H`, `F15MO_H`, `F19M1MO_H`, `F26M1MO_H`, `F27M1MO_H` | 1988 | `subtract_above` 90000 by 90000, and a `..._MONTH_UNKNOWN_H` flag | QDICMO: publisher (its labels); the others: hand, by analogy |
+| `CMBIRTH_H`, `R7_CM_H`, `FMAR1MO_H`, `F21_1CM_H`, `F22_1CM_H` | 1982 | `subtract_above` 9000 by 9000, and the flag | hand: the data only; the note says NCHS doesn't document it |
+| `FIRST_MARRIAGE_CM_H` | 1988 | `coalesce`: F19M1MO_H, else F15MO_H when FMARNO = 1 | hand: the labels ("Date of first marriage", "Date of current/only marriage") and the counts (issue #1) |
+| `EVRMARRY_H` | all ten | 1982: `compare` FMARITAL ≠ 6; 1988, 1995: FMARNO > 0; 2002 on: `copy` EVRMARRY | 1982–1995: hand, from the labels; 2002 on: publisher |
+| `MAREND01_H` | 1982–2022-2023 | `recode` F18_1 {4→1, 5→2, 3→3}, F23M1 {2→1, 3→2, 1→3}, MAREND01 as is: 1 divorced or annulled, 2 separated, 3 widowed | publisher: each release's labels |
 
-The concepts then point at these. In 1988, `interview_date` and `birth_date` become QDICMO_PDT and A_3_PDT. In 1982 they become R7_CM_PDT and CMBIRTH_PDT. `first_marriage_date` gains 1988 (FIRST_MARRIAGE_CM_PDT), and its 1982 member becomes FMAR1MO_PDT. That answers issue #6 and the derived half of #4. The other half, concepts for the divorce and separation dates, uses the decoded dates in the same way.
+The concepts then point at these. In 1988, `interview_date` and `birth_date` become QDICMO_H and A_3_H. In 1982 they become R7_CM_H and CMBIRTH_H. `first_marriage_date` gains 1988 (FIRST_MARRIAGE_CM_H), and its 1982 member becomes FMAR1MO_H. That answers issue #6 and the derived half of #4. The other half, concepts for the divorce and separation dates, uses the decoded dates in the same way.
 
 ## What this doesn't do
 
@@ -88,8 +88,8 @@ MarriageNSFG wants two male variables (TIMESMAR, EVRCHILN) both plain and with i
 2. **pdt-nsfg:** the first set above; concepts updated; a new data release; issues #4 (derived half) and #6 closed.
 3. **MarriageNSFG:** its refactor can drop `_decode_month_unknown`, the 1988 coalesce and the per-release ever-married and marriage-end code. The expected result is no change in its cohort tables. That's the test.
 
-## Questions for Allen
+## Decisions (Allen, 2026-12-01)
 
-1. **The suffix:** `_PDT` (unmistakable, and says whose it is), or `_H` (shorter, as in the Task 83 example)?
-2. **Storage:** compute at `make data` and ship the values in the data release (this design), or compute in `load` from the recipe at read time (no data release needed for a new derived variable, but every client recomputes)?
-3. **The 1982 +9000 dates:** decode them by hand judgment from the data alone, as the table says, or leave 1982 raw until NCHS's documentation is found?
+1. The suffix is `_H` (pdt-nsfg's `naming.derived_suffix`).
+2. Values are computed at `make data`, shipped in the data release, and checked by `pdt check` recomputing them.
+3. 1982's +9000 dates are decoded, as a dated hand judgment from the data alone, and the flag marks them.

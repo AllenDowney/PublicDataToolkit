@@ -12,7 +12,7 @@ Releases of a dataset differ in ways from trivial (the NSFG's `CASEID` and `Case
 
 - 2026-11-30: tier 1 done for the NSFG, locally (toolkit 0.2.10, f94b9df; pdt-nsfg 863583c). Tier 2 (one name per lineage) done as Task 85 step 1, `metadata/lineages.jsonl`.
 
-- 2026-12-01: tier 3 designed: [`../derived_variables.md`](../derived_variables.md). Derived variables have a recipe from a small vocabulary, are computed at `make data`, are stored in the common-format files and checked by recomputation, and can be concepts' members. The first set for pdt-nsfg is decoded month-unknown dates, 1988's first-marriage date, `EVRMARRY_PDT` and `MAREND01_PDT`. Waits for Allen's review and three questions.
+- 2026-12-01: tier 3 designed: [`../derived_variables.md`](../derived_variables.md). Derived variables have a recipe from a small vocabulary, are computed at `make data`, are stored in the common-format files and checked by recomputation, and can be concepts' members. The first set for pdt-nsfg is decoded month-unknown dates, 1988's first-marriage date, `EVRMARRY_PDT` and `MAREND01_PDT`. Allen's decisions (2026-12-01): the suffix `_H`; computed at `make data`; 1982's +9000 dates decoded as a hand judgment.
 
 ## Decisions
 
