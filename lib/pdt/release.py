@@ -76,6 +76,18 @@ def variables_path(root, release, table=None):
     return base / table / "variables.jsonl" if table else base / "variables.jsonl"
 
 
+def records_sha256(root, release, table=None):
+    """The hash a common-format file's identity records for its records: variables.jsonl's, or, when
+    the table has derived variables (STANDARD.md §5.7), the hash of both files, so changing a recipe
+    makes the file stale. Without derived variables it's the hash it has always been."""
+    import hashlib
+    path = variables_path(root, release, table)
+    derived = path.with_name("derived_variables.jsonl")
+    if not derived.exists():
+        return data.metadata_sha256(path)
+    return hashlib.sha256(path.read_bytes() + b"\n--derived--\n" + derived.read_bytes()).hexdigest()
+
+
 def corrected_records(repo, release, table):
     """{name: record with corrections applied}, and [{id, confidence, name}] of those applied."""
     records, applied = {}, []
@@ -170,7 +182,7 @@ def release_identity(root, repo, release, table, source_id, sources, applied, re
         "dataset": repo.dataset["id"],
         "release": release,
         "standard_version": repo.dataset.get("standard_version"),
-        "metadata_sha256": data.metadata_sha256(variables_path(root, release, table)),
+        "metadata_sha256": records_sha256(root, release, table),
         "source": source_id,
         "source_sha256": sources.get(source_id, {}).get("sha256"),
         "corrections_sha256": data.metadata_sha256(root / "metadata" / "corrections.jsonl")
@@ -453,7 +465,8 @@ def write_release(root, reader, releases=None, log=print, batch_size=BATCH_COLUM
             log(f"  skipped {release}" + (f"/{table}" if table else "") + ": no records")
             continue
         path = write_batched(root, repo, release, table,
-                             _by_published_name(reader, release, table, repo.tables[release][table]),
+                             _by_published_name(reader, release, table,
+                                                list(corrected_records(repo, release, table)[0].values())),
                              log=log, batch_size=batch_size)
         if path is None:
             log(f"  skipped {release}" + (f"/{table}" if table else "") + ": the reader can't read its source")
@@ -466,20 +479,31 @@ def _by_published_name(reader, release, table, records):
     """read(names) for write_batched: asks the reader for the publisher's spelling of each name
     (a record's published_name, STANDARD.md §3, rule 2) and gives the columns back under the records'
     names, for a frame or an iterator of frames."""
+    from . import derive
     from .names import published
     spelled = {r["name"]: published(r) for r in records if published(r) != r["name"]}
-    if not spelled:
-        return lambda cols: reader(release, table, cols)
     back = {v: k for k, v in spelled.items()}
+    by_name = {r["name"]: r for r in records}
+    has_derived = any(r.get("derived") for r in records)
+    if not spelled and not has_derived:
+        return lambda cols: reader(release, table, cols)
+
+    def finish(frame, cols):
+        frame = frame.rename(columns=back)
+        if has_derived:
+            frame = derive.add_derived(frame, by_name, only=[c for c in cols if by_name.get(c, {}).get("derived")])
+        return frame
 
     def read(cols):
-        got = reader(release, table, [spelled.get(c, c) for c in cols])
+        # a derived variable isn't in the publisher's file: ask for its inputs instead (STANDARD.md §5.7)
+        wanted = derive.base_inputs(cols, by_name) if has_derived else list(cols)
+        got = reader(release, table, [spelled.get(c, c) for c in wanted])
         if got is None:
             return None
         raw, source_id = got
         if isinstance(raw, pd.DataFrame):
-            return raw.rename(columns=back), source_id
-        return (frame.rename(columns=back) for frame in raw), source_id
+            return finish(raw, cols), source_id
+        return (finish(frame, cols) for frame in raw), source_id
     return read
 
 

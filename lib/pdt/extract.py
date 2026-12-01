@@ -57,7 +57,7 @@ import pyarrow.parquet as pq
 
 from . import data
 from .check import Repo
-from .release import PROCESSED, file_name, variables_path
+from .release import PROCESSED, file_name, records_sha256, variables_path
 from .search import apply_corrections
 
 
@@ -151,7 +151,7 @@ def extract(root, release, variables, table=None, missing=None, unresolved=None,
     with warnings.catch_warnings(record=True) as caught:
         warnings.simplefilter("always")
         ident = data.check_identity(path, repo.dataset["id"], release,
-                                    data.metadata_sha256(variables_path(root, release, table)))
+                                    records_sha256(root, release, table))
         corr = root / "metadata" / "corrections.jsonl"
         if ident and ident.get("corrections_sha256") != (data.metadata_sha256(corr) if corr.exists() else None):
             warnings.warn(f"{path.name} was built with other corrections; rebuild it with `make data`",

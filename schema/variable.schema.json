@@ -18,6 +18,22 @@
     "name": {
       "$ref": "common.schema.json#/$defs/name"
     },
+    "derived": {
+      "description": "A derived variable (STANDARD.md \u00a75.7): computed by this repository from variables in the same release, by a recipe that is data (pdt.derive). Kept in derived_variables.jsonl beside variables.jsonl.",
+      "type": "object",
+      "properties": {
+        "recipe": {
+          "description": "One operation: copy, subtract_above, compare, recode or coalesce, with its inputs and parameters.",
+          "type": "object",
+          "properties": { "op": { "enum": ["copy", "subtract_above", "compare", "recode", "coalesce"] } },
+          "required": ["op"]
+        },
+        "origin": { "$ref": "common.schema.json#/$defs/origin" },
+        "note": { "type": "string" }
+      },
+      "required": ["recipe", "origin"],
+      "additionalProperties": false
+    },
     "published_name": {
       "description": "The publisher's spelling of the name, when the dataset declares a standard case (naming.standard_case) and the publisher's differs from name only in case (STANDARD.md \u00a73, rule 2). The publisher's file is read by this name.",
       "$ref": "common.schema.json#/$defs/name"

@@ -1,0 +1,136 @@
+"""Derived variables (pdt.derive, STANDARD.md §5.7): computed at make data, stored, read by load,
+checked by recomputation."""
+
+import json
+
+import pandas as pd
+import pytest
+import yaml
+
+from pdt import derive
+from pdt.check import Repo, Result, check_derived, check_derived_data
+from pdt.loader import load
+from pdt.release import write_release
+
+PUB = {"origin": "publisher", "source": "cb"}
+HAND = {"origin": "hand", "author": "t", "date": "2026-12-01"}
+
+
+def rec(name, values=(), **extra):
+    return {"dataset": "toy", "release": "r1", "table": "f", "name": name, "storage_type": "integer",
+            "values": list(values), "provenance": {"record": PUB}, **extra}
+
+
+def code(c, label, kind="valid", types=None):
+    v = {"code": c, "label": label, "kind": kind, "origin": PUB}
+    if types:
+        v["missing_types"] = types
+    return v
+
+
+NA = code(99999, "Not ascertained", "missing", ["no_answer"])
+SOURCE = [
+    rec("CASEID"),
+    rec("QDICMO", [NA]),
+    rec("FMARITAL", [code(1, "Married"), code(6, "Never formally married")]),
+    rec("FMARNO", [code(".", "Inap", "missing", ["inap"])]),
+    rec("F19", [NA]),
+    rec("F15", [NA]),
+    rec("END", [code(3, "Death"), code(4, "Divorce"), code(5, "Separation"), code(9, "NA", "missing", ["no_answer"])]),
+]
+RAW = pd.DataFrame({
+    "CASEID": [1, 2, 3, 4],
+    "QDICMO": [1050, 91055, 99999, 1060],
+    "FMARITAL": [1, 6, 1, 1],
+    "FMARNO": [1, None, 2, 1],
+    "F19": [None, None, 900, None],
+    "F15": [950, None, 980, 99999],
+    "END": [4, 5, 9, 3],
+}, dtype=object)
+
+
+def derived(name, recipe, values=()):
+    return rec(name, values, derived={"recipe": recipe, "origin": HAND, "note": "test"})
+
+
+DERIVED = [
+    derived("QDICMO_H", {"op": "subtract_above", "input": "QDICMO", "threshold": 90000, "offset": 90000}, [NA]),
+    derived("QDICMO_MU_H", {"op": "compare", "input": "QDICMO", "test": ">=", "value": 90000}, [NA]),
+    derived("EVRMARRY_H", {"op": "compare", "input": "FMARITAL", "test": "!=", "value": 6}),
+    derived("FIRST_H", {"op": "coalesce", "inputs": [{"input": "F19"},
+                                                     {"input": "F15", "when": {"input": "FMARNO", "test": "==", "value": 1}}]},
+            [NA]),
+    derived("END_H", {"op": "recode", "input": "END", "map": {"4": 1, "5": 2, "3": 3}},
+            [code(1, "Divorced"), code(2, "Separated"), code(3, "Widowed"), code(9, "NA", "missing", ["no_answer"])]),
+]
+
+
+@pytest.fixture
+def repo(tmp_path):
+    root = tmp_path / "toy"
+    d = root / "metadata" / "releases" / "r1" / "f"
+    d.mkdir(parents=True)
+    (root / "dataset.yaml").write_text(yaml.safe_dump({
+        "id": "toy", "standard_version": "0.1", "naming": {"case": "upper", "derived_suffix": "_H"},
+        "terms": {"data": "ship", "documentation": "ship", "metadata": "ship"},
+        "releases": [{"id": "r1", "status": "current", "sources": ["dat"],
+                      "tables": [{"id": "f", "sources": ["dat"], "key": ["CASEID"]}]}]}))
+    (root / "sources.yaml").write_text(yaml.safe_dump({"sources": [
+        {"id": "dat", "kind": "data", "redistribution": "ship", "acquisition": "manual"}]}))
+    (d / "variables.jsonl").write_text("".join(json.dumps(r) + "\n" for r in SOURCE))
+    (d / "derived_variables.jsonl").write_text("".join(json.dumps(r) + "\n" for r in DERIVED))
+    asked = []
+
+    def reader(rel, tab, names):
+        asked.extend(names)
+        return RAW[names], "dat"
+    write_release(root, reader, log=lambda *a: None)
+    return root, asked
+
+
+def test_computed_at_make_data_and_read_by_load(repo):
+    repo, asked = repo
+    assert not any(n.endswith("_H") for n in asked)               # the reader is asked for inputs only
+    d = load(repo, ["QDICMO_H", "QDICMO_MU_H", "EVRMARRY_H", "FIRST_H", "END_H"], table="f").data
+    assert d["QDICMO_H"].tolist()[:2] == [1050, 1055] and pd.isna(d["QDICMO_H"][2])
+    assert d["QDICMO_MU_H"].tolist()[:2] == [0, 1] and pd.isna(d["QDICMO_MU_H"][2])
+    assert d["EVRMARRY_H"].tolist() == [1, 0, 1, 1]
+    # FIRST_H: F19 where valid, else F15 when FMARNO == 1; row 3 has FMARNO 2, row 4's F15 is a missing code
+    assert d["FIRST_H"][0] == 950 and pd.isna(d["FIRST_H"][1]) and d["FIRST_H"][2] == 900 and pd.isna(d["FIRST_H"][3])
+    assert d["END_H"].tolist()[:2] == [1, 2] and pd.isna(d["END_H"][2]) and d["END_H"][3] == 3
+
+
+def test_checks(repo):
+    repo, _ = repo
+    r = Repo.load(repo)
+    result = Result()
+    check_derived(r, result)
+    assert not result.failures
+    from pdt import data
+    frame = data.read(repo / "data" / "processed" / "toy-r1-f.parquet")
+    records = r.tables["r1"]["f"]
+    result = Result()
+    check_derived_data("r1/f", frame, records, result)
+    assert not result.failures
+    changed = [dict(x, derived={**x["derived"], "recipe": {**x["derived"]["recipe"], "offset": 80000}})
+               if x["name"] == "QDICMO_H" else x for x in records]
+    result = Result()
+    check_derived_data("r1/f", frame, changed, result)
+    assert any("QDICMO_H: the stored values differ" in f for f in result.failures)
+
+
+def test_check_problems(tmp_path):
+    from types import SimpleNamespace
+    recs = SOURCE + [derived("BAD", {"op": "nope", "input": "X"}),
+                     derived("A_H", {"op": "copy", "input": "B_H"}), derived("B_H", {"op": "copy", "input": "A_H"})]
+    r = SimpleNamespace(dataset={"naming": {"derived_suffix": "_H"}}, tables={"r1": {"f": recs}})
+    result = Result()
+    check_derived(r, result)
+    text = " | ".join(result.failures)
+    assert "unknown op 'nope'" in text and "isn't in this release" in text and "must end with _H" in text
+    assert "cycle" in text
+
+
+def test_recipe_errors():
+    with pytest.raises(derive.RecipeError, match="unknown test"):
+        derive.compute({"op": "compare", "input": "A", "test": "~", "value": 1}, {"A": [1]}, {})

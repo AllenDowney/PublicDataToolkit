@@ -78,10 +78,13 @@ class Repo:
         stored = {}
         for r in dataset.get("releases", []):
             base = meta / "releases" / r["id"]
+            # derived_variables.jsonl (STANDARD.md §5.7) beside each variables.jsonl: the repository's
+            # own variables, records like any other, each with a `derived` block
             if r.get("tables"):
-                stored[r["id"]] = {t["id"]: read_jsonl(base / t["id"] / "variables.jsonl") for t in r["tables"]}
+                stored[r["id"]] = {t["id"]: read_jsonl(base / t["id"] / "variables.jsonl")
+                                   + read_jsonl(base / t["id"] / "derived_variables.jsonl") for t in r["tables"]}
             else:
-                stored[r["id"]] = {None: read_jsonl(base / "variables.jsonl")}
+                stored[r["id"]] = {None: read_jsonl(base / "variables.jsonl") + read_jsonl(base / "derived_variables.jsonl")}
         code_lists = read_jsonl(meta / "code_lists.jsonl")
         tables = expand_code_lists(stored, code_lists)
         return cls(
@@ -258,6 +261,56 @@ def check_standard_names(repo, result, where, recs):
                               f"name: {clash}")
 
 
+def check_derived(repo, result):
+    """C2: each derived variable's recipe is well formed, reads variables of its own release and
+    table, has no cycle, and its name ends with the declared suffix (STANDARD.md §5.7)."""
+    from . import derive
+    suffix = (repo.dataset.get("naming") or {}).get("derived_suffix")
+    for rel, ts in repo.tables.items():
+        for tab, recs in ts.items():
+            where = rel + (f"/{tab}" if tab else "")
+            names = {r["name"] for r in recs}
+            derived = [r for r in recs if r.get("derived")]
+            if derived and not suffix:
+                result.fail("C2", f"{where}: derived variables, but dataset.yaml declares no naming.derived_suffix")
+            for r in derived:
+                recipe = r["derived"]["recipe"]
+                for p in derive.problems(recipe):
+                    result.fail("C2", f"{where} {r['name']}: recipe: {p}")
+                for n in derive.inputs(recipe):
+                    if n not in names:
+                        result.fail("C2", f"{where} {r['name']}: recipe reads {n}, which isn't in this release")
+                if suffix and not r["name"].endswith(suffix):
+                    result.fail("C2", f"{where} {r['name']}: a derived variable's name must end with {suffix}")
+            try:
+                derive.order(derived)
+            except derive.RecipeError as e:
+                result.fail("C2", f"{where}: {e}")
+
+
+def check_derived_data(name, frame, records, result):
+    """C3: each derived column equals its recipe recomputed from the stored inputs."""
+    from . import data, derive
+    by_name = {r["name"]: r for r in records}
+    for r in [r for r in records if r.get("derived")]:
+        cols = [r["name"]] + [n for n in derive.inputs(r["derived"]["recipe"]) if n in frame]
+        parts = [c for n in cols for c in (n, n + data.CODE_SUFFIX) if c in frame]
+        tokens = data.identity_of(frame.path).get("tokens", {}) if hasattr(frame, "path") \
+            else getattr(frame, "attrs", {}).get("pdt_tokens", {})
+        raw = data.rebuild(frame[parts], {n: by_name[n] for n in cols if n in by_name}, tokens)
+        try:
+            again = derive.compute(r["derived"]["recipe"], {n: raw[n].tolist() for n in cols[1:]}, by_name)
+        except (derive.RecipeError, KeyError) as e:
+            result.fail("C3", f"{name} {r['name']}: can't recompute: {e}")
+            continue
+        import pandas as pd
+        stored = raw[[r["name"]]]
+        if not data.same_cells(stored.reset_index(drop=True),
+                               pd.DataFrame({r["name"]: pd.Series(again, dtype=object)})):
+            result.fail("C3", f"{name} {r['name']}: the stored values differ from the recipe recomputed "
+                              "from the stored inputs; rebuild the data (make data)")
+
+
 def check_concepts(repo, result):
     """C2: each declared concept's members are records, one per release, and its id names no variable
     in its table (STANDARD.md §5.6)."""
@@ -405,6 +458,7 @@ def check_references(repo, result):
     check_name_reuse(repo, result)
     check_lineages(repo, result)
     check_concepts(repo, result)
+    check_derived(repo, result)
     used = {d["source"] for d in walk([repo.records, repo.groups, repo.links, repo.annotations])
             if isinstance(d.get("source"), str)}
     for s in sorted(used - source_ids):
@@ -859,9 +913,9 @@ def load_data(repo, result):
             if not path.exists():
                 missing.append((release, table, name))
                 continue
-            variables = repo.root / "metadata" / "releases" / release / (table or "") / "variables.jsonl"
+            from .release import records_sha256
             ident = data.identity_of(path)
-            if ident.get("metadata_sha256") != data.metadata_sha256(variables) or \
+            if ident.get("metadata_sha256") != records_sha256(repo.root, release, table) or \
                     ("corrections_sha256" in ident and ident["corrections_sha256"] != corrections_sha) or \
                     ("code_lists_sha256" in ident and ident["code_lists_sha256"] != lists_sha):
                 result.report("C3-C5, C12", f"skipped {name}: built from other records, corrections or code lists; "
@@ -1231,6 +1285,7 @@ def check_data(repo, result):
         check_coverage(name, frame, records, result,
                        replicate_names(repo, release, table, value_columns(frame)))
         check_codes(name, frame, records, result)
+        check_derived_data(name, frame, records, result)
         rows = data_rows(repo, release, table)
         if rows:
             check_rows(name, frame, rows, result)

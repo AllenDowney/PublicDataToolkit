@@ -183,6 +183,11 @@
             "mixed"
           ]
         },
+        "derived_suffix": {
+          "description": "The suffix that ends every derived variable's name (STANDARD.md \u00a75.7), so it can't be mistaken for the publisher's: _H.",
+          "type": "string",
+          "pattern": "^_[A-Za-z0-9]+$"
+        },
         "standard_case": {
           "description": "One spelling for every name (STANDARD.md \u00a73, rule 2): records write name in this case and keep the publisher's spelling, where it differs, in published_name.",
           "enum": [
