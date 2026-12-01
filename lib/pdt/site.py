@@ -1066,7 +1066,8 @@ have a new name; the <a id="home" href="/">home page</a> has a search.</p>
             "nothing. It isn’t a measure of how much the meaning changed.</li></ul>")
 
     def search_index(self):
-        """One row per variable page: its latest name, label, releases and question text."""
+        """One row per variable page: its latest name, label, releases and question text; and one per
+        declared concept, linked to the home page's list, searchable by its variables' names."""
         from .chains import names_text
         rows = []
         for lineage in self.lineages:
@@ -1078,6 +1079,11 @@ have a new name; the <a id="home" href="/">home page</a> has a search.</p>
                      if len(self.order) > 1 else rel)
             rows.append([name, rec.get("label") or "", (f"{tab}: " if tab else "") + names,
                          href(self.var_path(rel, tab, name)), " ".join(q.split())[:400]])
+        for c in self.concepts():      # a concept has no page of its own; it's listed on the home page
+            rels = [m["release"] for m in c["members"]]
+            span = rels[0] + (f"–{rels[-1]}" if len(rels) > 1 else "")
+            rows.append([c["id"], c["label"], "concept, " + (f"{c['table']}: " if c["table"] else "") + span,
+                         "index.html#concepts", ", ".join(m["name"] for m in c["members"])])
         self.write("search-index.js", "window.PDT_INDEX = " + json.dumps(rows, ensure_ascii=False) + ";\n")
 
 

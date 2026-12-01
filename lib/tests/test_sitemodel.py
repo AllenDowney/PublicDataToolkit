@@ -178,3 +178,14 @@ def test_old_paths(model):
     assert old["variables/female/agebaby1"] == "variables/female/AGEBABY1.html"
     ces = model("pdt-ces").old_paths()["variables/common/caseid"]
     assert ces["2022"] == "variables/common/caseid@2022.html" and ces["2024"] == "variables/common/caseid.html"
+
+
+def test_concepts(model):
+    """The NSFG's declared concepts, each member with its variable's page, in release order; other
+    fixture sites declare none."""
+    cs = {c["id"]: c for c in model("pdt-nsfg").concepts()}
+    assert set(cs) == {"interview_date", "birth_date", "first_marriage_date", "age_at_interview"}
+    m = cs["interview_date"]["members"]
+    assert m[0]["release"] == "1982" and m[0]["name"] == "R7_CM_H" and m[0]["path"] == "variables/female/R7_CM_H.html"
+    assert all(x["path"] for c in cs.values() for x in c["members"])
+    assert model("pdt-gss").concepts() == []

@@ -140,6 +140,21 @@ class SiteModel:
             out[k] = next(iter(pages)) if len(pages) == 1 else {r: p for r, p in by_rel.items() if r}
         return out
 
+    def concepts(self):
+        """The concepts the repository declares (`concepts` in dataset.yaml, STANDARD §5.6): one thing
+        in every release under a different variable in each (the NSFG's interview date). Each member
+        has the page of its variable, in release order."""
+        pos = {r: i for i, r in enumerate(self.order)}
+        out = []
+        for c in self.ds.get("concepts") or []:
+            tab = c.get("table")
+            members = [{"release": m["release"], "name": m["name"], "note": m.get("note"),
+                        "path": self.page_of.get((m["release"], tab, m["name"]))}
+                       for m in sorted(c["members"], key=lambda m: pos.get(m["release"], len(pos)))]
+            out.append({"id": c["id"], "label": c.get("label") or "", "unit": c.get("unit") or "", "table": tab,
+                        "note": " ".join((c.get("note") or "").split()) or None, "members": members})
+        return out
+
     def var_path(self, release, table, name):
         """The page of a variable's record: its chain's page (one per variable across releases)."""
         return self.page_of[(release, table, name)]
