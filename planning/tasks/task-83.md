@@ -14,6 +14,17 @@ Releases of a dataset differ in ways from trivial (the NSFG's `CASEID` and `Case
 
 - 2026-12-01: tier 3 designed: [`../derived_variables.md`](../derived_variables.md). Derived variables have a recipe from a small vocabulary, are computed at `make data`, are stored in the common-format files and checked by recomputation, and can be concepts' members. The first set for pdt-nsfg is decoded month-unknown dates, 1988's first-marriage date, `EVRMARRY_PDT` and `MAREND01_PDT`. Allen's decisions (2026-12-01): the suffix `_H`; computed at `make data`; 1982's +9000 dates decoded as a hand judgment.
 
+- 2026-12-01: tier 3, phase 1 done in toolkit 0.2.19 (local, not tagged):
+  - **The vocabulary:** `pdt.derive` has five operations: copy, subtract_above, compare, recode and coalesce. The design's `flag` is a `compare`.
+  - **Records:** in `derived_variables.jsonl`, read by `Repo.load` beside the source records. A file's identity hashes both files, unchanged where there are none.
+  - **Values:** `make data` computes derived columns from the publisher's values; the reader is asked only for the inputs.
+  - **Checks:** C2 (recipe shape, inputs in the release, no cycles, the suffix) and C3 (each stored column equals its recipe recomputed).
+  - **Labels:** `load` reports each derived column as `derived`, with the recipe in words. The site's page opens with "Derived by …, not NCHS's variable", the recipe and links to its inputs.
+  - **Lineages:** one derived name in a table is one variable across releases.
+  - **STANDARD:** §5.7.
+
+  Five sites regenerated with it give unchanged pages and agent files, apart from version stamps and remote-dependent lines. Tests: 427.
+
 ## Decisions
 
 - 2026-11-30 (Allen): the NSFG's names now, as v0.2.10; the extract writes standard names by default; derived variables take a per-dataset suffix.

@@ -84,7 +84,7 @@ MarriageNSFG wants two male variables (TIMESMAR, EVRCHILN) both plain and with i
 
 ## Phases
 
-1. **Library:** the schema, `pdt.derive`, `make data` computing derived columns, the checks, and `load`'s and the site's labels. Tests on fixtures. A minor version.
+1. **Library** (done 2026-12-01, toolkit 0.2.19, local): the schema, `pdt.derive`, `make data` computing derived columns, the checks, and `load`'s and the site's labels. Tests on fixtures. A minor version.
 2. **pdt-nsfg:** the first set above; concepts updated; a new data release; issues #4 (derived half) and #6 closed.
 3. **MarriageNSFG:** its refactor can drop `_decode_month_unknown`, the 1988 coalesce and the per-release ever-married and marriage-end code. The expected result is no change in its cohort tables. That's the test.
 
