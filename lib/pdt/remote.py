@@ -41,14 +41,28 @@ def parse_spec(spec):
 
 
 def cache_root():
-    return Path(os.environ.get("PDT_CACHE") or Path.home() / ".cache" / "pdt")
+    """$PDT_CACHE, else $XDG_CACHE_HOME/pdt, else ~/.cache/pdt."""
+    if os.environ.get("PDT_CACHE"):
+        return Path(os.environ["PDT_CACHE"])
+    if os.environ.get("XDG_CACHE_HOME"):
+        return Path(os.environ["XDG_CACHE_HOME"]) / "pdt"
+    return Path.home() / ".cache" / "pdt"
 
 
-def _get(url):
-    """The bytes at a URL. Tests replace this."""
-    req = urllib.request.Request(url, headers={"User-Agent": "publicdatatoolkit"})
-    with urllib.request.urlopen(req, timeout=120) as resp:
-        return resp.read()
+def _get(url, tries=3):
+    """The bytes at a URL, retried: GitHub's asset URLs redirect to signed URLs that can expire
+    between the redirect and the download (HTTP 618, "jwt:expired"), and a new request gets a new
+    one. Tests replace this."""
+    import time
+    for attempt in range(tries):
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": "publicdatatoolkit"})
+            with urllib.request.urlopen(req, timeout=120) as resp:
+                return resp.read()
+        except Exception:
+            if attempt == tries - 1:
+                raise
+            time.sleep(2 * (attempt + 1))
 
 
 def latest_tag(owner, repo):

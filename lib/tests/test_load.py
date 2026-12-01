@@ -296,3 +296,38 @@ def test_waves_forms_and_null_weights(tmp_path):
     assert res.report.availability_by_wave["X"] == {"2020": {"forms": ["A"]}, "2022": {"forms": ["A", "B"]}}
     assert any("design_weight is null in 2 rows (2022: 2)" in w for w in res.report.warnings)
     assert res.report.key["columns"] == ["YEAR", "ID"]
+
+
+def test_a_concept_and_its_variable_together(nsfg_like):
+    """pdt-nsfg #2: asking for a variable and a concept that resolves to it fills both columns."""
+    ds = yaml.safe_load((nsfg_like / "dataset.yaml").read_text())
+    ds["concepts"] = [{"id": "age_years", "table": "f", "label": "Age", "unit": "years",
+                       "members": [{"release": "r1", "name": "AGE"}],
+                       "origin": {"origin": "hand", "author": "t", "date": "2026-11-30"}}]
+    (nsfg_like / "dataset.yaml").write_text(yaml.safe_dump(ds))
+    d = load(nsfg_like, ["AGE", "age_years"], table="f", releases=["r1"]).data
+    assert d["AGE"].tolist() == [20, 30] and d["age_years"].tolist() == [20, 30]
+
+
+def test_cache_location_and_retry(monkeypatch, tmp_path):
+    from pdt import remote
+    monkeypatch.delenv("PDT_CACHE", raising=False)
+    monkeypatch.setenv("XDG_CACHE_HOME", str(tmp_path / "xdg"))
+    assert remote.cache_root() == tmp_path / "xdg" / "pdt"
+    monkeypatch.setenv("PDT_CACHE", str(tmp_path / "mine"))
+    assert remote.cache_root() == tmp_path / "mine"
+    calls = []
+
+    class Resp:
+        def __enter__(self): return self
+        def __exit__(self, *a): return False
+        def read(self): return b"ok"
+
+    def urlopen(req, timeout):
+        calls.append(1)
+        if len(calls) == 1:
+            raise OSError("HTTP Error 618: jwt:expired")
+        return Resp()
+    monkeypatch.setattr(remote.urllib.request, "urlopen", urlopen)
+    monkeypatch.setattr("time.sleep", lambda s: None)
+    assert remote._get("https://example.org/x") == b"ok" and len(calls) == 2

@@ -167,6 +167,17 @@ def render_using(repo, header):
                "cautions to read before combining releases. A null in the data is a missing answer only "
                "where `availability` says `present`.\n")
 
+    out.append("**Details** (also in `help(load)`):\n")
+    out.append("- The frame's columns: `release`, " + (f"`{ex['wave_col']}`, " if ex["wave_col"] else "")
+               + "the table's key, then the variables in the order you asked, under their names across releases, "
+               "then the design columns if you asked for them.")
+    out.append("- `missing=` replaces missing types with values, e.g. `missing={\"inap\": 0}` or "
+               "`{\"dk\": \"DK\", \"refused\": \"DK\"}`; every other missing value is null. The types are those in "
+               "each record's `missing_types` (refused, dk, inap, no_answer, not_asked, unspecified, ...). One call "
+               "applies to every variable it loads; for a value only one variable needs, load that variable in a "
+               "second call.")
+    out.append("- Downloads are cached under `$PDT_CACHE`, else `$XDG_CACHE_HOME/pdt`, else `~/.cache/pdt`, as "
+               "`<owner>/<repo>/<version>/`, and checked against the release's `manifest.json` on every load.\n")
     out.append("## Which tool\n")
     out.append("| You want to | Use |\n|---|---|")
     out.append("| Get data for variables you know, across releases | `load` (above) |")
