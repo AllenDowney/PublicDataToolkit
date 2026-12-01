@@ -258,6 +258,34 @@ def check_standard_names(repo, result, where, recs):
                               f"name: {clash}")
 
 
+def check_concepts(repo, result):
+    """C2: each declared concept's members are records, one per release, and its id names no variable
+    in its table (STANDARD.md §5.6)."""
+    from . import lineages
+    if not repo.dataset.get("concepts"):
+        return
+    entries = lineages.read(repo.root) or lineages.update(repo)[0]
+    seen = set()
+    for c in repo.dataset.get("concepts") or []:
+        tab = c.get("table")
+        key = (tab, c["id"])
+        if key in seen:
+            result.fail("C2", f"concept {c['id']}: declared twice" + (f" in table {tab}" if tab else ""))
+        seen.add(key)
+        names = {e["name"].lower() for e in entries if e.get("table") == tab}
+        names |= {a.lower() for e in entries if e.get("table") == tab for a in e.get("aliases", [])}
+        if c["id"].lower() in names:
+            result.fail("C2", f"concept {c['id']}: a variable in table {tab} has that name")
+        releases = [m["release"] for m in c["members"]]
+        for rel in sorted({r for r in releases if releases.count(r) > 1}):
+            result.fail("C2", f"concept {c['id']}: more than one variable in release {rel}")
+        for m in c["members"]:
+            recs = repo.tables.get(m["release"], {}).get(tab, [])
+            if not any(r["name"] == m["name"] for r in recs):
+                result.fail("C2", f"concept {c['id']}: no variable {m['name']} in release {m['release']}"
+                                  + (f", table {tab}" if tab else ""))
+
+
 def check_lineages(repo, result):
     """C2: metadata/lineages.jsonl, where it exists, matches the lineages the records and links give
     (STANDARD.md §5.5); `pdt views` or `pdt lineages` brings it up to date."""
@@ -376,6 +404,7 @@ def check_references(repo, result):
                                           f"in table {ref['table']}")
     check_name_reuse(repo, result)
     check_lineages(repo, result)
+    check_concepts(repo, result)
     used = {d["source"] for d in walk([repo.records, repo.groups, repo.links, repo.annotations])
             if isinstance(d.get("source"), str)}
     for s in sorted(used - source_ids):

@@ -928,6 +928,18 @@ def render_lineage_overview(repo, limit=300):
            "`USING.md`, at the repository's root, says how: `from pdt import load`, then `load(...)` with the "
            "names below gives every release stacked, one column per variable, with a report.\n",
            "## Variables across releases\n"]
+    concepts = repo.dataset.get("concepts") or []
+    if concepts:
+        block = ["## Concepts\n",
+                 "Things a client needs from every release whose variable has a different name in each, declared by "
+                 "this repository from the publisher's labels (`concepts` in `dataset.yaml`). `load` takes the "
+                 "concept's name and gives each release's variable in one column; its report names each one.\n",
+                 "| Concept | Table | Unit | Each release's variable | Left out |", "|---|---|---|---|---|"]
+        for c in concepts:
+            members = ", ".join(f"{m['release']} {m['name']}" for m in c["members"])
+            block.append(f"| `{c['id']}` | {c.get('table') or '-'} | {c['unit']} | {members} | "
+                         f"{' '.join((c.get('note') or '-').split())} |")
+        out = out[:2] + block + [""] + out[2:]
     if len(active) > limit:
         out.append(f"{len(active):,} variables; one line each in `variables.txt` (below), and each one's members "
                    "in `metadata/lineages.jsonl`.\n")

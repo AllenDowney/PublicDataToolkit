@@ -253,3 +253,29 @@ def test_load_from_a_data_release(nsfg_like, tmp_path, monkeypatch):
         load("someone/pdt-toy", ["MARITAL"], table="f", version=tag)
     with pytest.raises(LoadError, match="owner/name"):
         load(nsfg_like, ["MARITAL"], table="f", version=tag)
+
+
+def test_a_declared_concept(nsfg_like):
+    """A concept (STANDARD §5.6): each release's own variable, in one column, labeled as a judgment."""
+    from pdt.check import Repo, Result, check_concepts
+    ds = yaml.safe_load((nsfg_like / "dataset.yaml").read_text())
+    ds["concepts"] = [{"id": "first_number", "table": "f", "label": "A number", "unit": "years",
+                       "members": [{"release": "r1", "name": "AGE"}, {"release": "r3", "name": "KID", "note": "a count"}],
+                       "note": "r2 is left out.", "origin": {"origin": "hand", "author": "t", "date": "2026-11-30"}}]
+    (nsfg_like / "dataset.yaml").write_text(yaml.safe_dump(ds))
+    res = load(nsfg_like, ["first_number"], table="f")
+    assert res.data["first_number"].tolist()[:2] == [20, 30] and res.data["first_number"].tolist()[5:] == [0, 2]
+    assert res.data["first_number"][2:5].isna().all()
+    assert res.report.availability["first_number"] == {"r1": "present", "r2": "not_declared", "r3": "present"}
+    caution = next(c["text"] for c in res.report.cautions if c["kind"] == "concept")
+    assert "not one variable" in caution and "r3 KID" in caution and "r2 is left out." in caution
+    result = Result()
+    check_concepts(Repo.load(nsfg_like), result)
+    assert not result.failures
+    ds["concepts"][0]["members"].append({"release": "r2", "name": "NOPE"})
+    ds["concepts"].append({**ds["concepts"][0], "id": "marital"})          # names a variable
+    (nsfg_like / "dataset.yaml").write_text(yaml.safe_dump(ds))
+    result = Result()
+    check_concepts(Repo.load(nsfg_like), result)
+    text = " | ".join(result.failures)
+    assert "no variable NOPE in release r2" in text and "a variable in table f has that name" in text

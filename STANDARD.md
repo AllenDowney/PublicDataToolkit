@@ -369,6 +369,12 @@ A variable's records across releases, joined by links (§5.2), form its lineage:
 
 `pdt check` fails (C2) when the file doesn't match the records and links. A repo without the file still builds, with the same names, until `pdt views` creates it.
 
+### 5.6 Concepts
+
+Some things a client needs from every release have a different variable in each: the NSFG's interview date is R7_CM in 1982, QDICMO in 1988, A_DOI in 1995 and CMINTVW from 2002. The publisher's labels say what each is, but the publisher doesn't say they're one variable, so a link would claim more than it says (rule 2). `concepts` in `dataset.yaml` declares them instead: an `id` (lowercase, so it can't be mistaken for a publisher's name), its `table`, a `label`, the `unit` every member's valid values share, each release's variable (`members`, one per release), a `note` on what's left out and why, and an `origin` (by hand, with author and date).
+
+A concept is the repository's judgment from the labels, and is labeled as one: `load` takes its id and gives each release's variable in one column, and its report quotes each variable's label. A release without a member is `not_declared` in the report's availability. Only variables in the same unit go in one concept: a release whose variable is coded differently (a year where the others give a century month) is left out and named in the note, for a derived variable to fill later. `pdt check` fails (C2) when a member isn't a record, a release has two, or an id names a variable in its table.
+
 ## 6. Derived properties and annotations
 
 These support search. They differ in what they let an agent claim. A publisher's own subject lists aren't annotations: they're groups of kind `subject` (§5.1).
