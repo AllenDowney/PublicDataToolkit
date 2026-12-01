@@ -34,7 +34,30 @@ def test_examples_with_mixed_waves(tmp_path):
     from test_load import make, rec
     avail = [{"wave": 2019}, {"wave": 2021}, {"wave": "XRND"}]
     root = make(tmp_path / "mix", [("v", "current", None, {None: ["ID"]}, {})],
-                {("v", None): [rec("v", None, "ID", availability=avail), rec("v", None, "X", availability=avail)]},
-                {("v", None): pd.DataFrame({"ID": [1], "X": [2]}, dtype=object)},
+                {("v", None): [rec("v", None, "ID", availability=avail), rec("v", None, "X", availability=avail),
+                               rec("v", None, "ROUND")]},
+                {("v", None): pd.DataFrame({"ID": [1], "X": [2], "ROUND": [2019]}, dtype=object)},
                 dims={"wave": {"label": "round", "column": "ROUND"}})
     assert examples(Repo.load(root))["waves"] == [2019, 2021]
+
+
+def test_examples_take_the_table_with_the_wave_column(tmp_path):
+    """NLSY97: the person file has more variables, but only person_year has the wave column, so the
+    example loads person_year (waves= on the person file would fail). Without a wave column in the
+    chosen table, the example passes no waves."""
+    import pandas as pd
+    from pdt.using import examples
+    from pdt.check import Repo
+    from test_load import make, rec
+    avail = [{"wave": 2021}, {"wave": 2023}]
+    person = [rec("v", "person", n) for n in ("ID", "A", "B", "C", "D")]
+    person_year = [rec("v", "person_year", "ID"), rec("v", "person_year", "ROUND"),
+                   rec("v", "person_year", "X", availability=avail)]
+    root = make(tmp_path / "panel", [("v", "current", ["person", "person_year"],
+                                      {"person": ["ID"], "person_year": ["ID", "ROUND"]}, {})],
+                {("v", "person"): person, ("v", "person_year"): person_year},
+                {("v", "person"): pd.DataFrame({n: [1] for n in ("ID", "A", "B", "C", "D")}, dtype=object),
+                 ("v", "person_year"): pd.DataFrame({"ID": [1], "ROUND": [2021], "X": [2]}, dtype=object)},
+                dims={"wave": {"label": "round", "column": "ROUND"}})
+    ex = examples(Repo.load(root))
+    assert ex["table"] == "person_year" and ex["wave_col"] == "ROUND" and ex["waves"] == [2021, 2023]

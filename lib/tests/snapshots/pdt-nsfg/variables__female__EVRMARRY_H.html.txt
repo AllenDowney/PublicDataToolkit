@@ -20,18 +20,18 @@ ex = extract(".", "2024-2025", ['CASEID', 'EVRMARRY_H', 'WGT2024_2025', 'VEST', 
 ex.frame
 WGT2024_2025 is the file’s weight, and VEST and VECL are its variance strata and clusters. See Using pdt-nsfg to set up, get the data, and load it from Python.
 Across releases
-EVRMARRY_H is in 11 releases, from 1982 to 2024-2025, always under this name. pdt-nsfg connects each release to the next release that has it and lists what changed in NCHS’s documentation. These connections document continuity and changes across releases; they don’t establish that the variables are comparable, or decide how you should combine the data (see Combine releases ).
+EVRMARRY_H is in 11 releases, from 1982 to 2024-2025, always under this name. pdt-nsfg defines it in each release (see “Derived by” above), and lists what changed in its label and codes from one release to the next. These are pdt-nsfg’s records, not NCHS’s documentation; they don’t establish that the releases are comparable, or decide how you should combine the data (see Combine releases ).
 Check before combining:
-Changes in NCHS’s documentation:
+Changes in its label and codes:
 Codes added in 2006-2010.
 Codes dropped in 2011-2013.
 Release Name Nonmissing values What changed from the release before How the connection was made
 1982 EVRMARRY_H - (first release)
-1988 – 2002 EVRMARRY_H nothing in the documentation not connected directly
-2006-2010 EVRMARRY_H - codes added (8, 9) not connected directly
-2011-2013 EVRMARRY_H - codes dropped (8, 9) not connected directly
-2013-2015 – 2024-2025 EVRMARRY_H nothing in the documentation not connected directly
-“Nothing in the documentation” means the labels, codes, and (where given) who is included and the question are the same apart from case, spacing and markers like item numbers; it doesn’t mean the two releases measure the same thing.
+1988 – 2002 EVRMARRY_H nothing in its label or codes the same name, defined by pdt-nsfg
+2006-2010 EVRMARRY_H - codes added (8, 9) the same name, defined by pdt-nsfg
+2011-2013 EVRMARRY_H - codes dropped (8, 9) the same name, defined by pdt-nsfg
+2013-2015 – 2024-2025 EVRMARRY_H nothing in its label or codes the same name, defined by pdt-nsfg
+“Nothing in its label or codes” means they are the same apart from case and spacing. Its recipe, which can differ between releases because their inputs differ, isn’t compared here. It doesn’t mean the two releases measure the same thing.
 The changes, release by release
 2002 → 2006-2010: codes added (8, 9)
 Code 2002 2006-2010

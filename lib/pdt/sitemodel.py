@@ -104,6 +104,27 @@ class SiteModel:
                         and t.get("table") in (None, tab)):
                     self.signature.setdefault((rel, tab, rec["name"]), {})[d["property"]] = d
 
+    def is_derived(self, lineage):
+        """True when every record of the lineage is a variable the repository derives (`derived` in the
+        record, STANDARD §5.7: the NSFG's EVRMARRY_H), so its records are the repository's, not the
+        publisher's documentation, and one derived name in a table is one variable across releases."""
+        return all(self.records[m].get("derived") for m in lineage.members)
+
+    def concepts(self):
+        """The concepts the repository declares (`concepts` in dataset.yaml, STANDARD §5.6): one thing
+        in every release under a different variable in each (the NSFG's interview date). Each member
+        has the page of its variable, in release order."""
+        pos = {r: i for i, r in enumerate(self.order)}
+        out = []
+        for c in self.ds.get("concepts") or []:
+            tab = c.get("table")
+            members = [{"release": m["release"], "name": m["name"], "note": m.get("note"),
+                        "path": self.page_of.get((m["release"], tab, m["name"]))}
+                       for m in sorted(c["members"], key=lambda m: pos.get(m["release"], len(pos)))]
+            out.append({"id": c["id"], "label": c.get("label") or "", "unit": c.get("unit") or "", "table": tab,
+                        "note": " ".join((c.get("note") or "").split()) or None, "members": members})
+        return out
+
     def var_path(self, release, table, name):
         """The page of a variable's record: its chain's page (one per variable across releases)."""
         return self.page_of[(release, table, name)]
@@ -123,6 +144,16 @@ class SiteModel:
         (the NSFG's cycles, a FARS data year)."""
         return bool((self.dims.get("wave") or {}).get("column")) and any(
             len([w for w in ws if w is not None]) > 1 for ws in self.waves.values())
+
+    @property
+    def releases_caution(self):
+        """The wave dimension's `caution`, as one line, when each release is one wave (CPS ASEC: consecutive
+        years share half their households), so it applies to combining releases. Where the waves are a
+        column in each release (Chicago), the caution goes beside the Years table instead (`years_caution`)."""
+        caution = (self.dims.get("wave") or {}).get("caution")
+        if caution and not self.waves_in_file and len(self.ds.get("releases") or []) > 1:
+            return " ".join(caution.split())
+        return None
 
     @property
     def whole_files(self):
@@ -788,7 +819,8 @@ class SiteModel:
     def examples(self):
         """Names for the Using page's examples, taken from the records so every example can be run: the
         latest release and its first table, the ID and weight variables, two variables with missing codes
-        (the longest history first, categorical before numeric), and two missing types (dk and refused
+        (the publisher's before the repository's derived ones, then the longest history first, categorical
+        before numeric), and two missing types (dk and refused
         when the dataset has them, otherwise the most used)."""
         from collections import Counter
         rels = release_order(self.ds)
@@ -809,7 +841,8 @@ class SiteModel:
         order = {id(x): i for i, x in enumerate(recs)}
         chosen = sorted((x for x in recs if x.get("variable_type", "response") in ("response", "recode")
                          and any(v.get("kind") == "missing" for v in x.get("values") or [])),
-                        key=lambda x: (-history[x["name"].upper()], not categorical(x), order[id(x)]))
+                        key=lambda x: (bool(x.get("derived")), -history[x["name"].upper()], not categorical(x),
+                                       order[id(x)]))
         ids, weights, sp, _ = self.file_examples(rel, tab) if rels else ([], [], [], {})
         skip = {*ids, *weights, *sp}
         chosen = [x for x in chosen if x["name"] not in skip]

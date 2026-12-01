@@ -112,3 +112,22 @@ def test_page(site, page, built, request):
         diff = "".join(difflib.unified_diff(want.splitlines(True), got.splitlines(True),
                                             f"snapshot {site}/{page}", "now", n=1))
         pytest.fail(f"{site}/{page} differs from its snapshot (accept with --update-snapshots):\n{diff[:6000]}")
+
+
+@pytest.mark.parametrize("site", list(PAGES))
+def test_using_md(site, tmp_path, request):
+    """USING.md, the client's contract (pdt.using), which the site's pages don't show. The fixtures
+    have no git remote or data tag, so it uses the placeholder repository and a local build."""
+    from pdt.check import Repo
+    from pdt.using import render_using
+    shutil.copytree(FIXTURES / site, tmp_path / site)
+    got = render_using(Repo.load(tmp_path / site), {"pdt_version": "0.0.0", "inputs_sha256": "0" * 64})
+    snap = SNAPSHOTS / site / "USING.md.txt"
+    if request.config.getoption("--update-snapshots") or not snap.exists():
+        snap.parent.mkdir(parents=True, exist_ok=True)
+        snap.write_text(got)
+        return
+    if got != snap.read_text():
+        diff = "".join(difflib.unified_diff(snap.read_text().splitlines(True), got.splitlines(True),
+                                            f"snapshot {site}/USING.md", "now", n=1))
+        pytest.fail(f"{site}/USING.md differs from its snapshot (accept with --update-snapshots):\n{diff[:6000]}")

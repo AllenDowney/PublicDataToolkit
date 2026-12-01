@@ -54,9 +54,12 @@ def examples(repo):
     current = [r for r in order if status.get(r) == "current"] or order          # oldest first
     latest = current[-1] if current else None
     tables = [t for t in repo.tables.get(latest, {})] if latest else []
-    # the table in the most current releases (NSFG: female), else the first
-    # ties go to the table with the most variables (CPS ASEC: person, not household)
-    table = max(tables, key=lambda t: (sum(t in repo.tables.get(r, {}) for r in current),
+    wave = (ds.get("dimensions") or {}).get("wave") or {}
+    has_wave = {t: any(rec["name"] == wave.get("column") for rec in repo.tables[latest][t]) for t in tables}
+    # a table with the wave column, when the dataset has one (NLSY97: person_year, not person, whose
+    # waves= would fail); then the table in the most current releases (NSFG: female); ties go to the
+    # table with the most variables (CPS ASEC: person, not household)
+    table = max(tables, key=lambda t: (has_wave[t], sum(t in repo.tables.get(r, {}) for r in current),
                                        len(repo.tables[latest][t]))) if tables else None
     entries = lineages.read(repo.root) or lineages.update(repo)[0]
     rel_def = next((r for r in ds.get("releases", []) if r["id"] == latest), {})
@@ -67,7 +70,7 @@ def examples(repo):
     skip = set(key) | set(weights) | {design.get("strata"), design.get("psu")}
     records = {(r, t, rec["name"]): rec for r, ts in repo.tables.items() for t, recs in ts.items() for rec in recs}
 
-    def score(e):
+    def score(e):           # the publisher's variables before the repository's derived ones
         members = [m for m in e["members"] if m["release"] in current]
         last = records.get((e["members"][-1]["release"], e["members"][-1].get("table"), e["members"][-1]["name"]), {})
         missing = any(v.get("kind") == "missing" for v in last.get("values") or [])
@@ -76,14 +79,13 @@ def examples(repo):
         # in a cumulative file every variable is in the one release; count its waves instead (GSS: age in 78
         # years, not dk, "Don't know response to pay items", in 3)
         waves = len({a.get("wave") for a in last.get("availability") or []})
-        return (len(members), waves, asked, missing, 0 < labeled <= 12, -len(e["name"]))
+        return (not last.get("derived"), len(members), waves, asked, missing, 0 < labeled <= 12, -len(e["name"]))
     mine = [e for e in entries if e.get("status", "active") == "active" and e.get("table") == table
             and e["name"] not in skip and "@" not in e["name"]
             and any(m["release"] == latest for m in e["members"])]
     mine.sort(key=score, reverse=True)
     variables = [e["name"] for e in mine[:2]]
-    wave = (ds.get("dimensions") or {}).get("wave") or {}
-    wave_col = wave.get("column")
+    wave_col = wave.get("column") if has_wave.get(table) else None
     waves = []
     if wave_col and latest:
         seen = {a.get("wave") for rec in repo.tables[latest].get(table, []) for a in rec.get("availability") or []}

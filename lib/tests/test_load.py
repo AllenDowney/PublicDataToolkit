@@ -353,3 +353,46 @@ def test_a_spec_is_local_only_when_it_holds_a_repo(tmp_path, monkeypatch):
     assert remote.parse_spec("someone/pdt-toy") == ("someone", "pdt-toy")
     (tmp_path / "someone" / "pdt-toy" / "dataset.yaml").write_text("id: toy\n")
     assert remote.parse_spec("someone/pdt-toy") is None
+
+
+def test_table_description_relayed(nsfg_like):
+    """What a row is, from the table's declared description (CPS ASEC's household file includes
+    noninterviewed households with weight 0): one caution when the releases agree, each release's text
+    named when they don't."""
+    path = nsfg_like / "dataset.yaml"
+    ds = yaml.safe_load(path.read_text())
+    for r in ds["releases"]:
+        for t in r.get("tables") or []:
+            if t["id"] == "m":
+                t["description"] = "One row per sample household,\n  interviewed or not."
+            elif r["id"] == "r3":
+                t["description"] = "One row per respondent."
+    path.write_text(yaml.safe_dump(ds))
+    rows = [c for c in load(nsfg_like, ["CASEID"], table="m").report.cautions if c["kind"] == "rows"]
+    assert rows == [{"column": "rows", "kind": "rows", "text": "One row per sample household, interviewed or not."}]
+    rows = [c["text"] for c in load(nsfg_like, ["CASEID"], table="f").report.cautions if c["kind"] == "rows"]
+    assert rows == ["r3: One row per respondent."]
+
+
+def test_design_in_another_table(tmp_path):
+    """NLSY97: person_year's weight is its own, and its strata and PSU are in the person table, as its
+    design declares (table and key); load joins them on the key. Without a table to join, it refuses."""
+    design = {"weights": ["W"], "strata": "ST", "psu": "PSU", "table": "p", "key": ["ID"]}
+    root = make(tmp_path / "panel", [("v", "current", ["p", "py"], {"p": ["ID"], "py": ["ID", "ROUND"]},
+                                      {"py": design})],
+                {("v", "p"): [rec("v", "p", "ID"), rec("v", "p", "ST"), rec("v", "p", "PSU")],
+                 ("v", "py"): [rec("v", "py", "ID"), rec("v", "py", "ROUND"), rec("v", "py", "X"),
+                               rec("v", "py", "W")]},
+                {("v", "p"): pd.DataFrame({"ID": [2, 1], "ST": [20, 10], "PSU": [2, 1]}, dtype=object),
+                 ("v", "py"): pd.DataFrame({"ID": [1, 1, 2], "ROUND": [1, 2, 1], "X": [5, 6, 7],
+                                            "W": [100, 0, 300]}, dtype=object)})
+    res = load(root, ["X"], table="py", design=True)
+    assert res.data["ID"].tolist() == [1, 1, 2] and res.data["X"].tolist() == [5, 6, 7]
+    assert res.data["design_weight"].tolist() == [100, 0, 300]
+    assert res.data["design_strata"].tolist() == [10, 10, 20] and res.data["design_psu"].tolist() == [1, 1, 2]
+    assert any(t["kind"] == "design_join" for t in res.report.transforms)
+    ds = yaml.safe_load((root / "dataset.yaml").read_text())
+    del ds["releases"][0]["tables"][1]["design"]["table"]
+    (root / "dataset.yaml").write_text(yaml.safe_dump(ds))
+    with pytest.raises(LoadError, match="design.table"):
+        load(root, ["X"], table="py", design=True)

@@ -77,7 +77,7 @@ A dataclass, `LoadReport`, with `to_dict()` (JSON-ready) and `__str__` (for peop
 | `availability` | per column, per release: `present`, `not_in_repo` (no record here; the publisher's file may have it), `absent_from_release` (the repo holds the whole file, and it isn't there), or `not_connected` (a record of that name exists, not linked to this lineage). For a dataset with a wave column, also per wave: the count, or `not_asked` from the record's availability, and the forms it was asked on |
 | `transforms` | per column and release: implied decimals, text stripped, missing types replaced, with counts |
 | `corrections` | each correction used: id, column, release, field, confidence |
-| `cautions` | the "check before combining" items for each lineage (the links' relations and notes), the dataset's wave caution, and each release's design note |
+| `cautions` | the "check before combining" items for each lineage (the links' relations and notes), the dataset's wave caution, each release's design note, and what a row is (the table's `description`; v0.3.1) |
 | `design` | per release: the weight, strata and PSU used, and the publisher's columns |
 | `availability_by_wave` | for a dataset with a wave column: per column, per wave, the respondent count where the records give one, and the forms (ballots) that asked it (added in step 10) |
 | `references` | the table's references: which columns join another table, within each release (added in step 10) |

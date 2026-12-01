@@ -178,6 +178,23 @@ class SiteHomePages:
             items.append(f"<li><b>{name}:</b> {', '.join(files)}{status}</li>")
         body.append(f"<p>{intro}</p><ul>" + "".join(items) + "</ul>")
 
+        concepts = self.concepts()
+        if concepts:
+            rows = []
+            for c in concepts:
+                members = "<br>".join(
+                    f"{esc(m['release'])}: " + (self.link(here, m["path"], m["name"]) if m["path"] else esc(m["name"]))
+                    + (f" ({esc(' '.join(m['note'].split()))})" if m.get("note") else "") for m in c["members"])
+                rows.append([f"<code>{esc(c['id'])}</code><br>{esc(c['label'])}", esc(c["unit"]), members,
+                             esc(c["note"] or "")])
+            body.append(
+                f'<h2 id="concepts">Concepts</h2><p>Some facts appear in many releases under a different '
+                f"variable name in each. {esc(repo)} declares them as concepts, from {esc(pub_short)}’s labels: "
+                f"a concept is {esc(repo)}’s grouping, not one of {esc(pub_short)}’s variables. Given a concept’s "
+                "name, <code>load</code> gives each release’s variable in one column, and its report quotes each "
+                "variable’s label. Check each variable’s page for differences in who was asked and how.</p>"
+                + table(["Concept", "Unit", "Each release’s variable", "Notes"], rows))
+
         if multi:
             changed = self.changed_pairs()
             body.append('<h2 id="changes">Changes between releases</h2><p>Each page compares two releases: what '

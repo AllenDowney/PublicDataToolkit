@@ -155,3 +155,37 @@ def test_using_facts(model):
     assert nsfg.located and nsfg.flags and nsfg.same_name_links and "dk" in nsfg.missing_used
     nlsy = model("pdt-nlsy97").using_facts()
     assert nlsy.reshaped and not nlsy.multi and nlsy.decimals == ["SAMPLING_WEIGHT_CC"]
+
+
+def test_releases_caution(model):
+    """CPS ASEC's wave caution applies to combining releases, since each release is one year; the NSFG
+    declares none, and the GSS's years are a column, where a caution would go beside the Years table."""
+    c = model("pdt-cps-asec").releases_caution
+    assert c and "only fifty percent of the sample is included in two consecutive years" in c and "\n" not in c
+    assert model("pdt-nsfg").releases_caution is None and model("pdt-gss").releases_caution is None
+
+
+def test_concepts(model):
+    """The NSFG's declared concepts, each member with its variable's page, in release order; other
+    fixture sites declare none."""
+    cs = {c["id"]: c for c in model("pdt-nsfg").concepts()}
+    assert set(cs) == {"interview_date", "birth_date", "first_marriage_date", "age_at_interview"}
+    m = cs["interview_date"]["members"]
+    assert m[0]["release"] == "1982" and m[0]["name"] == "R7_CM_H" and m[0]["path"] == "variables/female/R7_CM_H.html"
+    assert all(x["path"] for c in cs.values() for x in c["members"])
+    assert model("pdt-gss").concepts() == []
+
+
+def test_derived_lineage(model):
+    """EVRMARRY_H is the NSFG repository's own variable in every release; FMARITAL is NCHS's."""
+    m = model("pdt-nsfg")
+    by_name = {m.records[l.latest.last]["name"]: l for l in m.lineages if l.latest.last[1] == "female"}
+    assert m.is_derived(by_name["EVRMARRY_H"]) and m.is_derived(by_name["FIRST_MARRIAGE_CM_H"])
+    assert not m.is_derived(by_name["FMARITAL"]) and not m.is_derived(by_name["CASEID"])
+
+
+def test_examples_prefer_the_publishers_variables(model):
+    """The NSFG's Using examples are NCHS's variables, not the repository's derived MAREND01_H."""
+    m = model("pdt-nsfg")
+    ex = m.examples()
+    assert ex["vars"] and not any(m.records[(ex["rel"], ex["tab"], v)].get("derived") for v in ex["vars"])

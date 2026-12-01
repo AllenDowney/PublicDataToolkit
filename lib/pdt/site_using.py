@@ -189,7 +189,8 @@ class SiteUsingPages:
                         "every variable you plan to stack. A shared name, or a connection between releases, "
                         "doesn’t mean the variables are equivalent: "
                         + ("the question" if self.survey else "the definition") + ", the codes, and who is included "
-                        "may have changed.</p>")
+                        "may have changed.</p>"
+                        + (f'<p class="note">{esc(self.releases_caution)}</p>' if self.releases_caution else ""))
             earlier = ex["earlier"]
             var = F.stack_var
             if earlier and var:

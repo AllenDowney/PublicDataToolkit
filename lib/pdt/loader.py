@@ -282,7 +282,8 @@ def _design(ds, rel, tab, weight):
     elif weight not in names:
         raise LoadError(f"weight {weight} isn't declared for release {rel}; its weights: {', '.join(names)}")
     return {"weight": weight, "strata": d.get("strata"), "psu": d.get("psu"),
-            "note": " ".join((d.get("note") or "").split()) or None}
+            "note": " ".join((d.get("note") or "").split()) or None,
+            **({"table": d["table"], "key": list(d.get("key") or [])} if d.get("table") else {})}
 
 
 def _is_number(x):
@@ -346,8 +347,8 @@ def load(repo, variables, table=None, releases="current", waves=None, version=No
     has one), the table's key, then the variables in the order asked, under their names across
     releases, then the design columns. report (LoadReport; str() for people, .to_dict() for code)
     says where each column came from in each release (`columns`, `availability`), what was done to
-    the values (`transforms`), the corrections used, cautions to read before combining releases,
-    how to join other tables (`references`), and warnings.
+    the values (`transforms`), the corrections used, cautions to read before combining releases
+    and what a row is (the table's description), how to join other tables (`references`), and warnings.
 
     Downloaded files are cached under $PDT_CACHE, else $XDG_CACHE_HOME/pdt, else ~/.cache/pdt,
     as <owner>/<repo>/<version>/; each is checked against the release's manifest on every load."""
@@ -460,9 +461,20 @@ def load(repo, variables, table=None, releases="current", waves=None, version=No
                 report.corrections.append({"id": a.get("id"), "column": entry["name"], "release": rel,
                                            "field": a.get("field"), "confidence": a.get("confidence")})
         extra = [k for k in keys[rel] if k in records] + ([wave_col] if wave_col and wave_col in records else [])
+        elsewhere = []                 # design columns in the table the design names (NLSY97: VSTRAT, VPSU in person)
         if design:
             d = designs[rel]
-            extra += [c for c in (d["weight"], d["strata"], d["psu"]) if c]
+            here_ = [c for c in (d["weight"], d["strata"], d["psu"]) if c]
+            elsewhere = [c for c in here_ if c not in records]
+            if elsewhere:
+                other = r.tables.get(rel, {}).get(d.get("table"), [])
+                if (not d.get("table") or d["table"] == table or not d.get("key")
+                        or any(c not in {x["name"] for x in other} for c in elsewhere)
+                        or any(k not in records for k in d["key"])):
+                    raise LoadError(f"release {rel}: {', '.join(elsewhere)} isn't in table {table}, and its design "
+                                    "doesn't name a table and key that hold it (design.table and design.key "
+                                    "in dataset.yaml); leave out design=True, or ask the dataset repo (an issue)")
+            extra += [c for c in here_ if c not in elsewhere] + (d["key"] if elsewhere else [])
         cols = list(dict.fromkeys(want + [c for c in extra if c not in want]))
         for c in cols:
             if c not in want and records[c].get("published_name"):
@@ -500,6 +512,15 @@ def load(repo, variables, table=None, releases="current", waves=None, version=No
                          not_asked_from_availability=not_asked_from_availability and bool(wave_col))
         report.extract_notes[rel] = ex.report[2:] + [f"{w.category.__name__}: {w.message}" for w in caught]
         frame = ex.frame
+        if elsewhere:
+            d = designs[rel]
+            with warnings.catch_warnings():
+                warnings.simplefilter("ignore")
+                joined = extract(root, rel, d["key"] + elsewhere, table=d["table"], unresolved=unresolved).frame
+            frame = frame.merge(joined[d["key"] + elsewhere], on=d["key"], how="left", validate="many_to_one")
+            report.transforms.append({"column": "design", "release": rel, "kind": "design_join",
+                                      "detail": f"{', '.join(elsewhere)} from table {d['table']}, joined on "
+                                                f"{', '.join(d['key'])}, as the design declares"})
         for name, replace in by_entry.items():               # one variable's own replacements
             m = source.get(name)
             if not m:
@@ -579,6 +600,17 @@ def load(repo, variables, table=None, releases="current", waves=None, version=No
                                             "each release's own variable for it, as its label says: "
                                             + "; ".join(labels) + "." + (f" {' '.join(c['note'].split())}"
                                                                           if c.get("note") else "")})
+    # What a row is, from the table's declared description (CPS ASEC's household file includes
+    # noninterviewed households, weight 0): one caution per distinct text, naming its releases unless
+    # every release has it.
+    described = {}
+    for rel in used:
+        text = " ".join((tdefs[rel].get("description") or "").split())
+        if text:
+            described.setdefault(text, []).append(rel)
+    for text, rels in described.items():
+        report.cautions.append({"column": "rows", "kind": "rows",
+                                "text": text if len(rels) == len(used) else f"{', '.join(rels)}: {text}"})
     wave = (ds.get("dimensions") or {}).get("wave") or {}
     if wave.get("caution") and len(used) > 1:
         report.cautions.append({"column": "all", "kind": "waves", "text": " ".join(wave["caution"].split())})
