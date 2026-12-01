@@ -70,7 +70,7 @@ def examples(repo):
     skip = set(key) | set(weights) | {design.get("strata"), design.get("psu")}
     records = {(r, t, rec["name"]): rec for r, ts in repo.tables.items() for t, recs in ts.items() for rec in recs}
 
-    def score(e):
+    def score(e):           # the publisher's variables before the repository's derived ones
         members = [m for m in e["members"] if m["release"] in current]
         last = records.get((e["members"][-1]["release"], e["members"][-1].get("table"), e["members"][-1]["name"]), {})
         missing = any(v.get("kind") == "missing" for v in last.get("values") or [])
@@ -79,7 +79,7 @@ def examples(repo):
         # in a cumulative file every variable is in the one release; count its waves instead (GSS: age in 78
         # years, not dk, "Don't know response to pay items", in 3)
         waves = len({a.get("wave") for a in last.get("availability") or []})
-        return (len(members), waves, asked, missing, 0 < labeled <= 12, -len(e["name"]))
+        return (not last.get("derived"), len(members), waves, asked, missing, 0 < labeled <= 12, -len(e["name"]))
     mine = [e for e in entries if e.get("status", "active") == "active" and e.get("table") == table
             and e["name"] not in skip and "@" not in e["name"]
             and any(m["release"] == latest for m in e["members"])]

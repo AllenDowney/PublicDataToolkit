@@ -197,3 +197,10 @@ def test_derived_lineage(model):
     by_name = {m.records[l.latest.last]["name"]: l for l in m.lineages if l.latest.last[1] == "female"}
     assert m.is_derived(by_name["EVRMARRY_H"]) and m.is_derived(by_name["FIRST_MARRIAGE_CM_H"])
     assert not m.is_derived(by_name["FMARITAL"]) and not m.is_derived(by_name["CASEID"])
+
+
+def test_examples_prefer_the_publishers_variables(model):
+    """The NSFG's Using examples are NCHS's variables, not the repository's derived MAREND01_H."""
+    m = model("pdt-nsfg")
+    ex = m.examples()
+    assert ex["vars"] and not any(m.records[(ex["rel"], ex["tab"], v)].get("derived") for v in ex["vars"])

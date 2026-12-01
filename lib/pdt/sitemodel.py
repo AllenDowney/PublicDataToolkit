@@ -855,7 +855,8 @@ class SiteModel:
     def examples(self):
         """Names for the Using page's examples, taken from the records so every example can be run: the
         latest release and its first table, the ID and weight variables, two variables with missing codes
-        (the longest history first, categorical before numeric), and two missing types (dk and refused
+        (the publisher's before the repository's derived ones, then the longest history first, categorical
+        before numeric), and two missing types (dk and refused
         when the dataset has them, otherwise the most used)."""
         from collections import Counter
         rels = release_order(self.ds)
@@ -876,7 +877,8 @@ class SiteModel:
         order = {id(x): i for i, x in enumerate(recs)}
         chosen = sorted((x for x in recs if x.get("variable_type", "response") in ("response", "recode")
                          and any(v.get("kind") == "missing" for v in x.get("values") or [])),
-                        key=lambda x: (-history[x["name"].upper()], not categorical(x), order[id(x)]))
+                        key=lambda x: (bool(x.get("derived")), -history[x["name"].upper()], not categorical(x),
+                                       order[id(x)]))
         ids, weights, sp, _ = self.file_examples(rel, tab) if rels else ([], [], [], {})
         skip = {*ids, *weights, *sp}
         chosen = [x for x in chosen if x["name"] not in skip]
