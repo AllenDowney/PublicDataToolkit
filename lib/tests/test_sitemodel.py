@@ -155,3 +155,11 @@ def test_using_facts(model):
     assert nsfg.located and nsfg.flags and nsfg.same_name_links and "dk" in nsfg.missing_used
     nlsy = model("pdt-nlsy97").using_facts()
     assert nlsy.reshaped and not nlsy.multi and nlsy.decimals == ["SAMPLING_WEIGHT_CC"]
+
+
+def test_releases_caution(model):
+    """CPS ASEC's wave caution applies to combining releases, since each release is one year; the NSFG
+    declares none, and the GSS's years are a column, where a caution would go beside the Years table."""
+    c = model("pdt-cps-asec").releases_caution
+    assert c and "only fifty percent of the sample is included in two consecutive years" in c and "\n" not in c
+    assert model("pdt-nsfg").releases_caution is None and model("pdt-gss").releases_caution is None

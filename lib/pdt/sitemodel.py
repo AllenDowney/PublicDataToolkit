@@ -125,6 +125,16 @@ class SiteModel:
             len([w for w in ws if w is not None]) > 1 for ws in self.waves.values())
 
     @property
+    def releases_caution(self):
+        """The wave dimension's `caution`, as one line, when each release is one wave (CPS ASEC: consecutive
+        years share half their households), so it applies to combining releases. Where the waves are a
+        column in each release (Chicago), the caution goes beside the Years table instead (`years_caution`)."""
+        caution = (self.dims.get("wave") or {}).get("caution")
+        if caution and not self.waves_in_file and len(self.ds.get("releases") or []) > 1:
+            return " ".join(caution.split())
+        return None
+
+    @property
     def whole_files(self):
         """True when the scope selects whole files, every variable of each (NHANES), not variables."""
         return self.ds.get("scope_unit") == "files"

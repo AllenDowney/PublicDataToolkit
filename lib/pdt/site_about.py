@@ -110,8 +110,10 @@ class SiteAboutPages:
             body.append(table(["Problem", "What was corrected", "Variables", "Status"], rows))
 
         note = (self.dims.get("wave") or {}).get("note")
-        if note:
-            body.append(f'<h2 id="releases">Releases</h2><p>{esc(" ".join(note.split()))}</p>')
+        caution = self.releases_caution
+        if note or caution:
+            body.append('<h2 id="releases">Releases</h2>' + (f'<p>{esc(" ".join(note.split()))}</p>' if note else "")
+                        + (f'<p class="note">{esc(caution)}</p>' if caution else ""))
 
         body.append('<h2 id="terms">Terms of use</h2>')
         link = (f' The terms: <a href="{esc(terms["url"])}">{esc(terms["url"])}</a>.' if terms.get("url") else "")

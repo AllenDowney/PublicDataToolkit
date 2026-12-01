@@ -59,6 +59,7 @@ Combine releases
 Check each release’s reference period before comparing releases. In 2025: Income, poverty and work experience are for calendar 2024; demographics and living arrangements are as of the 2025 interview (February-April).
 Each release is a separate file. pdt-cps-asec leaves combining them to you, because deciding whether and how to combine releases involves analytical choices.
 Before combining releases, check the page of every variable you plan to stack. A shared name, or a connection between releases, doesn’t mean the variables are equivalent: the question, the codes, and who is included may have changed.
+Census's technical documentation (cpsmar25, "Matching ASEC Files Across Years"): "only fifty percent of the sample is included in two consecutive years." Consecutive ASEC years share about half their housing units, under unrelated H_SEQ values, so stacked years aren't independent samples. Census's identifiers for matching across years (H_IDNUM, PERIDNUM) aren't in this repository.
 This example shows the mechanics of stacking two releases, not a recommendation to combine these variables:
 import pandas as pd
 from pdt.extract import extract
