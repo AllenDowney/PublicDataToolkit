@@ -57,3 +57,8 @@ Small fixes to the site generator and `load`, noticed during Tasks 80, 82, 83 an
   - pdt-nsfg: index, search-index.js, using, EVRMARRY_H, and MAREND01_H in female and male.
 
   Nothing else changed.
+- 2026-12-01 (Allen), on red's four questions:
+  - Fix 2 (redirects): dropped. The sites are new and probably have no outside links to the old pages, so a page that disappears with no links to it can stay gone. Revert 08a9a7b and 56c67f7: no 404.html and no alias pages.
+  - Fix 5: accepted. With design=True, `load` joins the design columns from the table the design declares, and raises an error when none is declared.
+  - Fix 3: accepted for every dataset. The report quotes each table's declared description.
+  - The ~6,500 other deleted pages: left as 404s.
