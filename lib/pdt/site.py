@@ -35,6 +35,7 @@ from .universe import universe_by_wave, universe_text
 from . import vocab
 
 from .sitecommon import *  # noqa: F401,F403
+from .sitemodel import SiteModel
 from .site_home import SiteHomePages
 from .site_about import SiteAboutPages
 from .site_using import SiteUsingPages
@@ -43,131 +44,23 @@ from .site_variable import SiteVariablePages
 from .site_changes import SiteChangesPages
 
 
-class Site(SiteHomePages, SiteAboutPages, SiteUsingPages, SiteReleasePages, SiteVariablePages, SiteChangesPages):
+class Site(SiteHomePages, SiteAboutPages, SiteUsingPages, SiteReleasePages, SiteVariablePages, SiteChangesPages, SiteModel):
     def __init__(self, root, out, toolkit_url=None, repo_url=None):
-        self.root = Path(root)
+        SiteModel.__init__(self, root)          # the facts, from the records (pdt.sitemodel)
         self.out = Path(out)
         self.toolkit_url = toolkit_url or vocab.TOOLKIT_URL
         if repo_url is None:
             from .daaf import git_remote
             repo_url = git_remote(self.root)
         self.repo_url = repo_url
-        self.repo = Repo.load(self.root)
-        self.index = Index.from_repo(self.repo)
-        self.digest = inputs_hash(self.root)
         self.files = []
-        self.ds = self.repo.dataset
-        self.dims = self.ds.get("dimensions", {})
-        self.waves = {}
-        for rel, ts in self.repo.tables.items():
-            found = {a["wave"] for recs in ts.values() for rec in recs
-                     for a in rec.get("availability") or [] if "wave" in a}
-            self.waves[rel] = sorted(found, key=sort_key)
-        # A wave outside the declared values (NLS's "XRND", for variables across rounds) isn't a survey year.
-        declared = {str(v) for v in (self.dims.get("wave") or {}).get("values") or []}
-        self.other_waves = {}
-        if declared:
-            for rel, ws in list(self.waves.items()):
-                self.other_waves[rel] = [w for w in ws if w is not None and str(w) not in declared]
-                self.waves[rel] = [w for w in ws if w is None or str(w) in declared]
-        self.corrections = {c["id"]: c for c in self.repo.corrections}
-        self.histories = {}
-        hist = self.root / "metadata" / "histories.jsonl"
-        if hist.exists():
-            for line in hist.read_text().splitlines():
-                if line.strip():
-                    h = json.loads(line)
-                    self.histories.setdefault((h.get("table"), h["name"]), []).append(h)
-        # One page per variable across releases: a lineage (pdt.chains), the runs of records joined
-        # by links that keep the meaning, and the one-to-one links that change it between runs. A
-        # page is named after the lineage's latest name; when two lineages end in the same name,
-        # the one ending in the older release gets "@<release>". Other names get an alias page.
-        from . import chains as chains_mod
-        self.chains, self.order = chains_mod.build(self.repo)
-        self.lineages = chains_mod.lineages(self.chains, self.order)
-        self.records = {(rel, tab, rec["name"]): rec for rel, tab, rec in self.index.entries}
-        # code_of (STANDARD.md §4.1): (code list, code) -> the variables that stand for that code,
-        # and code list -> the variables whose values come from it, for links both ways.
-        self.code_of = {}
-        self.uses_list = {}
-        for (rel, tab, name), rec in self.records.items():
-            if rec.get("code_of"):
-                key = (rec["code_of"]["code_list"], str(rec["code_of"]["code"]))
-                self.code_of.setdefault(key, []).append((rel, tab, name))
-            if rec.get("code_list"):
-                self.uses_list.setdefault(rec["code_list"], []).append((rel, tab, name))
-        pos = {r: i for i, r in enumerate(self.order)}
-        self.page_of, self.chain_of, self.lineage_page, taken = {}, {}, {}, set()
-        # Lineage names (metadata/lineages.jsonl, pdt.lineages) name the pages where the file exists;
-        # they were first made by the same rule as below, and stay fixed when releases are added.
-        from . import lineages as lineages_mod
-        stored = lineages_mod.names_of(lineages_mod.read(self.root))
-        for lineage in sorted(self.lineages, key=lambda l: -pos[l.latest.last[0]]):
-            rel, tab, name = lineage.latest.last
-            stem = "/".join(["variables"] + ([tab] if tab else []))
-            path = f"{stem}/{file_name(stored.get(lineage.latest.last, name))}"
-            if path.lower() in taken:
-                path = f"{stem}/{file_name(f'{name}@{rel}')}"
-            taken.add(path.lower())
-            self.lineage_page[id(lineage)] = path
-            for chain in lineage.chains:
-                for m in chain.members:
-                    self.page_of[m] = path
-                    self.chain_of[m] = chain
-        # Alias pages: a lineage's other names (ADDEPEV2 for ADDEPEV3), where no page has the name.
-        self.aliases = {}
-        for lineage in self.lineages:
-            target = self.lineage_page[id(lineage)]
-            for _, tab, name in lineage.members:
-                stem = "/".join(["variables"] + ([tab] if tab else []))
-                path = f"{stem}/{file_name(name)}"
-                if path.lower() not in taken and path not in self.aliases:
-                    self.aliases[path] = target
-        self.signature = {}
-        for d in self.repo.derived:
-            for rel, tab, rec in self.index.entries:
-                t = d["target"]
-                if (rec["name"] == t.get("variable") and t.get("release") in (None, rel)
-                        and t.get("table") in (None, tab)):
-                    self.signature.setdefault((rel, tab, rec["name"]), {})[d["property"]] = d
-
-    def var_path(self, release, table, name):
-        """The page of a variable's record: its chain's page (one per variable across releases)."""
-        return self.page_of[(release, table, name)]
-
-    def release_path(self, release, table):
-        return f"releases/{release}{'-' + table if table else ''}.html"
-
-    def group_path(self, gid):
-        return f"groups/{file_name(gid)}"
 
     def link(self, here, target, text):
         depth = here.count("/")
         return f'<a href="{"../" * depth}{href(target)}">{esc(text)}</a>'
 
-    def dim_label(self, dim):
-        return self.dims.get(dim, {}).get("label", dim)
-
-    @property
-    def waves_in_file(self):
-        """True when a release holds several waves in a column (the GSS's years), not one wave per release
-        (the NSFG's cycles, a FARS data year)."""
-        return bool((self.dims.get("wave") or {}).get("column")) and any(
-            len([w for w in ws if w is not None]) > 1 for ws in self.waves.values())
-
-    @property
-    def whole_files(self):
-        """True when the scope selects whole files, every variable of each (NHANES), not variables."""
-        return self.ds.get("scope_unit") == "files"
-
     def selected(self):
         return "selected files, each taken whole," if self.whole_files else "selected variables"
-
-    @property
-    def revised_releases(self):
-        """True when the releases are the publisher's revisions of the same data (the GSS's Release 3 and 3a:
-        one is superseded), rather than separate years or cycles that are all current."""
-        return any(r.get("status") == "superseded" for r in self.ds.get("releases", []))
 
     def plural(self, dim):
         """"years", "study years", "years the incident occurred"."""
@@ -250,12 +143,6 @@ class Site(SiteHomePages, SiteAboutPages, SiteUsingPages, SiteReleasePages, Site
         return g["id"]
 
     LONG_LIST = 300     # a release page with more variables than this links to variables.html instead of listing them
-
-    @property
-    def long_lists(self):
-        """Whether any release page has too many variables to list (the GSS's 6,943): those pages list only
-        the variables new, revised or corrected in the release, and variables.html lists them all."""
-        return any(len(recs) > self.LONG_LIST for tabs in self.repo.tables.values() for recs in tabs.values())
 
     def page(self, path, title, body, crumbs=(), notice=True):
         depth = path.count("/")
@@ -368,10 +255,6 @@ metadata, not by the publisher. Corrections to the publisher's documentation are
         q = [f"\u201c{n}\u201d" for n in names]
         return " (such as " + (q[0] if len(q) == 1 else ", ".join(q[:-1]) + " and " + q[-1]) + ")"
 
-    @property
-    def survey(self):
-        return self.ds.get("kind", "survey") == "survey"
-
     def documents_what(self):
         """'question, response codes' when every record has question text; otherwise say where it's partial."""
         if not self.survey and not any(rec.get("questions") for _, _, rec in self.index.entries):
@@ -394,28 +277,6 @@ metadata, not by the publisher. Corrections to the publisher's documentation are
             return ""
         where = rels[0] if len(rels) == 1 else ", ".join(rels[:-1]) + " and " + rels[-1]
         return f" (in {self.repo_name()}, for {where})"
-
-    def is_asked(self, rec):
-        """Whether a variable is an answer to a question (so the page says "who was asked"): it has question
-        text. A weight, an ID, a flag, a derived classification, or any variable whose question isn't documented
-        says "who is included"."""
-        return self.has_question(rec)
-
-    @staticmethod
-    def has_question(rec):
-        """Question text that says more than the label (gssrdoc repeats the label as the 'question' of a
-        weight or an ID)."""
-        qs = rec.get("questions") or []
-        norm = lambda t: re.sub(r"\W+", " ", str(t or "")).strip().lower()
-        return bool(qs) and not (len(qs) == 1 and norm(qs[0].get("text")) == norm(rec.get("label")))
-
-    def off_form_code(self):
-        """The code the publisher gives respondents on a form (ballot) that wasn't asked an item: its most used
-        code for questions skipped by design (the GSS's .i, checked against the data on 2026-11-29)."""
-        from collections import Counter
-        c = Counter(str(v.get("code")) for r, _, rec in self.index.entries if r == release_order(self.ds)[-1]
-                    for v in rec.get("values") or [] if v.get("missing_types") == ["inap"])
-        return c.most_common(1)[0][0] if c else None
 
     def column_name(self, dim):
         col = (self.dims.get(dim) or {}).get("column")
@@ -497,27 +358,6 @@ metadata, not by the publisher. Corrections to the publisher's documentation are
                                  "publisher’s linking file"),
     }
 
-    def counts(self):
-        """How often this dataset uses each missing type, kind, origin and relation."""
-        from collections import Counter
-        types, kinds, origins, relations = Counter(), Counter(), Counter(), Counter()
-        for _, _, rec in self.index.entries:
-            for v in rec.get("values") or []:
-                kinds[v.get("kind")] += 1
-                for t in v.get("missing_types") or []:
-                    types[t] += 1
-            prov = rec.get("provenance") or {}
-            for o in [prov.get("record"), prov.get("codes"), *(prov.get("fields") or {}).values()]:
-                if o:
-                    origins[o.get("origin")] += 1
-        for link in self.repo.links:
-            origins[(link.get("origin") or {}).get("origin")] += 1
-            for r in link.get("relations") or []:
-                relations[r] += 1
-        for g in self.repo.groups:
-            origins[(g.get("origin") or {}).get("origin")] += 1
-        return types, kinds, origins, relations
-
     def examples(self):
         """Names for the Using page's examples, taken from the records so every example can be run: the
         latest release and its first table, the ID and weight variables, two variables with missing codes
@@ -586,11 +426,6 @@ metadata, not by the publisher. Corrections to the publisher's documentation are
             return self.SETUP_FORMATS[str(s["format"]).lower()]
         return self.SOURCE_KINDS.get(kind, (kind or "").replace("_", " ").capitalize())
 
-    def lineage_of(self, member):
-        if not hasattr(self, "_lineage_of"):
-            self._lineage_of = {m: l for l in self.lineages for m in l.members}
-        return self._lineage_of.get(member)
-
     def in_releases_text(self, key):
         """"1982 to 2022-2023 (10), also named AGEBABY1; the same name in 1995, not connected"."""
         from .chains import span
@@ -618,22 +453,6 @@ metadata, not by the publisher. Corrections to the publisher's documentation are
             text += "; the same name in " + span(same, self.order) + ", not connected" \
                 + (f" ({'; '.join(whys)})" if whys else "")
         return esc(text)
-
-    def rows_of(self, recs, key):
-        """The number of rows: the key variable's single count, when the documentation gives one."""
-        return next((self.single_n(rec) for rec in recs if rec["name"] in (key or [])), None)
-
-    def single_n(self, rec):
-        """The variable's count in its file: the one entry's n, or the sum over a split that covers the file
-        once (BRFSS counts by state), when every entry has a count and they're all of one wave."""
-        av = rec.get("availability") or []
-        if len(av) == 1 and isinstance(av[0].get("n"), int) and not any(d in av[0] for d in AVAIL_DIMS):
-            return av[0]["n"]
-        if (len(av) > 1 and all(isinstance(a.get("n"), int) for a in av) and len({a.get("wave") for a in av}) == 1
-                and len({tuple(d for d in AVAIL_DIMS if d in a) for a in av}) == 1
-                and all(any(d in a for d in AVAIL_DIMS) for a in av) and "form" not in av[0]):
-            return sum(a["n"] for a in av)
-        return None
 
     def match_text(self, here, rel, src, dst, ref, whose):
         """"the same PH_SEQ and A_LINENO equal to this row’s PEPAR1": how a reference's columns (in file src) match
@@ -907,12 +726,6 @@ metadata, not by the publisher. Corrections to the publisher's documentation are
         return (f"<p>Cases by {esc(self.dim_label('wave'))}" + (" (* a code whose note gives labels that changed)"
                 if any(v.get("note") for v in values) else "") + ":</p>" + table(head, rows))
 
-    def text_columns(self):
-        """The names stored as text (storage_type string or text) in the current releases, in record order."""
-        current = {r["id"] for r in self.ds.get("releases", []) if r.get("status", "current") == "current"}
-        return list(dict.fromkeys(rec["name"] for rel, _, rec in self.index.entries
-                                  if rel in current and rec.get("storage_type") in ("string", "text")))
-
     def text_columns_text(self):
         """": in pdt-chicago-crimes, iucr, beat and fbi_code (pandas: dtype={...})", or nothing."""
         names = self.text_columns()
@@ -946,41 +759,6 @@ metadata, not by the publisher. Corrections to the publisher's documentation are
             return f"empty, or your value with <code>{esc(how)}</code>"
         return "empty"
 
-    def flags_of(self, rel, tab, name):
-        """The imputation flags that mark a variable's values, by their flag_for."""
-        if not hasattr(self, "_flags"):
-            self._flags = {}
-            for (r_rel, r_tab, r_name), r in self.records.items():
-                if r.get("variable_type") == "imputation_flag":
-                    for f in r.get("flag_for") or []:
-                        self._flags.setdefault((r_rel, r_tab, f), []).append(r_name)
-        return self._flags.get((rel, tab, name), [])
-
-    def design_of(self, rel, tab=None):
-        """One file's design, normalized: weights as [{name, waves?, note?}], strata and psu as lists of names,
-        the note, and the table that holds them when it isn't this one (with the key to join on)."""
-        r = next((r for r in self.ds.get("releases", []) if r["id"] == rel), {})
-        t = next((x for x in r.get("tables") or [] if x.get("id") == tab), {}) if tab else {}
-        d = t.get("design") or r.get("design") or self.ds.get("design") or {}
-        out = {}
-        for k in ("weights", "strata", "psu"):
-            v = d.get(k) or []
-            v = [v] if isinstance(v, (str, dict)) else v
-            out[k] = [w if isinstance(w, dict) else {"name": w} for w in v]
-        out["note"] = d.get("note")
-        out["table"] = d.get("table") if d.get("table") and d.get("table") != tab else None
-        out["key"] = d.get("key")
-        if out["table"]:
-            # design.table holds the design variables this file has no record of: NLSY97's person_year has
-            # its weight (SAMPLING_WEIGHT_CC) and only the strata and PSU are in person. NHANES's files have
-            # none of them, so all are in demo.
-            here = {x["name"] for r_, t_, x in self.index.entries if r_ == rel and t_ == tab}
-            for k in ("weights", "strata", "psu"):
-                out[k] = [{**w, "elsewhere": w["name"] not in here} for w in out[k]]
-            if not any(w["elsewhere"] for k in ("weights", "strata", "psu") for w in out[k]):
-                out["table"] = None
-        return out
-
     @staticmethod
     def waves_text(waves):
         """[2003, ..., 2019, 2021, ...] -> "2003–2019, 2021–2025"."""
@@ -1002,57 +780,6 @@ metadata, not by the publisher. Corrections to the publisher's documentation are
         extra = "; ".join(x for x in [self.waves_text(w.get("waves")) if w.get("waves") else "",
                                        note_phrase(w.get("note"))] if x)
         return f"<code>{esc(w['name'])}</code>" + (f" ({esc(extra)})" if extra else "")
-
-    def file_examples(self, rel, tab):
-        """What a command needs to identify and weight one release's file: the columns that identify a row
-        (the declared key; else the first ID, with the wave column when the file holds several waves), the
-        weights to extract (the first; all of them when they cover different waves), the strata and PSU (both
-        or neither), and the design, normalized."""
-        recs = [rec for r, t, rec in self.index.entries if r == rel and t == tab]
-        names = {x["name"] for x in recs}
-        tdef = next((x for r in self.ds.get("releases", []) if r["id"] == rel for x in r.get("tables") or []
-                     if x.get("id") == tab), {})
-        ids = list(tdef.get("key") or [])
-        if not ids:
-            ids = [x["name"] for x in recs if x.get("measure") == "identifier"][:1]
-            wave_col = (self.dims.get("wave") or {}).get("column")
-            if ids and wave_col and wave_col in names and wave_col not in ids and self.multi_wave(rel):
-                ids.append(wave_col)
-        design = self.design_of(rel, tab)
-        ws = [w for w in design["weights"] if not w.get("elsewhere")]    # in another file: design_elsewhere
-        if not design["weights"]:
-            ws = [{"name": x["name"]} for x in recs if x.get("measure") == "weight"][:1]
-        if any(w.get("waves") for w in ws):
-            weights = [w["name"] for w in ws]
-            wave_col = (self.dims.get("wave") or {}).get("column")
-            if wave_col and wave_col in names and wave_col not in ids:
-                ids.append(wave_col)
-        else:
-            weights = [w["name"] for w in ws[:1]]
-        sp = [x["name"] for x in design["strata"] + design["psu"] if not x.get("elsewhere")]
-        if len(sp) < 2:
-            sp = []
-        return ids, weights, sp, design
-
-    def data_waves(self, rel, tab=None):
-        """The waves a release's (or one file's) converted data holds, when only some (STANDARD §2.1
-        data_waves: Chicago's crimes file holds 2024); None when it holds them all."""
-        r = next((r for r in self.ds.get("releases", []) if r["id"] == rel), {})
-        ts = [t for t in r.get("tables") or [] if tab is None or t.get("id") == tab]
-        found = [w for t in ts for w in t.get("data_waves") or []] or list(r.get("data_waves") or [])
-        return sorted(set(map(str, found))) or None
-
-    def n_files(self):
-        """How many data files the repository converts, over all releases."""
-        return sum(len(ts) for ts in self.repo.tables.values()) or 1
-
-    def multi_wave(self, rel):
-        """Whether a release's files hold several waves (the GSS's years), rather than one (a FARS data year)."""
-        r = next((r for r in self.ds.get("releases", []) if r["id"] == rel), {})
-        waves = r.get("data_waves") or r.get("waves") or []
-        if waves:
-            return len(waves) > 1
-        return self.waves_in_file
 
     @staticmethod
     def shell_word(s):
@@ -1172,17 +899,6 @@ metadata, not by the publisher. Corrections to the publisher's documentation are
                  + " to set up, get the data, and load it from Python.</p>")
         return text
 
-    def link_between(self, a, b):
-        """The link joining two records, either direction, or None."""
-        if not hasattr(self, "_link_index"):
-            self._link_index = {}
-            for link in self.repo.links:
-                f, t = link["from"], link["to"]
-                ka = (f.get("release"), f.get("table"), f["name"])
-                kb = (t.get("release"), t.get("table"), t["name"])
-                self._link_index[(ka, kb)] = self._link_index[(kb, ka)] = link
-        return self._link_index.get((a, b))
-
     def how_linked(self, link, short=True):
         """How a connection was made, in words: the publisher says so, a rule, or a judgment."""
         o = (link or {}).get("origin") or {}
@@ -1198,33 +914,6 @@ metadata, not by the publisher. Corrections to the publisher's documentation are
             return "the build code says so (" + esc(re.split(r":", src.get("title") or src["id"])[0]) + ")"
         return f"{pub.get('short_name') or pub.get('name') or 'the publisher'} says so"
 
-    def by_name(self):
-        """{(table, NAME): [lineages with a member of that name, any case]}, each lineage once."""
-        if not hasattr(self, "_by_name"):
-            self._by_name = {}
-            for other in self.lineages:
-                for _, tab, name in other.members:
-                    found = self._by_name.setdefault((tab, name.upper()), [])
-                    if not any(o is other for o in found):
-                        found.append(other)
-        return self._by_name
-
-    def recode_inputs(self, lineage):
-        """The variables a recode is built from, by its links (derived_from) and its record's
-        source_variables extension, in the order first found."""
-        mine = set(lineage.members)
-        out = []
-        for link in self.repo.links:
-            f, t = link.get("from") or {}, link.get("to") or {}
-            if "derived_from" in link.get("relations", []) and (f.get("release"), f.get("table"), f.get("name")) in mine:
-                out.append(t.get("name"))
-        for m in lineage.members:
-            for ext in ((self.records.get(m) or {}).get("extensions") or {}).values():
-                if isinstance(ext, dict):
-                    v = ext.get("source_variables")
-                    out += v if isinstance(v, list) else [v] if v else []
-        return [x for x in dict.fromkeys(out) if x]
-
     def same_name_reason(self, lineage, other, name):
         """same_name_why as words for a page."""
         counterpart, words = self.same_name_why(lineage, other, name)
@@ -1233,34 +922,6 @@ metadata, not by the publisher. Corrections to the publisher's documentation are
         if words is None:
             return ""
         return differs_in(words) if words else "no documented difference, but no source or rule connects them"
-
-    def same_name_why(self, lineage, other, name):
-        """Why `other`, a variable with the same name as `lineage`'s, isn't connected to it, in a few
-        words: a different variable that continues under another name in a release both cover
-        (YRBS sadc-2021 q26 is sadc-2023's q27), or the documented attributes that differ between the
-        two nearest releases ("question wording, codes added")."""
-        mine = {m[0]: m for m in lineage.members}
-        theirs = {m[0]: m for m in other.members}
-        for rel in self.order:
-            if rel in mine and rel in theirs and theirs[rel][2].upper() != name.upper():
-                return f"a different variable, {theirs[rel][2]} in {rel}", None
-        pos = {r: i for i, r in enumerate(self.order)}
-        same = [m for m in other.members if m[2].upper() == name.upper()]
-        best = None
-        for o in same:
-            for m in lineage.members:
-                if o[1] == m[1] and o[0] in pos and m[0] in pos:
-                    d = abs(pos[o[0]] - pos[m[0]])
-                    if best is None or d < best[0]:
-                        best = (d, o, m)
-        if best is None:
-            return None, None
-        _, o, m = best
-        a, b = (o, m) if pos[o[0]] < pos[m[0]] else (m, o)
-        ra, rb = self.records.get(a), self.records.get(b)
-        if not (ra and rb):
-            return None, None
-        return None, list(dict.fromkeys(text.split(" (")[0] for text, _ in self.compare_records(ra, rb, None)["items"]))
 
     def same_name_section(self, here, lineage):
         """Pages for other releases of a variable with the same name (any case) in the same table
@@ -1302,41 +963,6 @@ metadata, not by the publisher. Corrections to the publisher's documentation are
 <body><p>{esc(name)} is an earlier name of this variable: <a href="{url}">{esc(unquote(target))}</a>.</p></body></html>
 """)
 
-    def changed_pairs(self):
-        """Adjacent releases with any difference: a variable added, removed or changed."""
-        if not hasattr(self, "_changed_pairs"):
-            releases = release_order(self.ds)
-            self._changed_pairs = []
-            for a, b in zip(releases, releases[1:]):
-                added, removed, differ = self.changes(a, b)
-                pairs, _, _ = self.pair_changes(a, b)
-                linked = {p[1] for p in pairs}
-                if (added or removed or any(rank != len(self.CHANGE_RANK) - 1 for *_, rank in pairs)
-                        or any((b, *k) not in linked for k, _ in differ)):   # by the comparison when linked
-                    self._changed_pairs.append((a, b))
-        return self._changed_pairs
-
-    def changes(self, old, new):
-        """(added, removed, changed) between two releases, by name and table."""
-        def records(rel):
-            return {(t, rec["name"]): rec for r, t, rec in self.index.entries if r == rel}
-        a, b = records(old), records(new)
-        added = sorted(set(b) - set(a), key=str)
-        removed = sorted(set(a) - set(b), key=str)
-        changed = []
-        for k in sorted(set(a) & set(b), key=str):
-            fields = [f for f in ("label", "questions", "values", "universe", "description")
-                      if a[k].get(f) != b[k].get(f)]
-            if fields:
-                changed.append((k, fields))
-        return added, removed, changed
-
-    def partial_waves(self, rel):
-        """{wave text: note} for a release's waves that hold only part of the period (proposed field
-        `partial_waves: [{wave, note}]` on a release: Chicago's 2026, through the snapshot date)."""
-        r = next((r for r in self.ds.get("releases", []) if r["id"] == rel), {})
-        return {str(p.get("wave")): p.get("note") or "" for p in r.get("partial_waves") or []}
-
     def years_caution(self, rel):
         """A caution beside a Years table: the wave dimension's `caution` (proposed field), and each
         partial wave with its note."""
@@ -1370,24 +996,6 @@ metadata, not by the publisher. Corrections to the publisher's documentation are
                      if places else f"every {self.dim_label('geography')}")
             parts.append(f"{w}: {where}" + (f", {n[0]:,} nonmissing values" if n[0] else ""))
         return "; ".join(parts)
-
-    def history_for(self, tab, rec):
-        """The history whose names cover this record's release. Two histories can share a name (BRFSS:
-        ALCDAY4 of 2016–2022, renamed from ALCDAY5, and an unconnected ALCDAY4 in 2023)."""
-        hs = self.histories.get((tab, rec["name"])) or []
-        if len(hs) <= 1:
-            return hs[0] if hs else None
-        waves = {str(w) for w in self.waves.get(rec.get("release"), []) if w is not None} or {str(rec.get("release"))}
-        def within(x, w):
-            try:
-                return int(w["from"]) <= int(x) <= int(w["to"])
-            except (KeyError, TypeError, ValueError):
-                return x in (str(w.get("from")), str(w.get("to")))
-        def covers(h):
-            return any(n.get("name") == rec["name"] and any(within(x, n.get("waves") or {}) for x in waves)
-                       for n in h.get("names") or [])
-        found = [h for h in hs if covers(h)]
-        return found[0] if len(found) == 1 else None
 
     def history_table(self, h):
         """The publisher's code history (STANDARD.md §5.4): periods across, attributes down."""
@@ -1479,46 +1087,6 @@ metadata, not by the publisher. Corrections to the publisher's documentation are
 
     CHANGE_RANK = ("renumbered", "codes", "universe", "wording", "renamed", "other", "nothing")
 
-    def pair_changes(self, old, new):
-        """Each variable in both releases, by the links between them: [(old key, new key, link, comparison,
-        rank)], and the records of each release that no link joins to the other."""
-        A = {k: rec for k, rec in self.records.items() if k[0] == old}
-        B = {k: rec for k, rec in self.records.items() if k[0] == new}
-        pairs, seen = [], set()
-        for link in self.repo.links:
-            f, to = link["from"], link["to"]
-            ka = (f.get("release"), f.get("table"), f["name"])
-            kb = (to.get("release"), to.get("table"), to["name"])
-            if ka[0] == new and kb[0] == old:
-                ka, kb = kb, ka
-            if ka not in A or kb not in B or (ka, kb) in seen:
-                continue
-            seen.add((ka, kb))
-            c = self.compare_records(A[ka], B[kb], link)
-            pairs.append((ka, kb, link, c, self.change_rank(A[ka], B[kb], c)))
-        linked_a = {p[0] for p in pairs}
-        linked_b = {p[1] for p in pairs}
-        return pairs, [k for k in A if k not in linked_a], [k for k in B if k not in linked_b]
-
-    @staticmethod
-    def real_items(c):
-        return [(x, imp) for x, imp in c["items"] if not x.endswith("first documented")
-                and not x.endswith("not documented")]
-
-    def change_rank(self, a, b, c):
-        texts = " | ".join(x for x, _ in self.real_items(c))
-        if c["renumbered"] or c.get("recoded"):
-            return 0
-        if re.search(r"codes? (added|dropped)|missing-value kinds|data revised", texts):
-            return 1
-        if "who is included" in texts:
-            return 2
-        if "question wording" in texts:
-            return 3
-        if a["name"].upper() != b["name"].upper():
-            return 4
-        return 5 if texts else 6
-
     @staticmethod
     def short_item(text):
         """"code labels (15, 16, ..., 48)" -> "34 code labels"; long lists of codes counted, short ones kept."""
@@ -1556,28 +1124,6 @@ metadata, not by the publisher. Corrections to the publisher's documentation are
             "<li><b>Order:</b> by the kind of change, the kinds most likely to need recoding first: renumbered "
             "codes; codes added, dropped or reclassified; who is included; question wording; names; other changes; "
             "nothing. It isn’t a measure of how much the meaning changed.</li></ul>")
-
-    def design_pairs(self, old, new, pairs=()):
-        """[(word, old name, new name, connected)] for each file's weights, strata and clusters whose names
-        differ (ignoring case) between two releases; connected says whether a link joins the two."""
-        def tables(rel):
-            r = next((r for r in self.ds.get("releases", []) if r["id"] == rel), {})
-            return [t["id"] for t in r.get("tables") or []] or [None]
-        linked = {(a[2].upper(), b[2].upper()) for a, b, *_ in pairs}
-        out, seen = [], set()
-        for tab in tables(new):
-            otab = tab if tab in tables(old) else (tables(old)[0] if len(tables(old)) == 1 else None)
-            if otab is None and tab is not None:
-                continue
-            a, b = self.design_of(old, otab), self.design_of(new, tab)
-            for field, word in (("weights", "weight"), ("strata", "variance stratum variable"),
-                                ("psu", "cluster (PSU) variable")):
-                xs, ys = [w["name"] for w in a[field]], [w["name"] for w in b[field]]
-                for x, y in zip(xs, ys):
-                    if x.upper() != y.upper() and (x, y) not in seen:
-                        seen.add((x, y))
-                        out.append((word, x, y, (x.upper(), y.upper()) in linked))
-        return out
 
     def search_index(self):
         """One row per variable page: its latest name, label, releases and question text."""

@@ -40,7 +40,7 @@ KIND_TITLES = {
 # The modules whose code shapes the generated views. A change to any of them can change agent/,
 # docs/ or export/ while the inputs stay the same, so each manifest records their hash and
 # pdt check (C8) compares it (STANDARD.md §7).
-GENERATOR_MODULES = ("views.py", "site.py", "sitecommon.py", "site_home.py", "site_about.py", "site_using.py",
+GENERATOR_MODULES = ("views.py", "site.py", "sitecommon.py", "sitemodel.py", "site_home.py", "site_about.py", "site_using.py",
                      "site_release.py", "site_variable.py", "site_changes.py", "export.py", "chains.py",
                      "ranges.py", "search.py", "compare.py", "diff.py", "vocab.py", "using.py", "lineages.py",
                      "derive.py", "universe.py", "design.py", "names.py")
