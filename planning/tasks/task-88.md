@@ -62,3 +62,7 @@ Small fixes to the site generator and `load`, noticed during Tasks 80, 82, 83 an
   - Fix 5: accepted. With design=True, `load` joins the design columns from the table the design declares, and raises an error when none is declared.
   - Fix 3: accepted for every dataset. The report quotes each table's declared description.
   - The ~6,500 other deleted pages: left as 404s.
+- 2026-12-01 (red): fix 2 reverted on v031 (e66c44c, 62ffc3f): no 404.html, `old_paths` or alias pages for lineage aliases. Fixes 4, 6 and 7, which came after it, are kept; resolving the revert's conflicts in sitemodel.py and test_sitemodel.py kept `is_derived` and `concepts`. Checks:
+  - 518 tests pass, 1 skipped. The snapshots match without an update, apart from fix 2's two deleted pages (nsfg 404 and CMBIRTH@1982).
+  - All 19 sites rebuilt and compared with 1a742d5, version numbers blanked: 13,304 files, none added or removed. The only files that differ are cps-asec about and using; nlsy97 USING.md; nsfg index, search-index.js, using, EVRMARRY_H, and MAREND01_H in female and male.
+  - Internal links on all 19 rebuilt sites: 170,132, none broken.
