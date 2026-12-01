@@ -87,7 +87,10 @@ def examples(repo):
     waves = []
     if wave_col and latest:
         seen = {a.get("wave") for rec in repo.tables[latest].get(table, []) for a in rec.get("availability") or []}
-        waves = sorted(w for w in seen if w is not None)[-2:]
+        # waves can mix numbers and text (NLSY97's years and its cross-round XRND): the latest numeric
+        # waves when there are any, else the last in text order
+        numeric = sorted(w for w in seen if isinstance(w, (int, float)) and not isinstance(w, bool))
+        waves = numeric[-2:] or sorted(str(w) for w in seen if w is not None)[-2:]
     stack = not wave_col or len(current) == 1
     return {"table": table, "key": key, "variables": variables, "weights": weights, "wave_col": wave_col,
             "waves": waves, "current": current, "latest": latest, "stack": stack, "wave_label": wave.get("label")}

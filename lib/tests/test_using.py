@@ -24,3 +24,17 @@ def test_views_write_the_client_contract(nsfg_like):  # noqa: F811
     index = (nsfg_like / "agent" / "index.md").read_text()
     assert index.index("## Variables across releases") < index.index("## Releases")
     assert "| `MARITAL` | r1–r3 | MAR |" in index
+
+
+def test_examples_with_mixed_waves(tmp_path):
+    """Waves that mix numbers and text (NLSY97: 1997-2021 and XRND) don't break the examples."""
+    import pandas as pd
+    from pdt.using import examples
+    from pdt.check import Repo
+    from test_load import make, rec
+    avail = [{"wave": 2019}, {"wave": 2021}, {"wave": "XRND"}]
+    root = make(tmp_path / "mix", [("v", "current", None, {None: ["ID"]}, {})],
+                {("v", None): [rec("v", None, "ID", availability=avail), rec("v", None, "X", availability=avail)]},
+                {("v", None): pd.DataFrame({"ID": [1], "X": [2]}, dtype=object)},
+                dims={"wave": {"label": "round", "column": "ROUND"}})
+    assert examples(Repo.load(root))["waves"] == [2019, 2021]
