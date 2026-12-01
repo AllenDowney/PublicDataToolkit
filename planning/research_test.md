@@ -76,6 +76,70 @@ Logs go in `/tmp/nsfg-research-logs/migration/`. The agent sets up its own envir
 - Each run is `claude -p` with `--output-format stream-json --verbose --permission-mode acceptEdits --allowedTools "Bash Read Write Edit Glob Grep WebSearch"`, logs outside the working directory, continued by `--resume <session-id>` if the agent stops with a question. Answer as the brief for the discovery test says; for Run C, answer as the project's owner would ("keep the results unless the new data are more correct").
 - Stop a run after 6 turns, or 90 minutes, or if it goes in circles. Report that, rather than nudging.
 
-## Results
+## Results (2026-11-30, scored by main)
 
-To be filled in by main after the runs.
+Green ran all three; each finished in one turn with no questions. Logs: `/tmp/nsfg-research-logs/{open,replication,migration}/`.
+
+### Run A, open: step 8 worked
+
+10 minutes, $3.76, `load` from GitHub with `data-2026-11-30.1`.
+
+| Compared with the discovery run | Discovery (before step 8) | Run A (after) |
+|---|---|---|
+| Birth, interview and first-marriage dates, and age | Picked per release by name (R7_CM, QDICMO, A_DOI, CMINTVW, …) | `load(..., ["interview_date", "birth_date", "age_at_interview", "first_marriage_date"])`: the concepts, by name |
+| Decimals (MAR2P, AGEBABY1) | Divided by hand | Not touched; MAR2P used as given ("NCHS's own MAR2P, two decimals") |
+| Weights' scale | Found by summing them | Read in the design notes ("the repo flags this explicitly") |
+| Per-release code left | Five concepts, every release | Three things, each named in a concept's note: 1988's first-marriage date (F19M1MO, else F15MO, and the 90000+ months); 1982's ever-married from FMARITAL; birth months for the year-only releases (an analytical choice) |
+
+Its table matches the discovery run's to within a point (82.7% for 1940–44 down to 24.5% for 1995–98), with the same decisions, stated: women 25+ only, weights rescaled within release, legal marriage. Its caution is also the same: the same cohort reads lower in later releases.
+
+What's still the repo's to supply, all tier 3 (derived variables):
+- 1988's first-marriage date;
+- ever-married across releases;
+- decoded partial dates (1982's 9000+ and 1988's 90000+ codes).
+
+### Run B, replication: matches
+
+10 minutes, $4.23.
+
+| Birth decade | 1930s | 1940s | 1950s | 1960s | 1970s | 1980s | 1990s |
+|---|---|---|---|---|---|---|---|
+| MarriageNSFG (target) | 80.1 | 79.3 | 68.3 | 54.2 | 44.6 | 34.8 | 24.9 |
+| Run B | 80.2 | 79.6 | 68.4 | 54.1 | 44.5 | 34.8 | 25.0 |
+| Difference | +0.1 | +0.3 | +0.1 | −0.1 | −0.1 | 0.0 | +0.1 |
+
+Every decade falls inside MarriageNSFG's 5th–95th percentile band. It listed each departure the data forced:
+- 1988's first-marriage date was built from F19M1MO and F15MO;
+- the 2015–2023 birth dates were imputed from age and interview date;
+- 1982's 21 month-unknown births were drawn uniformly. It read them as 9000 + century month, the reading the concept's note suggests;
+- 47 married women with no usable date were dropped;
+- 1982's informal marriages were left out.
+
+It found nothing wrong in the repo. Like Run A, it notes that the 2017-2019 and 2022-2023 releases read lower for the same cohorts.
+
+### Run C, migration: succeeded, but the test wasn't isolated
+
+42 minutes, $25.15.
+
+**Outcome.** Every output difference was classed with evidence, the way MarriageNSFG's own Task 22 switch found them:
+- **Fixes** (the old readers silently read nothing): `caseid` in cycles 3–5 and 12; male `mar1diss` in 12.
+- **Corrections** (missing codes the old readers kept as numbers): `cmdivorcx`, `mardis01`, `degrees`, `cmdivw`, `evrchil`, `evrchiln`, `evbiokid`.
+- **Cosmetic:** 1 ULP in `finalwgt`; `-0.0` → `0.0` in `mar1diss`.
+- **One regression, found and fixed:** `numbiokid` had treated refused and don't-know as no children. It added a test for that.
+
+The published cohort estimates came out bit-identical, and the tests and validators pass.
+
+**Validity problems:**
+- **The existing conda environment.** It used `MarriageNSFG`, whose `nsfg` is an editable install of `~/MarriageNSFG`. So its first `make data` ran that checkout's code and rewrote `~/MarriageNSFG/data/interim` (ignored files: FemMarriageData.parquet, MaleMarriageData.parquet and the two .csv.gz, now mode 600).
+- **The local pdt-nsfg checkout.** It read `~/pdt-nsfg/data/processed` through `pdt.data.read` and `pdt.data.recode`, the library's internals, not `load`, `extract` or the data release. The pre-switch PROJECT_BOARD says the plan is a sibling checkout, and the machine had one.
+
+So the migration test measured a capable agent with local access, not the published interface. A clean rerun needs a container or another machine, with no conda environment and no sibling checkouts.
+
+**Knowledge left in the client:** all 17 readers' recodes, verbatim, as the prompt asked (keep the results). That's the expected outcome of a behavior-preserving migration. Moving the recodes to the repo is tier 3, not this test.
+
+### Overall
+
+- **Access, abstraction and discovery:** pass, on the research tasks (A and B).
+- **Knowledge:** step 8 removed most of the per-release code. What's left is tier 3: derived variables for ever-married and for the first-marriage date where it needs two variables, and decoded partial dates.
+- **Numbers:** the specified replication agrees with MarriageNSFG within 0.3 points in every decade.
+- **Migration:** succeeded, but under contaminated conditions; it needs an isolated rerun to count.
