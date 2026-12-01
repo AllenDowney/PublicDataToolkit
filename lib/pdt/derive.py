@@ -246,7 +246,7 @@ def describe(recipe):
         parts = []
         for i, opt in enumerate(recipe["inputs"]):
             w = opt.get("when")
-            parts.append(("" if i == 0 else "else ") + opt["input"] + (f" where {w['input']} {w['test']} {w['value']}"
-                                                                       if w else "") + " where it has a value")
+            parts.append(("" if i == 0 else "else ") + opt["input"] + " where it has a value"
+                         + (f" and {w['input']} {w['test']} {w['value']}" if w else ""))
         return "; ".join(parts)
     return str(recipe)
