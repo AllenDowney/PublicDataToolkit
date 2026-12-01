@@ -17,3 +17,43 @@ Small fixes to the site generator and `load`, noticed during Tasks 80, 82, 83 an
 ## Progress
 
 - 2026-12-01 (Allen): hand the generator fixes to red.
+
+- 2026-12-01 (red): started in a worktree, `~/pdt-toolkit-v031`, branch `v031` from 1a742d5, version 0.3.1.
+- 2026-12-01, fix 5, what's still wrong before fixing it: pdt-nlsy97's USING.md example (v0.2.16) is
+
+  ```python
+  load("path/to/pdt-nlsy97", ["MAR_STATUS_1994.01", "MAR_STATUS_1994.02"], table="person", waves=[1997])
+  ```
+
+  - It fails: `KeyError: no variable 'SURVEY_YEAR'`. The picker passes `waves=` whenever the dataset has a wave column, but SURVEY_YEAR is only in person_year.
+  - It picks the person table, because the two tables tie on releases and person has more variables. person_year has the wave column, the key (PUBID, SURVEY_YEAR) and the weight.
+  - Its variables are two months of the event-history array (January and February 1994), when most respondents were 12 to 16. They come first because the person table's records count 1997 and XRND as waves.
+  - It has no weight, since the person table has none.
+- 2026-12-01 (red): all seven done, locally, on branch `v031` (toolkit 0.3.1, in `~/pdt-toolkit-v031`); not merged, pushed or tagged.
+
+  | # | Commit | What changed | Snapshot pages changed |
+  |---|---|---|---|
+  | 1 | c7ac82f | `SiteModel.releases_caution` gives the wave caution when each release is one wave. About's Releases section and Using's Combine releases show it. | pdt-cps-asec about, using |
+  | 2 | 08a9a7b, 56c67f7 | Lineage aliases (CMBIRTH@1982) get alias pages. A new `404.html` sends older paths to the variable's page, from `SiteModel.old_paths`. | pdt-nsfg 404 and CMBIRTH@1982 (both new) |
+  | 3 | 0ca82cd | `load`'s report has a `rows` caution quoting the table's declared `description` (CPS ASEC: noninterviewed households, weight 0, HTOTVAL 0). | none (tested in test_load.py) |
+  | 4 | 38d0e93 | `SiteModel.concepts`; the home page lists the concepts, and the search index has a row per concept. | pdt-nsfg index |
+  | 5 | 6be9988, 62eebf7 | The USING.md picker takes the table with the wave column. `load` joins design columns from the table the design declares. | pdt-nlsy97 USING.md (USING.md snapshots added in 6be9988) |
+  | 6 | 3819ee8 | `SiteModel.is_derived`; a derived variable's Across releases speaks of its own label and codes. | pdt-nsfg EVRMARRY_H |
+  | 7 | 21393d7 | Examples on the site and in USING.md rank derived variables after the publisher's. | pdt-nsfg using |
+
+- Findings:
+  - **Fix 2, which old URLs break.** I listed every variable page deleted in each site's git history (rename detection off) that doesn't exist now under its decoded name; `%40` and `@` are the same URL. I checked the ones from harmonization live, and all 379 returned 404:
+    - pdt-nsfg: 8 publisher spellings that differ only in case (`CaseID`, `agebaby1`, `mar1diss`, `pregnancy/agepreg` and others), 3 lineage aliases, and 115 older `NAME@release` pages from lineages joined since;
+    - BRFSS 4, CES 1, CPS ASEC 3, FARS 8, NHIS 1, PISA 17 and Pulse 219 older `NAME@release` pages.
+
+    A spelling that differs only in case can't be a file beside the page: the two collide in a checkout on macOS or Windows. So the redirect is a JavaScript `404.html`, which GitHub Pages serves for a missing path. Run in node, the 404 pages built from v031 send all 379 to pages that exist. Not covered: about 6,500 pages deleted for other reasons, such as variables dropped from a scope and an older per-release layout. Pulse has 5,760 of them.
+  - **Fix 3:** many datasets declare a table description that says what a row is (MEPS persons with weight 0, NLSY97's missed rounds, Chicago's one row per murder victim). So the caution relays any table's description, not just CPS ASEC's.
+  - **Fix 4:** the concepts were missing from all three places. The home page didn't list them, the search index had no rows for them, and a variable list exists only for long-list sites, which NSFG isn't.
+  - **Fix 5:** with person_year, the example's `design=True` raised `KeyError: 'VSTRAT'`. NLSY97 declares its strata and PSU in the person table (`design.table`, `design.key`), and `load` didn't read them from there. Now it does, and a LoadError replaces the KeyError when no table is declared. The new example runs on the local build: 17,968 rows for 2021 and 2023, and the design weight sums to 19,378,452 in each round, which matches NLS's Table 1.
+  - **Fix 6:** the "how connected" column ("not connected directly") and the "nothing in the documentation" note also assumed the publisher's documentation. They're reworded too. The recipe isn't compared, and the page now says so.
+- Checks: 529 tests pass, 1 skipped. I built all 19 sites with main's code (1a742d5) and with v031, 13,304 files each, and compared them with version numbers blanked. Every site gains `404.html` (the GSS's is the largest, 319 KB). pdt-nsfg also gains three alias pages. Beyond that, only these files differ:
+  - pdt-cps-asec: about and using;
+  - pdt-nlsy97: USING.md;
+  - pdt-nsfg: index, search-index.js, using, EVRMARRY_H, and MAREND01_H in female and male.
+
+  Nothing else changed.
