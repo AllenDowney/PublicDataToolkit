@@ -1,0 +1,2 @@
+CMBIRTH@1982
+CMBIRTH@1982 is an earlier name of this variable: variables/female/CMBIRTH.html .

@@ -96,6 +96,18 @@ class SiteModel:
                 path = f"{stem}/{file_name(name)}"
                 if path.lower() not in taken and path not in self.aliases:
                     self.aliases[path] = target
+        # ... and the names a merge or a hand rename retired (metadata/lineages.jsonl `aliases`:
+        # CMBIRTH@1982, the page of 1982's CMBIRTH before it was linked across the gap to 2002).
+        for e in lineages_mod.read(self.root) or []:
+            if e.get("status", "active") != "active" or not e.get("aliases"):
+                continue
+            target = next((self.page_of[lineages_mod.key(m)] for m in e["members"]
+                           if lineages_mod.key(m) in self.page_of), None)
+            stem = "/".join(["variables"] + ([e["table"]] if e.get("table") else []))
+            for a in e["aliases"]:
+                path = f"{stem}/{file_name(a)}"
+                if target and path.lower() not in taken and path not in self.aliases:
+                    self.aliases[path] = target
         self.signature = {}
         for d in self.repo.derived:
             for rel, tab, rec in self.index.entries:
@@ -103,6 +115,30 @@ class SiteModel:
                 if (rec["name"] == t.get("variable") and t.get("release") in (None, rel)
                         and t.get("table") in (None, tab)):
                     self.signature.setdefault((rel, tab, rec["name"]), {})[d["property"]] = d
+
+    def old_paths(self):
+        """{lowercased path of a page without ".html", unescaped: page} for the names a variable's page could once have
+        had: every member's name, the publisher's spelling where the standard name differs (the NSFG's
+        CaseID), and the lineage aliases. Where a name is in more than one lineage of a table, the value is
+        {lowercased release: page} instead, read with the release of an old "NAME@release" page. Used by
+        404.html, since paths that differ only in case can't be separate files in a checkout."""
+        found = {}
+
+        def add(tab, name, rel, page):
+            stem = "/".join(["variables"] + ([tab] if tab else []))
+            found.setdefault(f"{stem}/{name}".lower(), {})[str(rel).lower()] = page
+        for (rel, tab, name), page in self.page_of.items():
+            add(tab, name, rel, page)
+            published = (self.records.get((rel, tab, name)) or {}).get("published_name")
+            if published and published != name:
+                add(tab, published, rel, page)
+        for path, page in self.aliases.items():
+            found.setdefault(unquote(path[:-5]).lower(), {})[""] = page
+        out = {}
+        for k, by_rel in found.items():
+            pages = set(by_rel.values())
+            out[k] = next(iter(pages)) if len(pages) == 1 else {r: p for r, p in by_rel.items() if r}
+        return out
 
     def var_path(self, release, table, name):
         """The page of a variable's record: its chain's page (one per variable across releases)."""
