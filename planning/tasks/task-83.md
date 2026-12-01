@@ -25,6 +25,21 @@ Releases of a dataset differ in ways from trivial (the NSFG's `CASEID` and `Case
 
   Five sites regenerated with it give unchanged pages and agent files, apart from version stamps and remote-dependent lines. Tests: 427.
 
+- 2026-12-01: tier 3, phase 2 built in pdt-nsfg (branch `derived-variables`, b5aacbe; not pushed). It has 39 derived records, defined in build/slice.yaml `derived:` and written by the build:
+  - **Month-unknown dates, decoded, each with a `_MONTH_UNKNOWN_H` flag:** 1982 CMBIRTH, R7_CM, F21_1CM, F22_1CM (9000 + cm, below 10000, by judgment from the data) and 1988 F15MO, F19M1MO, F26M1MO, F27M1MO (90000 + cm, below 99000, by analogy with QDICMO's labels). QDICMO and A_3 have no such values in the data, so they aren't decoded.
+  - **FIRST_MARRIAGE_CM_H (1988):** F19M1MO, else F15MO where FMARNO = 1.
+  - **EVRMARRY_H (every release):** FMARITAL ≠ 6 in 1982–1995, then EVRMARRY.
+  - **MAREND01_H (every release):** F18_1 and F23M1 recoded by their labels, then MAREND01.
+  - **Concepts:** 1982's interview_date and birth_date now use R7_CM_H and CMBIRTH_H; first_marriage_date gains 1988.
+
+  Checks:
+  - EVRMARRY_H gives 4,651, 5,290 and 6,844 ever married in 1982, 1988 and 1995, MarriageNSFG's validator counts;
+  - first_marriage_date covers every ever-married woman except 26 in 1988 (the replication run's 26 with no usable date);
+  - `pdt check` 0 failures (C3 recomputes every derived column);
+  - pdt-nsfg's tests pass.
+
+  Toolkit additions: `subtract_above` takes an optional `below`, and `describe` reads better (0.2.19, local; 428 tests).
+
 ## Decisions
 
 - 2026-11-30 (Allen): the NSFG's names now, as v0.2.10; the extract writes standard names by default; derived variables take a per-dataset suffix.
