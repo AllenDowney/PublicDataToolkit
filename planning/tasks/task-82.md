@@ -17,6 +17,13 @@ The design, with Allen's decisions: [`../v03_refactor.md`](../v03_refactor.md).
   - `GENERATOR_MODULES` now lists every module the views depend on. It had missed using.py, lineages.py, derive.py, universe.py, design.py and names.py.
 - Also on the branch: `remote.parse_spec` no longer mistakes a cache folder under the working directory for a local repo (4b25070).
 
+- 2026-12-01: phase 1, step 2b, first stage done, locally (v03-split, c87a057):
+  - **The model:** `lib/pdt/sitemodel.py` holds `SiteModel`, the state built from the records (lineages, page paths, code lists, histories) and 35 fact methods (designs, examples, changes, links, same-name reasons, paths, the kinds of release). `Site` inherits it.
+  - **Standalone:** `SiteModel(root)` builds no page.
+  - **Fact tests:** `lib/tests/test_sitemodel.py` checks facts without wording. NLSY97 person_year's weight is local and its strata and PSU are in person, on PUBID; FARS's releases are waves with no revisions; CPS ASEC's person key is (PH_SEQ, P_SEQ).
+  - **Sizes:** site.py is 1,160 lines, sitemodel.py 606.
+  - **Checks:** snapshots unchanged; 497 tests.
+
 ## Next
 
-Phase 1, step 2b: move the facts into `lib/pdt/sitemodel.py` and the prose into page modules, page by page, until every snapshot matches.
+Phase 1, step 2b, later stages: the three large page methods (`using` 451 lines, `variable_page` 362, `release_page` 331) still compute facts inline. Pull those into the model (VariableFacts, ReleaseFacts, the examples) one page at a time, each checked by the snapshots, until the page modules only format.
