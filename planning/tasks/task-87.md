@@ -62,3 +62,13 @@ Choices:
 ## Concepts
 
 Added for the pregnancy table, following the female and male pattern (one variable per release, one unit, from NCHS's labels): case_id (1988 SEQNUM), pregnancy_number (1982 BPREC, 1988 PREG_NUM, then PREGORDR), birth_order (1982 ORDER1, 2002 on BIRTHORD), baby_sex, pregnancy_before_first_marriage. Not added: pregnancy_outcome and age_at_pregnancy_end, because OUTCOME and AGEPREG have one name in every release and their lineages already give one column. A concept would also hide OUTCOME's code change. Not added for low birthweight: it's coded three ways. Checked with `pdt.loader.load` across all eleven releases.
+
+## Follow-up: Allen's decisions on the two link flags (2026-12-01), pdt-nsfg a149623
+
+- Implied decimals: rules nsfg_identical_documentation 0.8, nsfg_count_labels_reworded 0.3 and nsfg_same_name 0.3 record a pair whose implied decimals differ as `codes_changed`, never `same_item`. STANDARD.md §5.2 defines `codes_changed` as "The value set changed". `range_changed` requires "every code kept its meaning", and a stored number doesn't keep it (AGEPREG 2408 is 24.08 years in 2013-2015; 24 is 24 years in 2015-2017). The link's note says so.
+- BABYSEX 2002 -> 2022-2023: a hand link (Claude, 2026-12-01) with codes_changed, labels_changed and universe_changed, quoting both labels. slice.yaml hand links can now name `from_release` to join releases across a gap.
+- Links whose relations changed (3 of 452; no link added or removed):
+  - female AGEBABY1 2013-2015 -> 2015-2017: same_item -> codes_changed
+  - pregnancy AGEPREG 2013-2015 -> 2015-2017: same_item -> codes_changed
+  - pregnancy BABYSEX 2002 -> 2022-2023: codes_changed, labels_changed -> + universe_changed (rule -> hand)
+- Other notes that changed: 8 count-rule links cite rule 0.8 instead of 0.7. The 5 existing hand links' origin note now says "both releases' NCHS documentation" instead of "both cycles' codebooks". Records, corrections and lineages are unchanged, so `make data` wasn't rerun. `pdt check`: 0 failures. Views made with v0.3.0.
