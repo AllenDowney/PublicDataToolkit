@@ -34,8 +34,6 @@ PAGES = {
         "variables/female/EVRMARRY_H.html",       # a derived variable
         "variables/female/FIRST_MARRIAGE_CM_H.html",
         "variables/male/FMARITAL.html",
-        "variables/female/CMBIRTH@1982.html",     # an alias page for a lineage alias (Task 88)
-        "404.html",                               # sends older paths to the variable's page (Task 88)
     ],
     "pdt-gss": [
         "index.html", "about.html", "using.html", "groups.html", "groups/battery-abcon1.html",

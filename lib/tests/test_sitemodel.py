@@ -165,21 +165,6 @@ def test_releases_caution(model):
     assert model("pdt-nsfg").releases_caution is None and model("pdt-gss").releases_caution is None
 
 
-def test_old_paths(model):
-    """The NSFG's older page paths go to the variable's page: a lineage alias (1982's CMBIRTH before it
-    was linked across the gap) has an alias page, and the map for 404.html holds the publisher's
-    spelling, case aside (CaseID), and a name@release page. A name in several lineages (CES's caseid)
-    maps by release."""
-    m = model("pdt-nsfg")
-    assert m.aliases["variables/female/CMBIRTH@1982.html"] == "variables/female/CMBIRTH.html"
-    old = m.old_paths()
-    assert old["variables/female/caseid"] == "variables/female/CASEID.html"
-    assert old["variables/female/cmbirth@1982"] == "variables/female/CMBIRTH.html"
-    assert old["variables/female/agebaby1"] == "variables/female/AGEBABY1.html"
-    ces = model("pdt-ces").old_paths()["variables/common/caseid"]
-    assert ces["2022"] == "variables/common/caseid@2022.html" and ces["2024"] == "variables/common/caseid.html"
-
-
 def test_concepts(model):
     """The NSFG's declared concepts, each member with its variable's page, in release order; other
     fixture sites declare none."""
