@@ -367,3 +367,7 @@ Several Claude threads work at once. The coordinator is the thread named **"main
 ### Task 87 — NSFG pregnancy files for the earlier cycles
 
 `DONE (2026-12-01)`: every release has a pregnancy table, published in data release data-2026-12-01.3. pdt-nsfg had pregnancy files for its three latest releases only; the earlier cycles were added for MarriageNSFG, which doesn't need them. NCHS publishes one for every cycle from 1982 to 2015–2017. Add a `pregnancy` table to each, with the recent releases' variables, through a new data release. Plan: [`planning/nsfg_pregnancy_files.md`](planning/nsfg_pregnancy_files.md). Details: [`planning/tasks/task-87.md`](planning/tasks/task-87.md).
+
+### Task 88 — Generator fixes after v0.3 phase 1
+
+`DOING (red)`. Seven small fixes collected while the sites and `load` were built, held until phase 1 of Task 82 was out so each shows up as a reviewed snapshot diff: CPS ASEC's wave caution on the site, redirects for merged names, the noninterview caution in `load`'s report, concepts in the site index, NLSY97's example, a derived variable's "what changed" wording, and NSFG's first Using example. Details: [`planning/tasks/task-88.md`](planning/tasks/task-88.md).
