@@ -148,3 +148,31 @@ def test_resolve_sees_changes_to_the_tables():
     assert repo.resolve("w") == scan(repo, "w")
     repo.tables = {"r9": {None: [{"release": "r9", "name": "x"}]}}
     assert repo.resolve("x") == scan(repo, "x")
+
+
+def test_lazy_frame_converts_only_the_columns_read(tmp_path, monkeypatch):
+    """Task 89: to_pandas parses the file's whole pandas metadata on every read. A LazyFrame read hands it
+    only the columns read (the full GSS's 13,879 columns took 165 ms a column, 40 minutes in all), with the
+    same dtypes and token lists as reading the whole file."""
+    pytest.importorskip("pyarrow")
+    import pandas as pd
+    from pdt.check import LazyFrame
+
+    n = 400
+    frame = pd.DataFrame({**{f"v{i}": pd.array([1, None, 3], dtype="Int64") for i in range(n)},
+                          **{f"v{i}_code": pd.Categorical([None, ".i", None]) for i in range(n)}})
+    frame.attrs["pdt_tokens"] = {f"v{i}": [".i"] for i in range(n)}
+    path = tmp_path / "wide.parquet"
+    frame.to_parquet(path)
+    whole = pd.read_parquet(path)
+
+    lazy = LazyFrame(path)
+    for name in ["v7", "v7_code", "v399"]:
+        got = lazy[name]
+        assert got.dtype == whole[name].dtype and got.equals(whole[name])
+    both = lazy[["v1", "v1_code"]]
+    assert both.dtypes.equals(whole[["v1", "v1_code"]].dtypes)
+    assert both.attrs["pdt_tokens"] == {"v1": [".i"]}
+    assert lazy[lazy["v2"].notna()]["v2"].tolist() == [1, 3]
+    meta = lazy._table(["v1", "v1_code"]).schema.metadata[b"pandas"]
+    assert [c["name"] for c in json.loads(meta)["columns"]] == ["v1", "v1_code"]

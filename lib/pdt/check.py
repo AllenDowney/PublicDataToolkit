@@ -951,13 +951,33 @@ class LazyFrame:
 
     CACHE = 8
 
-    def __init__(self, path, mask=None, _file=None):
+    def __init__(self, path, mask=None, _file=None, _pandas=None):
         import pyarrow.parquet as pq
         self.path = path
         self._file = _file or pq.ParquetFile(path)
         self._names = self._file.schema_arrow.names
         self._mask = mask           # a numpy bool array over the file's rows, or None
         self._cache = {}
+        self._pandas = _pandas if _pandas is not None else self._pandas_metadata()
+
+    def _pandas_metadata(self):
+        """The file's pandas metadata, parsed once, or None: (the rest, {column: its entry}, the attrs
+        stored under PANDAS_ATTRS or None). A read gives to_pandas only the read columns' entries, and
+        their token lists in attrs.
+
+        Task 89: pyarrow attaches the whole file's metadata to every column read, and to_pandas parses
+        it each time. For the full GSS (13,879 columns, 2 MB of it) that took 165 ms a column and made
+        the data checks take 40 minutes; with only the columns read, under 10 ms."""
+        import json
+        stored = self._file.schema_arrow.metadata or {}
+        if b"pandas" not in stored:
+            return None
+        meta = json.loads(stored[b"pandas"])
+        if any(isinstance(i, str) for i in meta.get("index_columns") or []):
+            return None             # an index stored as a column: keep the whole metadata
+        entries = {c.get("field_name", c.get("name")): c for c in meta.get("columns", [])}
+        attrs = json.loads(stored[b"PANDAS_ATTRS"]) if b"PANDAS_ATTRS" in stored else None
+        return {k: v for k, v in meta.items() if k != "columns"}, entries, attrs
 
     @property
     def columns(self):
@@ -970,8 +990,32 @@ class LazyFrame:
     def __len__(self):
         return self._file.metadata.num_rows if self._mask is None else int(self._mask.sum())
 
+    @staticmethod
+    def _these_tokens(attrs, names):
+        """attrs with pdt_tokens cut to the named columns."""
+        if not isinstance(attrs, dict) or not isinstance(attrs.get("pdt_tokens"), dict):
+            return attrs
+        tokens = attrs["pdt_tokens"]
+        return dict(attrs, pdt_tokens={n: tokens[n] for n in names if n in tokens})
+
+    def _table(self, names):
+        """The arrow table to_pandas converts: the columns, with only their pandas metadata."""
+        import json
+        table = self._file.read(columns=list(names))
+        if self._pandas:
+            rest, entries, attrs = self._pandas
+            cols = table.column_names
+            meta = dict(rest, columns=[entries[n] for n in cols if n in entries])
+            if "attributes" in rest:
+                meta["attributes"] = self._these_tokens(rest["attributes"], cols)
+            new = {**table.schema.metadata, b"pandas": json.dumps(meta).encode()}
+            if attrs is not None:
+                new[b"PANDAS_ATTRS"] = json.dumps(self._these_tokens(attrs, cols)).encode()
+            table = table.replace_schema_metadata(new)
+        return table
+
     def _read(self, names):
-        frame = self._file.read(columns=list(names)).to_pandas()
+        frame = self._table(names).to_pandas()
         if self._mask is not None:
             frame = frame[self._mask].reset_index(drop=True)
         return frame
@@ -994,7 +1038,7 @@ class LazyFrame:
             full = self._mask.copy()
             full[full] = mask
             mask = full
-        return LazyFrame(self.path, mask, self._file)
+        return LazyFrame(self.path, mask, self._file, self._pandas)
 
     def duplicated(self, names):
         return self._read(names).duplicated()
