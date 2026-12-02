@@ -216,3 +216,27 @@ Built with `git archive v0.4.1` in a fresh `mktemp -d`; every build under the 6 
   - **For main:** NCHS types AGE_R "response" in the female files and "computed" in the male files of 2022-2023 and 2024-2025 (both "FC A-2b"). The roles follow NCHS, so women's AGE_R says "who was asked" and men's says "who is included". CMINTVW is a recode by NCHS's type ("computed"), while the earlier interview dates are administrative.
 - 2026-12-02 (Allen): v0.4.2 held (branch v042, 53b8cd7: five generator fixes from step 2, 529 tests). Allen asked whether the refactor failed, since a toolkit change still means updating every site. Diagnosis: v0.3 made changes safe and reviewable, not rarer; the per-site cost comes from committed views pinned to an exact version (C8), from prose branches that new declarations reach for the first time, and from releasing the toolkit after each finding. Decision: be strategic about what to update and when. Toolkit fixes are batched and tagged at natural points; each tag's 19-site diff lists the sites it affects, as corrections or wording; a site is updated for its own content, a correction, or a planned sweep. For step 2: the sites finish on v0.4.1; at the end of phase 2, one tag with v0.4.2's fixes and anything found by then, then one sweep (regenerate, push, data releases).
 - Held for the end-of-phase-2 tag (with v042's five fixes): a replicate set per weight in the schema. NCVS has eight sets, one for each of its weights (Task 91, blue); `design.replicates` takes one. Probably a `replicates` entry on a weight object.
+- **pdt-nlsy97** (a994223, local). C13 reports 0 inferred, and `pdt check` 0 failures, with the data rebuilt. Only roles changed in the records.
+  - **Declared:** 1997-2023 is `kind: cumulative`: NLS's one cohort file holds every round, and SURVEY_YEAR is the wave column. person is `shape: as_published`, and person_year is `long_from_wide`. person_year's design has `table_holds: [VSTRAT, VPSU]`, which are in person.
+  - **Roles,** by rule `nlsy_role` 0.1:
+    - identifier: the tables' keys (PUBID; SURVEY_YEAR in person_year);
+    - weight and design: SAMPLING_WEIGHT_CC, VSTRAT, VPSU;
+    - recode: NLS's created variables (CV_ names, the MAR_STATUS event-history array). NLS's Types of Variables page: "Created variables based on responses to more than one data item";
+    - administrative: the KEY! round-1 symbols and RNI. The page: symbols "are used by the NLSY97 CAPI software to determine the flow of the interview", and "survey staff create a symbol indicating the respondent's sex";
+    - answer: the questions with text.
+    - By hand, CV_SAMPLE_TYPE is administrative: cross-sectional sample or oversample, fixed at selection, not computed from answers.
+  - **Counts over 397 records:** recode 375, answer 10, administrative 6, identifier 3, design 2, weight 1.
+  - **Pages,** compared with HEAD's records built with the same v0.4.1, since HEAD's pages were made with v0.3.2: 8 of 405 changed beyond the new "Role" row.
+    - The five CV_ variables with a reference period (CV_AGE_INT_DATE, CV_HGC_EVER_EDT, CV_INCOME_FAMILY, CV_MARSTAT_COLLAPSED, CV_WKSWK_DLI_ALL) were answers ("Kind of answer", "the response codes") and are now recodes ("Kind of value", "its values" or "its codes"). Right. They still say "the question", because the build keeps their text as a question to carry its reference period. That's slightly odd for a recode, but it's generator wording.
+    - CV_SAMPLE_TYPE drops "its definition". Right.
+    - About and Using differ only because the comparison copy has no git remote.
+- **pdt-cps-asec** (4d67791, local). C13 reports 0 inferred, and `pdt check` 0 failures, with the data rebuilt. Only roles changed in the records.
+  - **Declared:** each year 2019-2025 is `kind: wave`. No design.table, and no replicate weights in the repo. One weight per table, so no `applies_to`.
+  - **Roles:**
+    - by rule `cps_asec_role` 0.1: the keys and other identifiers by measure (the sequence numbers, A_LINENO, PEPAR1 and PEPAR2, which point to a parent's line); the weights; the allocation flags (`flag_for`); and an answer where there's question text or the dictionary's label is the question (A_HGA, PEHSPNON, HRSWK);
+    - by hand in slice.yaml `roles`, the same in every year: answers A_AGE, A_SEX, A_MARITL and A_EXPRRP, the roster items, which Census allocates when missing; recodes PRDTRACE (CPS's PR names), PEMLR ("Major labor force recode"), the person, family and household counts, the income totals, FKIND, FTYPE, FPOVCUT and PERLIS; administrative H_YEAR, GESTFIPS (from the sample address) and FL_665 (supplement interview status).
+  - **Counts over 308 records:** recode 84, identifier 70, flag 63, answer 49, weight 21, administrative 21.
+  - **Pages,** compared with HEAD's records built with v0.4.1: 18 variable pages changed beyond the "Role" row, plus About and Using from the comparison copy.
+    - A_AGE, A_SEX, A_MARITL, PEHSPNON and HRSWK now say "who was asked" and "Kind of answer". They keep the line that names their allocation flag. Right. HRSWK and A_AGE are numbers that say "the response codes", the wording fixed in v0.4.2.
+    - H_NUMPER, HTOTVAL, FKIND, FTOTVAL, FTYPE, FPERSONS, FPOVCUT, PEARNVAL, PEMLR, PERLIS, PTOTVAL and PRDTRACE now say "its definition and" and carry the recode caution. Right.
+    - A_EXPRRP is now an answer. Right: it's the roster's relationship question.
