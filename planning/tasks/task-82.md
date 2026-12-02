@@ -104,3 +104,27 @@ Each was regenerated with the tagged v0.4.0 (`git archive v0.4.0` into `mktemp -
   - The problem: with no `design` declared, the pages now name the first `weight` record as "the file's weight", on 2,127 pages, and add it to every extract command. Those are V2116, V3080 and V4527. BJS's publications use the collection-year weights (WGTHHCY, WGTPERCY, WGTVICCY), and V4527 is "NOT adjusted for series crimes".
   - Choices: declare NCVS's design (several weights per file; two replicate sets per file, with no method in the codebook; strata and PSU only in household), or have the generator not pick a weight from roles when no design is declared.
   - Also found: the codebook parser put "Q1)", the end of a wrapped label, into the question text of the 320 INCREPWGT and VICREPWGT records.
+- 2026-12-02, pdt-nhanes (8340ca1; v0.4.0, pinned). C13 reports 0 inferred; 0 failures.
+  - **Declared:**
+    - each release's `kind: wave`; 2017-March 2020 is one NCHS file, not a compilation of this repository's releases;
+    - `table_holds` on the nine dpq, bmx and ghb tables: the MEC weight, SDMVSTRA and SDMVPSU, except GHB 2021-2023, whose WTPH2YR is in its own file (strata and PSU only).
+    - No `applies_to`: the demo file's design lists the interview weight first, and NCHS doesn't tie WTMEC2YR to named demographics.
+  - **Roles:** rule nhanes_role (identifier, design and weight; the variable type; measurements in bmx and ghb are observed). Hand roles in slice.yaml, with NCHS's words, for the demographics NCHS derives and for BMI, BMI category and average SAD. Counts over 213 records: administrative 59, recode 51, answer 45, observed 33, identifier 12, weight 7, design 6.
+  - **Build fix:** the variable-type rule's "status" ending made marital and citizenship status administrative. It now catches only status codes, RIDSTATR, comments, SDDSRVYR, and the interview's language, proxy and interpreter items (SIA..., FIA..., MIA..., AIA...).
+  - **Pages:** 42 of 115 changed, all demo or bmx variable pages. Each is right:
+    - the interview language, proxy and interpreter items are administrative, with "who is included" instead of "who was asked";
+    - DMDCITZN and DMDMARTL are answers;
+    - the derived demographics and computed measures are recodes, with the inputs caveat.
+    - BMXBMI says "its definition and codes" though it has no codes; main's v0.4.1 makes that "values".
+- 2026-12-02, pdt-brfss (a351950; v0.4.0, pinned). C13 reports 0 inferred; 0 failures.
+  - **Declared:** each year's `kind: wave`.
+  - **Roles:** rule brfss_role from the variable type. Counts over 295 records: answer 152, recode 78, administrative 26, design 26, weight 13.
+  - **Fix:** _STATE was typed design by the build. CDC's design variables are _STSTR, _PSU and _LLCPWT; _STATE is in the codebook's record identification section, so it's now administrative.
+  - **Pages:** 11 of 237 changed: eight _STATE pages (now "administrative") and three SEXVAR pages ("Kind of answer", "the response codes"; SEXVAR is the respondent's sex, asked). Right.
+- 2026-12-02, pdt-nhis (see the commit in the report; v0.4.0, pinned; daaf export rebuilt). C13 reports 0 inferred; 0 failures.
+  - **Declared:** each year's `kind: wave`. No design.table, so no `table_holds`; one weight per file, so no `applies_to`.
+  - **Roles:** rule nhis_role. Identifiers by measure; flag_for gives flag; SRVY_YR is administrative; otherwise the variable type gives the role. SEX_A and AGEP_A in 2019-2022 are recode by hand, as NCHS's 2023-2024 codebooks mark them. Counts over 231 records: recode 81, answer 78, identifier 30, design 18, administrative 9, weight 9, flag 6.
+  - **Pages:** 7 of 90 changed. Each is right:
+    - IMPINCFLG_A is a flag, not a recode; POVRATTC_A and RATCAT_A say it marks their imputed values, and their commands extract it; Using explains imputation flags;
+    - HISPAN_I and RACERPI2 (2016-2018) are recodes, with "who is included", not "who was asked";
+    - SRVY_YR is administrative.
