@@ -37,3 +37,9 @@ The design, with Allen's decisions: [`../v03_refactor.md`](../v03_refactor.md).
 Release v0.3.0 (phase 1 complete): merge v0220's 4eacc36 (the USING.md note on new data releases) into v03-split, then merge to main, tag and push with Allen's OK. Then phase 2 (declared fields).
 
 - 2026-12-02 (Allen): start phase 2. The specification is in [`../v03_refactor.md`](../v03_refactor.md) ("Phase 2 specification"): the fields, the roles, C13, and the steps. Released as v0.4.0. One change from the design: `revision` isn't a release `kind`, since `supersedes` says it.
+- 2026-12-02: phase 2, step 1 done, locally (toolkit branch v040, 2f3118e, version 0.4.0):
+  - **Fields:** releases' `kind`, `built_from` and `supersedes`; tables' `shape`; `design.table_holds`; weights' `applies_to`; records' `role` (nine roles, STANDARD §4.1). Strata and PSU stay plain names, which every reader expects; `table_holds` says which design variables `design.table` holds.
+  - **Code:** `lib/pdt/declared.py` reads each field and falls back to the old inference. The site model, the page modules and `load` use it; a declared role overrides, and an absent one gives each page's old expression.
+  - **C13** (warn) reports what was inferred, by field. `applies_to` isn't reported: the GSS's five weights are alternatives, not per-variable weights.
+  - **Checks:** 526 tests (6 new in test_declared.py). All 19 sites built with v0.3.2 and with v040 are identical (13,304 files) apart from versions. USING.md snapshots now blank the toolkit pin.
+  - **C13 today:** every site lacks release kinds and roles; NHANES (9 tables) and NLSY97 (1) lack `table_holds`; NLSY97 lacks `shape`; the GSS and YRBSS each have a superseded release that nothing names.
