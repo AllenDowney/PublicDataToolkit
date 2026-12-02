@@ -282,7 +282,8 @@
               "code_of",
               "source_columns",
               "implied_decimals",
-              "code_list"
+              "code_list",
+              "role"
             ]
           },
           "additionalProperties": {

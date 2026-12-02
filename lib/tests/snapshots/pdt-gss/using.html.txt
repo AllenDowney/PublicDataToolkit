@@ -27,7 +27,7 @@ Each variable with missing-value codes has a value column and a companion __code
 Make an extract
 From Python, name the release, the data file, the variables, and what each kind of missing value should become:
 from pdt.extract import extract
-ex = extract(".", "7224r3a", ['id', 'year', 'age', 'sex', 'wtssps', 'vstrat', 'vpsu'], missing={"dk": "DK", "no_answer": "No answer"})
+ex = extract(".", "7224r3a", ['year', 'id', 'age', 'sex', 'wtssps', 'vstrat', 'vpsu'], missing={"dk": "DK", "no_answer": "No answer"})
 ex.frame # a pandas DataFrame
 ex.report # what the extract relied on
 Missing values of the kinds you name are replaced with the value you give; other missing values are left empty. The extract doesn’t recode answers or harmonize variables.

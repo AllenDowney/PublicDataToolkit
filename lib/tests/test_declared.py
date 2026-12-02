@@ -98,3 +98,12 @@ def test_c13(nlsy):
     res = Result()
     check_declared(Repo.load(nlsy), res)
     assert [r for r in res.reports if "kind" in r or "shape" in r or "table_holds" in r] == []
+
+
+def test_role_provenance_validates():
+    """A build records where a role came from in provenance.fields (Task 82 phase 2; green's NSDUH)."""
+    import json
+    root = Path(__file__).resolve().parents[2] / "schema"
+    schema = json.loads((root / "variable.schema.json").read_text())
+    fields = schema["properties"]["provenance"]["properties"]["fields"]["propertyNames"]["enum"]
+    assert "role" in fields

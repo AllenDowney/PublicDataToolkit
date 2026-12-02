@@ -44,8 +44,9 @@ class SiteVariablePages:
         asked = F.asked
         who = "who was asked" if asked else "who is included"
         parts = (["the question"] if F.has_question else []) + ([who] if rec.get("universe") else [])
-        codes = ("the response codes" if asked else "its definition and codes" if F.is_recode
-                 else "its codes" if F.has_valid_codes else "its values")
+        codes = ("the response codes" if asked
+                 else ("its definition and " if F.is_recode and not F.has_question else "its ")
+                 + ("codes" if F.has_valid_codes else "values"))
         what = ", ".join(parts + [codes])
         if self.waves_in_file and rec.get("availability"):
             what += f", the {self.plural('wave')}" + (f" and {self.plural('form')}" if F.on_forms else "") \

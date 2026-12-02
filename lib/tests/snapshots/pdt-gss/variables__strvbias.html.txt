@@ -33,7 +33,7 @@ year ballot A ballot B
 ✓ means asked on that ballot, where the documentation gives no count.
 Get the data
 from pdt.extract import extract
-ex = extract(".", "7224r3a", ['id', 'year', 'strvbias', 'wtssps', 'vstrat', 'vpsu'], missing={"dk": "DK", "no_answer": "No answer"})
+ex = extract(".", "7224r3a", ['year', 'id', 'strvbias', 'wtssps', 'vstrat', 'vpsu'], missing={"dk": "DK", "no_answer": "No answer"})
 ex.frame
 wtssps is the file’s weight, and vstrat and vpsu are its variance strata and clusters. See Using pdt-gss to set up, get the data, and load it from Python.
 Across releases

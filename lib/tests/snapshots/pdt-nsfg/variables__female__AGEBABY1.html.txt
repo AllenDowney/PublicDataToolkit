@@ -2,7 +2,7 @@ AGEBABY1
 National Survey of Family Growth › 2024-2025 / female About · Using pdt-nsfg
 AGEBABY1
 R's age at first live birth
-This page documents AGEBABY1 in the 2024-2025 female respondents file: who is included, its definition and codes, and how to load it. It also traces how it changed across releases and shows where each fact came from.
+This page documents AGEBABY1 in the 2024-2025 female respondents file: who is included, its definition and values, and how to load it. It also traces how it changed across releases and shows where each fact came from.
 Release
 2024-2025 / female
 Name in the file
