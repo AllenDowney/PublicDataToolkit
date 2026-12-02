@@ -160,3 +160,31 @@ Each was regenerated with the tagged v0.4.0 (`git archive v0.4.0` into `mktemp -
     - IMPINCFLG_A is a flag, not a recode; POVRATTC_A and RATCAT_A say it marks their imputed values, and their commands extract it; Using explains imputation flags;
     - HISPAN_I and RACERPI2 (2016-2018) are recodes, with "who is included", not "who was asked";
     - SRVY_YR is administrative.
+
+## orange: GSS, ANES CDF, CES, YRBSS (step 2, 2026-12-02)
+
+Built with `git archive v0.4.0` in a fresh `mktemp -d`; every build under the 6 GB cap. C13: 0 inferred and 0
+failures on all four. Roles set in each build: by rule from the key, the design and question text; the rest from
+reviewed lists in `build/slice.yaml` (`roles`, with reasons and author/date in `roles_by`, since v0.4.0's schema has
+no `provenance.fields.role`; fixed in v0.4.1).
+
+- **pdt-anes-cdf** (d6e7741, 1b11da9): release `kind: cumulative`, `key: [VCF0004, VCF0006]`. Roles: 24 answer,
+  9 recode (VCF0101, 0128, 0130, 0301, 0704a, 0713, 0876a, 0877a, 9237, each with the codebook's evidence),
+  3 weight, 2 identifier, 1 observed (VCF0104, "Coded by interviewer"). Page diff: the examples lost VCF0006 (v0.4.0
+  takes one identifier when no key is declared; fixed by the release key and v0.4.1); the recodes' "Kind of value"
+  and "Text N" are right.
+- **pdt-ces** (d609f94): cumulative `kind: compiled`, `built_from: [2020, 2022, 2024]`; yearly `kind: wave`. Roles: by
+  rule (keys, weights, answer), recode for cumulative variables whose build code changes their codes (gender,
+  faminc, intent_turnout_self, voted_pres_20), and by hand pid7 recode ("Based on branching") and yearly birthyr
+  answer. Page diff: 6 recode pages, all right (pid7 gains the recode caution). `compiled` changes no page yet.
+- **pdt-yrbss** (bf34bbd): both releases `kind: cumulative`, sadc-2023 `supersedes: sadc-2021`. Roles: weight,
+  design (stratum, PSU), identifier (record), answer, recode (race4, race7, qn*); `year` administrative by hand (not
+  a stratum or PSU, and `record` alone is the key). No page changed.
+- **pdt-gss** (8e62827): both releases `kind: cumulative`, 7224r3a `supersedes: 7224r3`; the five weights are
+  alternatives, so no `applies_to`. Roles (7224r3a): 6,717 answer, 132 recode, 69 administrative, 12 weight,
+  9 observed, 2 identifier, 2 design; only roles changed in the records. Page diff against HEAD's inputs built with
+  the same library: every example lost `id` (the release key isn't read by v0.4.0; fixed in v0.4.1); 346 pages
+  changed otherwise, each matching its role. 164 answers whose gssrdoc question repeats the label (goldfish,
+  ethregion*, class) are now answers, not "not asked", which is right. Recodes gain the recode caution;
+  administrative and observed pages say "Kind of value". Open, for main: a weight that isn't the design's
+  (formwt) no longer gets wtssps in its example.
