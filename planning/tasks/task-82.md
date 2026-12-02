@@ -43,3 +43,9 @@ Release v0.3.0 (phase 1 complete): merge v0220's 4eacc36 (the USING.md note on n
   - **C13** (warn) reports what was inferred, by field. `applies_to` isn't reported: the GSS's five weights are alternatives, not per-variable weights.
   - **Checks:** 526 tests (6 new in test_declared.py). All 19 sites built with v0.3.2 and with v040 are identical (13,304 files) apart from versions. USING.md snapshots now blank the toolkit pin.
   - **C13 today:** every site lacks release kinds and roles; NHANES (9 tables) and NLSY97 (1) lack `table_holds`; NLSY97 lacks `shape`; the GSS and YRBSS each have a superseded release that nothing names.
+- 2026-12-02 (Allen): v0.4.0 released (merged as f9aa638, tagged and pushed; 526 tests pass). Step 2 with more worker threads. The split, by kind of dataset:
+  - red, after Task 90: NSFG, NLSY97, CPS ASEC (the waves, a reshaped file, flags);
+  - orange: GSS, ANES CDF, CES, YRBSS (cumulative files, a revision, a compiled release);
+  - yellow: BRFSS, NHIS, NHANES, MEPS (design in other tables, per-variable weights);
+  - green: ATUS, Pulse, HINTS, NSDUH (many releases or variables);
+  - blue: FARS, Chicago Crimes, PISA, NCVS (administrative records, replicate weights; NCVS stays local).
