@@ -375,3 +375,7 @@ Several Claude threads work at once. The coordinator is the thread named **"main
 ### Task 89 — Two follow-ups from moving the sites to v0.3.1
 
 `DONE (2026-12-02)`: released as v0.3.2; all 19 sites on it. GSS's full `pdt check` takes about 40 minutes again (Task 72 had it under 2); and USING.md's `missing_by` example names NSFG's EVRCHILN on every site. Details: [`planning/tasks/task-89.md`](planning/tasks/task-89.md).
+
+### Task 90 — pdt-nsfg issues #9 and #10: men's MAR1DISS and MARDIS01
+
+`DOING (red)`. #9: men's MAR1DISS is months through 2013-2015 and five categories from 2015-2017, but is one lineage, `measure: continuous` throughout, and `load` stacks months and codes in one column. #10: men's MARDIS01 (year the first marriage ended) is missing from the male table, though NCHS's 2022-2023 male codebook has it. Both from MarriageNSFG's divorce analysis. Details: [`planning/tasks/task-90.md`](planning/tasks/task-90.md).
