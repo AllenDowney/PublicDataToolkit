@@ -35,3 +35,5 @@ The design, with Allen's decisions: [`../v03_refactor.md`](../v03_refactor.md).
 ## Next
 
 Release v0.3.0 (phase 1 complete): merge v0220's 4eacc36 (the USING.md note on new data releases) into v03-split, then merge to main, tag and push with Allen's OK. Then phase 2 (declared fields).
+
+- 2026-12-02 (Allen): start phase 2. The specification is in [`../v03_refactor.md`](../v03_refactor.md) ("Phase 2 specification"): the fields, the roles, C13, and the steps. Released as v0.4.0. One change from the design: `revision` isn't a release `kind`, since `supersedes` says it.

@@ -99,3 +99,47 @@ A fixture set in `lib/tests/fixtures/sites/`: small copies of the records of six
 2. Plain Python templates, no Jinja.
 3. The six fixture sites as listed: NSFG, GSS, CPS ASEC, NLSY97, FARS and CES.
 4. New datasets wait until v0.3.0 is out.
+
+## Phase 2 specification (main, 2026-12-02)
+
+Phase 1 was released as v0.3.0; v0.3.1 and v0.3.2 went to small fixes (Tasks 88, 89). Phase 2 is v0.4.0.
+
+### The fields
+
+| Field | Where | Values | The fallback when absent (today's inference) |
+|---|---|---|---|
+| `kind` | `releases[]` | `wave` (one survey year or cycle), `cumulative` (several waves in a column), `compiled` (built from other releases) | `cumulative` when the wave column holds several waves in the release; else `wave` |
+| `built_from` | `releases[]`, with `compiled` | release ids | none |
+| `supersedes` | `releases[]` | a release id | the release after a `superseded` one |
+| `shape` | `tables[]` (or a release without tables) | `as_published`, `long_from_wide` | `long_from_wide` when a record has more than one `source_columns` entry |
+| `applies_to` | `design.weights[]` | variable names or group ids | every variable takes the first weight |
+| `table` (and `key`) | `design.strata`, `design.psu`, each weight | where that design variable lives, when not in this table | `design.table` for any design variable this table has no record of |
+| `role` | each variable record, set by the build | see below | below |
+
+Change from the design: `revision` is not a `kind`. The GSS's Release 3a is a cumulative file that supersedes Release 3, so `kind` (what the release holds) and `supersedes` (which release it replaces) are separate fields.
+
+### Roles
+
+| `role` | Meaning | On the pages | Fallback, in order |
+|---|---|---|---|
+| `identifier` | identifies a row or a unit | key column | in the table's key, or `measure: identifier` |
+| `weight` | a survey or analysis weight | weight | named in the design's weights, or `measure: weight`, or `variable_type: weight` |
+| `design` | strata, PSU, replicate weights | design | named in the design's strata, PSU or replicates, or `variable_type: design` |
+| `flag` | marks another variable's values (imputation) | "flags …" | `variable_type: imputation_flag` |
+| `derived` | defined by this repository (§5.7) | the repository's recipe | `derived` set |
+| `recode` | computed by the publisher from other variables | "Text", who is included | `variable_type: recode` or `computed` |
+| `answer` | a respondent's answer to a question | "who was asked" | has question text (`has_question`) |
+| `observed` | recorded or measured, not asked: administrative records (FARS, Chicago), exam measurements | who is included | `kind` not `survey` |
+| `administrative` | paradata, interview details, publisher's bookkeeping | who is included | `variable_type: administrative` |
+
+A record that none of these fit has no inferred role, and the pages treat it as today (not asked).
+
+### The check
+
+C13 (warn): each value that was inferred because its field is absent, counted by field, with up to five examples each. "0 inferred" is the goal for every site.
+
+### Steps
+
+1. Main, toolkit branch v040: the schema fields, STANDARD §2.1 and §4.1 (with the roles table), `SiteModel` methods that read each field and fall back to the inference, the pages switched from the inferences to those methods, and C13. With no fields declared, every snapshot is unchanged. Fact tests for declared values that differ from the inference. Release v0.4.0.
+2. Workers, one site each, in parallel (as Task 81): declare the fields in `dataset.yaml`, set `role` in the build, regenerate with v0.4.0, review the page diffs, and bring C13 to 0. Each page that changes is a place the inference was wrong; each is recorded.
+3. Phase 2 is done when C13 reports 0 on all 19 sites.
