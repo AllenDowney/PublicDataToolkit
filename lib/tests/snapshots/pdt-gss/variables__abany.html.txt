@@ -62,7 +62,7 @@ year nonmissing values ballot A ballot C
 Numbers are nonmissing values; ✓ means asked on that ballot, where the documentation gives no count.
 Get the data
 from pdt.extract import extract
-ex = extract(".", "7224r3a", ['id', 'year', 'abany', 'wtssps', 'vstrat', 'vpsu'], missing={"dk": "DK", "no_answer": "No answer"})
+ex = extract(".", "7224r3a", ['year', 'id', 'abany', 'wtssps', 'vstrat', 'vpsu'], missing={"dk": "DK", "no_answer": "No answer"})
 ex.frame
 wtssps is the file’s weight, and vstrat and vpsu are its variance strata and clusters. See Using pdt-gss to set up, get the data, and load it from Python.
 Groups

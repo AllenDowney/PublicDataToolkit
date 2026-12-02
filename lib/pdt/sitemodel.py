@@ -300,9 +300,9 @@ class SiteModel:
         or neither), and the design, normalized."""
         recs = [rec for r, t, rec in self.index.entries if r == rel and t == tab]
         names = {x["name"] for x in recs}
-        tdef = next((x for r in self.ds.get("releases", []) if r["id"] == rel for x in r.get("tables") or []
-                     if x.get("id") == tab), {})
-        ids = list(tdef.get("key") or [])
+        rdef = declared.release_def(self.ds, rel)
+        tdef = next((x for x in rdef.get("tables") or [] if x.get("id") == tab), {}) if tab else rdef
+        ids = list(tdef.get("key") or [])     # the table's key, or a release's without tables (GSS: year, id)
         if not ids:
             ids = [x["name"] for x in recs if declared.is_role(x, "identifier", x.get("measure") == "identifier")][:1]
             wave_col = (self.dims.get("wave") or {}).get("column")

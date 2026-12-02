@@ -189,3 +189,10 @@ def test_examples_prefer_the_publishers_variables(model):
     m = model("pdt-nsfg")
     ex = m.examples()
     assert ex["vars"] and not any(m.records[(ex["rel"], ex["tab"], v)].get("derived") for v in ex["vars"])
+
+
+def test_release_key_without_tables(model):
+    """The GSS's cumulative file has no tables; its release declares the key (year, id), and the examples
+    use all of it, in order (Task 82 phase 2: ANES CDF lost half its key when only the first ID was taken)."""
+    ids, _, _, _ = model("pdt-gss").file_examples("7224r3a", None)
+    assert ids == ["year", "id"]
