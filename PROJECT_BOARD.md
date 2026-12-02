@@ -379,3 +379,7 @@ Several Claude threads work at once. The coordinator is the thread named **"main
 ### Task 90 — pdt-nsfg issues #9 and #10: men's MAR1DISS and MARDIS01
 
 `DONE (2026-12-02)`: published in data release data-2026-12-02; both issues closed. #9: men's MAR1DISS is months through 2013-2015 and five categories from 2015-2017, but is one lineage, `measure: continuous` throughout, and `load` stacks months and codes in one column. #10: men's MARDIS01 (year the first marriage ended) is missing from the male table, though NCHS's 2022-2023 male codebook has it. Both from MarriageNSFG's divorce analysis. Details: [`planning/tasks/task-90.md`](planning/tasks/task-90.md).
+
+### Task 91 — Declare NCVS's survey design
+
+`DOING (blue)`. pdt-ncvs declares no design, so its pages name no analysis weight, and v0.4.1 names the first weight record "the file's weight" (fixed on the held v0.4.2). Declare its weights, strata, PSU and replicate sets from BJS's documentation: the collection-year weights BJS's publications use, the replicate method, and the strata and PSU held in the household file. Local only (ICPSR's terms). Details: [`planning/tasks/task-91.md`](planning/tasks/task-91.md).
