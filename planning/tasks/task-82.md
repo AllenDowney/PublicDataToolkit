@@ -195,3 +195,22 @@ no `provenance.fields.role`; fixed in v0.4.1).
   ethregion*, class) are now answers, not "not asked", which is right. Recodes gain the recode caution;
   administrative and observed pages say "Kind of value". Open, for main: a weight that isn't the design's
   (formwt) no longer gets wtssps in its example.
+
+## red: NSFG, NLSY97, CPS ASEC (step 2, 2026-12-02)
+
+Built with `git archive v0.4.1` in a fresh `mktemp -d`; every build under the 6 GB cap.
+
+- **pdt-nsfg** (085e7d9, local). C13 reports 0 inferred, and `pdt check` 0 failures, with the data rebuilt (`make data`) so C3–C5 and C12 ran. Only roles changed in the records; links are unchanged.
+  - **Declared:** each of the 11 releases is `kind: wave`, one NSFG cycle. No release is superseded. No `design.table`, no reshaped table, one weight per release, so no `supersedes`, `shape`, `table_holds` or `applies_to`.
+  - **Roles,** each with its origin in `provenance.fields.role`:
+    - rule `nsfg_role` 0.1 (456 records): the table's key, the design's weight, stratum and PSU, `flag_for`, NCHS's variable type (2017-2019 on: recode and computed give recode, response gives answer), a label marked "(RECODE)", question text, or a label that starts with an item number ("GA-1", "BD3");
+    - rule `nsfg_role_by_name` 0.1 (119): where NCHS gives no type (1982 to 2015-2017), its type for the same name and table in the nearest later release, such as OUTCOME, AGEPREG, EVRMARRY and TUBS;
+    - by hand in slice.yaml `roles` (56): the variables neither rule covers, judged from where NCHS's SAS setup program puts them. Each file lists the interview's items first, then NCHS's recodes (1982 female from AGE in column 1001, 1988 female from RMARITAL in column 2160, 1995 female from AGER in column 10880; the pregnancy files from the birth order or outcome), then the weights and bookkeeping. 38 are answers (the 1982 and 1988 F- and A- items, the 1995 interview items, CMBIRTH, CMMARRHX, CMDIVORCX, CMDIVW), 15 recodes (1982 AGE, MAR2P, FMAR1MO; WANTKID2; FMAROUT; 2002 MAR1DISS), and 3 administrative (the interview dates R7_CM, QDICMO, A_DOI);
+    - derived (47): the repository's `_H` variables, by rule `nsfg_role`.
+  - **Counts over 678 records:** recode 369, answer 127, design 50, derived 47, identifier 41, weight 29, flag 12, administrative 3.
+  - **Pages:** 192 of 238 changed. 146 only gain a "Role" row in "Where each fact came from". The other 46:
+    - 33 are now answers ("who was asked", "Kind of answer"): the 1982 to 1995 interview items, the century-month dates of birth, marriage and divorce, and the item-numbered variables (DEGREES, HAVEDEG, EVRCHIL, EVRCHILN, MARREND4, TIMESMAR, BABYSEX1, KIDSSEX1), plus RSCRAGE and female AGE_R, which NCHS types response. Right. The dates and numbers say "the response codes", where "its values" was better (the generator wording green reported).
+    - 11 are now recodes ("its definition and codes" and the recode caution): 1982 AGE, EDUCAT, FMAR1MO, MAR2P, MARITAL, WANTKID2, ORDER1, FMAROUT; 1988 LOW1; 1995 HIDEGREE, FMAROUT2; female MAR1DISS (2013-2015, "(RECODE)"). Right.
+    - PREGORDR was a recode (NCHS types it computed) and is now an identifier, part of the pregnancy key. Right.
+    - OUTCOMEI (1995) is now a flag and says it marks the values of OUTCOME that NCHS imputed. Right.
+  - **For main:** NCHS types AGE_R "response" in the female files and "computed" in the male files of 2022-2023 and 2024-2025 (both "FC A-2b"). The roles follow NCHS, so women's AGE_R says "who was asked" and men's says "who is included". CMINTVW is a recode by NCHS's type ("computed"), while the earlier interview dates are administrative.
