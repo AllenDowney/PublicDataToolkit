@@ -371,3 +371,7 @@ Several Claude threads work at once. The coordinator is the thread named **"main
 ### Task 88 — Generator fixes after v0.3 phase 1
 
 `DONE (2026-12-01)`: released as v0.3.1, without the redirects (Allen). Seven small fixes collected while the sites and `load` were built, held until phase 1 of Task 82 was out so each shows up as a reviewed snapshot diff: CPS ASEC's wave caution on the site, redirects for merged names, the noninterview caution in `load`'s report, concepts in the site index, NLSY97's example, a derived variable's "what changed" wording, and NSFG's first Using example. Details: [`planning/tasks/task-88.md`](planning/tasks/task-88.md).
+
+### Task 89 — Two follow-ups from moving the sites to v0.3.1
+
+`DOING (red)`. GSS's full `pdt check` takes about 40 minutes again (Task 72 had it under 2); and USING.md's `missing_by` example names NSFG's EVRCHILN on every site. Details: [`planning/tasks/task-89.md`](planning/tasks/task-89.md).
