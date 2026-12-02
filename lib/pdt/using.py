@@ -94,8 +94,33 @@ def examples(repo):
         numeric = sorted(w for w in seen if isinstance(w, (int, float)) and not isinstance(w, bool))
         waves = numeric[-2:] or sorted(str(w) for w in seen if w is not None)[-2:]
     stack = not wave_col or len(current) == 1
-    return {"table": table, "key": key, "variables": variables, "weights": weights, "wave_col": wave_col,
+    last = {e["name"]: records.get((e["members"][-1]["release"], e["members"][-1].get("table"),
+                                    e["members"][-1]["name"]), {}) for e in mine[:2]}
+    return {"missing_by": missing_by_example(variables, last),
+            "table": table, "key": key, "variables": variables, "weights": weights, "wave_col": wave_col,
             "waves": waves, "current": current, "latest": latest, "stack": stack, "wave_label": wave.get("label")}
+
+
+# the missing types a missing_by example prefers. The value it shows: 0 for inap on a count, the case
+# missing_by exists for (a man not asked how many children he has has none); otherwise the type's name in
+# capitals, like missing='s {"dk": "DK"}, since 0 could be a real answer
+MISSING_BY_TYPES = ["inap", "not_asked", "dk", "refused", "no_answer"]
+
+
+def missing_by_example(variables, last):
+    """{variable: {type: value}} for the Details' missing_by example: the first example variable whose
+    latest record (last: {name: record}) has a missing type, or None if none has one."""
+    found = []
+    for name in variables:
+        rec = last.get(name, {})
+        types = {t for v in rec.get("values") or [] if v.get("kind") == "missing" for t in v.get("missing_types") or []}
+        rank = min((MISSING_BY_TYPES.index(t) for t in types if t in MISSING_BY_TYPES), default=len(MISSING_BY_TYPES))
+        if types:
+            found.append((rank, name, rec, next((t for t in MISSING_BY_TYPES if t in types), min(types))))
+    if not found:
+        return None
+    _, name, rec, kind = min(found, key=lambda f: f[0])       # a preferred type first, then the first variable
+    return {name: {kind: 0 if kind == "inap" and rec.get("measure") == "count" else kind.upper()}}
 
 
 def load_example(spec, ex, tag=None, local=False):
@@ -116,6 +141,16 @@ def load_example(spec, ex, tag=None, local=False):
     if len(call) > 100:
         call = "result = load(\n    " + ",\n    ".join(args) + ",\n)"
     return call.replace("'", '"')
+
+
+def missing_by_text(example):
+    """`missing_by={...}` for an example variable, or the form alone when no example variable has a
+    missing type (naming one that lacks it would show a replacement that does nothing)."""
+    if not example:
+        return "`missing_by={name: {type: value}}`"
+    (name, replace), = example.items()
+    (kind, value), = replace.items()
+    return f"`missing_by={{{name!r}: {{{kind!r}: {value!r}}}}}`".replace("'", '"')
 
 
 def render_using(repo, header):
@@ -181,7 +216,7 @@ def render_using(repo, header):
                "`{\"dk\": \"DK\", \"refused\": \"DK\"}`; every other missing value is null. The types are those in "
                "each record's `missing_types` (refused, dk, inap, no_answer, not_asked, unspecified, ...), and it applies "
                "to every variable. For a replacement one variable needs, use `missing_by`, keyed by the names you "
-               "asked for: `missing_by={\"EVRCHILN\": {\"inap\": 0}}`.")
+               "asked for: " + missing_by_text(ex["missing_by"]) + ".")
     out.append("- Downloads are cached under `$PDT_CACHE`, else `$XDG_CACHE_HOME/pdt`, else `~/.cache/pdt`, as "
                "`<owner>/<repo>/<version>/`, and checked against the release's `manifest.json` on every load.\n")
     out.append("## Which tool\n")

@@ -61,3 +61,20 @@ def test_examples_take_the_table_with_the_wave_column(tmp_path):
                 dims={"wave": {"label": "round", "column": "ROUND"}})
     ex = examples(Repo.load(root))
     assert ex["table"] == "person_year" and ex["wave_col"] == "ROUND" and ex["waves"] == [2021, 2023]
+
+
+def test_missing_by_example_names_an_example_variable():
+    """Task 89: the Details' missing_by example names one of the site's example variables with a missing
+    type it has, preferring inap; 0 only for a count; the bare form when no example variable has one."""
+    from pdt.using import missing_by_example, missing_by_text
+
+    def rec(types, measure=None):
+        return {"measure": measure, "values": [{"code": 1, "kind": "valid"}] +
+                [{"code": -i, "kind": "missing", "missing_types": [t]} for i, t in enumerate(types, 1)]}
+    last = {"A": rec(["unspecified"]), "B": rec(["dk", "inap"])}
+    assert missing_by_example(["A", "B"], last) == {"B": {"inap": "INAP"}}
+    assert missing_by_example(["A"], last) == {"A": {"unspecified": "UNSPECIFIED"}}
+    assert missing_by_example(["C"], {"C": rec(["inap"], "count")}) == {"C": {"inap": 0}}
+    assert missing_by_example(["C"], {"C": rec([])}) is None
+    assert missing_by_text({"B": {"inap": "INAP"}}) == '`missing_by={"B": {"inap": "INAP"}}`'
+    assert missing_by_text(None) == "`missing_by={name: {type: value}}`"
