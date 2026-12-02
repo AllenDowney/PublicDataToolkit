@@ -48,4 +48,4 @@ Release v0.3.0 (phase 1 complete): merge v0220's 4eacc36 (the USING.md note on n
   - orange: GSS, ANES CDF, CES, YRBSS (cumulative files, a revision, a compiled release);
   - yellow: BRFSS, NHIS, NHANES, MEPS (design in other tables, per-variable weights);
   - green: ATUS, Pulse, HINTS, NSDUH (many releases or variables);
-  - blue: FARS, Chicago Crimes, PISA, NCVS (administrative records, replicate weights; NCVS stays local).
+  - blue: FARS, Chicago Crimes, PISA, NCVS (administrative records, replicate weights; NCVS stays local). Assigned 2026-12-02; blue reports FARS first, to test the brief. Task 79 stays paused.
