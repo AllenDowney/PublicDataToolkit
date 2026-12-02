@@ -11,7 +11,7 @@ import re
 import shutil
 from pathlib import Path
 from urllib.parse import quote, unquote
-from . import __version__
+from . import __version__, declared
 from .check import Repo
 from .search import Index
 from .ranges import notes as range_notes, range_text, valid_ranges
@@ -142,8 +142,19 @@ class SiteModel:
     def waves_in_file(self):
         """True when a release holds several waves in a column (the GSS's years), not one wave per release
         (the NSFG's cycles, a FARS data year)."""
-        return bool((self.dims.get("wave") or {}).get("column")) and any(
-            len([w for w in ws if w is not None]) > 1 for ws in self.waves.values())
+        return any(self.release_kind(r["id"]) in ("cumulative", "compiled") for r in self.ds.get("releases") or [])
+
+    def release_kind(self, rel):
+        """The release's declared `kind`, else inferred: `cumulative` when the wave column holds several
+        waves in it, else `wave` (pdt.declared)."""
+        return declared.release_kind(self.ds, rel, self.waves.get(rel))[0]
+
+    def reshaped(self, rel, tab, recs):
+        """Whether the file is reshaped from the publisher's wide columns: its declared `shape`, else
+        inferred from the records' source_columns (pdt.declared)."""
+        r = declared.release_def(self.ds, rel)
+        tdef = next((x for x in r.get("tables") or [] if x.get("id") == tab), r) if tab else r
+        return declared.table_shape(tdef.get("shape"), recs)[0] == "long_from_wide"
 
     @property
     def releases_caution(self):
@@ -180,7 +191,7 @@ class SiteModel:
         """Whether a variable is an answer to a question (so the page says "who was asked"): it has question
         text. A weight, an ID, a flag, a derived classification, or any variable whose question isn't documented
         says "who is included"."""
-        return self.has_question(rec)
+        return declared.is_role(rec, "answer", self.has_question(rec))
 
     @staticmethod
     def has_question(rec):
@@ -251,7 +262,7 @@ class SiteModel:
         if not hasattr(self, "_flags"):
             self._flags = {}
             for (r_rel, r_tab, r_name), r in self.records.items():
-                if r.get("variable_type") == "imputation_flag":
+                if declared.is_role(r, "flag", r.get("variable_type") == "imputation_flag"):
                     for f in r.get("flag_for") or []:
                         self._flags.setdefault((r_rel, r_tab, f), []).append(r_name)
         return self._flags.get((rel, tab, name), [])
@@ -275,8 +286,9 @@ class SiteModel:
             # its weight (SAMPLING_WEIGHT_CC) and only the strata and PSU are in person. NHANES's files have
             # none of them, so all are in demo.
             here = {x["name"] for r_, t_, x in self.index.entries if r_ == rel and t_ == tab}
+            away, _ = declared.held_elsewhere(d, tab, here)
             for k in ("weights", "strata", "psu"):
-                out[k] = [{**w, "elsewhere": w["name"] not in here} for w in out[k]]
+                out[k] = [{**w, "elsewhere": w["name"] in away} for w in out[k]]
             if not any(w["elsewhere"] for k in ("weights", "strata", "psu") for w in out[k]):
                 out["table"] = None
         return out
@@ -292,14 +304,14 @@ class SiteModel:
                      if x.get("id") == tab), {})
         ids = list(tdef.get("key") or [])
         if not ids:
-            ids = [x["name"] for x in recs if x.get("measure") == "identifier"][:1]
+            ids = [x["name"] for x in recs if declared.is_role(x, "identifier", x.get("measure") == "identifier")][:1]
             wave_col = (self.dims.get("wave") or {}).get("column")
             if ids and wave_col and wave_col in names and wave_col not in ids and self.multi_wave(rel):
                 ids.append(wave_col)
         design = self.design_of(rel, tab)
         ws = [w for w in design["weights"] if not w.get("elsewhere")]    # in another file: design_elsewhere
         if not design["weights"]:
-            ws = [{"name": x["name"]} for x in recs if x.get("measure") == "weight"][:1]
+            ws = [{"name": x["name"]} for x in recs if declared.is_role(x, "weight", x.get("measure") == "weight")][:1]
         if any(w.get("waves") for w in ws):
             weights = [w["name"] for w in ws]
             wave_col = (self.dims.get("wave") or {}).get("column")
@@ -710,7 +722,7 @@ class SiteModel:
             applied={a["field"]: a for a in self.index.corrected.get(key, [])},
             provenance=prov, fields_provenance=prov.get("fields") or {},
             table_label=tdef.get("label") or tab, release_label=release.get("label"),
-            is_recode=rec.get("variable_type") in ("recode", "computed"),
+            is_recode=declared.is_role(rec, "recode", rec.get("variable_type") in ("recode", "computed")),
             asked=self.is_asked(rec), has_question=self.has_question(rec),
             has_valid_codes=any(v.get("kind") == "valid" for v in values),
             on_forms=any(a.get("form") is not None for a in rec.get("availability") or []),
@@ -755,7 +767,7 @@ class SiteModel:
         t = next((t for t in tables if t["id"] == tab), {}) if tab else {}
         order = release_order(self.ds)
         i = order.index(rel) if rel in order else -1
-        ident = next((x for x in recs if x.get("measure") == "identifier"), None)
+        ident = next((x for x in recs if declared.is_role(x, "identifier", x.get("measure") == "identifier")), None)
         ns = [a.get("n") for a in (ident or {}).get("availability") or []]
         pairs = set(self.changed_pairs()) if i >= 0 and len(order) > 1 else set()
         corrected = [(rec, self.index.corrected[(rel, tab, rec["name"])]) for rec in recs
@@ -806,7 +818,7 @@ class SiteModel:
             data_path=f"data/processed/{self.ds.get('id')}-{rel}" + (f"-{tab}" if tab else "") + ".parquet",
             coded_example=next((rec["name"] for rec in recs if rec.get("measure") not in ("weight", "identifier")
                                 and any(v.get("kind") == "missing" for v in rec.get("values") or [])), None),
-            reshaped=any(len(rec.get("source_columns") or []) > 1 for rec in recs),
+            reshaped=self.reshaped(rel, tab, recs),
             implied_decimals=any(x.get("implied_decimals") for x in recs),
             example_ids=ids, example_design=rel_design,
             example_names=list(dict.fromkeys(x for x in [*ids, example, *weights, *sp] if x)),
@@ -903,7 +915,7 @@ class SiteModel:
         stack_var = next((v for v in ex["vars"] if v.upper() in ex["earlier_names"]), None)
         stack_rec = next((x for r_, t_, x in entries if r_ == rel and t_ == tab and x["name"] == stack_var), {})
         flags = [(rec["name"], rec["flag_for"][0]) for rec in recs
-                 if rec.get("variable_type") == "imputation_flag" and rec.get("flag_for")]
+                 if declared.is_role(rec, "flag", rec.get("variable_type") == "imputation_flag") and rec.get("flag_for")]
         return UsingFacts(
             examples=ex, rel=rel, tab=tab, latest=latest,
             multi=len(release_order(ds)) > 1,
@@ -923,7 +935,7 @@ class SiteModel:
             stack_var=stack_var,
             stack_var_numeric=stack_rec.get("measure") in ("continuous", "count", "weight", "identifier"),
             names_split=any(len(v) > 1 for v in self.by_name().values()),
-            reshaped=any(len(rec.get("source_columns") or []) > 1 for rec in recs),
+            reshaped=self.reshaped(rel, tab, recs),
             located=any(rec.get("data_location") for rec in recs),
             has={f: any(r.get(f) for r in recs)
                  for f in ("description", "universe", "questions", "valid_range", "notes", "topics")},

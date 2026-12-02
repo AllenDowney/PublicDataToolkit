@@ -13,7 +13,7 @@ from .ranges import notes as range_notes, range_text, valid_ranges
 from .views import (AVAIL_DIMS, generator_hash, inputs_hash, natural, origin_text, release_order, sort_key, wave_list,
                     wave_summary, when_text)
 from .universe import universe_by_wave, universe_text
-from . import vocab
+from . import declared, vocab
 
 from .sitecommon import *  # noqa: F401,F403
 
@@ -113,7 +113,7 @@ class SiteHomePages:
             body.append(f"<p><b>The current collection is a subset of the {esc(short)}:</b> {n}, "
                         f"{esc(' '.join(ds['scope'].split()))}. More variables can be added.</p>")
 
-        has_weights = any(rec.get("measure") == "weight" for _, _, rec in self.index.entries) or any(
+        has_weights = any(declared.is_role(rec, "weight", rec.get("measure") == "weight") for _, _, rec in self.index.entries) or any(
             self.design_of(r["id"], t.get("id"))["weights"] for r in ds.get("releases", []) for t in (r.get("tables") or [{}]))
         has_missing = any(v.get("kind") == "missing" for _, _, rec in self.index.entries for v in rec.get("values") or [])
         choices = (["weights"] if has_weights else []) + ([self.plural("wave")] if self.waves_in_file else []) \

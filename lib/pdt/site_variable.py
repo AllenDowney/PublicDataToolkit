@@ -13,7 +13,7 @@ from .ranges import notes as range_notes, range_text, valid_ranges
 from .views import (AVAIL_DIMS, generator_hash, inputs_hash, natural, origin_text, release_order, sort_key, wave_list,
                     wave_summary, when_text)
 from .universe import universe_by_wave, universe_text
-from . import vocab
+from . import declared, vocab
 
 from .sitecommon import *  # noqa: F401,F403
 
@@ -85,7 +85,7 @@ class SiteVariablePages:
                 (f": it marks the values of {targets[0]} that {esc(pub_short)} imputed during processing"
                  if len(targets) == 1 else f": it gives the imputation status of the record these values belong to, "
                  f"as {esc(pub_short)} codes it")
-                if rec.get("variable_type") == "imputation_flag" else "") + "."))
+                if declared.is_role(rec, "flag", rec.get("variable_type") == "imputation_flag") else "") + "."))
         flags = F.flags
         if flags:
             facts.append(("Imputed values", f"{esc(pub_short)} imputed some values during processing; "
@@ -124,7 +124,7 @@ class SiteVariablePages:
                     if q.get(k):
                         where.append(f"{self.dim_label(dim)}s {', '.join(map(str, q[k]))}")
                 if len(rec["questions"]) > 1 or where:
-                    head = ("Text" if rec.get("variable_type") in ("computed", "recode") else "Wording") + (
+                    head = ("Text" if declared.is_role(rec, "recode", rec.get("variable_type") in ("computed", "recode")) else "Wording") + (
                         f" in {self.waves_text(q['waves'])}" if q.get("waves") else f" {i + 1}")
                     rest = [w for w in where if not w.startswith(self.dim_label("wave"))] if q.get("waves") else where
                     body.append(f"<h3>{esc(head)}{': ' + esc('; '.join(rest)) if rest else ''}</h3>")
@@ -512,7 +512,7 @@ class SiteVariablePages:
         if absent_rels["question"] and len(absent_rels["question"]) < len(rels):
             absent_items.append(f"The question text isn’t in {esc(pub_short)}’s documentation for "
                          f"{esc(span(absent_rels['question'], self.order))}, so changes in it there can’t be seen.")
-        if latest.get("variable_type") in ("recode", "computed"):
+        if declared.is_role(latest, "recode", latest.get("variable_type") in ("recode", "computed")):
             inputs = self.recode_inputs(lineage)
             absent_items.append(
                 f"{esc(name)} is a recode"
