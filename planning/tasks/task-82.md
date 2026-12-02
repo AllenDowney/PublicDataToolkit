@@ -60,6 +60,38 @@ Release v0.3.0 (phase 1 complete): merge v0220's 4eacc36 (the USING.md note on n
     - 29 recode pages now say "its definition and codes" and explain why the question text can't be compared. Right: SAMHSA computes these. Before, with no `variable_type`, they were treated as ordinary not-asked variables.
     - KSSLR6MON, a 0–24 score, said "its values" and now says "its definition and codes". "Recode" is right, but "codes" is slightly worse for a score (generator wording, sent to main).
     - About and Using differ only because the old pages were built from a `git archive` with no remote. That's an artifact of the comparison, not a change.
+- **2026-12-02, pdt-hints, done locally (08d6b60).** C13 reports 0 inferred, and `pdt check` 0 failures.
+  - **Declared:** each cycle is a `wave`. NCI's updated files (February 2025 for HINTS 5 Cycle 4, August 2025 for HINTS 6 and 7) are revisions within a release, not releases here, so there's no `supersedes`. No tables; one weight, so no `applies_to`.
+  - **Roles,** by rule `hints_role`. identifier: HHID. weight: PERSON_FINWT0. design: VAR_STRATUM, VAR_CLUSTER and the 50 replicate weights. answer: question text, or a label that starts with an item number ("J6A."). recode: NCI's label says derived, recode, imputed, a scale or a score. The rest are hand roles in slice.yaml, with `role_notes`:
+    - the geography codes and fielding details are administrative;
+    - STRATUM, the sampling stratum, is design;
+    - BMI and the reconciled household counts are recodes;
+    - CommitmentStmt is an answer.
+  - **Counts:** HINTS 5 Cycle 4: answer 332, recode 34, administrative 12, design 53, weight 1, identifier 1. HINTS 6: answer 365, recode 43, administrative 14. HINTS 7: answer 357, recode 43, administrative 15. (HINTS 6 and 7 also have design 53, weight 1, identifier 1.)
+  - **Pages:** 68 variable pages changed (and About and Using, from the no-remote comparison).
+    - 63 recode pages: "its definition and codes" and the inputs caveat. Right.
+    - 5 answers whose codebook entry gives no separate question text (Beer_CancerRisk, Beer_HeartRisk, HeardGenTest_NotSure, SleepWeekendHr2, CommitmentStmt) now say "Who was asked" and "Kind of answer". Right.
+    - SleepWeekendHr2 (hours) says "the response codes", where "its values" was better (generator, sent to main).
+- **2026-12-02, pdt-pulse, done locally (6c1d83b5, docs b6b1b102).** C13 reports 0 inferred, and `pdt check` 0 failures.
+  - **Declared:** all 72 releases are `wave`, one week or cycle each. No `supersedes`. No `design.table`: the replicates name their own table. No `applies_to`: HWEIGHT is the household weight, an alternative rather than a per-variable weight, and is limited by `waves`.
+  - **Roles:** by kind, in slice.yaml beside `variable_type`. SCRAM is identifier. WEEK, CYCLE and EST_ST are administrative: WEEK and CYCLE are constant within a release, and EST_ST is attached from the address. The weights are weight, and the items and demographics are answers. Where Census's dictionary gives the question number as "Recode of", the role is recode (RRACE, RHISPANIC).
+  - **Counts over 1,595 records:** answer 959, recode 144, administrative 216, weight 132, identifier 144.
+  - **Pages:** 2 of 191 changed. RRACE and RHISPANIC were "who was asked, the response codes" and are now recodes ("who is included, its definition and codes"). Right: Census calls them recodes of the race and Hispanic-origin questions.
+- **2026-12-02, pdt-atus, done locally (c024da0).** C13 reports 0 inferred, and `pdt check` 0 failures.
+  - **Declared:** 2003-2025 is `cumulative`: BLS's multi-year files, with TUYEAR as the wave column. It isn't `compiled`, because the annual files it's built from aren't releases here. Weights are by wave already. No `design.table`; the replicates name their table.
+  - **Roles,** by rule `atus_role` from BLS's naming conventions (the interview dictionary's "ATUS Naming Conventions and Definitions" and the ATUS-CPS dictionary's):
+    - identifier: the keys;
+    - weight and design: the weights and the 160 replicates;
+    - recode: a second letter R, and the activity columns;
+    - answer: question text, a second letter E, or a CPS person variable (P);
+    - administrative: CPS geography (G).
+    - Hand roles in slice.yaml for the U variables the rule leaves open: the diary day's year, month, date and weekday are administrative; the activity start and stop times are answers; TUACTDUR24 and TEHRUSLT ("sum of TEHRUSL1 and TEHRUSL2") are recodes.
+  - **Counts over 641 records:** recode 449, design 160, answer 15, administrative 7, identifier 6, weight 4.
+  - **Pages:** 14 of 668 changed.
+    - The replicates file's TUCASEID page called TUFNWGTP001 "the file's weight", and its extract commands added replicates as weights. Both are gone. Right.
+    - TELFS, TESEX, TEAGE, TESPEMPNOT, PTDTRACE and TUELDER are answers ("who was asked", "Kind of answer"). Right by BLS's naming: edited variables are collected values.
+    - TEHRUSLT and TUACTDUR24 are recodes. Right.
+    - TEAGE, TUSTARTTIM and TUSTOPTIME say "the response codes" though they're numbers or times (generator, sent to main).
 
 ### yellow (BRFSS, NHIS, NHANES, MEPS)
 
