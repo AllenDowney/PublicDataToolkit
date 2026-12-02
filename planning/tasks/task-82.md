@@ -240,3 +240,5 @@ Built with `git archive v0.4.1` in a fresh `mktemp -d`; every build under the 6 
     - A_AGE, A_SEX, A_MARITL, PEHSPNON and HRSWK now say "who was asked" and "Kind of answer". They keep the line that names their allocation flag. Right. HRSWK and A_AGE are numbers that say "the response codes", the wording fixed in v0.4.2.
     - H_NUMPER, HTOTVAL, FKIND, FTOTVAL, FTYPE, FPERSONS, FPOVCUT, PEARNVAL, PEMLR, PERLIS, PTOTVAL and PRDTRACE now say "its definition and" and carry the recode caution. Right.
     - A_EXPRRP is now an answer. Right: it's the roster's relationship question.
+- Also held for the end-of-phase tag (Task 91, blue): STANDARD §2.1 says a variable no `applies_to` names "takes the first weight", but `load(design=True)` refuses to choose among several weights (deliberate since Task 85); reword §2.1 so the pages' examples use the first weight and `load` asks for one. And Using's replicate command lists all 160 names in `--vars` when the replicates have records (NCVS): correct but long.
+- Held with them: Task 92's `missing_by` fix (v042 47495cf). Issue comments for the sweep: ~/pdt-private/sweep_issue_comments.md (#8, #11, #12).
