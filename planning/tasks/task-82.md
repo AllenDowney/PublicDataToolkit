@@ -77,3 +77,30 @@ Release v0.3.0 (phase 1 complete): merge v0220's 4eacc36 (the USING.md note on n
     - edited, imputed or constructed variables are recodes, with the comparison caveat (AGE24X, RACETHX, POVCAT24, the expenditure totals, the visit payments, OBDATEYR);
     - SEX, HIBPDX, ASTHDX and the visit-file questions are answers.
   - **To main:** v0.4.0's schema has no `role` in provenance.fields, so a record can't say whether its role came from a rule or by hand (C1 fails). The build doesn't record it for now.
+
+### Step 2, blue: FARS, Chicago Crimes, PISA, NCVS (2026-12-02)
+
+Each was regenerated with the tagged v0.4.0 (`git archive v0.4.0` into `mktemp -d`) and pinned to it. The build computes each role's origin: a repo rule for the mechanical roles, hand entries in slice.yaml with reasons for the judgments. It doesn't write the origin yet, because v0.4.0's schema has no `role` in provenance.fields; v0.4.1 adds it.
+
+- **FARS** (b0edd30, accepted):
+  - Both data years are `kind: wave`.
+  - Roles: identifier for the keys; recode for the elements NHTSA's manual calls derived (Appendix B and the elements' own text: FATALS, HARM_EV, WEATHER, PERSONS, DR_DRINK, PDEATHS, PHARM_EV, and ROLLOVER from 2022); observed for the rest.
+  - 8 pages changed, the recodes' pages. Each now says the comparison covers its own documentation, not its inputs, which is right. The intro "its definition and codes" is wrong for FATALS, PERSONS and PDEATHS, which have only a range; fixed in v0.4.1.
+- **Chicago Crimes** (db96a05):
+  - The snapshot is `kind: cumulative`: the portal table holds 2001 to the present, with a year column.
+  - Roles: identifier for `id` and `case_number`, and for the code list's `iucr`. By hand, recode: `primary_type` and `description` (the IUCR code's descriptions, equal to the code list's in every 2024 row), `year` (the year of `date`) and `location` (the point of latitude and longitude). By hand, administrative: `updated_on`, and the code list's descriptions, index code and active flag. Observed for the rest.
+  - 3 pages changed (primary_type, description, year): the intro now says "its definition and codes". These have no codes, so the v0.4.1 wording applies.
+- **PISA** (3a17204):
+  - Each cycle is `kind: wave`.
+  - Roles by kind of variable, in slice.yaml beside measure: identifier, weight, answer (the belonging items), recode (sex and grade, ESCS, BELONG, the plausible values), administrative (2012's questionnaire form).
+  - 2012's ST04Q01 is the gender item itself, so it gets `answer` and `variable_type: response`. Its label is "Gender", and NCES's Form A Q3 asks "Are you female or male?". The standardized recode ST004D01T begins in 2015. Before, the page called it "a recode of another variable".
+  - 4 pages changed:
+    - ST001D01T and ST004D01T: "Kind of answer" became "Kind of value", which is right, since both are labeled Derived/Standardized.
+    - ST04Q01: now an answer.
+    - The home page now says "question text where available", which is true, since ST04Q01 has none in the records.
+- **NCVS** (local, not committed; waiting for main):
+  - The release is `kind: wave`.
+  - Roles: by rule, the keys, replicate weights, "(ALLOCATED)" values and question text. By hand, the 112 others: frame and sample bookkeeping, weights, PSEUDOSTRATUM/SECUCODE, recodes and frame facts. C13 0, check 0 failures.
+  - The problem: with no `design` declared, the pages now name the first `weight` record as "the file's weight", on 2,127 pages, and add it to every extract command. Those are V2116, V3080 and V4527. BJS's publications use the collection-year weights (WGTHHCY, WGTPERCY, WGTVICCY), and V4527 is "NOT adjusted for series crimes".
+  - Choices: declare NCVS's design (several weights per file; two replicate sets per file, with no method in the codebook; strata and PSU only in household), or have the generator not pick a weight from roles when no design is declared.
+  - Also found: the codebook parser put "Q1)", the end of a wrapped label, into the question text of the 320 INCREPWGT and VICREPWGT records.
