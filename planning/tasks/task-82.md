@@ -60,3 +60,20 @@ Release v0.3.0 (phase 1 complete): merge v0220's 4eacc36 (the USING.md note on n
     - 29 recode pages now say "its definition and codes" and explain why the question text can't be compared. Right: SAMHSA computes these. Before, with no `variable_type`, they were treated as ordinary not-asked variables.
     - KSSLR6MON, a 0–24 score, said "its values" and now says "its definition and codes". "Recode" is right, but "codes" is slightly worse for a score (generator wording, sent to main).
     - About and Using differ only because the old pages were built from a `git archive` with no remote. That's an artifact of the comparison, not a change.
+
+### yellow (BRFSS, NHIS, NHANES, MEPS)
+
+- 2026-12-02, pdt-meps (6ba3bab, 4f03031; views with v0.4.0, pinned). C13 reports 0 inferred; pdt check reports 0 failures.
+  - **Declared:**
+    - each release's `kind: wave` (one data year each);
+    - SAQWTyyF as `{name, applies_to: [ADNERV42, ADHOPE42, ADDPRS42, ADPCFL42, K6SUM42, PHQ242]}`, from AHRQ's "the weight specific to these questions should be used".
+    - Nothing needed `supersedes`, `shape` or `table_holds`.
+  - **Roles:** set by the build (rule meps_role, from the ID list, the variable type, the label and AHRQ's appendix Source column). TOTEXP, TOTSLF and OBVEXP have hand roles in slice.yaml (AHRQ: "derived from both HC and MPC responses"). Counts over 250 records: recode 96, answer 88, identifier 24, administrative 15, design 12, weight 9, observed 3 (REGION, "assigned in sampling"), flag 3 (IMPFLAG).
+  - **Build fixes on the way:**
+    - the appendix parse missed POVCAT ("... Categorical Constructed", one space) and read a row of a table of estimates for OBXP22X;
+    - Task 81's edited-variable test ("ends in X") wrongly caught SEX, HIBPDX and ASTHDX. It now reads the label, as AHRQ says ("described as such in the variable label").
+  - **Pages:** 53 of 151 changed, all variable pages. Each change is right:
+    - the six SAQ items say "Who was asked" and use SAQWT24F in the command and as the weight;
+    - edited, imputed or constructed variables are recodes, with the comparison caveat (AGE24X, RACETHX, POVCAT24, the expenditure totals, the visit payments, OBDATEYR);
+    - SEX, HIBPDX, ASTHDX and the visit-file questions are answers.
+  - **To main:** v0.4.0's schema has no `role` in provenance.fields, so a record can't say whether its role came from a rule or by hand (C1 fails). The build doesn't record it for now.
