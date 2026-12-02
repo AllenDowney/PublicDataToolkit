@@ -374,4 +374,4 @@ Several Claude threads work at once. The coordinator is the thread named **"main
 
 ### Task 89 — Two follow-ups from moving the sites to v0.3.1
 
-`DOING (red)`. GSS's full `pdt check` takes about 40 minutes again (Task 72 had it under 2); and USING.md's `missing_by` example names NSFG's EVRCHILN on every site. Details: [`planning/tasks/task-89.md`](planning/tasks/task-89.md).
+`DONE (2026-12-02)`: released as v0.3.2; all 19 sites on it. GSS's full `pdt check` takes about 40 minutes again (Task 72 had it under 2); and USING.md's `missing_by` example names NSFG's EVRCHILN on every site. Details: [`planning/tasks/task-89.md`](planning/tasks/task-89.md).

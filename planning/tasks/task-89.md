@@ -62,3 +62,4 @@ Snapshots: USING.md for the six fixture sites, reviewed and accepted.
 
 - Full suite: 520 passed, 1 skipped.
 - 19 sites built with v0.3.1 and v0.3.2 (docs/, agent/ and USING.md), with versions blanked: 16,057 files, none added or removed. 57 changed: each site's USING.md (only the missing_by line), and agent/ and docs/ manifest.json (only `pdt_version` and `generator_sha256`). agent/SKILL.md is unchanged: it has no missing_by example.
+- 2026-12-02 (Allen): release and move all sites. v032 merged into main (ad2c8a7), tagged v0.3.2 and pushed; 520 tests pass on the merge. All 19 sites regenerated from the tag and pinned to v0.3.2; `pdt check` 0 failures each, GSS's in 91 s. The only change on each site is USING.md's `missing_by` line (and the manifests). 18 pushed and deployed, each live site serving 0.3.2; pdt-ncvs committed locally (fc5dc06).
