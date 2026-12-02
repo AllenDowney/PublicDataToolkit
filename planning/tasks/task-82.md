@@ -46,6 +46,6 @@ Release v0.3.0 (phase 1 complete): merge v0220's 4eacc36 (the USING.md note on n
 - 2026-12-02 (Allen): v0.4.0 released (merged as f9aa638, tagged and pushed; 526 tests pass). Step 2 with more worker threads. The split, by kind of dataset:
   - red, after Task 90: NSFG, NLSY97, CPS ASEC (the waves, a reshaped file, flags);
   - orange: GSS, ANES CDF, CES, YRBSS (cumulative files, a revision, a compiled release). Assigned 2026-12-02; ANES CDF first;
-  - yellow: BRFSS, NHIS, NHANES, MEPS (design in other tables, per-variable weights). Brief ready (MEPS first); yellow not yet reachable;
+  - yellow: BRFSS, NHIS, NHANES, MEPS (design in other tables, per-variable weights). Assigned 2026-12-02; MEPS first;
   - green: ATUS, Pulse, HINTS, NSDUH (many releases or variables). Assigned 2026-12-02; NSDUH first;
   - blue: FARS, Chicago Crimes, PISA, NCVS (administrative records, replicate weights; NCVS stays local). Assigned 2026-12-02; blue reports FARS first, to test the brief. Task 79 stays paused.
