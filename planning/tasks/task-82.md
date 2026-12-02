@@ -49,3 +49,14 @@ Release v0.3.0 (phase 1 complete): merge v0220's 4eacc36 (the USING.md note on n
   - yellow: BRFSS, NHIS, NHANES, MEPS (design in other tables, per-variable weights). Assigned 2026-12-02; MEPS first;
   - green: ATUS, Pulse, HINTS, NSDUH (many releases or variables). Assigned 2026-12-02; NSDUH first;
   - blue: FARS, Chicago Crimes, PISA, NCVS (administrative records, replicate weights; NCVS stays local). Assigned 2026-12-02; blue reports FARS first, to test the brief. Task 79 stays paused.
+
+## Step 2, green (ATUS, Pulse, HINTS, NSDUH)
+
+- **2026-12-02, pdt-nsduh, done locally (0fbc678).** C13 reports 0 inferred, and `pdt check` 0 failures.
+  - **Declared:** each release (2023, 2024, 2025) is a `wave`, one survey year. There's no `supersedes`: 2023's v2 file replaced SAMHSA's v1, but v1 isn't a release here. No tables, so no `shape` or `table_holds`. No `applies_to`: there's one weight.
+  - **Roles,** by rule `nsduh_role` in the build: identifier 1, weight 1, design 2, answer 18, recode 29 per release (31 in 2025). An answer has question text in the codebook. A recode is one whose codebook entry lists its source variables, or whose SAMHSA label marks it a recode ("RC-") or imputation-revised ("IMPUTATION REVISED", "IMP REV"). slice.yaml's `roles` is the hand fallback, and no record needed it.
+  - **Schema gap (sent to main):** v0.4.0's schema doesn't list `role` among `provenance.fields`, so a role can't say where it came from. The build sets `role` and leaves its provenance out until the schema allows it.
+  - **Pages:** 33 of 94 changed.
+    - 29 recode pages now say "its definition and codes" and explain why the question text can't be compared. Right: SAMHSA computes these. Before, with no `variable_type`, they were treated as ordinary not-asked variables.
+    - KSSLR6MON, a 0–24 score, said "its values" and now says "its definition and codes". "Recode" is right, but "codes" is slightly worse for a score (generator wording, sent to main).
+    - About and Using differ only because the old pages were built from a `git archive` with no remote. That's an artifact of the comparison, not a change.
