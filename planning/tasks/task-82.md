@@ -130,12 +130,19 @@ Each was regenerated with the tagged v0.4.0 (`git archive v0.4.0` into `mktemp -
     - ST001D01T and ST004D01T: "Kind of answer" became "Kind of value", which is right, since both are labeled Derived/Standardized.
     - ST04Q01: now an answer.
     - The home page now says "question text where available", which is true, since ST04Q01 has none in the records.
-- **NCVS** (local, not committed; waiting for main):
+- **NCVS** (e57235b, committed after main's decision; see the v0.4.1 update below):
   - The release is `kind: wave`.
   - Roles: by rule, the keys, replicate weights, "(ALLOCATED)" values and question text. By hand, the 112 others: frame and sample bookkeeping, weights, PSEUDOSTRATUM/SECUCODE, recodes and frame facts. C13 0, check 0 failures.
   - The problem: with no `design` declared, the pages now name the first `weight` record as "the file's weight", on 2,127 pages, and add it to every extract command. Those are V2116, V3080 and V4527. BJS's publications use the collection-year weights (WGTHHCY, WGTPERCY, WGTVICCY), and V4527 is "NOT adjusted for series crimes".
   - Choices: declare NCVS's design (several weights per file; two replicate sets per file, with no method in the codebook; strata and PSU only in household), or have the generator not pick a weight from roles when no design is declared.
-  - Also found: the codebook parser put "Q1)", the end of a wrapped label, into the question text of the 320 INCREPWGT and VICREPWGT records.
+  - Also found: the codebook parser put "Q1)", the end of a wrapped label, into the question text of the INCREPWGT and VICREPWGT records. (The first count, 320, was wrong; see below.)
+  - Main's decision: the generator change, in v0.4.2. A record whose role is declared isn't taken as "the file's weight" when no design is declared. Declaring NCVS's design becomes its own task, with BJS's user guide for the replicate method.
+- **v0.4.1 update (2026-12-02):** all four builds now write the role's origin in `provenance.fields.role`. Each was regenerated with the tagged v0.4.1 and pinned to it. C13 reports 0 inferred and `pdt check` 0 failures on each. Commits: FARS 1fc19fc, Chicago 1446562, PISA 3f89736, NCVS e57235b.
+  - Records changed only by `provenance.fields.role` in FARS (80), Chicago (27) and PISA (95). PISA's role origin is the kind-of-variable judgment, or the override's note for 2012's ST04Q01.
+  - Pages: each variable page's provenance table names the role's origin. The intros of recodes without codes now say "its definition and values". PISA's ST001D01T and ST004D01T say "the question, its codes", since they have no definition.
+  - NCVS parser fix: 183 labels wrapped onto an unindented second line, and their tails ("2020 Q1)", "2008, Q3)") were read as question text. 169 are replicate weights, 7 are TYPEINTV_TIS1-7, and 7 are items whose question text followed the tail (V4246D, V4140B2 and others). The parser now joins the wrapped line onto the label while the label's parentheses are unbalanced. It also skips page numbers printed as "-2-", which had become the question text of 7 records (IDHH, V3008, V4008, and V3012's "-9- Q.20.ref", whose item number is now parsed). build/report.md lists any label with unbalanced parentheses or question text that starts with a fragment. On the old records, that check finds 190; on the new ones, none.
+  - V3008 and V4008 (panel and rotation group) were answers only because of the page number. They're now administrative by hand, like V2008.
+  - NCVS's pages are still wrong about "the file's weight" until the v0.4.2 regeneration.
 - 2026-12-02, pdt-nhanes (8340ca1; v0.4.0, pinned). C13 reports 0 inferred; 0 failures.
   - **Declared:**
     - each release's `kind: wave`; 2017-March 2020 is one NCHS file, not a compilation of this repository's releases;
