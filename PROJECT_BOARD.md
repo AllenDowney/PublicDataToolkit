@@ -383,3 +383,11 @@ Several Claude threads work at once. The coordinator is the thread named **"main
 ### Task 91 — Declare NCVS's survey design
 
 `DOING (blue)`. pdt-ncvs declares no design, so its pages name no analysis weight, and v0.4.1 names the first weight record "the file's weight" (fixed on the held v0.4.2). Declare its weights, strata, PSU and replicate sets from BJS's documentation: the collection-year weights BJS's publications use, the replicate method, and the strata and PSU held in the household file. Local only (ICPSR's terms). Details: [`planning/tasks/task-91.md`](planning/tasks/task-91.md).
+
+### Task 92 — load: missing_by on a concept leaks onto its members (pdt-nsfg #8)
+
+`DOING (yellow)`. `missing_by` keyed by a concept also changes that concept's member variables when the same request asks for them by name (TIMESMAR with number_of_marriages). A toolkit fix, on the held branch v042 for the end-of-phase tag. Details: [`planning/tasks/task-92.md`](planning/tasks/task-92.md).
+
+### Task 93 — pdt-nsfg #11 and #12: when the first marriage ended
+
+`DOING (red)`. #11: a female concept for the date the first marriage ended (DISFIRST 1982 and 1988, MARDIS01 from 1995), the lineages that start late (MARDIS01 and MAR1DISS have 1995), women's MAR1DISS from 2015-2017, and first_separation_date's changing universe. #12: men's 2002 MAREND01_H from NCHS's MAREND1 instead of MARREND4, and men's 2002 MAR1DISS. From MarriageNSFG's divorce analysis. Details: [`planning/tasks/task-93.md`](planning/tasks/task-93.md).
