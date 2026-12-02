@@ -32,7 +32,8 @@ from .ranges import notes as range_notes, range_text, valid_ranges
 from .views import (AVAIL_DIMS, generator_hash, inputs_hash, natural, origin_text, release_order, sort_key, wave_list,
                     wave_summary, when_text)
 from .universe import universe_by_wave, universe_text
-from . import vocab
+from . import declared, vocab
+from .design import effective_design
 
 from .sitecommon import *  # noqa: F401,F403
 from .sitemodel import SiteModel
@@ -784,8 +785,15 @@ metadata, not by the publisher. Corrections to the publisher's documentation are
         """A command that extracts this variable with the file's ID and weight, keeping the kinds of
         missing value a reader most often separates (any but inapplicable) as text."""
         ids, weights, sp, design = self.file_examples(rel, tab)
-        if rec.get("measure") == "weight":        # a weight's own page uses it (NHANES WTMEC2YR, not WTINT2YR)
+        if declared.is_role(rec, "weight", rec.get("measure") == "weight"):  # a weight's own page uses it (NHANES WTMEC2YR)
             weights = [rec["name"]]
+        else:                                     # a weight declared for this variable (MEPS SAQWT24F)
+            groups = [g["id"] for g in self.repo.groups if any(
+                m.get("name") == rec["name"] and m.get("table") in (None, tab) and m.get("release") in (None, rel)
+                for m in g.get("members") or [])]
+            mine = declared.weight_for(effective_design(self.ds, rel, tab), rec, groups)
+            if mine:
+                weights = [mine]
         flagged = [f for f in rec.get("flag_for") or [] if (rel, tab, f) in self.records]
         flags = self.flags_of(rel, tab, rec["name"])
         names = list(dict.fromkeys(n for n in [*ids, *flagged, rec["name"], *flags, *weights, *sp] if n))

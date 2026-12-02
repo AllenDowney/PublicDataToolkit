@@ -278,7 +278,7 @@
           "items": {
             "oneOf": [
               {"$ref": "common.schema.json#/$defs/name"},
-              {"type": "object", "properties": {"name": {"$ref": "common.schema.json#/$defs/name"}, "waves": {"type": "array", "minItems": 1}, "note": {"type": "string"}}, "required": ["name", "waves"], "additionalProperties": false}
+              {"type": "object", "properties": {"name": {"$ref": "common.schema.json#/$defs/name"}, "waves": {"type": "array", "minItems": 1}, "applies_to": {"description": "The variables this weight is for, by name or group id, when it isn't every variable (MEPS SAQWT24F: the self-administered questionnaire's items). Absent: every variable takes the first weight, and pdt check reports it (C13) when there are several.", "type": "array", "items": {"type": "string"}, "minItems": 1}, "note": {"type": "string"}}, "required": ["name"], "minProperties": 2, "additionalProperties": false}
             ]
           },
           "minItems": 1
@@ -291,6 +291,7 @@
         },
         "table": {"description": "The table that holds the design variables, when it isn't the one described (NLSY: strata and PSU in the person table).", "$ref": "common.schema.json#/$defs/id"},
         "key": {"description": "The columns that join to it.", "type": "array", "items": {"$ref": "common.schema.json#/$defs/name"}, "minItems": 1},
+        "table_holds": {"description": "Which design variables (weights, strata, PSU) are in `table` rather than in the table described (NLSY97 person_year: VSTRAT and VPSU, not its weight). Absent: inferred as those the table has no record of, and pdt check reports it (C13).", "type": "array", "items": {"$ref": "common.schema.json#/$defs/name"}, "minItems": 1},
         "replicates": {
           "description": "Replicate weights, when variance comes from them: the variables (or a prefix and count) and the method. PISA: 80 weights W_FSTURWT1-80, Fay's method.",
           "type": "object",
@@ -381,6 +382,9 @@
               "withdrawn"
             ]
           },
+          "kind": {"description": "What the release holds (STANDARD §2.1): wave, one survey year or cycle (NSFG 2022-2023, a FARS data year); cumulative, several waves in a wave column (the GSS's cumulative file); compiled, built from other releases of this dataset (CES cumulative), with built_from. Absent: inferred, and pdt check reports it (C13).", "enum": ["wave", "cumulative", "compiled"]},
+          "built_from": {"description": "For a compiled release: the releases it was built from.", "type": "array", "items": {"$ref": "common.schema.json#/$defs/id"}, "minItems": 1},
+          "supersedes": {"description": "The release this one replaces: a revision of the same data (GSS 7224r3a supersedes 7224r3), whose status is superseded.", "$ref": "common.schema.json#/$defs/id"},
           "sources": {
             "description": "Ids of the files in sources.yaml this release's records were built from.",
             "type": "array",
@@ -499,7 +503,8 @@
                 },
                 "design": {
                   "$ref": "#/properties/design"
-                }
+                },
+                "shape": {"description": "How the table relates to the publisher's file: as_published (the default: the publisher's rows and columns), or long_from_wide (reshaped to one row per unit and wave from wide columns, each record's source_columns listing them: NLSY97 person_year). Absent: inferred from source_columns, and pdt check reports it (C13).", "enum": ["as_published", "long_from_wide"]}
               },
               "required": [
                 "id",
@@ -546,6 +551,7 @@
           "design": {
             "$ref": "#/properties/design"
           },
+          "shape": {"description": "How the table relates to the publisher's file: as_published (the default: the publisher's rows and columns), or long_from_wide (reshaped to one row per unit and wave from wide columns, each record's source_columns listing them: NLSY97 person_year). Absent: inferred from source_columns, and pdt check reports it (C13).", "enum": ["as_published", "long_from_wide"]},
           "reference_period": {
             "description": "The period the data describe, when it differs from when they were collected (ASEC 2024 asks about income in 2023).",
             "type": "object",

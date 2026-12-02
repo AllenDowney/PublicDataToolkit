@@ -283,7 +283,8 @@ def _design(ds, rel, tab, weight):
         raise LoadError(f"weight {weight} isn't declared for release {rel}; its weights: {', '.join(names)}")
     return {"weight": weight, "strata": d.get("strata"), "psu": d.get("psu"),
             "note": " ".join((d.get("note") or "").split()) or None,
-            **({"table": d["table"], "key": list(d.get("key") or [])} if d.get("table") else {})}
+            **({"table": d["table"], "key": list(d.get("key") or []), "table_holds": list(d.get("table_holds") or [])}
+               if d.get("table") else {})}
 
 
 def _is_number(x):
@@ -465,7 +466,9 @@ def load(repo, variables, table=None, releases="current", waves=None, version=No
         if design:
             d = designs[rel]
             here_ = [c for c in (d["weight"], d["strata"], d["psu"]) if c]
-            elsewhere = [c for c in here_ if c not in records]
+            # declared by design.table_holds; else those this table has no record of (pdt.declared)
+            elsewhere = ([c for c in here_ if c in d["table_holds"]] if d.get("table_holds") and d.get("table") != table
+                         else [c for c in here_ if c not in records])
             if elsewhere:
                 other = r.tables.get(rel, {}).get(d.get("table"), [])
                 if (not d.get("table") or d["table"] == table or not d.get("key")

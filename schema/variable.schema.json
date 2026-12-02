@@ -92,6 +92,10 @@
         "other"
       ]
     },
+    "role": {
+      "description": "What the variable is, as this repository declares it (STANDARD §4.1); the build sets it. identifier, weight, design (strata, PSU, replicate weights), flag (marks another variable's values), derived (defined by this repository, §5.7), recode (computed by the publisher from other variables), answer (a respondent's answer to a question), observed (recorded or measured, not asked), administrative (paradata, interview details). variable_type is what the publisher says; role is the repository's declaration, which the pages use. Absent: inferred, and pdt check reports it (C13).",
+      "enum": ["identifier", "weight", "design", "flag", "derived", "recode", "answer", "observed", "administrative"]
+    },
     "flag_for": {
       "description": "For an allocation, imputation, top-code or swapping flag: the names of the variables it flags, in the same release and table.",
       "type": "array",

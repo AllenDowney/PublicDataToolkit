@@ -122,6 +122,7 @@ def test_using_md(site, tmp_path, request):
     from pdt.using import render_using
     shutil.copytree(FIXTURES / site, tmp_path / site)
     got = render_using(Repo.load(tmp_path / site), {"pdt_version": "0.0.0", "inputs_sha256": "0" * 64})
+    got = re.sub(r"PublicDataToolkit@v\d+\.\d+\.\d+", "PublicDataToolkit@vX.Y.Z", got)   # the pin is the version
     snap = SNAPSHOTS / site / "USING.md.txt"
     if request.config.getoption("--update-snapshots") or not snap.exists():
         snap.parent.mkdir(parents=True, exist_ok=True)

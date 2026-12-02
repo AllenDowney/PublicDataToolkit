@@ -638,6 +638,22 @@ def check_replicate_tables(repo, result):
                                   f"{target} (records, or its data file when there is one)")
 
 
+def check_declared(repo, result):
+    """C13 (STANDARD.md §9): the values inferred because the field that declares them is absent
+    (releases' kind and supersedes, tables' shape, design.table_holds, records' role), each counted
+    with up to five examples. A warning: the pages still build from the inference."""
+    from . import declared
+    waves = {rel: sorted({str(a["wave"]) for recs in tabs.values() for rec in recs
+                          for a in rec.get("availability") or [] if a.get("wave") is not None})
+             for rel, tabs in repo.tables.items()}
+    found = declared.inferred(repo, waves)
+    if not found:
+        result.report("C13", "0 inferred")
+    for field, items in found.items():
+        more = f", and {len(items) - 5:,} more" if len(items) > 5 else ""
+        result.report("C13", f"warning: {field} inferred for {len(items):,}: {', '.join(items[:5])}{more}")
+
+
 def check_design_tables(repo, result):
     """C2 for design.table (STANDARD.md §2.1): the table that holds design variables exists, its
     key has records in both tables, and each weight, stratum and PSU has a record in this table
@@ -1429,7 +1445,7 @@ def check_views(repo, result):
 
 
 CHECKS = [check_schemas, check_references, check_code_lists, check_code_of, check_replicate_tables, check_design_tables, check_panel,
-          check_provenance, check_corrections,
+          check_provenance, check_corrections, check_declared,
           check_terms, check_extensions, check_docs, check_data, check_views]
 
 

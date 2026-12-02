@@ -10,7 +10,7 @@ pdt-fars documents a public dataset, Fatality Analysis Reporting System, and giv
 Install the shared library, then load variables by name:
 
 ```
-pip install "publicdatatoolkit[data] @ git+https://github.com/AllenDowney/PublicDataToolkit@v0.3.2"
+pip install "publicdatatoolkit[data] @ git+https://github.com/AllenDowney/PublicDataToolkit@vX.Y.Z"
 ```
 
 Here there is no data release yet, so build the data from NHTSA's files in a clone of this repository (`make download`, then `make data`), and load from the clone:
