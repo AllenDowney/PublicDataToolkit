@@ -524,7 +524,10 @@ def load(repo, variables, table=None, releases="current", waves=None, version=No
             report.transforms.append({"column": "design", "release": rel, "kind": "design_join",
                                       "detail": f"{', '.join(elsewhere)} from table {d['table']}, joined on "
                                                 f"{', '.join(d['key'])}, as the design declares"})
-        for name, replace in by_entry.items():               # one variable's own replacements
+        # One variable's own replacements, kept apart from the source column: another column asked for in the same
+        # request (a concept and its member by name, pdt-nsfg #8) can read the same source and keeps its codes.
+        own = {}
+        for name, replace in by_entry.items():
             m = source.get(name)
             if not m:
                 continue
@@ -533,7 +536,7 @@ def load(repo, variables, table=None, releases="current", waves=None, version=No
                 one = extract(root, rel, [m], table=table, missing=replace, unresolved=unresolved,
                               waves=waves if wave_col else None, codes=False,
                               not_asked_from_availability=not_asked_from_availability and bool(wave_col))
-            frame[m] = one.frame[m].to_numpy()
+            own[name] = pd.Series(one.frame[m].to_numpy(), index=frame.index)
             report.transforms.append({"column": name, "release": rel, "kind": "missing_by",
                                       "detail": "missing types replaced for this variable: "
                                                 + ", ".join(f"{k}={v!r}" for k, v in replace.items())})
@@ -546,7 +549,8 @@ def load(repo, variables, table=None, releases="current", waves=None, version=No
                 out[k] = frame[k]
         for entry in resolved:
             src = source.get(entry["name"])
-            out[entry["name"]] = frame[src] if src else pd.Series([None] * len(frame), index=frame.index, dtype=object)
+            out[entry["name"]] = (own[entry["name"]] if entry["name"] in own else frame[src] if src
+                                  else pd.Series([None] * len(frame), index=frame.index, dtype=object))
             if codes and src and src + "__code" in frame:
                 out[entry["name"] + "__code"] = frame[src + "__code"]
         if design:

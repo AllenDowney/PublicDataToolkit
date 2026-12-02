@@ -462,7 +462,11 @@ metadata, not by the publisher. Corrections to the publisher's documentation are
                     "universe": "Who is included", "universe_plain": "Who is included, in plain words",
                     "label": "Label", "storage_type": "Stored as",
                     "measure": "Kind of value", "variable_type": "How it was produced", "data_location": "Columns",
-                    "description": "Description", "notes": "Notes", "units": "Units"}
+                    "description": "Description", "notes": "Notes", "units": "Units", "role": "Role"}
+
+    PLAIN_ROLE = {"identifier": "an identifier", "weight": "a weight", "design": "a survey design variable",
+                  "flag": "a flag", "derived": "defined by this repository", "recode": "a recode",
+                  "answer": "an answer", "observed": "recorded, not asked", "administrative": "administrative"}
 
     def source_ref(self, sid):
         """A source by its title, linked to its URL, from sources.yaml; its ID if it isn't listed."""
@@ -785,8 +789,13 @@ metadata, not by the publisher. Corrections to the publisher's documentation are
         """A command that extracts this variable with the file's ID and weight, keeping the kinds of
         missing value a reader most often separates (any but inapplicable) as text."""
         ids, weights, sp, design = self.file_examples(rel, tab)
-        if declared.is_role(rec, "weight", rec.get("measure") == "weight"):  # a weight's own page uses it (NHANES WTMEC2YR)
-            weights = [rec["name"]]
+        if declared.is_role(rec, "weight", rec.get("measure") == "weight"):
+            # a design weight's own page uses it alone (NHANES WTMEC2YR); another weight is added to the file's
+            # (the GSS's formwt is used with wtssps)
+            if rec["name"] in [w["name"] for w in design["weights"]] or not weights:
+                weights = [rec["name"]]
+            else:
+                weights = [*weights, rec["name"]]
         else:                                     # a weight declared for this variable (MEPS SAQWT24F)
             groups = [g["id"] for g in self.repo.groups if any(
                 m.get("name") == rec["name"] and m.get("table") in (None, tab) and m.get("release") in (None, rel)

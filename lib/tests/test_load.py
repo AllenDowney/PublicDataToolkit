@@ -309,6 +309,27 @@ def test_a_concept_and_its_variable_together(nsfg_like):
     assert d["AGE"].tolist() == [20, 30] and d["age_years"].tolist() == [20, 30]
 
 
+def test_missing_by_a_concept_stays_off_its_member(nsfg_like):
+    """pdt-nsfg #8: missing_by keyed by a concept applies to the concept's column only. The member asked for
+    by its own name, which reads the same source column, keeps its own missing codes; missing= applies to both."""
+    ds = yaml.safe_load((nsfg_like / "dataset.yaml").read_text())
+    ds["concepts"] = [{"id": "marital_c", "table": "f", "label": "Marital", "unit": "categories",
+                       "members": [{"release": "r2", "name": "MARITAL"}],
+                       "origin": {"origin": "hand", "author": "t", "date": "2026-12-02"}}]
+    (nsfg_like / "dataset.yaml").write_text(yaml.safe_dump(ds))
+    asked = ["MARITAL", "marital_c"]
+    res = load(nsfg_like, asked, table="f", releases=["r2"], missing_by={"marital_c": {"dk": -1}})
+    d = res.data
+    assert d["marital_c"].tolist() == [2, 1, -1]
+    assert d["MARITAL"].tolist()[:2] == [2, 1] and pd.isna(d["MARITAL"].tolist()[2])
+    assert [t["column"] for t in res.report.transforms if t["kind"] == "missing_by"] == ["marital_c"]
+    d = load(nsfg_like, asked, table="f", releases=["r2"], missing_by={"MARITAL": {"dk": -1}}).data
+    assert d["MARITAL"].tolist() == [2, 1, -1] and pd.isna(d["marital_c"].tolist()[2])
+    d = load(nsfg_like, asked, table="f", releases=["r2"], missing={"dk": -2},
+             missing_by={"marital_c": {"dk": -1}}).data
+    assert d["MARITAL"].tolist() == [2, 1, -2] and d["marital_c"].tolist() == [2, 1, -1]
+
+
 def test_cache_location_and_retry(monkeypatch, tmp_path):
     from pdt import remote
     monkeypatch.delenv("PDT_CACHE", raising=False)
