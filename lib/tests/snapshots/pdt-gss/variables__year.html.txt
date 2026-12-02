@@ -2,7 +2,7 @@ year
 General Social Survey › 7224r3a About · Using pdt-gss
 year
 GSS year for this respondent
-This page documents year in GSS 1972-2024 Cross-Sectional Cumulative Data, Release 3a (release 7224r3a): the question, the response codes, the years it was asked in, and how to load it. It also traces how it changed across releases and shows where each fact came from.
+This page documents year in GSS 1972-2024 Cross-Sectional Cumulative Data, Release 3a (release 7224r3a): the question, its values, the years it was asked in, and how to load it. It also traces how it changed across releases and shows where each fact came from.
 Release
 7224r3a
 Years

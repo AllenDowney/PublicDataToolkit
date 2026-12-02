@@ -107,3 +107,14 @@ def test_role_provenance_validates():
     schema = json.loads((root / "variable.schema.json").read_text())
     fields = schema["properties"]["provenance"]["properties"]["fields"]["propertyNames"]["enum"]
     assert "role" in fields
+
+
+def test_no_design_no_declared_file_weight():
+    """With no design, a record measured as a weight is still taken as the file's weight where roles aren't
+    declared (the old guess), but a declared weight isn't (NCVS: V2116 isn't BJS's analysis weight)."""
+    m = SiteModel(FIXTURES / "pdt-fars")
+    rec = next(x for r, t, x in m.index.entries if r == "2024" and t == "person" and x["name"] == "AGE")
+    rec["measure"] = "weight"
+    assert m.file_examples("2024", "person")[1] == ["AGE"]
+    rec["role"] = "weight"
+    assert m.file_examples("2024", "person")[1] == []

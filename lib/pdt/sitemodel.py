@@ -311,7 +311,9 @@ class SiteModel:
         design = self.design_of(rel, tab)
         ws = [w for w in design["weights"] if not w.get("elsewhere")]    # in another file: design_elsewhere
         if not design["weights"]:
-            ws = [{"name": x["name"]} for x in recs if declared.is_role(x, "weight", x.get("measure") == "weight")][:1]
+            # no design: the old guess, a record measured as a weight, only where roles aren't declared (a
+            # declared weight isn't the file's weight unless the design says so: NCVS's V2116)
+            ws = [{"name": x["name"]} for x in recs if not x.get("role") and x.get("measure") == "weight"][:1]
         if any(w.get("waves") for w in ws):
             weights = [w["name"] for w in ws]
             wave_col = (self.dims.get("wave") or {}).get("column")

@@ -43,14 +43,18 @@ class SiteVariablePages:
                  else f"{rlabel} (release {rel})" if rlabel else f"release {rel}")
         asked = F.asked
         who = "who was asked" if asked else "who is included"
-        parts = (["the question"] if F.has_question else []) + ([who] if rec.get("universe") else [])
-        codes = ("the response codes" if asked
-                 else ("its definition and " if F.is_recode and not F.has_question else "its ")
+        # a variable declared as recorded rather than asked (an interviewer's observation, paradata) has no
+        # question to list, even where the documentation gives text (the GSS's year: "GSS year")
+        unasked = rec.get("role") in ("administrative", "observed", "identifier", "weight", "design")
+        quoted = F.has_question and not unasked
+        parts = (["the question"] if quoted else []) + ([who] if rec.get("universe") else [])
+        codes = ("the response codes" if asked and F.has_valid_codes else "its values" if asked
+                 else ("its definition and " if F.is_recode and not quoted else "its ")
                  + ("codes" if F.has_valid_codes else "values"))
         what = ", ".join(parts + [codes])
         if self.waves_in_file and rec.get("availability"):
             what += f", the {self.plural('wave')}" + (f" and {self.plural('form')}" if F.on_forms else "") \
-                + (" " + self.asked() if F.has_question else " it covers")
+                + (" " + self.asked() if quoted else " it covers")
         intro = (f"This page documents <code>{esc(rec['name'])}</code> in {esc(where)}: {what}, and how to load it. "
                  "It also " + ("traces how it changed across releases and " if F.in_several else "")
                  + "shows where each fact came from.")
@@ -332,7 +336,7 @@ class SiteVariablePages:
         if prov.get("codes"):
             rows.append([self.PLAIN_FIELDS["codes"], self.plain_origin(prov["codes"])])
         plain_value = {"measure": self.PLAIN_MEASURE, "variable_type": self.PLAIN_VARIABLE_TYPE,
-                       "storage_type": self.PLAIN_STORAGE}
+                       "storage_type": self.PLAIN_STORAGE, "role": self.PLAIN_ROLE}
         # Fields with the same origin, source and note share a row ("Valid range, Codes and labels").
         merged = {}
         for f, o in fields_prov.items():
