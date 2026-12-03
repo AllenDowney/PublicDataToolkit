@@ -2,7 +2,7 @@ CC24_301
 Cooperative Election Study (CES) › 2024 / common About · Using pdt-ces
 CC24_301
 National Economics
-This page documents CC24_301 in the 2024 the 2024 common content (CCES24_Common_OUTPUT_vv_topost_final.dta) file: the question, the response codes, the years it was asked in, and how to load it. It also traces how it changed across releases and shows where each fact came from.
+This page documents CC24_301 in the 2024 common content (CCES24_Common_OUTPUT_vv_topost_final.dta) file: the question, the response codes, the years it was asked in, and how to load it. It also traces how it changed across releases and shows where each fact came from.
 Release
 2024 / common
 Years

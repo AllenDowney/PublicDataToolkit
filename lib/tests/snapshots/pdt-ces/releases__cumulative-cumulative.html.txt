@@ -2,7 +2,7 @@ cumulative: The cumulative common content (cumulative_2006-2025.dta), one row pe
 Cooperative Election Study (CES) About · Using pdt-ces
 cumulative: The cumulative common content (cumulative_2006-2025.dta), one row per respondent per year
 Cumulative CES Common Content, 2006-2025 (Dataverse version 12.0)
-This page documents the cumulative the cumulative common content (cumulative_2006-2025.dta), one row per respondent per year file: the variables pdt-ces includes, their CES sources, and how the converted file compares with the original. pdt-ces includes selected variables, selected: demographics, party identification, ideology, presidential approval, views of the economy, turnout intention and the 2020 presidential vote, with the year, the case IDs and the weights; CES’s file has many more.
+This page documents the cumulative common content (cumulative_2006-2025.dta), one row per respondent per year file: the variables pdt-ces includes, their CES sources, and how the converted file compares with the original. pdt-ces includes selected variables, selected: demographics, party identification, ideology, presidential approval, views of the economy, turnout intention and the 2020 presidential vote, with the year, the case IDs and the weights; CES’s file has many more.
 Release
 cumulative, one file: the cumulative common content (cumulative_2006-2025.dta), one row per respondent per year
 Rows

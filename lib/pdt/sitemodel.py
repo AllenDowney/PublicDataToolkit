@@ -412,10 +412,21 @@ class SiteModel:
             return None, None
         return None, list(dict.fromkeys(text.split(" (")[0] for text, _ in self.compare_records(ra, rb, None)["items"]))
 
+    def sequence(self):
+        """The releases in order, without compiled ones: a release built from others (the CES cumulative
+        file, from the yearly files) isn't the next release after its inputs, so it isn't compared with them."""
+        return [r for r in release_order(self.ds) if self.release_kind(r) != "compiled"]
+
+    def built_from(self, rel):
+        """The releases a compiled release is built from, as declared; else []."""
+        if self.release_kind(rel) != "compiled":
+            return []
+        return list(declared.release_def(self.ds, rel).get("built_from") or [])
+
     def changed_pairs(self):
         """Adjacent releases with any difference: a variable added, removed or changed."""
         if not hasattr(self, "_changed_pairs"):
-            releases = release_order(self.ds)
+            releases = self.sequence()
             self._changed_pairs = []
             for a, b in zip(releases, releases[1:]):
                 added, removed, differ = self.changes(a, b)
@@ -631,7 +642,8 @@ class SiteModel:
                  "labels_changed": bool(relabeled or renumbered) or any(w == "label" for w, _, _ in texts)
                  or bool(cc.get("relabeled_text_only")),
                  "range_changed": "valid range" in {w for w, _ in items},
-                 "renamed": a["name"].upper() != b["name"].upper()}
+                 "renamed": a["name"].upper() != b["name"].upper(),
+                 "rescaled": False}                  # never visible in the documentation (PISA ESCS)
         if "data_revised" in (link or {}).get("relations", []):
             items.append((f"data revised ({self.how_linked(link)})", True))
         for r in (link or {}).get("relations", []):
@@ -767,7 +779,7 @@ class SiteModel:
         rel = r["id"]
         tables = r.get("tables") or []
         t = next((t for t in tables if t["id"] == tab), {}) if tab else {}
-        order = release_order(self.ds)
+        order = self.sequence()                     # a compiled release stands apart (built_from)
         i = order.index(rel) if rel in order else -1
         ident = next((x for x in recs if declared.is_role(x, "identifier", x.get("measure") == "identifier")), None)
         ns = [a.get("n") for a in (ident or {}).get("availability") or []]
@@ -809,6 +821,7 @@ class SiteModel:
             later=(order[i + 1], (rel, order[i + 1]) in pairs) if 0 <= i < len(order) - 1 and len(order) > 1 else None,
             first=i == 0 and len(order) > 1, last=i == len(order) - 1 and len(order) > 1,
             in_order=i >= 0 and len(order) > 1,
+            built_from=self.built_from(rel),
             n_corrected=len(corrected), n_confirmed=len(corrected) - len(unsure), n_proposed=len(unsure),
             located=any(rec.get("data_location") for rec in recs),
             counts=counts,
@@ -1026,6 +1039,7 @@ class ReleaseFacts:
     first: bool
     last: bool
     in_order: bool
+    built_from: list                    # a compiled release's inputs, declared
     n_corrected: int                    # variables with corrections
     n_confirmed: int
     n_proposed: int

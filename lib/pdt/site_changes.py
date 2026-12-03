@@ -202,6 +202,9 @@ class SiteChangesPages:
                 if not keys:
                     continue
                 names = {k[2].upper() for k in (only_new if which == old else only_old) if k[1] == tab}
+                # identifiers, weights and design variables are left unconnected on purpose: listed apart
+                apart = [k for k in keys if (self.records.get(k) or {}).get("role") in UNLINKED_ROLES]
+                keys = [k for k in keys if k not in apart]
                 items = []
                 for k in sorted(keys, key=lambda k: (k[2] in design_names, k[2].upper())):
                     text = var_link(k)
@@ -213,5 +216,12 @@ class SiteChangesPages:
                         text += f" (the same name in {esc(other)}, not connected" + (f"; {esc(why)}" if why else "") + ")"
                     items.append(text)
                 note = " (see Weight and design above)" if any(k[2] in design_names for k in keys) else ""
-                body.append(f"<p><b>Only in {esc(which)}:</b> " + ", ".join(items) + f"{note}.</p>")
+                if items:
+                    body.append(f"<p><b>Only in {esc(which)}:</b> " + ", ".join(items) + f"{note}.</p>")
+                if apart:
+                    see = " (see Weight and design above)" if any(k[2] in design_names for k in apart) else ""
+                    body.append(f"<p><b>Identifiers, weights and design variables only in {esc(which)}:</b> "
+                                + ", ".join(var_link(k) for k in sorted(apart, key=lambda k: k[2].upper()))
+                                + f"{see}. Each release has its own, so they aren’t connected across "
+                                "releases.</p>")
         self.page(here, f"What changed from {old} to {new}", "\n".join(body))

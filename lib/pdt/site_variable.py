@@ -39,14 +39,14 @@ class SiteVariablePages:
                         + (f' {esc(" ".join(d["note"].split()))}' if d.get("note") else "") + "</p>")
 
         rlabel = F.release_label
-        where = (f"the {rel} {file_text(lower_first(F.table_label))}" if tab
+        where = (release_file(rel, F.table_label) if tab
                  else f"{rlabel} (release {rel})" if rlabel else f"release {rel}")
         asked = F.asked
         who = "who was asked" if asked else "who is included"
         # a variable declared as recorded rather than asked (an interviewer's observation, paradata) has no
         # question to list, even where the documentation gives text (the GSS's year: "GSS year")
         unasked = rec.get("role") in ("administrative", "observed", "identifier", "weight", "design")
-        quoted = F.has_question and not unasked
+        quoted = F.has_question and not unasked and not F.is_recode    # a recode's text is its definition
         parts = (["the question"] if quoted else []) + ([who] if rec.get("universe") else [])
         codes = ("the response codes" if asked and F.has_valid_codes else "its values" if asked
                  else ("its definition and " if F.is_recode and not quoted else "its ")
@@ -121,7 +121,7 @@ class SiteVariablePages:
             body.append(f"<h2>Description{mark(applied, '/description')}</h2>{text_block(rec['description'])}")
 
         if F.has_question:
-            body.append("<h2>Question</h2>" if rec.get("variable_type") not in ("computed", "recode")
+            body.append("<h2>Question</h2>" if not F.is_recode
                         else f"<h2>Definition</h2><p>As {esc(pub_short)} gives it:</p>")
             for i, q in enumerate(rec["questions"]):
                 where = []
@@ -629,7 +629,9 @@ class SiteVariablePages:
             rows.append(row)
         ticks = any(not isinstance(n, int) for n in cells.values())
         numbers = any(isinstance(n, int) for n in cells.values())
-        tick = (f"✓ means asked on that {esc(self.dim_label('form'))}" if "form" in self.dims
+        answer = declared.is_role(rec, "answer", True)   # weights, IDs and indices are on a form, not asked
+        tick = (f"✓ means {'asked on' if answer else 'the variable is on'} that {esc(self.dim_label('form'))}"
+                if "form" in self.dims
                 else f"✓ means the variable is in that {esc(self.dim_label('wave'))}") + ", where the documentation gives no count"
         note = ('<p class="origin">' + "; ".join(x for x in [
             "Numbers are nonmissing values" if numbers else "", tick if ticks else ""] if x) + ".</p>"

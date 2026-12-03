@@ -124,6 +124,9 @@ class Site(SiteHomePages, SiteAboutPages, SiteUsingPages, SiteReleasePages, Site
                    "scale": ("Scales", "items that make up a scale"),
                    "section": ("Sections", "the publisher's sections of the questionnaire"),
                    "module": ("Modules", "topical modules of the questionnaire, each fielded as a unit"),
+                   "form": ("Forms", "everything on one questionnaire form or ballot"),
+                   "plausible_values": ("Sets of plausible values", "draws of one score, analyzed together"),
+                   "variants": ("Variants", "versions of one item within a release"),
                    "other": ("Other groups", "")}
 
     def group_title(self, g):
@@ -980,7 +983,8 @@ metadata, not by the publisher. Corrections to the publisher's documentation are
 
     def group_kind_word(self, kind):
         """'Battery', 'Subject', 'Group'."""
-        return {"battery": "Battery", "subject": "Subject", "scale": "Scale"}.get(kind, "Group")
+        return {"battery": "Battery", "subject": "Subject", "scale": "Scale", "form": "Form",
+                "plausible_values": "Set of plausible values", "variants": "Variants"}.get(kind, "Group")
 
     def groups_summary(self, lead=False, plain=False):
         """"485 batteries (items that share a question stem) and 168 subjects"; with lead, "question batteries
