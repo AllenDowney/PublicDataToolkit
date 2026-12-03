@@ -311,3 +311,36 @@ Item: `pooling`, only where the publisher states a rule. Checked with an archive
   - Only the 2011 comparability document has a section on combining years ("Aggregating Data Over Time"). It gives a test of whether prevalence stayed stable and no rule for weights or design; the 2012-2023 documents drop it.
   - Check: 0 failures.
 - Generator: the combine example prints the publisher's name before the source and location. A text that began "NCHS:" read twice, so the texts start with the rule itself, and the locations don't repeat the source's title.
+
+## Phase 3, blue: FARS, Chicago Crimes, PISA, NCVS (step 2, 2026-12-03)
+
+Checked with an archive of branch v050 (5b9ccc2): `make check` 0 failures on each site. The data checks (C3-C5, C12) ran on rebuilt data for FARS, PISA and NCVS. Pages were built into scratch copies before and after the change, to compare them. docs/ and the pin are unchanged in the repos.
+
+- **Pooling: none stated on any of the four.**
+  - FARS has no weights.
+  - Chicago Crimes is a portal table with no design.
+  - The PISA technical reports give no rule for combining cycles; trends use link errors.
+  - The NCVS user guide gives cautions about comparing years (the 2006 and 2016 redesigns; weights are cross-sectional), not a rule for combining them, and pdt-ncvs has one release.
+- **pdt-fars, 4da9b9d.** `see_also` on two links, from build/slice.yaml in the build: ROLLOVER: [BODY_TYP], DRINKING: [PER_TYP].
+  - Pages: those two variable pages, whose commands now include BODY_TYP or PER_TYP. Right.
+  - Not added:
+    - REST_USE's note names HELM_USE, which the slice doesn't include.
+    - DR_DRINK's and WEATHER's notes name elements ("Alcohol Test", the Weather data file), not variables in the slice.
+- **pdt-chicago-crimes: no change, no commit.** v050 changes no page's text.
+- **pdt-pisa, 6bdcf1b.**
+  - Rule notes: the same-name rule's description, and its "Changed: ..." comparison, move to the link's `origin.note` in the build. All 46 links match the old ones otherwise. The ESCS `rescaled` link keeps its note, since it's OECD's statement.
+    - Pages (34): the changes pages and variable pages no longer say "a note on the variable's page" or "read it below before combining". "How the connection was made" now carries the rule's text. Right.
+  - `design.domains: [CNT]`, in the dataset's design and each release's, since a release's design replaces the dataset's.
+    - Pages: CNT is in every example command (25 variable pages lacked it), and in Using's extract and Python examples. Right.
+  - `terms.notice_condition`, not `notice_required: false`. Decided by the terms rule; the basis is the saved OECD Terms (`oecd-terms`):
+    - For the data, "You must give appropriate credit to the OECD by using the citation associated with the relevant Data". That's a requirement, so "OECD asks users to credit it" would understate it.
+    - The disclaimer in the notice is required only "If you adapt the content", OECD's written content. pdt-pisa's records adapt it.
+    - So the notice stays required, and the condition says it applies to anyone who adapts OECD written content. The index and About now say "OECD's notice is required: OECD's terms require it of anyone who adapts OECD written content (...)" instead of "Anything built from the data must carry OECD's notice".
+    - The credit for the data is the citation, which the pages already give.
+- **pdt-ncvs, baf78db.** The five weights with their own replicate sets name them: V2116 HHREPWGT, V3080 PERREPWGT, WGTVICCY VICREPWGT, SERIES_IWEIGHT SERIESINCREPWGT, V4527 INCREPWGT (160 each). The weight notes and the `design.replicates` notes no longer list them.
+  - Pages:
+    - Using's replicate paragraph names each incident weight's set, and its command lists them by pattern (`SERIESVICREPWGT[0-9]*` ...) instead of 160 names. Right.
+    - The three release pages lose "replicate set HHREPWGT1-160" (and PERREPWGT) from the weight notes. They don't print the new field, so that information is no longer on any page.
+  - Findings (generator):
+    1. Release pages don't show replicate sets: neither `design.replicates` with its note (the Fay evidence) nor a weight's own `replicates`. Using says "Each release's design note gives the formula", but for NCVS no page shows that note (pre-existing).
+    2. Using's replicate paragraph and command cover one table (incident). The household and person sets (HHREPWGTCY and HHREPWGT; PERREPWGTCY and PERREPWGT) appear on no page. Yet the household and person variable pages say "Replicate weights in Using has the command", and that command extracts the incident file's sets.
