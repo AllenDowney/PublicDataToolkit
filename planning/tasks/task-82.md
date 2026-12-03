@@ -290,3 +290,24 @@ Item: `pooling`, only where the publisher states a rule. Checked with an archive
   - Census gives no rule for stacking records with rescaled weights, and none was written.
   - Pages: Using only. Right. 70 other files differ only in hashes and provenance.
 - **pdt-nlsy97: none, no commit.** The repository has one release (cumulative, 1997-2023), so there are no releases to combine, and Using has no combine example. NLS's guidance on weights is about combining rounds within that release: round weights, and a custom weighting program for multi-round analyses. The person_year design note already states it. Check: 0 failures.
+
+## Phase 3, yellow: BRFSS, NHIS, NHANES, MEPS (step 2, 2026-12-03)
+
+`pooling` only. Checked with an archive of v050 (5b9ccc2) in scratch copies, built with and without `pooling` to isolate the change; docs/ not committed, pins unchanged.
+
+- **pdt-nhanes 5f8422d.** Source: NHANES Tutorials, Weighting Module (new in sources.yaml, fetched 2026-12-03 with curl), "When and How to Construct Weights When Combining Survey Cycles" and Example 5. Rule, quoted: divide the two-year weights by the number of two-year cycles. For 2015-2016 with the 2017-March 2020 pre-pandemic file (3.2 years), the weights are WTMEC2YR × 2/5.2 and WTMECPRP × 3.2/5.2. Also NCHS's caution on combining August 2021-August 2023 with earlier cycles: a 1.5-year gap, and the pandemic. Check: 0 failures. Pages: Using only. Right.
+- **pdt-meps c9b35e9.** Source: HC-036 documentation, 1996-2024 (new in sources.yaml), sections C.1.0, C.3.0 and C.4.0.
+  - Pooling is valid because each year is nationally representative.
+  - Years from 2019 on, which covers all of pdt-meps's, pool with the annual VARSTR and VARPSU. Pooled with an earlier year, they take STRA9624 and PSU9624 from HC-036, merged by DUPERSID and PANEL.
+  - AHRQ "generally recommended" dividing the weight by the number of years for average annual totals, but not for a total over the whole period.
+  - The FYC documentation (section 3.11) gives the variance rule but not the weight rule. The release design note's sentence from it stays.
+  - Check: 0 failures. Pages: Using only. Right.
+- **pdt-nhis 7bdfcb5.** Source: the 2024 Survey Description (already a source), Table 6 and Scenario 1, pages 47-48. Rule: concatenate the years and divide each weight by the number of years pooled ("MUST account for number of years"), with PSTRAT and PPSU as they are.
+  - Two points come from other years' descriptions, named in the text: 2020 pooled with 2019 takes the partial weight WTSA_P (2021 Survey Description, Table 6), which isn't in pdt-nhis; and the 2018 Appendix IV covers 2016-2018.
+  - NCHS gives no rule found for pooling across the 2018/2019 redesign, and the text claims none.
+  - Check: 0 failures. Pages: Using only. Right.
+- **pdt-brfss: none stated, no commit.**
+  - CDC's "Complex Sampling Weights and Preparing Module Data" (2023, fetched with Playwright after a 403) reweights questionnaire versions within a year, not across years.
+  - Only the 2011 comparability document has a section on combining years ("Aggregating Data Over Time"). It gives a test of whether prevalence stayed stable and no rule for weights or design; the 2012-2023 documents drop it.
+  - Check: 0 failures.
+- Generator: the combine example prints the publisher's name before the source and location. A text that began "NCHS:" read twice, so the texts start with the rule itself, and the locations don't repeat the source's title.
