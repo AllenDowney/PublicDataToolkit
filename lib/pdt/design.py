@@ -9,8 +9,9 @@ whole (a table's design replaces the release's; they aren't merged).
     weight_names(design, wave=2020)     -> ["TUFNWGTP", "TU20FWGT"]   (a plain name applies to every wave)
     weight_names(design, wave=2019)     -> ["TUFNWGTP"]               ({name: TU20FWGT, waves: [2020]})
     replicate_columns(design, columns)  -> ("replicates", ["TUFNWGTP001", ..., "TUFNWGTP160"])
+    replicate_sets(design)              -> [("WGTHHCY", {"replicates": ...}), ("V2116", ...)]
 
-A weight is a name or {name, waves[, note]}. Replicates are named by `variables`, or by a
+A weight is a name or {name, waves[, applies_to, replicates, note]}. Replicates are named by `variables`, or by a
 `prefix` and a count `n`; the numbers may be zero-padded (TUFNWGTP001) or not (W_FSTURWT1), so
 replicate_columns matches the prefix against the table's actual columns when it has them.
 """
@@ -68,6 +69,24 @@ def replicate_columns(design, columns=None):
         if m and 1 <= int(m.group(1)) <= n:
             found.append((int(m.group(1)), c))
     return table, [c for _, c in sorted(found)]
+
+
+INHERITED = ("method", "fay_factor", "table", "key")
+
+
+def replicate_sets(design):
+    """[(weight, design-like {"replicates": ...})], one per replicate set: design.replicates, for the
+    first weight, and each weight's own `replicates` (NCVS: one set per weight), which takes the
+    method, Fay factor, table and key from design.replicates unless it gives its own. Each second
+    item can be passed wherever a design is (replicate_columns, replicate_key)."""
+    base = (design or {}).get("replicates")
+    names = weight_names(design)
+    out = [(names[0] if names else None, {"replicates": base})] if base else []
+    for w in (design or {}).get("weights") or []:
+        if isinstance(w, dict) and w.get("replicates"):
+            rep = {**{k: v for k, v in (base or {}).items() if k in INHERITED}, **w["replicates"]}
+            out.append((w["name"], {"replicates": rep}))
+    return out
 
 
 def replicate_key(design):

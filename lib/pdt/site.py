@@ -729,43 +729,68 @@ metadata, not by the publisher. Corrections to the publisher's documentation are
 
     def replicates_text(self, rel, tab, pub_short):
         """Using: the replicate weights, where the design names them (Pulse: PWEIGHT1-80 in the repwgt file),
-        with a command that extracts them and how they join."""
-        from .design import replicate_columns
+        one set per weight where the weights have their own (NCVS), with a command that extracts them and
+        how they join. The command names each set by a pattern when its names are a prefix and a number."""
+        from .design import effective_design, replicate_columns, replicate_sets
         if not rel:
             return ""
-        r = next((r for r in self.ds.get("releases", []) if r["id"] == rel), {})
-        t = next((x for x in r.get("tables") or [] if x.get("id") == tab), {})
-        rep = next((d.get("replicates") for d in (t.get("design"), r.get("design"), self.ds.get("design"))
-                    if d and d.get("replicates")), None)
-        if not rep:
+        sets = replicate_sets(effective_design(self.ds, rel, tab))
+        if not sets:
             return ""
-        d = {"replicates": rep}
+        rep = sets[0][1]["replicates"]
         rtab = rep.get("table") or tab
         names = [x["name"] for r_, t_, x in self.index.entries if r_ == rel and t_ == rtab]
-        _, cols = replicate_columns(d, names or None)
-        recorded = bool(cols)
-        if not cols:                # the file's records don't list them one by one (Pulse): the declared names
-            _, cols = replicate_columns(d, None)
-        if not cols:
+        found = []                                   # (weight, columns, recorded)
+        for weight, d in sets:
+            _, cols = replicate_columns(d, names or None)
+            recorded = bool(cols)
+            if not cols:            # the file's records don't list them one by one (Pulse): the declared names
+                _, cols = replicate_columns(d, None)
+            if cols:
+                found.append((weight, cols, recorded))
+        if not found:
             return ""
         key = list(rep.get("key") or self.file_examples(rel, rtab)[0])
         here_note = ("" if names else f" {esc(self.repo_name())} doesn’t include them; they’re in {esc(pub_short)}’s files.")
-        if names and not recorded:
+        if names and not found[0][2]:
             here_note = f" {esc(self.repo_name())} doesn’t document them one by one."
         method = {"sdr": "successive difference replication", "brr": "balanced repeated replication",
                   "fay": "Fay’s method", "jk1": "the jackknife", "jk2": "the paired jackknife",
                   "bootstrap": "the bootstrap"}.get(rep.get("method"), rep.get("method") or "")
-        text = (f'<p id="replicates"><b>Replicate weights.</b> {esc(pub_short)} publishes {len(cols)} replicate '
-                f"weights, <code>{esc(cols[0])}</code> to <code>{esc(cols[-1])}</code>"
-                + (f", in the <code>{esc(rtab)}</code> file, joined on " + " and ".join(f"<code>{esc(k)}</code>" for k in key)
-                   if rtab != tab else "")
+        where = (f", in the <code>{esc(rtab)}</code> file, joined on " + " and ".join(f"<code>{esc(k)}</code>" for k in key)
+                 if rtab != tab else "")
+        if len(found) == 1:
+            cols = found[0][1]
+            what = (f"{len(cols)} replicate weights, <code>{esc(cols[0])}</code> to <code>{esc(cols[-1])}</code>")
+        else:
+            what = (f"a set of replicate weights for each of {len(found)} weights" + "".join(
+                f"{'; ' if i else ': '}for <code>{esc(w)}</code>, <code>{esc(c[0])}</code> to <code>{esc(c[-1])}</code>"
+                for i, (w, c, _) in enumerate(found)))
+        text = (f'<p id="replicates"><b>Replicate weights.</b> {esc(pub_short)} publishes {what}{where}'
                 + (f", for standard errors by {esc(method)}" if method else "") + "." + here_note
                 + " Each release’s design note gives the formula.</p>")
+        recorded = [(w, c) for w, c, r in found if r]
         if recorded and (self.root / "scripts" / "extract.py").exists():
-            full = self.file_examples(rel, rtab)[1] if rtab == tab else []      # HINTS PERSON_FINWT0
-            cmd = self.command(rel, rtab, list(dict.fromkeys(key + full + cols)), "replicates.csv")
+            full = [w for w, _ in recorded if w] if rtab == tab else []        # HINTS PERSON_FINWT0
+            if rtab == tab and not full:
+                full = self.file_examples(rel, rtab)[1]
+            vars_ = list(dict.fromkeys(key + full + [p for _, c in recorded for p in self.name_pattern(c, names)]))
+            cmd = self.command(rel, rtab, vars_, "replicates.csv")
             text += f"<pre>{esc(cmd)}</pre>"
         return text
+
+    @staticmethod
+    def name_pattern(cols, names):
+        """[a pattern extract.py matches] for a run of columns named by a prefix and a number
+        (TUFNWGTP001-160: 'TUFNWGTP[0-9]*'), when it matches exactly those among the file's names;
+        else the columns themselves."""
+        from fnmatch import fnmatchcase
+        prefix = re.sub(r"\d+$", "", cols[0])
+        pattern = prefix + "[0-9]*"
+        if len(cols) > 3 and all(re.fullmatch(re.escape(prefix) + r"\d+", c) for c in cols) \
+                and {n for n in names if fnmatchcase(n, pattern)} == set(cols):
+            return [pattern]
+        return list(cols)
 
     def design_elsewhere(self, rel, tab, design, ids):
         """A sentence and command for a file whose design variables are in another file (NHANES: in demo)."""

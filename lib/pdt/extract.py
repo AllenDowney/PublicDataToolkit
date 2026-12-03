@@ -77,6 +77,19 @@ def _find(records, name):
     raise KeyError(f"no variable {name!r}" + (f"; did you mean one of {hits}?" if hits else ""))
 
 
+def _names(records, name, report):
+    """The records a name stands for: itself (_find), or, for a pattern with *, ? or [...], every
+    record it matches, in the records' order ('TUFNWGTP[0-9]*': ATUS's 160 replicate weights)."""
+    if not any(c in name for c in "*?["):
+        return [_find(records, name)]
+    from fnmatch import fnmatchcase
+    hits = [n for n in records if fnmatchcase(n, name)]
+    if not hits:
+        raise KeyError(f"no variable matches {name!r}")
+    report.append(f"{name}: {len(hits):,} variables, {hits[0]} to {hits[-1]}")
+    return hits
+
+
 def corrected(repo, release, table):
     """{name: corrected record}, and {name: [applied corrections]} with id, field and confidence."""
     records, applied = {}, {}
@@ -158,7 +171,7 @@ def extract(root, release, variables, table=None, missing=None, unresolved=None,
                           data.MetadataMismatch)
 
         records, applied = corrected(repo, release, table)
-        names = [_find(records, n) for n in variables]
+        names = list(dict.fromkeys(n for v in variables for n in _names(records, v, report)))
         wave_col = (repo.dataset.get("dimensions", {}).get("wave") or {}).get("column")
         if (waves is not None or not_asked_from_availability) and not wave_col:
             raise ValueError(f"{repo.dataset['id']} has no wave column; its waves are its releases")
@@ -288,7 +301,8 @@ def main(argv=None):
     p.add_argument("root", help="the dataset repo")
     p.add_argument("--release", required=True)
     p.add_argument("--table", help="the table, for a release with several")
-    p.add_argument("--vars", required=True, help="comma-separated variable names, or @file with one per line")
+    p.add_argument("--vars", required=True, help="comma-separated variable names, or @file with one per line; "
+                   "a name with * or [0-9] matches several (quote it in the shell)")
     p.add_argument("--missing", nargs="*", default=[], metavar="TYPE=VALUE",
                    help="replace a missing type, e.g. dk=DK refused=DK inap=null; others become null")
     p.add_argument("--unresolved", help="a value for unresolved and undocumented codes (default: null)")

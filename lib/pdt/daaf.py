@@ -42,7 +42,7 @@ from . import __version__
 from .chains import CHANGED_MEANING, build as build_chains, lineages, names_text, span
 from .check import Repo
 from .common_format import CODE_SUFFIX, PROCESSED, code_text, file_name
-from .design import effective_design, replicate_columns, weight_names
+from .design import effective_design, replicate_columns, replicate_sets, weight_names
 from .export import MISSING_TYPES
 from .search import Index
 from .views import build as build_agent, generator_hash as views_generator_hash, inputs_hash, release_order, tokens, when_text
@@ -643,12 +643,14 @@ class Exporter:
             for k in ("strata", "psu"):
                 if d.get(k):
                     lines.append(f"- **{k.upper() if k == 'psu' else k.capitalize()}:** `{d[k]}`")
-            rep = d.get("replicates")
-            if rep:
-                table, names = replicate_columns(d)
+            sets = replicate_sets(d)
+            for weight, rd in sets:                   # one set per weight where weights have their own (NCVS)
+                rep = rd["replicates"]
+                table, names = replicate_columns(rd)
                 desc = (f"`{rep['prefix']}1`–`{rep['prefix']}{rep['n']}`" if rep.get("prefix")
                         else f"{len(names)} named")
-                lines.append(f"- **Replicate weights:** {desc}, method `{rep.get('method')}`"
+                lines.append(f"- **Replicate weights{f' for `{weight}`' if len(sets) > 1 and weight else ''}:** "
+                             f"{desc}, method `{rep.get('method')}`"
                              + (f", Fay factor {rep['fay_factor']}" if rep.get("fay_factor") is not None else "")
                              + (f", in table `{table}` joined on {', '.join(f'`{k}`' for k in rep.get('key') or [])}"
                                 if table else ""))
