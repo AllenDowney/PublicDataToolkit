@@ -250,3 +250,23 @@ Built with `git archive v0.4.1` in a fresh `mktemp -d`; every build under the 6 
   - **Tried and dropped:** rewording "nothing in the documentation" beside any link with a note. NSDUH's notes are SAMHSA's evidence, not cautions; the fix is the `rescaled` relation above, and PISA's rule notes moving to `origin.note`.
   - **19-site comparison against v0.4.2:** with no new field declared, pages change only where the audit found them wrong, plus a pointer to the replicate weights on each variable page of the five sites with replicates (NCVS 2,137 pages, HINTS 869, ATUS 472).
 - 2026-12-03: phase 3, step 2 assigned, the same split as phase 2: each worker adds `pooling` where the publisher states a rule; green also `imputed` (NSDUH, HINTS); blue also FARS `see_also`, PISA's rule notes, `domains` and `notice_required`, and NCVS's replicate sets. Content commits only, checked with v050; the views wait for the tag.
+
+## Phase 3, orange: GSS, ANES CDF, CES, YRBSS (step 2, 2026-12-03)
+
+- **CES** (dbac7cc): `pooling` from the cumulative guide (`cumulative-guide`, "weight_cumulative, p. 12"). `weight_cumulative` is "weight divided by the year-specific factors" (2.09 for 2020; 2.05 for 2022 and 2024), so it "simply re-weights all years to have the same sample size". "For analyses that are done year by year, using weight and weight_cumulative are equivalent." The check passes with v050: 0 failures in a worktree with the v050 views. The repo itself shows only C8's three stale-views failures, because docs/, agent/ and export/ wait for the sweep.
+  - **The rule prints nowhere (generator).** `pooling_text` appears only inside the stacking example. That example needs an earlier release with the latest release's table. CES's latest release in `release_order` is the compiled `cumulative`, and no other release has that table, so there's no example and no rule. Pages built with v050, with and without `pooling`, differ only in manifest hashes. Possible fixes: print the rule in "Combine releases" even without an example, or take the example from the last wave when the last release is compiled.
+  - **Item 1 (compiled release),** v0.4.2 against v050:
+    - Right:
+      - the 2024 → cumulative changes page and its index link are gone;
+      - 2024's page says "2024 is the latest release in pdt-ces", without "what changed in cumulative";
+      - no doubled "the cumulative the cumulative";
+      - the identifiers are listed apart on 2022 → 2024.
+    - Wrong (generator): the cumulative release's "Built from" line says "pdt-ces builds it from the 2020, 2022 and 2024 releases". CES builds the file, from each year's common content for 2006–2025; `built_from` lists only the three years pdt-ces has. Suggested: "CES builds it from each year's files; of those, pdt-ces has 2020, 2022 and 2024."
+    - Pre-existing (generator): a cumulative variable page, such as pid7, says under "Other releases" that "pdt-ces has pid7 only in cumulative", while its "Other links" lists the 2020, 2022 and 2024 pid7 it's built from. Those links read "built from (the build code says so (cces_cumulative build code))", with nested parentheses.
+- **GSS, ANES CDF, YRBSS:** none stated, and no change.
+  - Each publisher's guidance is about pooling years inside one release, not about combining releases:
+    - NORC's 2024 codebook calls WTSSPS "the recommended weight" of the cumulative file;
+    - ANES's cumulative file pools the cross-sections itself;
+    - CDC's SADC guide refers readers to "Combining YRBS Data Across Years and Sites", a separate document not read here.
+  - For GSS and YRBSS, Using already says "you don't combine releases" (later releases replace earlier ones). ANES CDF has one release.
+  - If `pooling` should also cover years within a cumulative release, the field and Using's "Years" section would need to say so. That's a question for main.
