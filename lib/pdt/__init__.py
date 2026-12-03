@@ -3,7 +3,7 @@
 See STANDARD.md in https://github.com/AllenDowney/PublicDataToolkit.
 """
 
-__version__ = "0.4.2"
+__version__ = "0.5.0"
 
 
 def __getattr__(name):
