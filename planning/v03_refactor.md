@@ -143,3 +143,45 @@ C13 (warn): each value that was inferred because its field is absent, counted by
 1. Main, toolkit branch v040: the schema fields, STANDARD §2.1 and §4.1 (with the roles table), `SiteModel` methods that read each field and fall back to the inference, the pages switched from the inferences to those methods, and C13. With no fields declared, every snapshot is unchanged. Fact tests for declared values that differ from the inference. Release v0.4.0.
 2. Workers, one site each, in parallel (as Task 81): declare the fields in `dataset.yaml`, set `role` in the build, regenerate with v0.4.0, review the page diffs, and bring C13 to 0. Each page that changes is a place the inference was wrong; each is recorded.
 3. Phase 2 is done when C13 reports 0 on all 19 sites.
+
+## Phase 3 specification (main, 2026-12-03)
+
+Phase 2 ended as v0.4.2. Phase 3 is the items deferred to "v0.3" in [`generator_batch_027.md`](generator_batch_027.md), plus those held at the end of phase 2. An audit of v0.4.2's code and the 19 built sites (2026-12-03) sorted them.
+
+### Already done
+
+| Item | Done by |
+|---|---|
+| Per-variable weights (MEPS SAQ items, NHANES WTPH2YR) | `applies_to` (MEPS) and the table's own design (NHANES), v0.4.x |
+| A link note's evidence | "Evidence:" with citation, URL and quote, on 358 pages |
+| Numbers, dates and times called "the response codes" | v0.4.1: "its values" unless the variable has valid codes |
+| NCVS's "file's weight", `role` in provenance, NSFG's first example, STANDARD's weight wording | v0.4.1, v0.4.2 |
+
+### Dropped
+
+- The CES cumulative file's "redirect stub" and "positive-weight counts". Neither note says what was asked, and the audit found nothing that matches. They come back only if someone can say what was meant.
+
+### To do
+
+| # | Item | Where it shows | Change | Site content |
+|---|---|---|---|---|
+| 1 | A `compiled` release is shown as a release after the last wave ("cumulative is the latest release", a 2024 → cumulative changes page) | CES, about 5 pages | Pages read `kind: compiled` and `built_from`: "built from the 2020, 2022 and 2024 files"; no changes page or "latest" against its inputs | none (declared in phase 2) |
+| 2 | Example commands leave out the variables a link note names | FARS ROLLOVER (BODY_TYP), DRINKING (PER_TYP) | A link's optional `see_also: [names]`, added to Get the data | FARS: two links |
+| 3 | The combine example doesn't state the publisher's pooling rule | NSDUH (divide by the number of years; strata recoded) and other pooled surveys | Optional `design.pooling`, a short quoted or paraphrased rule, printed in the combine example; today's sentence when absent | NSDUH; others where the publisher states one |
+| 4 | Imputed variables aren't marked | NSDUH IRAMDEYR and the IMP REV items, HINTS `_IMP` | A record's optional `imputed: true`; "Kind of value" and the intro say imputed | NSDUH and HINTS builds |
+| 5 | "Only in" and "New in" list IDs, strata and weights that are left unlinked on purpose | NSDUH, HINTS, CES, NSFG changes pages | Leave out records whose role is identifier, design or weight; one line says they're omitted | none |
+| 6 | Continuous values counted as codes added or dropped | HINTS AvgDrinksPerWeek, 1 NHIS page | No code diff for continuous variables whose values aren't labeled codes | none |
+| 7 | "nothing in the documentation" beside a link that has a note | PISA ESCS and any noted link | "no documented difference; see the note" | none |
+| 8 | A label going between "." (or empty) and "Missing" counted as a label change | 16 PISA pages | A text-only difference | none |
+| 9 | "✓ means asked on that form" on weights, IDs and indices | 49 PISA pages | For roles other than answer: "✓ means in that form's file" | none |
+| 10 | Examples lack the country column and the replicate weights | PISA, about 60 pages | Examples include `design.group` columns (CNT) and name the replicate set | PISA: CNT declared as the design's group |
+| 11 | "plausible_valuess" | PISA, 2 pages | A plain name for the group kind | none |
+| 12 | One replicate set per design; the replicate command lists every name | NCVS (8 sets, 160 names), ATUS (160 names) | `replicates` on a weight object; the command names the set by prefix or range | NCVS: its eight sets |
+| 13 | A recode with a reference period headed as a question | NLSY97's five CV_ recodes | A recode's text is headed "Definition" | none |
+| 14 | "must carry OECD's notice" applied to the data | PISA index and About | none: `terms.notice_required: false` exists (v0.2.7) | PISA: set it; OECD asks for credit, and a disclaimer only for adapted text |
+
+### Steps
+
+1. Main, toolkit branch v050: items 1–13, with the schema fields (`see_also`, `design.pooling`, `imputed`, `replicates` on a weight) in STANDARD and the instructions. Each change is checked with the snapshots and the 19-site comparison against v0.4.2. With no new field declared, a page changes only where the audit found it wrong.
+2. Site content, local commits: FARS `see_also`, NSDUH `pooling` and `imputed`, HINTS `imputed`, PISA's group, replicates and `notice_required`, NCVS's replicate sets. Built and checked with the branch, then with the tag.
+3. One tag, v0.5.0, with Allen's OK, then one sweep: regenerate all 19 sites, push the 18 public ones.
