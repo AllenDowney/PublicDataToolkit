@@ -99,6 +99,9 @@ def code_changes(a, b, omits=(False, False), ignore=()):
     out = {"added": [], "dropped": [], "in_other_range": [], "no_cases_in_other": [],
            "relabeled": [], "relabeled_text_only": [], "kind_changed": []}
     totals = (total_cases(a), total_cases(b))
+    # a measurement whose documentation lists the fractional values it took (HINTS AvgDrinksPerWeek 0.25)
+    continuous = any(value_only(v) and float(v["code"]) != int(float(v["code"]))
+                     for r in (a, b) for v in r.get("values") or [])
 
     def plausibly_absent(v, side):
         """The release lacking the code lists only occurring codes, and zero there is chance."""
@@ -109,6 +112,8 @@ def code_changes(a, b, omits=(False, False), ignore=()):
         x, y = va.get(k), vb.get(k)
         if x is None or y is None:
             v, other, side = (y, a, "added") if x is None else (x, b, "dropped")
+            if continuous and value_only(v):         # a listed value of a measurement, not a code (HINTS 0.25)
+                continue
             entry = code_entry(v)
             if in_range(v["code"], other):
                 out["in_other_range"].append({**entry, "side": side})
@@ -118,6 +123,9 @@ def code_changes(a, b, omits=(False, False), ignore=()):
                 out[side].append(entry)
         else:
             how = compare_text(x.get("label"), y.get("label"), ignore)
+            if how == "changed" and x.get("kind") == y.get("kind") == "missing" and not (
+                    x.get("label") and y.get("label")):
+                how = "text_only"                    # a missing code labeled in one release only (PISA ".")
             if how != "same":
                 out["relabeled" if how == "changed" else "relabeled_text_only"].append(
                     {"code": y["code"], "from": x.get("label"), "to": y.get("label")})
@@ -127,6 +135,17 @@ def code_changes(a, b, omits=(False, False), ignore=()):
                                             "from": [x.get("kind"), x.get("missing_types") or []],
                                             "to": [y.get("kind"), y.get("missing_types") or []]})
     return {k: v for k, v in out.items() if v}
+
+
+def value_only(v):
+    """A valid entry whose label is only its own number ("0.25" for 0.25): the documentation lists the values
+    a number took, not codes, so one present in a release and not another isn't a code added or dropped."""
+    if v.get("kind") not in (None, "valid"):
+        return False
+    try:
+        return float(str(v.get("label")).strip()) == float(v["code"])
+    except (TypeError, ValueError):
+        return False
 
 
 def numeric_codes(record):

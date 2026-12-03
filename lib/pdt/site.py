@@ -124,6 +124,9 @@ class Site(SiteHomePages, SiteAboutPages, SiteUsingPages, SiteReleasePages, Site
                    "scale": ("Scales", "items that make up a scale"),
                    "section": ("Sections", "the publisher's sections of the questionnaire"),
                    "module": ("Modules", "topical modules of the questionnaire, each fielded as a unit"),
+                   "form": ("Forms", "everything on one questionnaire form or ballot"),
+                   "plausible_values": ("Sets of plausible values", "draws of one score, analyzed together"),
+                   "variants": ("Variants", "versions of one item within a release"),
                    "other": ("Other groups", "")}
 
     def group_title(self, g):
@@ -462,7 +465,7 @@ metadata, not by the publisher. Corrections to the publisher's documentation are
                     "universe": "Who is included", "universe_plain": "Who is included, in plain words",
                     "label": "Label", "storage_type": "Stored as",
                     "measure": "Kind of value", "variable_type": "How it was produced", "data_location": "Columns",
-                    "description": "Description", "notes": "Notes", "units": "Units", "role": "Role"}
+                    "description": "Description", "notes": "Notes", "units": "Units", "role": "Role", "imputed": "Imputed"}
 
     PLAIN_ROLE = {"identifier": "an identifier", "weight": "a weight", "design": "a survey design variable",
                   "flag": "a flag", "derived": "defined by this repository", "recode": "a recode",
@@ -724,45 +727,79 @@ metadata, not by the publisher. Corrections to the publisher's documentation are
                 + (" \\\n    --missing " + " ".join(f"{t}={self.shell_word(l)}" for t, l in labels.items())
                    if labels else "") + f" --out {out}")
 
-    def replicates_text(self, rel, tab, pub_short):
+    def replicates_text(self, rel, tab, pub_short, several=False):
         """Using: the replicate weights, where the design names them (Pulse: PWEIGHT1-80 in the repwgt file),
-        with a command that extracts them and how they join."""
-        from .design import replicate_columns
+        one set per weight where the weights have their own (NCVS), with a command that extracts them and
+        how they join. The command names each set by a pattern when its names are a prefix and a number."""
+        from .design import effective_design, replicate_columns, replicate_sets
         if not rel:
             return ""
-        r = next((r for r in self.ds.get("releases", []) if r["id"] == rel), {})
-        t = next((x for x in r.get("tables") or [] if x.get("id") == tab), {})
-        rep = next((d.get("replicates") for d in (t.get("design"), r.get("design"), self.ds.get("design"))
-                    if d and d.get("replicates")), None)
-        if not rep:
+        sets = replicate_sets(effective_design(self.ds, rel, tab))
+        if not sets:
             return ""
-        d = {"replicates": rep}
+        rep = sets[0][1]["replicates"]
         rtab = rep.get("table") or tab
         names = [x["name"] for r_, t_, x in self.index.entries if r_ == rel and t_ == rtab]
-        _, cols = replicate_columns(d, names or None)
-        recorded = bool(cols)
-        if not cols:                # the file's records don't list them one by one (Pulse): the declared names
-            _, cols = replicate_columns(d, None)
-        if not cols:
+        found = []                                   # (weight, columns, recorded)
+        for weight, d in sets:
+            _, cols = replicate_columns(d, names or None)
+            recorded = bool(cols)
+            if not cols:            # the file's records don't list them one by one (Pulse): the declared names
+                _, cols = replicate_columns(d, None)
+            if cols:
+                found.append((weight, cols, recorded))
+        if not found:
             return ""
         key = list(rep.get("key") or self.file_examples(rel, rtab)[0])
         here_note = ("" if names else f" {esc(self.repo_name())} doesn’t include them; they’re in {esc(pub_short)}’s files.")
-        if names and not recorded:
+        if names and not found[0][2]:
             here_note = f" {esc(self.repo_name())} doesn’t document them one by one."
         method = {"sdr": "successive difference replication", "brr": "balanced repeated replication",
                   "fay": "Fay’s method", "jk1": "the jackknife", "jk2": "the paired jackknife",
                   "bootstrap": "the bootstrap"}.get(rep.get("method"), rep.get("method") or "")
-        text = (f'<p id="replicates"><b>Replicate weights.</b> {esc(pub_short)} publishes {len(cols)} replicate '
-                f"weights, <code>{esc(cols[0])}</code> to <code>{esc(cols[-1])}</code>"
-                + (f", in the <code>{esc(rtab)}</code> file, joined on " + " and ".join(f"<code>{esc(k)}</code>" for k in key)
-                   if rtab != tab else "")
+        where = (f", in the <code>{esc(rtab)}</code> file, joined on " + " and ".join(f"<code>{esc(k)}</code>" for k in key)
+                 if rtab != tab else "")
+        if len(found) == 1:
+            cols = found[0][1]
+            what = (f"{len(cols)} replicate weights, <code>{esc(cols[0])}</code> to <code>{esc(cols[-1])}</code>")
+        else:
+            what = (f"a set of replicate weights for each of {len(found)} weights" + "".join(
+                f"{'; ' if i else ': '}for <code>{esc(w)}</code>, <code>{esc(c[0])}</code> to <code>{esc(c[-1])}</code>"
+                for i, (w, c, _) in enumerate(found)))
+        head = ("<p><b>Replicate weights" + self.file_phrase(rel, tab) + ".</b> " if several
+                else '<p id="replicates"><b>Replicate weights.</b> ')
+        text = (head + f"{esc(pub_short)} publishes {what}{where}"
                 + (f", for standard errors by {esc(method)}" if method else "") + "." + here_note
                 + " Each release’s design note gives the formula.</p>")
+        recorded = [(w, c) for w, c, r in found if r]
         if recorded and (self.root / "scripts" / "extract.py").exists():
-            full = self.file_examples(rel, rtab)[1] if rtab == tab else []      # HINTS PERSON_FINWT0
-            cmd = self.command(rel, rtab, list(dict.fromkeys(key + full + cols)), "replicates.csv")
+            full = [w for w, _ in recorded if w] if rtab == tab else []        # HINTS PERSON_FINWT0
+            if rtab == tab and not full:
+                full = self.file_examples(rel, rtab)[1]
+            vars_ = list(dict.fromkeys(key + full + [p for _, c in recorded for p in self.name_pattern(c, names)]))
+            cmd = self.command(rel, rtab, vars_, f"{tab}_replicates.csv" if several and tab else "replicates.csv")
             text += f"<pre>{esc(cmd)}</pre>"
         return text
+
+    def file_phrase(self, rel, tab):
+        """", household (household)": a file of a release, by its label's first words, for a heading."""
+        r = next((x for x in self.ds.get("releases", []) if x["id"] == rel), {})
+        t = next((x for x in r.get("tables") or [] if x.get("id") == tab), {})
+        label = lower_first(re.split(r":| \(", t.get("label") or tab or "")[0].strip())
+        return f", {esc(label)} (<code>{esc(tab)}</code>)" if tab else ""
+
+    @staticmethod
+    def name_pattern(cols, names):
+        """[a pattern extract.py matches] for a run of columns named by a prefix and a number
+        (TUFNWGTP001-160: 'TUFNWGTP[0-9]*'), when it matches exactly those among the file's names;
+        else the columns themselves."""
+        from fnmatch import fnmatchcase
+        prefix = re.sub(r"\d+$", "", cols[0])
+        pattern = prefix + "[0-9]*"
+        if len(cols) > 3 and all(re.fullmatch(re.escape(prefix) + r"\d+", c) for c in cols) \
+                and {n for n in names if fnmatchcase(n, pattern)} == set(cols):
+            return [pattern]
+        return list(cols)
 
     def design_elsewhere(self, rel, tab, design, ids):
         """A sentence and command for a file whose design variables are in another file (NHANES: in demo)."""
@@ -805,7 +842,8 @@ metadata, not by the publisher. Corrections to the publisher's documentation are
                 weights = [mine]
         flagged = [f for f in rec.get("flag_for") or [] if (rel, tab, f) in self.records]
         flags = self.flags_of(rel, tab, rec["name"])
-        names = list(dict.fromkeys(n for n in [*ids, *flagged, rec["name"], *flags, *weights, *sp] if n))
+        noted = [n for n in self.see_also((rel, tab, rec["name"])) if (rel, tab, n) in self.records]
+        names = list(dict.fromkeys(n for n in [*ids, *flagged, rec["name"], *noted, *flags, *weights, *sp] if n))
         types = []
         for v in rec.get("values") or []:
             for t in v.get("missing_types") or []:
@@ -836,6 +874,10 @@ metadata, not by the publisher. Corrections to the publisher's documentation are
             text += f"<code>{esc(weights[0])}</code> is the file’s weight"
             text += (", and " + " and ".join(f"<code>{esc(x)}</code>" for x in sp) + " are its variance strata and "
                      "clusters. " if sp else ". ")
+        from .design import replicate_sets
+        if replicate_sets(effective_design(self.ds, rel, tab)) and weights and rec.get("role") not in UNLINKED_ROLES:
+            text += ("Standard errors need the replicate weights as well: "
+                     + self.link(here, "using.html#replicates", "Replicate weights") + " in Using has the command. ")
         text += ("See " + self.link(here, "using.html", f"Using {repo}")
                  + " to set up, get the data, and load it from Python.</p>")
         return text
@@ -960,8 +1002,8 @@ metadata, not by the publisher. Corrections to the publisher's documentation are
                         continue                                  # this variable (Releases) or a related one
                     a = self.link(here, target, text) if exists else esc(text)
                     words = [self.PLAIN_RELATIONS.get(r, (r.replace("_", " "),))[0].lower() for r in link["relations"]]
-                    out.append(f"<li>{a} — {esc(', '.join(words))} "
-                               f'<span class="origin">({self.how_linked(link)})</span></li>')
+                    out.append(f"<li>{a} — {esc(', '.join(words))}; "      # how_linked can hold parentheses
+                               f'<span class="origin">{self.how_linked(link)}</span></li>')
         return out
 
     def short_rows(self, here, keys):
@@ -980,7 +1022,8 @@ metadata, not by the publisher. Corrections to the publisher's documentation are
 
     def group_kind_word(self, kind):
         """'Battery', 'Subject', 'Group'."""
-        return {"battery": "Battery", "subject": "Subject", "scale": "Scale"}.get(kind, "Group")
+        return {"battery": "Battery", "subject": "Subject", "scale": "Scale", "form": "Form",
+                "plausible_values": "Set of plausible values", "variants": "Variants"}.get(kind, "Group")
 
     def groups_summary(self, lead=False, plain=False):
         """"485 batteries (items that share a question stem) and 168 subjects"; with lead, "question batteries

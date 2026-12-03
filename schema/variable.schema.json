@@ -96,6 +96,10 @@
       "description": "What the variable is, as this repository declares it (STANDARD §4.1); the build sets it. identifier, weight, design (strata, PSU, replicate weights), flag (marks another variable's values), derived (defined by this repository, §5.7), recode (computed by the publisher from other variables), answer (a respondent's answer to a question), observed (recorded or measured, not asked), administrative (paradata, interview details). variable_type is what the publisher says; role is the repository's declaration, which the pages use. Absent: inferred, and pdt check reports it (C13).",
       "enum": ["identifier", "weight", "design", "flag", "derived", "recode", "answer", "observed", "administrative"]
     },
+    "imputed": {
+      "description": "true when the publisher filled in missing answers by imputation, so some values are imputed rather than reported (NSDUH's IR- variables, HINTS's _IMP variables). An imputation flag, where there is one, names this variable in flag_for.",
+      "type": "boolean"
+    },
     "flag_for": {
       "description": "For an allocation, imputation, top-code or swapping flag: the names of the variables it flags, in the same release and table.",
       "type": "array",
@@ -283,7 +287,8 @@
               "source_columns",
               "implied_decimals",
               "code_list",
-              "role"
+              "role",
+              "imputed"
             ]
           },
           "additionalProperties": {

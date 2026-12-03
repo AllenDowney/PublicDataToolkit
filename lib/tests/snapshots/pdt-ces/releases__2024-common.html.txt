@@ -2,7 +2,7 @@
 Cooperative Election Study (CES) About · Using pdt-ces
 2024: The 2024 common content (CCES24_Common_OUTPUT_vv_topost_final.dta)
 Cooperative Election Study Common Content, 2024 (Dataverse version 9.0)
-This page documents the 2024 the 2024 common content (CCES24_Common_OUTPUT_vv_topost_final.dta) file: the variables pdt-ces includes, their CES sources, and how the converted file compares with the original. pdt-ces includes selected variables, selected: demographics, party identification, ideology, presidential approval, views of the economy, turnout intention and the 2020 presidential vote, with the year, the case IDs and the weights; CES’s file has many more.
+This page documents the 2024 common content (CCES24_Common_OUTPUT_vv_topost_final.dta) file: the variables pdt-ces includes, their CES sources, and how the converted file compares with the original. pdt-ces includes selected variables, selected: demographics, party identification, ideology, presidential approval, views of the economy, turnout intention and the 2020 presidential vote, with the year, the case IDs and the weights; CES’s file has many more.
 Release
 2024, one file: the 2024 common content (CCES24_Common_OUTPUT_vv_topost_final.dta)
 Rows

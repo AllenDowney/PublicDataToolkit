@@ -20,6 +20,9 @@ from . import vocab
 
 DIRECTORY = "docs"
 
+# roles left unconnected across releases on purpose: listed apart from the variables a link could join
+UNLINKED_ROLES = ("identifier", "weight", "design")
+
 
 def esc(value):
     return html.escape("" if value is None else str(value))
@@ -190,6 +193,12 @@ def file_text(label):
     """"the female respondents file", or "the vehicles in transport (VEHICLE data file)" when the label
     already says file."""
     return label if "file" in label.lower() else f"{label} file"
+
+
+def release_file(rel, label):
+    """"the 2022 female respondents file"; a label that already starts with "the 2024 ..." (CES) as it is."""
+    text = file_text(lower_first(label))
+    return text if text.startswith(f"the {rel} ") else f"the {rel} {text}"
 
 
 def autolink(text):

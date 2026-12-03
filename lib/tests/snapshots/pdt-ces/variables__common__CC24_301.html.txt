@@ -2,7 +2,7 @@ CC24_301
 Cooperative Election Study (CES) › 2024 / common About · Using pdt-ces
 CC24_301
 National Economics
-This page documents CC24_301 in the 2024 the 2024 common content (CCES24_Common_OUTPUT_vv_topost_final.dta) file: the question, the response codes, the years it was asked in, and how to load it. It also traces how it changed across releases and shows where each fact came from.
+This page documents CC24_301 in the 2024 common content (CCES24_Common_OUTPUT_vv_topost_final.dta) file: the question, the response codes, the years it was asked in, and how to load it. It also traces how it changed across releases and shows where each fact came from.
 Release
 2024 / common
 Years
@@ -51,7 +51,7 @@ How the connection was made: a rule (ces_same_item_from_crosswalk 0.2) . Both ma
 2022 → 2024: name (CC22_302 → CC24_301)
 How the connection was made: a rule (ces_same_item_from_crosswalk 0.2) . Both map, unchanged, to the cumulative file's economy_retro. The build code: economy_retro = CC20_302 (2020), CC22_302 (2022), CC24_301 (2024)
 Other links
-cumulative: economy_retro — built from, renamed (the build code says so (cces_cumulative build code))
+cumulative: economy_retro — built from, renamed; the build code says so (cces_cumulative build code)
 Where each fact came from
 Fact Source
 Everything not listed below CES 2024 Guide (codebook and methodology) .

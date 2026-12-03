@@ -19,6 +19,18 @@ from .sitecommon import *  # noqa: F401,F403
 
 
 class SiteUsingPages:
+    def pooling_text(self, pub_short):
+        """The combine example's sentence on weights: the publisher's pooling rule when the dataset
+        declares one (`pooling`), else a pointer to its guidance."""
+        rule = self.ds.get("pooling")
+        if not rule:
+            return ("Each release’s weight is for that release alone; whether and how to rescale weights when pooling "
+                    f"releases, and how to set up the design for standard errors, is covered by {esc(pub_short)}’s "
+                    "guidance (see each release’s <i>Weight and design</i>).")
+        where = self.source_ref(rule["source"]) + (f", {esc(rule['location'])}" if rule.get("location") else "")
+        return (f"Each release’s weight is for that release alone. {esc(pub_short)}’s rule for pooling releases "
+                f"({where}): {esc(' '.join(rule['text'].split()))}")
+
     def using(self):
         """For a researcher ready to use the repository (planning/site_drafts/nsfg_using.md): set up, get
         the data, make an extract, combine releases, switch from their own code, read a variable page,
@@ -144,9 +156,14 @@ class SiteUsingPages:
         weights_section = self.weights_section(here, rel, ex.get("tab"))
         if weights_section:
             body.append(weights_section)
-        reps = self.replicates_text(rel, ex.get("tab"), pub_short)
-        if reps:
-            body.append(reps)
+        # every file of the example release whose design has replicate weights (NCVS: household, person, incident)
+        rdef = next((r for r in self.ds.get("releases", []) if r["id"] == rel), {})
+        tabs = [ex.get("tab")] + [t["id"] for t in rdef.get("tables") or [] if t["id"] != ex.get("tab")]
+        reps = [x for x in (self.replicates_text(rel, t_, pub_short, several=len(tabs) > 1) for t_ in tabs) if x]
+        if len(reps) == 1:
+            body.append(reps[0])
+        elif reps:
+            body.append('<div id="replicates">' + "\n".join(reps) + "</div>")
 
         # Combine releases (one wave per release), or years, ballots and releases (waves in the file)
         if multi and self.waves_in_file and self.revised_releases:
@@ -193,6 +210,7 @@ class SiteUsingPages:
                         + (f'<p class="note">{esc(self.releases_caution)}</p>' if self.releases_caution else ""))
             earlier = ex["earlier"]
             var = F.stack_var
+            pooled = False
             if earlier and var:
                 ids = [x for x in (ex["earlier_id"], ex["id"]) if x]
                 canon = ids[0] if ids else None
@@ -225,10 +243,10 @@ class SiteUsingPages:
                             "combine these variables:</p><pre>"
                             + esc("\n".join(lines)) + "</pre>"
                             + ("<p>The <code>release</code> column keeps the rows apart: an ID can repeat across "
-                               "releases. " + ("Each release’s weight is for that release alone; whether and how to "
-                               "rescale weights when pooling releases, and how to set up the design for standard "
-                               f"errors, is covered by {esc(pub_short)}’s guidance (see each release’s "
-                               "<i>Weight and design</i>)." if weights else "") + "</p>"))
+                               "releases. " + (self.pooling_text(pub_short) if weights else "") + "</p>"))
+                pooled = bool(weights)
+            if self.ds.get("pooling") and not pooled:      # no stacking example (CES: the last release is compiled)
+                body.append(f"<p>{self.pooling_text(pub_short)}</p>")
             spelled = (f" (<code>{esc(ex['earlier_id'])}</code> in {esc(earlier)}, <code>{esc(ex['id'])}</code> "
                        f"in {esc(rel)})" if ex["earlier_id"] and ex["id"] and ex["earlier_id"] != ex["id"] else "")
             weights_named = (", and some variables, like the weights, have a different name in each release"

@@ -401,6 +401,12 @@ def check_references(repo, result):
             ref = link[end]
             if ref.get("dataset", dataset_id) == dataset_id:
                 check_ref(repo, result, f"link {end}", ref["name"], ref["release"], ref.get("table"))
+        for name in link.get("see_also") or []:              # in the file of one end or the other
+            ends = [link[e] for e in ("from", "to") if link[e].get("dataset", dataset_id) == dataset_id]
+            if ends and not any(name in {x["name"] for x in repo.tables.get(e["release"], {}).get(e.get("table"), [])}
+                                for e in ends):
+                result.fail("C2", f"link {link['from']['name']} -> {link['to']['name']}: see_also {name} has no "
+                                  "record in either end's file")
     for c in repo.corrections:
         if "code_list" in c["target"]:
             if c["target"]["code_list"] not in {cl["id"] for cl in repo.code_lists}:
@@ -463,6 +469,9 @@ def check_references(repo, result):
             if isinstance(d.get("source"), str)}
     for s in sorted(used - source_ids):
         result.fail("C2", f"provenance names unknown source {s}")
+    pooling = repo.dataset.get("pooling")
+    if pooling and pooling["source"] not in source_ids:
+        result.fail("C2", f"pooling: unknown source {pooling['source']}")
 
 
 def check_name_reuse(repo, result):
@@ -602,15 +611,13 @@ def check_replicate_tables(repo, result):
     """C2 for design.replicates (STANDARD.md §2.1): for each table whose design has replicates,
     the table that holds them exists, its key has records in both tables, and the replicate
     columns are found there: among its records, or, when they have no records, in its data file."""
-    from .design import effective_design, replicate_columns, replicate_key
+    from .design import effective_design, replicate_columns, replicate_key, replicate_sets
     for r in repo.dataset.get("releases", []):
         tables = [t["id"] for t in r.get("tables") or []] or [None]
-        for tab in tables:
-            design = effective_design(repo.dataset, r["id"], tab)
-            rep = (design or {}).get("replicates")
-            if not rep:
-                continue
-            where = f"{r['id']}" + (f"/{tab}" if tab else "")
+        for tab, (weight, design) in [(tab, s) for tab in tables
+                                      for s in replicate_sets(effective_design(repo.dataset, r["id"], tab))]:
+            rep = design["replicates"]
+            where = f"{r['id']}" + (f"/{tab}" if tab else "") + (f" ({weight}'s replicates)" if weight else "")
             target = rep.get("table") or tab
             if target not in repo.tables.get(r["id"], {}):
                 result.fail("C2", f"{where}: design.replicates.table {target} isn't a table of release {r['id']}")
@@ -708,11 +715,13 @@ def design_weights(design, waves):
 def check_design_joins(repo, frames, result):
     """C12 for design.table and design.replicates.table: every key in this table's data finds its
     row in the table that holds the design variables."""
-    from .design import effective_design
+    from .design import effective_design, replicate_sets
     for r in repo.dataset.get("releases", []):
         for t in r.get("tables") or []:
             design = effective_design(repo.dataset, r["id"], t["id"])
-            for part in (design or {}, (design or {}).get("replicates") or {}):
+            reps = list({json.dumps(d["replicates"].get("table")) + json.dumps(d["replicates"].get("key")):
+                         d["replicates"] for _, d in replicate_sets(design)}.values())
+            for part in (design or {}, *reps):
                 other, key = part.get("table"), part.get("key")
                 if not other or not key or other == t["id"]:
                     continue
@@ -1079,9 +1088,12 @@ def check_coverage(name, frame, records, result, replicates=()):
 def replicate_names(repo, release, table, columns):
     """The columns of (release, table) that its effective design.replicates names: those of the
     design's replicates when they're in this table (replicates.table is this table, or unset)."""
-    from .design import effective_design, replicate_columns
-    rep_table, names = replicate_columns(effective_design(repo.dataset, release, table), columns)
-    return names if rep_table in (None, table) else []
+    from .design import effective_design, replicate_columns, replicate_sets
+    out = []
+    for _, d in replicate_sets(effective_design(repo.dataset, release, table)):
+        rep_table, names = replicate_columns(d, columns)
+        out += [n for n in names if rep_table in (None, table) and n not in out]
+    return out
 
 
 def check_codes(name, frame, records, result):

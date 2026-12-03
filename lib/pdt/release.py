@@ -105,16 +105,18 @@ def replicate_extras(repo, release, table, records):
     Named by `variables`, they're those names. Named by `prefix` and `n`, they're prefix1..prefixn,
     unpadded, unless the records already hold the replicates (ATUS's TUFNWGTP001..160): then
     nothing is added, and zero-padded names without records need `variables`."""
-    from .design import effective_design, replicate_columns
-    design = effective_design(repo.dataset, release, table)
-    rep_table, _ = replicate_columns(design)
-    if not (design or {}).get("replicates") or rep_table not in (None, table):
-        return []
-    _, have = replicate_columns(design, list(records))
-    if have and not design["replicates"].get("variables"):
-        return []
-    _, names = replicate_columns(design)
-    return [n for n in names if n not in records]
+    from .design import effective_design, replicate_columns, replicate_sets
+    out = []
+    for _, design in replicate_sets(effective_design(repo.dataset, release, table)):   # each weight's set
+        rep_table, _ = replicate_columns(design)
+        if rep_table not in (None, table):
+            continue
+        _, have = replicate_columns(design, list(records))
+        if have and not design["replicates"].get("variables"):
+            continue
+        _, names = replicate_columns(design)
+        out += [n for n in names if n not in records and n not in out]
+    return out
 
 
 def check_terms(dataset, source):

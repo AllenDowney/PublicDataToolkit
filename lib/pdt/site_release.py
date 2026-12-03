@@ -13,7 +13,7 @@ from .ranges import notes as range_notes, range_text, valid_ranges
 from .views import (AVAIL_DIMS, generator_hash, inputs_hash, natural, origin_text, release_order, sort_key, wave_list,
                     wave_summary, when_text)
 from .universe import universe_by_wave, universe_text
-from . import vocab
+from . import declared, vocab
 
 from .sitecommon import *  # noqa: F401,F403
 
@@ -31,7 +31,7 @@ class SiteReleasePages:
         if r.get("label"):
             body.append(f'<p class="label">{esc(r["label"])}</p>')
         release_note = F.release_note
-        what = (f"the {rel} {file_text(lower_first(tlabel))}" if tab
+        what = (release_file(rel, tlabel) if tab
                 else f"release {rel}, {r['label']}" if r.get("label") else f"release {rel}")
         intro = (f"This page documents {esc(what)}: the variables {esc(repo)} includes, their "
                  f"{esc(pub_short)} sources, and how the converted file compares with the original.")
@@ -148,6 +148,7 @@ class SiteReleasePages:
                         + ": " + lower_first(text))
             if design.get("note"):
                 text += " " + autolink(" ".join(design["note"][0].split()))
+            text += self.replicates_fact(rel, tab)
             facts.append(("Weight and design", text))
         if F.in_order:
             parts = []
@@ -165,6 +166,13 @@ class SiteReleasePages:
             if F.last:
                 text += f" {esc(rel)} is the latest release in {esc(repo)}."
             facts.append(("Changes", text))
+        elif F.built_from:
+            ins = [self.link(here, self.release_path(b, ((declared.release_def(self.ds, b).get("tables") or [{}])[0]
+                                                         ).get("id")), b) for b in F.built_from]
+            facts.append(("Built from", f"{esc(pub_short)} compiles it from its other releases; of those, "
+                          f"{esc(repo)} has " + (ins[0] if len(ins) == 1 else ", ".join(ins[:-1]) + " and " + ins[-1])
+                          + ". It isn’t compared with them as a later release; each variable’s page shows the "
+                          "variables it’s built from."))
         if F.n_corrected:
             sure = F.n_confirmed
             parts = []
@@ -443,6 +451,35 @@ class SiteReleasePages:
                      + "; it doesn’t report rows that match none.</p>")
         return text
 
+    def replicates_fact(self, rel, tab):
+        """" Replicate weights: for WGTHHCY, HHREPWGTCY1 to HHREPWGTCY160; ... Fay’s method, factor 0.5." and the
+        replicates' note, for a file whose design has replicate weights (STANDARD §2.1)."""
+        from .design import effective_design, replicate_columns, replicate_sets
+        sets = replicate_sets(effective_design(self.ds, rel, tab))
+        if not sets:
+            return ""
+        rep = sets[0][1]["replicates"]
+        rtab = rep.get("table") or tab
+        names = [x["name"] for r_, t_, x in self.index.entries if r_ == rel and t_ == rtab] or None
+        parts = []
+        for weight, d in sets:
+            cols = replicate_columns(d, names)[1] or replicate_columns(d, None)[1]
+            if cols:
+                parts.append((f"for <code>{esc(weight)}</code>, " if weight and len(sets) > 1 else "")
+                             + f"<code>{esc(cols[0])}</code> to <code>{esc(cols[-1])}</code>")
+        if not parts:
+            return ""
+        method = {"sdr": "successive difference replication", "brr": "balanced repeated replication",
+                  "fay": "Fay’s method", "jk1": "the jackknife", "jkn": "the jackknife",
+                  "bootstrap": "the bootstrap"}.get(rep.get("method"), rep.get("method") or "")
+        text = (" Replicate weights: " + "; ".join(parts)
+                + (f", in the <code>{esc(rtab)}</code> file" if rtab != tab else "")
+                + (f"; {esc(method)}" if method else "")
+                + (f", factor {rep['fay_factor']}" if rep.get("fay_factor") is not None else "") + ".")
+        if rep.get("note"):
+            text += " " + autolink(" ".join(rep["note"].split()))
+        return text
+
     def release_variables_long(self, here, rel, tab, recs):
         """A release page's variables when there are too many to list: the count, where to find one, and the
         variables new, revised or corrected in this release."""
@@ -457,7 +494,8 @@ class SiteReleasePages:
         lists = []
         if prev and (prev, rel) in set(self.changed_pairs()):
             pairs, _, only_new = self.pair_changes(prev, rel)
-            only_new = [k for k in only_new if k[1] == tab]
+            only_new = [k for k in only_new if k[1] == tab
+                        and (self.records.get(k) or {}).get("role") not in UNLINKED_ROLES]
             revised = [p[1] for p in pairs if p[1][1] == tab and "data_revised" in (p[2] or {}).get("relations", [])]
             changes = self.link(here, f"changes/{prev}--{rel}.html", f"What changed from {prev}")
             if only_new:

@@ -204,7 +204,8 @@ class SiteHomePages:
                         "code, such as renumbered codes, come first.</p><p>"
                         + " · ".join(self.link(here, f"changes/{a}--{b}.html", f"{a} → {b}") for a, b in changed)
                         + "</p>")
-            same = [(a, b) for a, b in zip(releases, releases[1:]) if (a, b) not in changed]
+            seq = self.sequence()
+            same = [(a, b) for a, b in zip(seq, seq[1:]) if (a, b) not in changed]
             if same:
                 body.append(f"<p>No documented changes were found among the variables {esc(repo)} covers between: " + esc(", ".join(f"{a} → {b}" for a, b in same))
                             + ".</p>")
