@@ -271,3 +271,22 @@ Built with `git archive v0.4.1` in a fresh `mktemp -d`; every build under the 6 
   - For GSS and YRBSS, Using already says "you don't combine releases" (later releases replace earlier ones). ANES CDF has one release.
   - If `pooling` should also cover years within a cumulative release, the field and Using's "Years" section would need to say so. That's a question for main.
 - 2026-12-03 (orange's report): only CES states a pooling rule (pdt-ces dbac7cc); none for GSS, ANES CDF or YRBSS, whose guidance is about years within one cumulative release. Main's decision: `pooling` stays about combining releases; weight guidance within a cumulative release stays in its design note. Fixed on v050 (7effc69): the rule prints in Combine releases when there's no stacking example (CES's last release is compiled); "Built from" says the publisher compiles it and the repo has some of its inputs; no nested parentheses in Other links. Left for later: a cumulative variable's "Other releases" says it's only in cumulative while Other links lists the yearly variables it's built from.
+
+## Phase 3, red: NSFG, CPS ASEC, NLSY97 (step 2, 2026-12-03)
+
+Item: `pooling`, only where the publisher states a rule. Checked with an archive of branch v050 (5b9ccc2): `make check` 0 failures on each site, and views built into scratch copies before and after to compare pages. docs/ and the pin are unchanged in the repos.
+
+- **pdt-nsfg, a76866b.** `pooling` from the 2024-2025 FAQ, question 13 (source `nsfg-2024-2025-faq`, already in sources.yaml):
+  - don't combine 2022-2023 or 2024-2025 with earlier releases;
+  - 2022-2023, 2024-2025 and later releases can be combined, with the weights divided by 2 for 2022-2025;
+  - the text also names example 3 of NCHS's variance estimation examples, which appends the two files, halves each file's weight and uses VEST and VECL (40 strata).
+  - Correction to the 2024-2025 design note: it said pooling "needs the release in the design". In fact VEST is 1-20 in 2022-2023 and 21-40 in 2024-2025, in all three tables (counted with pdt.load), so the strata don't collide, as NCHS's example assumes.
+  - Pages: Using's combine example (it stacks 2022-2023 and 2024-2025, so the rule fits it) and the three 2024-2025 file pages (the design note). Right. The other 236 changed files differ only in hashes and provenance.
+- **pdt-cps-asec, 2aff143.** `pooling` from the 2025 technical documentation, Appendix H (source `cps-asec-2025-techdoc`, PDF pages 385 and 388-389):
+  - Census combines years by averaging each year's estimates;
+  - the average's standard error uses each year's standard error and the correlation between consecutive years (Tables 15 and 16);
+  - it recommends 3-year averages across states and for small subgroups, and 2-year averages for changes in state income and poverty over time;
+  - no multiyear averages of health insurance across the 2014 and 2019 breaks.
+  - Census gives no rule for stacking records with rescaled weights, and none was written.
+  - Pages: Using only. Right. 70 other files differ only in hashes and provenance.
+- **pdt-nlsy97: none, no commit.** The repository has one release (cumulative, 1997-2023), so there are no releases to combine, and Using has no combine example. NLS's guidance on weights is about combining rounds within that release: round weights, and a custom weighting program for multi-round analyses. The person_year design note already states it. Check: 0 failures.
