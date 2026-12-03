@@ -401,6 +401,12 @@ def check_references(repo, result):
             ref = link[end]
             if ref.get("dataset", dataset_id) == dataset_id:
                 check_ref(repo, result, f"link {end}", ref["name"], ref["release"], ref.get("table"))
+        for name in link.get("see_also") or []:              # in the file of one end or the other
+            ends = [link[e] for e in ("from", "to") if link[e].get("dataset", dataset_id) == dataset_id]
+            if ends and not any(name in {x["name"] for x in repo.tables.get(e["release"], {}).get(e.get("table"), [])}
+                                for e in ends):
+                result.fail("C2", f"link {link['from']['name']} -> {link['to']['name']}: see_also {name} has no "
+                                  "record in either end's file")
     for c in repo.corrections:
         if "code_list" in c["target"]:
             if c["target"]["code_list"] not in {cl["id"] for cl in repo.code_lists}:
@@ -463,6 +469,9 @@ def check_references(repo, result):
             if isinstance(d.get("source"), str)}
     for s in sorted(used - source_ids):
         result.fail("C2", f"provenance names unknown source {s}")
+    pooling = repo.dataset.get("pooling")
+    if pooling and pooling["source"] not in source_ids:
+        result.fail("C2", f"pooling: unknown source {pooling['source']}")
 
 
 def check_name_reuse(repo, result):
