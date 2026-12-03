@@ -346,7 +346,7 @@ Several Claude threads work at once. The coordinator is the thread named **"main
 
 ### Task 82 — v0.3: declare instead of infer, a site model, snapshot tests
 
-`DOING (main)`. Phase 1 released as v0.3.0 (2026-12-01): snapshot tests, page modules, a site model. Phase 2 done as v0.4.2 (2026-12-02): release kinds, table shapes, design locations and every record's role declared on all 19 sites (C13: 0 inferred), all live on v0.4.2. Phase 3 (the deferred items) started 2026-12-03: fourteen items, on toolkit branch v050, then one tag (v0.5.0) and one sweep. Restructure the site generator so a new kind of dataset needs fields in dataset.yaml, not generator changes: declared release kinds, variable roles and per-variable weights; a site model computed once and tested, separate from the prose; snapshot tests of key pages. Phase 1 reproduces v0.2.9's pages exactly. Not started: Allen will say when. Design, with his decisions: [`planning/v03_refactor.md`](planning/v03_refactor.md).
+`DONE (2026-12-03)`. Phase 1 released as v0.3.0 (snapshot tests, page modules, a site model); phase 2 as v0.4.2 (release kinds, table shapes, design locations and every record's role declared on all 19 sites, C13 0 inferred); phase 3 as v0.5.0 (the deferred generator items, and four optional fields: the publisher's `pooling` rule, `imputed`, a link's `see_also`, a weight's own `replicates`, plus `design.domains`). All 19 sites on v0.5.0, 0 check failures; the 18 public ones live. Design: [`planning/v03_refactor.md`](planning/v03_refactor.md). Details: [`planning/tasks/task-82.md`](planning/tasks/task-82.md).
 
 ### Task 83 — Harmonize differences between releases
 
