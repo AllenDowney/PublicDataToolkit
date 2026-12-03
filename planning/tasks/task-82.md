@@ -345,3 +345,35 @@ Checked with an archive of branch v050 (5b9ccc2): `make check` 0 failures on eac
     1. Release pages don't show replicate sets: neither `design.replicates` with its note (the Fay evidence) nor a weight's own `replicates`. Using says "Each release's design note gives the formula", but for NCVS no page shows that note (pre-existing).
     2. Using's replicate paragraph and command cover one table (incident). The household and person sets (HHREPWGTCY and HHREPWGT; PERREPWGTCY and PERREPWGT) appear on no page. Yet the household and person variable pages say "Replicate weights in Using has the command", and that command extracts the incident file's sets.
 - 2026-12-03 (blue's report, fixes on v050 b9dbe46): release pages now show each replicate set with its method, factor and note (NCVS's Fay evidence had been on no page), and Using lists the replicate weights of every file in the example release, each with its own command and output file (NCVS's household and person sets had been on no page). Main accepts blue's PISA reading: the notice stays required, limited by `notice_condition` to adapted written content, since OECD's terms require credit by citation. Also on v050 (9d65091): instructions 09 say how pooling's text reads on Using (yellow).
+
+## Phase 3, green: ATUS, Pulse, HINTS, NSDUH (step 2, 2026-12-03)
+
+Items: `pooling` where the publisher states a rule, and `imputed`, set by each build. Checked with archives of branch v050 (5b9ccc2, then b9dbe46): `pdt check` 0 failures and C13 0 inferred on each site, in scratch copies with v050's views. In the repos, only C8's stale-views failures remain until the sweep. Pages were built into scratch copies before and after the change. docs/ and the pins (v0.4.2) are unchanged in the repos.
+
+- **pdt-nsduh, 6ea2ed9.**
+  - **Pooling:** from the 2023 codebook, Appendix F.6 ("Pooled Weights When Using Multiple Years of Data") and the notes to Exhibits F.1 and F.2. For one year, use ANALWT2_C. To combine years, divide the weight by the number of years (ANALWT2_C/2, ANALWT2_C/3), and the degrees of freedom may change. The 2024 and 2025 codebooks don't repeat it.
+  - **Strata (not in `pooling`):** VESTR_C is coded 40001-40050 in 2023 and 2024 and 50001-50050 in 2025. That's our count of the data, not a SAMHSA statement, so it stays in the design note. The PUF Data Users' Guides might say more. SAMHSA's pages refuse scripts and the headless browser (403), and guessing file URLs was refused, so they weren't read.
+  - **Imputed:** rule `nsduh_imputed` gives `imputed: true` where SAMHSA's label says IMPUTATION REVISED or IMP REV. The 2023 codebook, Section 14, says these labels identify the imputed variables. That's 30 records: 10 a year, including IRAMDEYR, the IRDST*30 items, IRMARIT and IREDUHIGHST2.
+  - **IRSEX isn't marked.** The 2024 and 2025 codebooks' note says "no imputation was required" and that the IR prefix is kept for consistency. The 2023 codebook's footnote 39 says the same of sex assigned at birth.
+  - **Pages:** 11 of 94 changed. Using's combine example states SAMHSA's rule. The 10 imputed variables' pages gain an "Imputed" line and its origin. Right.
+- **pdt-hints, 87f666c and a3c347a.**
+  - **Pooling:** from the HINTS 7 Survey Overview & Data Analysis Recommendations, in the zip: Denominator Degrees of Freedom, and Merging HINTS Survey Iterations, pp. 53-59. The HINTS 6 overview gives the same for HINTS 5, Cycle 4 and HINTS 6.
+    - The method is Rizzo et al. (2008). The merged final weight is each respondent's PERSON_FINWT0, copied unchanged.
+    - There are 100 replicates. Each iteration's own 50 go in its half, and its PERSON_FINWT0 fills the other half.
+    - Use the jackknife with 98 degrees of freedom (jkcoefs 0.98). For k iterations, use 50k replicates and 49k degrees of freedom.
+    - This isn't a divide-by-k rule. NCI's code doesn't rescale the weight.
+  - **Imputed:** rule `hints_imputed` reads NCI's label ("Imputed IncomeRanges variable via PROC HOTDECK"). IncomeRanges_IMP is the only imputed variable that the codebooks, overviews and history documents name. One page in each of 3 cycles.
+  - **Pages:** 2 of 874 changed, Using and IncomeRanges_IMP. Right.
+- **pdt-atus, e0dab6b.**
+  - **Pooling: none, not applicable.** pdt-atus has one release (cumulative, 2003-2025), so Using has no combine example. BLS's guidance on years is about years within that file: TUFNWGTP, TU20FWGT for 2020, and a denominator of all days in the period. It's already in the design notes, which follows main's decision for cumulative releases.
+  - **Imputed:** rule `atus_allocated` marks a variable that a dictionary lists an allocation flag for ("TXLFS TELFS: allocation flag", Appendices C-F, flags on the single-year files; TRWERNAL for TRERNWA on these files). The dictionary says an edited value differs from the collected one "when a value is allocated or imputed".
+    - Marked: TEWHERE, TELFS, TEHRUSLT, TEMJOT, TESCHENR, TESCHLVL, TRERNWA, and, by CPS allocation rules, PEEDUCA and PTDTRACE.
+    - TESPEMPNOT has no listed flag. The User's Guide (§6.4 and Table 6.3) says it's allocated, so it's marked from build/slice.yaml's `imputed`, with origin publisher.
+    - TEAGE and TESEX aren't marked: the guide's household and demographic edits are for consistency, and no flag is listed.
+  - **Pages:** 13 of 668 changed, the 13 imputed records' pages. Right.
+- **pdt-pulse, dc952de7.**
+  - **Pooling:** from the Phase 4.2 cycle 9 Source and Accuracy Statement, "Creating Replicate Estimates", pp. 14-15. To pool weeks, divide each week's final and 80 replicate weights by the number of weeks combined. Then form the pooled and replicate estimates, with variance 4/80 times the sum of squared differences. The week 1 statement doesn't have it.
+  - **Imputed:** rule `hps_allocation_flag`. Every release's dictionary (72) has allocation flags with values "Imputed" and "Not imputed": ABIRTH_YEAR, AEDUC, AGENDER (weeks 1-33) or AGENID_BIRTH (later), AHISPANIC, ARACE, AHHLD_NUMPER and AHHLD_NUMKID. A flag is named A plus the variable's name without its first letter.
+    - Marked: TBIRTH_YEAR, EEDUC, EGENDER or EGENID_BIRTH, RHISPANIC, RRACE and THHLD_NUMPER in every release, 432 records. THHLD_NUMKID isn't in the slice. The flags aren't in the slice either, so `flag_for` isn't used.
+  - **Pages:** 8 of 191 changed, Using and the 7 variables. Right.
+- **Generator:** nothing new. The "Imputed" line doesn't say which releases it covers. That's fine for these sites, where a variable is marked in every release it's in. It would matter for a variable marked in only some releases (NSDUH's IRSEX would have been one).
