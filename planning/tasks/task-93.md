@@ -38,3 +38,4 @@ From MarriageNSFG's divorce analysis (its Task 25), filed 2026-12-02:
   - MAREND1 and MARREND4 disagree for 17 men who have both: 11 have MARREND4 separation and MAREND1 divorced, 5 the reverse, and 1 MARREND4 death and MAREND1 divorced. MARREND4 is the interview item about the first former wife; MAREND1 is NCHS's recode.
 - **MAREND1** itself is in the male 2002 records (a recode by hand, from the layout: after AGER in column 2622).
 - **Men's 2002 MAR1DISS** (1,754 values) has joined the lineage, linked to 2006-2010 as same_item.
+- 2026-12-02: done; see task-82.md (the phase 2 sweep).

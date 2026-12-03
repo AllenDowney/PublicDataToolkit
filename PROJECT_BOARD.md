@@ -346,7 +346,7 @@ Several Claude threads work at once. The coordinator is the thread named **"main
 
 ### Task 82 — v0.3: declare instead of infer, a site model, snapshot tests
 
-`DOING (main)`. Phase 1 done and released as v0.3.0 (2026-12-01): snapshot tests, the site split into page modules, and a site model; every page of all 19 sites unchanged. Next, phase 2 (declared fields). Restructure the site generator so a new kind of dataset needs fields in dataset.yaml, not generator changes: declared release kinds, variable roles and per-variable weights; a site model computed once and tested, separate from the prose; snapshot tests of key pages. Phase 1 reproduces v0.2.9's pages exactly. Not started: Allen will say when. Design, with his decisions: [`planning/v03_refactor.md`](planning/v03_refactor.md).
+`DOING (main)`. Phase 1 released as v0.3.0 (2026-12-01): snapshot tests, page modules, a site model. Phase 2 done as v0.4.2 (2026-12-02): release kinds, table shapes, design locations and every record's role declared on all 19 sites (C13: 0 inferred), all live on v0.4.2. Next, phase 3 (the deferred items), when Allen says. Restructure the site generator so a new kind of dataset needs fields in dataset.yaml, not generator changes: declared release kinds, variable roles and per-variable weights; a site model computed once and tested, separate from the prose; snapshot tests of key pages. Phase 1 reproduces v0.2.9's pages exactly. Not started: Allen will say when. Design, with his decisions: [`planning/v03_refactor.md`](planning/v03_refactor.md).
 
 ### Task 83 — Harmonize differences between releases
 
@@ -382,12 +382,12 @@ Several Claude threads work at once. The coordinator is the thread named **"main
 
 ### Task 91 — Declare NCVS's survey design
 
-`DOING (blue)`. pdt-ncvs declares no design, so its pages name no analysis weight, and v0.4.1 names the first weight record "the file's weight" (fixed on the held v0.4.2). Declare its weights, strata, PSU and replicate sets from BJS's documentation: the collection-year weights BJS's publications use, the replicate method, and the strata and PSU held in the household file. Local only (ICPSR's terms). Details: [`planning/tasks/task-91.md`](planning/tasks/task-91.md).
+`DONE (2026-12-02)`: declared locally (pdt-ncvs; weights match the user guide's Table 1 and BJS's published rates); a replicate set per weight waits for a later toolkit batch. pdt-ncvs declares no design, so its pages name no analysis weight, and v0.4.1 names the first weight record "the file's weight" (fixed on the held v0.4.2). Declare its weights, strata, PSU and replicate sets from BJS's documentation: the collection-year weights BJS's publications use, the replicate method, and the strata and PSU held in the household file. Local only (ICPSR's terms). Details: [`planning/tasks/task-91.md`](planning/tasks/task-91.md).
 
 ### Task 92 — load: missing_by on a concept leaks onto its members (pdt-nsfg #8)
 
-`DOING (yellow)`. `missing_by` keyed by a concept also changes that concept's member variables when the same request asks for them by name (TIMESMAR with number_of_marriages). A toolkit fix, on the held branch v042 for the end-of-phase tag. Details: [`planning/tasks/task-92.md`](planning/tasks/task-92.md).
+`DONE (2026-12-02)`: released in v0.4.2; #8 closed. `missing_by` keyed by a concept also changes that concept's member variables when the same request asks for them by name (TIMESMAR with number_of_marriages). A toolkit fix, on the held branch v042 for the end-of-phase tag. Details: [`planning/tasks/task-92.md`](planning/tasks/task-92.md).
 
 ### Task 93 — pdt-nsfg #11 and #12: when the first marriage ended
 
-`DOING (red)`. #11: a female concept for the date the first marriage ended (DISFIRST 1982 and 1988, MARDIS01 from 1995), the lineages that start late (MARDIS01 and MAR1DISS have 1995), women's MAR1DISS from 2015-2017, and first_separation_date's changing universe. #12: men's 2002 MAREND01_H from NCHS's MAREND1 instead of MARREND4, and men's 2002 MAR1DISS. From MarriageNSFG's divorce analysis. Details: [`planning/tasks/task-93.md`](planning/tasks/task-93.md).
+`DONE (2026-12-02)`: published in data release data-2026-12-02.1; #11 and #12 closed. #11: a female concept for the date the first marriage ended (DISFIRST 1982 and 1988, MARDIS01 from 1995), the lineages that start late (MARDIS01 and MAR1DISS have 1995), women's MAR1DISS from 2015-2017, and first_separation_date's changing universe. #12: men's 2002 MAREND01_H from NCHS's MAREND1 instead of MARREND4, and men's 2002 MAR1DISS. From MarriageNSFG's divorce analysis. Details: [`planning/tasks/task-93.md`](planning/tasks/task-93.md).
