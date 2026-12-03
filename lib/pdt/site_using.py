@@ -156,9 +156,14 @@ class SiteUsingPages:
         weights_section = self.weights_section(here, rel, ex.get("tab"))
         if weights_section:
             body.append(weights_section)
-        reps = self.replicates_text(rel, ex.get("tab"), pub_short)
-        if reps:
-            body.append(reps)
+        # every file of the example release whose design has replicate weights (NCVS: household, person, incident)
+        rdef = next((r for r in self.ds.get("releases", []) if r["id"] == rel), {})
+        tabs = [ex.get("tab")] + [t["id"] for t in rdef.get("tables") or [] if t["id"] != ex.get("tab")]
+        reps = [x for x in (self.replicates_text(rel, t_, pub_short, several=len(tabs) > 1) for t_ in tabs) if x]
+        if len(reps) == 1:
+            body.append(reps[0])
+        elif reps:
+            body.append('<div id="replicates">' + "\n".join(reps) + "</div>")
 
         # Combine releases (one wave per release), or years, ballots and releases (waves in the file)
         if multi and self.waves_in_file and self.revised_releases:

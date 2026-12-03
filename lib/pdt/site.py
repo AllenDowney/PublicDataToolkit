@@ -727,7 +727,7 @@ metadata, not by the publisher. Corrections to the publisher's documentation are
                 + (" \\\n    --missing " + " ".join(f"{t}={self.shell_word(l)}" for t, l in labels.items())
                    if labels else "") + f" --out {out}")
 
-    def replicates_text(self, rel, tab, pub_short):
+    def replicates_text(self, rel, tab, pub_short, several=False):
         """Using: the replicate weights, where the design names them (Pulse: PWEIGHT1-80 in the repwgt file),
         one set per weight where the weights have their own (NCVS), with a command that extracts them and
         how they join. The command names each set by a pattern when its names are a prefix and a number."""
@@ -766,7 +766,9 @@ metadata, not by the publisher. Corrections to the publisher's documentation are
             what = (f"a set of replicate weights for each of {len(found)} weights" + "".join(
                 f"{'; ' if i else ': '}for <code>{esc(w)}</code>, <code>{esc(c[0])}</code> to <code>{esc(c[-1])}</code>"
                 for i, (w, c, _) in enumerate(found)))
-        text = (f'<p id="replicates"><b>Replicate weights.</b> {esc(pub_short)} publishes {what}{where}'
+        head = ("<p><b>Replicate weights" + self.file_phrase(rel, tab) + ".</b> " if several
+                else '<p id="replicates"><b>Replicate weights.</b> ')
+        text = (head + f"{esc(pub_short)} publishes {what}{where}"
                 + (f", for standard errors by {esc(method)}" if method else "") + "." + here_note
                 + " Each release’s design note gives the formula.</p>")
         recorded = [(w, c) for w, c, r in found if r]
@@ -775,9 +777,16 @@ metadata, not by the publisher. Corrections to the publisher's documentation are
             if rtab == tab and not full:
                 full = self.file_examples(rel, rtab)[1]
             vars_ = list(dict.fromkeys(key + full + [p for _, c in recorded for p in self.name_pattern(c, names)]))
-            cmd = self.command(rel, rtab, vars_, "replicates.csv")
+            cmd = self.command(rel, rtab, vars_, f"{tab}_replicates.csv" if several and tab else "replicates.csv")
             text += f"<pre>{esc(cmd)}</pre>"
         return text
+
+    def file_phrase(self, rel, tab):
+        """", household (household)": a file of a release, by its label's first words, for a heading."""
+        r = next((x for x in self.ds.get("releases", []) if x["id"] == rel), {})
+        t = next((x for x in r.get("tables") or [] if x.get("id") == tab), {})
+        label = lower_first(re.split(r":| \(", t.get("label") or tab or "")[0].strip())
+        return f", {esc(label)} (<code>{esc(tab)}</code>)" if tab else ""
 
     @staticmethod
     def name_pattern(cols, names):

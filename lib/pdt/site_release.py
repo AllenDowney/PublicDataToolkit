@@ -148,6 +148,7 @@ class SiteReleasePages:
                         + ": " + lower_first(text))
             if design.get("note"):
                 text += " " + autolink(" ".join(design["note"][0].split()))
+            text += self.replicates_fact(rel, tab)
             facts.append(("Weight and design", text))
         if F.in_order:
             parts = []
@@ -448,6 +449,35 @@ class SiteReleasePages:
                      + ("error unless each row matches at most one on each side" if one else
                         f"error if a {esc(src)} row matches more than one {esc(dst)} row")
                      + "; it doesn’t report rows that match none.</p>")
+        return text
+
+    def replicates_fact(self, rel, tab):
+        """" Replicate weights: for WGTHHCY, HHREPWGTCY1 to HHREPWGTCY160; ... Fay’s method, factor 0.5." and the
+        replicates' note, for a file whose design has replicate weights (STANDARD §2.1)."""
+        from .design import effective_design, replicate_columns, replicate_sets
+        sets = replicate_sets(effective_design(self.ds, rel, tab))
+        if not sets:
+            return ""
+        rep = sets[0][1]["replicates"]
+        rtab = rep.get("table") or tab
+        names = [x["name"] for r_, t_, x in self.index.entries if r_ == rel and t_ == rtab] or None
+        parts = []
+        for weight, d in sets:
+            cols = replicate_columns(d, names)[1] or replicate_columns(d, None)[1]
+            if cols:
+                parts.append((f"for <code>{esc(weight)}</code>, " if weight and len(sets) > 1 else "")
+                             + f"<code>{esc(cols[0])}</code> to <code>{esc(cols[-1])}</code>")
+        if not parts:
+            return ""
+        method = {"sdr": "successive difference replication", "brr": "balanced repeated replication",
+                  "fay": "Fay’s method", "jk1": "the jackknife", "jkn": "the jackknife",
+                  "bootstrap": "the bootstrap"}.get(rep.get("method"), rep.get("method") or "")
+        text = (" Replicate weights: " + "; ".join(parts)
+                + (f", in the <code>{esc(rtab)}</code> file" if rtab != tab else "")
+                + (f"; {esc(method)}" if method else "")
+                + (f", factor {rep['fay_factor']}" if rep.get("fay_factor") is not None else "") + ".")
+        if rep.get("note"):
+            text += " " + autolink(" ".join(rep["note"].split()))
         return text
 
     def release_variables_long(self, here, rel, tab, recs):
