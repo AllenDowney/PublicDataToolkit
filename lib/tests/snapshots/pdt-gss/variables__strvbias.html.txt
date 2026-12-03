@@ -50,7 +50,7 @@ The changes, release by release
 How the connection was made: NORC says so.
 Note: Years affected: 2021. NORC's fix: STRVBIAS expanded, STRVBIASY removed. The relations are pdt-gss's reading of NORC's entry.
 Other links
-7224r3: strvbiasy — split or merged (NORC says so)
+7224r3: strvbiasy — split or merged; NORC says so
 Where each fact came from
 Fact Source
 Everything not listed below Another package: gssrdoc's gss_doc table (GSS Data Explorer documentation), version 0.9 . gssrdoc 0.9 documents release 7224r3, not 7224r3a: question text, value labels, availability and subjects describe 7224r3. The variable label and the missing codes that occur come from this release's Stata file. NORC's release notes list what changed (metadata/links.jsonl).

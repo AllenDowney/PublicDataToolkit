@@ -205,6 +205,7 @@ class SiteUsingPages:
                         + (f'<p class="note">{esc(self.releases_caution)}</p>' if self.releases_caution else ""))
             earlier = ex["earlier"]
             var = F.stack_var
+            pooled = False
             if earlier and var:
                 ids = [x for x in (ex["earlier_id"], ex["id"]) if x]
                 canon = ids[0] if ids else None
@@ -238,6 +239,9 @@ class SiteUsingPages:
                             + esc("\n".join(lines)) + "</pre>"
                             + ("<p>The <code>release</code> column keeps the rows apart: an ID can repeat across "
                                "releases. " + (self.pooling_text(pub_short) if weights else "") + "</p>"))
+                pooled = bool(weights)
+            if self.ds.get("pooling") and not pooled:      # no stacking example (CES: the last release is compiled)
+                body.append(f"<p>{self.pooling_text(pub_short)}</p>")
             spelled = (f" (<code>{esc(ex['earlier_id'])}</code> in {esc(earlier)}, <code>{esc(ex['id'])}</code> "
                        f"in {esc(rel)})" if ex["earlier_id"] and ex["id"] and ex["earlier_id"] != ex["id"] else "")
             weights_named = (", and some variables, like the weights, have a different name in each release"

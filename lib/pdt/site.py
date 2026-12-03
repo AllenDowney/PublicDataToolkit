@@ -993,8 +993,8 @@ metadata, not by the publisher. Corrections to the publisher's documentation are
                         continue                                  # this variable (Releases) or a related one
                     a = self.link(here, target, text) if exists else esc(text)
                     words = [self.PLAIN_RELATIONS.get(r, (r.replace("_", " "),))[0].lower() for r in link["relations"]]
-                    out.append(f"<li>{a} — {esc(', '.join(words))} "
-                               f'<span class="origin">({self.how_linked(link)})</span></li>')
+                    out.append(f"<li>{a} — {esc(', '.join(words))}; "      # how_linked can hold parentheses
+                               f'<span class="origin">{self.how_linked(link)}</span></li>')
         return out
 
     def short_rows(self, here, keys):

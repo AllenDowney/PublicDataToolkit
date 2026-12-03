@@ -168,10 +168,10 @@ class SiteReleasePages:
         elif F.built_from:
             ins = [self.link(here, self.release_path(b, ((declared.release_def(self.ds, b).get("tables") or [{}])[0]
                                                          ).get("id")), b) for b in F.built_from]
-            facts.append(("Built from", f"{esc(repo)} builds it from the "
-                          + (ins[0] if len(ins) == 1 else ", ".join(ins[:-1]) + " and " + ins[-1])
-                          + f" {'release' if len(ins) == 1 else 'releases'}, so it isn’t compared with them as a "
-                          "later release. Each variable’s page shows the variables it’s built from."))
+            facts.append(("Built from", f"{esc(pub_short)} compiles it from its other releases; of those, "
+                          f"{esc(repo)} has " + (ins[0] if len(ins) == 1 else ", ".join(ins[:-1]) + " and " + ins[-1])
+                          + ". It isn’t compared with them as a later release; each variable’s page shows the "
+                          "variables it’s built from."))
         if F.n_corrected:
             sure = F.n_confirmed
             parts = []

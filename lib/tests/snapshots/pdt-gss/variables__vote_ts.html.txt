@@ -71,13 +71,13 @@ ex = extract(".", "7224r3a", ['year', 'id', 'vote_ts', 'wtssps', 'vstrat', 'vpsu
 ex.frame
 wtssps is the file’s weight, and vstrat and vpsu are its variance strata and clusters. See Using pdt-gss to set up, get the data, and load it from Python.
 Other links
-7224r3a: vote68 — built from (NORC says so)
-7224r3a: vote72 — built from (NORC says so)
-7224r3a: vote76 — built from (NORC says so)
-7224r3a: vote80 — built from (NORC says so)
-7224r3a: vote84 — built from (NORC says so)
-7224r3a: vote88 — built from (NORC says so)
-7224r3a: vote92 — built from (NORC says so)
+7224r3a: vote68 — built from; NORC says so
+7224r3a: vote72 — built from; NORC says so
+7224r3a: vote76 — built from; NORC says so
+7224r3a: vote80 — built from; NORC says so
+7224r3a: vote84 — built from; NORC says so
+7224r3a: vote88 — built from; NORC says so
+7224r3a: vote92 — built from; NORC says so
 Where each fact came from
 Fact Source
 Everything not listed below The data: GSS 1972-2024 cumulative file, Stata, Release 3a . Not in gssrdoc 0.9. Label, value labels and counts from the Stata file; description and notes from NORC's 2024 codebook (p. 457).
