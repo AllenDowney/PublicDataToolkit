@@ -309,6 +309,10 @@ class SiteModel:
             if ids and wave_col and wave_col in names and wave_col not in ids and self.multi_wave(rel):
                 ids.append(wave_col)
         design = self.design_of(rel, tab)
+        from .design import effective_design
+        for d in (effective_design(self.ds, rel, tab) or {}).get("domains") or []:   # PISA's CNT
+            if d in names and d not in ids:
+                ids.append(d)
         ws = [w for w in design["weights"] if not w.get("elsewhere")]    # in another file: design_elsewhere
         if not design["weights"]:
             # no design: the old guess, a record measured as a weight, only where roles aren't declared (a
@@ -356,6 +360,17 @@ class SiteModel:
                 kb = (t.get("release"), t.get("table"), t["name"])
                 self._link_index[(ka, kb)] = self._link_index[(kb, ka)] = link
         return self._link_index.get((a, b))
+
+    def see_also(self, key):
+        """The variables a link's note names (`see_also`) on any link to or from this record, in order."""
+        if not hasattr(self, "_see_also"):
+            self._see_also = {}
+            for link in self.repo.links:
+                for end in ("from", "to"):
+                    e = link[end]
+                    k = (e.get("release"), e.get("table"), e["name"])
+                    self._see_also.setdefault(k, []).extend(link.get("see_also") or [])
+        return list(dict.fromkeys(self._see_also.get(key, [])))
 
     def by_name(self):
         """{(table, NAME): [lineages with a member of that name, any case]}, each lineage once."""

@@ -268,6 +268,17 @@
         "additionalProperties": false
       }
     },
+    "pooling": {
+      "description": "The publisher's rule for combining releases (STANDARD §2.1): how to rescale the weights and set up the design when pooling (NSDUH: divide each year's weight by the number of years). Quoted or closely paraphrased, with its source. The combine example on Using prints it.",
+      "type": "object",
+      "properties": {
+        "text": {"type": "string"},
+        "source": {"$ref": "common.schema.json#/$defs/id"},
+        "location": {"type": "string"}
+      },
+      "required": ["text", "source"],
+      "additionalProperties": false
+    },
     "design": {
       "description": "The survey design variables, by name, so tools can find them: weights, strata and PSU. A release or table can override it. Descriptive only; which weight suits an analysis is the user's choice.",
       "type": "object",
@@ -291,6 +302,7 @@
         },
         "table": {"description": "The table that holds the design variables, when it isn't the one described (NLSY: strata and PSU in the person table).", "$ref": "common.schema.json#/$defs/id"},
         "key": {"description": "The columns that join to it.", "type": "array", "items": {"$ref": "common.schema.json#/$defs/name"}, "minItems": 1},
+        "domains": {"description": "Columns that estimates are made within, which every example carries with the ID (PISA's CNT: each country's weights sum to its own population, so results are by country).", "type": "array", "items": {"$ref": "common.schema.json#/$defs/name"}, "minItems": 1},
         "table_holds": {"description": "Which design variables (weights, strata, PSU) are in `table` rather than in the table described (NLSY97 person_year: VSTRAT and VPSU, not its weight). Absent: inferred as those the table has no record of, and pdt check reports it (C13).", "type": "array", "items": {"$ref": "common.schema.json#/$defs/name"}, "minItems": 1},
         "replicates": {
           "description": "Replicate weights, when variance comes from them: the variables (or a prefix and count) and the method. PISA: 80 weights W_FSTURWT1-80, Fay's method.",

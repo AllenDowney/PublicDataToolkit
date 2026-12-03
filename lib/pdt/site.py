@@ -465,7 +465,7 @@ metadata, not by the publisher. Corrections to the publisher's documentation are
                     "universe": "Who is included", "universe_plain": "Who is included, in plain words",
                     "label": "Label", "storage_type": "Stored as",
                     "measure": "Kind of value", "variable_type": "How it was produced", "data_location": "Columns",
-                    "description": "Description", "notes": "Notes", "units": "Units", "role": "Role"}
+                    "description": "Description", "notes": "Notes", "units": "Units", "role": "Role", "imputed": "Imputed"}
 
     PLAIN_ROLE = {"identifier": "an identifier", "weight": "a weight", "design": "a survey design variable",
                   "flag": "a flag", "derived": "defined by this repository", "recode": "a recode",
@@ -833,7 +833,8 @@ metadata, not by the publisher. Corrections to the publisher's documentation are
                 weights = [mine]
         flagged = [f for f in rec.get("flag_for") or [] if (rel, tab, f) in self.records]
         flags = self.flags_of(rel, tab, rec["name"])
-        names = list(dict.fromkeys(n for n in [*ids, *flagged, rec["name"], *flags, *weights, *sp] if n))
+        noted = [n for n in self.see_also((rel, tab, rec["name"])) if (rel, tab, n) in self.records]
+        names = list(dict.fromkeys(n for n in [*ids, *flagged, rec["name"], *noted, *flags, *weights, *sp] if n))
         types = []
         for v in rec.get("values") or []:
             for t in v.get("missing_types") or []:
@@ -864,6 +865,10 @@ metadata, not by the publisher. Corrections to the publisher's documentation are
             text += f"<code>{esc(weights[0])}</code> is the file’s weight"
             text += (", and " + " and ".join(f"<code>{esc(x)}</code>" for x in sp) + " are its variance strata and "
                      "clusters. " if sp else ". ")
+        from .design import replicate_sets
+        if replicate_sets(effective_design(self.ds, rel, tab)) and weights and rec.get("role") not in UNLINKED_ROLES:
+            text += ("Standard errors need the replicate weights as well: "
+                     + self.link(here, "using.html#replicates", "Replicate weights") + " in Using has the command. ")
         text += ("See " + self.link(here, "using.html", f"Using {repo}")
                  + " to set up, get the data, and load it from Python.</p>")
         return text

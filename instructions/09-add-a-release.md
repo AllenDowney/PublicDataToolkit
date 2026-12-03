@@ -19,7 +19,7 @@ Written from extending pdt-nsfg from two releases to ten ([Task 75](../planning/
    - `id` as the publisher names it;
    - `label`, `status`, `sources`, and `kind` (`wave`, `cumulative` or `compiled`); `supersedes` when it replaces an earlier release, whose status becomes `superseded`;
    - `tables` with `key` and `references`, and `shape: long_from_wide` for a table the build reshapes;
-   - `design` (weights, strata, PSU), with a note when something isn't in the slice yet; `table_holds` when some are in another table, and `applies_to` for a weight that covers only some variables.
+   - `design` (weights, strata, PSU), with a note when something isn't in the slice yet; `table_holds` when some are in another table, `applies_to` for a weight that covers only some variables, `replicates` on a weight that has its own replicate set, and `domains` for columns estimates are made within (PISA's `CNT`). If the publisher states how to pool releases, the dataset's `pooling` quotes it.
 
    Then add the same variables to the build's slice spec. Use the names **as this release spells them** (2022-2023's `mar1diss` is lower case), and add a measure for any new name.
 4. **Parse its documentation the way the repo already does.** If the publisher's format changed, add a parser for the new one beside the old (pdt-nsfg has three: NCHS codebooks, ICPSR section codebooks, SAS setup programs). Don't change how earlier releases are parsed unless they're wrong. Check the new parser on the whole file, not just the slice: how many variables it finds, and how many have labels and value labels.

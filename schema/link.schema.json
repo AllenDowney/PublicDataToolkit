@@ -39,7 +39,8 @@
     },
     "waves": {"description": "The waves of `from` for which the link holds, when not all.", "type": "array", "minItems": 1},
     "evidence": { "$ref": "correction.schema.json#/properties/evidence" },
-    "note": { "type": "string" }
+    "note": { "type": "string" },
+    "see_also": { "description": "Variables the note names, to read with this one (FARS ROLLOVER's note: BODY_TYP 80-89). A variable page's command includes those in the same file.", "type": "array", "items": { "$ref": "common.schema.json#/$defs/name" }, "minItems": 1 }
   },
   "required": ["from", "to", "relations", "origin"],
   "additionalProperties": false,

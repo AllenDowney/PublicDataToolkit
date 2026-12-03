@@ -9,7 +9,7 @@
 1. **Find what the publisher asserts:** release notes, crosswalks (MTF's cross-time question index), naming conventions. The [`from-release-notes`](../skills/from-release-notes/SKILL.md) skill covers release notes.
 2. **Write a link only when both ends have records.** `pdt check` fails a link to a missing record. pdt-gss transcribed 50 release-note entries into 464 links but could write only 50 until a second release had records. The rest are listed as pending in `build/links_report.md`.
 3. **Every link names its source**: the release notes with a page, or a rule for a documented convention. The GSS rule `gss_same_name_same_item` says a name the notes don't mention is unchanged, because NORC keeps names while items are unchanged.
-4. **List every relation that holds** (`same_item`, `data_revised`, `labels_changed`, ...). The relations are your reading of the publisher's text, so the link's note says so and quotes the text.
+4. **List every relation that holds** (`same_item`, `data_revised`, `labels_changed`, ...). The relations are your reading of the publisher's text, so the link's note says so and quotes the text. A note that names other variables to read with this one lists them in `see_also`. A rule's own description belongs in `origin.note`, not the link's `note`, which the variable page shows as a caution.
 
 ## Corrections
 

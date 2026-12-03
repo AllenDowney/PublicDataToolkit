@@ -19,6 +19,18 @@ from .sitecommon import *  # noqa: F401,F403
 
 
 class SiteUsingPages:
+    def pooling_text(self, pub_short):
+        """The combine example's sentence on weights: the publisher's pooling rule when the dataset
+        declares one (`pooling`), else a pointer to its guidance."""
+        rule = self.ds.get("pooling")
+        if not rule:
+            return ("Each release’s weight is for that release alone; whether and how to rescale weights when pooling "
+                    f"releases, and how to set up the design for standard errors, is covered by {esc(pub_short)}’s "
+                    "guidance (see each release’s <i>Weight and design</i>).")
+        where = self.source_ref(rule["source"]) + (f", {esc(rule['location'])}" if rule.get("location") else "")
+        return (f"Each release’s weight is for that release alone. {esc(pub_short)}’s rule for pooling releases "
+                f"({where}): {esc(' '.join(rule['text'].split()))}")
+
     def using(self):
         """For a researcher ready to use the repository (planning/site_drafts/nsfg_using.md): set up, get
         the data, make an extract, combine releases, switch from their own code, read a variable page,
@@ -225,10 +237,7 @@ class SiteUsingPages:
                             "combine these variables:</p><pre>"
                             + esc("\n".join(lines)) + "</pre>"
                             + ("<p>The <code>release</code> column keeps the rows apart: an ID can repeat across "
-                               "releases. " + ("Each release’s weight is for that release alone; whether and how to "
-                               "rescale weights when pooling releases, and how to set up the design for standard "
-                               f"errors, is covered by {esc(pub_short)}’s guidance (see each release’s "
-                               "<i>Weight and design</i>)." if weights else "") + "</p>"))
+                               "releases. " + (self.pooling_text(pub_short) if weights else "") + "</p>"))
             spelled = (f" (<code>{esc(ex['earlier_id'])}</code> in {esc(earlier)}, <code>{esc(ex['id'])}</code> "
                        f"in {esc(rel)})" if ex["earlier_id"] and ex["id"] and ex["earlier_id"] != ex["id"] else "")
             weights_named = (", and some variables, like the weights, have a different name in each release"

@@ -74,6 +74,13 @@ class SiteVariablePages:
         kind = self.kind_text(rec, self.signature.get(key, {}))
         if kind:
             facts.append(("Kind of answer" if asked else "Kind of value", kind))
+        if rec.get("imputed"):
+            flags = self.flags_of(rel, tab, rec["name"])
+            facts.append(("Imputed", f"{esc(pub_short)} filled in missing answers by imputation, so some values are "
+                          "imputed rather than reported" + (
+                              "; " + " and ".join(f"<code>{esc(f)}</code>" for f in flags)
+                              + (" marks" if len(flags) == 1 else " mark") + " which" if flags else "")
+                          + mark(applied, "/imputed")))
         if rec.get("units"):
             facts.append(("Units", esc(rec["units"])))
         places = rec.get("implied_decimals")

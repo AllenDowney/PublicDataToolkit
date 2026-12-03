@@ -220,8 +220,9 @@ class SiteChangesPages:
                     body.append(f"<p><b>Only in {esc(which)}:</b> " + ", ".join(items) + f"{note}.</p>")
                 if apart:
                     see = " (see Weight and design above)" if any(k[2] in design_names for k in apart) else ""
+                    twins = [k for k in apart if k[2].upper() in names]      # the same name, left unconnected
                     body.append(f"<p><b>Identifiers, weights and design variables only in {esc(which)}:</b> "
                                 + ", ".join(var_link(k) for k in sorted(apart, key=lambda k: k[2].upper()))
-                                + f"{see}. Each release has its own, so they aren’t connected across "
-                                "releases.</p>")
+                                + f"{see}." + (" Where the other release has the same name, each release has its "
+                                               "own values, so they aren’t connected." if twins else "") + "</p>")
         self.page(here, f"What changed from {old} to {new}", "\n".join(body))
