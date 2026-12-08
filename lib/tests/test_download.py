@@ -58,7 +58,10 @@ def test_fetch_verify_and_convert(repo, capsys, monkeypatch):
     out = capsys.readouterr().out
     assert (repo / "data" / "raw" / "data.csv").read_text() == "a,b\n1,2\n"
     assert (repo / "data" / "raw" / "codebook.txt").read_text() == "text of pdf bytes"
-    assert "record sha256: " + sha("text of pdf bytes") in out          # no checksum recorded for cb
+    # no checksum was recorded for cb: the download records it (yellow 6), keeping the file's other lines
+    assert "recorded sha256 " + sha("text of pdf bytes")[:12] in out
+    cb = next(s for s in yaml.safe_load((repo / "sources.yaml").read_text())["sources"] if s["id"] == "cb")
+    assert cb["sha256"] == sha("text of pdf bytes") and cb["bytes"] == len("text of pdf bytes") and cb["fetched_on"]
     assert "Log in and click Download." in out
     assert download.main([str(repo), "--check", "--source", "data"]) == 0
 
