@@ -913,6 +913,11 @@ def load(repo, variables, table=None, releases="current", waves=None, version=No
         text = " ".join((tdefs[rel].get("description") or "").split())
         if text:
             report.descriptions.setdefault(text, []).append(rel)
+    for rel in used:            # the repository's own note on each release (STANDARD.md §2.1)
+        own = " ".join((next((x for x in ds.get("releases", []) if x["id"] == rel), {}).get("repo_note") or "").split())
+        if own:
+            report.cautions.append({"column": "release", "kind": "repo_note", "releases": [rel],
+                                    "text": f"{rel}, this repository's note: {own}"})
     wave = (ds.get("dimensions") or {}).get("wave") or {}
     if wave.get("caution") and len(used) > 1:
         report.cautions.append({"column": "all", "kind": "waves", "text": " ".join(wave["caution"].split())})

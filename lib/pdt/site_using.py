@@ -19,6 +19,14 @@ from .sitecommon import *  # noqa: F401,F403
 
 
 class SiteUsingPages:
+    def repo_notes_text(self):
+        """The repository's own notes on releases (dataset.yaml repo_note, STANDARD.md §2.1), as a paragraph."""
+        notes = [(r["id"], " ".join(r["repo_note"].split())) for r in self.ds.get("releases", []) if r.get("repo_note")]
+        if not notes:
+            return ""
+        return (f"<p>{esc(self.repo_name())}’s notes on its releases: "
+                + "; ".join(f"<b>{esc(rel)}</b>: {autolink(text)}" for rel, text in notes) + "</p>")
+
     def pooling_text(self, pub_short):
         """The combine example's sentence on weights: the publisher's pooling rule when the dataset
         declares one (`pooling`), else a pointer to its guidance."""
@@ -182,7 +190,7 @@ class SiteUsingPages:
                     f"latest, {esc(rel)}. The earlier ones are here so you can see what {esc(pub_short)} changed "
                     f"({self.link(here, 'index.html#changes', 'Changes between releases')}).</p>"
                     f"<p>To keep some {esc(years)}, name them with <code>--waves</code>; the extract includes the "
-                    f"{esc(self.dim_label('wave'))} column:</p><pre>{esc(cmd)}</pre>")
+                    f"{esc(self.dim_label('wave'))} column:</p><pre>{esc(cmd)}</pre>") + self.repo_notes_text()
             if "form" in self.dims:
                 off_form = self.off_form_code()
                 text += (f"<p>Before using a variable, check its “{esc(years.capitalize())} and {esc(forms)}” table. "
@@ -207,7 +215,8 @@ class SiteUsingPages:
                         "doesn’t mean the variables are equivalent: "
                         + ("the question" if self.survey else "the definition") + ", the codes, and who is included "
                         "may have changed.</p>"
-                        + (f'<p class="note">{esc(self.releases_caution)}</p>' if self.releases_caution else ""))
+                        + (f'<p class="note">{esc(self.releases_caution)}</p>' if self.releases_caution else "")
+                        + self.repo_notes_text())
             earlier = ex["earlier"]
             var = F.stack_var
             pooled = False

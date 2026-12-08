@@ -401,6 +401,11 @@ class SiteVariablePages:
                 note_ = " ".join((gone.get("note") or "").split())
                 text += (f" {esc(pub_short)}’s {esc(r_)} file doesn’t have it" + (f": {esc(note_)}" if note_ else "")
                          + f" ({self.source_ref(gone['source'])}).")
+        for r_ in rels:
+            own = " ".join((next((x for x in self.ds.get("releases", []) if x["id"] == r_), {}).get("repo_note")
+                            or "").split())
+            if own:
+                text += f" {esc(repo)}’s note on {esc(r_)}: {autolink(own)}"
         derived = self.is_derived(lineage)
         nothing_text = "nothing in its label or codes" if derived else "nothing in the documentation"
         if derived:

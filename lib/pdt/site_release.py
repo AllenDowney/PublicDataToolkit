@@ -192,6 +192,10 @@ class SiteReleasePages:
             facts.append(("Corrections", f"None to {esc(pub_short)}’s documentation of this file."))
         if release_note:
             facts.append((f"{esc(pub_short)}’s notes on this release", autolink(release_note)))
+        own = " ".join((next((r for r in self.ds.get("releases", []) if r["id"] == rel), {}).get("repo_note")
+                        or "").split())
+        if own:
+            facts.append((f"{esc(self.repo_name())}’s note on this release", autolink(own)))
         body.append(dl(facts))
 
         # The variables: all of them, or, when there are too many to list, those specific to this release

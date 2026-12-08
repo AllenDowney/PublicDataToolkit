@@ -713,3 +713,17 @@ def test_absent_from_release_declared(nsfg_like):
     result = Result()
     check_references(Repo.load(nsfg_like), result)
     assert any("r3 declares KID absent, but has a record of it" in m for m in result.reports)
+
+
+def test_repo_note_in_the_report(nsfg_like):
+    """Alpha round 2, §2.5: a release's repo_note, the repository's own observation, prints once per
+    release in load's report, labeled as the repository's."""
+    path = nsfg_like / "dataset.yaml"
+    ds = yaml.safe_load(path.read_text())
+    ds["releases"][1]["repo_note"] = "No October\n  diaries."
+    path.write_text(yaml.safe_dump(ds))
+    rep = load(nsfg_like, ["AGE", "MARITAL"], table="f").report
+    notes = [c for c in rep.cautions if c["kind"] == "repo_note"]
+    assert notes == [{"column": "release", "kind": "repo_note", "releases": ["r2"],
+                      "text": "r2, this repository's note: No October diaries."}]
+    assert str(rep).count("No October diaries.") == 1
