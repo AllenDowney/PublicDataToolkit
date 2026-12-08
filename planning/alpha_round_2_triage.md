@@ -68,6 +68,10 @@ These start now, locally, one worker per repo. Items marked *held* wait for the 
 
 One check, run before anything is read and only on the releases being loaded, refuses all four. It names the release and the command (`make data` or `make views`). `allow_stale=True` skips an unbuilt release, reads a stale file, or reconciles the lineages in memory, and says which in `report.warnings`. The lineage check fires on none of the 19 sites at their committed state.
 
+A stale file is judged per variable (main's choice of option (b)). `make data` writes a split hash for each variable into the file's identity: its storage type, implied decimals, derived recipe, and each non-valid code's kind and missing types, taken from the corrected record. `load` refuses only when a variable it reads has changed. A label or note edit passes. A file from before v0.6.0 has no split hashes, so a mismatch of its whole records is a printed warning, not a refusal. Before this change, the whole-records hash would have refused local files on six sites: atus, chicago-crimes, hints, nsduh and pulse (record edits made after `make data`), and yrbss (in progress).
+
+**For the v0.6.0 sweep (main):** rerun `make data` on atus, chicago-crimes, hints, nsduh and pulse, so their files get split hashes. Pulse's 72 weeks go in one capped job per batch.
+
 ### 2.2 `load`'s report and values
 
 - **Repeated cautions** (pdt-brfss #4; pdt-nhis #3, which says pdt-atus has the same). **Fix:** print each distinct caution once, with the releases it applies to.
