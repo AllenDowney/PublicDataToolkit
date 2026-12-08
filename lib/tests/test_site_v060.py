@@ -58,3 +58,18 @@ def test_a_derived_variable_is_paired_on_the_changes_page(tmp_path):
     i = changes.find("under the same name, but not connected")
     assert i < 0, changes[i - 300:i + 300]
     assert "The same derived variable" in changes
+
+
+def test_a_stub_for_a_later_name_says_later(tmp_path):
+    """Orange 10: YRBS 2025's q15 is the newest name of a lineage whose page is q16; its stub says "a later name"."""
+    recs = [var("r1", "q16"), var("r2", "q16"), var("r3", "q15")]
+    root = three_release_repo(tmp_path, recs, [link("r1", "q16", "r2", "q16", "same_item"),
+                                               link("r2", "q16", "r3", "q15", "same_item", "renamed")])
+    from pdt import lineages
+    from pdt.check import Repo
+    entries, _ = lineages.update(Repo.load(root))
+    for e in entries:
+        e["name"] = "q16"                       # the stored lineage name, as pdt-yrbss's file has it
+    lineages.write(root, entries)
+    site.build(root)
+    assert "q15 is a later name of this variable" in read(root, "variables/q15.html")

@@ -30,6 +30,7 @@ Census’s files
 Role File from Census Size SHA-256 Fetched
 Data CPS ASEC 2025 public-use file, CSV (household, family and person files, and replicate weights) 147,271,429 bytes 318845a2…0deef0b 2026-11-19
 Codebook CPS ASEC 2025 public-use data dictionary (PDF) 1,307,738 bytes 5cb80973…5908a6f 2026-11-19
+The release’s other documents: CPS ASEC 2025 technical documentation (cpsmar25) (PDF) .
 CPS ASEC 2025 public-use file, CSV (household, family and person files, and replicate weights) : A zip with hhpub25.csv, ffpub25.csv, pppub25.csv and the replicate weights. Weights have 2 implied decimals (MARSUPWT 255212 is 2552.12).
 If your copy of the data file has the same size and SHA-256 ( sha256sum on Linux, shasum -a 256 on macOS; the full value is in sources.yaml ), it’s the file pdt-cps-asec was built from. make download checks each file it fetches against this checksum and says so if Census’s file has changed.
 Using Census’s data: https://www.census.gov/about/policies.html

@@ -279,6 +279,9 @@ class SiteReleasePages:
             if not data_rows:
                 heads, srows = [heads[0], heads[1], heads[4]], [[a, b, e] for a, b, c, d, e in srows]
             body.append(f'<h2 id="sources">{esc(pub_short)}’s files</h2>' + table(heads, srows))
+            if F.other_docs:
+                body.append(f"<p>The release’s other documents: "
+                            + "; ".join(self.source_ref(d["id"]) for d in F.other_docs) + ".</p>")
             body.extend(f"<p>{x}</p>" for x in data_notes)
             if data_rows:
                 body.append("<p>If your copy of the data file has the same size and SHA-256 (<code>sha256sum</code> "

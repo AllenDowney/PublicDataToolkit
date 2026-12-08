@@ -141,6 +141,11 @@ def shard_specs(repo, index, per_release=True):
                           "every variable in the release", {"release": r["id"]}))
 
     for g in repo.groups:
+        # a group with no member in the scoped (current) releases would be an empty shard: a superseded
+        # release's sections (pdt-yrbss #6); its members are in that release's table shard
+        if scope and not any(m.get("release") in scope or m.get("release") is None for m in g["members"]) \
+                and not any(r in scope for r in g.get("releases") or []):
+            continue
         origin = g["origin"].get("source") or g["origin"]["origin"]
         title = g.get("label") or g["id"]
         if g["kind"] == "subject":

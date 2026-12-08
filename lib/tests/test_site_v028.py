@@ -57,7 +57,7 @@ def test_a_different_variable_is_named_by_its_counterpart(tmp_path):
     root = three_release_repo(tmp_path, recs, [link("r2", "q25", "r3", "q26", "same_item", "renamed"),
                                                link("r2", "q26", "r3", "q27", "same_item", "renamed")])
     site.build(root)
-    assert "a different variable, q27 in r3" in read(root, "variables/q26.html")
+    assert "a different variable: q26 in r2, q27 in r3" in read(root, "variables/q26.html")
 
 
 def test_same_name_span_counts_only_that_name(tmp_path):

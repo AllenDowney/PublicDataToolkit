@@ -928,7 +928,7 @@ metadata, not by the publisher. Corrections to the publisher's documentation are
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta http-equiv="refresh" content="0; url={url}">
 <title>{esc(name)}</title><link rel="canonical" href="{url}"></head>
-<body><p>{esc(name)} is an earlier name of this variable: <a href="{url}">{esc(unquote(target))}</a>.</p></body></html>
+<body><p>{esc(name)} is {"a later" if path in self.alias_later else "an earlier"} name of this variable: <a href="{url}">{esc(unquote(target))}</a>.</p></body></html>
 """)
 
     def years_caution(self, rel):

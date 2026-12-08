@@ -89,13 +89,20 @@ class SiteModel:
                     self.chain_of[m] = chain
         # Alias pages: a lineage's other names (ADDEPEV2 for ADDEPEV3), where no page has the name.
         self.aliases = {}
+        self.alias_later = set()        # alias paths whose name is later than the page's (orange 10: YRBS 2025's q15)
         for lineage in self.lineages:
             target = self.lineage_page[id(lineage)]
+            page_name = unquote(target.rsplit("/", 1)[-1].removesuffix(".html")).upper()
+            last = {}
+            for rel, _, name in lineage.members:
+                last[name.upper()] = max(last.get(name.upper(), -1), pos.get(rel, -1))
             for _, tab, name in lineage.members:
                 stem = "/".join(["variables"] + ([tab] if tab else []))
                 path = f"{stem}/{file_name(name)}"
                 if path.lower() not in taken and path not in self.aliases:
                     self.aliases[path] = target
+                    if last[name.upper()] > last.get(page_name, -1):
+                        self.alias_later.add(path)
         self.signature = {}
         for d in self.repo.derived:
             for rel, tab, rec in self.index.entries:
@@ -424,7 +431,12 @@ class SiteModel:
         theirs = {m[0]: m for m in other.members}
         for rel in self.order:
             if rel in mine and rel in theirs and theirs[rel][2].upper() != name.upper():
-                return f"a different variable, {theirs[rel][2]} in {rel}", None
+                # name it in each release, so a reader can find it in the publisher's documents (orange 7)
+                from .chains import span
+                by = {}
+                for m in sorted(other.members, key=lambda m: self.order.index(m[0]) if m[0] in self.order else 0):
+                    by.setdefault(m[2], []).append(m[0])
+                return "a different variable: " + ", ".join(f"{n} in {span(rs, self.order)}" for n, rs in by.items()), None
         pos = {r: i for i, r in enumerate(self.order)}
         same = [m for m in other.members if m[2].upper() == name.upper()]
         best = None
@@ -847,6 +859,11 @@ class SiteModel:
         sids = list(t.get("sources") or r.get("sources") or [])
         sids += [s for s in r.get("sources") or [] if s not in sids
                  and srcs.get(s, {}).get("kind") in ("release_notes", "user_guide")]   # the release's, not a table's
+        # the release's other documents (a survey description: green, §2.6), listed apart: a release-level source
+        # may be another table's (NSFG's male recode specifications), so it isn't put in this file's table
+        claimed = {x for tt in tables for x in tt.get("sources") or []}
+        other_docs = [srcs[s] for s in r.get("sources") or [] if s in srcs and s not in sids and s not in claimed
+                      and srcs[s].get("kind") != "data"]
         everywhere = {}
         for rec in recs:
             lin = self.lineage_of((rel, tab, rec["name"]))
@@ -884,7 +901,7 @@ class SiteModel:
             counted_in_data=all(((rec.get("provenance") or {}).get("fields") or {}).get("availability", {}).get("origin")
                                 == "data_file" for rec in recs if rec["name"] in counts),
             in_every_release=everywhere,
-            sources=[srcs[s] for s in sids if s in srcs],
+            sources=[srcs[s] for s in sids if s in srcs], other_docs=other_docs,
             converted=(self.root / "scripts" / "build_data.py").exists() or self.has_script,
             data_path=f"data/processed/{self.ds.get('id')}-{rel}" + (f"-{tab}" if tab else "") + ".parquet",
             coded_example=next((rec["name"] for rec in recs if rec.get("measure") not in ("weight", "identifier")
@@ -1104,6 +1121,7 @@ class ReleaseFacts:
     counted_in_data: bool               # the counts are from the data file, not the documentation
     in_every_release: dict              # {name: in every release}
     sources: list                       # the publisher's files for it, unsorted
+    other_docs: list                    # the release's other documents, not this file's (a survey description)
     converted: bool                     # the repo writes a converted file
     data_path: str
     coded_example: object               # a variable with missing-value codes
