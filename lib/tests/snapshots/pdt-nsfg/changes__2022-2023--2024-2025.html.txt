@@ -14,7 +14,7 @@ How connected: the basis for linking the variables across releases. NCHS says so
 Order: by the kind of change, the kinds most likely to need recoding first: renumbered codes; codes added, dropped or reclassified; who is included; question wording; names; other changes; nothing. It isn’t a measure of how much the meaning changed.
 40 variables in both releases.
 Variable What changed How connected
-PARITY code dropped (9) A rule
+PARITY code dropped (9 9) A rule
 AGER new label for 1 code; label A rule
 AGE_R new label for 1 code; label A rule
 CMINTVW valid range; label A rule
@@ -59,8 +59,8 @@ Only in 2024-2025: WGT2024_2025 (see Weight and design above).
 Male respondents
 30 variables in both releases.
 Variable What changed How connected
-AGER code dropped (50); valid range; label A rule
-AGE_R code dropped (50); valid range; label A rule
+AGER code dropped (50 50); valid range; label A rule
+AGE_R code dropped (50 50); valid range; label A rule
 CMINTVW valid range; label A rule
 FTFMODE label A rule
 MAR1DISS label A rule

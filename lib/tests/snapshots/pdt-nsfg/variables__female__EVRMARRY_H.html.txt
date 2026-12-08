@@ -28,16 +28,16 @@ Codes dropped in 2011-2013.
 Release Name Nonmissing values What changed from the release before How the connection was made
 1982 EVRMARRY_H - (first release)
 1988 – 2002 EVRMARRY_H nothing in its label or codes the same name, defined by pdt-nsfg
-2006-2010 EVRMARRY_H - codes added (8, 9) the same name, defined by pdt-nsfg
-2011-2013 EVRMARRY_H - codes dropped (8, 9) the same name, defined by pdt-nsfg
+2006-2010 EVRMARRY_H - codes added (8 Refused; 9 Don't know) the same name, defined by pdt-nsfg
+2011-2013 EVRMARRY_H - codes dropped (8 Refused; 9 Don't know) the same name, defined by pdt-nsfg
 2013-2015 – 2024-2025 EVRMARRY_H nothing in its label or codes the same name, defined by pdt-nsfg
 “Nothing in its label or codes” means they are the same apart from case and spacing. Its recipe, which can differ between releases because their inputs differ, isn’t compared here. It doesn’t mean the two releases measure the same thing.
 The changes, release by release
-2002 → 2006-2010: codes added (8, 9)
+2002 → 2006-2010: codes added (8 Refused; 9 Don't know)
 Code 2002 2006-2010
 8 — Refused (missing: refused)
 9 — Don't know (missing: don’t know)
-2006-2010 → 2011-2013: codes dropped (8, 9)
+2006-2010 → 2011-2013: codes dropped (8 Refused; 9 Don't know)
 Code 2006-2010 2011-2013
 8 Refused (missing: refused) —
 9 Don't know (missing: don’t know) —

@@ -1060,14 +1060,18 @@ metadata, not by the publisher. Corrections to the publisher's documentation are
         m = re.fullmatch(r"(codes renumbered|codes added|codes dropped|missing-value kinds|code labels) \((.*)\)", text)
         if not m:
             return text
-        what, codes = m.group(1), m.group(2).split(", ")
+        what = m.group(1)
+        codes = m.group(2).split("; " if what in ("codes added", "codes dropped") else ", ")   # labeled: "21 Kentucky"
+        more = re.fullmatch(r"and (\d+) more", codes[-1]) if codes else None
+        n = len(codes) - 1 + int(more.group(1)) if more else len(codes)
         if what == "code labels":
             return f"new label{'s' if len(codes) > 1 else ''} for {len(codes)} code{'s' if len(codes) > 1 else ''}"
         if what == "missing-value kinds":
             what = "kind of missing value changed"
-        if len(codes) == 1 and what in ("codes added", "codes dropped"):
+        if n == 1 and what in ("codes added", "codes dropped"):
             what = what.replace("codes", "code")
-        return f"{what} ({', '.join(codes)})" if len(codes) <= 6 else f"{what} ({len(codes)} codes)"
+        sep = "; " if what in ("codes added", "codes dropped", "code added", "code dropped") else ", "
+        return f"{what} ({sep.join(codes)})" if n <= 6 else f"{what} ({n} codes)"
 
     def changes_legend(self, old, pub_short, repo, revised=False, renamed=True):
         """How to read the tables on a changes page: the columns, the change names, the order."""

@@ -644,6 +644,11 @@ class SiteModel:
         kinds = [e["code"] for e in cc.get("kind_changed", [])]
         def codes_text(cs):
             return ", ".join(str(c) for c in cs)
+
+        def labeled(cs, side, cap=30):
+            """Codes with their labels, "21 Kentucky, 42 Pennsylvania" (yellow, codes_extended), at most cap."""
+            shown = [f"{c} {side[c]['label']}" if (side.get(c) or {}).get("label") else str(c) for c in cs[:cap]]
+            return "; ".join(shown) + (f"; and {len(cs) - cap} more" if len(cs) > cap else "")    # labels have commas
         if renumbered:
             items.append((f"codes renumbered ({codes_text(sorted({c for _, o, n in renumbered for c in (o, n)}, key=lambda c: natural_code(str(c))))})", True))
         # A code listed with no cases (the codebook's n is 0 where it appears) changes no data: it's marked,
@@ -653,9 +658,9 @@ class SiteModel:
         added = [c for c in added if c not in empty_added]
         dropped = [c for c in dropped if c not in empty_dropped]
         if added:
-            items.append((f"codes added ({codes_text(added)})", True))
+            items.append((f"codes added ({labeled(added, vb)})", True))
         if dropped:
-            items.append((f"codes dropped ({codes_text(dropped)})", True))
+            items.append((f"codes dropped ({labeled(dropped, va)})", True))
         if empty_added:
             items.append((f"added with no cases ({codes_text(empty_added)})", False))
         if empty_dropped:

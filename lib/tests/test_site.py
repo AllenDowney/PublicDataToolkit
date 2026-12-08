@@ -235,7 +235,7 @@ def test_change_of_meaning_is_one_page_with_runs(tmp_path):
     assert pages == ["variables/q1.html", "variables/q1new.html"]       # one page, and an alias for q1
     page = read(root, "variables/q1new.html")
     assert "under the names q1 (r1–r2), q1new (r3)" in page
-    assert "codes dropped (9)" in page and "Codes dropped</b> in r2" in page
+    assert "codes dropped (9 DK)" in page and "Codes dropped</b> in r2" in page
     assert "name (q1 → q1new)" in page
     assert "Code 9 was dropped." in page and "Release notes, p. 2" in page and "NCHS" not in page
     alias = read(root, "variables/q1.html")

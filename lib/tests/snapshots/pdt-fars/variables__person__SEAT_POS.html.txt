@@ -116,9 +116,9 @@ Codes added in 2024.
 Code labels changed in 2024.
 Release Name Nonmissing values What changed from the release before How the connection was made
 2017 SEAT_POS 77,241 (first release)
-2024 SEAT_POS 78,340 codes added (56); code labels (99) a rule (fars_links_from_history)
+2024 SEAT_POS 78,340 codes added (56 Appended to a Motor Vehicle for Motion); code labels (99) a rule (fars_links_from_history)
 The changes, release by release
-2017 → 2024: codes added (56); code labels (99)
+2017 → 2024: codes added (56 Appended to a Motor Vehicle for Motion); code labels (99)
 Code 2017 2024
 56 — Appended to a Motor Vehicle for Motion
 99 Unknown (missing: unknown) Reported as Unknown (missing: unknown)
