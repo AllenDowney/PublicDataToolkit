@@ -179,21 +179,21 @@ def add_empty_code_columns(table_df, records):
     return table_df
 
 
-SPLIT_FIELDS = ("name", "storage_type", "implied_decimals", "derived", "codes")
+SPLIT_FIELDS = ("name", "storage_type", "derived", "codes")
 
 
 def split_sha256(record):
-    """A hash of what in a corrected record (code lists expanded, corrections applied) decides a
-    variable's values (STANDARD.md §8): its name, storage type, implied decimals, a derived
-    variable's recipe, and each code that isn't valid, with its kind and missing types. A file
-    records it per variable, so `load` refuses a file only when a variable it reads would come out
-    differently; a label or note edit doesn't make the file stale."""
+    """A hash of what in a corrected record (code lists expanded, corrections applied) is baked into
+    a variable's columns in the file (STANDARD.md §8): its name, storage type, a derived variable's
+    recipe, and which codes aren't valid (their text, and whether each is a number or a string).
+    Those decide the value and code columns. What `load` applies from the live record as it reads
+    (missing types, whether a code is missing or unresolved, implied decimals, labels) isn't in it,
+    so changing those doesn't make the file stale. A file records it per variable, so `load`
+    refuses a file only when a variable it reads would come out differently."""
     import hashlib
-    codes = sorted((data.code_text(v["code"]), type(v["code"]).__name__ == "str", v.get("kind"),
-                    sorted(v.get("missing_types") or []))
+    codes = sorted((data.code_text(v["code"]), isinstance(v["code"], str))
                    for v in record.get("values") or [] if v.get("kind") != "valid")
     spec = {"name": record.get("name"), "storage_type": record.get("storage_type"),
-            "implied_decimals": record.get("implied_decimals"),
             "derived": (record.get("derived") or {}).get("recipe"), "codes": codes}
     return hashlib.sha256(json.dumps(spec, sort_keys=True, default=str).encode()).hexdigest()[:16]
 

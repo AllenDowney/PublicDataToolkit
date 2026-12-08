@@ -422,8 +422,8 @@ def test_design_in_another_table(tmp_path):
 def test_a_stale_file_refuses(nsfg_like):
     """Alpha round 2, §2.1: a file in which a variable being read would split differently from its
     record now refuses, naming the release and `make data`; allow_stale=True reads it with a printed
-    warning. A label or note edit passes silently; a code's kind, implied decimals or a correction
-    refuses, for the variables they touch only."""
+    warning. A label, note, implied-decimals or missing-type edit passes silently (applied as it reads);
+    a storage type, a code becoming valid, or a correction that does, refuses, for that variable only."""
     path = nsfg_like / "metadata" / "releases" / "r2" / "f" / "variables.jsonl"
     original = path.read_text()
 
@@ -435,7 +435,12 @@ def test_a_stale_file_refuses(nsfg_like):
     res = load(nsfg_like, ["AGE", "MARITAL"], table="f")
     assert not res.report.warnings[1:] and res.data["AGE"].notna().all()
 
-    edit('"implied_decimals": 1', '"implied_decimals": 2')
+    edit('"implied_decimals": 1', '"implied_decimals": 2')                       # applied as it reads
+    assert load(nsfg_like, ["AGE"], table="f").data["AGE"].tolist()[2:5] == [2.15, 3.05, 4.0]
+    edit('"kind": "missing", "missing_types": ["dk"]', '"kind": "unresolved", "missing_types": []')
+    assert load(nsfg_like, ["MARITAL"], table="f").data.shape[0] == 7           # still a code: not baked in
+
+    edit('"name": "AGE", "storage_type": "integer"', '"name": "AGE", "storage_type": "float"')
     with pytest.raises(LoadError, match=r"release r2's data file toy-r2-f.parquet was built from other records "
                                         r"for AGE .*; run `make data`"):
         load(nsfg_like, ["AGE"], table="f")
@@ -445,7 +450,7 @@ def test_a_stale_file_refuses(nsfg_like):
     assert "warning: allow_stale: release r2's data file toy-r2-f.parquet was built from other records for AGE" \
         in str(res.report)
 
-    edit('"kind": "missing"', '"kind": "unresolved"')                             # MARITAL's 9
+    edit('"kind": "missing", "missing_types": ["dk"]', '"kind": "valid"')        # MARITAL's 9 becomes a value
     with pytest.raises(LoadError, match="for MARITAL"):
         load(nsfg_like, ["MARITAL"], table="f")
     path.write_text(original)
