@@ -288,6 +288,35 @@ Views and check with v0.5.0 (0 failures, C13 0 inferred); pins unchanged. GitHub
 - **NHIS 2025:** how often adults get together with close people (SCONNECT1_A) and rate their social connections (WPHSOCFC_A). A cross-section only.
 - **ATUS:** time alone by household size (TRNUMHOU = 1), the plan's A5 item that was waiting. It would sharpen "about half is composition".
 
+## Site fixes, yellow: pdt-brfss e7e466e, d73cdce (triage §1, 2026-12-08)
+
+Views with the v0.5.0 tag, which is still the pin. `pdt check`: 0 failures, C13 0 inferred. `make data`: 15 tables, every round trip exact. The 2011-2025 records changed only in _BMI5, _BMI5CAT and each record's rule version. Issues #1, #2, #3 and #6 have comments; none is closed.
+
+| Issue | What was done |
+|---|---|
+| #1 _BMI5CAT divided by 100 | The build read "(_BMI5 has 2 implied decimal places)" in _BMI5CAT's rows. It now takes a note only when it names no other variable. _BMI5CAT has no `implied_decimals`; _BMI5 keeps 2. |
+| #2 _RACEGR2 → _RACEGR3 | A link by judgment (`renamed`) in the new hand input, build/links_hand.yaml. The note quotes both years' calculated-variables documents: the same categories, but derived from RACE2 and then from _RACE. CDC lists _RACEGR3 as new in 2013 and states no rename. |
+| Yellow's finding 2 | Link rule 0.3 doesn't compare quote marks, apostrophes, accents or U+FFFD, and collapses spaces. INCOME2 2015 → 2016, INCOME3 2023 → 2024 → 2025 and SMOKE100 2014 → 2015 → 2016 now link by rule. Judgment links: SEXVAR 2021 → … → 2025 (the labels name renamed source items), LSATISFY 2024 → 2025 ("Are you.."), and INCOME3 2022 → 2023 (stray "?" in 2022's labels). Each quotes both texts. |
+| #3 sex | No CDC document names SEX, SEX1 and SEXVAR as one variable, and they aren't one item: recorded by the interviewer, asked, then computed. So a concept, `respondent_sex` (2011-2025, codes 1 and 2), with the differences in its note. `sex` failed C2 because it matches SEX ignoring case. |
+| #6 BMI self-reported; new variables | _BMI5's and _BMI5CAT's descriptions are hand facts quoting CDC's derivation, the WEIGHT2 and HEIGHT3 questions and the edit rules. Added WTKG3, HTM4, DIABETE3/DIABETE4 (judgment link `renamed, wording_changed` at 2019, plus three punctuation-only `same_item` links) and _INCOMG/_INCOMG1 (CDC's stated rename). |
+
+Lineages, for red:
+- **Joined:** `INCOME3` (2011-2025, with INCOME2), `SEXVAR` (2019-2025), `SMOKE100` (2011-2025), `_RACEGR3` (2011-2025, with _RACEGR2), `LSATISFY` (2013-2025).
+- **New:** `DIABETE4`, `HTM4` and `_INCOMG1` (2011-2025); `WTKG3` (2016-2025), `WTKG3@2015` (2012-2015) and `WTKG3@2011`.
+- **Gone, now aliases:** INCOME2, INCOME3@2022, @2024, @2025; SEXVAR@2021, @2022, @2024, @2025; SMOKE100@2014, @2015; _RACEGR2; LSATISFY@2025.
+- **Renamed by hand:** the merges kept `INCOME3@2022` and `SEXVAR@2021`. I renamed them to `INCOME3` and `SEXVAR`, the files' own column names, and kept the old names as aliases. The lineage origin is hand, with the reason (Allen's principle: the cleaner name).
+- **Still split:** _STATE, IYEAR and ALCDAY4, held for `codes_extended`.
+
+Findings:
+1. **The build applied a note to the wrong variable.** The codebook prints one variable's facts in another's notes ("_BMI5 has 2 implied decimal places" under _BMI5CAT). No check caught `implied_decimals` on a variable whose valid values are all labeled codes; issue #1's suggested check would.
+2. **A merged lineage keeps the larger lineage's name, even when that name has an @.** Joining INCOME3's four lineages kept `INCOME3@2022`, and SEXVAR's kept `SEXVAR@2021`; the plain names became aliases. The rule should prefer a plain name (the latest record's) when the merge frees one. Renaming by hand works, but every repo would have to notice it.
+3. **A concept id is checked against variable names ignoring case** (C2). `sex` clashes with SEX. Fine as a rule, but the message ("a variable in table None has that name") names neither the variable nor the case rule.
+4. **No way to state that the codebook leaves out a fact.** 2011's HTM4 table is one unlabeled row, "91", with no decimals note. The fix is a hand fact on `valid_range` and `implied_decimals`. A correction needs `original` to still be in the record, which doesn't fit a field the publisher left out.
+5. **A hand description has no home.** `description` and `notes` are for the publisher's verbatim text, and summary annotations don't appear on pages. So _BMI5's "self-reported" note replaces the codebook's description, with the replaced text kept in provenance. A field for the repository's own note on a variable, shown on its page, would keep both (compare §2.5's `repo_note` for releases).
+6. **The variable-type rule missed CDC's intermediate variables.** WTKG3 and HTM4 have no underscore, so the page called them direct answers and showed "Reported height in meters" as a question. The repo's rule now also uses the codebook's "Calculated Variables" section. And "Don't know/Refused/Not asked or Missing" came out as a valid code because "Not asked" wasn't a known part. Both were caught only by reading the page; C6 doesn't flag a "." code whose label says missing but whose kind is valid.
+7. **Publisher ranges that exclude real values.** WTKG3's documented range starts at 2300, but CDC's SAS code makes 2268 (50 lb) in every year, so 5-29 values a year are unresolved codes. A check could compare a range with the data's values and suggest the bound.
+8. **Bumping a build rule's version rewrites every record's provenance.** A one-word rule change touched 401 records. That's correct, but it makes a review diff hard to read. A record could carry the rule versions once, at the release level.
+
 ## Held site fixes, green: pdt-nhis v060 1f6a3cd, pdt-atus v060 2b9dc79 (2026-12-08)
 
 Local branches named `v060` in both repos. Checked with an archive of v060 at 1194ed7: 0 failures, C13 0 inferred. Each branch's last commit holds views from the untagged v060, to regenerate with the tag at the sweep.
