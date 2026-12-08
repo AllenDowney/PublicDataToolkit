@@ -329,8 +329,9 @@ Groups the publisher defines have `origin: publisher` or `upstream_package`. Gro
 | `renamed` | The name changed |
 | `wording_changed` | The question text changed |
 | `codes_changed` | The value set changed |
+| `codes_extended` | Codes were added or removed, and every code in both releases kept its meaning: a state absent from BRFSS `_STATE` one year, a new year in `IYEAR`. The item is the same and its set of values follows the data, so the link joins the variable's history (§5.5), and `load` cautions with the codes added and removed. Never with `codes_changed` or `same_item` |
 | `range_changed` | The valid range or a top code moved while every code kept its meaning (Pulse TBIRTH_YEAR's yearly top code; THHLD_NUMPER 1–10 → 1–40) |
-| `labels_changed` | The variable label or value labels changed (e.g. a corrected label). When the codes changed too, the link also lists `codes_changed` |
+| `labels_changed` | The variable label or value labels changed (e.g. a corrected label). When the codes changed too, the link also lists `codes_changed`, or `codes_extended` if every code kept its meaning |
 | `universe_changed` | Who was asked changed |
 | `data_revised` | The same item, but its values in the data were revised between releases: recoded missing codes, restored or corrected data, reassigned cases. Release notes are the usual source |
 | `derived_from` | `from` is built from `to`, as a cumulative-file variable is built from single-year items |
@@ -378,7 +379,7 @@ The file is optional. A dataset whose documentation covers one release at a time
 
 ### 5.5 Lineage names
 
-A variable's records across releases, joined by links (§5.2), form its lineage: the runs of releases with the same meaning, and the links where the meaning changed. Each lineage has one name, its public name across releases. The site names the variable's page after it, and the library takes it to load a variable from every release (Task 85). Client code depends on these names, so they are kept in `metadata/lineages.jsonl` rather than worked out again at every build. Each line holds a lineage's name, its table, and its members (release, table, name).
+A variable's records across releases, joined by links (§5.2), form its lineage: the runs of releases with the same meaning, and the links where the meaning changed. Links that are `same_item`, `renamed`, `labels_changed`, `data_revised` or `codes_extended` keep a run going; `codes_changed`, `wording_changed`, `universe_changed` and `range_changed` start a new run in the same lineage. Each lineage has one name, its public name across releases. The site names the variable's page after it, and the library takes it to load a variable from every release (Task 85). Client code depends on these names, so they are kept in `metadata/lineages.jsonl` rather than worked out again at every build. Each line holds a lineage's name, its table, and its members (release, table, name).
 
 `pdt views` creates the file and keeps it up to date:
 

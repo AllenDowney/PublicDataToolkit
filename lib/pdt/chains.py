@@ -2,7 +2,8 @@
 
 A chain is the records of one variable in several releases, joined by links whose
 relations say it continued with the same meaning: `same_item`, `renamed`,
-`labels_changed`, `data_revised`. BRFSS ADDEPEV2 (2011-2018) and ADDEPEV3 (2019-2023)
+`labels_changed`, `data_revised`, `codes_extended` (codes added or removed, every code
+keeping its meaning: a state absent from BRFSS _STATE one year). BRFSS ADDEPEV2 (2011-2018) and ADDEPEV3 (2019-2023)
 are one chain, shown as "ADDEPEV2 2011-2018 -> ADDEPEV3 2019-2023".
 
 A link that says the meaning changed (`codes_changed`, `wording_changed`,
@@ -20,7 +21,7 @@ from dataclasses import dataclass, field
 
 from .views import release_order
 
-SAME_MEANING = {"same_item", "renamed", "labels_changed", "data_revised"}
+SAME_MEANING = {"same_item", "renamed", "labels_changed", "data_revised", "codes_extended"}
 CHANGED_MEANING = {"codes_changed", "wording_changed", "universe_changed", "range_changed"}
 NOT_ONE_TO_ONE = {"derived_from", "split_from", "merged_into"}
 

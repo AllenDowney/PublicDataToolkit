@@ -654,6 +654,7 @@ class SiteModel:
         shown = {"universe_changed": bool({"who is included", "universe wording"} & {w for w, _, _ in texts}),
                  "wording_changed": "question wording" in {w for w, _, _ in texts},
                  "codes_changed": bool(renumbered or added or dropped or kinds),
+                 "codes_extended": bool(added or dropped),
                  "labels_changed": bool(relabeled or renumbered) or any(w == "label" for w, _, _ in texts)
                  or bool(cc.get("relabeled_text_only")),
                  "range_changed": "valid range" in {w for w, _ in items},
@@ -679,6 +680,7 @@ class SiteModel:
         "same_item": ("Same", "no differences found in the documented attributes compared"),
         "renamed": ("Renamed", "the name changed"),
         "codes_changed": ("Codes changed", "the documented codes changed"),
+        "codes_extended": ("Codes added or removed", "codes were added or removed, and every code kept its meaning"),
         "labels_changed": ("Labels changed", "the variable or value labels changed"),
         "wording_changed": ("Wording changed", "the question text changed"),
         "universe_changed": ("Who is included changed", "the documented universe (who is included) changed"),

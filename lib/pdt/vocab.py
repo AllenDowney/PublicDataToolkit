@@ -62,10 +62,14 @@ RELATIONS = [
     ("renamed", "The name changed"),
     ("wording_changed", "The question text changed"),
     ("codes_changed", "The value set changed"),
+    ("codes_extended", "Codes were added or removed, and every code in both releases kept its meaning: a state absent "
+                       "from BRFSS `_STATE` one year, a new year in `IYEAR`. The item is the same and its set of values "
+                       "follows the data, so the link joins the variable's history (§5.5), and `load` cautions with "
+                       "the codes added and removed. Never with `codes_changed` or `same_item`"),
     ("range_changed", "The valid range or a top code moved while every code kept its meaning (Pulse TBIRTH_YEAR's "
                       "yearly top code; THHLD_NUMPER 1–10 → 1–40)"),
     ("labels_changed", "The variable label or value labels changed (e.g. a corrected label). When the codes changed "
-                       "too, the link also lists `codes_changed`"),
+                       "too, the link also lists `codes_changed`, or `codes_extended` if every code kept its meaning"),
     ("universe_changed", "Who was asked changed"),
     ("data_revised", "The same item, but its values in the data were revised between releases: recoded missing "
                      "codes, restored or corrected data, reassigned cases. Release notes are the usual source"),

@@ -8,16 +8,23 @@
     "from": { "$ref": "#/$defs/ref" },
     "to": { "$ref": "#/$defs/ref" },
     "relations": {
-      "description": "Every relation that holds between from and to. A pair can be both renamed and reworded.",
+      "description": "Every relation that holds between from and to. A pair can be both renamed and reworded. codes_extended (codes added or removed, every code keeping its meaning) excludes codes_changed and same_item.",
       "type": "array",
       "minItems": 1,
       "uniqueItems": true,
+      "not": {
+        "allOf": [
+          { "contains": { "const": "codes_extended" } },
+          { "anyOf": [ { "contains": { "const": "codes_changed" } }, { "contains": { "const": "same_item" } } ] }
+        ]
+      },
       "items": {
         "enum": [
           "same_item",
           "renamed",
           "wording_changed",
           "codes_changed",
+          "codes_extended",
           "labels_changed",
           "range_changed",
           "universe_changed",

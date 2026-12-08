@@ -281,6 +281,21 @@ def _availability(entry, repo, ds, rel, tab):
     return "absent_from_release" if ds.get("scope_unit") == "files" else "not_in_repo"
 
 
+MAX_CODES_NAMED = 20
+
+
+def _code_key(code):
+    """A code as text, so 11 and 11.0 match ("11" stays "11", a different code from 11)."""
+    from .data import code_text
+    return (isinstance(code, str), code if isinstance(code, str) else code_text(code))
+
+
+def _codes_text(values):
+    shown = [f"{v['code']}" + (f" ({v['label']})" if v.get("label") else "") for v in values[:MAX_CODES_NAMED]]
+    more = len(values) - MAX_CODES_NAMED
+    return ", ".join(shown) + (f" and {more} more" if more > 0 else "")
+
+
 def _cautions(repo, entry, column):
     members = {(m["release"], m.get("table"), m["name"]) for m in entry["members"]}
     out = []
@@ -290,13 +305,25 @@ def _cautions(repo, entry, column):
         rels = set(link.get("relations", []))
         if a in members and b in members and a[0] != b[0] and not rels <= SAME_MEANING:
             note = " ".join((link.get("note") or (link.get("origin") or {}).get("note") or "").split())
-            la, lb = (next((x.get("label") for x in repo.tables.get(end[0], {}).get(end[1], [])
-                            if x["name"] == end[2]), None) for end in (a, b))
+            ra, rb = (next((x for x in repo.tables.get(end[0], {}).get(end[1], []) if x["name"] == end[2]), {})
+                      for end in (a, b))
+            la, lb = ra.get("label"), rb.get("label")
             labels = (f"label {la!r} -> {lb!r}" if la != lb else f"label unchanged, {la!r}") if (la or lb) else ""
-            out.append({"column": column, "kind": "link", "from": list(a), "to": list(b),
-                        "relations": sorted(rels), "labels": [la, lb], "note": note or None,
-                        "text": f"{a[0]} {a[2]} -> {b[0]} {b[2]}: {', '.join(sorted(rels))}"
-                                + (f"; {labels}" if labels else "") + (f". {note}" if note else "")})
+            item = {"column": column, "kind": "link", "from": list(a), "to": list(b),
+                    "relations": sorted(rels), "labels": [la, lb], "note": note or None}
+            extended = ""
+            if "codes_extended" in rels:
+                # alpha round 2, §3.1: the same item, its values following the data; say which codes came and went
+                ca, cb = ({_code_key(v["code"]): v for v in r.get("values") or []} for r in (ra, rb))
+                added = [cb[k] for k in cb if k not in ca]
+                removed = [ca[k] for k in ca if k not in cb]
+                item["codes_added"] = [v["code"] for v in added]
+                item["codes_removed"] = [v["code"] for v in removed]
+                extended = "".join(f"; {what} {_codes_text(vs)}" for what, vs in
+                                   (("codes added", added), ("codes removed", removed)) if vs)
+            item["text"] = (f"{a[0]} {a[2]} -> {b[0]} {b[2]}: {', '.join(sorted(rels))}" + extended
+                            + (f"; {labels}" if labels else "") + (f". {note}" if note else ""))
+            out.append(item)
     return out
 
 

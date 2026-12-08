@@ -606,3 +606,40 @@ def test_table_shard_gives_codes_for_codes_changed(nsfg_like, tmp_path):
     assert change["codes"] == {"from": ["1=Young", "2=Old"], "to": ["1=Young", "2=Middle", "3=Old"]}
     assert all("codes" not in c for e in lines for c in e["changes"] if "codes_changed" not in c["relations"])
     assert "metadata/releases/<release>/variables.jsonl" in Path(views.__file__).read_text()
+
+
+def test_codes_extended_chains_and_cautions(tmp_path):
+    """Alpha round 2, §3.1: codes added or removed, every code keeping its meaning (a state absent from
+    BRFSS _STATE one year). The link joins the lineage, so the plain name loads every release, and load
+    cautions with the codes added and removed. The schema refuses it beside codes_changed or same_item."""
+    from pdt import chains
+    from pdt.schemas import errors, validators
+
+    def state(rel, codes):
+        return rec(rel, None, "STATE", label="State", values=[{"code": c, "label": l, "kind": "valid", "origin": PUB}
+                                                                for c, l in codes])
+    rels = [(r, "current", None, {}, {}) for r in ("y1", "y2", "y3")]
+    root = make(tmp_path / "b", rels,
+                {("y1", None): [state("y1", [(1, "Alabama"), (2, "Alaska")])],
+                 ("y2", None): [state("y2", [(1, "Alabama")])],
+                 ("y3", None): [state("y3", [(1, "Alabama"), (2, "Alaska"), (66, "Guam")])]},
+                {("y1", None): pd.DataFrame({"STATE": [1, 2]}, dtype=object),
+                 ("y2", None): pd.DataFrame({"STATE": [1]}, dtype=object),
+                 ("y3", None): pd.DataFrame({"STATE": [2, 66]}, dtype=object)},
+                [link(("y1", "STATE"), ("y2", "STATE"), ["codes_extended"], tab=None),
+                 link(("y2", "STATE"), ("y3", "STATE"), ["codes_extended"], tab=None)])
+    assert "codes_extended" in chains.SAME_MEANING
+    res = load(root, ["STATE"])
+    assert res.data["STATE"].tolist() == [1, 2, 1, 2, 66]
+    assert res.report.availability["STATE"] == {"y1": "present", "y2": "present", "y3": "present"}
+    text = str(res.report)
+    assert "caution, STATE: y1 STATE -> y2 STATE: codes_extended; codes removed 2 (Alaska)" in text
+    assert "caution, STATE: y2 STATE -> y3 STATE: codes_extended; codes added 2 (Alaska), 66 (Guam)" in text
+    c = next(c for c in res.report.cautions if c["from"][0] == "y2")
+    assert c["codes_added"] == [2, 66] and c["codes_removed"] == []
+    v = validators()["link.schema.json"]
+    ok = link(("y1", "STATE"), ("y2", "STATE"), ["codes_extended", "renamed"], tab=None)
+    ok = {**ok, "from": {"release": "y1", "name": "STATE"}, "to": {"release": "y2", "name": "STATE"}}
+    assert not errors(v, ok)
+    for bad in (["codes_extended", "codes_changed"], ["codes_extended", "same_item"]):
+        assert errors(v, {**ok, "relations": bad})
