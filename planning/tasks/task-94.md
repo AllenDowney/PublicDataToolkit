@@ -149,6 +149,47 @@ NHIS 2025 is ingested into pdt-nhis and committed locally (a7068d1), with views 
 5. **Comparing a new cumulative release with the one it supersedes is by hand.** Same rows, same weights and same answers for the shared years: I wrote it into the build (`same_answers`), as the GSS and CES cumulative files would also need. A `pdt` command, or a check, comparing two cumulative releases' shared waves per linked variable would make it routine. It's the strongest evidence for a link when the documentation stops (here, after 2023).
 6. **Each build links releases its own way.** pdt-yrbss linked every release to one base release, so a third release needed the link code rewritten to go release to release. A shared helper for "the next release, by year" would save every multi-release build that.
 7. **Pre-existing generator bug:** q43's "The same name in other releases" lists "a different variable, q41 in sadc-2021" (now spanning sadc-2021–sadc-2025). No release in the slice has another q43.
+
+### Issue #2: bullying, sexual and transgender identity (pdt-yrbss 4780552)
+
+Added at main's request (from Allen, pdt-yrbss #2). Each item was checked two ways: the 2025 guide's Appendix A gives the same question and options as 2023, and the two files have the same answers year by year for 1991–2023.
+
+| Item | 2021 | 2023 | 2025 | Years | Result |
+|---|---|---|---|---|---|
+| Bullied at school, with qn | q23 | q24 | q23 | 2009– | linked |
+| Electronic bullying, with qn | q24 | q25 | q24 | 2011– | linked; the 2011–2015 wording is folded in |
+| Sexual identity | q65 | q64 | q62 | 2021– | linked |
+| sexid, sexid2 (CDC's computed versions) | same names | same | same | 2021– | linked |
+| Transgender | – | q65 | q63 | 2023, 2025 | linked as `data_revised` |
+
+Notes on the items:
+- **Sexual identity before 2021:** the combined file has none. CDC's 2023 combined guide (Appendix B) says the same.
+- **Sexual identity in the content document:** the 2021 row leaves out option F ("I do not know what this question is asking"). The build compares 2025's wording with the 2023 combined guide's Appendix C instead.
+- **Transgender:** the 2025 file is blank for every 2023 row, though sadc-2023 has 18,301 answers for 2023. In 2025, 3,370 of 10,710 students answered, and the guide doesn't say why. The link carries a dated note, and `load`'s caution prints it.
+
+Checks:
+- `pdt check` on v0.5.0: 0 failures, C13 0 inferred.
+- All three files convert back exactly.
+- Earlier records changed only in their provenance notes (rule versions).
+- Weighted, via `load`:
+
+| | 2023 | 2025 |
+|---|---|---|
+| Bullied at school | 19.2% | 19.7% |
+| Electronic bullying | 16.3% | 14.6% |
+| sexid2 "Sexual Minority" | 15.8% | 13.1% |
+
+New toolkit findings:
+
+8. **A publisher can blank labels in a new release.** CDC's 2025 SAS programs leave blank the variable and value labels of q61–q63, and the variable labels of sexid and sexid2. sexid's and sexid2's value labels remain.
+   - Labels from the 2025 guide got a publisher origin.
+   - The rest were carried from sadc-2023's programs as hand facts, like finding 4. No origin says "the publisher's, from another release's file".
+   - Nothing in the toolkit flags a release whose labels are blank where the previous release had them. A check could: the same name and codes, but blank labels.
+9. **`data_revised` fit well.** Its STANDARD definition ("values in the data were revised between releases: recoded missing codes, restored or corrected data") covers a cumulative file that blanks an earlier year. `load` then cautions with the link's note. What found it was the build's own year-by-year comparison (finding 5). No toolkit check compares the shared waves, so a build without one would have linked transgender as an ordinary rename.
+10. **Lineage ids clash with other releases' names.**
+    - Lineage `q65` is transgender (2023 q65 → 2025 q63). But sadc-2021's q65 is sexual identity (lineage `q62`).
+    - So `q65.html` and `load(["q65"])` mean transgender, though sadc-2021's `q65` means sexual identity. Someone holding the 2021 file who looks up q65 lands on the wrong item.
+    - The transgender page's "The same name in other releases" says "sadc-2021–sadc-2025: a different variable, q64 in sadc-2023". The range and the name are hard to follow; this is finding 7's generator text again.
 - 2026-12-08: step 1 done for NHIS (green, pdt-nhis a7068d1) and YRBSS (orange, pdt-yrbss a34fe68, feb8b7f), committed locally; BRFSS (yellow) waits on Allen's permission for `make build` in yellow's session. Analyses: blue's YRBS reproduces CDC's 2015–2025 tables exactly (prevalence, CI, N); green's Loneliness done (ATUS time alone 287 -> 336 min/day, 2003-2025; NHIS loneliness levels only); red's BRFSS 2011-2023 done (no GLP-1 signature through 2023; 2024-2025 decide it). Issues filed: pdt-brfss #1-#6, pdt-yrbss #1-#8, pdt-nhis #1-#4, pdt-atus #1-#4.
 - 2026-12-08 (Allen): YRBS adds sexual identity (and bullying) only if 2025 asks it comparably (orange checks); ObesityBRFSS adds NHIS as one figure; Loneliness is "alone vs. lonely", no GSS. Main checked the 2024 and 2025 BRFSS codebooks: no weight-loss or GLP-1 medication item.
 - Toolkit issue seen by two clients: `load` reading a release during a rebuild gives all-null outcomes (blue) or an unclear error (red), with no message that the release is incomplete.
