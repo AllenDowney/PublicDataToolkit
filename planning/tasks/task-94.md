@@ -64,3 +64,88 @@ NHIS 2025 is ingested into pdt-nhis and committed locally (a7068d1), with views 
 6. **The release page's "NCHS's files" table** shows the data file and codebook but not the survey description, though the release lists it as a source and the design note quotes it. It's the document a user needs for weights and design.
 7. **Terms per release.** cdc.gov's terms pages returned 403 to curl, and the permission check refused both a second headless-browser attempt and the web-fetch tool. The terms in force were read from the Data User Agreement printed in the 2025 Survey Description, recorded in that source's note. dataset.yaml has one `reviewed_on` for the dataset and no way to say the terms were rechecked for a new release.
 8. **The README's status line is hand-written** (years and record count) and goes stale with each release; `pdt check` doesn't notice. It could be generated, or checked against the records.
+
+## Step 1, orange: YRBS 2025 (pdt-yrbss, 2026-12-08)
+
+- **Commits** (pdt-yrbss, local, not pushed): a34fe68 (sources, release, build, records), feb8b7f (views, v0.5.0; the pin stays v0.5.0).
+- **Files added** to `sources.yaml`: `sadc-2025-national` (209,919,535 bytes), `sadc-2025-sas-input`, `sadc-2025-sas-formats`, `yrbs-2025-users-guide` (the 2025 Data User's Guide, September 2026), and `cdc-agency-materials` (the terms page, now saved). All were fetched with `make download`.
+  - CDC hasn't published the two documents the build was made around. The data page lists a 2025 "Combined Datasets User's Guide" with no link, and the questionnaire page still links the 1991-2023 Questionnaire Content document (both checked 2026-12-08).
+  - Nothing CDC published summarizes the changes from 2023. The item rationale gives the reasons for each item, not changes, so I didn't add it.
+- **Terms:** unchanged. The FAQ is byte-identical to the copy of 2026-11-29, and the agency-materials page (last reviewed 2026-10-28) has the four conditions `terms.summary` quotes. A dated sentence is in `terms.basis`.
+- **The release:** `sadc-2025`, `kind: cumulative`, `supersedes: sadc-2023`; sadc-2023 is now superseded.
+  - The design (weight, stratum, PSU) is unchanged; the weights for 2025 sum to its 10,710 records.
+  - No pooling rule: CDC's guidance is about combining years within one file.
+- **Data** (`make data`, v0.5.0): 265,385 rows, and every table round-trips exactly.
+  - The 1991-2023 rows match sadc-2023's year by year, in count and in weight sums.
+  - 2025 adds 10,710 rows, as the guide says.
+  - The records are renumbered: 30,608 record values recur, none on the same row.
+- **Variables:** the slice is the same, under 2025 names, except binge drinking.
+  - Renamed:
+    - q16 → q15 (physical fighting)
+    - q41 → q40 (age at first drink)
+    - q42 → q41 (current alcohol use)
+    - q46 → q44 (ever used marijuana)
+    - q48 → q46 (current marijuana use)
+    - q56 → q54 (ever had sex)
+    - q59 → q57 (currently sexually active)
+    - q80 → q77 (social media)
+    - q84 → q81 (current mental health)
+    - q85 → q83 (sleep)
+    - qn42 → qn41
+    - qn85 → qn83
+  - Same names: q26–q29, qn26, qn27, and the sample and demographic variables.
+  - Dropped by CDC: q43 (current binge drinking) and qn43. They aren't in the 2025 questionnaire, and CDC removed them from the 2025 file for every year.
+  - The mapping is by hand in `slice.yaml` (`also`, `mapped_2025`). The build checks each pair: Appendix A gives the same question and options as the 2023 content-document row, and both files give the same codes with the same counts, year by year, for 1991-2023. All 27 pass.
+- **Build** (pdt-yrbss only):
+  - The formats parser now reads single quotes, because 2025 writes `' '='Missing'`; without the fix, the blank code was lost.
+  - Links now go from each release to the next, instead of from every release to sadc-2023.
+  - Three rules are new:
+    - `yrbs_content_extended`: the 2023 row continues into 2025 when the wording is the same.
+    - `yrbs_links_same_wording`: question links across the new boundary.
+    - `sadc_same_name_label`: sample and demographic links across it.
+  - The weight, stratum and PSU descriptions and the race4/race7 note come from the 2023 combined guide, as hand facts that say so.
+  - Every 2021 and 2023 record, link, group and history is unchanged; the files compare as byte-identical or set-identical.
+- **Check** (v0.5.0): 0 failures and C13 0 inferred.
+  - C2 warns of two new same-name, different-item pairs at the new boundary (q41 and q46), as expected.
+  - `load` of qn26 gives 42.3% (2021), 39.7% (2023) and 33.3% (2025), matching CDC's figures for 2023 and 2025.
+
+### Links judged by hand (2023 → 2025: 27 by rule, checked against the documents and the data)
+
+- q16→q15, q41→q40, q42→q41, q46→q44, q48→q46, q56→q54, q59→q57, q80→q77, q84→q81, q85→q83: same_item, renamed. Right.
+  - The question and options are word for word the 2023 row's, and the SAS labels and value formats are identical.
+  - Each answers check passes. q15 has fewer answers in 2025 (7,695 of 10,710), which is a 2025 matter, not a change.
+- q26, q27, q28, q29, age, sex, grade: same_item. Right, by the same evidence.
+- qn26, qn27, and qn42→qn41, qn85→qn83: same_item. Right.
+  - The numerator and denominator are the same but for the question number (2023 guide Appendix C against 2025 Appendix A).
+  - The values are the same year by year.
+- year, weight, stratum, PSU, race4, race7: same_item. Right: the same name and label, and the same values year by year.
+- record: same_item with a dated note, as for 2021 → 2023. The IDs are renumbered and don't identify a student across releases.
+- Not linked:
+  - q43, qn43: no successor; CDC dropped them.
+  - q41 and q46 share a name across 2023 and 2025 but are different items. C2 warns; that's right.
+
+### Where the toolkit made this harder
+
+1. **No field for the repository's own note on a release.**
+   - STANDARD §2.1: a release's `note` "quotes the publisher's notes", and the page heads it "CDC's notes on this release". My notes (the missing guide, the data checks, the dropped item) aren't CDC's words.
+   - The only other place the page shows was the table's `description`. `load`'s report then prints that text as "caution, rows".
+   - A repository note on a release, shown as the repository's, would fit.
+2. **No way to say the publisher dropped a variable.** q43 is gone from CDC's 2025 file, and three places say otherwise or nothing:
+   - The changes page says "Only in sadc-2023: q43", under the generic sentence that "only in one release" means "only in pdt-yrbss's selection, not that the variable is missing from CDC's files". Here that's false.
+   - `load` reports q43 in sadc-2025 as `not_in_repo`.
+   - q43's page says "In 2 releases" and nothing more.
+
+   A field for a variable the publisher dropped, with its source, could fix all three: an availability `not_in_release`, and a sentence on the page and the changes page.
+3. **Page paths are lineage ids; titles are the newest name.** YRBSS renumbers every release, so in 2025 the paths and titles cross over:
+   - `q41.html` is titled q40 (age at first drink), while 2025's q41 (current alcohol use) is at `q42.html`.
+   - The new `q15.html` is a stub saying "q15 is an earlier name of this variable", but q15 is the newest name.
+   - USING.md's example asks for `q16` in 2025 and gets CDC's q15. CDC's own 2025 q16 is a different question (fighting at school), outside the slice. The report discloses it ("q16: sadc-2025 q15"), but a reader of CDC's documents would be misled.
+
+   Possible fixes: stubs that say "later name" when it is, and a per-release name index.
+4. **Pages show only the newest record, so facts the newest documentation lacks disappear.** With 2025 current, the weight, stratum and PSU pages lost their descriptions, and race4/race7 lost CDC's note on bridging race codes.
+   - I carried them forward in the build as hand facts naming the 2023 guide.
+   - A page could instead fall back to the latest release that has the field, labeled with that release.
+   - A related gap: a hand origin can't carry a `source`, so the page shows "A judgment" with the guide's id only inside the note. These are publisher facts from another release's document; no origin says that.
+5. **Comparing a new cumulative release with the one it supersedes is by hand.** Same rows, same weights and same answers for the shared years: I wrote it into the build (`same_answers`), as the GSS and CES cumulative files would also need. A `pdt` command, or a check, comparing two cumulative releases' shared waves per linked variable would make it routine. It's the strongest evidence for a link when the documentation stops (here, after 2023).
+6. **Each build links releases its own way.** pdt-yrbss linked every release to one base release, so a third release needed the link code rewritten to go release to release. A shared helper for "the next release, by year" would save every multi-release build that.
+7. **Pre-existing generator bug:** q43's "The same name in other releases" lists "a different variable, q41 in sadc-2021" (now spanning sadc-2021–sadc-2025). No release in the slice has another q43.
