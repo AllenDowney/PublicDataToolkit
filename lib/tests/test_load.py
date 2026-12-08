@@ -720,10 +720,13 @@ def test_repo_note_in_the_report(nsfg_like):
     release in load's report, labeled as the repository's."""
     path = nsfg_like / "dataset.yaml"
     ds = yaml.safe_load(path.read_text())
-    ds["releases"][1]["repo_note"] = "No October\n  diaries."
+    ds["releases"][1]["repo_note"] = "No October\n  diaries. The shutdown, e.g. in 2025, stopped collection."
     path.write_text(yaml.safe_dump(ds))
     rep = load(nsfg_like, ["AGE", "MARITAL"], table="f").report
     notes = [c for c in rep.cautions if c["kind"] == "repo_note"]
-    assert notes == [{"column": "release", "kind": "repo_note", "releases": ["r2"],
-                      "text": "r2, this repository's note: No October diaries."}]
-    assert str(rep).count("No October diaries.") == 1
+    full = "No October diaries. The shutdown, e.g. in 2025, stopped collection."
+    assert notes == [{"column": "release", "kind": "repo_note", "releases": ["r2"], "note": full,
+                      "text": f"r2, this repository's note: {full}"}]
+    text = str(rep)
+    assert "note, r2 (this repository's): No October diaries. (the rest: report.cautions, or the release page)" \
+        in text and "shutdown" not in text

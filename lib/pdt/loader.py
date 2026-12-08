@@ -72,6 +72,15 @@ def span(rels, order):
     return ", ".join(parts + [r for r in dict.fromkeys(rels) if r not in pos])
 
 
+def first_sentence(text):
+    """(first sentence, whether there's more). A sentence ends at . ! or ? before a space and a capital or
+    digit, but not after a one- or two-letter abbreviation (e.g., U.S., St.)."""
+    m = re.search(r"(?<!\b[A-Za-z])(?<!\b[A-Za-z]{2})[.!?](?=\s+[A-Z0-9(“\"])", text)
+    if not m:
+        return text, False
+    return text[:m.end()], bool(text[m.end():].strip())
+
+
 def _grouped(items, fields):
     """[(values of fields, [releases])]: items that differ only in their release, once, in first-seen order."""
     out = {}
@@ -129,6 +138,11 @@ class LoadReport:
         for (column, cid, conf, fld), rels in _grouped(self.corrections, ("column", "id", "confidence", "field")):
             lines.append(f"  {column} ({span(rels, order)}): correction {cid} ({conf}) to {fld}")
         for c in self.cautions:
+            if c["kind"] == "repo_note":     # a paragraph on every load is noise: its first sentence, and where the rest is
+                head, rest = first_sentence(c["note"])
+                lines.append(f"note, {c['releases'][0]} (this repository's): {head}"
+                             + (" (the rest: report.cautions, or the release page)" if rest else ""))
+                continue
             lines.append(f"caution, {c['column']}: {c['text']}")
         for ref in self.references:
             target = ", ".join(ref.get("target_columns") or ref["columns"])
@@ -916,7 +930,7 @@ def load(repo, variables, table=None, releases="current", waves=None, version=No
     for rel in used:            # the repository's own note on each release (STANDARD.md §2.1)
         own = " ".join((next((x for x in ds.get("releases", []) if x["id"] == rel), {}).get("repo_note") or "").split())
         if own:
-            report.cautions.append({"column": "release", "kind": "repo_note", "releases": [rel],
+            report.cautions.append({"column": "release", "kind": "repo_note", "releases": [rel], "note": own,
                                     "text": f"{rel}, this repository's note: {own}"})
     wave = (ds.get("dimensions") or {}).get("wave") or {}
     if wave.get("caution") and len(used) > 1:

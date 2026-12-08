@@ -219,6 +219,12 @@ def render_using(repo, header):
                "caution gives both labels and the link's note. A null in the data is a missing answer only "
                "where `availability` says `present`.\n")
 
+    notes = [(r["id"], " ".join(r["repo_note"].split())) for r in ds.get("releases", []) if r.get("repo_note")]
+    if notes:
+        out.append(f"**{name}'s " + ("note on its release" if len(notes) == 1 else "notes on its releases")
+                   + "** (also in the report):\n")
+        out += [f"- {rel}: {text}" for rel, text in notes] + [""]
+
     out.append("**Details** (also in `help(load)`):\n")
     out.append("- The frame's columns: `release`, " + (f"`{ex['wave_col']}`, " if ex["wave_col"] else "")
                + "the table's key, then the variables in the order you asked, under their names across releases, "

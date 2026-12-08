@@ -526,6 +526,16 @@ class SiteModel:
             pairs.append((ka, kb, link, c, self.change_rank(A[ka], B[kb], c)))
         linked_a = {p[0] for p in pairs}
         linked_b = {p[1] for p in pairs}
+        # A derived variable (STANDARD.md §5.7) is one variable across releases by its name in a table, joined
+        # without a link: pair it so, not as "the same name, not connected" (green, pdt-nhis OBESE_H)
+        for ka, ra in A.items():
+            kb = (new, ka[1], ka[2])
+            if ra.get("derived") and kb in B and B[kb].get("derived") and ka not in linked_a and kb not in linked_b:
+                same = {"relations": [], "origin": {"origin": "derived"}}
+                c = self.compare_records(ra, B[kb], same)
+                pairs.append((ka, kb, same, c, self.change_rank(ra, B[kb], c)))
+                linked_a.add(ka)
+                linked_b.add(kb)
         return pairs, [k for k in A if k not in linked_a], [k for k in B if k not in linked_b]
 
     @staticmethod
@@ -723,6 +733,8 @@ class SiteModel:
     def how_linked(self, link, short=True):
         """How a connection was made, in words: the publisher says so, a rule, or a judgment."""
         o = (link or {}).get("origin") or {}
+        if o.get("origin") == "derived":
+            return f"the same derived variable ({self.repo_name()}’s, one name across releases)"
         if o.get("origin") == "hand":
             return "a judgment" + (f", {o['date']}" if o.get("date") else "")
         if o.get("origin") == "model":

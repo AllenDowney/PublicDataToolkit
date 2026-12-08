@@ -24,8 +24,8 @@ class SiteUsingPages:
         notes = [(r["id"], " ".join(r["repo_note"].split())) for r in self.ds.get("releases", []) if r.get("repo_note")]
         if not notes:
             return ""
-        return (f"<p>{esc(self.repo_name())}’s notes on its releases: "
-                + "; ".join(f"<b>{esc(rel)}</b>: {autolink(text)}" for rel, text in notes) + "</p>")
+        return (f"<p>{esc(self.repo_name())}’s " + ("note on its release" if len(notes) == 1 else "notes on its releases")
+                + ": " + "; ".join(f"<b>{esc(rel)}</b>: {autolink(text)}" for rel, text in notes) + "</p>")
 
     def pooling_text(self, pub_short):
         """The combine example's sentence on weights: the publisher's pooling rule when the dataset
@@ -173,6 +173,10 @@ class SiteUsingPages:
         elif reps:
             body.append('<div id="replicates">' + "\n".join(reps) + "</div>")
 
+        # The repository's own notes on its releases, wherever there are any, one release or several (§2.5)
+        if self.repo_notes_text():
+            body.append(self.repo_notes_text())
+
         # Combine releases (one wave per release), or years, ballots and releases (waves in the file)
         if multi and self.waves_in_file and self.revised_releases:
             years, forms = self.plural("wave"), self.plural("form")
@@ -190,7 +194,7 @@ class SiteUsingPages:
                     f"latest, {esc(rel)}. The earlier ones are here so you can see what {esc(pub_short)} changed "
                     f"({self.link(here, 'index.html#changes', 'Changes between releases')}).</p>"
                     f"<p>To keep some {esc(years)}, name them with <code>--waves</code>; the extract includes the "
-                    f"{esc(self.dim_label('wave'))} column:</p><pre>{esc(cmd)}</pre>") + self.repo_notes_text()
+                    f"{esc(self.dim_label('wave'))} column:</p><pre>{esc(cmd)}</pre>")
             if "form" in self.dims:
                 off_form = self.off_form_code()
                 text += (f"<p>Before using a variable, check its “{esc(years.capitalize())} and {esc(forms)}” table. "
@@ -215,8 +219,7 @@ class SiteUsingPages:
                         "doesn’t mean the variables are equivalent: "
                         + ("the question" if self.survey else "the definition") + ", the codes, and who is included "
                         "may have changed.</p>"
-                        + (f'<p class="note">{esc(self.releases_caution)}</p>' if self.releases_caution else "")
-                        + self.repo_notes_text())
+                        + (f'<p class="note">{esc(self.releases_caution)}</p>' if self.releases_caution else ""))
             earlier = ex["earlier"]
             var = F.stack_var
             pooled = False

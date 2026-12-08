@@ -268,6 +268,31 @@ class SiteVariablePages:
             body.append(f"<h2>Notes</h2><p class=\"origin\">From {esc(pub_short)}’s {esc(got[1])} documentation; "
                         f"its {esc(rel)} documentation has none.</p>" + "".join(text_block(n) for n in notes))
 
+        own = {}                        # the repository's notes on the releases this variable is in (§2.5)
+        for r_ in dict.fromkeys(m[0] for m in lineage.members):
+            note_ = " ".join((next((x for x in self.ds.get("releases", []) if x["id"] == r_), {}).get("repo_note")
+                              or "").split())
+            if note_:
+                own.setdefault(note_, []).append(r_)
+        from .chains import span as span_
+        if own:
+            body.append(f"<h2>{esc(repo)}’s notes on its releases</h2>" + "".join(
+                f"<p><b>{esc(span_(rs, self.order))}</b>: {autolink(n)}</p>" for n, rs in own.items()))
+        # Releases whose publisher's file lacks it, as each release declares (§2.4): one line per note and source
+        from .declared import declared_absent
+        held = {m[0] for m in lineage.members}
+        gone_by = {}
+        for r_ in self.order:
+            gone = None if r_ in held else declared_absent(self.ds, r_, lineage.latest.table,
+                                                           [m[2] for m in lineage.members])
+            if gone:
+                gone_by.setdefault((" ".join((gone.get("note") or "").split()).rstrip("."), gone["source"]), []).append(r_)
+        if gone_by:
+            body.append("<h2>Releases without it</h2>" + "".join(
+                f"<p>{esc(pub_short)}’s {esc(span_(rs, self.order))} "
+                + ("files don’t" if len(rs) > 1 else "file doesn’t") + " have it"
+                + (f": {esc(note_)}" if note_ else "") + f" ({self.source_ref(src)}).</p>"
+                for (note_, src), rs in gone_by.items()))
         body.append(self.get_data_section(rec, rel, tab, has_script, repo, here))
 
         others = F.other_corrections
@@ -401,18 +426,6 @@ class SiteVariablePages:
         gaps = [r for r in self.order[pos[rels[0]]:pos[rels[-1]] + 1] if r not in rels]
         if gaps:
             text += f" It isn’t in {esc(', '.join(gaps))}."
-        from .declared import declared_absent
-        for r_ in self.order:
-            gone = None if r_ in rels else declared_absent(self.ds, r_, lineage.latest.table, [m[2] for m in members])
-            if gone:
-                note_ = " ".join((gone.get("note") or "").split())
-                text += (f" {esc(pub_short)}’s {esc(r_)} file doesn’t have it" + (f": {esc(note_)}" if note_ else "")
-                         + f" ({self.source_ref(gone['source'])}).")
-        for r_ in rels:
-            own = " ".join((next((x for x in self.ds.get("releases", []) if x["id"] == r_), {}).get("repo_note")
-                            or "").split())
-            if own:
-                text += f" {esc(repo)}’s note on {esc(r_)}: {autolink(own)}"
         derived = self.is_derived(lineage)
         nothing_text = "nothing in its label or codes" if derived else "nothing in the documentation"
         if derived:

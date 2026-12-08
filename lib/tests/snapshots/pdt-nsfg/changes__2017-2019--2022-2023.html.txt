@@ -17,7 +17,7 @@ How to read the tables:
 What changed: codes renumbered , the same label has a different code; code added or dropped , a code in only one release; kind of missing value changed , a code that became missing or valid, or changed its kind of missing value; new labels for N codes , codes whose labels were reworded; label , the variable’s label; nothing in the documentation , the labels, codes, and (where given) who is included and the question are the same apart from case, spacing and markers like item numbers. That doesn’t mean the two releases measure the same thing.
 How connected: the basis for linking the variables across releases. NCHS says so : NCHS’s documentation names them as one variable. A rule : a written rule, such as “the same name”, applied the same way everywhere; not a statement by NCHS. A judgment : dated, with the reason on the variable’s page.
 Order: by the kind of change, the kinds most likely to need recoding first: renumbered codes; codes added, dropped or reclassified; who is included; question wording; names; other changes; nothing. It isn’t a measure of how much the meaning changed.
-33 variables in both releases.
+35 variables in both releases.
 Variable What changed How connected
 HIEDUC codes renumbered (8, 9, 10, 12, 13, 15) ; codes added (1, 2, 3, 4); code dropped (14); codes relabeled as others were added (5, 6, 7, 11); label A rule
 HIEDUC_I code added (2) A rule
@@ -52,8 +52,9 @@ RSCRAGE new labels for 35 codes A rule
 STRLOPER new label for 1 code A rule
 TUBS label A rule
 CASEID nothing in the documentation A rule
+EVRMARRY_H nothing in the documentation The same derived variable (pdt-nsfg’s, one name across releases)
 HYST nothing in the documentation A rule
-In both, under the same name, but not connected: EVRMARRY_H (no documented difference, but no source or rule connects them), MAREND01_H (no documented difference, but no source or rule connects them). pdt-nsfg doesn’t connect them, so each release’s variable has its own page and history.
+MAREND01_H nothing in the documentation The same derived variable (pdt-nsfg’s, one name across releases)
 Only in 2017-2019: SECU , SEST , WGT2017_2019 (see Weight and design above).
 Only in 2022-2023: FTFMODE , LMARSTAT , RMARIT , SSMARCOH , VECL , VEST , WGT2022_2023 (see Weight and design above).
 Male respondents

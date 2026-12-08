@@ -19,3 +19,42 @@ def test_a_fact_the_newest_record_lacks_comes_from_the_latest_that_has_it(tmp_pa
     section = page.split("<h2>Description</h2>")[1].split("<h2>")[0]
     assert "The final weight." in section and "old" not in section
     assert "r2 documentation; its r3 documentation has none." in page and "Scaled to the sample size." in page
+
+
+def test_repo_note_and_absent_on_a_variable_page(tmp_path):
+    """Green on §2.4 and §2.5: the repository's note reaches the variable page and USING with any number of
+    releases; releases declared absent with the same note are one sentence."""
+    import yaml
+    from pdt.check import Repo
+    from pdt.using import render_using
+    recs = [var("r1", "q1"), var("r2", "q2")]
+    root = three_release_repo(tmp_path, recs, [])
+    ds = yaml.safe_load((root / "dataset.yaml").read_text())
+    ds["releases"][0]["repo_note"] = "Collection paused in October."
+    for r in ds["releases"][1:]:
+        r["absent"] = [{"name": "q1", "source": "cb", "note": "Not asked."}]
+    (root / "dataset.yaml").write_text(yaml.safe_dump(ds))
+    site.build(root)
+    page = read(root, "variables/q1.html")
+    assert "notes on its releases</h2><p><b>r1</b>: Collection paused in October.</p>" in page
+    assert page.count("Not asked") == 1 and "r2–r3 files don’t have it: Not asked" in page
+    using = render_using(Repo.load(root), {"pdt_version": "t", "inputs_sha256": "0" * 64})
+    assert "note on its release** (also in the report):\n\n- r1: Collection paused in October." in using
+
+
+def test_a_derived_variable_is_paired_on_the_changes_page(tmp_path):
+    """Green on pdt-nhis OBESE_H: a derived name in a table is one variable across releases (STANDARD §5.7),
+    so the changes page pairs its records, not "the same name, not connected"."""
+    from test_check import write_jsonl
+    recipe = {"op": "copy", "input": "q1"}
+    recs = [var("r1", "q1"), var("r2", "q1", label="Question one, revised")]
+    root = three_release_repo(tmp_path, recs, [link("r1", "q1", "r2", "q1", "labels_changed")])
+    for rel in ("r1", "r2"):
+        write_jsonl(root / "metadata" / "releases" / rel / "derived_variables.jsonl",
+                    [var(rel, "q1_H", label="Q1, copied", derived={"recipe": recipe, "origin": {
+                        "origin": "hand", "author": "t", "date": "2026-12-08"}})])
+    site.build(root)
+    changes = read(root, "changes/r1--r2.html")
+    i = changes.find("under the same name, but not connected")
+    assert i < 0, changes[i - 300:i + 300]
+    assert "The same derived variable" in changes
