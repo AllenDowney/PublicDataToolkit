@@ -57,6 +57,17 @@ These start now, locally, one worker per repo. Items marked *held* wait for the 
 - Then a mismatch raises `LoadError` ("release X's data was built from other records; run `make data`"). It covers records, corrections and code lists, and `allow_stale=True` turns it back into a warning.
 - **Test:** a stale parquet and changed records each raise; with the opt-out, they warn.
 
+**Found when reproduced (blue, 2026-12-08), and the fix widened with main's OK.** The stale file is one of four paths. Each was reproduced from pdt-brfss and pdt-yrbss history in scratch:
+
+| Case | State of the clone | v0.5.0 |
+|---|---|---|
+| Red's error | a release declared in dataset.yaml with no records yet | a design error ("_LLCPWT … isn't in table None") that doesn't say the release isn't built |
+| All-null | records written, lineages.jsonl not yet regenerated | the new release's columns all null, `not_connected`, no warning |
+| Raw `KeyError` | lineages.jsonl names records that aren't there | `KeyError: '_BMI5CAT'` |
+| Stale file | a file built from other records | loads; `MetadataMismatch` only in `extract_notes`, which isn't printed |
+
+One check, run before anything is read and only on the releases being loaded, refuses all four. It names the release and the command (`make data` or `make views`). `allow_stale=True` skips an unbuilt release, reads a stale file, or reconciles the lineages in memory, and says which in `report.warnings`. The lineage check fires on none of the 19 sites at their committed state.
+
 ### 2.2 `load`'s report and values
 
 - **Repeated cautions** (pdt-brfss #4; pdt-nhis #3, which says pdt-atus has the same). **Fix:** print each distinct caution once, with the releases it applies to.
