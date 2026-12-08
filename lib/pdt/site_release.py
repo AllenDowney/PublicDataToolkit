@@ -192,8 +192,11 @@ class SiteReleasePages:
             facts.append(("Corrections", f"None to {esc(pub_short)}’s documentation of this file."))
         if release_note:
             facts.append((f"{esc(pub_short)}’s notes on this release", autolink(release_note)))
-        own = " ".join((next((r for r in self.ds.get("releases", []) if r["id"] == rel), {}).get("repo_note")
-                        or "").split())
+        rdef = next((r for r in self.ds.get("releases", []) if r["id"] == rel), {})
+        if rdef.get("terms_reviewed_on"):
+            facts.append(("Terms checked", f"for this release on {esc(str(rdef['terms_reviewed_on']))}"
+                          + (f": {autolink(' '.join(rdef['terms_note'].split()))}" if rdef.get("terms_note") else "")))
+        own = " ".join((rdef.get("repo_note") or "").split())
         if own:
             facts.append((f"{esc(self.repo_name())}’s note on this release", autolink(own)))
         body.append(dl(facts))

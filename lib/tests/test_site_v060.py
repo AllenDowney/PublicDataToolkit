@@ -73,3 +73,18 @@ def test_a_stub_for_a_later_name_says_later(tmp_path):
     lineages.write(root, entries)
     site.build(root)
     assert "q15 is a later name of this variable" in read(root, "variables/q15.html")
+
+
+def test_terms_checked_for_a_release(tmp_path):
+    """Green 7: a release records when its terms were checked again, and where they were read."""
+    import yaml
+    root = three_release_repo(tmp_path, [var("r1", "q1"), var("r3", "q1")], [link("r1", "q1", "r3", "q1", "same_item")])
+    ds = yaml.safe_load((root / "dataset.yaml").read_text())
+    ds["releases"][2]["terms_reviewed_on"] = "2026-12-08"
+    ds["releases"][2]["terms_note"] = "The Data User Agreement in the 2025 Survey Description."
+    (root / "dataset.yaml").write_text(yaml.safe_dump(ds))
+    from pdt.check import run
+    assert not [f for f in run(root).failures if "C1" in f]
+    site.build(root)
+    page = read(root, "releases/r3.html")
+    assert "Terms checked" in page and "for this release on 2026-12-08: The Data User Agreement" in page

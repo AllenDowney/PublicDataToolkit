@@ -391,3 +391,18 @@ def test_c2_no_warning_when_the_name_is_linked_or_nothing_is(tmp_path):
     assert not name_reuse(run(renumbered_repo(tmp_path / "b", [])))       # no links: nothing to compare
     # Only one direction linked elsewhere is enough: r2's q26 is linked from r1's q25.
     assert len(name_reuse(run(renumbered_repo(tmp_path / "c", [("q25", "q26")])))) == 1
+
+
+def test_warnings_for_replacement_characters_and_implied_decimals_on_codes(tmp_path):
+    """Yellow 5 and pdt-brfss #1: U+FFFD in record text, and implied decimals on a variable whose valid values
+    are labeled codes, are each a C6 warning, not a failure."""
+    variables = [dict(VARIABLES[0], label="Don�t know"),
+                 dict(VARIABLES[0], name="bmicat", implied_decimals=2,
+                      values=[{"code": 1, "label": "Underweight", "kind": "valid"},
+                              {"code": 2, "label": "Normal", "kind": "valid"}])]
+    root = make_repo(tmp_path, variables=variables)
+    result = run(root)
+    reports = "\n".join(result.reports)
+    assert "warning: 1 records have U+FFFD" in reports and "r1/q1" in reports
+    assert "r1/bmicat has implied_decimals 2 but its valid values are labeled codes (1 = 'Underweight')" in reports
+    assert not [f for f in result.failures if "U+FFFD" in f or "implied_decimals" in f]

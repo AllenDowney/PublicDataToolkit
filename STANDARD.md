@@ -470,6 +470,8 @@ Before anything built from a dataset ships, `dataset.yaml` records the terms of 
 | `metadata` | May the records we build from it be published? Usually the same as `documentation` |
 | `llm_processing` | May the documentation's text be sent to a hosted LLM? |
 
+A release can record that the terms were checked again when it was added: `terms_reviewed_on`, with `terms_note` saying where they were read when that isn't the terms URL (NHIS 2025: the Data User Agreement printed in the Survey Description). The release page shows it.
+
 `ship` means yes, `build-only` means users must get it from the publisher themselves, and `unknown` means not yet reviewed. `summary` says what the terms require of users; `basis` says why whatever is `ship` may be shared (a license, a policy or the law, with its conditions and how they're met). Silence in the terms about redistribution is not a basis. `unknown` blocks shipping anything that depends on it. Per-file terms in `sources.yaml` may be stricter than the dataset's, never looser.
 
 Rules:

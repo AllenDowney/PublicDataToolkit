@@ -556,6 +556,27 @@ def check_provenance(repo, result):
     everything = [recs, repo.groups, repo.links, repo.annotations]
     unreviewed = sum(1 for o in origins(everything) if o["origin"] == "model" and not o.get("reviewed"))
     result.report("C6", f"{unreviewed} unreviewed model-made facts")
+    # U+FFFD, the replacement character, where a codebook's apostrophes, dashes or quotes didn't decode (yellow 5)
+    replaced = []
+    for rel, ts in repo.tables.items():
+        for tab, rs in ts.items():
+            for r in rs:
+                if "\ufffd" in json.dumps(r, ensure_ascii=False):
+                    replaced.append(f"{rel}/{tab + '/' if tab else ''}{r['name']}")
+    if replaced:
+        result.report("C6", f"warning: {len(replaced)} records have U+FFFD (a character that didn't decode) in their "
+                            "text: " + ", ".join(replaced[:LINT_SHOWN])
+                            + (f", and {len(replaced) - LINT_SHOWN} more" if len(replaced) > LINT_SHOWN else ""))
+    # implied decimals on a variable whose valid values are labeled codes: dividing them breaks the codes
+    # (pdt-brfss #1, _BMI5CAT's categories 1-4 read as 0.01-0.04)
+    for rel, ts in repo.tables.items():
+        for tab, rs in ts.items():
+            for r in rs:
+                labeled = [v for v in r.get("values") or [] if v.get("kind") == "valid" and v.get("label")]
+                if r.get("implied_decimals") and labeled and not r.get("valid_range"):
+                    result.report("C6", f"warning: {rel}/{tab + '/' if tab else ''}{r['name']} has implied_decimals "
+                                        f"{r['implied_decimals']} but its valid values are labeled codes "
+                                        f"({labeled[0]['code']} = {labeled[0]['label']!r}); dividing them breaks the codes")
 
 
 def check_code_lists(repo, result):
