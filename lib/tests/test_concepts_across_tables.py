@@ -68,3 +68,21 @@ def test_table_given_marks_other_tables_and_mixing_is_refused(nhis_like):
     path.write_text(yaml.safe_dump(ds))
     with pytest.raises(LoadError, match="in release r3, sex is in table adult; age is in table person"):
         load(nhis_like, ["sex", "age"])
+
+
+def test_labels_keys_and_joins_follow_each_table(nhis_like):
+    """Green on pdt-nhis: the concept caution's labels for members in the concept's own table, and the key and
+    the joins, which hold per table, said per table and its releases."""
+    path = nhis_like / "dataset.yaml"
+    ds = yaml.safe_load(path.read_text())
+    for r in ds["releases"][:2]:
+        r["tables"][0]["references"] = [{"columns": ["HHX"], "table": "person"}]
+    path.write_text(yaml.safe_dump(ds))
+    rep = load(nhis_like, ["sex"]).report
+    text = str(rep)
+    assert "r3 SEX_A: 'Sex of adult'" in text and "None" not in text
+    assert rep.key["by_table"] == [{"table": "samadult", "releases": ["r1", "r2"], "columns": ["release", "HHX"]},
+                                   {"table": "adult", "releases": ["r3", "r4"], "columns": ["release", "HHX"]}]
+    assert "(release, HHX) in samadult (r1, r2); (release, HHX) in adult (r3, r4)" in text
+    assert rep.references == [{"columns": ["HHX"], "table": "person", "releases": ["r1", "r2"]}]
+    assert "join: (HHX) -> table person (HHX), within each release of r1, r2" in text

@@ -121,7 +121,9 @@ class LoadReport:
                  f"data {self.data_version})"]
         for rel, why in self.releases.get("skipped", {}).items():
             lines.append(f"  skipped {rel}: {why}")
-        if self.key.get("columns"):
+        if self.key.get("by_table"):
+            lines.append(f"key: {self.key['why']}")
+        elif self.key.get("columns"):
             lines.append(f"key: ({', '.join(self.key['columns'])}): {self.key['why']}")
         elif self.key:
             lines.append(f"key: {self.key['why']}")
@@ -148,7 +150,9 @@ class LoadReport:
             lines.append(f"caution, {c['column']}: {c['text']}")
         for ref in self.references:
             target = ", ".join(ref.get("target_columns") or ref["columns"])
+            rels = ref.get("releases") or order
             lines.append(f"join: ({', '.join(ref['columns'])}) -> table {ref['table']} ({target}), within each release"
+                         + (f" of {span(rels, order)}" if set(rels) != set(order) else "")
                          + (" (only some rows)" if ref.get("when") else ""))
         designs = [{"release": rel, "weight": d["weight"], "strata": d["strata"] or "none", "psu": d["psu"] or "none"}
                    for rel, d in self.design.items()]
@@ -1018,7 +1022,16 @@ def load(repo, variables, table=None, releases="current", waves=None, version=No
                                           "detail": "stored as text in this release, as numbers in others; "
                                                     "read as numbers"})
     table_key = next((keys[rel] for rel in used if keys[rel]), [])
-    if not table_key:
+    eras = {}                           # (table, key columns) -> releases: a load across tables has a key per table
+    for rel in used:
+        eras.setdefault((T[rel], tuple(keys[rel])), []).append(rel)
+    if len(eras) > 1:
+        order_ = release_order(ds)
+        report.key = {"columns": ["release"] + table_key, "why": "each release is its own file, and the key differs by "
+                      "table: " + "; ".join(f"({', '.join(['release', *k])}) in {t} ({span(rs, order_)})"
+                                            for (t, k), rs in eras.items()),
+                      "by_table": [{"table": t, "releases": rs, "columns": ["release", *k]} for (t, k), rs in eras.items()]}
+    elif not table_key:
         report.key = {"columns": [], "why": "the dataset declares no key for this table"}
         report.warnings.append("no key is declared, so rows can't be identified or joined reliably")
     elif wave_col:
@@ -1034,8 +1047,11 @@ def load(repo, variables, table=None, releases="current", waves=None, version=No
                     **({"target_columns": ref["target_columns"]} if ref.get("target_columns") else {}),
                     **({"when": ref["when"]} if ref.get("when") else {}),
                     **({"description": " ".join(ref["description"].split())} if ref.get("description") else {})}
-            if item not in refs:
-                refs.append(item)
+            same = next((x for x in refs if {k: v for k, v in x.items() if k != "releases"} == item), None)
+            if same:
+                same["releases"].append(rel)
+            else:
+                refs.append({**item, "releases": [rel]})     # the releases it holds in: a table's era (green)
     report.references = refs
     for entry in resolved:
         if entry.get("_caution"):
@@ -1045,7 +1061,8 @@ def load(repo, variables, table=None, releases="current", waves=None, version=No
         if c:
             labels = []
             for m in c["members"]:
-                rec = next((x for x in r.tables.get(m["release"], {}).get(m.get("table"), []) if x["name"] == m["name"]), {})
+                rec = next((x for x in r.tables.get(m["release"], {}).get(m.get("table", c.get("table")), [])
+                            if x["name"] == m["name"]), {})       # a member in the concept's table names none (green)
                 labels.append(f"{m['release']} {m['name']}: {rec.get('label')!r}" + (f" ({m['note']})" if m.get("note") else ""))
             report.cautions.append({"column": entry["name"], "kind": "concept",
                                     "text": f"a concept this repository declares, in {c['unit']}, not one variable: "
