@@ -38,7 +38,7 @@ These start now, locally, one worker per repo. Items marked *held* wait for the 
 | pdt-atus | #4 2025 has no October diaries | *Held for §2.5* (`repo_note`). |
 | pdt-nhis | #1 `LONELY_A` before 2024 | *Held for §2.4.* |
 | pdt-yrbss | #1 CDC's `qn` recodes for plan, attempt and poor mental health | Add them to the slice. |
-| pdt-yrbss | #4 a renumbered question called `labels_changed` | The repo's rule compares labels without the leading question number. |
+| pdt-yrbss | #4 a renumbered question called `labels_changed` | Done (69aa361), but the premise was wrong: the labels carry no question number. CDC shortened its variable labels while the question stayed the same, so `labels_changed` is right, and the link's note now says only the short label changed. The caution's wording is §2.2. |
 | pdt-yrbss | #5 demographic labels are code keys | Take the labels from the formats program. |
 | pdt-yrbss | #7 no group for the mental-health items | Add a topic group. |
 | pdt-yrbss | #8 PSU codes repeat across strata | Say so in the design note, quoting CDC. |
