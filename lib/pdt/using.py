@@ -17,7 +17,7 @@ import subprocess
 from pathlib import Path
 
 from . import __version__, lineages
-from .design import effective_design, weight_names
+from .design import effective_design, weight_names, weights_by_wave
 from .views import release_order
 
 TOOLKIT = "https://github.com/AllenDowney/PublicDataToolkit"
@@ -94,11 +94,17 @@ def examples(repo):
         numeric = sorted(w for w in seen if isinstance(w, (int, float)) and not isinstance(w, bool))
         waves = numeric[-2:] or sorted(str(w) for w in seen if w is not None)[-2:]
     stack = not wave_col or len(current) == 1
+    by_wave = weights_by_wave(design) if wave_col and len(weights) > 1 else None
+    from .loader import _replicates
+    replicates = (_replicates(design, latest, table, repo, None if by_wave else (weights or [None])[0],
+                              sorted(set(by_wave.values()), key=weights.index) if by_wave else None)
+                  if weights else [])
     last = {e["name"]: records.get((e["members"][-1]["release"], e["members"][-1].get("table"),
                                     e["members"][-1]["name"]), {}) for e in mine[:2]}
     return {"missing_by": missing_by_example(variables, last),
             "table": table, "key": key, "variables": variables, "weights": weights, "wave_col": wave_col,
-            "waves": waves, "current": current, "latest": latest, "stack": stack, "wave_label": wave.get("label")}
+            "waves": waves, "current": current, "latest": latest, "stack": stack, "wave_label": wave.get("label"),
+            "by_wave": by_wave, "replicates": replicates}
 
 
 # the missing types a missing_by example prefers. The value it shows: 0 for inap on a count, the case
@@ -131,7 +137,7 @@ def load_example(spec, ex, tag=None, local=False):
         args.append(f"releases={ex['latest']!r}")
     if ex["wave_col"] and ex["waves"]:
         args.append(f"waves={ex['waves']!r}")
-    if len(ex["weights"]) == 1:
+    if len(ex["weights"]) == 1 or ex.get("by_wave"):
         args.append("design=True")
     elif ex["weights"]:
         args.append(f"design=True, weight={ex['weights'][0]!r}")
@@ -264,7 +270,13 @@ def render_using(repo, header):
     out.append(f"- Corrections to {pub}'s documentation, each with its evidence and confidence.")
     if ex["weights"]:
         out.append("- Each release's declared weight, strata and PSU, with `design=True` (columns "
-                   "`design_weight`, `design_strata`, `design_psu`).")
+                   "`design_weight`, `design_strata`, `design_psu`)."
+                   + (f" Where weights are declared for their own {ex['wave_label'] or 'wave'}s, each row gets its "
+                      f"{ex['wave_label'] or 'wave'}'s weight ({', '.join(sorted(set(ex['by_wave'].values()), key=ex['weights'].index))}); "
+                      "`weight=` picks one for every row instead." if ex.get("by_wave") else ""))
+        for rep in ex.get("replicates") or []:
+            out.append("- Replicate weights for standard errors: " + rep["text"].replace("load(repo,", f"load({spec!r},")
+                       + ". The report lists them too.")
     out.append("\nLeft to you:\n")
     out.append("- Recodes and category changes across releases: the report's cautions say what changed, "
                "and you decide whether and how to combine.")

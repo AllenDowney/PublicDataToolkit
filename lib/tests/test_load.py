@@ -140,7 +140,8 @@ def test_design_columns(nsfg_like):
     df = res.data
     assert df["design_weight"].tolist() == [100, 200, 10, 20, 30, 7, 8]
     assert df["design_strata"].isna().tolist()[:2] == [True, True] and df["design_strata"].tolist()[2:] == [1, 1, 2, 1, 2]
-    assert res.report.design["r1"] == {"weight": "W1", "strata": None, "psu": None, "note": None}
+    assert res.report.design["r1"] == {"weight": "W1", "weight_columns": ["W1"], "by_wave": None, "strata": None,
+                                       "psu": None, "note": None, "replicates": []}
     assert "pooled design" in str(res.report)
 
 
@@ -643,3 +644,52 @@ def test_codes_extended_chains_and_cautions(tmp_path):
     assert not errors(v, ok)
     for bad in (["codes_extended", "codes_changed"], ["codes_extended", "same_item"]):
         assert errors(v, {**ok, "relations": bad})
+
+
+def test_weights_by_wave_and_replicates(tmp_path):
+    """pdt-atus #1 and #2: weights declared for their own waves (TU20FWGT for 2020, TUFNWGTP otherwise)
+    give each row its wave's weight with no weight=; overlapping waves still need weight=. The report names
+    the replicate set, the weight it belongs to (not 2020's), how to load it and the variance formula."""
+    design = {"weights": [{"name": "FW", "waves": [2019, 2021]}, {"name": "F20", "waves": [2020]}],
+              "replicates": {"table": "rep", "key": ["ID"], "prefix": "FW", "n": 4, "method": "fay",
+                             "fay_factor": 0.5}}
+    dims = {"wave": {"label": "year", "column": "YEAR"}}
+    recs = [rec("a", "resp", n) for n in ("ID", "YEAR", "X", "FW", "F20")]
+    for r in recs:
+        if r["name"] == "YEAR":
+            r["availability"] = [{"wave": y} for y in (2019, 2020, 2021)]
+    root = make(tmp_path / "atus", [("a", "current", ["resp", "rep"], {"resp": ["ID"], "rep": ["ID"]},
+                                     {"resp": design})],
+                {("a", "resp"): recs,
+                 ("a", "rep"): [rec("a", "rep", n) for n in ("ID", "FW001", "FW002", "FW003", "FW004")]},
+                {("a", "resp"): pd.DataFrame({"ID": [1, 2, 3], "YEAR": [2019, 2020, 2021], "X": [5, 6, 7],
+                                              "FW": [10, -1, 30], "F20": [11, 22, 33]}, dtype=object),
+                 ("a", "rep"): pd.DataFrame({"ID": [1, 2, 3], **{f"FW00{i}": [i, i, i] for i in range(1, 5)}},
+                                            dtype=object)},
+                dims=dims)
+    res = load(root, ["X"], table="resp", design=True)
+    assert res.data["design_weight"].tolist() == [10, 22, 30]
+    rep = res.report
+    assert rep.design["a"]["weight"] == "by YEAR: FW in 2019, 2021; F20 in 2020"
+    (r,) = rep.design["a"]["replicates"]
+    assert r["weight"] == "FW" and r["columns"] == ["FW001", "FW004"] and r["n"] == 4
+    assert r["formula"] == "Var(θ) = 4/4 · Σ (θr − θ)², over the replicates"
+    assert r["load"] == f"load({str(root)!r}, [f\"FW{{i:03d}}\" for i in range(1, 5)], table='rep', releases='a')"
+    text = str(rep)
+    assert "replicates a: FW001 to FW004 (4), the replicates of FW only, not F20, in table rep, joined on ID; " \
+           "Fay's method, factor 0.5: Var(θ) = 4/4" in text
+    assert any(t["kind"] == "weight_by_wave" for t in rep.transforms)
+    assert load(root, ["X"], table="resp", design=True, weight="FW").data["design_weight"].tolist() == [10, -1, 30]
+    ds = yaml.safe_load((root / "dataset.yaml").read_text())
+    ds["releases"][0]["tables"][0]["design"]["weights"][1]["waves"] = [2020, 2021]      # overlap
+    (root / "dataset.yaml").write_text(yaml.safe_dump(ds))
+    with pytest.raises(LoadError, match="declares 2 weights"):
+        load(root, ["X"], table="resp", design=True)
+    ds["releases"][0]["tables"][0]["design"]["weights"][1]["waves"] = [2020]
+    (root / "dataset.yaml").write_text(yaml.safe_dump(ds))
+    from pdt.check import Repo
+    from pdt.using import render_using
+    using = render_using(Repo.load(root), {"pdt_version": "t", "inputs_sha256": "0" * 64})
+    assert "each row gets its year's weight (FW, F20)" in using
+    assert "Replicate weights for standard errors: FW001 to FW004 (4), the replicates of FW only, not F20" in using
+    assert "Var(θ) = 4/4" in using and 'for i in range(1, 5)], table=\'rep\'' in using

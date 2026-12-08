@@ -92,3 +92,42 @@ def replicate_sets(design):
 def replicate_key(design):
     """design.replicates.key: the columns the replicate table joins on, or []."""
     return list(((design or {}).get("replicates") or {}).get("key") or [])
+
+
+def weights_by_wave(design):
+    """{wave as text: weight name} when every weight is declared for its own waves and no wave has two
+    (ATUS: TUFNWGTP for every year but 2020, TU20FWGT for 2020), so each row's weight follows from its
+    wave; else None. Used by load(design=True) with no weight= (pdt-atus #1)."""
+    out = {}
+    for w in (design or {}).get("weights") or []:
+        if isinstance(w, str) or not w.get("waves") or w.get("applies_to"):
+            return None
+        for wave in w["waves"]:
+            key = str(int(wave)) if isinstance(wave, float) and wave.is_integer() else str(wave)
+            if key in out:
+                return None
+            out[key] = w["name"]
+    return out if len(set(out.values())) > 1 else None
+
+
+METHODS = {"sdr": "successive difference replication", "brr": "balanced repeated replication",
+           "fay": "Fay's method", "jk1": "the delete-one jackknife (JK1)", "jkn": "the stratified jackknife (JKn)",
+           "bootstrap": "the bootstrap"}
+
+
+def variance_formula(method, n, fay_factor=None):
+    """The replicate variance of an estimate, θ from the full weight and θr from replicate r of n, as
+    text; None where it depends on more than the method and n (JKn's strata, the bootstrap's scaling)."""
+    if method == "fay" and fay_factor:
+        k = fay_factor
+        scale = 1 / (n * (1 - k) ** 2)
+        whole = round(4 / n, 12) == round(scale, 12)
+        return (f"Var(θ) = {'4' if whole else f'1/({n}·(1−{k})²)'}"
+                + (f"/{n}" if whole else "") + " · Σ (θr − θ)², over the replicates")
+    if method == "brr":
+        return f"Var(θ) = 1/{n} · Σ (θr − θ)², over the replicates"
+    if method == "sdr":
+        return f"Var(θ) = 4/{n} · Σ (θr − θ)², over the replicates"
+    if method == "jk1":
+        return f"Var(θ) = ({n}−1)/{n} · Σ (θr − θ)², over the replicates"
+    return None

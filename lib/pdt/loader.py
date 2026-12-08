@@ -34,6 +34,7 @@ Nothing else: no recodes, partial dates, joins across tables or pooled designs.
 """
 
 import difflib
+import re
 import warnings
 from dataclasses import asdict, dataclass, field
 from pathlib import Path
@@ -42,7 +43,8 @@ import pandas as pd
 
 from . import __version__, lineages
 from .check import Repo
-from .design import effective_design, weight_names
+from .design import (METHODS, effective_design, replicate_columns, replicate_sets, variance_formula,
+                     weight_names, weights_by_wave)
 from .extract import corrected, extract
 from .views import release_order
 
@@ -91,7 +93,8 @@ class LoadReport:
     transforms: list = field(default_factory=list)      # [{"column", "release", "kind", "detail"}]
     corrections: list = field(default_factory=list)     # [{"id", "column", "release", "field", "confidence"}]
     cautions: list = field(default_factory=list)        # [{"column", "kind", "text"}]
-    design: dict = field(default_factory=dict)          # {rel: {"weight", "strata", "psu", "note"}}
+    design: dict = field(default_factory=dict)          # {rel: {"weight", "weight_columns", "by_wave", "strata",
+                                                        #        "psu", "note", "replicates": [...]}}
     references: list = field(default_factory=list)      # the table's references: how to join another table
     warnings: list = field(default_factory=list)
     extract_notes: dict = field(default_factory=dict)   # {rel: [extract's report lines]}
@@ -130,6 +133,9 @@ class LoadReport:
                    for rel, d in self.design.items()]
         for (w, st, psu), rels in _grouped(designs, ("weight", "strata", "psu")):
             lines.append(f"design {span(rels, order)}: weight {w}, strata {st}, psu {psu}")
+        reps = [{"release": rel, "text": r["text"]} for rel, d in self.design.items() for r in d.get("replicates") or []]
+        for (text,), rels in _grouped(reps, ("text",)):
+            lines.append(f"replicates {span(rels, order)}: {text}")
         if self.design:
             lines.append("design: the design columns are each release's own; they don't make a pooled design, and "
                          "strata and PSU codes can repeat across releases, so combine them with release to pool.")
@@ -427,24 +433,90 @@ def _check_built(root, repo, used, tab, entries, allow_stale, report):
     return used, entries
 
 
-def _design(ds, rel, tab, weight):
+def _design(ds, rel, tab, weight, wave_col=None, repo=None):
     d = effective_design(ds, rel, tab)
     if not d or not weight_names(d):
         raise LoadError(f"release {rel}" + (f" ({tab})" if tab else "") + " declares no design (weights) in "
                         "dataset.yaml, so design=True can't fill design_weight there; leave it out, or ask the "
                         "dataset repo to declare it (an issue)")
     names = weight_names(d)
+    by_wave = None
     if weight is None:
         if len(names) > 1:
-            raise LoadError(f"release {rel} declares {len(names)} weights: {', '.join(names)}; choose one with "
-                            "weight=" + (f". {' '.join(d['note'].split())}" if d.get("note") else ""))
-        weight = names[0]
+            # Weights declared for their own waves, none overlapping (ATUS: TU20FWGT for 2020, TUFNWGTP for the
+            # rest; pdt-atus #1): each row takes its wave's weight. Otherwise the choice is the user's.
+            by_wave = weights_by_wave(d) if wave_col else None
+            if not by_wave:
+                raise LoadError(f"release {rel} declares {len(names)} weights: {', '.join(names)}; choose one "
+                                "with weight=" + (f". {' '.join(d['note'].split())}" if d.get("note") else ""))
+        else:
+            weight = names[0]
     elif weight not in names:
         raise LoadError(f"weight {weight} isn't declared for release {rel}; its weights: {', '.join(names)}")
-    return {"weight": weight, "strata": d.get("strata"), "psu": d.get("psu"),
-            "note": " ".join((d.get("note") or "").split()) or None,
-            **({"table": d["table"], "key": list(d.get("key") or []), "table_holds": list(d.get("table_holds") or [])}
-               if d.get("table") else {})}
+    if by_wave:
+        waves = {}
+        for wave, name in by_wave.items():
+            waves.setdefault(name, []).append(wave)
+        shown = "; ".join(f"{name} in {_waves_text(ws)}" for name, ws in waves.items())
+    out = {"weight": weight or f"by {wave_col}: {shown}", "weight_columns": [weight] if weight else list(waves),
+           "by_wave": by_wave, "strata": d.get("strata"), "psu": d.get("psu"),
+           "note": " ".join((d.get("note") or "").split()) or None,
+           **({"table": d["table"], "key": list(d.get("key") or []), "table_holds": list(d.get("table_holds") or [])}
+              if d.get("table") else {})}
+    out["replicates"] = _replicates(d, rel, tab, repo, weight, list(waves) if by_wave else None)
+    return out
+
+
+def _waves_text(waves):
+    """Waves as short text: runs of consecutive whole numbers as first–last ("2003–2019, 2021–2025")."""
+    nums = sorted(int(w) for w in waves if str(w).lstrip("-").isdigit())
+    other = [str(w) for w in waves if not str(w).lstrip("-").isdigit()]
+    runs = []
+    for n in nums:
+        if runs and n == runs[-1][-1] + 1:
+            runs[-1].append(n)
+        else:
+            runs.append([n])
+    return ", ".join([f"{r[0]}–{r[-1]}" if len(r) > 2 else ", ".join(map(str, r)) for r in runs] + other)
+
+
+def _replicates(d, rel, tab, repo, weight, by_wave_weights):
+    """Each replicate set that goes with the weight load uses (pdt-atus #2): its weight, table, key, columns,
+    method and variance formula, and the load call that gets it. With weights by wave, the sets of every
+    weight used, each saying which weight it is for."""
+    out = []
+    used = by_wave_weights or [weight]
+    for w, rd in replicate_sets(d):
+        if w not in used:
+            continue
+        rep = rd["replicates"]
+        rtab = rep.get("table") or tab
+        names = [x["name"] for x in (repo.tables.get(rel, {}).get(rtab, []) if repo else [])] or None
+        _, cols = replicate_columns(rd, names)
+        if not cols:
+            continue
+        n = len(cols)
+        key = list(rep.get("key") or [])
+        m = re.fullmatch(r"(.*?)(0*)1", cols[0])
+        listed = (f"[f\"{m.group(1)}{{i:0{len(cols[0]) - len(m.group(1))}d}}\" for i in range(1, {n + 1})]"
+                  if m and cols[-1] == f"{m.group(1)}{n:0{len(cols[0]) - len(m.group(1))}d}" else repr(cols))
+        call = (f"load(repo, {listed}" + (f", table={rtab!r}" if rtab else "") + f", releases={rel!r})")
+        others = [x for x in used if x != w]
+        out.append({"weight": w, "table": rtab, "key": key, "columns": [cols[0], cols[-1]], "n": n,
+                    "method": rep.get("method"), "fay_factor": rep.get("fay_factor"),
+                    "formula": variance_formula(rep.get("method"), n, rep.get("fay_factor")),
+                    "load": call, "note": " ".join((rep.get("note") or "").split()) or None,
+                    "text": f"{cols[0]} to {cols[-1]} ({n}), the replicates of {w}"
+                            + (f" only, not {', '.join(others)}" if others else "")
+                            + (f", in table {rtab}" if rtab and rtab != tab else "")
+                            + (f", joined on {', '.join(key)}" if key and rtab != tab else "")
+                            + f"; {METHODS.get(rep.get('method'), rep.get('method') or 'method not declared')}"
+                            + (f", factor {rep['fay_factor']}" if rep.get("fay_factor") is not None else "")
+                            + (f": {variance_formula(rep.get('method'), n, rep.get('fay_factor'))}"
+                               if variance_formula(rep.get("method"), n, rep.get("fay_factor")) else
+                               "; the variance formula is in the publisher's guide")
+                            + f". Get them with {call}"})
+    return out
 
 
 _WHOLE = __import__("re").compile(r"-?(0|[1-9][0-9]*)")
@@ -606,7 +678,13 @@ def load(repo, variables, table=None, releases="current", waves=None, version=No
         by_entry[entry["name"]] = {**(missing or {}), **replace}
     tdefs = {rel: _table_def(ds, rel, table) or {} for rel in used}
     keys = {rel: list(tdefs[rel].get("key") or []) for rel in used}
-    designs = {rel: _design(ds, rel, table, weight) for rel in used} if design else {}
+    designs = {rel: _design(ds, rel, table, weight,
+                            wave_col if wave_col in {x["name"] for x in r.tables[rel].get(table) or []} else None, r)
+               for rel in used} if design else {}
+    for d in designs.values():           # the replicate sets' load calls name this repo
+        for rep in d["replicates"]:
+            for k in ("load", "text"):
+                rep[k] = rep[k].replace("load(repo,", f"load({str(repo)!r},")
     report.design = designs
 
     frames = []
@@ -650,7 +728,7 @@ def load(repo, variables, table=None, releases="current", waves=None, version=No
         elsewhere = []                 # design columns in the table the design names (NLSY97: VSTRAT, VPSU in person)
         if design:
             d = designs[rel]
-            here_ = [c for c in (d["weight"], d["strata"], d["psu"]) if c]
+            here_ = [c for c in (*d["weight_columns"], d["strata"], d["psu"]) if c]
             # declared by design.table_holds; else those this table has no record of (pdt.declared)
             elsewhere = ([c for c in here_ if c in d["table_holds"]] if d.get("table_holds") and d.get("table") != table
                          else [c for c in here_ if c not in records])
@@ -750,7 +828,20 @@ def load(repo, variables, table=None, releases="current", waves=None, version=No
                 out[entry["name"] + "__code"] = frame[src + "__code"]
         if design:
             d = designs[rel]
-            for name, c in zip(DESIGN_COLUMNS, (d["weight"], d["strata"], d["psu"])):
+            if d["by_wave"]:
+                # each row's weight is its wave's (pdt-atus #1); a row whose wave no weight covers stays null
+                keys_ = frame[wave_col].map(lambda w: None if pd.isna(w) else
+                                            str(int(w)) if isinstance(w, float) and w.is_integer() else str(w))
+                picked = pd.Series([None] * len(frame), index=frame.index, dtype=object)
+                for name in d["weight_columns"]:
+                    rows = keys_.map(lambda k, n=name: d["by_wave"].get(k) == n).astype(bool)
+                    picked[rows] = frame.loc[rows, name].astype(object)
+                out["design_weight"] = picked
+                report.transforms.append({"column": "design_weight", "release": rel, "kind": "weight_by_wave",
+                                          "detail": d["weight"]})
+            else:
+                out["design_weight"] = frame[d["weight"]]
+            for name, c in zip(DESIGN_COLUMNS[1:], (d["strata"], d["psu"])):
                 out[name] = frame[c] if c else None
         frames.append(out.reset_index(drop=True))
 
