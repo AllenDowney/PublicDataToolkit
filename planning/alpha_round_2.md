@@ -94,9 +94,9 @@ Allen, 2026-12-08:
 - One analysis repo per dataset, like MarriageNSFG: ~/ObesityBRFSS, ~/TeenMentalHealthYRBS, ~/Loneliness, local only.
 - Work autonomously: decisions through a planning document reviewed by an agent; only questions of judgment go to Allen.
 - In parallel: one worker thread per dataset.
+- Feature requests and problems go to the dataset repos as GitHub issues, as MarriageNSFG's did; each analysis repo logs its issues in planning/issues.md.
+- The analysis repos go on GitHub later.
 
 Still open:
 
-
-- Whether the analysis repos go on GitHub, and whether their issues are filed on the dataset repos' GitHub (for now they're logged locally and main triages them).
-- Whether to extend CPS ASEC before 2019 if the trend calls for it.
+- Whether to extend CPS ASEC before 2019 if that round happens and the trend calls for it.
