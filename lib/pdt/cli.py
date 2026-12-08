@@ -1,4 +1,4 @@
-"""Command line: `pdt check [PATH]`, `pdt views [PATH] [--only agent|site|export]`, `pdt search PATH --filter JSON [--release ID|all] [--names] [--limit N --offset N]`, `pdt search --catalog PATHS --filter JSON`,
+"""Command line: `pdt check [PATH]`, `pdt diff-release REPO OLD NEW`, `pdt views [PATH] [--only agent|site|export]`, `pdt search PATH --filter JSON [--release ID|all] [--names] [--limit N --offset N]`, `pdt search --catalog PATHS --filter JSON`,
 `pdt catalog PATHS --out DIR`, `pdt export daaf [PATH] --domain D`."""
 
 import argparse
@@ -48,6 +48,9 @@ def main(argv=None):
     cat.add_argument("rest", nargs=argparse.REMAINDER)
     dif = sub.add_parser("diff", help="compare two releases' records (see pdt diff -h)", add_help=False)
     dif.add_argument("rest", nargs=argparse.REMAINDER)
+    drel = sub.add_parser("diff-release", help="what a new release's codebook changes for this repo's slice "
+                                               "(see pdt diff-release -h)", add_help=False)
+    drel.add_argument("rest", nargs=argparse.REMAINDER)
     pkg = sub.add_parser("package", help="assemble the data release asset in data/release/ (ship data only)")
     pkg.add_argument("path", nargs="?", default=".", help="the dataset repo (default: .)")
     pkg.add_argument("--release", action="append", default=[], metavar="ID",
@@ -62,6 +65,9 @@ def main(argv=None):
     download.add_argument("rest", nargs=argparse.REMAINDER)
     args = parser.parse_args(argv)
 
+    if args.command == "diff-release":
+        from .diff_release import main as diff_release_main
+        return diff_release_main(args.rest)
     if args.command == "diff":
         from .diff import main as diff_main
         return diff_main(args.rest)
