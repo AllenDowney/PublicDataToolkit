@@ -267,3 +267,19 @@ Findings:
 - Tests: `test_a_stale_file_refuses` (label and note edits pass; implied decimals, a code's kind and a correction refuse, for that variable only), `test_a_file_from_before_v060_warns`, `test_a_release_not_built_refuses`, `test_stale_lineages_refuse`. STANDARD §8 lists the split-hash fields. USING's local-clone paragraph says when `load` refuses; six USING snapshots gain that sentence.
 - Sweep of the 19 sites at their committed state: the lineage check fires nowhere. Only gss 7224r3 (superseded, no file) would refuse. Five sites' pre-0.6.0 files get the printed warning: atus, chicago-crimes, hints, nsduh and pulse, plus yrbss, which is mid-fix. pdt-nsfg's data releases data-2026-12-02.1 and data-2026-11-30 load cleanly from GitHub.
 - 2026-12-08 (red): BRFSS 2011-2025 rerun (ObesityBRFSS 48716b3). Obesity flat since 2022 (33.3, 32.8, 33.1, 33.5%), a plateau below the 2011-2019 trend: mean departure 2023-25 -0.6 (CI -1.3 to +0.1), over the 43 states in every year -0.8 (-1.6 to -0.1). BMI >= 40 on trend. Largest departures in groups with least access to GLP-1 drugs (65+, high school, under $25k). An effect over about 2 pp by 2024-25 is ruled out. Red drafting the blog post.
+- Follow-up ed681c4 (main's correction): the split hash covers only what's baked into the file. That's name, storage type, a derived variable's recipe, and which codes aren't valid. Missing types, missing vs unresolved, and implied decimals are applied as `load` reads, so they're left out.
+
+### §2.2: the report and values (v060 7cc78df)
+
+- Repeated lines print once, with a span of releases ("2011–2023"): cautions (a design note is one caution with `releases`), transforms, corrections, sources, designs and the header. pdt-brfss's report for 2011–2023 with design went from about 11,000 characters to 1,841.
+- A link caution gives both labels and its note, with `from`, `to`, `relations`, `labels` and `note` as fields.
+- Table descriptions go in `report.descriptions` ({text: releases}), not printed as cautions.
+- A text variable whose valid codes are all whole numbers, written plainly, loads as Int64 with a `text_to_number` transform. Leading zeros (FIPS "01") stay text. pdt-yrbss q26 and q29 now load as Int64.
+- The table shard across releases gives up to 30 codes on each side of a `codes_changed` change. SKILL.md step 4 points to `metadata/releases/` for codes.
+- USING: the report sentence, and the text-to-number rule. Six snapshots change by those two sentences.
+
+### §3.1: `codes_extended` (v060 f910938)
+
+- The relation means codes were added or removed and every code kept its meaning. It's in `chains.SAME_MEANING`, so it joins lineages. It's not in loader's SAME_MEANING, so `load` cautions, naming the codes added and removed ("codes added 2 (Alaska), 66 (Guam)", with `codes_added` and `codes_removed` as fields).
+- STANDARD §5.2 has the row, and §5.5 says which relations keep a run going. The link schema refuses it beside `codes_changed` or `same_item`. Also vocab, the site's plain names, and the release-diff skill (the diff shows `codes_changed` either way, so check the shared codes' labels).
+- Test: `test_codes_extended_chains_and_cautions`. 544 tests pass.
