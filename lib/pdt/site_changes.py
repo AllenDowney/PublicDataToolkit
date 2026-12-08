@@ -97,8 +97,10 @@ class SiteChangesPages:
             check.append("<b>Codes relabeled as others were added</b> in " + ", ".join(grouped([p[1] for p in recoded]))
                          + f": the categories may have been redrawn, so the same code can mean something else, for "
                          f"example {esc(c0)} is “{esc(l0)}” in {esc(old)} and “{esc(l1)}” in {esc(new)}.")
+        def changed(p):         # what changed, without a same_item link's note on the documentation's differences
+            return [(x, imp) for x, imp in self.real_items(p[3]) if not x.startswith("the same item, as linked")]
         codes = [p for p in pairs if re.search(r"codes? (added|dropped)|missing-value kinds",
-                                               " | ".join(x for x, _ in p[3]["items"]))]
+                                               " | ".join(x for x, _ in changed(p)))]
         revised = [p for p in pairs if "data_revised" in (p[2] or {}).get("relations", [])]
         said = [p for p in revised if ((p[2] or {}).get("origin") or {}).get("origin") == "publisher"]
         judged_rev = [p for p in revised if p not in said]
@@ -118,7 +120,7 @@ class SiteChangesPages:
             check.append(f"<b>Notes on the connection</b> {in_some([p[1] for p in noted])}: from "
                          f"{esc(pub_short)}’s documentation, from the data, or a dated judgment, on each variable’s "
                          "page under Across releases.")
-        who = [p for p in pairs if any("who is included" in x for x, _ in self.real_items(p[3]))]
+        who = [p for p in pairs if any("who is included" in x for x, _ in changed(p))]
         if who:
             judged = [p for p in who if "universe_changed" in p[3]["judged"]]
             stated = [p for p in who if p not in judged]
@@ -200,8 +202,25 @@ class SiteChangesPages:
                 body[-1] += "</p>"
                 body.append(table(["Variable"] + ([f"Name in {esc(old)}"] if renamed else []) + ["What changed",
                                   "How connected"], [r if renamed else [r[0]] + r[2:] for r in rows]))
-            for which, keys, other in ((old, [k for k in only_old if k[1] == tab], new),
-                                       (new, [k for k in only_new if k[1] == tab], old)):
+            # The same name in both releases, not connected (yellow's ALCDAY4): in both, so listed once, apart, with
+            # the reason, not under each release's "Only in" (alpha round 2, §2.6). Identifiers and design variables
+            # are left unconnected on purpose and stay in their own list below.
+            olds = {k[2].upper(): k for k in only_old if k[1] == tab
+                    and (self.records.get(k) or {}).get("role") not in UNLINKED_ROLES}
+            twins = [(olds[k[2].upper()], k) for k in only_new if k[1] == tab and k[2].upper() in olds
+                     and (self.records.get(k) or {}).get("role") not in UNLINKED_ROLES]
+            if twins:
+                items = []
+                for ka, kb in sorted(twins, key=lambda t: t[1][2].upper()):
+                    la, lb = self.lineage_of(ka), self.lineage_of(kb)
+                    why = self.same_name_reason(la, lb, kb[2]) if la and lb else ""
+                    items.append(f"{var_link(kb)}" + (f" ({esc(why)})" if why else ""))
+                body.append(f"<p><b>In both, under the same name, but not connected:</b> " + ", ".join(items)
+                            + f". {esc(repo)} doesn’t connect them, so each release’s variable has its own page"
+                            " and history.</p>")
+            paired = {k for t in twins for k in t}
+            for which, keys, other in ((old, [k for k in only_old if k[1] == tab and k not in paired], new),
+                                       (new, [k for k in only_new if k[1] == tab and k not in paired], old)):
                 if not keys:
                     continue
                 names = {k[2].upper() for k in (only_new if which == old else only_old) if k[1] == tab}

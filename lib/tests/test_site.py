@@ -101,8 +101,8 @@ def test_two_releases_links_and_changes(tmp_path):
     write_jsonl(root / "metadata" / "releases" / "r2" / "variables.jsonl", r2)
     write_jsonl(root / "metadata" / "links.jsonl", [
         {"from": {"release": "r1", "name": "q1"}, "to": {"release": "r2", "name": "q1"},
-         "relations": ["same_item"], "origin": {"origin": "rule", "rule": "same_name",
-                                                "rule_version": "0.1", "source": "cb"}}])
+         "relations": ["labels_changed"], "origin": {"origin": "rule", "rule": "same_name",
+                                                     "rule_version": "0.1", "source": "cb"}}])
     site.build(root)
     manifest = site.build(root)
     pages = sorted(f for f in manifest["files"] if f.startswith("variables/"))
@@ -226,7 +226,7 @@ def test_change_of_meaning_is_one_page_with_runs(tmp_path):
                 [dict(VARIABLES[0], release="r3", name="q1new", values=[{"code": 1, "label": "yes", "kind": "valid"}])])
     write_jsonl(root / "metadata" / "links.jsonl", [
         {"from": {"release": "r1", "name": "q1"}, "to": {"release": "r2", "name": "q1"},
-         "relations": ["same_item", "codes_changed"], "origin": {"origin": "publisher", "source": "cb"},
+         "relations": ["codes_changed"], "origin": {"origin": "publisher", "source": "cb"},
          "evidence": [{"citation": "Release notes, p. 2", "quote": "Code 9 was dropped."}]},
         {"from": {"release": "r2", "name": "q1"}, "to": {"release": "r3", "name": "q1new"},
          "relations": ["same_item", "renamed"], "origin": {"origin": "publisher", "source": "cb"}}])

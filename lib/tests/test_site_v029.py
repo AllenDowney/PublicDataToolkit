@@ -19,7 +19,8 @@ def test_codes_relabeled_beside_added_codes_are_flagged(tmp_path):
     b = [valid(1, "Under $20,000"), valid(5, "$75,000 to < $100,000"), valid(6, "$100,000 or More")]
     recs = [var("r1", "inc", values=a), var("r2", "inc", values=b),
             var("r1", "q2", values=[valid(1, "Yes")]), var("r2", "q2", values=[valid(1, "Yes"), valid(2, "No")])]
-    root = three_release_repo(tmp_path, recs, [link("r1", "inc", "r2", "inc"), link("r1", "q2", "r2", "q2")])
+    root = three_release_repo(tmp_path, recs, [link("r1", "inc", "r2", "inc", "codes_changed", "labels_changed"),
+                                               link("r1", "q2", "r2", "q2", "codes_changed", "labels_changed")])
     site.build(root)
     changes = read(root, "changes/r1--r2.html")
     assert "codes relabeled as others were added" in changes
@@ -32,7 +33,7 @@ def test_added_missing_code_isnt_a_relabel(tmp_path):
     b = [valid(1, "Yes"), valid(2, "No (not now)"), {"code": -7, "label": "Skipped", "kind": "missing",
                                                      "missing_types": ["skipped"], "origin": PUBLISHER}]
     recs = [var("r1", "q1", values=a), var("r2", "q1", values=b)]
-    root = three_release_repo(tmp_path, recs, [link("r1", "q1", "r2", "q1")])
+    root = three_release_repo(tmp_path, recs, [link("r1", "q1", "r2", "q1", "codes_changed")])
     site.build(root)
     assert "codes relabeled as others were added" not in read(root, "changes/r1--r2.html")
 

@@ -53,8 +53,9 @@ STRLOPER new label for 1 code A rule
 TUBS label A rule
 CASEID nothing in the documentation A rule
 HYST nothing in the documentation A rule
-Only in 2017-2019: EVRMARRY_H (the same name in 2022-2023, not connected; no documented difference, but no source or rule connects them), MAREND01_H (the same name in 2022-2023, not connected; no documented difference, but no source or rule connects them), SECU , SEST , WGT2017_2019 (see Weight and design above).
-Only in 2022-2023: EVRMARRY_H (the same name in 2017-2019, not connected; no documented difference, but no source or rule connects them), FTFMODE , LMARSTAT , MAREND01_H (the same name in 2017-2019, not connected; no documented difference, but no source or rule connects them), RMARIT , SSMARCOH , VECL , VEST , WGT2022_2023 (see Weight and design above).
+In both, under the same name, but not connected: EVRMARRY_H (no documented difference, but no source or rule connects them), MAREND01_H (no documented difference, but no source or rule connects them). pdt-nsfg doesn’t connect them, so each release’s variable has its own page and history.
+Only in 2017-2019: SECU , SEST , WGT2017_2019 (see Weight and design above).
+Only in 2022-2023: FTFMODE , LMARSTAT , RMARIT , SSMARCOH , VECL , VEST , WGT2022_2023 (see Weight and design above).
 Male respondents
 24 variables in both releases.
 Variable What changed How connected

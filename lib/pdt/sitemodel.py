@@ -518,7 +518,7 @@ class SiteModel:
                 and not x.endswith("not documented")]
 
     def change_rank(self, a, b, c):
-        texts = " | ".join(x for x, _ in self.real_items(c))
+        texts = " | ".join(x for x, _ in self.real_items(c) if not x.startswith("the same item, as linked"))
         if c["renumbered"] or c.get("recoded"):
             return 0
         if re.search(r"codes? (added|dropped)|missing-value kinds|data revised", texts):
@@ -660,6 +660,18 @@ class SiteModel:
                  "range_changed": "valid range" in {w for w, _ in items},
                  "renamed": a["name"].upper() != b["name"].upper(),
                  "rescaled": False}                  # never visible in the documentation (PISA ESCS)
+        recoded_out = [(c, va[c].get("label"), vb[c].get("label")) for c in recoded]
+        if link and "same_item" in (link.get("relations") or []):
+            # A same_item link says the two are the same item, by the publisher's word or a rule that compared them
+            # (alpha round 2, §2.6: NHIS's "SA" / "Sample Adult" label; a skip instruction's section number a rule
+            # strips). What the documentation's text still shows is listed as that, not as a change, so the page and
+            # the link agree and "Check first" doesn't count it.
+            kept = ("name (", "implied decimals", "kind of value")     # facts about the values, not the text
+            noise = [x for x, _ in items if not x.endswith("documented") and not x.startswith(kept)]
+            items = [(x, imp) for x, imp in items if x.endswith("documented") or x.startswith(kept)]
+            if noise:
+                items.append((f"the same item, as linked; the documentation differs in {', '.join(noise)}", False))
+            renumbered, recoded_out = [], []
         if "data_revised" in (link or {}).get("relations", []):
             items.append((f"data revised ({self.how_linked(link)})", True))
         for r in (link or {}).get("relations", []):
@@ -668,8 +680,7 @@ class SiteModel:
                 items.append((f"{self.PLAIN_RELATIONS[r][0].lower()} ({self.how_linked(link)})", True))
         items.sort(key=lambda x: not x[1])          # what matters for combining first
         return {"items": items, "renumbered": renumbered, "codes": rows, "texts": texts, "absent": absent,
-                "recoded": [(c, va[c].get("label"), vb[c].get("label")) for c in recoded],
-                "judged": judged}
+                "recoded": recoded_out, "judged": judged}
 
     # ------------------------------------------------------------- terms the facts use
 
