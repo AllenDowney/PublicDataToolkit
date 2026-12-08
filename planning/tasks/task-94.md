@@ -317,6 +317,20 @@ Findings:
 7. **Publisher ranges that exclude real values.** WTKG3's documented range starts at 2300, but CDC's SAS code makes 2268 (50 lb) in every year, so 5-29 values a year are unresolved codes. A check could compare a range with the data's values and suggest the bound.
 8. **Bumping a build rule's version rewrites every record's provenance.** A one-word rule change touched 401 records. That's correct, but it makes a review diff hard to read. A record could carry the rule versions once, at the release level.
 
+### codes_extended, yellow: pdt-brfss branch v060-codes-extended, b945350 (2026-12-08)
+
+The branch is local, for main to merge at the v0.6.0 sweep. It has no views commit, because v060 is untagged. Checked with an archive of v060 (53e39cc): 0 failures, C13 0 inferred.
+- **Rule brfss_codes_extended** (build_links 0.4) links two releases when they have the same label, text and range, and codes were only added or removed, with every shared code keeping its label and kind. It made 26 links: _STATE 9, IYEAR 14, SEX 2015 → 2016 (adds 9, Refused), ALCDAY4 2023 → 2024 (code 100) and WTKG3 2015 → 2016 (drops the 99999 code).
+- **By judgment:** ALCDAY5 2015 → 2016 and ALCDAY4 2024 → 2025, where CDC narrowed the ranges to 101-107 and 201-230. Counting the 2014-2016 and 2023-2025 data found no value in the part dropped.
+- **Lineages:** 63 → 35. 21 plain names cover 2011-2025, among them `_STATE`, `IYEAR`, `INCOME3`, `SMOKE100`, `_RACEGR3`, `DIABETE4` and `_INCOMG1`. `SEX` covers 2011-2017 and `ALCDAY4@2022` 2011-2022.
+- **Still split:** ALCDAY4 2022 → 2023, ADDEPEV2 2016 → 2017 and _STSTR 2015 → 2016, where the wording changed; WTKG3 2011 → 2012, where the range moved; and LSATISFY 2012 → 2013 (2012 has no codes).
+
+Findings:
+1. **Merges keep @ names again.** IYEAR's 15 lineages became `IYEAR@2011`, _STATE's `_STATE@2015` and SEX's `SEX@2015`. I renamed them by hand, as for INCOME3 and SEXVAR. That's five hand renames in one repo, so the rule should prefer the plain name (site fixes finding 2).
+2. **A label that repeats the variable's label.** The 2012-2015 codebooks print "2012 Interview Year" and then "2013" with no label, so the same code has a label in one year and none in the next. The repo's rule counts a code label equal to the variable label as none. Other sites will meet the same thing.
+3. **The pages list codes_extended changes by code number** ("codes dropped (21, 42)"). For _STATE, the labels (Kentucky, Pennsylvania) are what a reader needs. The page has them in the records.
+4. **No link for a reworded same-name pair.** Under v060, a `wording_changed` or `codes_changed` link keeps the lineage and starts a new run (§5.5). But this repo's rule, written before that, makes no link when the documentation differs. So ALCDAY4 is two lineages at 2023, where CDC added a parenthesis on drink sizes. Emitting the change relations on same-name pairs, instead of leaving them unlinked, would give one name per item with the change shown. That's a rule choice for each site; it isn't done here.
+
 ## Held site fixes, green: pdt-nhis v060 1f6a3cd, pdt-atus v060 2b9dc79 (2026-12-08)
 
 Local branches named `v060` in both repos. Checked with an archive of v060 at 1194ed7: 0 failures, C13 0 inferred. Each branch's last commit holds views from the untagged v060, to regenerate with the tag at the sweep.
