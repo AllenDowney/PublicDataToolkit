@@ -394,6 +394,13 @@ class SiteVariablePages:
         gaps = [r for r in self.order[pos[rels[0]]:pos[rels[-1]] + 1] if r not in rels]
         if gaps:
             text += f" It isn’t in {esc(', '.join(gaps))}."
+        from .declared import declared_absent
+        for r_ in self.order:
+            gone = None if r_ in rels else declared_absent(self.ds, r_, lineage.latest.table, [m[2] for m in members])
+            if gone:
+                note_ = " ".join((gone.get("note") or "").split())
+                text += (f" {esc(pub_short)}’s {esc(r_)} file doesn’t have it" + (f": {esc(note_)}" if note_ else "")
+                         + f" ({self.source_ref(gone['source'])}).")
         derived = self.is_derived(lineage)
         nothing_text = "nothing in its label or codes" if derived else "nothing in the documentation"
         if derived:

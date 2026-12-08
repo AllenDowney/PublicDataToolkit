@@ -428,6 +428,13 @@ def check_references(repo, result):
         for s in r.get("sources", []):
             if s not in source_ids:
                 result.fail("C2", f"release {r['id']}: unknown source {s}")
+        for a in r.get("absent") or []:
+            if a["source"] not in source_ids:
+                result.fail("C2", f"release {r['id']}: absent {a['name']}: unknown source {a['source']}")
+            held = {rec["name"].lower() for rec in repo.tables.get(r["id"], {}).get(a.get("table"), [])}
+            if a["name"].lower() in held:
+                result.report("C2", f"warning: release {r['id']} declares {a['name']} absent, but has a record "
+                                    f"of it; remove one or the other")
         if r.get("key") and not r.get("tables"):
             names_here = {rec["name"] for rec in repo.tables[r["id"]].get(None, [])}
             for col in r["key"]:

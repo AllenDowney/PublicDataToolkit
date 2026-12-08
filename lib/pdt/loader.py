@@ -43,6 +43,7 @@ import pandas as pd
 
 from . import __version__, lineages
 from .check import Repo
+from .declared import declared_absent
 from .design import (METHODS, effective_design, replicate_columns, replicate_sets, variance_formula,
                      weight_names, weights_by_wave)
 from .extract import corrected, extract
@@ -119,6 +120,10 @@ class LoadReport:
             for rel, b in col["by_release"].items():
                 by.setdefault(b["source"] if b.get("source") else f"-- {b['status']}", []).append(rel)
             lines.append(f"{name}: " + "; ".join(f"{span(rels, order)} {what}" for what, rels in by.items()))
+        absent = [{"release": rel, "column": name, "text": (b["absent"]["note"] or "") + f" ({b['absent']['source']})"}
+                  for name, col in self.columns.items() for rel, b in col["by_release"].items() if b.get("absent")]
+        for (column, text), rels in _grouped(absent, ("column", "text")):
+            lines.append(f"  {column} ({span(rels, order)}): not in the publisher's release: {text.strip()}")
         for (column, kind, detail), rels in _grouped(self.transforms, ("column", "kind", "detail")):
             lines.append(f"  {column} ({span(rels, order)}): {kind}: {detail}")
         for (column, cid, conf, fld), rels in _grouped(self.corrections, ("column", "id", "confidence", "field")):
@@ -277,13 +282,17 @@ def _check_missing(spec, what):
 
 
 def _availability(entry, repo, ds, rel, tab):
-    """present, not_connected, absent_from_release or not_in_repo, for a release without a member."""
+    """not_declared, not_connected, absent_from_release or not_in_repo, for a release without a member:
+    absent_from_release when the release declares the publisher's file lacks it (or the repo holds
+    whole files), not_in_repo when it's only outside this repository's selection."""
     if entry.get("concept"):
         return "not_declared"
     names = {m["name"].lower() for m in entry["members"]}
     for rec in repo.tables[rel].get(tab, []):
         if rec["name"].lower() in names:
             return "not_connected"
+    if declared_absent(ds, rel, tab, names | {entry["name"].lower()} | {a.lower() for a in entry.get("aliases", [])}):
+        return "absent_from_release"
     return "absent_from_release" if ds.get("scope_unit") == "files" else "not_in_repo"
 
 
@@ -700,6 +709,10 @@ def load(repo, variables, table=None, releases="current", waves=None, version=No
             if not here:
                 status = _availability(entry, r, ds, rel, table)
                 col["by_release"][rel] = {"status": status, "source": None}
+                said = declared_absent(ds, rel, table, [m["name"] for m in entry["members"]] + [entry["name"]])
+                if said:
+                    col["by_release"][rel]["absent"] = {"source": said["source"],
+                                                        "note": " ".join((said.get("note") or "").split()) or None}
                 report.availability.setdefault(entry["name"], {})[rel] = status
                 continue
             m = here[0]["name"]

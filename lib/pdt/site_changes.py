@@ -15,6 +15,7 @@ from .views import (AVAIL_DIMS, generator_hash, inputs_hash, natural, origin_tex
 from .universe import universe_by_wave, universe_text
 from . import vocab
 
+from .declared import declared_absent
 from .sitecommon import *  # noqa: F401,F403
 
 
@@ -48,7 +49,9 @@ class SiteChangesPages:
         elif self.ds.get("scope"):
             body.append(f"<p>{esc(repo)} includes selected variables ({esc(' '.join(self.ds['scope'].split()))}), "
                         f"so “only in one release” means only in {esc(repo)}’s selection, not that the variable "
-                        f"is missing from {esc(pub_short)}’s files.</p>")
+                        f"is missing from {esc(pub_short)}’s files"
+                        + (", unless it says so" if any(r.get("absent") for r in self.ds.get("releases", [])) else "")
+                        + ".</p>")
         srcs = {s.get("id"): s for s in self.repo.sources.get("sources", [])}
         notes = [s for s in (rels.get(new) or {}).get("sources") or [] if srcs.get(s, {}).get("kind") == "release_notes"]
         if notes:
@@ -208,7 +211,12 @@ class SiteChangesPages:
                 items = []
                 for k in sorted(keys, key=lambda k: (k[2] in design_names, k[2].upper())):
                     text = var_link(k)
-                    if k[2].upper() in names:
+                    gone = declared_absent(self.ds, other, tab, [k[2]])
+                    if gone:
+                        note_ = " ".join((gone.get("note") or "").split()).rstrip(".")
+                        text += (f" (not in {esc(pub_short)}’s {esc(other)} file" + (f": {esc(note_)}" if note_ else "")
+                                 + f"; {self.source_ref(gone['source'])})")
+                    elif k[2].upper() in names:
                         twin = next(x for x in (only_new if which == old else only_old)
                                     if x[1] == tab and x[2].upper() == k[2].upper())
                         la, lb = self.lineage_of(k), self.lineage_of(twin)

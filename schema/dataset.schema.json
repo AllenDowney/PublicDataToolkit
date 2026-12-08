@@ -525,6 +525,21 @@
               "additionalProperties": false
             }
           },
+          "absent": {
+            "description": "Variables the publisher's release lacks, though other releases have them: a question not asked that year, or one the publisher dropped from a cumulative file (STANDARD.md \u00a72.1). load reports them as absent_from_release, and the pages say so, instead of 'not in this repository'.",
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {"description": "The variable's name in the releases that have it (any of its names).", "$ref": "common.schema.json#/$defs/name"},
+                "table": {"$ref": "common.schema.json#/$defs/id"},
+                "source": {"description": "Id in sources.yaml of the document that shows it's absent: the codebook, a user's guide, release notes.", "$ref": "common.schema.json#/$defs/id"},
+                "note": {"type": "string"}
+              },
+              "required": ["name", "source"],
+              "additionalProperties": false
+            }
+          },
           "revisions": {
             "description": "Reissues of this release's files by the publisher, without a new release (STANDARD.md \u00a72.1), e.g. NHTSA's December 2020 revision of the 2017 FARS data.",
             "type": "array",

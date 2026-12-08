@@ -693,3 +693,23 @@ def test_weights_by_wave_and_replicates(tmp_path):
     assert "each row gets its year's weight (FW, F20)" in using
     assert "Replicate weights for standard errors: FW001 to FW004 (4), the replicates of FW only, not F20" in using
     assert "Var(θ) = 4/4" in using and 'for i in range(1, 5)], table=\'rep\'' in using
+
+
+def test_absent_from_release_declared(nsfg_like):
+    """Alpha round 2, §2.4: a release declares a variable its publisher's file lacks (CDC dropped q43 from
+    the 2025 YRBS file; NCHS didn't ask LONELY_A before 2024). load reports absent_from_release with the
+    note, not not_in_repo; the check warns when the release also has a record of it."""
+    from pdt.check import Repo, Result, check_references
+    path = nsfg_like / "dataset.yaml"
+    ds = yaml.safe_load(path.read_text())
+    ds["releases"][0]["absent"] = [{"name": "kid", "table": "f", "source": "dat", "note": "Not asked in r1."}]
+    path.write_text(yaml.safe_dump(ds))
+    rep = load(nsfg_like, ["KID"], table="f").report
+    assert rep.availability["KID"] == {"r1": "absent_from_release", "r2": "not_in_repo", "r3": "present"}
+    assert rep.columns["KID"]["by_release"]["r1"]["absent"] == {"source": "dat", "note": "Not asked in r1."}
+    assert "  KID (r1): not in the publisher's release: Not asked in r1. (dat)" in str(rep)
+    ds["releases"][2]["absent"] = [{"name": "KID", "table": "f", "source": "dat"}]
+    path.write_text(yaml.safe_dump(ds))
+    result = Result()
+    check_references(Repo.load(nsfg_like), result)
+    assert any("r3 declares KID absent, but has a record of it" in m for m in result.reports)
