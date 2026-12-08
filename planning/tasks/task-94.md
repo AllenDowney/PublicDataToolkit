@@ -1,0 +1,11 @@
+# Task 94 — Alpha testing round 2: new releases and an analysis for each
+
+The plan: [`../alpha_round_2.md`](../alpha_round_2.md).
+
+## Description
+
+The NSFG round (Tasks 84–93) found problems that no review found. It did this by ingesting a new release (2024–2025) and running a real analysis through pdt-nsfg (MarriageNSFG's divorce post). Repeat it with a few datasets that have releases newer than their sites, each with an analysis that could be a blog post.
+
+## Progress
+
+- 2026-12-08 (Allen): asked for candidates. Main checked every site against its publisher. Newer releases: BRFSS 2024 and 2025, NHIS 2025, CPS ASEC 2026, YRBS 2025, PISA 2025. None for the other sites; NCVS's newer years can't be published. Recommended BRFSS, CPS ASEC and YRBS. Waiting on Allen's choice.

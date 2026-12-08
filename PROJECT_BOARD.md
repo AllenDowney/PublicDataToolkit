@@ -391,3 +391,7 @@ Several Claude threads work at once. The coordinator is the thread named **"main
 ### Task 93 — pdt-nsfg #11 and #12: when the first marriage ended
 
 `DONE (2026-12-02)`: published in data release data-2026-12-02.1; #11 and #12 closed. #11: a female concept for the date the first marriage ended (DISFIRST 1982 and 1988, MARDIS01 from 1995), the lineages that start late (MARDIS01 and MAR1DISS have 1995), women's MAR1DISS from 2015-2017, and first_separation_date's changing universe. #12: men's 2002 MAREND01_H from NCHS's MAREND1 instead of MARREND4, and men's 2002 MAR1DISS. From MarriageNSFG's divorce analysis. Details: [`planning/tasks/task-93.md`](planning/tasks/task-93.md).
+
+### Task 94 — Alpha testing round 2: new releases and an analysis for each
+
+`TODO`. Repeat the NSFG round, where ingesting a new release and a real analysis (the divorce post) found more problems than any review. Candidates with releases newer than their sites: BRFSS 2024–2025 (is obesity falling?), CPS ASEC 2026 (young adults' marriage and living arrangements), YRBS 2025 (did teen mental health turn around?); alternates NHIS 2025 with ATUS (loneliness) and PISA 2025. Plan: [`planning/alpha_round_2.md`](planning/alpha_round_2.md). Details: [`planning/tasks/task-94.md`](planning/tasks/task-94.md).
