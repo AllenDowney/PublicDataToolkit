@@ -370,3 +370,23 @@ Local branches named `v060` in both repos. Checked with an archive of v060 at 11
 - §2.5: a release's `repo_note` appears on the release page, the variable pages of that release, Using's combine section (both the cumulative and the stacking forms), and once per release in `load`'s report. STANDARD §2.1 says how it differs from `note` and `revisions`.
 - 547 tests pass. The held site fixes (pdt-atus #4, pdt-nhis #1, q43) can now use `repo_note` and `absent`.
 - 2026-12-08: red's obesity blog draft ready for Allen (~/ObesityBRFSS blog/obesity_glp1.md, 4b94b5f, about 1,830 words), reviewed cold. Framing: Gallup's reported fall (39.9% to 37.0%) against two CDC surveys showing a plateau since about 2021. Blue's v060 group 3 done (18a5c9a, 9d81693, 1194ed7); held site fixes started on v060 branches (green: pdt-atus #4, pdt-nhis #1; orange: q43). Pre-0.6.0 files keep a printed warning (main's decision).
+
+### §2.6 and §2.7, with the round's follow-ups (v060 d1ba338 to 5754341)
+
+- §2.6, the changes page follows the link (d1ba338). Under a `same_item` link, documentation differences show as "the same item, as linked; the documentation differs in …", not as changes, and "Check first" doesn't count them. Facts about the values stay changes: implied decimals, kind of value, a rename. Publisher and rule links that aren't `same_item` keep every difference. A blanket filter by relations hid real differences (GSS dwellpre and strvbias, CPS FPOVCUT), so it was dropped. An unconnected pair with the same name is listed once, as "In both, under the same name, but not connected".
+- §2.6, a fact the newest record lacks (1b56979) falls back to the newest record in the same run that has it, naming that release. This covers the variable page's description and notes, and the table shard's label and question.
+- §2.6, the rest (5bca91c). The release page lists the release's other documents below the file table. "The same name in other releases" names the other variable in each release. A stub for a later name says "a later name". agent/index.md leaves out groups with no member in the current releases.
+- Follow-ups (3380368):
+  - `repo_note` reaches every variable page and USING, with one release or several, in its own section.
+  - `load` prints a note's first sentence and says where the rest is.
+  - Absent releases are listed once per note.
+  - A derived variable is paired on the changes page (NSFG EVRMARRY_H, MAREND01_H; pdt-nhis OBESE_H).
+- §2.7:
+  - `pdt views` regenerates an existing `export/daaf/`, or skips it with one line when there's no domain (b229de4).
+  - C6 warns on U+FFFD, on implied decimals on labeled codes, and on a code labeled missing but typed valid. A release has `terms_reviewed_on` and `terms_note` (d4364a5, 5754341).
+  - `pdt download` records sha256, bytes and fetched_on in sources.yaml, keeping comments (8dcaac5).
+  - `pdt diff-release REPO OLD NEW` reports slice variables absent, changed or new, and entry and empty-field counts (53e39cc).
+  - C14 warns about links whose coded variables share no value, compares a superseding cumulative release's linked variables wave by wave, and flags labels blanked under the same codes (a674e48). It skips identifiers, weights, continuous variables and per-release constants. On 9 sites, the findings are NSFG's SEST (`same_item` while renumbered each cycle) and its 2011–2013 "." codes, which lost "INAPPLICABLE". `pdt check` judges data files by split hash.
+  - A record's `repo_note` (5754341). C2's concept clash now names the variable.
+- Not done (the spec's "if time allows"): the shared next-release link helper, and a generated README status line.
+- 562 tests pass.
