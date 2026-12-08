@@ -49,3 +49,18 @@ def test_labels_blanked_in_a_new_release(tmp_path):
     root = make(tmp_path / "b", rels, {("r1", None): [coded("r1", "Yes")], ("r2", None): [coded("r2", "")]},
                 {("r1", None): pd.DataFrame({"Q": [1]}, dtype=object), ("r2", None): pd.DataFrame({"Q": [1]}, dtype=object)})
     assert "1 variables have the same codes as the release before but no value labels" in reports(root)
+
+
+def test_a_same_item_link_with_few_values_in_common_warns(tmp_path):
+    """BRFSS _STSTR 2012 -> 2013: strata redefined under a same_item link, a few codes in common by chance.
+    Free text ("other, specify") with many values isn't compared."""
+    rels = [("r1", "current", None, {}, {}), ("r2", "current", None, {}, {})]
+    st = lambda rel: rec(rel, None, "ST", role="design", measure="categorical")
+    os_ = lambda rel: rec(rel, None, "OTHER_OS", storage_type="string")
+    root = make(tmp_path / "f", rels, {("r1", None): [st("r1"), os_("r1")], ("r2", None): [st("r2"), os_("r2")]},
+                {("r1", None): pd.DataFrame({"ST": list(range(100)), "OTHER_OS": [f"a{i}" for i in range(100)]}, dtype=object),
+                 ("r2", None): pd.DataFrame({"ST": list(range(95, 295, 2)), "OTHER_OS": [f"b{i}" for i in range(100)]}, dtype=object)},
+                [link(("r1", n), ("r2", n), ["same_item"], tab=None) for n in ("ST", "OTHER_OS")])
+    text = reports(root)
+    assert "same_item links whose two variables have less than half their values in common" in text
+    assert "r1 ST -> r2 ST (3 values in common, of 100 and 100)" in text and "OTHER_OS" not in text

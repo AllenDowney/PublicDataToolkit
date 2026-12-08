@@ -1441,7 +1441,9 @@ def check_data(repo, result):
 C14_SAME = {"same_item", "labels_changed", "renamed"}       # links that say the values mean the same
 C14_ROLES = ("identifier", "weight", "design")              # renumbered legitimately (NHIS PSTRAT), skipped
 C14_SHOWN = 10
-C14_DISTINCT = 60          # more distinct values than this on either side: not a coded variable, not compared
+C14_DISTINCT = 60          # more distinct values than this: compared only if the records say it's coded
+C14_MAX = 5000             # more than this on either side: not compared
+C14_SHARE = 0.5            # a same_item link whose values in common are less than this share of either side warns
 
 
 def _distinct(frame, name):
@@ -1455,14 +1457,16 @@ def check_links_in_data(repo, frames, result):
     - A same_item, labels_changed or renamed link whose two variables have no value in common in the data
       (green 2: a design variable that changed every value passes a documentation-only rule). Identifiers,
       weights and design variables are skipped, since publishers renumber them, unless the link is same_item
-      with no note. Only coded variables are compared (at most C14_DISTINCT values on each side), and a variable
-      holding one value per release (a survey year) is skipped.
+      with no note. Only coded variables are compared: at most C14_DISTINCT values on each side, or categorical,
+      ordinal or with labeled codes (BRFSS _STSTR); a variable holding one value per release is skipped.
+    - A same_item or renamed link whose values in common are less than half of either side's (C14_SHARE): codes
+      redefined under the link (BRFSS _STSTR 2012 -> 2013).
     - For a cumulative release that supersedes another, each linked variable's values in the shared waves,
       wave by wave (orange 5 and 9: pdt-yrbss's same_answers, as a check).
     - Labels blanked: the same name and codes in consecutive releases, labeled in the first, blank in the second
       (orange 8). This part reads only the records."""
     recs = {(rel, tab, r["name"]): r for (rel, tab), (_, records) in frames.items() for r in records}
-    disjoint, compared = [], 0
+    disjoint, few, compared = [], [], 0
     for link in repo.links:
         a = (link["from"].get("release"), link["from"].get("table"), link["from"]["name"])
         b = (link["to"].get("release"), link["to"].get("table"), link["to"]["name"])
@@ -1483,14 +1487,28 @@ def check_links_in_data(repo, frames, result):
         va, vb = _distinct(fa, a[2]), _distinct(fb, b[2])
         if len(va) == 1 and len(vb) == 1:
             continue        # one value in each release labels the release (NHIS SRVY_YR): a different one is expected
-        if len(va) > C14_DISTINCT or len(vb) > C14_DISTINCT:
-            continue        # amounts, dates and ids (CPS FPOVCUT, NSFG CMINTVW, MEPS EVNTIDX) move each release; only
-                            # for a coded variable is having no value in common evidence against the link
+        coded = lambda r: r.get("measure") in ("categorical", "ordinal") or any(
+            v.get("kind") == "valid" and v.get("label") for v in r.get("values") or [])
+        many = len(va) > C14_DISTINCT or len(vb) > C14_DISTINCT
+        if many and not (coded(recs[a]) and coded(recs[b])):
+            continue        # amounts, dates, ids and free text (CPS FPOVCUT, HINTS's "other, specify") move each release
+        if len(va) > C14_MAX or len(vb) > C14_MAX:
+            continue
         compared += 1
-        if va and vb and not va & vb:
+        shared = len(va & vb)
+        if va and vb and not shared:
             disjoint.append(f"{a[0]} {a[2]} -> {b[0]} {b[2]} ({', '.join(sorted(rels))})")
+        elif va and vb and rels <= {"same_item", "renamed"} and min(shared / len(va), shared / len(vb)) < C14_SHARE:
+            # a redefinition under a same_item link (BRFSS _STSTR 2012 -> 2013: _STATE x 1000 + 3 digits, then
+            # _STATE x 10000 + 4 digits; 24 codes in common of about 1,100 and 1,300)
+            few.append(f"{a[0]} {a[2]} -> {b[0]} {b[2]} ({shared:,} values in common, of {len(va):,} and {len(vb):,})")
     if compared:
-        result.report("C14", f"{compared} links compared in the data; {len(disjoint)} with no value in common")
+        result.report("C14", f"{compared} links compared in the data; {len(disjoint)} with no value in common, "
+                             f"{len(few)} same_item links with few")
+    if few:
+        result.report("C14", "warning: same_item links whose two variables have less than half their values in common "
+                              "(redefined codes?): " + "; ".join(few[:C14_SHOWN])
+                      + (f"; and {len(few) - C14_SHOWN} more" if len(few) > C14_SHOWN else ""))
     if disjoint:
         result.report("C14", "warning: links whose two variables share no value in the data (check the link, or "
                               "whether the values were recoded): " + "; ".join(disjoint[:C14_SHOWN])
