@@ -104,3 +104,21 @@ def test_a_records_repo_note_shows_beside_the_description(tmp_path):
     page = read(root, "variables/bmi.html")
     assert "Body mass index." in page and "’s note</h2>" in page and "From self-reported height and weight." in page
     assert "yellow, 2026-12-08" in page
+
+
+def test_absent_in_another_table_shows_on_the_page(tmp_path):
+    """Green: LONELY_A isn't in 2016-2018's samadult; the adult lineage's page says so."""
+    import yaml
+    from pdt.check import run as run_all
+    from test_check import DATASET, make_repo, write_jsonl
+    ds = dict(DATASET, releases=[{"id": "r1", "label": "R1", "status": "current", "sources": ["cb"],
+                                  "tables": [{"id": "samadult", "label": "Sample adult", "sources": ["cb"]}],
+                                  "absent": [{"name": "LONELY_A", "table": "samadult", "source": "cb",
+                                              "note": "Not asked before 2024"}]},
+                                 {"id": "r2", "label": "R2", "status": "current", "sources": ["cb"],
+                                  "tables": [{"id": "adult", "label": "Adult", "sources": ["cb"]}]}])
+    root = make_repo(tmp_path, dataset=ds, variables=[], groups=[], corrections=[])
+    write_jsonl(root / "metadata" / "releases" / "r1" / "samadult" / "variables.jsonl", [dict(var("r1", "SEX"), table="samadult")])
+    write_jsonl(root / "metadata" / "releases" / "r2" / "adult" / "variables.jsonl", [dict(var("r2", "LONELY_A"), table="adult")])
+    site.build(root)
+    assert "r1 file doesn’t have it: Not asked before 2024" in read(root, "variables/adult/LONELY_A.html")

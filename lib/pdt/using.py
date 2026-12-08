@@ -259,6 +259,9 @@ def render_using(repo, header):
                  ", ".join(f"`{c['id']}`" for c in concepts) + "). This repository declares them as concepts, "
                  "listed in `agent/index.md`; `load` takes a concept's name and gives each release's variable in "
                  "one column, and its report says which.")
+        if any(m.get("table") for c in concepts for m in c["members"]):
+            text += (" Some concepts cross tables, where the publisher moved a variable to another file: ask "
+                     "for concepts alone, without `table=`, and `load` reads each release from its members' table.")
     out.append(text + " The names are kept in `metadata/lineages.jsonl` and don't change when releases are "
                "added: a renamed variable keeps its old name as an alias, and a name that turns out to cover "
                "two variables is retired, and `load` names its successors instead of guessing.\n")

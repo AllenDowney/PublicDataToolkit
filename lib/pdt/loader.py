@@ -179,7 +179,8 @@ def _table_def(ds, rel, tab):
     return next((t for t in release.get("tables") or [] if t["id"] == tab), None)
 
 
-def _releases(ds, repo, releases, table):
+def _chosen(ds, repo, releases):
+    """The releases asked for, in release order."""
     order = release_order(ds)
     status = {r["id"]: r.get("status") for r in ds.get("releases", [])}
     if releases == "current":
@@ -194,10 +195,65 @@ def _releases(ds, repo, releases, table):
     for r in chosen:
         if r not in repo.tables:
             raise LoadError(f"no release {r!r}; releases: {order}")
+    return chosen
+
+
+def _concept_tables(ds, repo, chosen, names):
+    """{release: table} when every name is a concept and their members say each release's table (NHIS changed
+    tables at its 2019 redesign: samadult, then adult); else None. Each release's frame is one file, so the
+    concepts must agree on a release's table."""
+    concepts = {c["id"].lower(): c for c in ds.get("concepts") or []}
+    if not names or not all(n.lower() in concepts for n in names):
+        return None
+    tables, by = {}, {}
+    for n in names:
+        c = concepts[n.lower()]
+        for m in c["members"]:
+            t = m.get("table", c.get("table"))
+            if m["release"] in chosen:
+                by.setdefault(m["release"], {}).setdefault(t, []).append(c["id"])
+    for rel, ts in by.items():
+        if len(ts) > 1:
+            raise LoadError(f"in release {rel}, " + "; ".join(f"{', '.join(cs)} {'is' if len(cs) == 1 else 'are'} in "
+                                                             f"table {t}" for t, cs in ts.items())
+                            + ": one load reads one table per release, so load them in separate calls (with "
+                              "table=), or join the tables yourself")
+        tables[rel] = next(iter(ts))
+    return tables
+
+
+def _tables(ds, repo, releases, table, names):
+    """({release: table}, used, skipped): the table each release is read from. table= gives it for every release;
+    without it, in a dataset with tables, concepts whose members name their tables give it per release (§5.6)."""
+    chosen = _chosen(ds, repo, releases)
     has_tables = {r: any(t is not None for t in repo.tables[r]) for r in chosen}
     if any(has_tables.values()) and table is None:
+        per = _concept_tables(ds, repo, chosen, names)
+        if per:
+            used = [r for r in chosen if r in per and per[r] in repo.tables[r]]
+            skipped = {r: "none of these concepts has a member in it" for r in chosen if r not in per}
+            skipped.update({r: f"no {per[r]} table" for r in chosen if r in per and per[r] not in repo.tables[r]})
+            if not used:
+                raise LoadError(f"none of the releases {chosen} has a member of these concepts")
+            return per, used, skipped
+    used, skipped = _releases(chosen, repo, has_tables, table)
+    return {r: table for r in used}, used, skipped
+
+
+def _tables_text(T, used, repo):
+    """The report's table: one id, or each table with its releases ("samadult (2016–2018), adult (2019–2025)")."""
+    tabs = list(dict.fromkeys(T[r] for r in used))
+    if len(tabs) <= 1:
+        return tabs[0] if tabs else None
+    order = release_order(repo.dataset)
+    return ", ".join(f"{t} ({span([r for r in used if T[r] == t], order)})" for t in tabs)
+
+
+def _releases(chosen, repo, has_tables, table):
+    if any(has_tables.values()) and table is None:
         tables = sorted({t for r in chosen for t in repo.tables[r] if t is not None})
-        raise LoadError(f"these releases have tables; name one with table=: {tables}")
+        raise LoadError(f"these releases have tables; name one with table=: {tables} (or ask only for concepts "
+                        "whose members say each release's table)")
     used, skipped = [], {}
     for r in chosen:
         if table is not None and table not in repo.tables[r]:
@@ -219,11 +275,11 @@ def _waves_held(repo, rel, tab, wave_col):
     return waves
 
 
-def _check_overlap(ds, repo, used, tab):
+def _check_overlap(ds, repo, used, T):
     wave_col = ((ds.get("dimensions") or {}).get("wave") or {}).get("column")
     if not wave_col or len(used) < 2:
         return
-    held = {r: _waves_held(repo, r, tab, wave_col) for r in used}
+    held = {r: _waves_held(repo, r, T[r], wave_col) for r in used}
     for i, a in enumerate(used):
         for b in used[i + 1:]:
             both = held[a] & held[b]
@@ -234,7 +290,7 @@ def _check_overlap(ds, repo, used, tab):
                     f"use waves= to choose {wave_col} values.")
 
 
-def _resolve(entries, repo, used, tab, name):
+def _resolve(entries, repo, used, tab, name, by_member_table=False):
     """The lineage entry for a name in a table, or LoadError (planning/renumbered_names.md, §6).
 
     - `release:name` is that release's record (sadc-2021:q65), whatever lineage holds it.
@@ -245,6 +301,8 @@ def _resolve(entries, repo, used, tab, name):
       - otherwise they're one variable split by a missing link (BRFSS INCOME3, INCOME3@2025): the lineage
         named exactly that, else the latest, with a caution naming the rest (entry["_caution"]).
     - A retired name is refused with its successors; a concept's id gives the concept."""
+    if by_member_table:                 # concepts across tables: the names are all concepts (_concept_tables)
+        return _concept(repo, tab, name, any_table=True)
     mine = [e for e in entries if e.get("table") == tab]
     active = [e for e in mine if e.get("status", "active") == "active"]
     recs = {(r, t, rec["name"]): rec for r, ts in repo.tables.items() for t, rs in ts.items() if t == tab for rec in rs}
@@ -315,14 +373,18 @@ def _resolve(entries, repo, used, tab, name):
     return {**primary, "_caution": caution}
 
 
-def _concept(repo, tab, name):
+def _concept(repo, tab, name, any_table=False):
     """A declared concept (STANDARD.md §5.6) as a lineage-like entry: its members are each release's
-    variable for it. The entry carries the concept, for the report."""
+    variable for it, each in its own table when it names one (NHIS samadult, then adult). The entry carries
+    the concept, for the report. any_table: match the concept whatever its table (concepts across tables)."""
     for c in repo.dataset.get("concepts") or []:
-        if c.get("table") == tab and c["id"] == name:
-            return {"name": c["id"], "table": tab, "concept": c,
-                    "members": [{"release": m["release"], **({"table": tab} if tab else {}), "name": m["name"]}
-                                for m in c["members"]]}
+        if (any_table or c.get("table") == tab) and c["id"].lower() == name.lower():
+            ctab = c.get("table")
+            members = []
+            for m in c["members"]:
+                t = m.get("table", ctab)
+                members.append({"release": m["release"], **({"table": t} if t else {}), "name": m["name"]})
+            return {"name": c["id"], "table": ctab, "concept": c, "members": members}
     return None
 
 
@@ -442,7 +504,7 @@ def _split_check(path, rel, records, names, allow_stale, report):
     report.warnings.append(f"allow_stale: {text}")
 
 
-def _check_built(root, repo, used, tab, entries, allow_stale, report):
+def _check_built(root, repo, used, T, entries, allow_stale, report):
     """Refuse a release that isn't fully built (alpha round 2, §2.1): no records, no data file, a file
     of another release, or lineages.jsonl behind the records. A file whose variables split differently
     from their records now is refused per variable, as each release is read (_split_check); a file from
@@ -453,6 +515,7 @@ def _check_built(root, repo, used, tab, entries, allow_stale, report):
     from .common_format import PROCESSED, file_name
     problems, keep = [], []
     for rel in used:
+        tab = T[rel]
         path = Path(root) / PROCESSED / file_name(repo.dataset["id"], rel, tab)
         if not repo.tables[rel].get(tab):
             problems.append((rel, f"release {rel} has no records" + (f" in table {tab}" if tab else "")
@@ -475,9 +538,9 @@ def _check_built(root, repo, used, tab, entries, allow_stale, report):
                                            "before PublicDataToolkit v0.6.0, so it can't say whether any value "
                                            "changed; run `make data` to be sure")
     # lineages.jsonl against the records of the releases being loaded
-    held = {(rel, tab, x["name"]) for rel in keep for x in repo.tables[rel].get(tab) or []}
+    held = {(rel, T[rel], x["name"]) for rel in keep for x in repo.tables[rel].get(T[rel]) or []}
     members = {lineages.key(m) for e in entries if e.get("status", "active") == "active"
-               for m in e["members"] if m["release"] in keep and m.get("table") == tab}
+               for m in e["members"] if m["release"] in keep and m.get("table") == T[m["release"]]}
     gone, unlisted = sorted(members - held), sorted(held - members)
     stale_lineages = bool(gone or unlisted)
     if stale_lineages:
@@ -646,7 +709,9 @@ def load(repo, variables, table=None, releases="current", waves=None, version=No
         own name for a variable, in any case; `release:name` is one release's record (sadc-2021:q65).
         A plain name that means different items in different releases is refused, with what it is
         in each; one variable split by a missing link is read with a caution naming its other parts.
-    table: required when the releases have tables.
+    table: required when the releases have tables, unless every name is a concept whose members say
+        each release's table (NHIS: samadult before 2019, adult after); then each release is read
+        from its members' table, and the report gives each release's table.
     releases: "current" (every current release; refused if their waves overlap), a list, or one id.
     waves: for a dataset with a wave column (GSS year), the waves to keep.
     version: the data release's tag (data-YYYY-MM-DD); without it, the latest, with a warning.
@@ -707,23 +772,23 @@ def load(repo, variables, table=None, releases="current", waves=None, version=No
         _check_missing(replace, f"missing_by[{var!r}]")
     r = Repo.load(root)
     ds = r.dataset
-    used, skipped = _releases(ds, r, releases, table)
+    T, used, skipped = _tables(ds, r, releases, table, names)
     if spec:
         from .common_format import file_name
         try:
             remote.fetch_files(root, owner, name, tag, manifest,
-                               [file_name(ds["id"], rel, table) for rel in used])
+                               [file_name(ds["id"], rel, T[rel]) for rel in used])
         except remote.RemoteError as e:
             raise LoadError(str(e)) from None
-    _check_overlap(ds, r, used, table)
+    _check_overlap(ds, r, used, T)
     entries = lineages.read(root)
     if entries is None:
         entries, _ = lineages.update(r)
     wave_col = ((ds.get("dimensions") or {}).get("wave") or {}).get("column")
 
     report = LoadReport(dataset=ds.get("id"), toolkit_version=__version__, data_version=data_version,
-                        table=table, releases={"asked": releases, "used": used, "skipped": skipped})
-    used, entries = _check_built(root, r, used, table, entries, allow_stale, report)
+                        table=_tables_text(T, used, r), releases={"asked": releases, "used": used, "skipped": skipped})
+    used, entries = _check_built(root, r, used, T, entries, allow_stale, report)
     report.releases["used"] = used
     if not spec:
         report.warnings.append("read the local data/processed/ files, not a pinned data release; record the "
@@ -734,7 +799,7 @@ def load(repo, variables, table=None, releases="current", waves=None, version=No
 
     resolved = []
     for name in names:
-        entry = _resolve(entries, r, used, table, name)
+        entry = _resolve(entries, r, used, table, name, by_member_table=table is None and len(set(T.values())) > 1)
         if entry["name"] in [e["name"] for e in resolved]:
             continue
         resolved.append(entry)
@@ -744,14 +809,14 @@ def load(repo, variables, table=None, releases="current", waves=None, version=No
 
     by_entry = {}
     for key, replace in (missing_by or {}).items():
-        entry = _resolve(entries, r, used, table, key)
+        entry = _resolve(entries, r, used, table, key, by_member_table=table is None and len(set(T.values())) > 1)
         if entry["name"] not in [e["name"] for e in resolved]:
             raise LoadError(f"missing_by names {key}, which isn't among the variables asked for")
         by_entry[entry["name"]] = {**(missing or {}), **replace}
-    tdefs = {rel: _table_def(ds, rel, table) or {} for rel in used}
+    tdefs = {rel: _table_def(ds, rel, T[rel]) or {} for rel in used}
     keys = {rel: list(tdefs[rel].get("key") or []) for rel in used}
-    designs = {rel: _design(ds, rel, table, weight,
-                            wave_col if wave_col in {x["name"] for x in r.tables[rel].get(table) or []} else None, r)
+    designs = {rel: _design(ds, rel, T[rel], weight,
+                            wave_col if wave_col in {x["name"] for x in r.tables[rel].get(T[rel]) or []} else None, r)
                for rel in used} if design else {}
     for d in designs.values():           # the replicate sets' load calls name this repo
         for rep in d["replicates"]:
@@ -761,18 +826,23 @@ def load(repo, variables, table=None, releases="current", waves=None, version=No
 
     frames = []
     for rel in used:
-        records, applied = corrected(r, rel, table)
+        tab = T[rel]                   # this release's table: the one asked for, or the concepts' (§5.6)
+        records, applied = corrected(r, rel, tab)
         want, source = [], {}          # source: output column -> its record in this release
         for entry in resolved:
-            here = [m for m in entry["members"] if m["release"] == rel and m.get("table") == table]
+            here = [m for m in entry["members"] if m["release"] == rel and m.get("table") == tab]
             col = report.columns.setdefault(entry["name"], {"lineage": entry["name"], "by_release": {}})
             if len(here) > 1:
                 raise LoadError(f"{entry['name']} has {len(here)} records in release {rel}: "
                                 f"{', '.join(m['name'] for m in here)}; ask for one of them by name")
             if not here:
-                status = _availability(entry, r, ds, rel, table)
+                status = _availability(entry, r, ds, rel, tab)
                 col["by_release"][rel] = {"status": status, "source": None}
-                said = declared_absent(ds, rel, table, [m["name"] for m in entry["members"]] + [entry["name"]])
+                elsewhere_ = [m for m in entry["members"] if m["release"] == rel and m.get("table") != tab]
+                if elsewhere_:      # a concept's member in another table, when table= was given
+                    status = col["by_release"][rel]["status"] = "other_table"
+                    col["by_release"][rel]["table"] = elsewhere_[0].get("table")
+                said = declared_absent(ds, rel, tab, [m["name"] for m in entry["members"]] + [entry["name"]])
                 if said:
                     col["by_release"][rel]["absent"] = {"source": said["source"],
                                                         "note": " ".join((said.get("note") or "").split()) or None}
@@ -781,7 +851,7 @@ def load(repo, variables, table=None, releases="current", waves=None, version=No
             m = here[0]["name"]
             rec = records[m]
             col["by_release"][rel] = {"status": "present", "source": rec.get("published_name") or m,
-                                      "record": m}
+                                      "record": m, **({"table": tab} if len(set(T.values())) > 1 else {})}
             report.availability.setdefault(entry["name"], {})[rel] = "present"
             want.append(m)
             source[entry["name"]] = m
@@ -806,14 +876,14 @@ def load(repo, variables, table=None, releases="current", waves=None, version=No
             d = designs[rel]
             here_ = [c for c in (*d["weight_columns"], d["strata"], d["psu"]) if c]
             # declared by design.table_holds; else those this table has no record of (pdt.declared)
-            elsewhere = ([c for c in here_ if c in d["table_holds"]] if d.get("table_holds") and d.get("table") != table
+            elsewhere = ([c for c in here_ if c in d["table_holds"]] if d.get("table_holds") and d.get("table") != tab
                          else [c for c in here_ if c not in records])
             if elsewhere:
                 other = r.tables.get(rel, {}).get(d.get("table"), [])
-                if (not d.get("table") or d["table"] == table or not d.get("key")
+                if (not d.get("table") or d["table"] == tab or not d.get("key")
                         or any(c not in {x["name"] for x in other} for c in elsewhere)
                         or any(k not in records for k in d["key"])):
-                    raise LoadError(f"release {rel}: {', '.join(elsewhere)} isn't in table {table}, and its design "
+                    raise LoadError(f"release {rel}: {', '.join(elsewhere)} isn't in table {tab}, and its design "
                                     "doesn't name a table and key that hold it (design.table and design.key "
                                     "in dataset.yaml); leave out design=True, or ask the dataset repo (an issue)")
             extra += [c for c in here_ if c not in elsewhere] + (d["key"] if elsewhere else [])
@@ -830,7 +900,7 @@ def load(repo, variables, table=None, releases="current", waves=None, version=No
             # Availability by wave (and form): a null in a wave or on a form that didn't ask the question is
             # "not asked", not a missing answer (contract: the report's availability).
             for entry in resolved:
-                m = next((m["name"] for m in entry["members"] if m["release"] == rel and m.get("table") == table), None)
+                m = next((m["name"] for m in entry["members"] if m["release"] == rel and m.get("table") == tab), None)
                 if not m:
                     continue
                 by_wave = {}
@@ -848,10 +918,10 @@ def load(repo, variables, table=None, releases="current", waves=None, version=No
                          for w, v in by_wave.items()}
                 report.availability_by_wave.setdefault(entry["name"], {}).update(asked)
         from .common_format import PROCESSED, file_name
-        _split_check(root / PROCESSED / file_name(ds["id"], rel, table), rel, records, cols, allow_stale, report)
+        _split_check(root / PROCESSED / file_name(ds["id"], rel, tab), rel, records, cols, allow_stale, report)
         with warnings.catch_warnings(record=True) as caught:
             warnings.simplefilter("always")
-            ex = extract(root, rel, cols, table=table, missing=missing, unresolved=unresolved,
+            ex = extract(root, rel, cols, table=tab, missing=missing, unresolved=unresolved,
                          waves=waves if wave_col else None, codes=codes,
                          not_asked_from_availability=not_asked_from_availability and bool(wave_col))
         report.extract_notes[rel] = ex.report[2:] + [f"{w.category.__name__}: {w.message}" for w in caught]
@@ -877,7 +947,7 @@ def load(repo, variables, table=None, releases="current", waves=None, version=No
                 continue
             with warnings.catch_warnings():
                 warnings.simplefilter("ignore")
-                one = extract(root, rel, [m], table=table, missing=replace, unresolved=unresolved,
+                one = extract(root, rel, [m], table=tab, missing=replace, unresolved=unresolved,
                               waves=waves if wave_col else None, codes=False,
                               not_asked_from_availability=not_asked_from_availability and bool(wave_col))
             own[name] = pd.Series(one.frame[m].to_numpy(), index=frame.index)
@@ -964,7 +1034,7 @@ def load(repo, variables, table=None, releases="current", waves=None, version=No
         if c:
             labels = []
             for m in c["members"]:
-                rec = next((x for x in r.tables.get(m["release"], {}).get(table, []) if x["name"] == m["name"]), {})
+                rec = next((x for x in r.tables.get(m["release"], {}).get(m.get("table"), []) if x["name"] == m["name"]), {})
                 labels.append(f"{m['release']} {m['name']}: {rec.get('label')!r}" + (f" ({m['note']})" if m.get("note") else ""))
             report.cautions.append({"column": entry["name"], "kind": "concept",
                                     "text": f"a concept this repository declares, in {c['unit']}, not one variable: "

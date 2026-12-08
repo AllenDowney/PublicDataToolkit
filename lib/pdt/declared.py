@@ -117,10 +117,10 @@ def inferred(repo, waves_by_release):
     return out
 
 
-def declared_absent(ds, rel, tab, names):
+def declared_absent(ds, rel, tab, names, any_table=False):
     """The release's declaration (dataset.yaml `absent`, STANDARD.md §2.1) that the publisher's release
     lacks one of these names (q43, dropped from the 2025 YRBS file), or None."""
     release = next((r for r in ds.get("releases", []) if r["id"] == rel), {})
     lower = {n.lower() for n in names}
-    return next((a for a in release.get("absent") or [] if a.get("table") == tab and a["name"].lower() in lower),
-                None)
+    return next((a for a in release.get("absent") or [] if (any_table or a.get("table") == tab)
+                 and a["name"].lower() in lower), None)

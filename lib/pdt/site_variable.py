@@ -289,8 +289,11 @@ class SiteVariablePages:
         held = {m[0] for m in lineage.members}
         gone_by = {}
         for r_ in self.order:
+            # a release without the lineage's table (NHIS samadult before 2019, for an adult variable): its
+            # declaration in whatever table it gives (green, §2.4)
+            other = lineage.latest.table not in self.repo.tables.get(r_, {})
             gone = None if r_ in held else declared_absent(self.ds, r_, lineage.latest.table,
-                                                           [m[2] for m in lineage.members])
+                                                           [m[2] for m in lineage.members], any_table=other)
             if gone:
                 gone_by.setdefault((" ".join((gone.get("note") or "").split()).rstrip("."), gone["source"]), []).append(r_)
         if gone_by:

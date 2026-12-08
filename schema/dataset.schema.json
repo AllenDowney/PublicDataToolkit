@@ -157,6 +157,7 @@
               "type": "object",
               "properties": {
                 "release": { "type": "string" },
+                "table": { "description": "The member's table, when it isn't the concept's: a release in another table (NHIS's samadult before the 2019 redesign, adult after).", "$ref": "common.schema.json#/$defs/id" },
                 "name": { "$ref": "common.schema.json#/$defs/name" },
                 "note": { "type": "string" }
               },

@@ -336,10 +336,11 @@ def check_concepts(repo, result):
         for rel in sorted({r for r in releases if releases.count(r) > 1}):
             result.fail("C2", f"concept {c['id']}: more than one variable in release {rel}")
         for m in c["members"]:
-            recs = repo.tables.get(m["release"], {}).get(tab, [])
+            mtab = m.get("table", tab)         # a member may be in another table (§5.6: NHIS samadult, then adult)
+            recs = repo.tables.get(m["release"], {}).get(mtab, [])
             if not any(r["name"] == m["name"] for r in recs):
                 result.fail("C2", f"concept {c['id']}: no variable {m['name']} in release {m['release']}"
-                                  + (f", table {tab}" if tab else ""))
+                                  + (f", table {mtab}" if mtab else ""))
 
 
 def check_lineages(repo, result):
