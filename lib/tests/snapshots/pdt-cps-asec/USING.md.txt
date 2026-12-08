@@ -22,6 +22,8 @@ result.data      # a pandas DataFrame
 print(result.report)
 ```
 
+`load` reads a clone only when it is fully built. If a release has no records or no data file, if a variable's codes changed since `make data`, or if the views are behind the records, it refuses and names the command to run (`make data` or `make views`). `allow_stale=True` reads what is there, with a warning.
+
 With no `releases=`, `load` reads every current release (2019, 2020, 2021, 2022, 2023, 2024, 2025) and stacks them: one row per record, one column per variable, and a `release` column. The current releases are those of the data release you pin with `version=`, so they don't change under you; but a newer version can add one (the publisher's next survey period), so when you move to it, either name your releases with `releases=` or check the report's `releases` for what's new.
 
 Every frame includes the table's key (PH_SEQ, P_SEQ) and `release`. A key value in one release isn't the same record in another, so a stacked frame's key is (release, PH_SEQ, P_SEQ).

@@ -13,6 +13,9 @@ v1 reads a local clone's `data/processed/` files (`make data`); reading a publis
 release by `version=` comes next (Task 85, step 5). What `load` does, refuses and reports is
 in the contract; in short:
 
+- A release being loaded must be fully built: records, a data file whose variables split as their
+  records say now (pdt.release.split_sha256), and lineages.jsonl up to date. Otherwise `load` refuses, naming the
+  release and the command to run; `allow_stale=True` reads what is there, with a warning.
 - `releases="current"` (default) is every release with status current. Releases whose waves
   overlap (two revisions of a cumulative file; a cumulative file and its yearly files) are
   refused, since stacking them would repeat respondents.
@@ -267,6 +270,106 @@ def _cautions(repo, entry, column):
     return out
 
 
+def _identity_problem(root, repo, rel, tab, path):
+    """For a file written before v0.6.0 (no per-variable split hash): why it doesn't match what it was
+    split with, or None. The whole records, corrections and code lists are compared, so a label edit
+    counts too; that's why it's only a warning."""
+    from . import data
+    from .release import records_sha256
+    ident = data.identity_of(path)
+    what = []
+    if ident.get("metadata_sha256") != records_sha256(root, rel, tab):
+        what.append("records")
+    for key, name in (("corrections_sha256", "corrections.jsonl"), ("code_lists_sha256", "code_lists.jsonl")):
+        if key in ident:                # files from before a key was recorded aren't judged by it
+            f = Path(root) / "metadata" / name
+            if ident[key] != (data.metadata_sha256(f) if f.exists() else None):
+                what.append(name.split(".")[0].replace("_", " "))
+    return f"was built from other {', '.join(what)}" if what else None
+
+
+def _split_check(path, rel, records, names, allow_stale, report):
+    """Refuse a file in which a variable being read would come out differently from what its record
+    says now (alpha round 2, §2.1): its split hash (pdt.release.split_sha256) differs, or the file has
+    none for it. Files without split hashes (before v0.6.0) are judged in _check_built."""
+    from . import data
+    from .release import split_sha256
+    stored = data.identity_of(path).get("split_sha256")
+    if stored is None:
+        return
+    changed = [n for n in names if n in records and stored.get(n) != split_sha256(records[n])]
+    if not changed:
+        return
+    text = (f"release {rel}'s data file {path.name} was built from other records for "
+            f"{', '.join(changed[:5])}" + (f" and {len(changed) - 5} more" if len(changed) > 5 else "")
+            + " (their codes, storage, implied decimals or corrections changed); run `make data`")
+    if not allow_stale:
+        raise LoadError(text + ". Pass releases= to leave the release out, or allow_stale=True to read it "
+                               "with a warning.")
+    report.warnings.append(f"allow_stale: {text}")
+
+
+def _check_built(root, repo, used, tab, entries, allow_stale, report):
+    """Refuse a release that isn't fully built (alpha round 2, §2.1): no records, no data file, a file
+    of another release, or lineages.jsonl behind the records. A file whose variables split differently
+    from their records now is refused per variable, as each release is read (_split_check); a file from
+    before v0.6.0 has no split hashes, so a whole-records mismatch is a printed warning. Only the
+    releases being loaded are checked. allow_stale=True turns each into a printed warning: a release with
+    no records or no file is skipped, a stale file is read, and stale lineages are reconciled in memory.
+    Returns (releases to use, lineage entries)."""
+    from .common_format import PROCESSED, file_name
+    problems, keep = [], []
+    for rel in used:
+        path = Path(root) / PROCESSED / file_name(repo.dataset["id"], rel, tab)
+        if not repo.tables[rel].get(tab):
+            problems.append((rel, f"release {rel} has no records" + (f" in table {tab}" if tab else "")
+                             + "; the repository is being built, or its build didn't finish "
+                             "(run its build, then `make data` and `make views`)", True))
+        elif not path.exists():
+            problems.append((rel, f"release {rel} has no data file ({path.name}); run `make data`", True))
+        else:
+            keep.append(rel)
+            from . import data
+            ident = data.identity_of(path)
+            if not ident or ident.get("dataset") != repo.dataset.get("id") or ident.get("release") != rel:
+                what = (f"is {ident.get('dataset')} release {ident.get('release')}" if ident
+                        else "has no PublicDataToolkit identity")
+                problems.append((rel, f"release {rel}'s data file {path.name} {what}; run `make data`", False))
+            elif "split_sha256" not in ident:
+                why = _identity_problem(root, repo, rel, tab, path)
+                if why:          # a file from before v0.6.0 can't say which variables changed: warn, printed
+                    report.warnings.append(f"release {rel}'s data file {path.name} {why}, and it was written "
+                                           "before PublicDataToolkit v0.6.0, so it can't say whether any value "
+                                           "changed; run `make data` to be sure")
+    # lineages.jsonl against the records of the releases being loaded
+    held = {(rel, tab, x["name"]) for rel in keep for x in repo.tables[rel].get(tab) or []}
+    members = {lineages.key(m) for e in entries if e.get("status", "active") == "active"
+               for m in e["members"] if m["release"] in keep and m.get("table") == tab}
+    gone, unlisted = sorted(members - held), sorted(held - members)
+    stale_lineages = bool(gone or unlisted)
+    if stale_lineages:
+        shown = ([f"{len(gone)} lineage member(s) not in the records (e.g. {gone[0][0]} {gone[0][2]})"] if gone else []) \
+            + ([f"{len(unlisted)} record(s) in no lineage (e.g. {unlisted[0][0]} {unlisted[0][2]})"] if unlisted else [])
+        problems.append((None, "metadata/lineages.jsonl is behind the records: " + "; ".join(shown)
+                         + "; run `make views`", False))
+    if problems and not allow_stale:
+        raise LoadError("; ".join(p for _, p, _ in problems)
+                        + ". Pass releases= to leave a release out, or allow_stale=True to read what is there "
+                          "with a warning.")
+    for rel, text, skip in problems:
+        report.warnings.append(f"allow_stale: {text}" + (" (skipped)" if skip else ""))
+        if skip:
+            report.releases.setdefault("skipped", {})[rel] = "not built: " + text
+    used = [r for r in used if r in keep]
+    if not used:
+        raise LoadError("none of the releases asked for is built: " + "; ".join(p for _, p, _ in problems))
+    if stale_lineages:
+        entries, changes = lineages.update(repo, entries)
+        report.warnings.append("allow_stale: lineages reconciled in memory, not in lineages.jsonl: "
+                               + ("; ".join(changes) if changes else "no names changed"))
+    return used, entries
+
+
 def _design(ds, rel, tab, weight):
     d = effective_design(ds, rel, tab)
     if not d or not weight_names(d):
@@ -320,7 +423,8 @@ def _numeric(series, release):
 
 
 def load(repo, variables, table=None, releases="current", waves=None, version=None, design=False, weight=None,
-         missing=None, unresolved=None, codes=False, not_asked_from_availability=False, missing_by=None):
+         missing=None, unresolved=None, codes=False, not_asked_from_availability=False, missing_by=None,
+         allow_stale=False):
     """Variables from every release asked for, stacked, under their names across releases.
 
     repo: "owner/name" on GitHub (reads its data release), or a local clone's path (reads its
@@ -343,6 +447,14 @@ def load(repo, variables, table=None, releases="current", waves=None, version=No
     codes: also give each variable's code column (<name>__code).
     not_asked_from_availability: in a dataset with a wave column, read a code typed not_asked as
         not asked where the variable's availability says it wasn't, and as its other types elsewhere.
+    allow_stale: read a release that isn't fully built, with a warning, instead of refusing. By
+        default `load` refuses a release it would read that has no records or no data file, whose
+        data file would give a variable being read differently from its record now (its codes,
+        storage type, implied decimals or corrections changed since `make data`), or whose records
+        lineages.jsonl doesn't match (a clone mid-build: run `make data` and `make views`). A label
+        or note edit doesn't count. With allow_stale=True, a release with no records or file is
+        skipped, a stale file is read, and stale lineages are reconciled in memory; report.warnings
+        says which.
 
     Returns LoadResult(data, report). data's columns: `release`, the wave column (when the dataset
     has one), the table's key, then the variables in the order asked, under their names across
@@ -396,6 +508,8 @@ def load(repo, variables, table=None, releases="current", waves=None, version=No
 
     report = LoadReport(dataset=ds.get("id"), toolkit_version=__version__, data_version=data_version,
                         table=table, releases={"asked": releases, "used": used, "skipped": skipped})
+    used, entries = _check_built(root, r, used, table, entries, allow_stale, report)
+    report.releases["used"] = used
     if not spec:
         report.warnings.append("read the local data/processed/ files, not a pinned data release; record the "
                                "repository's commit to reproduce this")
@@ -508,6 +622,8 @@ def load(repo, variables, table=None, releases="current", waves=None, version=No
                              **({"forms": sorted(set(map(str, v["forms"])))} if v["forms"] else {})}
                          for w, v in by_wave.items()}
                 report.availability_by_wave.setdefault(entry["name"], {}).update(asked)
+        from .common_format import PROCESSED, file_name
+        _split_check(root / PROCESSED / file_name(ds["id"], rel, table), rel, records, cols, allow_stale, report)
         with warnings.catch_warnings(record=True) as caught:
             warnings.simplefilter("always")
             ex = extract(root, rel, cols, table=table, missing=missing, unresolved=unresolved,
@@ -517,6 +633,9 @@ def load(repo, variables, table=None, releases="current", waves=None, version=No
         frame = ex.frame
         if elsewhere:
             d = designs[rel]
+            other, _ = corrected(r, rel, d["table"])
+            _split_check(root / PROCESSED / file_name(ds["id"], rel, d["table"]), rel, other, d["key"] + elsewhere,
+                         allow_stale, report)
             with warnings.catch_warnings():
                 warnings.simplefilter("ignore")
                 joined = extract(root, rel, d["key"] + elsewhere, table=d["table"], unresolved=unresolved).frame

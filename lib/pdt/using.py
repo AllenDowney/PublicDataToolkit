@@ -186,6 +186,10 @@ def render_using(repo, header):
                    "(`make download`, then `make data`), and load from the clone:\n")
         out.append("```python\nfrom pdt import load\n" + load_example(spec, ex, local=True) +
                    "\nresult.data      # a pandas DataFrame\nprint(result.report)\n```\n")
+        out.append("`load` reads a clone only when it is fully built. If a release has no records or no data "
+                   "file, if a variable's codes changed since `make data`, or if the views are behind the "
+                   "records, it refuses and names the command to run (`make data` or `make views`). "
+                   "`allow_stale=True` reads what is there, with a warning.\n")
     if ex["stack"] and len(ex["current"]) > 1:
         out.append(f"With no `releases=`, `load` reads every current release ({', '.join(ex['current'])}) and "
                    "stacks them: one row per record, one column per variable, and a `release` column. The "

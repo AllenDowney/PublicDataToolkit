@@ -417,3 +417,107 @@ def test_design_in_another_table(tmp_path):
     (root / "dataset.yaml").write_text(yaml.safe_dump(ds))
     with pytest.raises(LoadError, match="design.table"):
         load(root, ["X"], table="py", design=True)
+
+
+def test_a_stale_file_refuses(nsfg_like):
+    """Alpha round 2, §2.1: a file in which a variable being read would split differently from its
+    record now refuses, naming the release and `make data`; allow_stale=True reads it with a printed
+    warning. A label or note edit passes silently; a code's kind, implied decimals or a correction
+    refuses, for the variables they touch only."""
+    path = nsfg_like / "metadata" / "releases" / "r2" / "f" / "variables.jsonl"
+    original = path.read_text()
+
+    def edit(old, new):
+        assert old in original
+        path.write_text(original.replace(old, new, 1))
+
+    edit('"name": "AGE"', '"name": "AGE", "label": "Age", "note": "In years."')
+    res = load(nsfg_like, ["AGE", "MARITAL"], table="f")
+    assert not res.report.warnings[1:] and res.data["AGE"].notna().all()
+
+    edit('"implied_decimals": 1', '"implied_decimals": 2')
+    with pytest.raises(LoadError, match=r"release r2's data file toy-r2-f.parquet was built from other records "
+                                        r"for AGE .*; run `make data`"):
+        load(nsfg_like, ["AGE"], table="f")
+    assert load(nsfg_like, ["MARITAL"], table="f").data.shape[0] == 7          # other variables read as before
+    assert load(nsfg_like, ["AGE"], table="f", releases=["r1", "r3"]).data.shape[0] == 4
+    res = load(nsfg_like, ["AGE"], table="f", allow_stale=True)
+    assert "warning: allow_stale: release r2's data file toy-r2-f.parquet was built from other records for AGE" \
+        in str(res.report)
+
+    edit('"kind": "missing"', '"kind": "unresolved"')                             # MARITAL's 9
+    with pytest.raises(LoadError, match="for MARITAL"):
+        load(nsfg_like, ["MARITAL"], table="f")
+    path.write_text(original)
+
+    correction = {"id": "marital-9", "target": {"name": "MARITAL", "table": "f", "field": "/values/0"},
+                  "original": dk(9), "corrected": {"code": 9, "label": "Nine", "kind": "valid"},
+                  "problem": "9 is a value.", "evidence": [{"citation": "x"}], "confidence": "documented",
+                  "upstream": {"status": "not_filed"}, "author": "t", "date": "2026-12-08"}
+    (nsfg_like / "metadata" / "corrections.jsonl").write_text(json.dumps(correction) + "\n")
+    with pytest.raises(LoadError, match="for MARITAL"):
+        load(nsfg_like, ["MARITAL"], table="f")
+    assert load(nsfg_like, ["AGE"], table="f").data.shape[0] == 7
+    (nsfg_like / "metadata" / "corrections.jsonl").unlink()
+
+
+def test_a_file_from_before_v060_warns(nsfg_like):
+    """A file without split hashes (written before v0.6.0) can't say which variables changed: a
+    whole-records mismatch is a printed warning, never a refusal."""
+    import pyarrow.parquet as pq
+    f = nsfg_like / "data" / "processed" / "toy-r2-f.parquet"
+    table = pq.read_table(f)
+    meta = dict(table.schema.metadata)
+    ident = json.loads(meta[b"pdt"])
+    del ident["split_sha256"]
+    meta[b"pdt"] = json.dumps(ident).encode()
+    pq.write_table(table.replace_schema_metadata(meta), f)
+    assert not [w for w in load(nsfg_like, ["AGE"], table="f").report.warnings if "v0.6.0" in w]
+    path = nsfg_like / "metadata" / "releases" / "r2" / "f" / "variables.jsonl"
+    path.write_text(path.read_text().replace('"name": "AGE"', '"name": "AGE", "label": "Age"'))
+    res = load(nsfg_like, ["AGE"], table="f")
+    assert "warning: release r2's data file toy-r2-f.parquet was built from other records, and it was written " \
+           "before PublicDataToolkit v0.6.0" in str(res.report)
+
+
+def test_a_release_not_built_refuses(nsfg_like):
+    """A release declared but without records (red's pdt-brfss 2024), or without its data file, refuses
+    before the design is read; allow_stale=True skips it. Other releases load as before."""
+    (nsfg_like / "data" / "processed" / "toy-r3-f.parquet").unlink()
+    with pytest.raises(LoadError, match=r"release r3 has no data file \(toy-r3-f.parquet\); run `make data`"):
+        load(nsfg_like, ["AGE"], table="f", design=True)
+    res = load(nsfg_like, ["AGE"], table="f", allow_stale=True)
+    assert res.report.releases["used"] == ["r1", "r2"] and "r3" in res.report.releases["skipped"]
+    assert load(nsfg_like, ["AGE"], table="f", releases=["r1", "r2"]).data.shape[0] == 5
+    (nsfg_like / "metadata" / "releases" / "r2" / "f" / "variables.jsonl").write_text("")
+    with pytest.raises(LoadError, match="release r2 has no records in table f; the repository is being built"):
+        load(nsfg_like, ["AGE"], table="f", releases=["r1", "r2"], design=True)
+    with pytest.raises(LoadError, match="none of the releases asked for is built"):
+        load(nsfg_like, ["AGE"], table="f", releases=["r2", "r3"], allow_stale=True)
+
+
+def test_stale_lineages_refuse(nsfg_like):
+    """lineages.jsonl behind the records (records written, `make views` not run) gave a new release's
+    columns as all null with no warning. Now it refuses; allow_stale=True reconciles in memory and says
+    which lineages changed."""
+    from pdt import lineages
+    lineages.refresh(nsfg_like)
+    path = nsfg_like / lineages.FILE
+    stored = lineages.read(nsfg_like)
+    assert load(nsfg_like, ["MARITAL"], table="f").data["MARITAL"].notna().sum() == 5     # healthy: no refusal
+    for e in stored:
+        if e["name"] == "MARITAL":
+            e["members"] = [m for m in e["members"] if m["release"] != "r3"]
+    lineages.write(nsfg_like, stored)
+    with pytest.raises(LoadError, match=r"lineages.jsonl is behind the records: 1 record\(s\) in no lineage "
+                                        r"\(e.g. r3 MARITAL\); run `make views`"):
+        load(nsfg_like, ["MARITAL"], table="f")
+    res = load(nsfg_like, ["MARITAL"], table="f", allow_stale=True)
+    assert res.data.loc[res.data["release"] == "r3", "MARITAL"].tolist() == [1, 2]
+    assert any("MARITAL: joined by r3 MARITAL" in w for w in res.report.warnings)
+    stored[0]["members"].append({"release": "r3", "table": "f", "name": "GONE"})
+    lineages.write(nsfg_like, stored)
+    with pytest.raises(LoadError, match=r"1 lineage member\(s\) not in the records \(e.g. r3 GONE\)"):
+        load(nsfg_like, ["MARITAL"], table="f")
+    assert load(nsfg_like, ["MARITAL"], table="f", releases=["r1", "r2"]).data.shape[0] == 5
+    path.unlink()

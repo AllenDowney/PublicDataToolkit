@@ -29,6 +29,7 @@ repo has records for, then reads the file back, rebuilds the raw cells, and
 compares them with the reader's frame. A mismatch is an error and the file is removed.
 """
 
+import json
 from pathlib import Path
 
 import pandas as pd
@@ -143,7 +144,7 @@ def write_one(root, repo, release, table, raw, source_id, log=print):
         raise ValueError(f"{release}/{table}: replicate weights design.replicates names but not in the data: {absent}")
     raw = raw[list(records) + extras]
     table_df = add_empty_code_columns(data.split(raw, records), records)
-    identity = release_identity(root, repo, release, table, source_id, sources, applied, refusal)
+    identity = release_identity(root, repo, release, table, source_id, sources, applied, refusal, records)
     identity["round_trip"] = ROUND_TRIP
     out = root / PROCESSED / file_name(repo.dataset["id"], release, table)
     out.parent.mkdir(parents=True, exist_ok=True)
@@ -178,7 +179,26 @@ def add_empty_code_columns(table_df, records):
     return table_df
 
 
-def release_identity(root, repo, release, table, source_id, sources, applied, refusal):
+SPLIT_FIELDS = ("name", "storage_type", "implied_decimals", "derived", "codes")
+
+
+def split_sha256(record):
+    """A hash of what in a corrected record (code lists expanded, corrections applied) decides a
+    variable's values (STANDARD.md §8): its name, storage type, implied decimals, a derived
+    variable's recipe, and each code that isn't valid, with its kind and missing types. A file
+    records it per variable, so `load` refuses a file only when a variable it reads would come out
+    differently; a label or note edit doesn't make the file stale."""
+    import hashlib
+    codes = sorted((data.code_text(v["code"]), type(v["code"]).__name__ == "str", v.get("kind"),
+                    sorted(v.get("missing_types") or []))
+                   for v in record.get("values") or [] if v.get("kind") != "valid")
+    spec = {"name": record.get("name"), "storage_type": record.get("storage_type"),
+            "implied_decimals": record.get("implied_decimals"),
+            "derived": (record.get("derived") or {}).get("recipe"), "codes": codes}
+    return hashlib.sha256(json.dumps(spec, sort_keys=True, default=str).encode()).hexdigest()[:16]
+
+
+def release_identity(root, repo, release, table, source_id, sources, applied, refusal, records=None):
     """The file's identity (STANDARD.md §8): what it was built from, so a stale file can be told."""
     identity = {
         "dataset": repo.dataset["id"],
@@ -194,6 +214,8 @@ def release_identity(root, repo, release, table, source_id, sources, applied, re
         if (root / "metadata" / "code_lists.jsonl").exists() else None,
         "corrections": applied,
     }
+    if records is not None:
+        identity["split_sha256"] = {n: split_sha256(r) for n, r in records.items()}
     if refusal:
         identity["local_only"] = refusal
     if table:
@@ -408,7 +430,7 @@ def write_batched(root, repo, release, table, read, log=print, batch_size=BATCH_
 
         tokens = {n: tokens[n] for n in names if n in tokens}     # in column order, as split() lists them
         refusal = check_terms(repo.dataset, sources.get(source_id, {"id": source_id}))
-        identity = release_identity(root, repo, release, table, source_id, sources, applied, refusal)
+        identity = release_identity(root, repo, release, table, source_id, sources, applied, refusal, records)
         identity["round_trip"] = ROUND_TRIP
         pandas_meta = json.loads(templates[0].schema.metadata[b"pandas"])
         pandas_meta["columns"] = [col for t in templates for col in json.loads(t.schema.metadata[b"pandas"])["columns"]]

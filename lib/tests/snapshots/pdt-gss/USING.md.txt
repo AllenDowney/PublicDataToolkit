@@ -22,6 +22,8 @@ result.data      # a pandas DataFrame
 print(result.report)
 ```
 
+`load` reads a clone only when it is fully built. If a release has no records or no data file, if a variable's codes changed since `make data`, or if the views are behind the records, it refuses and names the command to run (`make data` or `make views`). `allow_stale=True` reads what is there, with a warning.
+
 Every frame includes the table's key (year, id).
 
 **The report** (`result.report`; `.to_dict()` for code) says, for every column, which of NORC's columns each release supplied, or why there is none (`availability`: `present`, `not_in_repo`, `not_connected`), what was done to the values, the corrections used, and the cautions to read before combining releases. A null in the data is a missing answer only where `availability` says `present`.
