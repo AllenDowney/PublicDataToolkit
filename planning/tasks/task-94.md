@@ -199,3 +199,46 @@ New toolkit findings:
 - 2026-12-08 (green): Loneliness blog draft ready for Allen (~/Loneliness blog/alone_vs_lonely.md, fe44fe2, about 1,400 words, five figures), reviewed cold by an agent. Two links left as placeholders until the repo is public.
 - 2026-12-08: orange added bullying, sexual identity (with sexid, sexid2), transgender and q30/qn30 to pdt-yrbss (4780552, 4edba86; issue #2 covered). Transgender: the 2025 file is blank for 2023 and 3,370 of 10,710 answered in 2025, by cluster (41 of 55 PSUs none); left out of estimates. Blue's identity breakdown (522346e): CDC's published values match; LGBQ+ sadness 65.7 -> 56.9; the LGBQ+ share fell 24.8% -> 19.9%, about 1.4 of the 6.4-point sadness drop. Blue drafting the blog post.
 - 2026-12-08 (blue): YRBS blog draft ready for Allen (~/TeenMentalHealthYRBS blog/teen_mental_health_2025.md, d156e55, about 1,530 words, three figures), reviewed cold; the review corrected the lead (sadness is between its 2015 and 2019 levels, not back to 2019).
+
+## Step 1, yellow: BRFSS 2024 and 2025 (pdt-brfss dc01d37, 907f92d, 2026-12-08)
+
+BRFSS 2024 and 2025 are ingested into pdt-brfss and committed locally: dc01d37 (sources, releases, parser, records, links) and 907f92d (views with the v0.5.0 tag, which is still the pin).
+- **Files:** 22 sources, the same 11 for each year as 2023 has (overview, codebook, calculated variables, comparability, modules, data, layout, formats, SAS programs, data page), fetched by the repo's download script on 2026-12-08. None returned a 403.
+- **Terms:** unchanged. CDC's FAQ and its agency-materials policy have the same SHA-256 as on 2026-11-29, and the 2024 and 2025 data pages add no terms. A dated sentence is in `terms.basis`.
+- **Checks:** `make data` wrote 15 tables, each with an exact round trip (2024: 457,670 rows; 2025: 356,158). `pdt check` with a fresh archive of the tag: 0 failures, C13 0 inferred. The build peaked at 1.5 GB and `make data` at 1.6 GB, under the 6 GB cap. The 2011-2023 records are byte-identical to before.
+
+**What the new releases change,** from CDC's overviews and data pages (quoted in the release notes):
+- **States:** Tennessee isn't in 2024. California and the US Virgin Islands didn't collect in 2025, and Mississippi and Nevada didn't collect enough. _LLCPWT sums to 263.8 million in 2024 and 237.7 million in 2025 (238-265 million in 2011-2023). Both are in the design note.
+- **The executive orders:** CDC's 2024 data page says the 2024 file was modified to comply, as the 2023 page did. 34 states started 2025 on the 2024 questionnaire, and the 2025 one had OMB approval only at the end of April.
+- **Pooling:** CDC states no rule for combining years, so none was added. _PSU values begin with the year, so no PSU is in two years. 1,943 of 2024's 2,393 strata are also in 2023, and 1,929 of 2025's 2,090 are in 2024.
+- **Slice variables:** all 23 keep their 2023 names, and CDC's documents name no change to them.
+
+**Links across 2023 → 2024 → 2025, judged against the codebooks:**
+- **Linked by rule, right (17 each way, plus LSATISFY 2023 → 2024):** ADDEPEV3, DRNK3GE5, EDUCA, GENHLTH, MENTHLTH, PHYSHLTH, SMOKE100, SMOKDAY2, _AGEG5YR, _BMI5, _BMI5CAT, _LLCPWT, _PSU, _RACEGR3, _RFBING6, _SMOKER3 and _STSTR.
+  - _RACEGR3 2024 has no "." row because the 2024 file has no such cases; 2023 has 86, 2025 has 3.
+  - SMOKE100 and SMOKDAY2 differ only in skip instructions and an acute accent ("Don´t").
+- **Not linked by the rule (12 pairs).** Each is the same item; I didn't add judgment links, following the repo's practice for the same cases in earlier years:
+  - **INCOME3,** both steps: "question wording". The only difference is quote marks: 2023 prints `code Refused.`, 2024 `code �Refused.�`, 2025 `code ´Refused. ´`. The codes and labels are identical.
+  - **LSATISFY 2024 → 2025:** 2025 adds "Are you.." to the question. Same codes.
+  - **SEXVAR,** both steps: the labels name the source variables, LANDSEX3/CELLSEX3 in 2024 and LANDSEX4/CELLSEX4 in 2025. Same codes.
+  - **ALCDAY4,** both steps: CDC's 2024 codebook lists a code 100 with one case and no label. 2025 narrows the valid ranges to 101-107 and 201-230 (2023-2024: 101-199, 201-299), the values that can occur. Same question.
+  - **_STATE,** both steps: the same FIPS codes and labels; only which states are present changes.
+  - **IYEAR,** both steps: the interview years, unlinked every year since 2011.
+- **Parser repair:** split_fields, new for 2025's one-cell header, at first also split "Core Section Number:" at "Section Number:", which added " Core" to the 2019, 2022 and 2023 section names. A rebuild showed it in records that should not have changed, and it was fixed before the commit.
+
+### Where the toolkit made this harder than it should be
+
+1. **The plain name stays on an old lineage.** After 2024 and 2025, `ALCDAY4`, `INCOME3`, `SEXVAR`, `_STATE` and `IYEAR` each name a 2023-only lineage, and the new years are `ALCDAY4@2024`, `ALCDAY4@2025`, and so on (lineages.py: a stored lineage keeps its name).
+   - An analyst who asks for `INCOME3`, the column name in every file since 2021, gets 2023 alone, and `docs/variables/INCOME3.html` is the 2023 page.
+   - Name stability protects existing code, but here it gives the current name to a variable that ended two releases ago. `load` could at least say that a same-name lineage exists in later releases.
+2. **A link rule that compares exact text can't absorb a publisher's character noise.** Quote marks around one word (INCOME3), an accent for an apostrophe and U+FFFD for both break the identical-documentation rule.
+   - The changes page and the variable page then report "question wording" changed, and a reader takes that as a real change.
+   - The toolkit has no shared normalization for punctuation, so each repo's rule handles it differently.
+3. **Unlinked same-name pairs read as "only in one release."** The changes page lists ALCDAY4 under "Only in 2023:" and again under "Only in 2024:", each "(the same name in 2024, not connected …)". It is in both releases.
+   - "Check first" counts code changes only among linked variables, so ALCDAY4's added code 100 and _STATE's dropped states aren't counted there.
+4. **The changes page counts skip instructions as label changes.** SMOKE100 2023 → 2024 shows "new labels for 3 codes", but only the section number in "Go to Section 12.03" and the dash changed. The repo's link rule strips skip instructions and links the pair; the page compares the records itself. This is green's finding 1 again.
+5. **No check flags U+FFFD in record text.** CDC's 2024 codebook has the replacement character in place of apostrophes, dashes and quotes. The repo repairs apostrophes and dashes and says so in provenance; one quote pair (INCOME3's question) stays as printed. C6's "labels that look like a parser's leftovers" doesn't count U+FFFD, so nothing in `pdt check` would have shown any of it.
+6. **The downloader prints the checksum but doesn't record it.** For a new source, `scripts/download.py` prints "record sha256: … and bytes: … in sources.yaml", and I copied 22 pairs by hand. An option to write `sha256`, `bytes` and `fetched_on` into sources.yaml would make adding a release's sources one command.
+7. **Each new codebook layout is a parser change in the repo.** 2025's codebook is a PDF converted to HTML, with one cell per field and ligatures (ﬁ, ﬂ) and zero-width non-joiners in the text. 2024's has U+FFFD. Nothing in the toolkit helps a repo see that a new year's parse is incomplete. A count of entries and of empty fields per release, compared with the previous release, would have caught both in one step.
+8. **No record of how much a release covers.** The missing states in 2024 and 2025 change what a national estimate means, but they go only into free-text notes (release note, description, geography note). The availability counts by state are in the records, yet no page says which states a release lacks compared with the previous one. The changes page could list them.
+9. **The README's status line is hand-written** and was still "2011 to 2023" after the build; `pdt check` doesn't notice. This is green's finding 8.
