@@ -1,0 +1,51 @@
+"""C14 (alpha round 2, §2.7): links checked against the data, warnings only."""
+
+import pandas as pd
+
+from pdt.check import run
+from test_load import PUB, link, make, rec
+
+
+def reports(root):
+    result = run(root, views=False)
+    assert not [f for f in result.failures if f.startswith("C14")]
+    return "\n".join(r for r in result.reports if r.startswith("C14"))
+
+
+def test_a_same_item_link_with_no_common_value_warns(tmp_path):
+    rels = [("r1", "current", None, {}, {}), ("r2", "current", None, {}, {})]
+    root = make(tmp_path / "t", rels,
+                {("r1", None): [rec("r1", None, "X"), rec("r1", None, "ST", role="design")],
+                 ("r2", None): [rec("r2", None, "X"), rec("r2", None, "ST", role="design")]},
+                {("r1", None): pd.DataFrame({"X": [1, 2], "ST": [1, 2]}, dtype=object),
+                 ("r2", None): pd.DataFrame({"X": [10, 20], "ST": [30, 40]}, dtype=object)},
+                [link(("r1", "X"), ("r2", "X"), ["same_item"], tab=None),
+                 {**link(("r1", "ST"), ("r2", "ST"), ["same_item"], tab=None), "note": "Renumbered each year."}])
+    text = reports(root)
+    assert "1 links compared in the data; 1 with no value in common" in text
+    assert "r1 X -> r2 X (same_item)" in text and "ST" not in text        # a design variable with a note: skipped
+
+
+def test_a_cumulative_release_compared_in_shared_waves(tmp_path):
+    rels = [("c1", "superseded", None, {}, {}), ("c2", "current", None, {}, {})]
+    dims = {"wave": {"label": "year", "column": "YEAR"}}
+    recs = lambda rel: [rec(rel, None, "YEAR"), rec(rel, None, "A"), rec(rel, None, "B")]
+    root = make(tmp_path / "c", rels, {("c1", None): recs("c1"), ("c2", None): recs("c2")},
+                {("c1", None): pd.DataFrame({"YEAR": [1, 1, 2], "A": [5, 6, 7], "B": [1, 1, 1]}, dtype=object),
+                 ("c2", None): pd.DataFrame({"YEAR": [1, 1, 2, 3], "A": [5, 6, 7, 8], "B": [1, 2, 1, 1]}, dtype=object)},
+                [link(("c1", n), ("c2", n), ["same_item"], tab=None) for n in ("YEAR", "A", "B")], dims=dims)
+    import yaml
+    ds = yaml.safe_load((root / "dataset.yaml").read_text())
+    ds["releases"][1]["supersedes"] = "c1"
+    (root / "dataset.yaml").write_text(yaml.safe_dump(ds))
+    text = reports(root)
+    assert "c1 -> c2: in the 2 shared YEAR values, 1 linked variables have the same values" in text
+    assert "warning: c1 -> c2: values differ in the shared YEAR values for B -> B" in text
+
+
+def test_labels_blanked_in_a_new_release(tmp_path):
+    coded = lambda rel, label: rec(rel, None, "Q", values=[{"code": 1, "label": label, "kind": "valid", "origin": PUB}])
+    rels = [("r1", "current", None, {}, {}), ("r2", "current", None, {}, {})]
+    root = make(tmp_path / "b", rels, {("r1", None): [coded("r1", "Yes")], ("r2", None): [coded("r2", "")]},
+                {("r1", None): pd.DataFrame({"Q": [1]}, dtype=object), ("r2", None): pd.DataFrame({"Q": [1]}, dtype=object)})
+    assert "1 variables have the same codes as the release before but no value labels" in reports(root)

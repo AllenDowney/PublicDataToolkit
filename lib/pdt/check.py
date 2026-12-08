@@ -1,6 +1,6 @@
 """`pdt check`: check a dataset repository against the standard (STANDARD.md §9).
 
-Implemented: C1-C12. C3-C5 and C12 read the common-format files in
+Implemented: C1-C14. C3-C5 and C12 read the common-format files in
 data/processed/ (written by the repo's `make data`) and are skipped, with a
 notice, when they're absent or were built from other records. C8 compares each
 generated view's manifest with the current records.
@@ -966,11 +966,17 @@ def load_data(repo, result):
             if not path.exists():
                 missing.append((release, table, name))
                 continue
-            from .release import records_sha256
+            from .release import records_sha256, split_sha256
             ident = data.identity_of(path)
-            if ident.get("metadata_sha256") != records_sha256(repo.root, release, table) or \
+            fixed = [apply_corrections(r, release, table, repo.corrections)[0] for r in records]
+            if "split_sha256" in ident:
+                # since v0.6.0, judged per variable: a label or note edit doesn't make the file stale (§2.1)
+                stale = any(ident["split_sha256"].get(r["name"]) != split_sha256(r) for r in fixed)
+            else:
+                stale = ident.get("metadata_sha256") != records_sha256(repo.root, release, table) or \
                     ("corrections_sha256" in ident and ident["corrections_sha256"] != corrections_sha) or \
-                    ("code_lists_sha256" in ident and ident["code_lists_sha256"] != lists_sha):
+                    ("code_lists_sha256" in ident and ident["code_lists_sha256"] != lists_sha)
+            if stale:
                 result.report("C3-C5, C12", f"skipped {name}: built from other records, corrections or code lists; "
                                             "rebuild it (make data)")
                 continue
@@ -980,7 +986,6 @@ def load_data(repo, result):
                 result.report("C3-C5, C12", f"skipped {name}: no record of a verified round trip; "
                                             "rebuild it (make data)")
                 continue
-            fixed = [apply_corrections(r, release, table, repo.corrections)[0] for r in records]
             frames[(release, table)] = (LazyFrame(path), fixed)
     # A release without data files is one the repo doesn't build data for (pdt-gss builds only its
     # current release), so its data checks don't run: noted, not warned.
@@ -1394,6 +1399,130 @@ def check_data(repo, result):
     for r in repo.dataset.get("releases", []):
         check_keys_in_data(r["id"], r.get("tables") or [], frames, result)
     check_design_joins(repo, frames, result)
+    check_links_in_data(repo, frames, result)
+
+
+C14_SAME = {"same_item", "labels_changed", "renamed"}       # links that say the values mean the same
+C14_ROLES = ("identifier", "weight", "design")              # renumbered legitimately (NHIS PSTRAT), skipped
+C14_SHOWN = 10
+C14_DISTINCT = 60          # more distinct values than this on either side: not a coded variable, not compared
+
+
+def _distinct(frame, name):
+    col = frame[name]
+    return {(isinstance(x, str), str(x) if isinstance(x, str) else float(x)) for x in col.dropna().unique().tolist()}
+
+
+def check_links_in_data(repo, frames, result):
+    """C14, warnings only (alpha round 2, §2.7): a link checked against the data.
+
+    - A same_item, labels_changed or renamed link whose two variables have no value in common in the data
+      (green 2: a design variable that changed every value passes a documentation-only rule). Identifiers,
+      weights and design variables are skipped, since publishers renumber them, unless the link is same_item
+      with no note. Only coded variables are compared (at most C14_DISTINCT values on each side), and a variable
+      holding one value per release (a survey year) is skipped.
+    - For a cumulative release that supersedes another, each linked variable's values in the shared waves,
+      wave by wave (orange 5 and 9: pdt-yrbss's same_answers, as a check).
+    - Labels blanked: the same name and codes in consecutive releases, labeled in the first, blank in the second
+      (orange 8). This part reads only the records."""
+    recs = {(rel, tab, r["name"]): r for (rel, tab), (_, records) in frames.items() for r in records}
+    disjoint, compared = [], 0
+    for link in repo.links:
+        a = (link["from"].get("release"), link["from"].get("table"), link["from"]["name"])
+        b = (link["to"].get("release"), link["to"].get("table"), link["to"]["name"])
+        rels = set(link.get("relations") or [])
+        if a[0] == b[0] or not rels or not rels <= C14_SAME or a not in recs or b not in recs:
+            continue
+        if "continuous" in (recs[a].get("measure"), recs[b].get("measure")):
+            continue        # amounts and dates move each release (CPS FPOVCUT, NSFG CMINTVW)
+        roles = {recs[a].get("role"), recs[b].get("role")}
+        if roles & {"identifier", "weight"}:
+            continue        # a case id or a weight has no values to share across releases
+        plain = rels == {"same_item"} and not link.get("note")
+        if not plain and "design" in roles:
+            continue        # strata and PSUs are renumbered legitimately (NHIS PSTRAT), and the link says so
+        fa, fb = frames[(a[0], a[1])][0], frames[(b[0], b[1])][0]
+        if a[2] not in fa or b[2] not in fb:
+            continue
+        va, vb = _distinct(fa, a[2]), _distinct(fb, b[2])
+        if len(va) == 1 and len(vb) == 1:
+            continue        # one value in each release labels the release (NHIS SRVY_YR): a different one is expected
+        if len(va) > C14_DISTINCT or len(vb) > C14_DISTINCT:
+            continue        # amounts, dates and ids (CPS FPOVCUT, NSFG CMINTVW, MEPS EVNTIDX) move each release; only
+                            # for a coded variable is having no value in common evidence against the link
+        compared += 1
+        if va and vb and not va & vb:
+            disjoint.append(f"{a[0]} {a[2]} -> {b[0]} {b[2]} ({', '.join(sorted(rels))})")
+    if compared:
+        result.report("C14", f"{compared} links compared in the data; {len(disjoint)} with no value in common")
+    if disjoint:
+        result.report("C14", "warning: links whose two variables share no value in the data (check the link, or "
+                              "whether the values were recoded): " + "; ".join(disjoint[:C14_SHOWN])
+                      + (f"; and {len(disjoint) - C14_SHOWN} more" if len(disjoint) > C14_SHOWN else ""))
+
+    wave_column = ((repo.dataset.get("dimensions") or {}).get("wave") or {}).get("column")
+    for r in repo.dataset.get("releases", []):
+        old = r.get("supersedes")
+        if not old or not wave_column:
+            continue
+        for (rel, tab), (fb, _) in frames.items():
+            if rel != r["id"] or (old, tab) not in frames:
+                continue
+            fa = frames[(old, tab)][0]
+            if wave_column not in fa or wave_column not in fb:
+                continue
+            shared = sorted(set(fa[wave_column].dropna().unique().tolist()) & set(fb[wave_column].dropna().unique().tolist()))
+            if not shared:
+                continue
+            wa, wb = fa[wave_column].isin(shared), fb[wave_column].isin(shared)
+            same, differ = 0, []
+            for link in repo.links:
+                a = (link["from"].get("release"), link["from"].get("table"), link["from"]["name"])
+                b = (link["to"].get("release"), link["to"].get("table"), link["to"]["name"])
+                if (a[0], b[0]) != (old, rel) or a[1] != tab or b[1] != tab or a[2] not in fa or b[2] not in fb:
+                    continue
+                if a[2] == wave_column:
+                    continue
+                counts = []
+                for frame, name, rows in ((fa, a[2], wa), (fb, b[2], wb)):
+                    sub = frame[[wave_column, name]][rows.to_numpy()]
+                    counts.append(sorted((str(w), str(v), n) for (w, v), n in
+                                         sub.value_counts(dropna=False).items()))
+                if counts[0] == counts[1]:
+                    same += 1
+                else:
+                    differ.append(f"{a[2]} -> {b[2]}")
+            if same or differ:
+                result.report("C14", f"{old} -> {rel}" + (f" ({tab})" if tab else "") + f": in the {len(shared)} "
+                                     f"shared {wave_column} values, {same} linked variables have the same values")
+            if differ:
+                result.report("C14", f"warning: {old} -> {rel}: values differ in the shared {wave_column} values for "
+                                     + ", ".join(differ[:C14_SHOWN])
+                                     + (f", and {len(differ) - C14_SHOWN} more" if len(differ) > C14_SHOWN else ""))
+    check_blank_labels(repo, result)
+
+
+def check_blank_labels(repo, result):
+    """C14 (records): the same name and codes in consecutive releases, labeled before and blank after."""
+    from .views import release_order
+    order = release_order(repo.dataset)
+    blank = []
+    for x, y in zip(order, order[1:]):
+        for tab, rs in repo.tables.get(y, {}).items():
+            before = {r["name"].upper(): r for r in repo.tables.get(x, {}).get(tab, [])}
+            for r in rs:
+                p = before.get(r["name"].upper())
+                if not p or not r.get("values") or not p.get("values"):
+                    continue
+                if sorted(str(v["code"]) for v in p["values"]) != sorted(str(v["code"]) for v in r["values"]):
+                    continue
+                if any(v.get("label") for v in p["values"]) and not any(v.get("label") for v in r["values"]):
+                    blank.append(f"{y}/{tab + '/' if tab else ''}{r['name']}")
+    if blank:
+        result.report("C14", f"warning: {len(blank)} variables have the same codes as the release before but no "
+                             "value labels (blanked in the new documentation, or not parsed): "
+                             + ", ".join(blank[:C14_SHOWN]) + (f", and {len(blank) - C14_SHOWN} more"
+                                                               if len(blank) > C14_SHOWN else ""))
 
 
 VIEWS = [("agent/", "agent/manifest.json"), ("docs/", "docs/manifest.json"),
