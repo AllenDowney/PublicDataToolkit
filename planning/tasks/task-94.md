@@ -258,6 +258,36 @@ Findings:
 1. **The triage diagnosed #4 from the issue's wording, not the records.** The issue said "only the question number changed", and the planned fix (strip a leading number) would have done nothing here. Reading the link report first found the real difference.
 2. **`labels_changed` lumps together a change an analyst must act on and a retitling.** CDC rewrites its short variable labels freely between releases while the question stays the same. The relation is correct by STANDARD §5.2, but `load` cautions on it the same as on changed value labels. The note now makes the caution readable. Telling the two apart (variable label only, or value labels) would be a toolkit change; the v0.6.0 §2.2 fix, printing the note, is what makes this site fix reach the analyst.
 
+## Site fixes, green: pdt-nhis 8605a82, pdt-atus e9c9ca1 (triage §1, 2026-12-08)
+
+Views and check with v0.5.0 (0 failures, C13 0 inferred); pins unchanged. GitHub issues commented, not closed.
+
+- **pdt-nhis #4:** SCONNECT1_A-SCONNECT4_A, WPHSOCFC_A and PARENTCON1_A added (2025 only).
+  - NCHS has no living-alone variable. The household counts PCNT18UPTC and PCNTLT18TC were added (2019-2025); living alone is PCNT18UPTC = 1 and PCNTLT18TC = 0.
+  - PCNTADLT_A counts the family, not the household, so it wasn't used.
+- **pdt-nhis #5, in part:**
+  - **Added:** OBESE_H, a derived variable: BMI ≥ 3000 (two implied decimals) in 2016-2018, BMICAT_A = 4 from 2019. The cutpoint is NCHS's ("obese is BMI >= 30"). Its note says BMI is self-reported, quoting the 2019 Survey Description, p. 48. Weighted: 29.9-31.4% (2016-2018), 32.1% (2019), 33.6% (2025).
+  - **Not added:** no links for BMI/BMICAT_A, SEX→SEX_A, AGE_P→AGEP_A or WTFA_SA→WTFA_A.
+    - NCHS's redesign evaluation has no section on BMI, sex or age. It describes the weighting change without naming either weight.
+    - NCHS publishes no 2018-2019 variable crosswalk (searched).
+    - STANDARD rule 2 allows only stated links.
+  - New `naming.derived_suffix: _H` in dataset.yaml, and `build_derived` in build_records.py (pdt-nsfg's pattern).
+- **pdt-atus #3:** TRNUMHOU, "Number of people living in respondent's household" (1-30), respondent table, every respondent 2003-2025.
+
+### Where the toolkit made this harder
+
+1. **A concept has one table** (dataset.schema `concepts[].table`; STANDARD §5.6), and a derived name joins only within a table (§5.7). NHIS changes tables at 2019 (samadult → adult).
+   - So nothing but a publisher link can give one column across 2016-2025. Sex, age, the weight and OBESE_H each stay two lineages.
+   - **Possible fix:** a concept member may name its table. This is the case for pdt-nhis #5.
+2. **No `domain` in pdt-atus,** so `make export-daaf` fails there. pdt-atus never had an export, so this is only noise.
+3. **A cross-era redesign with no crosswalk:** the rule that links need a statement leaves sex and age unlinked, though label and codes match. Whether a judgment link (origin `hand`, never `same_item`) is allowed for that case is a decision for Allen.
+
+### Effect on the Loneliness draft (not revised; Allen hasn't reviewed it)
+
+- **NHIS:** loneliness by living alone, 2024-2025, now possible from PCNT18UPTC and PCNTLT18TC. It could join or replace the marital-status line.
+- **NHIS 2025:** how often adults get together with close people (SCONNECT1_A) and rate their social connections (WPHSOCFC_A). A cross-section only.
+- **ATUS:** time alone by household size (TRNUMHOU = 1), the plan's A5 item that was waiting. It would sharpen "about half is composition".
+
 ## Toolkit v060, blue (branch v060, worktree ~/pdt-toolkit-v060)
 
 ### §2.1: `load` refuses a release that isn't fully built
