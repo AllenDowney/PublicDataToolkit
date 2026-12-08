@@ -581,9 +581,16 @@ def lineage_shards(repo, out, header):
                                        "to": codes_of(records[chain.members[0]])}
                 changes.append(change)
             rec = records[chain.last]
-            q = " ".join((rec.get("questions") or [{}])[0].get("text", "").split())
+            # a label or question the run's newest record lacks comes from the newest that has it, named (§2.6)
+            newest_first = sorted(chain.members, key=lambda m: -order.index(m[0]) if m[0] in order else 0)
+            label_from = next((m for m in newest_first if records[m].get("label")), chain.last)
+            q_from = next((m for m in newest_first if (records[m].get("questions") or [{}])[0].get("text")), chain.last)
+            q = " ".join((records[q_from].get("questions") or [{}])[0].get("text", "").split())
+            carried = {k: m[0] for k, m in (("label", label_from), ("question", q_from)) if m != chain.last and
+                       (k != "question" or q)}
             runs.append({"releases": chains_mod.span([m[0] for m in chain.members], order),
-                         "names": chains_mod.names_text(chain, order), "label": rec.get("label"),
+                         "names": chains_mod.names_text(chain, order), "label": records[label_from].get("label"),
+                         **({"carried_from": carried} if carried else {}),
                          "changed_by": sorted({r for link, _ in into for r in link["relations"]}),
                          "question": q[:200] + ("..." if len(q) > 200 else "")})
         return {"name": lineage.latest.last[2], "table": lineage.latest.table, "runs": runs, "changes": changes}

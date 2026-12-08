@@ -126,6 +126,9 @@ class SiteVariablePages:
 
         if rec.get("description"):
             body.append(f"<h2>Description{mark(applied, '/description')}</h2>{text_block(rec['description'])}")
+        elif (got := self.carried(lineage, "description", skip=key)):
+            body.append(f"<h2>Description</h2><p class=\"origin\">From {esc(pub_short)}’s {esc(got[1])} "
+                        f"documentation; its {esc(rel)} documentation gives none.</p>{text_block(got[0])}")
 
         if F.has_question:
             body.append("<h2>Question</h2>" if not F.is_recode
@@ -260,6 +263,10 @@ class SiteVariablePages:
         if rec.get("notes"):
             notes = rec["notes"] if isinstance(rec["notes"], list) else [rec["notes"]]
             body.append(f"<h2>Notes{mark(applied, '/notes')}</h2>" + "".join(text_block(n) for n in notes))
+        elif (got := self.carried(lineage, "notes", skip=key)):
+            notes = got[0] if isinstance(got[0], list) else [got[0]]
+            body.append(f"<h2>Notes</h2><p class=\"origin\">From {esc(pub_short)}’s {esc(got[1])} documentation; "
+                        f"its {esc(rel)} documentation has none.</p>" + "".join(text_block(n) for n in notes))
 
         body.append(self.get_data_section(rec, rel, tab, has_script, repo, here))
 

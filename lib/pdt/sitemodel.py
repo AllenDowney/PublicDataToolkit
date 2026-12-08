@@ -230,6 +230,22 @@ class SiteModel:
             origins[(g.get("origin") or {}).get("origin")] += 1
         return types, kinds, origins, relations
 
+    def carried(self, lineage, field, skip=None):
+        """(value, release) of a field from the newest record of skip's run that has it, other than `skip`:
+        a fact the newest documentation leaves out (CDC's 2025 guide has no description of the weight), shown
+        from the latest release that gives it, and labeled so (alpha round 2, §2.6). None if none has it."""
+        pos = {r: i for i, r in enumerate(self.order)}
+        # only within the run of the same meaning that holds `skip` (a chain): not across a change of meaning
+        chain = next((c for c in getattr(lineage, "chains", []) if skip in c.members), None)
+        members = chain.members if chain else lineage.members
+        for m in sorted(members, key=lambda m: -pos.get(m[0], -1)):
+            if m == skip:
+                continue
+            value = (self.records.get(m) or {}).get(field)
+            if value:
+                return value, m[0]
+        return None
+
     def lineage_of(self, member):
         if not hasattr(self, "_lineage_of"):
             self._lineage_of = {m: l for l in self.lineages for m in l.members}
