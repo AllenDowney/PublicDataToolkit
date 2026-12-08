@@ -288,6 +288,26 @@ Views and check with v0.5.0 (0 failures, C13 0 inferred); pins unchanged. GitHub
 - **NHIS 2025:** how often adults get together with close people (SCONNECT1_A) and rate their social connections (WPHSOCFC_A). A cross-section only.
 - **ATUS:** time alone by household size (TRNUMHOU = 1), the plan's A5 item that was waiting. It would sharpen "about half is composition".
 
+## Held site fixes, green: pdt-nhis v060 1f6a3cd, pdt-atus v060 2b9dc79 (2026-12-08)
+
+Local branches named `v060` in both repos. Checked with an archive of v060 at 1194ed7: 0 failures, C13 0 inferred. Each branch's last commit holds views from the untagged v060, to regenerate with the tag at the sweep.
+
+- **pdt-nhis #1:** LONELY_A is `absent` in 2016-2023. Each entry cites that year's layout or codebook; checked in the document and the data file.
+  - `load` reports `absent_from_release` with the note and source.
+  - The variable and changes pages say "NCHS's 2023 file doesn't have it" and link the codebook.
+- **pdt-atus #4:** a `repo_note` on 2003-2025.
+  - It quotes BLS's User's Guide (p. 16): "In 2013 and 2025, a government shutdown resulted in a higher percentage of days on which the data were not collected".
+  - Counted in the data: no October 2025 diaries. November and December carry 11.6% and 13.7% of 2025's weight (8.1% each in 2024).
+
+### Findings on v060
+
+1. **repo_note doesn't reach a single-release repo's variable pages or USING.** site_variable.py:405 adds it only inside the across-releases text, which a cumulative-only repo never shows, and USING's combine section isn't generated for one release. STANDARD §2.1 says both should show it. In pdt-atus it reaches only the four release pages and `load`'s report.
+2. **Each absent release repeats its whole note on the variable page.** LONELY_A lists 2019-2023 one by one, so a long note was unreadable; I shortened it to one line. Grouping releases with the same note, like §2.2's repeated cautions, would fix it.
+3. **An `absent` entry for a table outside the lineage isn't shown.** The 2016-2018 entries name `samadult`, but the LONELY_A page is the `adult` lineage. They're used only by `load(table="samadult")`.
+4. **The report still says "toolkit 0.5.0"** under v060, because the version isn't bumped on the branch.
+5. **The changes page calls OBESE_H 2023 and 2024 "the same name, not connected"** (already so with v0.5.0). STANDARD §5.7 says one derived name in a table is one variable across releases, so the changes page should treat it as connected.
+6. **YAML:** a `#` in a plain-scalar note started a comment and broke dataset.yaml. Hand notes with issue numbers need `>-`.
+
 ## Toolkit v060, blue (branch v060, worktree ~/pdt-toolkit-v060)
 
 ### §2.1: `load` refuses a release that isn't fully built
