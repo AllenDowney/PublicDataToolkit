@@ -34,7 +34,7 @@ The releases here hold overlapping YEAR values (a cumulative file, or revisions 
 
 Every frame includes the table's key (ST_CASE).
 
-**The report** (`result.report`; `.to_dict()` for code) says, for every column, which of NHTSA's columns each release supplied, or why there is none (`availability`: `present`, `not_in_repo`, `not_connected`), what was done to the values, the corrections used, and the cautions to read before combining releases. A null in the data is a missing answer only where `availability` says `present`.
+**The report** (`result.report`; `.to_dict()` for code) says, for every column, which of NHTSA's columns each release supplied, or why there is none (`availability`: `present`, `not_in_repo`, `not_connected`), what was done to the values, the corrections used, and the cautions to read before combining releases, each once with the releases it applies to; a link's caution gives both labels and the link's note. A null in the data is a missing answer only where `availability` says `present`.
 
 **Details** (also in `help(load)`):
 
@@ -61,7 +61,7 @@ Done for you, and listed in the report when it applies:
 - NHTSA's files read exactly; each common-format file is checked against the original.
 - Missing-value codes typed (refused, don't know, inapplicable, ...) from NHTSA's documentation, by named rules where the documentation doesn't mark them; null by default, or replaced as you choose with `missing=`.
 - One name per variable across releases, and one spelling.
-- Numbers stored without their decimal point divided out; padding stripped from text; a variable stored as text in one release and as numbers in others read as numbers.
+- Numbers stored without their decimal point divided out; padding stripped from text; a variable stored as text in one release and as numbers in others read as numbers, and so is a text variable whose valid codes are all whole numbers ("1", "2"); the report says which.
 - Corrections to NHTSA's documentation, each with its evidence and confidence.
 
 Left to you:

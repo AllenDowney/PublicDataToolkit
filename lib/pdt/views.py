@@ -195,6 +195,7 @@ def runs(waves, all_waves):
 
 
 MAX_GAPS_NAMED = 3
+MAX_CODES_SHOWN = 30       # codes per side of a codes_changed link in a table shard across releases
 
 
 def wave_summary(record, all_waves):
@@ -559,13 +560,26 @@ def lineage_shards(repo, out, header):
         by_table.setdefault(lineage.latest.table, []).append(lineage)
     records = {(r, t, rec["name"]): rec for r, ts in repo.tables.items() for t, recs in ts.items() for rec in recs}
 
+    def codes_of(rec):
+        values = rec.get("values") or []
+        shown = [f"{v['code']}={v.get('label') or ''}" + ("" if v.get("kind") == "valid" else f" ({v.get('kind')})")
+                 for v in values[:MAX_CODES_SHOWN]]
+        return shown + ([f"... {len(values) - MAX_CODES_SHOWN} more in the records"]
+                        if len(values) > MAX_CODES_SHOWN else [])
+
     def entry(lineage):
         runs, changes = [], []
         for chain in lineage.chains:
             into = lineage.changes(chain)
             for link, earlier in into:
-                changes.append({"at": chain.members[0][0], "from": earlier.last[2], "to": chain.members[0][2],
-                                "relations": link["relations"]})
+                change = {"at": chain.members[0][0], "from": earlier.last[2], "to": chain.members[0][2],
+                          "relations": link["relations"]}
+                if "codes_changed" in link["relations"]:
+                    # What changed, on each side (pdt-brfss #5): the codes, capped so a long list doesn't
+                    # crowd the shard; the records have them all.
+                    change["codes"] = {"from": codes_of(records[earlier.last]),
+                                       "to": codes_of(records[chain.members[0]])}
+                changes.append(change)
             rec = records[chain.last]
             q = " ".join((rec.get("questions") or [{}])[0].get("text", "").split())
             runs.append({"releases": chains_mod.span([m[0] for m in chain.members], order),
@@ -808,7 +822,10 @@ question text, codes and missing codes, and see which waves and forms asked them
    a scale signature, or the release/table shard for everything. Read its `.txt` form first.
    A release shard of a large dataset is far bigger than any one answer needs.
 4. For codes, missing codes, full question text and per-wave availability, read the same
-   variables in the shard's `.jsonl` form.
+   variables in the shard's `.jsonl` form. The table shards across every release give codes
+   only where a link says they changed (`changes`, with `codes_changed`). For one variable's
+   codes in every release, read its records in `metadata/releases/<release>/variables.jsonl`
+   (`metadata/releases/<release>/<table>/variables.jsonl` in a dataset with tables).
 5. Answer with the completeness label (below), and cite the shard and filter you used.
 
 ## Completeness labels

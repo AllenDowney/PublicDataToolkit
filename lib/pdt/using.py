@@ -209,7 +209,8 @@ def render_using(repo, header):
     out.append("**The report** (`result.report`; `.to_dict()` for code) says, for every column, which "
                f"of {pub}'s columns each release supplied, or why there is none (`availability`: `present`, "
                "`not_in_repo`, `not_connected`), what was done to the values, the corrections used, and the "
-               "cautions to read before combining releases. A null in the data is a missing answer only "
+               "cautions to read before combining releases, each once with the releases it applies to; a link's "
+               "caution gives both labels and the link's note. A null in the data is a missing answer only "
                "where `availability` says `present`.\n")
 
     out.append("**Details** (also in `help(load)`):\n")
@@ -258,7 +259,8 @@ def render_using(repo, header):
                "or replaced as you choose with `missing=`.")
     out.append("- One name per variable across releases, and one spelling.")
     out.append("- Numbers stored without their decimal point divided out; padding stripped from text; a "
-               "variable stored as text in one release and as numbers in others read as numbers.")
+               "variable stored as text in one release and as numbers in others read as numbers, and so is a "
+               "text variable whose valid codes are all whole numbers (\"1\", \"2\"); the report says which.")
     out.append(f"- Corrections to {pub}'s documentation, each with its evidence and confidence.")
     if ex["weights"]:
         out.append("- Each release's declared weight, strata and PSU, with `design=True` (columns "

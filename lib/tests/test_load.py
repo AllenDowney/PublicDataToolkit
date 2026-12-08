@@ -1,6 +1,7 @@
 """Tests for pdt.load (planning/load_contract.md): the layer-1 interface tests of Task 85."""
 
 import json
+from pathlib import Path
 
 import pandas as pd
 import pytest
@@ -107,6 +108,8 @@ def test_stacks_releases_under_one_name(nsfg_like):
     kinds = {(t["column"], t["release"], t["kind"]) for t in rep.transforms}
     assert ("AGE", "r2", "implied_decimals") in kinds and ("CASEID", "r3", "name") in kinds
     assert any(c["column"] == "AGE" and "codes_changed" in c["text"] for c in rep.cautions)
+    age = next(c for c in rep.cautions if c["column"] == "AGE")
+    assert age["relations"] == ["codes_changed"] and age["from"][0] == "r2" and age["to"][0] == "r3"
     assert "MARITAL" in str(rep) and rep.to_dict()["dataset"] == "toy"
     assert str(df["KID"].dtype) == "Int64" and str(df["AGE"].dtype) == "float64"   # numbers, nulls where absent
 
@@ -376,10 +379,9 @@ def test_a_spec_is_local_only_when_it_holds_a_repo(tmp_path, monkeypatch):
     assert remote.parse_spec("someone/pdt-toy") is None
 
 
-def test_table_description_relayed(nsfg_like):
-    """What a row is, from the table's declared description (CPS ASEC's household file includes
-    noninterviewed households with weight 0): one caution when the releases agree, each release's text
-    named when they don't."""
+def test_table_description_kept_not_cautioned(nsfg_like):
+    """The table's declared description is in the report, one entry per distinct text with its releases,
+    but not printed as a caution (alpha round 2, §2.2: pdt-yrbss's long description read as a warning)."""
     path = nsfg_like / "dataset.yaml"
     ds = yaml.safe_load(path.read_text())
     for r in ds["releases"]:
@@ -389,10 +391,10 @@ def test_table_description_relayed(nsfg_like):
             elif r["id"] == "r3":
                 t["description"] = "One row per respondent."
     path.write_text(yaml.safe_dump(ds))
-    rows = [c for c in load(nsfg_like, ["CASEID"], table="m").report.cautions if c["kind"] == "rows"]
-    assert rows == [{"column": "rows", "kind": "rows", "text": "One row per sample household, interviewed or not."}]
-    rows = [c["text"] for c in load(nsfg_like, ["CASEID"], table="f").report.cautions if c["kind"] == "rows"]
-    assert rows == ["r3: One row per respondent."]
+    rep = load(nsfg_like, ["CASEID"], table="m").report
+    assert rep.descriptions == {"One row per sample household, interviewed or not.": ["r2", "r3"]}
+    assert not [c for c in rep.cautions if c["kind"] == "rows"] and "One row per" not in str(rep)
+    assert load(nsfg_like, ["CASEID"], table="f").report.descriptions == {"One row per respondent.": ["r3"]}
 
 
 def test_design_in_another_table(tmp_path):
@@ -526,3 +528,81 @@ def test_stale_lineages_refuse(nsfg_like):
         load(nsfg_like, ["MARITAL"], table="f")
     assert load(nsfg_like, ["MARITAL"], table="f", releases=["r1", "r2"]).data.shape[0] == 5
     path.unlink()
+
+
+def test_a_link_caution_says_what_changed(nsfg_like):
+    """pdt-nhis #2: a caution names the two labels and the link's note, so a reader can judge it."""
+    path = nsfg_like / "metadata" / "releases" / "r2" / "f" / "variables.jsonl"
+    path.write_text(path.read_text().replace('"name": "AGE"', '"name": "AGE", "label": "Age, social/emotional"'))
+    path = nsfg_like / "metadata" / "releases" / "r3" / "f" / "variables.jsonl"
+    path.write_text(path.read_text().replace('"name": "AGE"', '"name": "AGE", "label": "Age, social or emotional"'))
+    links = nsfg_like / "metadata" / "links.jsonl"
+    rows = [json.loads(x) for x in links.read_text().splitlines()]
+    for x in rows:
+        if x["from"]["name"] == "AGE" and x["from"]["release"] == "r2":
+            x["relations"], x["note"] = ["labels_changed"], "Same item;\n  the label's wording changed."
+    links.write_text("".join(json.dumps(x) + "\n" for x in rows))
+    rep = load(nsfg_like, ["AGE"], table="f").report
+    assert ("caution, AGE: r2 AGE -> r3 AGE: labels_changed; label 'Age, social/emotional' -> 'Age, social or "
+            "emotional'. Same item; the label's wording changed.") in str(rep)
+
+
+def test_repeated_lines_print_once(nsfg_like):
+    """pdt-brfss #4, pdt-nhis #3: a design note shared by releases is one caution naming them; transforms,
+    sources and designs that differ only by release print once with a span of releases."""
+    from pdt.loader import span
+    assert span(["r1", "r2", "r3"], ["r1", "r2", "r3"]) == "r1–r3"
+    assert span(["r1", "r3"], ["r1", "r2", "r3"]) == "r1, r3" and span(["all"], ["r1"]) == "all"
+    path = nsfg_like / "dataset.yaml"
+    ds = yaml.safe_load(path.read_text())
+    for r in ds["releases"]:
+        for t in r.get("tables") or []:
+            if t["id"] == "f" and "design" in t:
+                t["design"]["note"] = "Final weight;\n  use it."
+    path.write_text(yaml.safe_dump(ds))
+    rep = load(nsfg_like, ["MARITAL", "AGE"], table="f", design=True).report
+    design = [c for c in rep.cautions if c["kind"] == "design"]
+    assert design == [{"column": "design", "kind": "design", "releases": ["r1", "r2", "r3"],
+                       "text": "r1–r3: Final weight; use it."}]
+    text = str(rep)
+    assert text.count("Final weight") == 1
+    assert "MARITAL: r1 MAR; r2–r3 MARITAL" in text or "MARITAL: r1 MAR; r2, r3 MARITAL" in text
+
+
+def test_numeric_codes_stored_as_text_load_as_numbers(tmp_path):
+    """pdt-yrbss #3: a text variable whose valid codes are all whole numbers ("1", "2") loads as numbers,
+    and the report says so. An identifier with leading zeros, or free text, stays text."""
+    def coded(rel, name, codes):
+        return rec(rel, None, name, storage_type="string",
+                   values=[{"code": c, "label": f"L{c}", "kind": "valid", "origin": PUB} for c in codes]
+                   + [{"code": " ", "label": "Missing", "kind": "missing", "missing_types": ["no_answer"],
+                       "origin": PUB}])
+    root = make(tmp_path / "y", [("s", "current", None, {None: ["ID"]}, {})],
+                {("s", None): [rec("s", None, "ID"), coded("s", "Q26", ["1", "2"]),
+                               coded("s", "FIPS", ["01", "02"]), rec("s", None, "NOTE", storage_type="string")]},
+                {("s", None): pd.DataFrame({"ID": [1, 2, 3], "Q26": ["1", "2", " "], "FIPS": ["01", "02", "01"],
+                                            "NOTE": ["a", "b", "c"]}, dtype=object)})
+    res = load(root, ["Q26", "FIPS", "NOTE"])
+    assert str(res.data["Q26"].dtype) == "Int64" and res.data["Q26"].tolist()[:2] == [1, 2]
+    assert pd.isna(res.data["Q26"].tolist()[2])
+    assert res.data["FIPS"].tolist() == ["01", "02", "01"] and res.data["NOTE"].tolist() == ["a", "b", "c"]
+    assert [t["column"] for t in res.report.transforms if t["kind"] == "text_to_number"] == ["Q26"]
+    assert "Q26 (s): text_to_number" in str(res.report)
+
+
+def test_table_shard_gives_codes_for_codes_changed(nsfg_like, tmp_path):
+    """pdt-brfss #5: the table shard across releases shows the codes on each side of a codes_changed
+    link (capped), and only there."""
+    from pdt import views
+    from pdt.check import Repo
+    for rel, codes in [("r2", [(1, "Young"), (2, "Old")]), ("r3", [(1, "Young"), (2, "Middle"), (3, "Old")])]:
+        path = nsfg_like / "metadata" / "releases" / rel / "f" / "variables.jsonl"
+        values = [{"code": c, "label": l, "kind": "valid", "origin": PUB} for c, l in codes]
+        path.write_text(path.read_text().replace('"name": "AGE"', '"name": "AGE", "values": ' + json.dumps(values)))
+    views.lineage_shards(Repo.load(nsfg_like), tmp_path, {"pdt_version": "t", "inputs_sha256": "0" * 64})
+    lines = [json.loads(x) for x in (tmp_path / "shards" / "table" / "f.jsonl").read_text().splitlines()[1:]]
+    age = next(e for e in lines if e["name"] == "AGE")
+    change = next(c for c in age["changes"] if "codes_changed" in c["relations"])
+    assert change["codes"] == {"from": ["1=Young", "2=Old"], "to": ["1=Young", "2=Middle", "3=Old"]}
+    assert all("codes" not in c for e in lines for c in e["changes"] if "codes_changed" not in c["relations"])
+    assert "metadata/releases/<release>/variables.jsonl" in Path(views.__file__).read_text()

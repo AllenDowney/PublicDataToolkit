@@ -54,6 +54,29 @@ class LoadError(Exception):
     """A request `load` won't guess at; the message says what to do instead."""
 
 
+def span(rels, order):
+    """Releases as short text, in `order`: a run of three or more consecutive ones as "first–last"
+    ("2011–2023"), others listed ("r1, r3"). "all" for one name that isn't a release."""
+    pos = {r: i for i, r in enumerate(order)}
+    known = sorted((r for r in set(rels) if r in pos), key=pos.get)
+    runs = []
+    for r in known:
+        if runs and pos[r] == pos[runs[-1][-1]] + 1:
+            runs[-1].append(r)
+        else:
+            runs.append([r])
+    parts = [f"{run[0]}–{run[-1]}" if len(run) > 2 else ", ".join(run) for run in runs]
+    return ", ".join(parts + [r for r in dict.fromkeys(rels) if r not in pos])
+
+
+def _grouped(items, fields):
+    """[(values of fields, [releases])]: items that differ only in their release, once, in first-seen order."""
+    out = {}
+    for it in items:
+        out.setdefault(tuple(it[f] for f in fields), []).append(it["release"])
+    return list(out.items())
+
+
 @dataclass
 class LoadReport:
     dataset: str
@@ -72,13 +95,14 @@ class LoadReport:
     references: list = field(default_factory=list)      # the table's references: how to join another table
     warnings: list = field(default_factory=list)
     extract_notes: dict = field(default_factory=dict)   # {rel: [extract's report lines]}
+    descriptions: dict = field(default_factory=dict)    # {the table's description: [releases]}, not printed
 
     def to_dict(self):
         return asdict(self)
 
     def __str__(self):
         lines = [f"{self.dataset}" + (f"/{self.table}" if self.table else "")
-                 + f": {', '.join(self.releases.get('used', []))} (toolkit {self.toolkit_version}, "
+                 + f": {span(self.releases.get('used', []), self.releases.get('used', []))} (toolkit {self.toolkit_version}, "
                  f"data {self.data_version})"]
         for rel, why in self.releases.get("skipped", {}).items():
             lines.append(f"  skipped {rel}: {why}")
@@ -86,24 +110,26 @@ class LoadReport:
             lines.append(f"key: ({', '.join(self.key['columns'])}): {self.key['why']}")
         elif self.key:
             lines.append(f"key: {self.key['why']}")
+        order = self.releases.get("used", [])
         for name, col in self.columns.items():
-            src = []
+            by = {}
             for rel, b in col["by_release"].items():
-                src.append(f"{rel} {b['source']}" if b.get("source") else f"{rel} -- {b['status']}")
-            lines.append(f"{name}: " + "; ".join(src))
-        for t in self.transforms:
-            lines.append(f"  {t['column']} ({t['release']}): {t['kind']}: {t['detail']}")
-        for c in self.corrections:
-            lines.append(f"  {c['column']} ({c['release']}): correction {c['id']} ({c['confidence']}) to {c['field']}")
+                by.setdefault(b["source"] if b.get("source") else f"-- {b['status']}", []).append(rel)
+            lines.append(f"{name}: " + "; ".join(f"{span(rels, order)} {what}" for what, rels in by.items()))
+        for (column, kind, detail), rels in _grouped(self.transforms, ("column", "kind", "detail")):
+            lines.append(f"  {column} ({span(rels, order)}): {kind}: {detail}")
+        for (column, cid, conf, fld), rels in _grouped(self.corrections, ("column", "id", "confidence", "field")):
+            lines.append(f"  {column} ({span(rels, order)}): correction {cid} ({conf}) to {fld}")
         for c in self.cautions:
             lines.append(f"caution, {c['column']}: {c['text']}")
         for ref in self.references:
             target = ", ".join(ref.get("target_columns") or ref["columns"])
             lines.append(f"join: ({', '.join(ref['columns'])}) -> table {ref['table']} ({target}), within each release"
                          + (" (only some rows)" if ref.get("when") else ""))
-        for rel, d in self.design.items():
-            lines.append(f"design {rel}: weight {d['weight']}, strata {d['strata'] or 'none'}, "
-                         f"psu {d['psu'] or 'none'}")
+        designs = [{"release": rel, "weight": d["weight"], "strata": d["strata"] or "none", "psu": d["psu"] or "none"}
+                   for rel, d in self.design.items()]
+        for (w, st, psu), rels in _grouped(designs, ("weight", "strata", "psu")):
+            lines.append(f"design {span(rels, order)}: weight {w}, strata {st}, psu {psu}")
         if self.design:
             lines.append("design: the design columns are each release's own; they don't make a pooled design, and "
                          "strata and PSU codes can repeat across releases, so combine them with release to pool.")
@@ -263,10 +289,14 @@ def _cautions(repo, entry, column):
         b = (link["to"].get("release"), link["to"].get("table"), link["to"]["name"])
         rels = set(link.get("relations", []))
         if a in members and b in members and a[0] != b[0] and not rels <= SAME_MEANING:
-            note = link.get("note") or (link.get("origin") or {}).get("note")
-            out.append({"column": column, "kind": "link",
+            note = " ".join((link.get("note") or (link.get("origin") or {}).get("note") or "").split())
+            la, lb = (next((x.get("label") for x in repo.tables.get(end[0], {}).get(end[1], [])
+                            if x["name"] == end[2]), None) for end in (a, b))
+            labels = (f"label {la!r} -> {lb!r}" if la != lb else f"label unchanged, {la!r}") if (la or lb) else ""
+            out.append({"column": column, "kind": "link", "from": list(a), "to": list(b),
+                        "relations": sorted(rels), "labels": [la, lb], "note": note or None,
                         "text": f"{a[0]} {a[2]} -> {b[0]} {b[2]}: {', '.join(sorted(rels))}"
-                                + (f". {note}" if note else "")})
+                                + (f"; {labels}" if labels else "") + (f". {note}" if note else "")})
     return out
 
 
@@ -390,6 +420,20 @@ def _design(ds, rel, tab, weight):
                if d.get("table") else {})}
 
 
+_WHOLE = __import__("re").compile(r"-?(0|[1-9][0-9]*)")
+
+
+def _numeric_codes(record, series):
+    """True when a text variable is really numeric codes (pdt-yrbss #3: CDC's program reads q26 as text,
+    "1" and "2"): its record lists valid codes, every one text of a whole number written plainly (no
+    leading zeros, which an identifier or FIPS code would lose), and every value present is such text."""
+    valid = [v["code"] for v in record.get("values") or [] if v.get("kind") == "valid"]
+    if not valid or not all(isinstance(c, str) and _WHOLE.fullmatch(c) for c in valid):
+        return False
+    present = [x for x in series.tolist() if x is not None and not pd.isna(x)]
+    return bool(present) and all(isinstance(x, str) and _WHOLE.fullmatch(x) for x in present)
+
+
 def _is_number(x):
     return pd.api.types.is_number(x) and not isinstance(x, bool)
 
@@ -460,8 +504,8 @@ def load(repo, variables, table=None, releases="current", waves=None, version=No
     has one), the table's key, then the variables in the order asked, under their names across
     releases, then the design columns. report (LoadReport; str() for people, .to_dict() for code)
     says where each column came from in each release (`columns`, `availability`), what was done to
-    the values (`transforms`), the corrections used, cautions to read before combining releases
-    and what a row is (the table's description), how to join other tables (`references`), and warnings.
+    the values (`transforms`), the corrections used, cautions to read before combining releases, the
+    table's description (`descriptions`), how to join other tables (`references`), and warnings.
 
     Downloaded files are cached under $PDT_CACHE, else $XDG_CACHE_HOME/pdt, else ~/.cache/pdt,
     as <owner>/<repo>/<version>/; each is checked against the release's manifest on every load."""
@@ -670,6 +714,11 @@ def load(repo, variables, table=None, releases="current", waves=None, version=No
             src = source.get(entry["name"])
             out[entry["name"]] = (own[entry["name"]] if entry["name"] in own else frame[src] if src
                                   else pd.Series([None] * len(frame), index=frame.index, dtype=object))
+            if src and _numeric_codes(records[src], out[entry["name"]]):
+                out[entry["name"]] = pd.to_numeric(out[entry["name"]].astype(object)).astype("Int64")
+                report.transforms.append({"column": entry["name"], "release": rel, "kind": "text_to_number",
+                                          "detail": "stored as text, and every valid code is a whole number, so "
+                                                    "read as numbers (the record's codes are text: \"1\" is 1)"})
             if codes and src and src + "__code" in frame:
                 out[entry["name"] + "__code"] = frame[src + "__code"]
         if design:
@@ -726,21 +775,21 @@ def load(repo, variables, table=None, releases="current", waves=None, version=No
                                             "each release's own variable for it, as its label says: "
                                             + "; ".join(labels) + "." + (f" {' '.join(c['note'].split())}"
                                                                           if c.get("note") else "")})
-    # What a row is, from the table's declared description (CPS ASEC's household file includes
-    # noninterviewed households, weight 0): one caution per distinct text, naming its releases unless
-    # every release has it.
-    described = {}
+    # What a row is, from the table's declared description: kept for code, one entry per distinct text
+    # with its releases, but not printed as a caution (alpha round 2, §2.2: a long description read as a
+    # warning). A release's caveats go in its repo_note.
     for rel in used:
         text = " ".join((tdefs[rel].get("description") or "").split())
         if text:
-            described.setdefault(text, []).append(rel)
-    for text, rels in described.items():
-        report.cautions.append({"column": "rows", "kind": "rows",
-                                "text": text if len(rels) == len(used) else f"{', '.join(rels)}: {text}"})
+            report.descriptions.setdefault(text, []).append(rel)
     wave = (ds.get("dimensions") or {}).get("wave") or {}
     if wave.get("caution") and len(used) > 1:
         report.cautions.append({"column": "all", "kind": "waves", "text": " ".join(wave["caution"].split())})
+    notes = {}
     for rel, d in designs.items():
         if d["note"]:
-            report.cautions.append({"column": "design", "kind": "design", "text": f"{rel}: {d['note']}"})
+            notes.setdefault(d["note"], []).append(rel)
+    for note, rels in notes.items():
+        report.cautions.append({"column": "design", "kind": "design", "releases": rels,
+                                "text": f"{span(rels, used)}: {note}"})
     return LoadResult(data, report)
