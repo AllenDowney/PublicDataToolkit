@@ -91,11 +91,12 @@ This is the NSFG pattern, written down so it repeats:
 Allen, 2026-12-08:
 
 - BRFSS 2024–2025, YRBS 2025, and NHIS 2025 with ATUS. Not CPS ASEC or PISA for now.
-- One analysis repo per dataset, like MarriageNSFG.
+- One analysis repo per dataset, like MarriageNSFG: ~/ObesityBRFSS, ~/TeenMentalHealthYRBS, ~/Loneliness, local only.
+- Work autonomously: decisions through a planning document reviewed by an agent; only questions of judgment go to Allen.
 - In parallel: one worker thread per dataset.
 
 Still open:
 
 
-- The analysis repos' names, and whether they go on GitHub.
+- Whether the analysis repos go on GitHub, and whether their issues are filed on the dataset repos' GitHub (for now they're logged locally and main triages them).
 - Whether to extend CPS ASEC before 2019 if the trend calls for it.
