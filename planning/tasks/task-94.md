@@ -331,6 +331,15 @@ Findings:
 3. **The pages list codes_extended changes by code number** ("codes dropped (21, 42)"). For _STATE, the labels (Kentucky, Pennsylvania) are what a reader needs. The page has them in the records.
 4. **No link for a reworded same-name pair.** Under v060, a `wording_changed` or `codes_changed` link keeps the lineage and starts a new run (§5.5). But this repo's rule, written before that, makes no link when the documentation differs. So ALCDAY4 is two lineages at 2023, where CDC added a parenthesis on drink sizes. Emitting the change relations on same-name pairs, instead of leaving them unlinked, would give one name per item with the change shown. That's a rule choice for each site; it isn't done here.
 
+**Links on the shared name** (branch commit 0ba4638; main's go-ahead, 2026-12-08). The rule now links a same-name pair whose documentation differs (brfss_shared_name, rule 0.5), as STANDARD §5.2 allows. Each link lists every difference the comparison finds, and its note quotes both versions as the records give them. 5 links, each checked against both codebooks; none is a different item:
+- ADDEPEV2 2016 → 2017 and ALCDAY4 2022 → 2023: `wording_changed` (reworded; ALCDAY4 adds the drink-size parenthesis).
+- LSATISFY 2012 → 2013: `codes_changed`. No one answered it in 2011 or 2012, so those codebooks print only the blank row; the note says so.
+- WTKG3 2011 → 2012: `codes_changed`. The range moves from 1-99998 to 2300-29500 and 99999 is added. The data didn't change (2011's values run 2268-28123, like later years).
+- _STSTR 2015 → 2016: `wording_changed`. The description became "Prior to 2011: ...", but the codes kept their form and 1,292 carry over, so the strata weren't redefined there.
+- **_STSTR 2012 → 2013 was wrong on main.** The rule called it `same_item` because the codebooks describe both years alike. The data shows the codes were redefined: _STATE×1000 + 3 digits through 2012, _STATE×10000 + 4 digits from 2013, and only 24 codes in common. It's now a hand link, `codes_changed`, quoting the data. C14 didn't catch it because 24 shared values count as overlap.
+- ADDEPEV2 2018 → ADDEPEV3 2019: by judgment (`renamed`, `wording_changed`, `labels_changed`), the same "you have" → "(you had)" change as DIABETE3 → DIABETE4.
+- **Lineages: 35 → 29; 26 cover 2011-2025.** Only sex stays split (SEX, SEX1, SEXVAR), which the `respondent_sex` concept covers. The merges kept `ADDEPEV2@2016` and `ALCDAY4@2022`, renamed by hand to `ADDEPEV2` and `ALCDAY4`. The depression lineage is named ADDEPEV2, after its larger part, with ADDEPEV3 as an alias.
+
 ## Held site fixes, green: pdt-nhis v060 1f6a3cd, pdt-atus v060 2b9dc79 (2026-12-08)
 
 Local branches named `v060` in both repos. Checked with an archive of v060 at 1194ed7: 0 failures, C13 0 inferred. Each branch's last commit holds views from the untagged v060, to regenerate with the tag at the sweep.
