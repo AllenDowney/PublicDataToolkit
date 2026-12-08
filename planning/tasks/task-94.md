@@ -161,6 +161,7 @@ Added at main's request (from Allen, pdt-yrbss #2). Each item was checked two wa
 | Sexual identity | q65 | q64 | q62 | 2021– | linked |
 | sexid, sexid2 (CDC's computed versions) | same names | same | same | 2021– | linked |
 | Transgender | – | q65 | q63 | 2023, 2025 | linked as `data_revised` |
+| Injurious suicide attempt, with qn (4edba86) | q29 | q30 | q30 | 1991– | linked; no `measure` on q30, since its codes mix "did not attempt" with yes and no |
 
 Notes on the items:
 - **Sexual identity before 2021:** the combined file has none. CDC's 2023 combined guide (Appendix B) says the same.
