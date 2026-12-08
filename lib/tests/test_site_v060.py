@@ -73,6 +73,8 @@ def test_a_stub_for_a_later_name_says_later(tmp_path):
     lineages.write(root, entries)
     site.build(root)
     assert "q15 is a later name of this variable" in read(root, "variables/q15.html")
+    page = read(root, "variables/q16.html")
+    assert "<title>q16" in page and "q15 in r3; each release’s name is under Across releases." in page
 
 
 def test_terms_checked_for_a_release(tmp_path):

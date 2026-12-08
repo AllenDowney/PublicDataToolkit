@@ -379,18 +379,21 @@ def name_reuse(result):
 
 
 def test_c2_warns_on_name_reuse_across_releases(tmp_path):
+    """By lineage (v0.6.0): q26 is in the sad lineage (r2) and the suicide lineage (r1), which share releases."""
     result = run(renumbered_repo(tmp_path, [("q25", "q26"), ("q26", "q27")]))
     assert result.ok, result.failures
-    assert name_reuse(result) == [
-        "C2: warning: q26 is in r1 and r2, but the two aren't linked; r1/q26 is linked to r2/q27, "
-        "so the name may mean a different item in each release"]
+    (warning,) = name_reuse(result)
+    assert warning.startswith("C2: warning: 1 names mean different items in different releases") and "q26 (" in warning
 
 
-def test_c2_no_warning_when_the_name_is_linked_or_nothing_is(tmp_path):
-    assert not name_reuse(run(renumbered_repo(tmp_path / "a", [("q26", "q26")])))
-    assert not name_reuse(run(renumbered_repo(tmp_path / "b", [])))       # no links: nothing to compare
-    # Only one direction linked elsewhere is enough: r2's q26 is linked from r1's q25.
-    assert len(name_reuse(run(renumbered_repo(tmp_path / "c", [("q25", "q26")])))) == 1
+def test_c2_name_reuse_kinds(tmp_path):
+    assert not name_reuse(run(renumbered_repo(tmp_path / "a", [("q26", "q26")])))       # linked: one variable
+    # no links: r1's q26 and r2's q26 follow one another, one variable split by a missing link
+    (split,) = name_reuse(run(renumbered_repo(tmp_path / "b", [])))
+    assert "1 names are one variable split by a missing link" in split
+    # one link is enough to show different items: r2's q26 continues r1's q25, and r1 has its own q26
+    (different,) = name_reuse(run(renumbered_repo(tmp_path / "c", [("q25", "q26")])))
+    assert "mean different items" in different
 
 
 def test_warnings_for_replacement_characters_and_implied_decimals_on_codes(tmp_path):

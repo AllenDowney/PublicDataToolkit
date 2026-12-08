@@ -19,9 +19,10 @@ in the contract; in short:
 - `releases="current"` (default) is every release with status current. Releases whose waves
   overlap (two revisions of a cumulative file; a cumulative file and its yearly files) are
   refused, since stacking them would repeat respondents.
-- A name resolves, in its table, to one lineage: its name or alias, then any member's name,
-  its publisher's spelling, or the same ignoring case. A retired name, a name that resolves
-  to nothing, and a lineage with two records in one release are refused.
+- A name resolves, in its table, to one lineage: its name or alias, any member's name or its
+  publisher's spelling, ignoring case; `release:name` is one release's record. A name that means
+  different items in different releases, a retired name, a name that resolves to nothing, and a
+  lineage with two records in one release are refused (STANDARD.md §5.5).
 - Values are as `extract` gives them: missing values typed (null unless `missing=`), implied
   decimals applied, padding stripped.
 - The frame always has `release`, the table's key and the wave column (when the dataset has
@@ -234,38 +235,84 @@ def _check_overlap(ds, repo, used, tab):
 
 
 def _resolve(entries, repo, used, tab, name):
-    """The lineage entry for a name in a table, or LoadError."""
-    try:
-        return lineages.resolve(entries, name, tab)
-    except KeyError as e:
-        if "retired" in str(e):
-            raise LoadError(str(e)) from None
-    mine = [e for e in entries if e.get("table") == tab and e.get("status", "active") == "active"]
-    # Any release's records: an old name (MAR in 1982) finds its lineage even when only later releases are loaded.
-    recs = {(r, t, rec["name"]): rec for r, ts in repo.tables.items() for t, recs in ts.items() if t == tab
-            for rec in recs}
+    """The lineage entry for a name in a table, or LoadError (planning/renumbered_names.md, §6).
 
-    def owner(pred):
-        found = [e for e in mine for m in e["members"]
-                 if (m["release"], m.get("table"), m["name"]) in recs and pred(m, recs[(m["release"], m.get("table"), m["name"])])]
-        return list({id(e): e for e in found}.values())
-    for pred in (lambda m, rec: m["name"] == name,
-                 lambda m, rec: rec.get("published_name") == name,
-                 lambda m, rec: m["name"].lower() == name.lower() or
-                 (rec.get("published_name") or "").lower() == name.lower()):
-        hits = owner(pred)
+    - `release:name` is that release's record (sadc-2021:q65), whatever lineage holds it.
+    - A plain name is matched against lineage names and aliases, then every release's names (and the
+      publisher's spellings), ignoring case. When it matches more than one lineage:
+      - two of them with records in the same release mean different items (YRBS renumbers its questions by
+        position): refused, saying what the name is in each release and how to ask for one;
+      - otherwise they're one variable split by a missing link (BRFSS INCOME3, INCOME3@2025): the lineage
+        named exactly that, else the latest, with a caution naming the rest (entry["_caution"]).
+    - A retired name is refused with its successors; a concept's id gives the concept."""
+    mine = [e for e in entries if e.get("table") == tab]
+    active = [e for e in mine if e.get("status", "active") == "active"]
+    recs = {(r, t, rec["name"]): rec for r, ts in repo.tables.items() for t, rs in ts.items() if t == tab for rec in rs}
+
+    def spelled(m):
+        rec = recs.get((m["release"], m.get("table"), m["name"])) or {}
+        return {m["name"].lower(), (rec.get("published_name") or "").lower()} - {""}
+
+    if ":" in name and name.split(":", 1)[0] in repo.tables:
+        rel, _, own = name.partition(":")
+        hits = [e for e in active for m in e["members"] if m["release"] == rel and own.lower() in spelled(m)]
         if len(hits) == 1:
             return hits[0]
-        if len(hits) > 1:
-            raise LoadError(f"{name} names records in {len(hits)} different variables across these releases: "
-                            f"{', '.join(e['name'] for e in hits)}; ask for one of those names")
-    concept = _concept(repo, tab, name)
-    if concept:
-        return concept
-    concepts = [c["id"] for c in repo.dataset.get("concepts") or [] if c.get("table") == tab]
-    close = difflib.get_close_matches(name, [e["name"] for e in mine] + concepts, n=5)
-    raise LoadError(f"no variable {name}" + (f" in table {tab}" if tab else "")
-                    + (f"; close: {', '.join(close)}" if close else ""))
+        raise LoadError(f"no variable {own} in release {rel}" + (f" ({tab})" if tab else ""))
+
+    low = name.lower()
+    by_name = [e for e in active if low in {e["name"].lower(), *(a.lower() for a in e.get("aliases", []))}]
+    by_member = [e for e in active if any(low in spelled(m) for m in e["members"])]
+    hits = list({id(e): e for e in by_name + by_member}.values())
+    if not hits:
+        retired = next((e for e in mine if e.get("status") == "retired"
+                        and low in {e["name"].lower(), *(a.lower() for a in e.get("aliases", []))}), None)
+        if retired:
+            raise LoadError(f"{name} is retired: it was split into {', '.join(retired['successors']) or 'nothing'}")
+        concept = _concept(repo, tab, name)
+        if concept:
+            return concept
+        concepts = [c["id"] for c in repo.dataset.get("concepts") or [] if c.get("table") == tab]
+        close = difflib.get_close_matches(name, [e["name"] for e in active] + concepts, n=5)
+        raise LoadError(f"no variable {name}" + (f" in table {tab}" if tab else "")
+                        + (f"; close: {', '.join(close)}" if close else ""))
+    if len(hits) == 1:
+        return hits[0]
+
+    order = release_order(repo.dataset)
+    pos = {r: i for i, r in enumerate(order)}
+    rels = [{m["release"] for m in e["members"]} for e in hits]
+    overlap = any(rels[i] & rels[j] for i in range(len(hits)) for j in range(i + 1, len(hits)))
+    if overlap:
+        # what the name is in each release: that release's record of the name, and the lineage holding it
+        means = []
+        for rel in order:
+            for e in hits:
+                for m in e["members"]:
+                    if m["release"] == rel and low in spelled(m):
+                        label = (recs.get((rel, m.get("table"), m["name"])) or {}).get("label")
+                        means.append(f"in {rel}, {m['name']} is {label!r} (variable {e['name']})" if label
+                                     else f"in {rel}, {m['name']} is variable {e['name']}")
+        example = next((f"{m['release']}:{m['name']}" for e in hits for m in reversed(e["members"])
+                        if low in spelled(m)), f"<release>:{name}")
+        raise LoadError(f"{name} means different items in different releases (the publisher renumbers them): "
+                        + "; ".join(means) + f". Ask for one by its name across releases ("
+                        + ", ".join(e["name"] for e in hits) + f"), or by one release's name, as {example}")
+    # one variable split by a missing link: its parts follow one another
+    hits.sort(key=lambda e: max(pos.get(m["release"], -1) for m in e["members"]))
+    primary = next((e for e in hits if e["name"].lower() == low), hits[-1])
+    from .chains import span
+
+    def covers(e):
+        return span(sorted({m["release"] for m in e["members"]}, key=lambda r: pos.get(r, -1)), order)
+    others = [e for e in hits if e is not primary]
+    head = (f"{name} covers {covers(primary)}" if primary["name"].lower() == low
+            else f"{name} here is {primary['name']}, which covers {covers(primary)}")
+    caution = (head + "; no link joins it to the same name's other parts: "
+               + "; ".join(f"{covers(e)} {'is' if len({m['release'] for m in e['members']}) == 1 else 'are'} {e['name']}"
+                           for e in others)
+               + ". Ask for those too to cover every release")
+    return {**primary, "_caution": caution}
 
 
 def _concept(repo, tab, name):
@@ -596,7 +643,9 @@ def load(repo, variables, table=None, releases="current", waves=None, version=No
     repo: "owner/name" on GitHub (reads its data release), or a local clone's path (reads its
         data/processed files, built with `make data`).
     variables: names across releases (agent/index.md lists them), a concept's id, or any release's
-        own name for a variable, in any case.
+        own name for a variable, in any case; `release:name` is one release's record (sadc-2021:q65).
+        A plain name that means different items in different releases is refused, with what it is
+        in each; one variable split by a missing link is read with a caution naming its other parts.
     table: required when the releases have tables.
     releases: "current" (every current release; refused if their waves overlap), a list, or one id.
     waves: for a dataset with a wave column (GSS year), the waves to keep.
@@ -908,6 +957,8 @@ def load(repo, variables, table=None, releases="current", waves=None, version=No
                 refs.append(item)
     report.references = refs
     for entry in resolved:
+        if entry.get("_caution"):
+            report.cautions.append({"column": entry["name"], "kind": "name", "text": entry["_caution"]})
         report.cautions += _cautions(r, entry, entry["name"])
         c = entry.get("concept")
         if c:

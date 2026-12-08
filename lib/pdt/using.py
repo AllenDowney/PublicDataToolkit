@@ -262,6 +262,11 @@ def render_using(repo, header):
     out.append(text + " The names are kept in `metadata/lineages.jsonl` and don't change when releases are "
                "added: a renamed variable keeps its old name as an alias, and a name that turns out to cover "
                "two variables is retired, and `load` names its successors instead of guessing.\n")
+    out.append(f"`load` also takes one release's name for a variable, as `release:name` (`{ex['latest']}:NAME`): "
+               "that release's record, under the variable's name across releases. Where a plain name means "
+               "different items in different releases (a publisher that numbers its questions by position), "
+               "`load` refuses it and says what it is in each release. Where it names one variable whose releases "
+               "aren't all connected, `load` reads the part with that name and prints a caution naming the rest.\n")
 
     out.append("## What this repository does for you, and what it leaves to you\n")
     out.append(f"Done for you, and listed in the report when it applies:\n")

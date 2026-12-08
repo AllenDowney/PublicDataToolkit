@@ -192,8 +192,9 @@ def check_schemas(repo, result):
              ("code_lists.jsonl", "code_list.schema.json", repo.code_lists),
              ("annotations", "annotation.schema.json", repo.annotations),
              ("derived", "derived.schema.json", repo.derived)]
-    from .lineages import read as read_lineages
+    from .lineages import read as read_lineages, read_declared
     files.append(("lineages.jsonl", "lineage.schema.json", read_lineages(repo.root) or []))
+    files.append(("lineage_names.jsonl", "lineage_name.schema.json", read_declared(repo.root)))
     files += [(f"releases/{rel}" + (f"/{tab}" if tab else ""), "variable.schema.json", recs)
               for rel, ts in (repo.stored or repo.tables).items() for tab, recs in ts.items()]
     for label, schema, records in files:
@@ -361,6 +362,29 @@ def check_lineages(repo, result):
         if k in seen:
             result.fail("C2", f"metadata/lineages.jsonl: {e['name']} is used twice in table {e.get('table')}")
         seen[k] = e
+    # declared names (metadata/lineage_names.jsonl): each names a record that exists, and isn't the name of a record
+    # of another variable that shares a release with it (that would make the name mean two items)
+    held = {(rel, tab, r["name"]) for rel, ts in repo.tables.items() for tab, rs in ts.items() for r in rs}
+    active = [e for e in stored if e.get("status", "active") == "active"]
+    for d in lineages.read_declared(repo.root):
+        m = d["member"]
+        k = (m["release"], m.get("table"), m["name"])
+        if k not in held:
+            result.fail("C2", f"metadata/lineage_names.jsonl: {d['name']} names {m['release']} {m['name']}, which has "
+                              "no record")
+            continue
+        mine = next((e for e in active if k in {lineages.key(x) for x in e["members"]}), None)
+        if not mine:
+            continue
+        rels = {x["release"] for x in mine["members"]}
+        for e in active:
+            if e is mine or e.get("table") != mine.get("table"):
+                continue
+            if any(x["name"].lower() == d["name"].lower() and rels & {y["release"] for y in e["members"]}
+                   for x in e["members"]):
+                result.fail("C2", f"metadata/lineage_names.jsonl: {d['name']} is also the name of {e['name']}'s "
+                                  "record in a release both cover; choose a name no release uses for another item")
+                break
 
 
 def check_references(repo, result):
@@ -484,49 +508,45 @@ def check_references(repo, result):
 
 
 def check_name_reuse(repo, result):
-    """C2 (warns): a name in two releases whose records aren't linked to each other, while one of
-    them is linked to a different name in the other release.
+    """C2 (warns), by lineage (STANDARD.md §5.5): a name that records of more than one lineage carry.
 
-    In a dataset that renumbers its variables in each release (the YRBSS combined datasets:
-    q26 is "Considered suicide" in sadc-2021 and "Sad or hopeless" in sadc-2023), the same
-    name can mean different items, and a user who matches by name gets the wrong one.
+    - Lineages that share a release: the name means different items (the YRBSS combined datasets renumber
+      their questions, so q26 is "Considered suicide" in sadc-2021 and "Sad or hopeless" in sadc-2023).
+      `load` refuses the plain name. Found whether or not a link touches the two records (q57).
+    - Lineages that follow one another: one variable split by a missing link (BRFSS INCOME3). `load` reads the
+      latest part with a caution; the fix is the link.
     """
-    dataset_id = repo.dataset.get("id")
-
-    def end(ref):
-        return ref["release"], ref.get("table"), ref["name"]
-
-    pairs = set()
-    for link in repo.links:
-        a, b = link["from"], link["to"]
-        if a.get("dataset", dataset_id) != dataset_id or b.get("dataset", dataset_id) != dataset_id:
+    from . import lineages
+    entries = lineages.read(repo.root)
+    if entries is None:
+        entries, _ = lineages.update(repo)
+    by_name = {}
+    for e in entries:
+        if e.get("status", "active") != "active":
             continue
-        if a["release"] != b["release"]:
-            pairs.add((end(a), end(b)))
-            pairs.add((end(b), end(a)))
-    partners = {}
-    for x, y in pairs:
-        partners.setdefault((x, y[0]), set()).add(y)            # (record, other release) -> linked records
-    where = {}
-    for rel, ts in repo.tables.items():
-        for tab, recs in ts.items():
-            for r in recs:
-                where.setdefault((tab, r["name"]), []).append(rel)
-    for (tab, name), rels in sorted(where.items(), key=lambda kv: (str(kv[0][0]), kv[0][1])):
-        for i, ra in enumerate(rels):
-            for rb in rels[i + 1:]:
-                a, b = (ra, tab, name), (rb, tab, name)
-                if (a, b) in pairs:
-                    continue
-                others = [(x, y) for x, y in ((a, partners.get((a, rb), set())), (b, partners.get((b, ra), set())))
-                          if any(p[2] != name for p in y)]
-                if others:
-                    x, y = others[0]
-                    to = sorted(f"{p[0]}/{p[2]}" for p in y)
-                    label = f"{tab}/{name}" if tab else name
-                    result.report("C2", f"warning: {label} is in {ra} and {rb}, but the two aren't linked; "
-                                        f"{x[0]}/{name} is linked to {', '.join(to)}, so the name may mean "
-                                        "a different item in each release")
+        for m in e["members"]:
+            by_name.setdefault((e.get("table"), m["name"].lower()), {})[id(e)] = e
+    different, split = [], []
+    for (tab, _), found in sorted(by_name.items(), key=lambda kv: (str(kv[0][0]), kv[0][1])):
+        if len(found) < 2:
+            continue
+        es = list(found.values())
+        rels = [{m["release"] for m in e["members"]} for e in es]
+        name = next(m["name"] for m in es[0]["members"] if m["name"].lower() == _)
+        label = f"{tab}/{name}" if tab else name
+        names = ", ".join(e["name"] for e in es)
+        if any(rels[i] & rels[j] for i in range(len(es)) for j in range(i + 1, len(es))):
+            different.append(f"{label} ({names})")
+        else:
+            split.append(f"{label} ({names})")
+    if different:
+        result.report("C2", f"warning: {len(different)} names mean different items in different releases, so load "
+                            "refuses them and asks for release:name: " + "; ".join(different[:LINT_SHOWN])
+                            + (f"; and {len(different) - LINT_SHOWN} more" if len(different) > LINT_SHOWN else ""))
+    if split:
+        result.report("C2", f"warning: {len(split)} names are one variable split by a missing link (load reads the "
+                            "latest part, with a caution): " + "; ".join(split[:LINT_SHOWN])
+                            + (f"; and {len(split) - LINT_SHOWN} more" if len(split) > LINT_SHOWN else ""))
 
 
 LINT_SHOWN = 10   # suspicious labels listed in the report; the count covers all

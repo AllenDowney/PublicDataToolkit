@@ -388,11 +388,19 @@ A variable's records across releases, joined by links (§5.2), form its lineage:
 
 `pdt views` creates the file and keeps it up to date:
 
-- **A new lineage** gets the name of its latest record. If another lineage in the same table has that name (ignoring case) or had it before, it gets `name@release` instead, after the release it ends in. This is how the site has always named pages, so the first file gives every page its existing name.
+- **A new lineage** gets the name of its latest record. If another lineage in the same table has that name (ignoring case) or had it before, it gets `name@release` instead, after the release it ends in. So it does if a record of another variable has that name in a release both cover (rule `lineage_names` 0.2): YRBS's sadc-2021 `q65` is sexual identity, so the transgender item, `q65` in 2023, isn't named `q65`. One variable split by a missing link has no release in common with its other part, so its latest part keeps the plain name.
+- **A name freed by a merge** goes back to its plain form: a lineage named `X@release` takes `X` when no other lineage has `X` as its name, an alias or a record's name in a release they share, and `X` was never retired.
+- **Declared names.** A publisher that numbers its questions by position (YRBS) gives the same name to different items in different releases, so no release's name can name the variable. The repository then declares its lineages' names in `metadata/lineage_names.jsonl`, one line per lineage: a `member` (release, table, name) that says which variable, the `name`, and its `origin` (hand, with author and date, or the build's named rule, such as a slug of the publisher's short label). The build may write the file. The lineage holding the member takes the name in place of the rule's, and the old name isn't kept. C2 fails a declared name whose member has no record, and one that is the name of another variable's record in a release both cover.
 - **When a release joins a lineage**, the lineage keeps its name, even if the new release calls the variable something else.
 - **When a link joins two lineages**, the merged lineage keeps the name of the larger one, and the other name becomes an alias.
 - **When a lineage is split** (a link removed), or loses its records, its name is retired with its successors. A retired name is never given to another lineage, so code that asks for it fails and names the successors rather than silently getting one of them.
-- **To rename a lineage**, edit its `name` by hand and keep the old name in `aliases`. Aliases are accepted wherever names are.
+- **To rename a lineage**, edit its `name` by hand and keep the old name in `aliases`, or declare it (above). Aliases are accepted wherever names are.
+
+**How `load` reads a name.** A name is a lineage's name or alias, or any release's name for a record (or the publisher's spelling of it), ignoring case. `release:name` is that release's record (`sadc-2021:q65`), whatever lineage holds it; `name@release` is a lineage's name. When a plain name matches more than one lineage:
+- If two of them have records in the same release, the name means different items. `load` refuses it, saying what the name is in each release and how to ask for one: by its name across releases, or as `release:name`.
+- Otherwise they are one variable split by a missing link. `load` reads the lineage named exactly that, else the latest part, and prints a caution naming the other parts and the releases they cover ("INCOME3 covers 2023; no link joins it to the same name's other parts: 2016–2022 are INCOME3@2022"). The fix is the missing link.
+
+The variable's page is titled by its lineage name, and its "Across releases" section lists each release's name. C2 warns when two records with the same name are in different lineages that share a release, whether or not a link touches them.
 
 `pdt check` fails (C2) when the file doesn't match the records and links. A repo without the file still builds, with the same names, until `pdt views` creates it.
 

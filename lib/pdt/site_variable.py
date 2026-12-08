@@ -403,7 +403,13 @@ class SiteVariablePages:
         if rec.get("extensions"):
             body.append(self.extensions_section(here, rec))
         crumbs = [(self.release_path(rel, tab), rel + (f" / {tab}" if tab else ""))]
-        self.page(here, rec["name"], "\n".join(body), crumbs)
+        # titled by the lineage's name, which is the page's (STANDARD.md §5.5), not the newest release's name: YRBS's
+        # q41.html was titled "q40" (orange 3)
+        title = unquote(here.rsplit("/", 1)[-1].removesuffix(".html"))
+        if title.lower() != rec["name"].lower():
+            body.insert(0, f'<p class="names">{esc(rec["name"])} in {esc(rel)}; each release’s name is under '
+                           f'{"Across releases" if F.in_several else "Get the data"}.</p>')
+        self.page(here, title, "\n".join(body), crumbs)
 
     def across_section(self, here, lineage):
         """The variable in each release, each compared with the release before: a generated summary, what
