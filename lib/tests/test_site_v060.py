@@ -122,3 +122,21 @@ def test_absent_in_another_table_shows_on_the_page(tmp_path):
     write_jsonl(root / "metadata" / "releases" / "r2" / "adult" / "variables.jsonl", [dict(var("r2", "LONELY_A"), table="adult")])
     site.build(root)
     assert "r1 file doesn’t have it: Not asked before 2024" in read(root, "variables/adult/LONELY_A.html")
+
+
+def test_a_stub_for_a_name_of_several_variables_lists_them(tmp_path):
+    """Orange: YRBS's q28 is attempted suicide in sadc-2021 and a suicide plan in sadc-2023; its page says so."""
+    recs = [var("r1", "q28", "Attempted"), var("r1", "q27", "Plan"), var("r2", "q28", "Plan"), var("r2", "q29", "Attempted")]
+    root = three_release_repo(tmp_path, recs, [link("r1", "q27", "r2", "q28", "renamed"),
+                                               link("r1", "q28", "r2", "q29", "renamed")])
+    from pdt import lineages
+    from pdt.check import Repo
+    hand = {"origin": "hand", "author": "t", "date": "2026-12-08"}
+    (root / lineages.DECLARED).write_text("".join(json.dumps(x) + "\n" for x in [
+        {"member": {"release": "r1", "name": "q27"}, "name": "plan", "origin": hand},
+        {"member": {"release": "r1", "name": "q28"}, "name": "attempted", "origin": hand}]))
+    lineages.refresh(root)
+    site.build(root)
+    page = read(root, "variables/q28.html")
+    assert "q28 is a different variable in different releases" in page
+    assert "r1: <a href=\"../variables/attempted.html\">attempted" in page and "r2: <a href=\"../variables/plan.html\">plan" in page

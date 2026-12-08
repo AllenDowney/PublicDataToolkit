@@ -95,3 +95,11 @@ def test_declared_names_are_checked(tmp_path):
     failures = " | ".join(run(root, views=False).failures)
     assert "Q26 is also the name of Q27's record in a release both cover" in failures
     assert "nothing names r1 Q99, which has no record" in failures
+
+
+def test_a_name_from_a_release_not_read_is_cautioned(tmp_path):
+    """Orange: q16 is 2023's name for physical fighting; read from 2025 alone, the report says whose name it is."""
+    root = yrbs_like(tmp_path)
+    res = load(root, ["Q25"], releases=["r2"])
+    assert "caution, Q26@r2: Q25 is this variable's name in r1, not in the releases read (there: r2 Q26)" in str(res.report)
+    assert "_caution" not in str(load(root, ["Q25"]).report) and "not in the releases read" not in str(load(root, ["Q25"]).report)

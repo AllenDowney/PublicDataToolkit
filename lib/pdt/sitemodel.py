@@ -90,6 +90,15 @@ class SiteModel:
         # Alias pages: a lineage's other names (ADDEPEV2 for ADDEPEV3), where no page has the name.
         self.aliases = {}
         self.alias_later = set()        # alias paths whose name is later than the page's (orange 10: YRBS 2025's q15)
+        self.alias_items = {}           # alias path -> [(release, name, page)] when the name means several variables
+        by_path = {}
+        for lineage in self.lineages:
+            for rel, tab, name in lineage.members:
+                path = f"{'/'.join(['variables'] + ([tab] if tab else []))}/{file_name(name)}"
+                by_path.setdefault(path, []).append((rel, name, self.lineage_page[id(lineage)]))
+        for path, items in by_path.items():
+            if path.lower() not in taken and len({p for _, _, p in items}) > 1:
+                self.alias_items[path] = sorted(items, key=lambda x: pos.get(x[0], -1))
         for lineage in self.lineages:
             target = self.lineage_page[id(lineage)]
             page_name = unquote(target.rsplit("/", 1)[-1].removesuffix(".html")).upper()

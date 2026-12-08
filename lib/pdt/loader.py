@@ -336,7 +336,17 @@ def _resolve(entries, repo, used, tab, name, by_member_table=False):
         raise LoadError(f"no variable {name}" + (f" in table {tab}" if tab else "")
                         + (f"; close: {', '.join(close)}" if close else ""))
     if len(hits) == 1:
-        return hits[0]
+        e = hits[0]
+        own = [m for m in e["members"] if low in spelled(m)]
+        if e not in by_name and own and not any(m["release"] in used for m in own):
+            # matched only through a release not being read (orange: q16 is 2023's name; 2025's own q16, another
+            # item, isn't in the repository's records, so nothing could clash)
+            there = sorted({f"{m['release']} {m['name']}" for m in e["members"] if m["release"] in used})
+            return {**e, "_caution": f"{name} is this variable's name in "
+                                     + ", ".join(sorted({m['release'] for m in own})) + ", not in the releases read"
+                                     + (f" (there: {', '.join(there)})" if there else "")
+                                     + f"; if you meant a release's own {name}, this repository has no record of it"}
+        return e
 
     order = release_order(repo.dataset)
     pos = {r: i for i, r in enumerate(order)}
