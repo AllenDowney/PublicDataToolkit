@@ -405,3 +405,14 @@ Local branches named `v060` in both repos. Checked with an archive of v060 at 11
 - Not done (the spec's "if time allows"): the shared next-release link helper, and a generated README status line.
 - 562 tests pass.
 - 2026-12-08: v060 group 4 done (blue, d1ba338..5754341, 562 tests). Spec change accepted: the changes page keeps every difference except, under a same_item link, documentation-only differences, which read as linked. C14's findings on 9 sites: only pdt-nsfg's SEST and 2011-2013 '.' codes; red takes both on a pdt-nsfg branch. Yellow's pdt-brfss site fixes done (e7e466e, d73cdce); red's analysis unchanged on them (2a4fa03).
+
+### Group 5: names when the publisher renumbers (v060 b401983), and labeled codes (2e98750)
+
+- `load` takes `release:name` (that release's record, under the lineage's name). It refuses a plain name whose lineages share a release, i.e. different items: "q24 means different items in different releases … in sadc-2023, q24 is 'Bullying at school' (variable q23) … ask … as sadc-2025:q24". A name split by a missing link loads the part with that name, with a printed caution: "INCOME3 covers 2023; no link joins it to the same name's other parts: 2016–2022 are INCOME3@2022; …".
+- `metadata/lineage_names.jsonl` declares lineage names, keyed by a member, with an origin. They replace the rule's names, with no alias kept. Schema `lineage_name.schema.json`; C2 fails a missing member and a name that another variable's record has in a shared release. Orange has the format for YRBS's slugs.
+- Rule `lineage_names` 0.2: a new lineage avoids another variable's record name in a release both cover. A sequential split keeps the plain name on its latest part. A name freed by a merge returns to its plain form (yellow's INCOME3). On the 19 sites at their committed state, no existing name moves.
+- Pages are titled by the lineage name, with "q15 in sadc-2025" under it when the two differ.
+- C2's same-name check works by lineage. "Mean different items": yrbss 15 record names (load refuses those and 4 more lineage-name cases, 19 in all). "One variable split": brfss 12, pisa 9, hints 6, nsduh 3, ces 1.
+- STANDARD §5.5, USING (`release:name`) and `load`'s docstring. 568 tests pass.
+- Codes added or dropped now show with their labels on pages ("codes dropped (21 Kentucky; 42 Pennsylvania)", at most 30), separated by semicolons because labels contain commas.
+- For TeenMentalHealthYRBS after the sweep: `qn26`, `qn27`, `q28` and `q29` are refused under v0.6.0 until the slug names are in, so the project moves to orange's ids then.
