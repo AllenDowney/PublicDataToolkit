@@ -390,3 +390,4 @@ Local branches named `v060` in both repos. Checked with an archive of v060 at 11
   - A record's `repo_note` (5754341). C2's concept clash now names the variable.
 - Not done (the spec's "if time allows"): the shared next-release link helper, and a generated README status line.
 - 562 tests pass.
+- 2026-12-08: v060 group 4 done (blue, d1ba338..5754341, 562 tests). Spec change accepted: the changes page keeps every difference except, under a same_item link, documentation-only differences, which read as linked. C14's findings on 9 sites: only pdt-nsfg's SEST and 2011-2013 '.' codes; red takes both on a pdt-nsfg branch. Yellow's pdt-brfss site fixes done (e7e466e, d73cdce); red's analysis unchanged on them (2a4fa03).
