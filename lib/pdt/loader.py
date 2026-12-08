@@ -115,7 +115,8 @@ class LoadReport:
         return asdict(self)
 
     def __str__(self):
-        lines = [f"{self.dataset}" + (f"/{self.table}" if self.table else "")
+        lines = [f"{self.dataset}" + ((f", tables {self.table}" if "(" in self.table else f"/{self.table}")
+                                     if self.table else "")
                  + f": {span(self.releases.get('used', []), self.releases.get('used', []))} (toolkit {self.toolkit_version}, "
                  f"data {self.data_version})"]
         for rel, why in self.releases.get("skipped", {}).items():
