@@ -86,8 +86,16 @@ This is the NSFG pattern, written down so it repeats:
    - toolkit fixes, collected on a branch and tagged at the end of the round, not one tag per issue.
 4. **Record.** Each finding goes in this task's file, with what it changed. A blog draft, if Allen wants one, lives in the analysis repo.
 
-## Decisions for Allen
+## Decisions
 
-- Which candidates to run, and whether to run them at the same time (one worker thread each) or one after another.
-- Where each analysis lives: a new repo per analysis (like MarriageNSFG), or one repo for the round.
+Allen, 2026-12-08:
+
+- BRFSS 2024–2025, YRBS 2025, and NHIS 2025 with ATUS. Not CPS ASEC or PISA for now.
+- One analysis repo per dataset, like MarriageNSFG.
+- In parallel: one worker thread per dataset.
+
+Still open:
+
+
+- The analysis repos' names, and whether they go on GitHub.
 - Whether to extend CPS ASEC before 2019 if the trend calls for it.

@@ -9,3 +9,4 @@ The NSFG round (Tasks 84–93) found problems that no review found. It did this 
 ## Progress
 
 - 2026-12-08 (Allen): asked for candidates. Main checked every site against its publisher. Newer releases: BRFSS 2024 and 2025, NHIS 2025, CPS ASEC 2026, YRBS 2025, PISA 2025. None for the other sites; NCVS's newer years can't be published. Recommended BRFSS, CPS ASEC and YRBS. Waiting on Allen's choice.
+- 2026-12-08 (Allen): BRFSS 2024–2025, YRBS 2025, and NHIS 2025 with ATUS; one analysis repo per dataset; in parallel. Step 1, ingest, assigned: yellow BRFSS, orange YRBSS, green NHIS (and ATUS for the analysis later).
