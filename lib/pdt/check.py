@@ -325,10 +325,12 @@ def check_concepts(repo, result):
         if key in seen:
             result.fail("C2", f"concept {c['id']}: declared twice" + (f" in table {tab}" if tab else ""))
         seen.add(key)
-        names = {e["name"].lower() for e in entries if e.get("table") == tab}
-        names |= {a.lower() for e in entries if e.get("table") == tab for a in e.get("aliases", [])}
-        if c["id"].lower() in names:
-            result.fail("C2", f"concept {c['id']}: a variable in table {tab} has that name")
+        clash = next((n for e in entries if e.get("table") == tab and e.get("status", "active") == "active"
+                      for n in [e["name"], *e.get("aliases", [])] if n.lower() == c["id"].lower()), None)
+        if clash:
+            result.fail("C2", f"concept {c['id']}: the variable {clash}" + (f" in table {tab}" if tab else "")
+                        + " has the same name, ignoring case; a concept's id and a variable's name share one "
+                          "namespace per table (STANDARD.md §5.6), so rename the concept")
         releases = [m["release"] for m in c["members"]]
         for rel in sorted({r for r in releases if releases.count(r) > 1}):
             result.fail("C2", f"concept {c['id']}: more than one variable in release {rel}")
@@ -556,6 +558,19 @@ def check_provenance(repo, result):
     everything = [recs, repo.groups, repo.links, repo.annotations]
     unreviewed = sum(1 for o in origins(everything) if o["origin"] == "model" and not o.get("reviewed"))
     result.report("C6", f"{unreviewed} unreviewed model-made facts")
+    # a code whose label says it's missing, typed valid (yellow: BRFSS's "." labeled missing): its values are
+    # then counted as answers
+    MISSING_LABEL = re.compile(r"\b(missing|not ascertained|inapplicable|not applicable|refused|don.?t know|"
+                               r"no answer|unknown)\b", re.I)
+    mistyped = [f"{rel}/{tab + '/' if tab else ''}{r['name']} {v['code']!r} ({v['label']!r})"
+                for rel, ts in repo.tables.items() for tab, rs in ts.items() for r in rs
+                for v in r.get("values") or [] if v.get("kind") == "valid" and v.get("label")
+                and MISSING_LABEL.search(v["label"]) and (v["code"] == "." or not str(v["code"]).strip()
+                                                          or MISSING_LABEL.fullmatch(v["label"].strip(" ."))) ]
+    if mistyped:
+        result.report("C6", f"warning: {len(mistyped)} codes are labeled as missing but typed valid, so they count as "
+                            "answers: " + "; ".join(mistyped[:LINT_SHOWN])
+                            + (f"; and {len(mistyped) - LINT_SHOWN} more" if len(mistyped) > LINT_SHOWN else ""))
     # U+FFFD, the replacement character, where a codebook's apostrophes, dashes or quotes didn't decode (yellow 5)
     replaced = []
     for rel, ts in repo.tables.items():

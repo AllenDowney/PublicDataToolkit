@@ -130,6 +130,12 @@ class SiteVariablePages:
             body.append(f"<h2>Description</h2><p class=\"origin\">From {esc(pub_short)}’s {esc(got[1])} "
                         f"documentation; its {esc(rel)} documentation gives none.</p>{text_block(got[0])}")
 
+        if rec.get("repo_note"):        # the repository's own note, beside the publisher's description (yellow)
+            who = (fields_prov or {}).get("repo_note") or {}
+            by = ", ".join(x for x in (who.get("author"), who.get("date")) if x)
+            body.append(f"<h2>{esc(repo)}’s note</h2>{text_block(rec['repo_note'])}"
+                        + (f'<p class="origin">{esc(by)}</p>' if by else ""))
+
         if F.has_question:
             body.append("<h2>Question</h2>" if not F.is_recode
                         else f"<h2>Definition</h2><p>As {esc(pub_short)} gives it:</p>")

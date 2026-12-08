@@ -406,3 +406,12 @@ def test_warnings_for_replacement_characters_and_implied_decimals_on_codes(tmp_p
     assert "warning: 1 records have U+FFFD" in reports and "r1/q1" in reports
     assert "r1/bmicat has implied_decimals 2 but its valid values are labeled codes (1 = 'Underweight')" in reports
     assert not [f for f in result.failures if "U+FFFD" in f or "implied_decimals" in f]
+
+
+def test_a_code_labeled_missing_but_typed_valid_warns(tmp_path):
+    """Yellow: BRFSS's "." labeled missing, typed valid, counts as an answer; C6 warns."""
+    variables = [dict(VARIABLES[0], values=[{"code": ".", "label": "Missing", "kind": "valid"},
+                                            {"code": 1, "label": "Yes", "kind": "valid"},
+                                            {"code": 2, "label": "Race unknown to the respondent", "kind": "valid"}])]
+    reports = "\n".join(run(make_repo(tmp_path, variables=variables)).reports)
+    assert "warning: 1 codes are labeled as missing but typed valid" in reports and "'.' ('Missing')" in reports

@@ -282,7 +282,8 @@ def test_a_declared_concept(nsfg_like):
     result = Result()
     check_concepts(Repo.load(nsfg_like), result)
     text = " | ".join(result.failures)
-    assert "no variable NOPE in release r2" in text and "a variable in table f has that name" in text
+    assert "no variable NOPE in release r2" in text
+    assert "concept marital: the variable MARITAL in table f has the same name, ignoring case" in text
 
 
 def test_waves_forms_and_null_weights(tmp_path):

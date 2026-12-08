@@ -46,6 +46,10 @@
       "description": "The publisher's definition or description of the variable, verbatim. For data without questions (administrative, census) this is the main text.",
       "type": "string"
     },
+    "repo_note": {
+      "description": "The repository's own note on the variable, beside the publisher's description, not instead of it: what a reader needs that the documentation doesn't say (BRFSS: BMI is from self-reported height and weight). A hand fact: provenance.fields.repo_note names its author and date.",
+      "type": "string"
+    },
     "questions": {
       "description": "Question text, verbatim. Usually one entry. Several entries when the wording differs by wave, form or mode (e.g. ANES VCF0803); each then says where it applies.",
       "type": "array",
@@ -281,6 +285,7 @@
               "source_location",
               "data_location",
               "description",
+              "repo_note",
               "variable_type",
               "flag_for",
               "code_of",

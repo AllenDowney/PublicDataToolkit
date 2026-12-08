@@ -88,3 +88,17 @@ def test_terms_checked_for_a_release(tmp_path):
     site.build(root)
     page = read(root, "releases/r3.html")
     assert "Terms checked" in page and "for this release on 2026-12-08: The Data User Agreement" in page
+
+
+def test_a_records_repo_note_shows_beside_the_description(tmp_path):
+    """Yellow: the repository's own note on a variable shows as its own, beside the publisher's description."""
+    hand = {"origin": "hand", "author": "yellow", "date": "2026-12-08"}
+    recs = [var("r1", "bmi", description="Body mass index.", repo_note="From self-reported height and weight.",
+                provenance={"record": {"origin": "publisher", "source": "cb"}, "fields": {"repo_note": hand}})]
+    root = three_release_repo(tmp_path, recs, [])
+    from pdt.check import run
+    assert not [f for f in run(root, views=False).failures if f.startswith("C1")]
+    site.build(root)
+    page = read(root, "variables/bmi.html")
+    assert "Body mass index." in page and "’s note</h2>" in page and "From self-reported height and weight." in page
+    assert "yellow, 2026-12-08" in page
