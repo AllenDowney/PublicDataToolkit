@@ -146,3 +146,12 @@ A cold review by an agent (Sonnet), 2026-12-08, read the code, the pdt-yrbss met
 | 6 | Retired names, `published_name`, `release:name` against `name@release`, and pins weren't discussed. | **Accepted**, with one correction: pdt-yrbss does have a USING.md, pinned to v0.5.0. That raised a new point: v0.5.0's schema rejects an unknown lineage field, so the site writes `deprecated_names` only with its pin at v0.6.0 (§4). |
 | 7 | Option (c)'s cost was one-sided. | **Accepted.** One sentence added: it is the only option that leaves the namespace code alone. |
 | — | Clarity: a summary above §3's table; "nothing" in the Breaks column was misleading for adopters. | **Accepted.** Both changed. |
+
+## 6. Decisions (Allen, 2026-12-08)
+
+1. **(a) for YRBS:** question lineages get label-slug ids (`considered_suicide`, `considered_suicide_qn`).
+2. **No compatibility path.** PDT has no outside users yet, so the design favors the best user experience over compatibility. That changes §4:
+   - **No `deprecated_names` field, and no warn-then-refuse migration.** In v0.6.0, a plain name that means different items in different releases is refused. The message lists what the name means in each release and the `release:name` form, so a reader holding CDC's codebook gets the right item in one step.
+   - **Names split by a missing link** (the 30 on five sites): the fix is the missing links. `codes_extended` and the site fixes restore most of them. Any that remain get a printed caution, not just a report line: "INCOME3 stops at 2023; 2024–2025 are INCOME3@2025". Silently returning a short series is the worst outcome.
+   - **Our own analyses are updated directly:** blue's YRBS names, and red's names once BRFSS's links are fixed.
+3. **On the v060 branch:** `release:name`, the refusal and the caution, page titles by lineage name, C2 by lineage membership, and new lineages avoiding other lineages' member names (rule 0.2). pdt-yrbss adopts slug ids with its pin at v0.6.0.
