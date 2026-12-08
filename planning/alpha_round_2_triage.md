@@ -14,7 +14,7 @@ Inputs:
 - 23 GitHub issues on four dataset repos: pdt-brfss #1–#6, pdt-yrbss #1–#8, pdt-nhis #1–#5, pdt-atus #1–#4. pdt-yrbss #2 is already done locally.
 - 18 ingest findings: green's 1–8 and orange's 1–10, in [tasks/task-94.md](tasks/task-94.md).
 - One problem two analyses saw but didn't file: `load` during a rebuild.
-- Yellow's BRFSS findings are still to come.
+- Yellow's 9 BRFSS ingest findings (task-94.md, "Step 1, yellow"), added below.
 
 Each item gets one of three treatments:
 - **Site:** a fix in that dataset repo's build or hand-written input, made by the worker who knows it, with no toolkit change.
@@ -29,6 +29,7 @@ These start now, locally, one worker per repo. Items marked *held* wait for the 
 |---|---|---|
 | pdt-brfss | #1 `_BMI5CAT` codes divided by 100 | The build takes implied decimals from the neighbouring field's note (build_records.py:267-273). Take them only from the variable's own entry. |
 | pdt-brfss | #2, in part | Add the `_RACEGR2`→`_RACEGR3` link. The rest of #2 is decision §3.1. |
+| pdt-brfss | yellow's 2: link rules break on quote marks, accents and U+FFFD (`INCOME3`, `SMOKE100`) | Normalize those characters before comparing texts. Add judgment links for `SEXVAR` (labels name the landline and cell items) and `LSATISFY` 2024→2025, quoting both. |
 | pdt-brfss | #3 sex is six unconnected variables | Links for `SEX`→`SEX1`→`SEXVAR` from CDC's comparability documents, or a concept. |
 | pdt-brfss | #6 say BMI is self-reported; add `WTKG3`, `HTM4`, `DIABETE3/4`, `_INCOMG/_INCOMG1` | The description is a hand fact; add the variables to the slice. |
 | pdt-nhis | #4 the 2025 social-connection items, and living alone | Add them to the slice. |
@@ -93,7 +94,7 @@ These start now, locally, one worker per repo. Items marked *held* wait for the 
 
 ### 2.6 Pages and shards
 
-- **The changes page ignores the link** (green's finding 1). **Fix:** use the link's relations.
+- **The changes page ignores the link** (green's finding 1; yellow's 3 and 4: unlinked same-name pairs listed as "only in", and skip-instruction numbers counted as label changes). **Fix:** use the link's relations.
 - **Facts vanish when the newest release lacks them** (orange's finding 4). **Fix:** pages and shards fall back to the latest release that has the field, and say which.
   - Before adding anything, try a carried fact as `origin: publisher` with the other release's `source`. Add `source` to a `hand` origin only if the checks reject that.
 - **The release page's file table leaves out the survey description** (green's finding 6). **Fix:** list every source the release names.
@@ -112,6 +113,10 @@ These start now, locally, one worker per repo. Items marked *held* wait for the 
 - **Labels blanked in a new release** (orange's finding 8). **Fix:** a warning in C14 for the same name and codes but blank labels.
 - **Implied decimals on coded values** (pdt-brfss #1). **Fix:** a warning when `implied_decimals` is set on a variable whose valid values are labeled codes.
 - **Terms rechecked for a release** (green's finding 7). **Fix:** an optional `terms_reviewed_on` on a release.
+- **A codebook that parsed incompletely** (yellow's 7). **Fix:** `pdt diff-release` also compares counts of entries and empty fields with the previous release.
+- **U+FFFD in record text** (yellow's 5). **Fix:** a warning.
+- **The downloader prints size and SHA-256 without recording them** (yellow's 6). **Fix:** `pdt download` writes them to sources.yaml.
+- **States a release lacks** (yellow's 8): covered by `codes_extended`'s caution, which names the removed codes.
 - **If time allows:**
   - a shared "next release" link helper (orange's finding 6);
   - a generated README status line (green's finding 8).
@@ -129,7 +134,9 @@ Options:
 - (b) `codes_changed` chains when the link's note says every shared code kept its meaning.
 - (c) Leave the lineage broken, and let a concept gather it.
 
-**Recommended: (a).** It's explicit, and it doesn't weaken `codes_changed`. It's a STANDARD change, so it needs Allen's decision before v0.6.0.
+**Decided (Allen, 2026-12-08): (a), `codes_extended`.** It goes in v0.6.0: STANDARD §5.2, the schema, chains.py's SAME_MEANING, and a `load` caution that names the added and removed codes. Site rules then emit it: pdt-brfss's `_STATE`, `IYEAR` and `ALCDAY4`.
+
+Yellow's finding 1 is the same problem seen from the client: when a lineage breaks, the plain name stays on the old part, so `INCOME3` returns 2023 alone and 2024–2025 is `INCOME3@2025`. `codes_extended` and the site's text normalization join these lineages again.
 
 ### 3.2 Names when the publisher renumbers
 
