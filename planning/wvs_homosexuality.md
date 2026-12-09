@@ -24,7 +24,7 @@ This is the next alpha test, after Task 94, and the first with a cross-national 
 - **pdt-wvs**, a new dataset repo, local only.
   - WVS data are free, but downloading requires registration and acceptance of a non-redistribution licence. So, like pdt-ncvs, it has no remote and no data release.
   - What can be published (metadata, documentation) is decided when the terms are recorded.
-- **An analysis repo**, `~/WvsHomosexuality`, local and set up like the Task 94 repos.
+- **An analysis repo**, `~/HomophobiaWVS` (Allen's topic-dataset naming), local and set up like the Task 94 repos. It may produce a series of blog posts (Allen, 2026-12-09), so step 4 picks countries that make good stories as well as good data.
 
 New shapes this tests:
 - **Countries as a dimension:** a cumulative file covering about 100 countries and 7 waves.
@@ -167,4 +167,3 @@ Recommendations, for review:
 
 For Allen:
 - Downloading the files, once the plan is reviewed: which files, and from where, will be listed exactly.
-- Whether results from this phase are meant for a blog post, which shapes step 4's choice of countries.
