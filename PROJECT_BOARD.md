@@ -395,3 +395,7 @@ Several Claude threads work at once. The coordinator is the thread named **"main
 ### Task 94 — Alpha testing round 2: new releases and an analysis for each
 
 `DOING (main)`: BRFSS, YRBS, NHIS with ATUS (Allen, 2026-12-08); step 1, ingest. Repeat the NSFG round, where ingesting a new release and a real analysis (the divorce post) found more problems than any review. Candidates with releases newer than their sites: BRFSS 2024–2025 (is obesity falling?), CPS ASEC 2026 (young adults' marriage and living arrangements), YRBS 2025 (did teen mental health turn around?); alternates NHIS 2025 with ATUS (loneliness) and PISA 2025. Plan: [`planning/alpha_round_2.md`](planning/alpha_round_2.md). Details: [`planning/tasks/task-94.md`](planning/tasks/task-94.md).
+
+### Task 95 — Attitudes toward homosexuality in the World Values Survey
+
+`TODO`. A cross-national analysis and the next alpha test: how attitudes toward homosexuality (WVS F118, also A124_09) changed across countries, survey years and birth cohorts, telling cohort replacement from within-cohort change. This phase: a local pdt-wvs (the licence forbids redistribution), coverage tables, outcome definitions with a reproduction of Our World in Data's indicator, exploratory analysis, and a modeling plan built on CultureWar's time, cohort, model10 and ordinal models. No Bayesian fit yet. Plan: [`planning/wvs_homosexuality.md`](planning/wvs_homosexuality.md). Details: [`planning/tasks/task-95.md`](planning/tasks/task-95.md).
