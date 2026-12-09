@@ -44,7 +44,7 @@ import pandas as pd
 
 from . import __version__, lineages
 from .check import Repo
-from .declared import declared_absent
+from .declared import declared_absent, nearest_name
 from .design import (METHODS, effective_design, replicate_columns, replicate_sets, variance_formula,
                      weight_names, weights_by_wave)
 from .extract import corrected, extract
@@ -109,6 +109,7 @@ class LoadReport:
     references: list = field(default_factory=list)      # the table's references: how to join another table
     warnings: list = field(default_factory=list)
     extract_notes: dict = field(default_factory=dict)   # {rel: [extract's report lines]}
+    release_order: list = field(default_factory=list)   # every release, oldest first: spans count releases not read
     descriptions: dict = field(default_factory=dict)    # {the table's description: [releases]}, not printed
 
     def to_dict(self):
@@ -117,7 +118,7 @@ class LoadReport:
     def __str__(self):
         lines = [f"{self.dataset}" + ((f", tables {self.table}" if "(" in self.table else f"/{self.table}")
                                      if self.table else "")
-                 + f": {span(self.releases.get('used', []), self.releases.get('used', []))} (toolkit {self.toolkit_version}, "
+                 + f": {span(self.releases.get('used', []), self.release_order or self.releases.get('used', []))} (toolkit {self.toolkit_version}, "
                  f"data {self.data_version})"]
         for rel, why in self.releases.get("skipped", {}).items():
             lines.append(f"  skipped {rel}: {why}")
@@ -127,7 +128,8 @@ class LoadReport:
             lines.append(f"key: ({', '.join(self.key['columns'])}): {self.key['why']}")
         elif self.key:
             lines.append(f"key: {self.key['why']}")
-        order = self.releases.get("used", [])
+        used_ = self.releases.get("used", [])
+        order = self.release_order or used_          # spans over every release: r1, r3 isn't "r1–r3" (review 4)
         for name, col in self.columns.items():
             by = {}
             for rel, b in col["by_release"].items():
@@ -150,9 +152,9 @@ class LoadReport:
             lines.append(f"caution, {c['column']}: {c['text']}")
         for ref in self.references:
             target = ", ".join(ref.get("target_columns") or ref["columns"])
-            rels = ref.get("releases") or order
+            rels = ref.get("releases") or used_
             lines.append(f"join: ({', '.join(ref['columns'])}) -> table {ref['table']} ({target}), within each release"
-                         + (f" of {span(rels, order)}" if set(rels) != set(order) else "")
+                         + (f" of {span(rels, order)}" if set(rels) != set(used_) else "")
                          + (" (only some rows)" if ref.get("when") else ""))
         designs = [{"release": rel, "weight": d["weight"], "strata": d["strata"] or "none", "psu": d["psu"] or "none"}
                    for rel, d in self.design.items()]
@@ -228,7 +230,8 @@ def _concept_tables(ds, repo, chosen, names):
 
 
 def _tables(ds, repo, releases, table, names):
-    """({release: table}, used, skipped): the table each release is read from. table= gives it for every release;
+    """({release: table}, used, skipped, by_concept): the table each release is read from; by_concept is True
+    when the concepts' members chose it (the names are all concepts, resolved across tables). table= gives it for every release;
     without it, in a dataset with tables, concepts whose members name their tables give it per release (§5.6)."""
     chosen = _chosen(ds, repo, releases)
     has_tables = {r: any(t is not None for t in repo.tables[r]) for r in chosen}
@@ -240,9 +243,9 @@ def _tables(ds, repo, releases, table, names):
             skipped.update({r: f"no {per[r]} table" for r in chosen if r in per and per[r] not in repo.tables[r]})
             if not used:
                 raise LoadError(f"none of the releases {chosen} has a member of these concepts")
-            return per, used, skipped
+            return per, used, skipped, True
     used, skipped = _releases(chosen, repo, has_tables, table)
-    return {r: table for r in used}, used, skipped
+    return {r: table for r in used}, used, skipped, False
 
 
 def _tables_text(T, used, repo):
@@ -339,53 +342,71 @@ def _resolve(entries, repo, used, tab, name, by_member_table=False):
         close = difflib.get_close_matches(name, [e["name"] for e in active] + concepts, n=5)
         raise LoadError(f"no variable {name}" + (f" in table {tab}" if tab else "")
                         + (f"; close: {', '.join(close)}" if close else ""))
-    if len(hits) == 1:
-        e = hits[0]
-        own = [m for m in e["members"] if low in spelled(m)]
-        if e not in by_name and own and not any(m["release"] in used for m in own):
-            # matched only through a release not being read (orange: q16 is 2023's name; 2025's own q16, another
-            # item, isn't in the repository's records, so nothing could clash)
-            there = sorted({f"{m['release']} {m['name']}" for m in e["members"] if m["release"] in used})
-            return {**e, "_caution": f"{name} is this variable's name in "
-                                     + ", ".join(sorted({m['release'] for m in own})) + ", not in the releases read"
-                                     + (f" (there: {', '.join(there)})" if there else "")
-                                     + f"; if you meant a release's own {name}, this repository has no record of it"}
-        return e
-
     order = release_order(repo.dataset)
     pos = {r: i for i, r in enumerate(order)}
-    rels = [{m["release"] for m in e["members"]} for e in hits]
-    overlap = any(rels[i] & rels[j] for i in range(len(hits)) for j in range(i + 1, len(hits)))
-    if overlap:
-        # what the name is in each release: that release's record of the name, and the lineage holding it
-        means = []
+    from .chains import span as span_
+    read = set(used)
+    named = [e for e in by_name]
+    # the lineages the name stands for in the releases read: named so, or holding a record of that name there
+    # (review C: a name is judged among the releases read, not every release)
+    here = list({id(e): e for e in named + [e for e in hits if any(
+        m["release"] in read and low in spelled(m) for m in e["members"])]}.values())
+    if not here:
+        # matched only through releases not read (orange: q16 is 2023's name; 2025's own q16, another item, isn't
+        # in the repository's records, so nothing could clash)
+        if len(hits) > 1:
+            raise LoadError(f"{name} names different variables in releases not read here ("
+                            + ", ".join(f"{e['name']}" for e in hits) + "); ask for one by its name across releases")
+        e = hits[0]
+        own = [m for m in e["members"] if low in spelled(m)]
+        there = sorted({f"{m['release']} {m['name']}" for m in e["members"] if m["release"] in read})
+        return {**e, "_caution": f"{name} is this variable's name in "
+                                 + ", ".join(sorted({m['release'] for m in own}, key=lambda r: pos.get(r, -1)))
+                                 + ", not in the releases read" + (f" (there: {', '.join(there)})" if there else "")
+                                 + f"; if you meant a release's own {name}, this repository has no record of it"}
+    if len(here) == 1:
+        return here[0]
+
+    def releases_of(e):
+        return {m["release"] for m in e["members"]}
+
+    def means():
+        out = []
         for rel in order:
             for e in hits:
                 for m in e["members"]:
                     if m["release"] == rel and low in spelled(m):
                         label = (recs.get((rel, m.get("table"), m["name"])) or {}).get("label")
-                        means.append(f"in {rel}, {m['name']} is {label!r} (variable {e['name']})" if label
-                                     else f"in {rel}, {m['name']} is variable {e['name']}")
-        example = next((f"{m['release']}:{m['name']}" for e in hits for m in reversed(e["members"])
-                        if low in spelled(m)), f"<release>:{name}")
+                        out.append(f"in {rel}, {m['name']} is {label!r} (variable {e['name']})" if label
+                                   else f"in {rel}, {m['name']} is variable {e['name']}")
+        return out
+    parts = sorted(here, key=lambda e: min(pos.get(r, -1) for r in releases_of(e)))
+    overlap = any(releases_of(a) & releases_of(b) for i, a in enumerate(parts) for b in parts[i + 1:])
+    # one variable split by a missing link keeps its name across the gap: the earlier part's last record and the
+    # later part's first both have it (BRFSS INCOME3). A number dropped and reused doesn't (review 3: q16 in 2021,
+    # q15 in 2023, and another q16 in 2025)
+    ordered = lambda e: sorted(e["members"], key=lambda m: pos.get(m["release"], -1))
+    continuous = all(low in spelled(ordered(a)[-1]) and low in spelled(ordered(b)[0]) for a, b in zip(parts, parts[1:]))
+    if overlap or not continuous:
+        example = next((f"{m['release']}:{m['name']}" for e in parts for m in reversed(ordered(e))
+                        if low in spelled(m) and m["release"] in read), f"<release>:{name}")
         raise LoadError(f"{name} means different items in different releases (the publisher renumbers them): "
-                        + "; ".join(means) + f". Ask for one by its name across releases ("
-                        + ", ".join(e["name"] for e in hits) + f"), or by one release's name, as {example}")
-    # one variable split by a missing link: its parts follow one another
-    hits.sort(key=lambda e: max(pos.get(m["release"], -1) for m in e["members"]))
-    primary = next((e for e in hits if e["name"].lower() == low), hits[-1])
-    from .chains import span
-
-    def covers(e):
-        return span(sorted({m["release"] for m in e["members"]}, key=lambda r: pos.get(r, -1)), order)
+                        + "; ".join(means()) + f". Ask for one by its name across releases ("
+                        + ", ".join(e["name"] for e in parts) + f"), or by one release's name, as {example}")
+    # one variable split by a missing link: the parts in the releases read are stacked under one name (review 2),
+    # the part named exactly that, else the latest; the caution names the parts
+    primary = next((e for e in parts if e["name"].lower() == low), parts[-1])
+    in_read = [e for e in parts if releases_of(e) & read]
+    covers = lambda e: span_(sorted(releases_of(e), key=lambda r: pos.get(r, -1)), order)
     others = [e for e in hits if e is not primary]
-    head = (f"{name} covers {covers(primary)}" if primary["name"].lower() == low
-            else f"{name} here is {primary['name']}, which covers {covers(primary)}")
-    caution = (head + "; no link joins it to the same name's other parts: "
-               + "; ".join(f"{covers(e)} {'is' if len({m['release'] for m in e['members']}) == 1 else 'are'} {e['name']}"
-                           for e in others)
-               + ". Ask for those too to cover every release")
-    return {**primary, "_caution": caution}
+    joined = len(in_read) > 1
+    caution = (f"{name} is one variable whose releases no link joins: "
+               + "; ".join(f"{covers(e)} {'is' if len(releases_of(e)) == 1 else 'are'} {e['name']}"
+                           for e in sorted(hits, key=lambda e: min(pos.get(r, -1) for r in releases_of(e))))
+               + (". They're stacked here under the same name, as the publisher's name continues"
+                  if joined else ". Ask for the other parts too to cover every release"))
+    # under the asked-for name's column either way: one part read (INCOME3 from 2024 alone) or several stacked
+    return {**primary, "members": [m for e in (in_read or [primary]) for m in e["members"]], "_caution": caution}
 
 
 def _concept(repo, tab, name, any_table=False):
@@ -429,7 +450,8 @@ def _availability(entry, repo, ds, rel, tab):
     for rec in repo.tables[rel].get(tab, []):
         if rec["name"].lower() in names:
             return "not_connected"
-    if declared_absent(ds, rel, tab, names | {entry["name"].lower()} | {a.lower() for a in entry.get("aliases", [])}):
+    near = nearest_name([(m["release"], m["name"]) for m in entry["members"]], rel, release_order(ds))
+    if near and declared_absent(ds, rel, tab, [near]):
         return "absent_from_release"
     return "absent_from_release" if ds.get("scope_unit") == "files" else "not_in_repo"
 
@@ -721,9 +743,10 @@ def load(repo, variables, table=None, releases="current", waves=None, version=No
     repo: "owner/name" on GitHub (reads its data release), or a local clone's path (reads its
         data/processed files, built with `make data`).
     variables: names across releases (agent/index.md lists them), a concept's id, or any release's
-        own name for a variable, in any case; `release:name` is one release's record (sadc-2021:q65).
-        A plain name that means different items in different releases is refused, with what it is
-        in each; one variable split by a missing link is read with a caution naming its other parts.
+        own name for a variable, in any case; `release:name` is the variable that release calls
+        name (sadc-2021:q65), read from every release asked for. A plain name that means different
+        items in the releases asked for is refused, with what it is in each; one variable split by a
+        missing link is read, its parts stacked, with a caution naming them.
     table: required when the releases have tables, unless every name is a concept whose members say
         each release's table (NHIS: samadult before 2019, adult after); then each release is read
         from its members' table, and the report gives each release's table.
@@ -787,7 +810,7 @@ def load(repo, variables, table=None, releases="current", waves=None, version=No
         _check_missing(replace, f"missing_by[{var!r}]")
     r = Repo.load(root)
     ds = r.dataset
-    T, used, skipped = _tables(ds, r, releases, table, names)
+    T, used, skipped, by_concept = _tables(ds, r, releases, table, names)
     if spec:
         from .common_format import file_name
         try:
@@ -802,6 +825,7 @@ def load(repo, variables, table=None, releases="current", waves=None, version=No
     wave_col = ((ds.get("dimensions") or {}).get("wave") or {}).get("column")
 
     report = LoadReport(dataset=ds.get("id"), toolkit_version=__version__, data_version=data_version,
+                        release_order=release_order(ds),
                         table=_tables_text(T, used, r), releases={"asked": releases, "used": used, "skipped": skipped})
     used, entries = _check_built(root, r, used, T, entries, allow_stale, report)
     report.releases["used"] = used
@@ -814,7 +838,7 @@ def load(repo, variables, table=None, releases="current", waves=None, version=No
 
     resolved = []
     for name in names:
-        entry = _resolve(entries, r, used, table, name, by_member_table=table is None and len(set(T.values())) > 1)
+        entry = _resolve(entries, r, used, table, name, by_member_table=by_concept)
         if entry["name"] in [e["name"] for e in resolved]:
             continue
         resolved.append(entry)
@@ -824,7 +848,7 @@ def load(repo, variables, table=None, releases="current", waves=None, version=No
 
     by_entry = {}
     for key, replace in (missing_by or {}).items():
-        entry = _resolve(entries, r, used, table, key, by_member_table=table is None and len(set(T.values())) > 1)
+        entry = _resolve(entries, r, used, table, key, by_member_table=by_concept)
         if entry["name"] not in [e["name"] for e in resolved]:
             raise LoadError(f"missing_by names {key}, which isn't among the variables asked for")
         by_entry[entry["name"]] = {**(missing or {}), **replace}
@@ -857,7 +881,8 @@ def load(repo, variables, table=None, releases="current", waves=None, version=No
                 if elsewhere_:      # a concept's member in another table, when table= was given
                     status = col["by_release"][rel]["status"] = "other_table"
                     col["by_release"][rel]["table"] = elsewhere_[0].get("table")
-                said = declared_absent(ds, rel, tab, [m["name"] for m in entry["members"]] + [entry["name"]])
+                near = nearest_name([(m["release"], m["name"]) for m in entry["members"]], rel, release_order(ds))
+                said = declared_absent(ds, rel, tab, [near]) if near else None
                 if said:
                     col["by_release"][rel]["absent"] = {"source": said["source"],
                                                         "note": " ".join((said.get("note") or "").split()) or None}
@@ -1090,5 +1115,5 @@ def load(repo, variables, table=None, releases="current", waves=None, version=No
             notes.setdefault(d["note"], []).append(rel)
     for note, rels in notes.items():
         report.cautions.append({"column": "design", "kind": "design", "releases": rels,
-                                "text": f"{span(rels, used)}: {note}"})
+                                "text": f"{span(rels, release_order(ds))}: {note}"})
     return LoadResult(data, report)

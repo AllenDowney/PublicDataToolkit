@@ -64,3 +64,23 @@ def test_a_same_item_link_with_few_values_in_common_warns(tmp_path):
     text = reports(root)
     assert "same_item links whose two variables have less than half their values in common" in text
     assert "r1 ST -> r2 ST (3 values in common, of 100 and 100)" in text and "OTHER_OS" not in text
+
+
+def test_superseding_comparison_skips_ids_and_normalizes_values(tmp_path):
+    """Review 5 and 6: a case id renumbered across the cumulative files isn't compared; Int64 1 is Float64 1.0, and
+    nulls are alike."""
+    import yaml
+    rels = [("c1", "superseded", None, {}, {}), ("c2", "current", None, {}, {})]
+    dims = {"wave": {"label": "year", "column": "YEAR"}}
+    recs = lambda rel: [rec(rel, None, "YEAR"), rec(rel, None, "ID", role="identifier"),
+                        rec(rel, None, "A", storage_type="float")]
+    root = make(tmp_path / "n", rels, {("c1", None): recs("c1"), ("c2", None): recs("c2")},
+                {("c1", None): pd.DataFrame({"YEAR": [1, 1], "ID": [1, 2], "A": [1, None]}, dtype=object),
+                 ("c2", None): pd.DataFrame({"YEAR": [1, 1, 2], "ID": [7, 8, 9], "A": [1.0, float("nan"), 3.5]},
+                                            dtype=object)},
+                [link(("c1", n), ("c2", n), ["same_item"], tab=None) for n in ("YEAR", "ID", "A")], dims=dims)
+    ds = yaml.safe_load((root / "dataset.yaml").read_text())
+    ds["releases"][1]["supersedes"] = "c1"
+    (root / "dataset.yaml").write_text(yaml.safe_dump(ds))
+    text = reports(root)
+    assert "1 linked variables have the same values" in text and "values differ" not in text

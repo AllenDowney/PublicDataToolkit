@@ -124,3 +124,17 @@ def declared_absent(ds, rel, tab, names, any_table=False):
     lower = {n.lower() for n in names}
     return next((a for a in release.get("absent") or [] if (any_table or a.get("table") == tab)
                  and a["name"].lower() in lower), None)
+
+
+def nearest_name(members, rel, order):
+    """The name a variable has in the release nearest `rel` that has it, before it if any (review B: an `absent`
+    entry means the variable by the name it had just before, not any name it ever had, so a renumbered q43 can't
+    mark another variable absent). members: (release, name) pairs."""
+    pos = {r: i for i, r in enumerate(order)}
+    here = pos.get(rel, -1)
+    known = [(pos[r], n) for r, n in members if r in pos]
+    before = [x for x in known if x[0] < here]
+    if before:
+        return max(before)[1]
+    after = [x for x in known if x[0] > here]
+    return min(after)[1] if after else None

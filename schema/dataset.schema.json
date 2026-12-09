@@ -532,7 +532,7 @@
             "items": {
               "type": "object",
               "properties": {
-                "name": {"description": "The variable's name in the releases that have it (any of its names).", "$ref": "common.schema.json#/$defs/name"},
+                "name": {"description": "The variable's name in the nearest release that has it, the one before if any (the 2023 name of a question CDC dropped in 2025): not any name it ever had, so a renumbered name can't mean another variable.", "$ref": "common.schema.json#/$defs/name"},
                 "table": {"$ref": "common.schema.json#/$defs/id"},
                 "source": {"description": "Id in sources.yaml of the document that shows it's absent: the codebook, a user's guide, release notes.", "$ref": "common.schema.json#/$defs/id"},
                 "note": {"type": "string"}

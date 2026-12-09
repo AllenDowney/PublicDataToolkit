@@ -86,3 +86,9 @@ def test_labels_keys_and_joins_follow_each_table(nhis_like):
     assert "(release, HHX) in samadult (r1, r2); (release, HHX) in adult (r3, r4)" in text
     assert rep.references == [{"columns": ["HHX"], "table": "person", "releases": ["r1", "r2"]}]
     assert "join: (HHX) -> table person (HHX), within each release of r1, r2" in text
+
+
+def test_a_concept_load_within_one_table(nhis_like):
+    """Review 1: a concept-only load whose releases are all in one table (adult only) still reads the concept."""
+    res = load(nhis_like, ["sex"], releases=["r3", "r4"])
+    assert res.data["sex"].tolist() == [30, 31, 40, 41] and res.report.table == "adult"

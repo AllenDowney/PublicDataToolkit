@@ -1446,9 +1446,30 @@ C14_MAX = 5000             # more than this on either side: not compared
 C14_SHARE = 0.5            # a same_item link whose values in common are less than this share of either side warns
 
 
+def _c14_value(x):
+    """A value as C14 compares it: every kind of null alike, numbers by value (Int64 1 is Float64 1.0), text as text
+    (review 6)."""
+    import pandas as pd
+    if x is None or (not isinstance(x, str) and pd.isna(x)):
+        return (0, None)
+    return (2, x) if isinstance(x, str) else (1, float(x))
+
+
 def _distinct(frame, name):
-    col = frame[name]
-    return {(isinstance(x, str), str(x) if isinstance(x, str) else float(x)) for x in col.dropna().unique().tolist()}
+    return {_c14_value(x) for x in frame[name].dropna().unique().tolist()}
+
+
+def _c14_skip(ra, rb, rels, note):
+    """Why C14 doesn't compare two linked records, or None: identifiers and weights, continuous variables, and
+    design variables unless the link is same_item with no note (the same skips for every C14 comparison)."""
+    if "continuous" in (ra.get("measure"), rb.get("measure")):
+        return "continuous"
+    roles = {ra.get("role"), rb.get("role")}
+    if roles & {"identifier", "weight"}:
+        return "identifier or weight"
+    if "design" in roles and not (set(rels) == {"same_item"} and not note):
+        return "design"
+    return None
 
 
 def check_links_in_data(repo, frames, result):
@@ -1473,14 +1494,8 @@ def check_links_in_data(repo, frames, result):
         rels = set(link.get("relations") or [])
         if a[0] == b[0] or not rels or not rels <= C14_SAME or a not in recs or b not in recs:
             continue
-        if "continuous" in (recs[a].get("measure"), recs[b].get("measure")):
-            continue        # amounts and dates move each release (CPS FPOVCUT, NSFG CMINTVW)
-        roles = {recs[a].get("role"), recs[b].get("role")}
-        if roles & {"identifier", "weight"}:
-            continue        # a case id or a weight has no values to share across releases
-        plain = rels == {"same_item"} and not link.get("note")
-        if not plain and "design" in roles:
-            continue        # strata and PSUs are renumbered legitimately (NHIS PSTRAT), and the link says so
+        if _c14_skip(recs[a], recs[b], rels, link.get("note")):
+            continue        # amounts and dates move (CPS FPOVCUT), ids have no values to share, strata are renumbered
         fa, fb = frames[(a[0], a[1])][0], frames[(b[0], b[1])][0]
         if a[2] not in fa or b[2] not in fb:
             continue
@@ -1535,13 +1550,17 @@ def check_links_in_data(repo, frames, result):
                 b = (link["to"].get("release"), link["to"].get("table"), link["to"]["name"])
                 if (a[0], b[0]) != (old, rel) or a[1] != tab or b[1] != tab or a[2] not in fa or b[2] not in fb:
                     continue
-                if a[2] == wave_column:
-                    continue
+                if a[2] == wave_column or (a in recs and b in recs and _c14_skip(
+                        recs[a], recs[b], link.get("relations") or [], link.get("note"))):
+                    continue        # review 5: the same skips as the link check (pdt-yrbss's `record`, an identifier)
                 counts = []
                 for frame, name, rows in ((fa, a[2], wa), (fb, b[2], wb)):
                     sub = frame[[wave_column, name]][rows.to_numpy()]
-                    counts.append(sorted((str(w), str(v), n) for (w, v), n in
-                                         sub.value_counts(dropna=False).items()))
+                    tally = {}
+                    for (w, v), n in sub.value_counts(dropna=False).items():
+                        k = (_c14_value(w), _c14_value(v))
+                        tally[k] = tally.get(k, 0) + n
+                    counts.append(sorted(tally.items(), key=repr))
                 if counts[0] == counts[1]:
                     same += 1
                 else:

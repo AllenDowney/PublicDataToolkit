@@ -17,9 +17,9 @@
       "additionalProperties": false
     },
     "name": {
-      "description": "The lineage's name: unique in its table ignoring case, and not the name of a record of a different variable.",
+      "description": "The lineage's name: unique in its table ignoring case, and not the name of a record of a different variable. Anything common.id accepts (2025_q16), and also a leading underscore (_STATE) and @ (name@release).",
       "type": "string",
-      "pattern": "^[A-Za-z_][A-Za-z0-9_.@-]*$"
+      "pattern": "^[A-Za-z0-9_][A-Za-z0-9._@-]*$"
     },
     "origin": {
       "description": "Who chose the name: hand, with author and date, or the build's named rule (a label slug).",

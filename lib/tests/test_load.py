@@ -731,3 +731,18 @@ def test_repo_note_in_the_report(nsfg_like):
     text = str(rep)
     assert "note, r2 (this repository's): No October diaries. (the rest: report.cautions, or the release page)" \
         in text and "shutdown" not in text
+
+
+def test_spans_count_releases_not_read(nsfg_like):
+    """Review 4: r1 and r3 read, r2 not: the report says "r1, r3", not "r1–r3"."""
+    path = nsfg_like / "dataset.yaml"
+    ds = yaml.safe_load(path.read_text())
+    for r in ds["releases"]:
+        for t in r.get("tables") or []:
+            if t["id"] == "f" and "design" in t:
+                t["design"]["note"] = "Final weight."
+    path.write_text(yaml.safe_dump(ds))
+    rep = load(nsfg_like, ["CASEID"], table="f", releases=["r1", "r3"], design=True).report
+    text = str(rep)
+    assert text.startswith("toy/f: r1, r3 ") and "r1–r3" not in text
+    assert [c["text"] for c in rep.cautions if c["kind"] == "design"] == ["r1, r3: Final weight."]

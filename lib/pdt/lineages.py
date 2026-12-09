@@ -189,11 +189,12 @@ def update(repo, stored=None, declared=None):
         if not any(m[2].lower() == base.lower() for m in lineages[j][0]) or clashing(j, tab, base):
             continue
         changes.append(f"{e['name']} takes the freed name {base}")
-        aliases = [a for a in e.get("aliases", []) if a.lower() != base.lower()]
-        out[j] = {**{x: y for x, y in e.items() if x != "aliases"}, "name": base, **({"aliases": aliases} if aliases else {})}
+        # the old name stays an alias, so no name is reused (STANDARD.md §5.5) and code that asked for it works
+        aliases = [a for a in e.get("aliases", []) if a.lower() != base.lower()] + [e["name"]]
+        out[j] = {**{x: y for x, y in e.items() if x != "aliases"}, "name": base, "aliases": list(dict.fromkeys(aliases))}
 
-    # Names the repository declares (metadata/lineage_names.jsonl) come last and replace the rule's: the old name
-    # isn't kept, since a declared name exists because the rule's names mean different items in different releases
+    # Names the repository declares (metadata/lineage_names.jsonl) come last and replace the rule's. The old name
+    # stays an alias, so no name is reused; where it's also another item's record name, load refuses it as ambiguous
     for d in declared:
         k = key(d["member"])
         j = next((j for j, (members, _) in enumerate(lineages) if k in set(members)), None)
@@ -202,8 +203,9 @@ def update(repo, stored=None, declared=None):
             continue
         if out[j]["name"] != d["name"]:
             changes.append(f"{out[j]['name']}: named {d['name']}, as declared")
+            aliases = [a for a in out[j].get("aliases", []) + [out[j]["name"]] if a.lower() != d["name"].lower()]
             out[j] = {**{x: y for x, y in out[j].items() if x != "aliases"}, "name": d["name"],
-                      "origin": d.get("origin") or RULE}
+                      "origin": d.get("origin") or RULE, **({"aliases": list(dict.fromkeys(aliases))} if aliases else {})}
 
     def order_key(j):
         m = lineages[j][0][0]

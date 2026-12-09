@@ -285,15 +285,16 @@ class SiteVariablePages:
             body.append(f"<h2>{esc(repo)}’s notes on its releases</h2>" + "".join(
                 f"<p><b>{esc(span_(rs, self.order))}</b>: {autolink(n)}</p>" for n, rs in own.items()))
         # Releases whose publisher's file lacks it, as each release declares (§2.4): one line per note and source
-        from .declared import declared_absent
+        from .declared import declared_absent, nearest_name
         held = {m[0] for m in lineage.members}
         gone_by = {}
         for r_ in self.order:
             # a release without the lineage's table (NHIS samadult before 2019, for an adult variable): its
             # declaration in whatever table it gives (green, §2.4)
             other = lineage.latest.table not in self.repo.tables.get(r_, {})
-            gone = None if r_ in held else declared_absent(self.ds, r_, lineage.latest.table,
-                                                           [m[2] for m in lineage.members], any_table=other)
+            near = nearest_name([(m[0], m[2]) for m in lineage.members], r_, self.order)
+            gone = None if r_ in held or not near else declared_absent(self.ds, r_, lineage.latest.table, [near],
+                                                                       any_table=other)
             if gone:
                 gone_by.setdefault((" ".join((gone.get("note") or "").split()).rstrip("."), gone["source"]), []).append(r_)
         if gone_by:

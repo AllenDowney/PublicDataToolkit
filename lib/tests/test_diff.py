@@ -310,3 +310,9 @@ def test_cli_gaps_and_ignore(repo, capsys):
     result = json.loads(capsys.readouterr().out)
     light = next(e for e in result["tables"][0]["in_both"] if e["from"] == "light")
     assert light["relations"] == ["same_item"] and result["ignore"] == [r"Reported as\s*"]
+
+
+def test_codes_extended_links_pair(tmp_path):
+    """Review 7: a codes_extended link pairs its two variables in pdt diff, as codes_changed does."""
+    from pdt.diff import PAIRING
+    assert "codes_extended" in PAIRING
