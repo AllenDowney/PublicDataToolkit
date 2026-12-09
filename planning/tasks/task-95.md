@@ -178,3 +178,4 @@ Recorded as a `repo_note` on F118 and in the release's `repo_note` (pdt-wvs 9b1d
 - the common format applying it and listing it in the file's metadata, as it already does for record corrections.
 
 It should probably be reported to the WVS: it's a clear error in a file that is widely used, and probably new in the 2026-02-14 re-issue. That's Allen's decision.
+- 2026-12-09 (orange): Sweden 1996 (S025 7521996): the whole justifiability battery (F114A, F115-F123, F139) is reversed in the re-issue; other 10-point scales aren't. Evidence in pdt-wvs 9b1d150 (repo_note on F118 and the release). Not a correction yet: corrections target a record field, with no row condition or recode (toolkit gap 9: a data correction with a `when` and a recode map). HomophobiaWVS applies 11 - x itself meanwhile. Reporting it to the WVS: Allen's decision.
