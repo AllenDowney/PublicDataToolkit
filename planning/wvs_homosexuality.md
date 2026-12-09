@@ -90,7 +90,7 @@ One machine-readable table per outcome, with a row per country × survey:
 - DK and no answer in the denominator;
 - weighted by S017;
 - year = the last year of the wave, with EVS waves mapped through S002EVS;
-- duplicate surveys in a country-wave averaged together;
+- duplicate surveys in a country-wave pooled as respondents into one weighted mean, with no deduplication (blue, from owid/etl 59cc3b8; the review said "averaged");
 - the IVS built from WVS Trend v4.0.0 and EVS v3.0.0.
 
 Stopping rule: within 1 point of OWID wherever the country-wave N is over 500. Each larger difference is explained.
