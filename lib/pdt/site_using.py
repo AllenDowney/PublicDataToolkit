@@ -19,6 +19,14 @@ from .sitecommon import *  # noqa: F401,F403
 
 
 class SiteUsingPages:
+    def repo_notes_text(self):
+        """The repository's own notes on releases (dataset.yaml repo_note, STANDARD.md §2.1), as a paragraph."""
+        notes = [(r["id"], " ".join(r["repo_note"].split())) for r in self.ds.get("releases", []) if r.get("repo_note")]
+        if not notes:
+            return ""
+        return (f"<p>{esc(self.repo_name())}’s " + ("note on its release" if len(notes) == 1 else "notes on its releases")
+                + ": " + "; ".join(f"<b>{esc(rel)}</b>: {autolink(text)}" for rel, text in notes) + "</p>")
+
     def pooling_text(self, pub_short):
         """The combine example's sentence on weights: the publisher's pooling rule when the dataset
         declares one (`pooling`), else a pointer to its guidance."""
@@ -164,6 +172,10 @@ class SiteUsingPages:
             body.append(reps[0])
         elif reps:
             body.append('<div id="replicates">' + "\n".join(reps) + "</div>")
+
+        # The repository's own notes on its releases, wherever there are any, one release or several (§2.5)
+        if self.repo_notes_text():
+            body.append(self.repo_notes_text())
 
         # Combine releases (one wave per release), or years, ballots and releases (waves in the file)
         if multi and self.waves_in_file and self.revised_releases:

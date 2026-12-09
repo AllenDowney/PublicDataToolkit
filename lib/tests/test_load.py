@@ -1,6 +1,7 @@
 """Tests for pdt.load (planning/load_contract.md): the layer-1 interface tests of Task 85."""
 
 import json
+from pathlib import Path
 
 import pandas as pd
 import pytest
@@ -107,6 +108,8 @@ def test_stacks_releases_under_one_name(nsfg_like):
     kinds = {(t["column"], t["release"], t["kind"]) for t in rep.transforms}
     assert ("AGE", "r2", "implied_decimals") in kinds and ("CASEID", "r3", "name") in kinds
     assert any(c["column"] == "AGE" and "codes_changed" in c["text"] for c in rep.cautions)
+    age = next(c for c in rep.cautions if c["column"] == "AGE")
+    assert age["relations"] == ["codes_changed"] and age["from"][0] == "r2" and age["to"][0] == "r3"
     assert "MARITAL" in str(rep) and rep.to_dict()["dataset"] == "toy"
     assert str(df["KID"].dtype) == "Int64" and str(df["AGE"].dtype) == "float64"   # numbers, nulls where absent
 
@@ -137,7 +140,8 @@ def test_design_columns(nsfg_like):
     df = res.data
     assert df["design_weight"].tolist() == [100, 200, 10, 20, 30, 7, 8]
     assert df["design_strata"].isna().tolist()[:2] == [True, True] and df["design_strata"].tolist()[2:] == [1, 1, 2, 1, 2]
-    assert res.report.design["r1"] == {"weight": "W1", "strata": None, "psu": None, "note": None}
+    assert res.report.design["r1"] == {"weight": "W1", "weight_columns": ["W1"], "by_wave": None, "strata": None,
+                                       "psu": None, "note": None, "replicates": []}
     assert "pooled design" in str(res.report)
 
 
@@ -278,7 +282,8 @@ def test_a_declared_concept(nsfg_like):
     result = Result()
     check_concepts(Repo.load(nsfg_like), result)
     text = " | ".join(result.failures)
-    assert "no variable NOPE in release r2" in text and "a variable in table f has that name" in text
+    assert "no variable NOPE in release r2" in text
+    assert "concept marital: the variable MARITAL in table f has the same name, ignoring case" in text
 
 
 def test_waves_forms_and_null_weights(tmp_path):
@@ -376,10 +381,9 @@ def test_a_spec_is_local_only_when_it_holds_a_repo(tmp_path, monkeypatch):
     assert remote.parse_spec("someone/pdt-toy") is None
 
 
-def test_table_description_relayed(nsfg_like):
-    """What a row is, from the table's declared description (CPS ASEC's household file includes
-    noninterviewed households with weight 0): one caution when the releases agree, each release's text
-    named when they don't."""
+def test_table_description_kept_not_cautioned(nsfg_like):
+    """The table's declared description is in the report, one entry per distinct text with its releases,
+    but not printed as a caution (alpha round 2, §2.2: pdt-yrbss's long description read as a warning)."""
     path = nsfg_like / "dataset.yaml"
     ds = yaml.safe_load(path.read_text())
     for r in ds["releases"]:
@@ -389,10 +393,10 @@ def test_table_description_relayed(nsfg_like):
             elif r["id"] == "r3":
                 t["description"] = "One row per respondent."
     path.write_text(yaml.safe_dump(ds))
-    rows = [c for c in load(nsfg_like, ["CASEID"], table="m").report.cautions if c["kind"] == "rows"]
-    assert rows == [{"column": "rows", "kind": "rows", "text": "One row per sample household, interviewed or not."}]
-    rows = [c["text"] for c in load(nsfg_like, ["CASEID"], table="f").report.cautions if c["kind"] == "rows"]
-    assert rows == ["r3: One row per respondent."]
+    rep = load(nsfg_like, ["CASEID"], table="m").report
+    assert rep.descriptions == {"One row per sample household, interviewed or not.": ["r2", "r3"]}
+    assert not [c for c in rep.cautions if c["kind"] == "rows"] and "One row per" not in str(rep)
+    assert load(nsfg_like, ["CASEID"], table="f").report.descriptions == {"One row per respondent.": ["r3"]}
 
 
 def test_design_in_another_table(tmp_path):
@@ -417,3 +421,328 @@ def test_design_in_another_table(tmp_path):
     (root / "dataset.yaml").write_text(yaml.safe_dump(ds))
     with pytest.raises(LoadError, match="design.table"):
         load(root, ["X"], table="py", design=True)
+
+
+def test_a_stale_file_refuses(nsfg_like):
+    """Alpha round 2, §2.1: a file in which a variable being read would split differently from its
+    record now refuses, naming the release and `make data`; allow_stale=True reads it with a printed
+    warning. A label, note, implied-decimals or missing-type edit passes silently (applied as it reads);
+    a storage type, a code becoming valid, or a correction that does, refuses, for that variable only."""
+    path = nsfg_like / "metadata" / "releases" / "r2" / "f" / "variables.jsonl"
+    original = path.read_text()
+
+    def edit(old, new):
+        assert old in original
+        path.write_text(original.replace(old, new, 1))
+
+    edit('"name": "AGE"', '"name": "AGE", "label": "Age", "note": "In years."')
+    res = load(nsfg_like, ["AGE", "MARITAL"], table="f")
+    assert not res.report.warnings[1:] and res.data["AGE"].notna().all()
+
+    edit('"implied_decimals": 1', '"implied_decimals": 2')                       # applied as it reads
+    assert load(nsfg_like, ["AGE"], table="f").data["AGE"].tolist()[2:5] == [2.15, 3.05, 4.0]
+    edit('"kind": "missing", "missing_types": ["dk"]', '"kind": "unresolved", "missing_types": []')
+    assert load(nsfg_like, ["MARITAL"], table="f").data.shape[0] == 7           # still a code: not baked in
+
+    edit('"name": "AGE", "storage_type": "integer"', '"name": "AGE", "storage_type": "float"')
+    with pytest.raises(LoadError, match=r"release r2's data file toy-r2-f.parquet was built from other records "
+                                        r"for AGE .*; run `make data`"):
+        load(nsfg_like, ["AGE"], table="f")
+    assert load(nsfg_like, ["MARITAL"], table="f").data.shape[0] == 7          # other variables read as before
+    assert load(nsfg_like, ["AGE"], table="f", releases=["r1", "r3"]).data.shape[0] == 4
+    res = load(nsfg_like, ["AGE"], table="f", allow_stale=True)
+    assert "warning: allow_stale: release r2's data file toy-r2-f.parquet was built from other records for AGE" \
+        in str(res.report)
+
+    edit('"kind": "missing", "missing_types": ["dk"]', '"kind": "valid"')        # MARITAL's 9 becomes a value
+    with pytest.raises(LoadError, match="for MARITAL"):
+        load(nsfg_like, ["MARITAL"], table="f")
+    path.write_text(original)
+
+    correction = {"id": "marital-9", "target": {"name": "MARITAL", "table": "f", "field": "/values/0"},
+                  "original": dk(9), "corrected": {"code": 9, "label": "Nine", "kind": "valid"},
+                  "problem": "9 is a value.", "evidence": [{"citation": "x"}], "confidence": "documented",
+                  "upstream": {"status": "not_filed"}, "author": "t", "date": "2026-12-08"}
+    (nsfg_like / "metadata" / "corrections.jsonl").write_text(json.dumps(correction) + "\n")
+    with pytest.raises(LoadError, match="for MARITAL"):
+        load(nsfg_like, ["MARITAL"], table="f")
+    assert load(nsfg_like, ["AGE"], table="f").data.shape[0] == 7
+    (nsfg_like / "metadata" / "corrections.jsonl").unlink()
+
+
+def test_a_file_from_before_v060_warns(nsfg_like):
+    """A file without split hashes (written before v0.6.0) can't say which variables changed: a
+    whole-records mismatch is a printed warning, never a refusal."""
+    import pyarrow.parquet as pq
+    f = nsfg_like / "data" / "processed" / "toy-r2-f.parquet"
+    table = pq.read_table(f)
+    meta = dict(table.schema.metadata)
+    ident = json.loads(meta[b"pdt"])
+    del ident["split_sha256"]
+    meta[b"pdt"] = json.dumps(ident).encode()
+    pq.write_table(table.replace_schema_metadata(meta), f)
+    assert not [w for w in load(nsfg_like, ["AGE"], table="f").report.warnings if "v0.6.0" in w]
+    path = nsfg_like / "metadata" / "releases" / "r2" / "f" / "variables.jsonl"
+    path.write_text(path.read_text().replace('"name": "AGE"', '"name": "AGE", "label": "Age"'))
+    res = load(nsfg_like, ["AGE"], table="f")
+    assert "warning: release r2's data file toy-r2-f.parquet was built from other records, and it was written " \
+           "before PublicDataToolkit v0.6.0" in str(res.report)
+
+
+def test_a_release_not_built_refuses(nsfg_like):
+    """A release declared but without records (red's pdt-brfss 2024), or without its data file, refuses
+    before the design is read; allow_stale=True skips it. Other releases load as before."""
+    (nsfg_like / "data" / "processed" / "toy-r3-f.parquet").unlink()
+    with pytest.raises(LoadError, match=r"release r3 has no data file \(toy-r3-f.parquet\); run `make data`"):
+        load(nsfg_like, ["AGE"], table="f", design=True)
+    res = load(nsfg_like, ["AGE"], table="f", allow_stale=True)
+    assert res.report.releases["used"] == ["r1", "r2"] and "r3" in res.report.releases["skipped"]
+    assert load(nsfg_like, ["AGE"], table="f", releases=["r1", "r2"]).data.shape[0] == 5
+    (nsfg_like / "metadata" / "releases" / "r2" / "f" / "variables.jsonl").write_text("")
+    with pytest.raises(LoadError, match="release r2 has no records in table f; the repository is being built"):
+        load(nsfg_like, ["AGE"], table="f", releases=["r1", "r2"], design=True)
+    with pytest.raises(LoadError, match="none of the releases asked for is built"):
+        load(nsfg_like, ["AGE"], table="f", releases=["r2", "r3"], allow_stale=True)
+
+
+def test_stale_lineages_refuse(nsfg_like):
+    """lineages.jsonl behind the records (records written, `make views` not run) gave a new release's
+    columns as all null with no warning. Now it refuses; allow_stale=True reconciles in memory and says
+    which lineages changed."""
+    from pdt import lineages
+    lineages.refresh(nsfg_like)
+    path = nsfg_like / lineages.FILE
+    stored = lineages.read(nsfg_like)
+    assert load(nsfg_like, ["MARITAL"], table="f").data["MARITAL"].notna().sum() == 5     # healthy: no refusal
+    for e in stored:
+        if e["name"] == "MARITAL":
+            e["members"] = [m for m in e["members"] if m["release"] != "r3"]
+    lineages.write(nsfg_like, stored)
+    with pytest.raises(LoadError, match=r"lineages.jsonl is behind the records: 1 record\(s\) in no lineage "
+                                        r"\(e.g. r3 MARITAL\); run `make views`"):
+        load(nsfg_like, ["MARITAL"], table="f")
+    res = load(nsfg_like, ["MARITAL"], table="f", allow_stale=True)
+    assert res.data.loc[res.data["release"] == "r3", "MARITAL"].tolist() == [1, 2]
+    assert any("MARITAL: joined by r3 MARITAL" in w for w in res.report.warnings)
+    stored[0]["members"].append({"release": "r3", "table": "f", "name": "GONE"})
+    lineages.write(nsfg_like, stored)
+    with pytest.raises(LoadError, match=r"1 lineage member\(s\) not in the records \(e.g. r3 GONE\)"):
+        load(nsfg_like, ["MARITAL"], table="f")
+    assert load(nsfg_like, ["MARITAL"], table="f", releases=["r1", "r2"]).data.shape[0] == 5
+    path.unlink()
+
+
+def test_a_link_caution_says_what_changed(nsfg_like):
+    """pdt-nhis #2: a caution names the two labels and the link's note, so a reader can judge it."""
+    path = nsfg_like / "metadata" / "releases" / "r2" / "f" / "variables.jsonl"
+    path.write_text(path.read_text().replace('"name": "AGE"', '"name": "AGE", "label": "Age, social/emotional"'))
+    path = nsfg_like / "metadata" / "releases" / "r3" / "f" / "variables.jsonl"
+    path.write_text(path.read_text().replace('"name": "AGE"', '"name": "AGE", "label": "Age, social or emotional"'))
+    links = nsfg_like / "metadata" / "links.jsonl"
+    rows = [json.loads(x) for x in links.read_text().splitlines()]
+    for x in rows:
+        if x["from"]["name"] == "AGE" and x["from"]["release"] == "r2":
+            x["relations"], x["note"] = ["labels_changed"], "Same item;\n  the label's wording changed."
+    links.write_text("".join(json.dumps(x) + "\n" for x in rows))
+    rep = load(nsfg_like, ["AGE"], table="f").report
+    assert ("caution, AGE: r2 AGE -> r3 AGE: labels_changed; label 'Age, social/emotional' -> 'Age, social or "
+            "emotional'. Same item; the label's wording changed.") in str(rep)
+
+
+def test_repeated_lines_print_once(nsfg_like):
+    """pdt-brfss #4, pdt-nhis #3: a design note shared by releases is one caution naming them; transforms,
+    sources and designs that differ only by release print once with a span of releases."""
+    from pdt.loader import span
+    assert span(["r1", "r2", "r3"], ["r1", "r2", "r3"]) == "r1–r3"
+    assert span(["r1", "r3"], ["r1", "r2", "r3"]) == "r1, r3" and span(["all"], ["r1"]) == "all"
+    path = nsfg_like / "dataset.yaml"
+    ds = yaml.safe_load(path.read_text())
+    for r in ds["releases"]:
+        for t in r.get("tables") or []:
+            if t["id"] == "f" and "design" in t:
+                t["design"]["note"] = "Final weight;\n  use it."
+    path.write_text(yaml.safe_dump(ds))
+    rep = load(nsfg_like, ["MARITAL", "AGE"], table="f", design=True).report
+    design = [c for c in rep.cautions if c["kind"] == "design"]
+    assert design == [{"column": "design", "kind": "design", "releases": ["r1", "r2", "r3"],
+                       "text": "r1–r3: Final weight; use it."}]
+    text = str(rep)
+    assert text.count("Final weight") == 1
+    assert "MARITAL: r1 MAR; r2–r3 MARITAL" in text or "MARITAL: r1 MAR; r2, r3 MARITAL" in text
+
+
+def test_numeric_codes_stored_as_text_load_as_numbers(tmp_path):
+    """pdt-yrbss #3: a text variable whose valid codes are all whole numbers ("1", "2") loads as numbers,
+    and the report says so. An identifier with leading zeros, or free text, stays text."""
+    def coded(rel, name, codes):
+        return rec(rel, None, name, storage_type="string",
+                   values=[{"code": c, "label": f"L{c}", "kind": "valid", "origin": PUB} for c in codes]
+                   + [{"code": " ", "label": "Missing", "kind": "missing", "missing_types": ["no_answer"],
+                       "origin": PUB}])
+    root = make(tmp_path / "y", [("s", "current", None, {None: ["ID"]}, {})],
+                {("s", None): [rec("s", None, "ID"), coded("s", "Q26", ["1", "2"]),
+                               coded("s", "FIPS", ["01", "02"]), rec("s", None, "NOTE", storage_type="string")]},
+                {("s", None): pd.DataFrame({"ID": [1, 2, 3], "Q26": ["1", "2", " "], "FIPS": ["01", "02", "01"],
+                                            "NOTE": ["a", "b", "c"]}, dtype=object)})
+    res = load(root, ["Q26", "FIPS", "NOTE"])
+    assert str(res.data["Q26"].dtype) == "Int64" and res.data["Q26"].tolist()[:2] == [1, 2]
+    assert pd.isna(res.data["Q26"].tolist()[2])
+    assert res.data["FIPS"].tolist() == ["01", "02", "01"] and res.data["NOTE"].tolist() == ["a", "b", "c"]
+    assert [t["column"] for t in res.report.transforms if t["kind"] == "text_to_number"] == ["Q26"]
+    assert "Q26 (s): text_to_number" in str(res.report)
+
+
+def test_table_shard_gives_codes_for_codes_changed(nsfg_like, tmp_path):
+    """pdt-brfss #5: the table shard across releases shows the codes on each side of a codes_changed
+    link (capped), and only there."""
+    from pdt import views
+    from pdt.check import Repo
+    for rel, codes in [("r2", [(1, "Young"), (2, "Old")]), ("r3", [(1, "Young"), (2, "Middle"), (3, "Old")])]:
+        path = nsfg_like / "metadata" / "releases" / rel / "f" / "variables.jsonl"
+        values = [{"code": c, "label": l, "kind": "valid", "origin": PUB} for c, l in codes]
+        path.write_text(path.read_text().replace('"name": "AGE"', '"name": "AGE", "values": ' + json.dumps(values)))
+    views.lineage_shards(Repo.load(nsfg_like), tmp_path, {"pdt_version": "t", "inputs_sha256": "0" * 64})
+    lines = [json.loads(x) for x in (tmp_path / "shards" / "table" / "f.jsonl").read_text().splitlines()[1:]]
+    age = next(e for e in lines if e["name"] == "AGE")
+    change = next(c for c in age["changes"] if "codes_changed" in c["relations"])
+    assert change["codes"] == {"from": ["1=Young", "2=Old"], "to": ["1=Young", "2=Middle", "3=Old"]}
+    assert all("codes" not in c for e in lines for c in e["changes"] if "codes_changed" not in c["relations"])
+    assert "metadata/releases/<release>/variables.jsonl" in Path(views.__file__).read_text()
+
+
+def test_codes_extended_chains_and_cautions(tmp_path):
+    """Alpha round 2, §3.1: codes added or removed, every code keeping its meaning (a state absent from
+    BRFSS _STATE one year). The link joins the lineage, so the plain name loads every release, and load
+    cautions with the codes added and removed. The schema refuses it beside codes_changed or same_item."""
+    from pdt import chains
+    from pdt.schemas import errors, validators
+
+    def state(rel, codes):
+        return rec(rel, None, "STATE", label="State", values=[{"code": c, "label": l, "kind": "valid", "origin": PUB}
+                                                                for c, l in codes])
+    rels = [(r, "current", None, {}, {}) for r in ("y1", "y2", "y3")]
+    root = make(tmp_path / "b", rels,
+                {("y1", None): [state("y1", [(1, "Alabama"), (2, "Alaska")])],
+                 ("y2", None): [state("y2", [(1, "Alabama")])],
+                 ("y3", None): [state("y3", [(1, "Alabama"), (2, "Alaska"), (66, "Guam")])]},
+                {("y1", None): pd.DataFrame({"STATE": [1, 2]}, dtype=object),
+                 ("y2", None): pd.DataFrame({"STATE": [1]}, dtype=object),
+                 ("y3", None): pd.DataFrame({"STATE": [2, 66]}, dtype=object)},
+                [link(("y1", "STATE"), ("y2", "STATE"), ["codes_extended"], tab=None),
+                 link(("y2", "STATE"), ("y3", "STATE"), ["codes_extended"], tab=None)])
+    assert "codes_extended" in chains.SAME_MEANING
+    res = load(root, ["STATE"])
+    assert res.data["STATE"].tolist() == [1, 2, 1, 2, 66]
+    assert res.report.availability["STATE"] == {"y1": "present", "y2": "present", "y3": "present"}
+    text = str(res.report)
+    assert "caution, STATE: y1 STATE -> y2 STATE: codes_extended; codes removed 2 (Alaska)" in text
+    assert "caution, STATE: y2 STATE -> y3 STATE: codes_extended; codes added 2 (Alaska), 66 (Guam)" in text
+    c = next(c for c in res.report.cautions if c["from"][0] == "y2")
+    assert c["codes_added"] == [2, 66] and c["codes_removed"] == []
+    v = validators()["link.schema.json"]
+    ok = link(("y1", "STATE"), ("y2", "STATE"), ["codes_extended", "renamed"], tab=None)
+    ok = {**ok, "from": {"release": "y1", "name": "STATE"}, "to": {"release": "y2", "name": "STATE"}}
+    assert not errors(v, ok)
+    for bad in (["codes_extended", "codes_changed"], ["codes_extended", "same_item"]):
+        assert errors(v, {**ok, "relations": bad})
+
+
+def test_weights_by_wave_and_replicates(tmp_path):
+    """pdt-atus #1 and #2: weights declared for their own waves (TU20FWGT for 2020, TUFNWGTP otherwise)
+    give each row its wave's weight with no weight=; overlapping waves still need weight=. The report names
+    the replicate set, the weight it belongs to (not 2020's), how to load it and the variance formula."""
+    design = {"weights": [{"name": "FW", "waves": [2019, 2021]}, {"name": "F20", "waves": [2020]}],
+              "replicates": {"table": "rep", "key": ["ID"], "prefix": "FW", "n": 4, "method": "fay",
+                             "fay_factor": 0.5}}
+    dims = {"wave": {"label": "year", "column": "YEAR"}}
+    recs = [rec("a", "resp", n) for n in ("ID", "YEAR", "X", "FW", "F20")]
+    for r in recs:
+        if r["name"] == "YEAR":
+            r["availability"] = [{"wave": y} for y in (2019, 2020, 2021)]
+    root = make(tmp_path / "atus", [("a", "current", ["resp", "rep"], {"resp": ["ID"], "rep": ["ID"]},
+                                     {"resp": design})],
+                {("a", "resp"): recs,
+                 ("a", "rep"): [rec("a", "rep", n) for n in ("ID", "FW001", "FW002", "FW003", "FW004")]},
+                {("a", "resp"): pd.DataFrame({"ID": [1, 2, 3], "YEAR": [2019, 2020, 2021], "X": [5, 6, 7],
+                                              "FW": [10, -1, 30], "F20": [11, 22, 33]}, dtype=object),
+                 ("a", "rep"): pd.DataFrame({"ID": [1, 2, 3], **{f"FW00{i}": [i, i, i] for i in range(1, 5)}},
+                                            dtype=object)},
+                dims=dims)
+    res = load(root, ["X"], table="resp", design=True)
+    assert res.data["design_weight"].tolist() == [10, 22, 30]
+    rep = res.report
+    assert rep.design["a"]["weight"] == "by YEAR: FW in 2019, 2021; F20 in 2020"
+    (r,) = rep.design["a"]["replicates"]
+    assert r["weight"] == "FW" and r["columns"] == ["FW001", "FW004"] and r["n"] == 4
+    assert r["formula"] == "Var(θ) = 4/4 · Σ (θr − θ)², over the replicates"
+    assert r["load"] == f"load({str(root)!r}, [f\"FW{{i:03d}}\" for i in range(1, 5)], table='rep', releases='a')"
+    text = str(rep)
+    assert "replicates a: FW001 to FW004 (4), the replicates of FW only, not F20, in table rep, joined on ID; " \
+           "Fay's method, factor 0.5: Var(θ) = 4/4" in text
+    assert any(t["kind"] == "weight_by_wave" for t in rep.transforms)
+    assert load(root, ["X"], table="resp", design=True, weight="FW").data["design_weight"].tolist() == [10, -1, 30]
+    ds = yaml.safe_load((root / "dataset.yaml").read_text())
+    ds["releases"][0]["tables"][0]["design"]["weights"][1]["waves"] = [2020, 2021]      # overlap
+    (root / "dataset.yaml").write_text(yaml.safe_dump(ds))
+    with pytest.raises(LoadError, match="declares 2 weights"):
+        load(root, ["X"], table="resp", design=True)
+    ds["releases"][0]["tables"][0]["design"]["weights"][1]["waves"] = [2020]
+    (root / "dataset.yaml").write_text(yaml.safe_dump(ds))
+    from pdt.check import Repo
+    from pdt.using import render_using
+    using = render_using(Repo.load(root), {"pdt_version": "t", "inputs_sha256": "0" * 64})
+    assert "each row gets its year's weight (FW, F20)" in using
+    assert "Replicate weights for standard errors: FW001 to FW004 (4), the replicates of FW only, not F20" in using
+    assert "Var(θ) = 4/4" in using and 'for i in range(1, 5)], table=\'rep\'' in using
+
+
+def test_absent_from_release_declared(nsfg_like):
+    """Alpha round 2, §2.4: a release declares a variable its publisher's file lacks (CDC dropped q43 from
+    the 2025 YRBS file; NCHS didn't ask LONELY_A before 2024). load reports absent_from_release with the
+    note, not not_in_repo; the check warns when the release also has a record of it."""
+    from pdt.check import Repo, Result, check_references
+    path = nsfg_like / "dataset.yaml"
+    ds = yaml.safe_load(path.read_text())
+    ds["releases"][0]["absent"] = [{"name": "kid", "table": "f", "source": "dat", "note": "Not asked in r1."}]
+    path.write_text(yaml.safe_dump(ds))
+    rep = load(nsfg_like, ["KID"], table="f").report
+    assert rep.availability["KID"] == {"r1": "absent_from_release", "r2": "not_in_repo", "r3": "present"}
+    assert rep.columns["KID"]["by_release"]["r1"]["absent"] == {"source": "dat", "note": "Not asked in r1."}
+    assert "  KID (r1): not in the publisher's release: Not asked in r1. (dat)" in str(rep)
+    ds["releases"][2]["absent"] = [{"name": "KID", "table": "f", "source": "dat"}]
+    path.write_text(yaml.safe_dump(ds))
+    result = Result()
+    check_references(Repo.load(nsfg_like), result)
+    assert any("r3 declares KID absent, but has a record of it" in m for m in result.reports)
+
+
+def test_repo_note_in_the_report(nsfg_like):
+    """Alpha round 2, §2.5: a release's repo_note, the repository's own observation, prints once per
+    release in load's report, labeled as the repository's."""
+    path = nsfg_like / "dataset.yaml"
+    ds = yaml.safe_load(path.read_text())
+    ds["releases"][1]["repo_note"] = "No October\n  diaries. The shutdown, e.g. in 2025, stopped collection."
+    path.write_text(yaml.safe_dump(ds))
+    rep = load(nsfg_like, ["AGE", "MARITAL"], table="f").report
+    notes = [c for c in rep.cautions if c["kind"] == "repo_note"]
+    full = "No October diaries. The shutdown, e.g. in 2025, stopped collection."
+    assert notes == [{"column": "release", "kind": "repo_note", "releases": ["r2"], "note": full,
+                      "text": f"r2, this repository's note: {full}"}]
+    text = str(rep)
+    assert "note, r2 (this repository's): No October diaries. (the rest: report.cautions, or the release page)" \
+        in text and "shutdown" not in text
+
+
+def test_spans_count_releases_not_read(nsfg_like):
+    """Review 4: r1 and r3 read, r2 not: the report says "r1, r3", not "r1–r3"."""
+    path = nsfg_like / "dataset.yaml"
+    ds = yaml.safe_load(path.read_text())
+    for r in ds["releases"]:
+        for t in r.get("tables") or []:
+            if t["id"] == "f" and "design" in t:
+                t["design"]["note"] = "Final weight."
+    path.write_text(yaml.safe_dump(ds))
+    rep = load(nsfg_like, ["CASEID"], table="f", releases=["r1", "r3"], design=True).report
+    text = str(rep)
+    assert text.startswith("toy/f: r1, r3 ") and "r1–r3" not in text
+    assert [c["text"] for c in rep.cautions if c["kind"] == "design"] == ["r1, r3: Final weight."]

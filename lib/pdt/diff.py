@@ -287,7 +287,7 @@ def merge_split_candidates(only_a, only_b, ra, rb, renamed, threshold=RENAME_THR
     return out
 
 
-PAIRING = {"same_item", "renamed", "wording_changed", "codes_changed", "labels_changed", "range_changed",
+PAIRING = {"same_item", "renamed", "wording_changed", "codes_changed", "codes_extended", "labels_changed", "range_changed",
            "universe_changed", "data_revised"}
 
 

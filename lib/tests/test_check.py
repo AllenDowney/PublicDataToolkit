@@ -379,15 +379,42 @@ def name_reuse(result):
 
 
 def test_c2_warns_on_name_reuse_across_releases(tmp_path):
+    """By lineage (v0.6.0): q26 is in the sad lineage (r2) and the suicide lineage (r1), which share releases."""
     result = run(renumbered_repo(tmp_path, [("q25", "q26"), ("q26", "q27")]))
     assert result.ok, result.failures
-    assert name_reuse(result) == [
-        "C2: warning: q26 is in r1 and r2, but the two aren't linked; r1/q26 is linked to r2/q27, "
-        "so the name may mean a different item in each release"]
+    (warning,) = name_reuse(result)
+    assert warning.startswith("C2: warning: 1 names mean different items in different releases") and "q26 (" in warning
 
 
-def test_c2_no_warning_when_the_name_is_linked_or_nothing_is(tmp_path):
-    assert not name_reuse(run(renumbered_repo(tmp_path / "a", [("q26", "q26")])))
-    assert not name_reuse(run(renumbered_repo(tmp_path / "b", [])))       # no links: nothing to compare
-    # Only one direction linked elsewhere is enough: r2's q26 is linked from r1's q25.
-    assert len(name_reuse(run(renumbered_repo(tmp_path / "c", [("q25", "q26")])))) == 1
+def test_c2_name_reuse_kinds(tmp_path):
+    assert not name_reuse(run(renumbered_repo(tmp_path / "a", [("q26", "q26")])))       # linked: one variable
+    # no links: r1's q26 and r2's q26 follow one another, one variable split by a missing link
+    (split,) = name_reuse(run(renumbered_repo(tmp_path / "b", [])))
+    assert "1 names are one variable split by a missing link" in split
+    # one link is enough to show different items: r2's q26 continues r1's q25, and r1 has its own q26
+    (different,) = name_reuse(run(renumbered_repo(tmp_path / "c", [("q25", "q26")])))
+    assert "mean different items" in different
+
+
+def test_warnings_for_replacement_characters_and_implied_decimals_on_codes(tmp_path):
+    """Yellow 5 and pdt-brfss #1: U+FFFD in record text, and implied decimals on a variable whose valid values
+    are labeled codes, are each a C6 warning, not a failure."""
+    variables = [dict(VARIABLES[0], label="Don�t know"),
+                 dict(VARIABLES[0], name="bmicat", implied_decimals=2,
+                      values=[{"code": 1, "label": "Underweight", "kind": "valid"},
+                              {"code": 2, "label": "Normal", "kind": "valid"}])]
+    root = make_repo(tmp_path, variables=variables)
+    result = run(root)
+    reports = "\n".join(result.reports)
+    assert "warning: 1 records have U+FFFD" in reports and "r1/q1" in reports
+    assert "r1/bmicat has implied_decimals 2 but its valid values are labeled codes (1 = 'Underweight')" in reports
+    assert not [f for f in result.failures if "U+FFFD" in f or "implied_decimals" in f]
+
+
+def test_a_code_labeled_missing_but_typed_valid_warns(tmp_path):
+    """Yellow: BRFSS's "." labeled missing, typed valid, counts as an answer; C6 warns."""
+    variables = [dict(VARIABLES[0], values=[{"code": ".", "label": "Missing", "kind": "valid"},
+                                            {"code": 1, "label": "Yes", "kind": "valid"},
+                                            {"code": 2, "label": "Race unknown to the respondent", "kind": "valid"}])]
+    reports = "\n".join(run(make_repo(tmp_path, variables=variables)).reports)
+    assert "warning: 1 codes are labeled as missing but typed valid" in reports and "'.' ('Missing')" in reports

@@ -49,7 +49,7 @@ Check a dataset repository against the standard:
 pdt check path/to/pdt-dataset
 ```
 
-`pdt check` reports each failure with its check number (C1 to C12, defined in [`STANDARD.md`](STANDARD.md) §9), and lists the checks it didn't run and why. A dataset repo is done when it reports no failures. After changing records, regenerate the views with `pdt views path/to/pdt-dataset` (or `make views` in the repo) before checking.
+`pdt check` reports each failure with its check number (C1 to C14, defined in [`STANDARD.md`](STANDARD.md) §9), and lists the checks it didn't run and why. A dataset repo is done when it reports no failures. After changing records, regenerate the views with `pdt views path/to/pdt-dataset` (or `make views` in the repo) before checking.
 
 Start a new dataset repo from the template with [Copier](https://copier.readthedocs.io/), then follow the steps in [`instructions/`](instructions/):
 

@@ -52,6 +52,7 @@ For each table:
 1. **Run it before writing links or histories,** and keep the report in `build/` with the pair it describes.
 2. **Find the publisher's word for each change:** release notes, a crosswalk, a code matrix like the FARS manual's, or a documented naming convention. Use [`from-release-notes`](../from-release-notes/SKILL.md) for notes.
 3. **Write links from that source.** The source names the link's `origin`. The diff's relations are a check on what you wrote: if the diff shows `codes_changed` and the notes say nothing, look again.
+   When codes were only added or removed and every code in both releases kept its label and meaning (a state absent from BRFSS `_STATE` one year, a new year in `IYEAR`), the link is `codes_extended`, not `codes_changed`. It keeps the variable's history in one run, and `load` names the codes added and removed. The diff can't tell the two apart, so it shows `codes_changed` either way; check the shared codes' labels before choosing.
 4. **Write histories from the publisher's matrix** when there is one. `--proposals` writes two-period histories that pair rows by label and then by code. That's a starting point when the publisher prints no matrix, and a cross-check when it does.
 5. **Treat candidates as questions.** A rename, merge or split candidate is a similarity score. Link it only when the publisher says so.
 

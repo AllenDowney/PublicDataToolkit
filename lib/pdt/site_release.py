@@ -192,6 +192,13 @@ class SiteReleasePages:
             facts.append(("Corrections", f"None to {esc(pub_short)}’s documentation of this file."))
         if release_note:
             facts.append((f"{esc(pub_short)}’s notes on this release", autolink(release_note)))
+        rdef = next((r for r in self.ds.get("releases", []) if r["id"] == rel), {})
+        if rdef.get("terms_reviewed_on"):
+            facts.append(("Terms checked", f"for this release on {esc(str(rdef['terms_reviewed_on']))}"
+                          + (f": {autolink(' '.join(rdef['terms_note'].split()))}" if rdef.get("terms_note") else "")))
+        own = " ".join((rdef.get("repo_note") or "").split())
+        if own:
+            facts.append((f"{esc(self.repo_name())}’s note on this release", autolink(own)))
         body.append(dl(facts))
 
         # The variables: all of them, or, when there are too many to list, those specific to this release
@@ -275,6 +282,9 @@ class SiteReleasePages:
             if not data_rows:
                 heads, srows = [heads[0], heads[1], heads[4]], [[a, b, e] for a, b, c, d, e in srows]
             body.append(f'<h2 id="sources">{esc(pub_short)}’s files</h2>' + table(heads, srows))
+            if F.other_docs:
+                body.append(f"<p>The release’s other documents: "
+                            + "; ".join(self.source_ref(d["id"]) for d in F.other_docs) + ".</p>")
             body.extend(f"<p>{x}</p>" for x in data_notes)
             if data_rows:
                 body.append("<p>If your copy of the data file has the same size and SHA-256 (<code>sha256sum</code> "

@@ -126,6 +126,15 @@ class SiteVariablePages:
 
         if rec.get("description"):
             body.append(f"<h2>Description{mark(applied, '/description')}</h2>{text_block(rec['description'])}")
+        elif (got := self.carried(lineage, "description", skip=key)):
+            body.append(f"<h2>Description</h2><p class=\"origin\">From {esc(pub_short)}’s {esc(got[1])} "
+                        f"documentation; its {esc(rel)} documentation gives none.</p>{text_block(got[0])}")
+
+        if rec.get("repo_note"):        # the repository's own note, beside the publisher's description (yellow)
+            who = (fields_prov or {}).get("repo_note") or {}
+            by = ", ".join(x for x in (who.get("author"), who.get("date")) if x)
+            body.append(f"<h2>{esc(repo)}’s note</h2>{text_block(rec['repo_note'])}"
+                        + (f'<p class="origin">{esc(by)}</p>' if by else ""))
 
         if F.has_question:
             body.append("<h2>Question</h2>" if not F.is_recode
@@ -260,7 +269,40 @@ class SiteVariablePages:
         if rec.get("notes"):
             notes = rec["notes"] if isinstance(rec["notes"], list) else [rec["notes"]]
             body.append(f"<h2>Notes{mark(applied, '/notes')}</h2>" + "".join(text_block(n) for n in notes))
+        elif (got := self.carried(lineage, "notes", skip=key)):
+            notes = got[0] if isinstance(got[0], list) else [got[0]]
+            body.append(f"<h2>Notes</h2><p class=\"origin\">From {esc(pub_short)}’s {esc(got[1])} documentation; "
+                        f"its {esc(rel)} documentation has none.</p>" + "".join(text_block(n) for n in notes))
 
+        own = {}                        # the repository's notes on the releases this variable is in (§2.5)
+        for r_ in dict.fromkeys(m[0] for m in lineage.members):
+            note_ = " ".join((next((x for x in self.ds.get("releases", []) if x["id"] == r_), {}).get("repo_note")
+                              or "").split())
+            if note_:
+                own.setdefault(note_, []).append(r_)
+        from .chains import span as span_
+        if own:
+            body.append(f"<h2>{esc(repo)}’s notes on its releases</h2>" + "".join(
+                f"<p><b>{esc(span_(rs, self.order))}</b>: {autolink(n)}</p>" for n, rs in own.items()))
+        # Releases whose publisher's file lacks it, as each release declares (§2.4): one line per note and source
+        from .declared import declared_absent, nearest_name
+        held = {m[0] for m in lineage.members}
+        gone_by = {}
+        for r_ in self.order:
+            # a release without the lineage's table (NHIS samadult before 2019, for an adult variable): its
+            # declaration in whatever table it gives (green, §2.4)
+            other = lineage.latest.table not in self.repo.tables.get(r_, {})
+            near = nearest_name([(m[0], m[2]) for m in lineage.members], r_, self.order)
+            gone = None if r_ in held or not near else declared_absent(self.ds, r_, lineage.latest.table, [near],
+                                                                       any_table=other)
+            if gone:
+                gone_by.setdefault((" ".join((gone.get("note") or "").split()).rstrip("."), gone["source"]), []).append(r_)
+        if gone_by:
+            body.append("<h2>Releases without it</h2>" + "".join(
+                f"<p>{esc(pub_short)}’s {esc(span_(rs, self.order))} "
+                + ("files don’t" if len(rs) > 1 else "file doesn’t") + " have it"
+                + (f": {esc(note_)}" if note_ else "") + f" ({self.source_ref(src)}).</p>"
+                for (note_, src), rs in gone_by.items()))
         body.append(self.get_data_section(rec, rel, tab, has_script, repo, here))
 
         others = F.other_corrections
@@ -365,7 +407,13 @@ class SiteVariablePages:
         if rec.get("extensions"):
             body.append(self.extensions_section(here, rec))
         crumbs = [(self.release_path(rel, tab), rel + (f" / {tab}" if tab else ""))]
-        self.page(here, rec["name"], "\n".join(body), crumbs)
+        # titled by the lineage's name, which is the page's (STANDARD.md §5.5), not the newest release's name: YRBS's
+        # q41.html was titled "q40" (orange 3)
+        title = unquote(here.rsplit("/", 1)[-1].removesuffix(".html"))
+        if title.lower() != rec["name"].lower():
+            body.insert(0, f'<p class="names">{esc(rec["name"])} in {esc(rel)}; each release’s name is under '
+                           f'{"Across releases" if F.in_several else "Get the data"}.</p>')
+        self.page(here, title, "\n".join(body), crumbs)
 
     def across_section(self, here, lineage):
         """The variable in each release, each compared with the release before: a generated summary, what

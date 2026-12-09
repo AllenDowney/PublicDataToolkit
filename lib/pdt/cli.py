@@ -1,8 +1,9 @@
-"""Command line: `pdt check [PATH]`, `pdt views [PATH] [--only agent|site|export]`, `pdt search PATH --filter JSON [--release ID|all] [--names] [--limit N --offset N]`, `pdt search --catalog PATHS --filter JSON`,
+"""Command line: `pdt check [PATH]`, `pdt diff-release REPO OLD NEW`, `pdt views [PATH] [--only agent|site|export]`, `pdt search PATH --filter JSON [--release ID|all] [--names] [--limit N --offset N]`, `pdt search --catalog PATHS --filter JSON`,
 `pdt catalog PATHS --out DIR`, `pdt export daaf [PATH] --domain D`."""
 
 import argparse
 import json
+from pathlib import Path
 import sys
 
 from . import __version__
@@ -47,6 +48,9 @@ def main(argv=None):
     cat.add_argument("rest", nargs=argparse.REMAINDER)
     dif = sub.add_parser("diff", help="compare two releases' records (see pdt diff -h)", add_help=False)
     dif.add_argument("rest", nargs=argparse.REMAINDER)
+    drel = sub.add_parser("diff-release", help="what a new release's codebook changes for this repo's slice "
+                                               "(see pdt diff-release -h)", add_help=False)
+    drel.add_argument("rest", nargs=argparse.REMAINDER)
     pkg = sub.add_parser("package", help="assemble the data release asset in data/release/ (ship data only)")
     pkg.add_argument("path", nargs="?", default=".", help="the dataset repo (default: .)")
     pkg.add_argument("--release", action="append", default=[], metavar="ID",
@@ -61,6 +65,9 @@ def main(argv=None):
     download.add_argument("rest", nargs=argparse.REMAINDER)
     args = parser.parse_args(argv)
 
+    if args.command == "diff-release":
+        from .diff_release import main as diff_release_main
+        return diff_release_main(args.rest)
     if args.command == "diff":
         from .diff import main as diff_main
         return diff_main(args.rest)
@@ -97,6 +104,23 @@ def main(argv=None):
             from .export import build as build_export
             manifest = build_export(args.path)
             print(f"export/data-dict/: {', '.join(manifest['files'])}")
+            # export/daaf/ is made on request; where it exists, keep it current, so C8 doesn't fail after a
+            # normal `make views` (green 3). Its domain: dataset.yaml's, else the existing skill's name's.
+            daaf_dir = Path(args.path) / "export" / "daaf"
+            if (daaf_dir / "manifest.json").exists():
+                import yaml
+                from .daaf import build as build_daaf
+                ds = yaml.safe_load((Path(args.path) / "dataset.yaml").read_text())
+                skill = json.loads((daaf_dir / "manifest.json").read_text()).get("skill") or ""
+                domain = ds.get("domain") or (skill.split("-data-source-")[0] if "-data-source-" in skill else None)
+                if not domain:
+                    print("export/daaf/: skipped, dataset.yaml has no `domain` (pdt export daaf --domain makes it)")
+                else:
+                    try:
+                        m = build_daaf(args.path, domain)
+                        print(f"export/daaf/{m['skill']}/: {len(m['files'])} files")
+                    except ValueError as e:          # TermsError too: it's a ValueError
+                        print(f"export/daaf/: skipped, {e}")
         return 0
     if args.command == "catalog":
         from .catalog import main as catalog_main

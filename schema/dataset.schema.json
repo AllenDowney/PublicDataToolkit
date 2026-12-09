@@ -157,6 +157,7 @@
               "type": "object",
               "properties": {
                 "release": { "type": "string" },
+                "table": { "description": "The member's table, when it isn't the concept's: a release in another table (NHIS's samadult before the 2019 redesign, adult after).", "$ref": "common.schema.json#/$defs/id" },
                 "name": { "$ref": "common.schema.json#/$defs/name" },
                 "note": { "type": "string" }
               },
@@ -524,6 +525,33 @@
               ],
               "additionalProperties": false
             }
+          },
+          "absent": {
+            "description": "Variables the publisher's release lacks, though other releases have them: a question not asked that year, or one the publisher dropped from a cumulative file (STANDARD.md \u00a72.1). load reports them as absent_from_release, and the pages say so, instead of 'not in this repository'.",
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {"description": "The variable's name in the nearest release that has it, the one before if any (the 2023 name of a question CDC dropped in 2025): not any name it ever had, so a renumbered name can't mean another variable.", "$ref": "common.schema.json#/$defs/name"},
+                "table": {"$ref": "common.schema.json#/$defs/id"},
+                "source": {"description": "Id in sources.yaml of the document that shows it's absent: the codebook, a user's guide, release notes.", "$ref": "common.schema.json#/$defs/id"},
+                "note": {"type": "string"}
+              },
+              "required": ["name", "source"],
+              "additionalProperties": false
+            }
+          },
+          "terms_reviewed_on": {
+            "description": "When a person last checked the terms for this release (STANDARD.md \u00a78), when that's later than the dataset's terms.reviewed_on: the terms as in force when the release was added.",
+            "$ref": "common.schema.json#/$defs/date"
+          },
+          "terms_note": {
+            "description": "Where the terms in force for this release were read, if not the dataset's terms URL (green: the Data User Agreement printed in NHIS's 2025 Survey Description).",
+            "type": "string"
+          },
+          "repo_note": {
+            "description": "This repository's own note on the release, not the publisher's (STANDARD.md \u00a72.1): what it observed or checked, such as a pause in collection, a guide the publisher hasn't published, or data checks. Shown as the repository's on the release page, the variable pages of the release, Using's combine section, and in load's report.",
+            "type": "string"
           },
           "revisions": {
             "description": "Reissues of this release's files by the publisher, without a new release (STANDARD.md \u00a72.1), e.g. NHTSA's December 2020 revision of the 2017 FARS data.",

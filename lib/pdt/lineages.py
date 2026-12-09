@@ -35,8 +35,9 @@ from pathlib import Path
 
 from . import chains as chains_mod
 
-RULE = {"origin": "rule", "rule": "lineage_names", "rule_version": "0.1"}
+RULE = {"origin": "rule", "rule": "lineage_names", "rule_version": "0.2"}
 FILE = Path("metadata") / "lineages.jsonl"
+DECLARED = Path("metadata") / "lineage_names.jsonl"
 
 
 def member(m):
@@ -55,6 +56,17 @@ def read(root):
     return [json.loads(line) for line in path.read_text().splitlines() if line.strip()]
 
 
+def read_declared(root):
+    """The names a repository declares for its lineages (metadata/lineage_names.jsonl, hand input its build
+    may write): [{"member": {release, table, name}, "name": ..., "origin": {...}}]. A lineage that holds the
+    member takes the name. For a publisher that numbers its questions by position (YRBS), so no release's
+    name can name the variable across releases (planning/renumbered_names.md)."""
+    path = Path(root) / DECLARED
+    if not path.exists():
+        return []
+    return [json.loads(line) for line in path.read_text().splitlines() if line.strip()]
+
+
 def write(root, entries):
     path = Path(root) / FILE
     path.write_text("".join(json.dumps(e, ensure_ascii=False) + "\n" for e in entries))
@@ -69,8 +81,11 @@ def current(repo):
     return out, order
 
 
-def update(repo, stored=None):
-    """(entries, changes): the reconciled file, and a line for each change to it."""
+def update(repo, stored=None, declared=None):
+    """(entries, changes): the reconciled file, and a line for each change to it. declared: the names the
+    repository declares (read_declared; by default from repo.root)."""
+    if declared is None:
+        declared = read_declared(repo.root) if getattr(repo, "root", None) else []
     lineages, order = current(repo)
     pos = {r: i for i, r in enumerate(order)}
     stored = [dict(e) for e in (stored or [])]
@@ -118,13 +133,29 @@ def update(repo, stored=None):
     # New lineages, named as the site names pages: those ending in the latest release first, each
     # after its latest record; a name already taken in the table gets @<the release it ends in>.
     taken = {ns(e.get("table"), e["name"]) for e in out.values()} | used
+    # rule 0.2: a name is also taken when it's the member name of another lineage that shares a release with this
+    # one, a different item under the same name (YRBS: sadc-2021's q65 is sexual identity, so transgender, which
+    # is also in sadc-2023 and sadc-2025, isn't "q65"). One variable split by a missing link (BRFSS INCOME3 before
+    # and after 2024) has no release in common, so its latest part keeps the plain name, as before.
+    member_of = {}
+    releases_of = []
+    for j, (members, _) in enumerate(lineages):
+        releases_of.append({m[0] for m in members})
+        for _, tab_, name_ in members:
+            member_of.setdefault(ns(tab_, name_), set()).add(j)
+
+    def clashing(j, tab, candidate):
+        return {o for o in member_of.get(ns(tab, candidate), set()) - {j} if releases_of[o] & releases_of[j]}
+
+    def free(j, tab, candidate):
+        return ns(tab, candidate) not in taken and not clashing(j, tab, candidate)
     fresh = sorted((j for j in range(len(lineages)) if j not in out), key=lambda j: -pos[lineages[j][1][0]])
     for j in fresh:
         members, (rel, tab, name) = lineages[j]
         candidate, n = name, 2
-        if ns(tab, candidate) in taken:
+        if not free(j, tab, candidate):
             candidate = f"{name}@{rel}"
-        while ns(tab, candidate) in taken:
+        while not free(j, tab, candidate):
             candidate, n = f"{name}@{rel}-{n}", n + 1
         taken.add(ns(tab, candidate))
         out[j] = {"name": candidate, **({"table": tab} if tab is not None else {}),
@@ -142,6 +173,39 @@ def update(repo, stored=None):
                                 "origin": e.get("origin", RULE)})
             changes.append(f"{e['name']}: " + (f"split into {', '.join(succ)}" if succ else "no records any more")
                            + "; the name is retired")
+
+    # A name freed by a merge goes back to its plain form (yellow: INCOME3 joined INCOME3@2022, which kept the @
+    # name): a lineage named X@release takes X when no other lineage has X as its name, alias or a member's
+    # name, and X was never retired.
+    retired_names = {ns(e.get("table"), n) for e in retired + new_retired for n in [e["name"], *e.get("aliases", [])]}
+    for j, e in out.items():
+        base, at, _ = e["name"].rpartition("@")
+        tab = e.get("table")
+        if not at or not base or ns(tab, base) in retired_names:
+            continue
+        if any(o is not e and ns(o.get("table"), x) == ns(tab, base) for o in out.values()
+               for x in [o["name"], *o.get("aliases", [])]):
+            continue
+        if not any(m[2].lower() == base.lower() for m in lineages[j][0]) or clashing(j, tab, base):
+            continue
+        changes.append(f"{e['name']} takes the freed name {base}")
+        # the old name stays an alias, so no name is reused (STANDARD.md §5.5) and code that asked for it works
+        aliases = [a for a in e.get("aliases", []) if a.lower() != base.lower()] + [e["name"]]
+        out[j] = {**{x: y for x, y in e.items() if x != "aliases"}, "name": base, "aliases": list(dict.fromkeys(aliases))}
+
+    # Names the repository declares (metadata/lineage_names.jsonl) come last and replace the rule's. The old name
+    # stays an alias, so no name is reused; where it's also another item's record name, load refuses it as ambiguous
+    for d in declared:
+        k = key(d["member"])
+        j = next((j for j, (members, _) in enumerate(lineages) if k in set(members)), None)
+        if j is None or j not in out:
+            changes.append(f"declared name {d['name']}: no lineage holds {k[0]} {k[2]}")
+            continue
+        if out[j]["name"] != d["name"]:
+            changes.append(f"{out[j]['name']}: named {d['name']}, as declared")
+            aliases = [a for a in out[j].get("aliases", []) + [out[j]["name"]] if a.lower() != d["name"].lower()]
+            out[j] = {**{x: y for x, y in out[j].items() if x != "aliases"}, "name": d["name"],
+                      "origin": d.get("origin") or RULE, **({"aliases": list(dict.fromkeys(aliases))} if aliases else {})}
 
     def order_key(j):
         m = lineages[j][0][0]

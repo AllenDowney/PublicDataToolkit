@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/AllenDowney/PublicDataToolkit/schema/lineage_name.schema.json",
+  "title": "Declared lineage name",
+  "description": "A name the repository declares for a variable across releases: one line of metadata/lineage_names.jsonl, hand input its build may write. The lineage that holds the member takes the name, in place of the rule's. For a publisher that numbers its questions by position (YRBS), where no release's name can name the variable across releases. See STANDARD.md §5.5.",
+  "type": "object",
+  "properties": {
+    "member": {
+      "description": "One record of the lineage, in any release: which variable is meant.",
+      "type": "object",
+      "properties": {
+        "release": { "type": "string" },
+        "table": { "$ref": "common.schema.json#/$defs/id" },
+        "name": { "$ref": "common.schema.json#/$defs/name" }
+      },
+      "required": ["release", "name"],
+      "additionalProperties": false
+    },
+    "name": {
+      "description": "The lineage's name: unique in its table ignoring case, and not the name of a record of a different variable. Anything common.id accepts (2025_q16), and also a leading underscore (_STATE) and @ (name@release).",
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_][A-Za-z0-9._@-]*$"
+    },
+    "origin": {
+      "description": "Who chose the name: hand, with author and date, or the build's named rule (a label slug).",
+      "$ref": "common.schema.json#/$defs/origin"
+    }
+  },
+  "required": ["member", "name", "origin"],
+  "additionalProperties": false
+}

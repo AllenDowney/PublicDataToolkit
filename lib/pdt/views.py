@@ -141,6 +141,11 @@ def shard_specs(repo, index, per_release=True):
                           "every variable in the release", {"release": r["id"]}))
 
     for g in repo.groups:
+        # a group with no member in the scoped (current) releases would be an empty shard: a superseded
+        # release's sections (pdt-yrbss #6); its members are in that release's table shard
+        if scope and not any(m.get("release") in scope or m.get("release") is None for m in g["members"]) \
+                and not any(r in scope for r in g.get("releases") or []):
+            continue
         origin = g["origin"].get("source") or g["origin"]["origin"]
         title = g.get("label") or g["id"]
         if g["kind"] == "subject":
@@ -195,6 +200,7 @@ def runs(waves, all_waves):
 
 
 MAX_GAPS_NAMED = 3
+MAX_CODES_SHOWN = 30       # codes per side of a codes_changed link in a table shard across releases
 
 
 def wave_summary(record, all_waves):
@@ -559,17 +565,37 @@ def lineage_shards(repo, out, header):
         by_table.setdefault(lineage.latest.table, []).append(lineage)
     records = {(r, t, rec["name"]): rec for r, ts in repo.tables.items() for t, recs in ts.items() for rec in recs}
 
+    def codes_of(rec):
+        values = rec.get("values") or []
+        shown = [f"{v['code']}={v.get('label') or ''}" + ("" if v.get("kind") == "valid" else f" ({v.get('kind')})")
+                 for v in values[:MAX_CODES_SHOWN]]
+        return shown + ([f"... {len(values) - MAX_CODES_SHOWN} more in the records"]
+                        if len(values) > MAX_CODES_SHOWN else [])
+
     def entry(lineage):
         runs, changes = [], []
         for chain in lineage.chains:
             into = lineage.changes(chain)
             for link, earlier in into:
-                changes.append({"at": chain.members[0][0], "from": earlier.last[2], "to": chain.members[0][2],
-                                "relations": link["relations"]})
+                change = {"at": chain.members[0][0], "from": earlier.last[2], "to": chain.members[0][2],
+                          "relations": link["relations"]}
+                if "codes_changed" in link["relations"]:
+                    # What changed, on each side (pdt-brfss #5): the codes, capped so a long list doesn't
+                    # crowd the shard; the records have them all.
+                    change["codes"] = {"from": codes_of(records[earlier.last]),
+                                       "to": codes_of(records[chain.members[0]])}
+                changes.append(change)
             rec = records[chain.last]
-            q = " ".join((rec.get("questions") or [{}])[0].get("text", "").split())
+            # a label or question the run's newest record lacks comes from the newest that has it, named (§2.6)
+            newest_first = sorted(chain.members, key=lambda m: -order.index(m[0]) if m[0] in order else 0)
+            label_from = next((m for m in newest_first if records[m].get("label")), chain.last)
+            q_from = next((m for m in newest_first if (records[m].get("questions") or [{}])[0].get("text")), chain.last)
+            q = " ".join((records[q_from].get("questions") or [{}])[0].get("text", "").split())
+            carried = {k: m[0] for k, m in (("label", label_from), ("question", q_from)) if m != chain.last and
+                       (k != "question" or q)}
             runs.append({"releases": chains_mod.span([m[0] for m in chain.members], order),
-                         "names": chains_mod.names_text(chain, order), "label": rec.get("label"),
+                         "names": chains_mod.names_text(chain, order), "label": records[label_from].get("label"),
+                         **({"carried_from": carried} if carried else {}),
                          "changed_by": sorted({r for link, _ in into for r in link["relations"]}),
                          "question": q[:200] + ("..." if len(q) > 200 else "")})
         return {"name": lineage.latest.last[2], "table": lineage.latest.table, "runs": runs, "changes": changes}
@@ -808,7 +834,10 @@ question text, codes and missing codes, and see which waves and forms asked them
    a scale signature, or the release/table shard for everything. Read its `.txt` form first.
    A release shard of a large dataset is far bigger than any one answer needs.
 4. For codes, missing codes, full question text and per-wave availability, read the same
-   variables in the shard's `.jsonl` form.
+   variables in the shard's `.jsonl` form. The table shards across every release give codes
+   only where a link says they changed (`changes`, with `codes_changed`). For one variable's
+   codes in every release, read its records in `metadata/releases/<release>/variables.jsonl`
+   (`metadata/releases/<release>/<table>/variables.jsonl` in a dataset with tables).
 5. Answer with the completeness label (below), and cite the shard and filter you used.
 
 ## Completeness labels

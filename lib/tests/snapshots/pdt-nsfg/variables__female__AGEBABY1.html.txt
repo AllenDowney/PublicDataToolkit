@@ -138,7 +138,7 @@ Who is included isn’t in NCHS’s documentation for 1982–2015-2017, so chang
 AGEBABY1 is a recode, so there’s no question text to compare. The comparison covers its own documentation (its label, description and codes), not the variables it’s built from: a change in them can change it without a change here.
 Release Name Nonmissing values What changed from the release before How the connection was made
 1982 AGEBABY1 proposed 4,607 (first release)
-1988 AGEBABY1 proposed 5,328 codes dropped (9999) a rule (nsfg_identical_documentation)
+1988 AGEBABY1 proposed 5,328 codes dropped (9999 Missing) a rule (nsfg_identical_documentation)
 1995 AGEBABY1 proposed 6,911 label a rule (nsfg_identical_documentation)
 2002 AGEBABY1 4,413 label a rule (nsfg_identical_documentation)
 2006-2010 AGEBABY1 6,683 nothing in the documentation a rule (nsfg_identical_documentation)
@@ -149,7 +149,7 @@ Release Name Nonmissing values What changed from the release before How the conn
 2024-2025 AGEBABY1 (file: agebaby1 ) 2,743 nothing in the documentation a rule (nsfg_identical_documentation)
 “Nothing in the documentation” means the labels, codes, and (where given) who is included and the question are the same apart from case, spacing and markers like item numbers; it doesn’t mean the two releases measure the same thing.
 The changes, release by release
-1982 → 1988: codes dropped (9999)
+1982 → 1988: codes dropped (9999 Missing)
 Code 1982 1988
 9999 Missing (missing: unspecified) —
 How the connection was made: a rule (nsfg_identical_documentation 0.7) . Same name (ignoring case), and the same universe, question text and value labels where both cycles' NCHS documentation (nsfg-1982-female-sas and nsfg-1988-female-sas) gives them. NCHS doesn't assert this. Codes changed: 9999 only in 1982. Allowed by the rule: universe isn't in 1982 or 1988's documentation, so it isn't compared; question text isn't in 1982 or 1988's documentation, so it isn't compared.

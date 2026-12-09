@@ -40,11 +40,11 @@ Codes added in 2020.
 Who is included changed in 2020.
 Release Name Nonmissing values What changed from the release before How the connection was made
 2019 PERLIS 180,101 (first release)
-2020 PERLIS 157,662 who is included; codes added (-1) a rule (cps_same_name)
+2020 PERLIS 157,662 who is included; codes added (-1 NOT IN POVERTY UNIVERSE) a rule (cps_same_name)
 2021 – 2025 PERLIS 141,922 to 163,253 nothing in the documentation a rule (cps_same_name)
 “Nothing in the documentation” means the labels, codes, and (where given) who is included and the question are the same apart from case, spacing and markers like item numbers; it doesn’t mean the two releases measure the same thing.
 The changes, release by release
-2019 → 2020: who is included; codes added (-1)
+2019 → 2020: who is included; codes added (-1 NOT IN POVERTY UNIVERSE)
 Code 2019 2020
 -1 — NOT IN POVERTY UNIVERSE (missing: inapplicable)
 Who is included: “All Persons” in 2019; “All people in families and unrelated individuals aged 15 and older” in 2020.

@@ -41,12 +41,12 @@ Codes added in 2002, 2006-2010, 2013-2015.
 Codes dropped in 2002, 2011-2013.
 Release Name Nonmissing values What changed from the release before How the connection was made
 1982 CMBIRTH 7,969 (first release)
-2002 CMBIRTH 7,643 codes added (.); codes dropped (9797, 9898, 9999); label a rule (nsfg_identical_documentation)
-2006-2010 CMBIRTH 12,279 codes added (9997, 9998, 9999); label a rule (nsfg_identical_documentation)
-2011-2013 CMBIRTH 5,601 codes dropped (9997, 9998, 9999, .) a rule (nsfg_identical_documentation)
-2013-2015 CMBIRTH 5,699 codes added (9997, 9998, 9999) a rule (nsfg_identical_documentation)
+2002 CMBIRTH 7,643 codes added (. INAPPLICABLE); codes dropped (9797 Date refused; 9898 Date unknown; 9999 Date not ascertained); label a rule (nsfg_identical_documentation)
+2006-2010 CMBIRTH 12,279 codes added (9997 Not Ascertained; 9998 Refused; 9999 Don't know); label a rule (nsfg_identical_documentation)
+2011-2013 CMBIRTH 5,601 codes dropped (9997 Not Ascertained; 9998 Refused; 9999 Don't know; . Inapplicable) a rule (nsfg_identical_documentation)
+2013-2015 CMBIRTH 5,699 codes added (9997 Not ascertained; 9998 Refused; 9999 Don't know) a rule (nsfg_identical_documentation)
 The changes, release by release
-1982 → 2002: codes added (.); codes dropped (9797, 9898, 9999); label
+1982 → 2002: codes added (. INAPPLICABLE); codes dropped (9797 Date refused; 9898 Date unknown; 9999 Date not ascertained); label
 Code 1982 2002
 9797 Date refused (missing: refused) —
 9898 Date unknown (missing: don’t know) —
@@ -54,21 +54,21 @@ Code 1982 2002
 . — INAPPLICABLE (missing: inapplicable)
 Label: “Century month of birth” in 1982; “CENTURY MONTH OF R S BIRTH” in 2002.
 How the connection was made: a rule (nsfg_identical_documentation 0.7) . Same name (ignoring case), and the same universe, question text and value labels where both cycles' NCHS documentation (nsfg-1982-female-sas and nsfg-2002-female-sas-input) gives them. NCHS doesn't assert this. Not in 1988, 1995; linked across them. Codes changed: 9797 only in 1982; 9898 only in 1982; 9999 only in 1982. The variable's label changed: 'Century month of birth' in 1982, 'CENTURY MONTH OF R S BIRTH' in 2002. Allowed by the rule: universe isn't in 1982 or 2002's documentation, so it isn't compared; question text isn't in 1982 or 2002's documentation, so it isn't compared.
-2002 → 2006-2010: codes added (9997, 9998, 9999); label
+2002 → 2006-2010: codes added (9997 Not Ascertained; 9998 Refused; 9999 Don't know); label
 Code 2002 2006-2010
 9997 — Not Ascertained (missing: no answer)
 9998 — Refused (missing: refused)
 9999 — Don't know (missing: don’t know)
 Label: “CENTURY MONTH OF R S BIRTH” in 2002; “Century month for R's birth” in 2006-2010.
 How the connection was made: a rule (nsfg_identical_documentation 0.7) . Same name (ignoring case), and the same universe, question text and value labels where both cycles' NCHS documentation (nsfg-2002-female-sas-input and nsfg-2006-2010-female-sas) gives them. NCHS doesn't assert this. Codes changed: 9997 only in 2006-2010; 9998 only in 2006-2010; 9999 only in 2006-2010. The variable's label changed: 'CENTURY MONTH OF R S BIRTH' in 2002, "Century month for R's birth" in 2006-2010. Allowed by the rule: universe isn't in 2002 or 2006-2010's documentation, so it isn't compared; question text isn't in 2002 or 2006-2010's documentation, so it isn't compared.
-2006-2010 → 2011-2013: codes dropped (9997, 9998, 9999, .)
+2006-2010 → 2011-2013: codes dropped (9997 Not Ascertained; 9998 Refused; 9999 Don't know; . Inapplicable)
 Code 2006-2010 2011-2013
 9997 Not Ascertained (missing: no answer) —
 9998 Refused (missing: refused) —
 9999 Don't know (missing: don’t know) —
 . Inapplicable (missing: inapplicable) —
 How the connection was made: a rule (nsfg_identical_documentation 0.7) . Same name (ignoring case), and the same universe, question text and value labels where both cycles' NCHS documentation (nsfg-2006-2010-female-sas and nsfg-2011-2013-female-sas) gives them. NCHS doesn't assert this. Codes changed: 9997 only in 2006-2010; 9998 only in 2006-2010; 9999 only in 2006-2010. Allowed by the rule: universe isn't in 2006-2010 or 2011-2013's documentation, so it isn't compared; question text isn't in 2006-2010 or 2011-2013's documentation, so it isn't compared; label differs only in case, spacing or dashes.
-2011-2013 → 2013-2015: codes added (9997, 9998, 9999)
+2011-2013 → 2013-2015: codes added (9997 Not ascertained; 9998 Refused; 9999 Don't know)
 Code 2011-2013 2013-2015
 9997 — Not ascertained (missing: no answer)
 9998 — Refused (missing: refused)

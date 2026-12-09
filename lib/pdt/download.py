@@ -173,11 +173,43 @@ def get(root, src, force=False, log=print):
         target.unlink()
     staged.replace(target)
     if not want:
-        log(f"  fetched   {src['id']}: no sha256 recorded; record sha256: {got} and bytes: "
-            f"{target.stat().st_size} in sources.yaml")
+        size = target.stat().st_size
+        if record(root, src["id"], got, size):
+            log(f"  fetched   {src['id']}: recorded sha256 {got[:12]}..., {size:,} bytes and today's date in "
+                "sources.yaml")
+            return "ok"
+        log(f"  fetched   {src['id']}: no sha256 recorded; record sha256: {got} and bytes: {size} in sources.yaml")
         return "unverified"
     log(f"  fetched   {src['id']}: sha256 matches")
     return "ok"
+
+
+def record(root, sid, digest, size, today=None):
+    """Write a fetched source's sha256, bytes and fetched_on into sources.yaml (yellow 6), as lines after its
+    `- id:` line, so the file's comments and order stay as they are. Only for a source with none of the three,
+    in the block layout the template uses; True if written and read back, else the file is unchanged."""
+    import datetime
+    import re
+    path = Path(root) / "sources.yaml"
+    text = path.read_text()
+    lines = text.splitlines(keepends=True)
+    pattern = rf"(\s*)(-\s+)?id:\s*['\"]?{re.escape(sid)}['\"]?\s*"
+    hits = [(i, re.fullmatch(pattern, line)) for i, line in enumerate(lines) if re.fullmatch(pattern, line)]
+    if len(hits) != 1:
+        return False
+    i, m = hits[0]
+    indent = " " * (len(m.group(1)) + len(m.group(2) or ""))    # the item's keys line up after "- "
+    day = today or datetime.date.today().isoformat()
+    new = lines[:i + 1] + [f"{indent}sha256: {digest}\n", f"{indent}bytes: {size}\n", f"{indent}fetched_on: {day}\n"] \
+        + lines[i + 1:]
+    try:
+        src = next(x for x in yaml.safe_load("".join(new))["sources"] if x["id"] == sid)
+    except Exception:
+        return False
+    if src.get("sha256") != digest or src.get("bytes") != size or str(src.get("fetched_on")) != day:
+        return False
+    path.write_text("".join(new))
+    return True
 
 
 def select(sources, ids=None, release=None):

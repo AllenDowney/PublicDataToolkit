@@ -14,7 +14,7 @@ How connected: the basis for linking the variables across releases. NHTSA says s
 Order: by the kind of change, the kinds most likely to need recoding first: renumbered codes; codes added, dropped or reclassified; who is included; question wording; names; other changes; nothing. It isn’t a measure of how much the meaning changed.
 14 variables in both releases.
 Variable What changed How connected
-HARM_EV code added (98); codes relabeled as others were added (72); new label for 1 code A rule
+HARM_EV code added (98 Harmful Event, Details Not Reported); codes relabeled as others were added (72); new label for 1 code A rule
 LGT_COND new label for 1 code A rule
 MAN_COLL new labels for 2 codes A rule
 WEATHER new label for 1 code; a note on the variable’s page A rule
@@ -31,9 +31,9 @@ YEAR nothing in the documentation A rule
 Vehicles in transport (VEHICLE data file)
 8 variables in both releases.
 Variable What changed How connected
-BODY_TYP code dropped (32); new labels for 18 codes A rule
-DEFORMED code added (7); new label for 1 code A rule
-ROLLOVER codes added (3, 8); codes dropped (1, 2, 9); a note on the variable’s page A rule
+BODY_TYP code dropped (32 Pickup with slide-in camper); new labels for 18 codes A rule
+DEFORMED code added (7 Damage Reported, Extent Unknown); new label for 1 code A rule
+ROLLOVER codes added (3 Rollover; 8 Not Applicable); codes dropped (1 Rollover, Tripped by Object/Vehicle; 2 Rollover, Untripped; 9 Rollover, Unknown Type); a note on the variable’s page A rule
 SPEEDREL new label for 1 code A rule
 DR_DRINK nothing in the documentation; a note on the variable’s page A rule
 MOD_YEAR nothing in the documentation A rule
@@ -42,8 +42,8 @@ VEH_NO nothing in the documentation A rule
 People (PERSON data file)
 10 variables in both releases.
 Variable What changed How connected
-REST_USE code added (6); codes dropped (5, 16, 17, 19, 29); codes relabeled as others were added (20); new label for 1 code; a note on the variable’s page A rule
-SEAT_POS code added (56); new label for 1 code A rule
+REST_USE code added (6 Racing-Style Harness Used); codes dropped (5 DOT-Compliant Motorcycle Helmet; 16 Helmet, Other than DOT-Compliant Motorcycle Helmet; 17 No Helmet; 19 Helmet, Unknown if DOT Compliant; 29 Unknown if Helmet Worn); codes relabeled as others were added (20); new label for 1 code; a note on the variable’s page A rule
+SEAT_POS code added (56 Appended to a Motor Vehicle for Motion); new label for 1 code A rule
 AGE new label for 1 code A rule
 DRINKING new label for 1 code; a note on the variable’s page A rule
 PER_TYP new labels for 3 codes A rule
@@ -55,8 +55,8 @@ VEH_NO nothing in the documentation A rule
 Parked and working vehicles (PARKWORK data file)
 8 variables in both releases.
 Variable What changed How connected
-PHARM_EV code added (98); codes relabeled as others were added (49, 54, 55, 72); new label for 1 code A rule
-PBODYTYP code dropped (32); new labels for 17 codes A rule
+PHARM_EV code added (98 Harmful Event, Details Not Reported); codes relabeled as others were added (49, 54, 55, 72); new label for 1 code A rule
+PBODYTYP code dropped (32 Pickup With Slide-in Camper); new labels for 17 codes A rule
 PDEATHS nothing in the documentation A rule
 PMODYEAR nothing in the documentation A rule
 PNUMOCCS nothing in the documentation A rule

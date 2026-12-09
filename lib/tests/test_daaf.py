@@ -187,3 +187,23 @@ def test_corrections_and_changes_in_references(repo_dir):
     assert CORRECTIONS[0]["problem"] in dq and "And this one?" in dq
     vd = (refs / "variable-definitions.md").read_text()
     assert "battery-q1" in vd and "Health" in vd
+
+
+def test_views_keeps_an_existing_export_current(repo_dir, capsys):
+    """Green 3: `pdt views` regenerates export/daaf/ where it exists, so C8 passes after a normal `make views`.
+    The domain is the existing skill's when dataset.yaml has none; with neither, it says so and goes on."""
+    export(repo_dir)
+    path = repo_dir / "metadata" / "releases" / "r1" / "variables.jsonl"
+    path.write_text(path.read_text().replace('"label": "Question one"', '"label": "Question one, edited"', 1))
+    assert not daaf.is_current(repo_dir)
+    assert main(["views", str(repo_dir)]) == 0
+    assert daaf.is_current(repo_dir) and f"export/daaf/{SKILL}/" in capsys.readouterr().out
+    (repo_dir / "export" / "daaf" / "manifest.json").write_text(json.dumps({"skill": "oddname"}))
+    assert main(["views", str(repo_dir)]) == 0
+    assert "export/daaf/: skipped, dataset.yaml has no `domain`" in capsys.readouterr().out
+
+
+def test_views_without_an_export_makes_none(tmp_path):
+    root = make_repo(tmp_path)
+    assert main(["views", str(root)]) == 0
+    assert not (root / "export" / "daaf").exists()

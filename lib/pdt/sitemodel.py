@@ -89,13 +89,29 @@ class SiteModel:
                     self.chain_of[m] = chain
         # Alias pages: a lineage's other names (ADDEPEV2 for ADDEPEV3), where no page has the name.
         self.aliases = {}
+        self.alias_later = set()        # alias paths whose name is later than the page's (orange 10: YRBS 2025's q15)
+        self.alias_items = {}           # alias path -> [(release, name, page)] when the name means several variables
+        by_path = {}
+        for lineage in self.lineages:
+            for rel, tab, name in lineage.members:
+                path = f"{'/'.join(['variables'] + ([tab] if tab else []))}/{file_name(name)}"
+                by_path.setdefault(path, []).append((rel, name, self.lineage_page[id(lineage)]))
+        for path, items in by_path.items():
+            if path.lower() not in taken and len({p for _, _, p in items}) > 1:
+                self.alias_items[path] = sorted(items, key=lambda x: pos.get(x[0], -1))
         for lineage in self.lineages:
             target = self.lineage_page[id(lineage)]
+            page_name = unquote(target.rsplit("/", 1)[-1].removesuffix(".html")).upper()
+            last = {}
+            for rel, _, name in lineage.members:
+                last[name.upper()] = max(last.get(name.upper(), -1), pos.get(rel, -1))
             for _, tab, name in lineage.members:
                 stem = "/".join(["variables"] + ([tab] if tab else []))
                 path = f"{stem}/{file_name(name)}"
                 if path.lower() not in taken and path not in self.aliases:
                     self.aliases[path] = target
+                    if last[name.upper()] > last.get(page_name, -1):
+                        self.alias_later.add(path)
         self.signature = {}
         for d in self.repo.derived:
             for rel, tab, rec in self.index.entries:
@@ -229,6 +245,22 @@ class SiteModel:
         for g in self.repo.groups:
             origins[(g.get("origin") or {}).get("origin")] += 1
         return types, kinds, origins, relations
+
+    def carried(self, lineage, field, skip=None):
+        """(value, release) of a field from the newest record of skip's run that has it, other than `skip`:
+        a fact the newest documentation leaves out (CDC's 2025 guide has no description of the weight), shown
+        from the latest release that gives it, and labeled so (alpha round 2, §2.6). None if none has it."""
+        pos = {r: i for i, r in enumerate(self.order)}
+        # only within the run of the same meaning that holds `skip` (a chain): not across a change of meaning
+        chain = next((c for c in getattr(lineage, "chains", []) if skip in c.members), None)
+        members = chain.members if chain else lineage.members
+        for m in sorted(members, key=lambda m: -pos.get(m[0], -1)):
+            if m == skip:
+                continue
+            value = (self.records.get(m) or {}).get(field)
+            if value:
+                return value, m[0]
+        return None
 
     def lineage_of(self, member):
         if not hasattr(self, "_lineage_of"):
@@ -408,7 +440,12 @@ class SiteModel:
         theirs = {m[0]: m for m in other.members}
         for rel in self.order:
             if rel in mine and rel in theirs and theirs[rel][2].upper() != name.upper():
-                return f"a different variable, {theirs[rel][2]} in {rel}", None
+                # name it in each release, so a reader can find it in the publisher's documents (orange 7)
+                from .chains import span
+                by = {}
+                for m in sorted(other.members, key=lambda m: self.order.index(m[0]) if m[0] in self.order else 0):
+                    by.setdefault(m[2], []).append(m[0])
+                return "a different variable: " + ", ".join(f"{n} in {span(rs, self.order)}" for n, rs in by.items()), None
         pos = {r: i for i, r in enumerate(self.order)}
         same = [m for m in other.members if m[2].upper() == name.upper()]
         best = None
@@ -510,6 +547,16 @@ class SiteModel:
             pairs.append((ka, kb, link, c, self.change_rank(A[ka], B[kb], c)))
         linked_a = {p[0] for p in pairs}
         linked_b = {p[1] for p in pairs}
+        # A derived variable (STANDARD.md §5.7) is one variable across releases by its name in a table, joined
+        # without a link: pair it so, not as "the same name, not connected" (green, pdt-nhis OBESE_H)
+        for ka, ra in A.items():
+            kb = (new, ka[1], ka[2])
+            if ra.get("derived") and kb in B and B[kb].get("derived") and ka not in linked_a and kb not in linked_b:
+                same = {"relations": [], "origin": {"origin": "derived"}}
+                c = self.compare_records(ra, B[kb], same)
+                pairs.append((ka, kb, same, c, self.change_rank(ra, B[kb], c)))
+                linked_a.add(ka)
+                linked_b.add(kb)
         return pairs, [k for k in A if k not in linked_a], [k for k in B if k not in linked_b]
 
     @staticmethod
@@ -518,7 +565,7 @@ class SiteModel:
                 and not x.endswith("not documented")]
 
     def change_rank(self, a, b, c):
-        texts = " | ".join(x for x, _ in self.real_items(c))
+        texts = " | ".join(x for x, _ in self.real_items(c) if not x.startswith("the same item, as linked"))
         if c["renumbered"] or c.get("recoded"):
             return 0
         if re.search(r"codes? (added|dropped)|missing-value kinds|data revised", texts):
@@ -606,6 +653,11 @@ class SiteModel:
         kinds = [e["code"] for e in cc.get("kind_changed", [])]
         def codes_text(cs):
             return ", ".join(str(c) for c in cs)
+
+        def labeled(cs, side, cap=30):
+            """Codes with their labels, "21 Kentucky, 42 Pennsylvania" (yellow, codes_extended), at most cap."""
+            shown = [f"{c} {side[c]['label']}" if (side.get(c) or {}).get("label") else str(c) for c in cs[:cap]]
+            return "; ".join(shown) + (f"; and {len(cs) - cap} more" if len(cs) > cap else "")    # labels have commas
         if renumbered:
             items.append((f"codes renumbered ({codes_text(sorted({c for _, o, n in renumbered for c in (o, n)}, key=lambda c: natural_code(str(c))))})", True))
         # A code listed with no cases (the codebook's n is 0 where it appears) changes no data: it's marked,
@@ -615,9 +667,9 @@ class SiteModel:
         added = [c for c in added if c not in empty_added]
         dropped = [c for c in dropped if c not in empty_dropped]
         if added:
-            items.append((f"codes added ({codes_text(added)})", True))
+            items.append((f"codes added ({labeled(added, vb)})", True))
         if dropped:
-            items.append((f"codes dropped ({codes_text(dropped)})", True))
+            items.append((f"codes dropped ({labeled(dropped, va)})", True))
         if empty_added:
             items.append((f"added with no cases ({codes_text(empty_added)})", False))
         if empty_dropped:
@@ -654,11 +706,24 @@ class SiteModel:
         shown = {"universe_changed": bool({"who is included", "universe wording"} & {w for w, _, _ in texts}),
                  "wording_changed": "question wording" in {w for w, _, _ in texts},
                  "codes_changed": bool(renumbered or added or dropped or kinds),
+                 "codes_extended": bool(added or dropped),
                  "labels_changed": bool(relabeled or renumbered) or any(w == "label" for w, _, _ in texts)
                  or bool(cc.get("relabeled_text_only")),
                  "range_changed": "valid range" in {w for w, _ in items},
                  "renamed": a["name"].upper() != b["name"].upper(),
                  "rescaled": False}                  # never visible in the documentation (PISA ESCS)
+        recoded_out = [(c, va[c].get("label"), vb[c].get("label")) for c in recoded]
+        if link and "same_item" in (link.get("relations") or []):
+            # A same_item link says the two are the same item, by the publisher's word or a rule that compared them
+            # (alpha round 2, §2.6: NHIS's "SA" / "Sample Adult" label; a skip instruction's section number a rule
+            # strips). What the documentation's text still shows is listed as that, not as a change, so the page and
+            # the link agree and "Check first" doesn't count it.
+            kept = ("name (", "implied decimals", "kind of value")     # facts about the values, not the text
+            noise = [x for x, _ in items if not x.endswith("documented") and not x.startswith(kept)]
+            items = [(x, imp) for x, imp in items if x.endswith("documented") or x.startswith(kept)]
+            if noise:
+                items.append((f"the same item, as linked; the documentation differs in {', '.join(noise)}", False))
+            renumbered, recoded_out = [], []
         if "data_revised" in (link or {}).get("relations", []):
             items.append((f"data revised ({self.how_linked(link)})", True))
         for r in (link or {}).get("relations", []):
@@ -667,8 +732,7 @@ class SiteModel:
                 items.append((f"{self.PLAIN_RELATIONS[r][0].lower()} ({self.how_linked(link)})", True))
         items.sort(key=lambda x: not x[1])          # what matters for combining first
         return {"items": items, "renumbered": renumbered, "codes": rows, "texts": texts, "absent": absent,
-                "recoded": [(c, va[c].get("label"), vb[c].get("label")) for c in recoded],
-                "judged": judged}
+                "recoded": recoded_out, "judged": judged}
 
     # ------------------------------------------------------------- terms the facts use
 
@@ -679,6 +743,7 @@ class SiteModel:
         "same_item": ("Same", "no differences found in the documented attributes compared"),
         "renamed": ("Renamed", "the name changed"),
         "codes_changed": ("Codes changed", "the documented codes changed"),
+        "codes_extended": ("Codes added or removed", "codes were added or removed, and every code kept its meaning"),
         "labels_changed": ("Labels changed", "the variable or value labels changed"),
         "wording_changed": ("Wording changed", "the question text changed"),
         "universe_changed": ("Who is included changed", "the documented universe (who is included) changed"),
@@ -694,6 +759,8 @@ class SiteModel:
     def how_linked(self, link, short=True):
         """How a connection was made, in words: the publisher says so, a rule, or a judgment."""
         o = (link or {}).get("origin") or {}
+        if o.get("origin") == "derived":
+            return f"the same derived variable ({self.repo_name()}’s, one name across releases)"
         if o.get("origin") == "hand":
             return "a judgment" + (f", {o['date']}" if o.get("date") else "")
         if o.get("origin") == "model":
@@ -806,6 +873,11 @@ class SiteModel:
         sids = list(t.get("sources") or r.get("sources") or [])
         sids += [s for s in r.get("sources") or [] if s not in sids
                  and srcs.get(s, {}).get("kind") in ("release_notes", "user_guide")]   # the release's, not a table's
+        # the release's other documents (a survey description: green, §2.6), listed apart: a release-level source
+        # may be another table's (NSFG's male recode specifications), so it isn't put in this file's table
+        claimed = {x for tt in tables for x in tt.get("sources") or []}
+        other_docs = [srcs[s] for s in r.get("sources") or [] if s in srcs and s not in sids and s not in claimed
+                      and srcs[s].get("kind") != "data"]
         everywhere = {}
         for rec in recs:
             lin = self.lineage_of((rel, tab, rec["name"]))
@@ -843,7 +915,7 @@ class SiteModel:
             counted_in_data=all(((rec.get("provenance") or {}).get("fields") or {}).get("availability", {}).get("origin")
                                 == "data_file" for rec in recs if rec["name"] in counts),
             in_every_release=everywhere,
-            sources=[srcs[s] for s in sids if s in srcs],
+            sources=[srcs[s] for s in sids if s in srcs], other_docs=other_docs,
             converted=(self.root / "scripts" / "build_data.py").exists() or self.has_script,
             data_path=f"data/processed/{self.ds.get('id')}-{rel}" + (f"-{tab}" if tab else "") + ".parquet",
             coded_example=next((rec["name"] for rec in recs if rec.get("measure") not in ("weight", "identifier")
@@ -1063,6 +1135,7 @@ class ReleaseFacts:
     counted_in_data: bool               # the counts are from the data file, not the documentation
     in_every_release: dict              # {name: in every release}
     sources: list                       # the publisher's files for it, unsorted
+    other_docs: list                    # the release's other documents, not this file's (a survey description)
     converted: bool                     # the repo writes a converted file
     data_path: str
     coded_example: object               # a variable with missing-value codes

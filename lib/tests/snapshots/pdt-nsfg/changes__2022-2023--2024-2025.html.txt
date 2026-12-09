@@ -12,17 +12,15 @@ How to read the tables:
 What changed: codes renumbered , the same label has a different code; code added or dropped , a code in only one release; kind of missing value changed , a code that became missing or valid, or changed its kind of missing value; new labels for N codes , codes whose labels were reworded; label , the variable’s label; nothing in the documentation , the labels, codes, and (where given) who is included and the question are the same apart from case, spacing and markers like item numbers. That doesn’t mean the two releases measure the same thing.
 How connected: the basis for linking the variables across releases. NCHS says so : NCHS’s documentation names them as one variable. A rule : a written rule, such as “the same name”, applied the same way everywhere; not a statement by NCHS. A judgment : dated, with the reason on the variable’s page.
 Order: by the kind of change, the kinds most likely to need recoding first: renumbered codes; codes added, dropped or reclassified; who is included; question wording; names; other changes; nothing. It isn’t a measure of how much the meaning changed.
-38 variables in both releases.
+40 variables in both releases.
 Variable What changed How connected
-PARITY code dropped (9) A rule
+PARITY code dropped (9 9) A rule
 AGER new label for 1 code; label A rule
 AGE_R new label for 1 code; label A rule
 CMINTVW valid range; label A rule
 FMARIT label A rule
-MARDAT01 valid range A rule
 MARDIS01 valid range; label A rule
 RMARITAL new label for 1 code A rule
-VEST valid range A rule
 ADDEXP nothing in the documentation A rule
 AGEBABY1 nothing in the documentation A rule
 ATTND14 nothing in the documentation A rule
@@ -30,6 +28,7 @@ ATTNDNOW nothing in the documentation A rule
 CASEID nothing in the documentation A rule
 CURRPRTS nothing in the documentation A rule
 EVRMARRY nothing in the documentation A rule
+EVRMARRY_H nothing in the documentation The same derived variable (pdt-nsfg’s, one name across releases)
 FMARITAL nothing in the documentation A rule
 FMARNO nothing in the documentation A rule
 FTFMODE nothing in the documentation A rule
@@ -39,7 +38,9 @@ HISPRACE2 nothing in the documentation A rule
 HYST nothing in the documentation A rule
 INTENT nothing in the documentation A rule
 LMARSTAT nothing in the documentation A rule
+MARDAT01 the same item, as linked; the documentation differs in valid range A rule
 MAREND01 nothing in the documentation A rule
+MAREND01_H nothing in the documentation The same derived variable (pdt-nsfg’s, one name across releases)
 MARSTAT nothing in the documentation A rule
 POT12 nothing in the documentation A rule
 RELDLIFE nothing in the documentation A rule
@@ -52,19 +53,18 @@ SSMARCOH nothing in the documentation A rule
 STRLOPER nothing in the documentation A rule
 TUBS nothing in the documentation A rule
 VECL nothing in the documentation A rule
-Only in 2022-2023: EVRMARRY_H (the same name in 2024-2025, not connected; no documented difference, but no source or rule connects them), MAREND01_H (the same name in 2024-2025, not connected; no documented difference, but no source or rule connects them), NCHILDHH , WGT2022_2023 (see Weight and design above).
-Only in 2024-2025: EVRMARRY_H (the same name in 2022-2023, not connected; no documented difference, but no source or rule connects them), MAREND01_H (the same name in 2022-2023, not connected; no documented difference, but no source or rule connects them), WGT2024_2025 (see Weight and design above).
+VEST the same item, as linked; the documentation differs in valid range A rule
+Only in 2022-2023: NCHILDHH , WGT2022_2023 (see Weight and design above).
+Only in 2024-2025: WGT2024_2025 (see Weight and design above).
 Male respondents
 30 variables in both releases.
 Variable What changed How connected
-AGER code dropped (50); valid range; label A rule
-AGE_R code dropped (50); valid range; label A rule
+AGER code dropped (50 50); valid range; label A rule
+AGE_R code dropped (50 50); valid range; label A rule
 CMINTVW valid range; label A rule
 FTFMODE label A rule
 MAR1DISS label A rule
-MARDAT01 valid range A rule
 RMARITAL new label for 1 code A rule
-VEST valid range A rule
 ADDEXP nothing in the documentation A rule
 ATTND14 nothing in the documentation A rule
 ATTNDNOW nothing in the documentation A rule
@@ -78,6 +78,7 @@ HIEDUC nothing in the documentation A rule
 HISPRACE2 nothing in the documentation A rule
 INTENT nothing in the documentation A rule
 LMARSTAT nothing in the documentation A rule
+MARDAT01 the same item, as linked; the documentation differs in valid range A rule
 MAREND01 nothing in the documentation A rule
 MARSTAT nothing in the documentation A rule
 MFLASTP nothing in the documentation A rule
@@ -87,12 +88,12 @@ RELDLIFE nothing in the documentation A rule
 RELIGION nothing in the documentation A rule
 RWANT nothing in the documentation A rule
 VECL nothing in the documentation A rule
+VEST the same item, as linked; the documentation differs in valid range A rule
 Only in 2022-2023: WGT2022_2023 (see Weight and design above).
 Only in 2024-2025: WGT2024_2025 (see Weight and design above).
 Pregnancies reported by female respondents
 11 variables in both releases.
 Variable What changed How connected
-VEST valid range A rule
 AGEPREG nothing in the documentation A rule
 BIRTHORD nothing in the documentation A rule
 BIRTHWGT nothing in the documentation A rule
@@ -103,6 +104,7 @@ PMARPREG nothing in the documentation A rule
 PREGORDR nothing in the documentation A rule
 RELIGION nothing in the documentation A rule
 VECL nothing in the documentation A rule
+VEST the same item, as linked; the documentation differs in valid range A rule
 Only in 2022-2023: BABYSEX , WGT2022_2023 (see Weight and design above).
 Only in 2024-2025: WGT2024_2025 (see Weight and design above).
 Source: National Center for Health Statistics, National Survey of Family Growth, public-use data files. Use is subject to the NCHS Data User Agreement (https://www.cdc.gov/nchs/policy/data-user-agreement.html): the data may be used only for statistical reporting and analysis, and users must not attempt to identify any person or link the data to identifiable data.

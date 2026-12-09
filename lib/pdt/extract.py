@@ -9,7 +9,7 @@ the extract has no analysis choices of its own. A dataset repo's
             exact_text=False, original=False, published_names=False) -> Extract(frame, report)
 
 - Reads `data/processed/<dataset>-<release>[-<table>].parquet` (`make data` writes it)
-  and warns if it was built from other records or other corrections.
+  and warns if it was built from other records, corrections or code lists.
 - Every variable is recoded with `pdt.data.recode`, using the corrected record
   (variables.jsonl with corrections.jsonl applied, as the file was split).
   `missing` maps missing types to replacements ({"dk": "DK", "refused": "DK"});
@@ -168,6 +168,11 @@ def extract(root, release, variables, table=None, missing=None, unresolved=None,
         corr = root / "metadata" / "corrections.jsonl"
         if ident and ident.get("corrections_sha256") != (data.metadata_sha256(corr) if corr.exists() else None):
             warnings.warn(f"{path.name} was built with other corrections; rebuild it with `make data`",
+                          data.MetadataMismatch)
+        lists = root / "metadata" / "code_lists.jsonl"
+        if ident and "code_lists_sha256" in ident and ident["code_lists_sha256"] != (
+                data.metadata_sha256(lists) if lists.exists() else None):
+            warnings.warn(f"{path.name} was built with other code lists; rebuild it with `make data`",
                           data.MetadataMismatch)
 
         records, applied = corrected(repo, release, table)

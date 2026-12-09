@@ -43,7 +43,8 @@ def test_same_name_not_connected_says_why(tmp_path):
     root = three_release_repo(tmp_path, recs, [link("r2", "q1", "r3", "q1")])
     site.build(root)
     changes = read(root, "changes/r1--r2.html")
-    assert "not connected; its documentation differs in question wording" in changes
+    assert "In both, under the same name, but not connected:" in changes
+    assert "(its documentation differs in question wording)" in changes
     assert "its documentation differs in question wording" in read(root, "releases/r1.html")
     latest = read(root, "variables/q1.html")
     assert "its documentation differs in question wording" in latest
@@ -56,7 +57,7 @@ def test_a_different_variable_is_named_by_its_counterpart(tmp_path):
     root = three_release_repo(tmp_path, recs, [link("r2", "q25", "r3", "q26", "same_item", "renamed"),
                                                link("r2", "q26", "r3", "q27", "same_item", "renamed")])
     site.build(root)
-    assert "a different variable, q27 in r3" in read(root, "variables/q26.html")
+    assert "a different variable: q26 in r2, q27 in r3" in read(root, "variables/q26.html")
 
 
 def test_same_name_span_counts_only_that_name(tmp_path):
@@ -92,7 +93,7 @@ def test_codes_with_no_cases_are_marked_and_ranked_last(tmp_path):
     vals = [{"code": 1, "label": "Yes", "kind": "valid", "n": 5}]
     recs = [var("r1", "q1", values=vals), var("r2", "q1", values=vals + [{"code": 7, "label": "Seven", "kind": "valid", "n": 0}]),
             var("r1", "q2", values=vals), var("r2", "q2", values=vals + [{"code": 8, "label": "Eight", "kind": "valid", "n": 3}])]
-    root = three_release_repo(tmp_path, recs, [link("r1", "q1", "r2", "q1"), link("r1", "q2", "r2", "q2")])
+    root = three_release_repo(tmp_path, recs, [link("r1", "q1", "r2", "q1", "codes_changed"), link("r1", "q2", "r2", "q2", "codes_changed")])
     site.build(root)
     changes = read(root, "changes/r1--r2.html")
     assert "added with no cases" in changes

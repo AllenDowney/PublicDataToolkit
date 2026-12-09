@@ -17,17 +17,17 @@ How to read the tables:
 What changed: codes renumbered , the same label has a different code; code added or dropped , a code in only one release; kind of missing value changed , a code that became missing or valid, or changed its kind of missing value; new labels for N codes , codes whose labels were reworded; label , the variable’s label; nothing in the documentation , the labels, codes, and (where given) who is included and the question are the same apart from case, spacing and markers like item numbers. That doesn’t mean the two releases measure the same thing.
 How connected: the basis for linking the variables across releases. NCHS says so : NCHS’s documentation names them as one variable. A rule : a written rule, such as “the same name”, applied the same way everywhere; not a statement by NCHS. A judgment : dated, with the reason on the variable’s page.
 Order: by the kind of change, the kinds most likely to need recoding first: renumbered codes; codes added, dropped or reclassified; who is included; question wording; names; other changes; nothing. It isn’t a measure of how much the meaning changed.
-33 variables in both releases.
+35 variables in both releases.
 Variable What changed How connected
-HIEDUC codes renumbered (8, 9, 10, 12, 13, 15) ; codes added (1, 2, 3, 4); code dropped (14); codes relabeled as others were added (5, 6, 7, 11); label A rule
-HIEDUC_I code added (2) A rule
-INTENT code added (4) A rule
-MARDAT01 who is included; code added (9997); valid range; label A rule
-MARSTAT question wording; codes dropped (4, 5, 6); new labels for 3 codes; label NCHS says so
+HIEDUC codes renumbered (8, 9, 10, 12, 13, 15) ; codes added (1 Less than high school completion; 2 12th grade, no diploma; 3 GED or equivalent; 4 High school graduate); code dropped (14 DOCTORATE DEGREE); codes relabeled as others were added (5, 6, 7, 11); label A rule
+HIEDUC_I code added (2 LOGICAL IMPUTATION) A rule
+INTENT code added (4 R did not provide her intent) A rule
+MARDAT01 who is included; code added (9997 Not ascertained); valid range; label A rule
+MARSTAT question wording; codes dropped (4 Divorced or annulled; 5 Separated, because you and your spouse are not getting along; 6 Never been married); new labels for 3 codes; label NCHS says so
 wording_changed is what the summary states. codes_changed is from the two codebooks: 1-6 (married, cohabiting, widowed, divorced, separated, never married) in 2017-2019; 1-3 (married, living together, neither) in 2022-2023.
-POT12 question wording; code added (.); code dropped (7); label A rule
-RWANT question wording; code added (.); label A rule
-SAMLIFENUM code dropped (997); new labels for 10 codes; label A rule
+POT12 question wording; code added (. Inapplicable); code dropped (7 Not ascertained); label A rule
+RWANT question wording; code added (. Inapplicable); label A rule
+SAMLIFENUM code dropped (997 Not ascertained); new labels for 10 codes; label A rule
 EVRMARRY who is included changed (a judgment, 2026-11-19); label; a note on the variable’s page A judgment, 2026-11-19
 FMARIT who is included changed (a judgment, 2026-11-19); label; a note on the variable’s page A judgment, 2026-11-19
 FMARITAL who is included changed (a judgment, 2026-11-19); label; a note on the variable’s page A judgment, 2026-11-19
@@ -52,19 +52,21 @@ RSCRAGE new labels for 35 codes A rule
 STRLOPER new label for 1 code A rule
 TUBS label A rule
 CASEID nothing in the documentation A rule
+EVRMARRY_H nothing in the documentation The same derived variable (pdt-nsfg’s, one name across releases)
 HYST nothing in the documentation A rule
-Only in 2017-2019: EVRMARRY_H (the same name in 2022-2023, not connected; no documented difference, but no source or rule connects them), MAREND01_H (the same name in 2022-2023, not connected; no documented difference, but no source or rule connects them), SECU , SEST , WGT2017_2019 (see Weight and design above).
-Only in 2022-2023: EVRMARRY_H (the same name in 2017-2019, not connected; no documented difference, but no source or rule connects them), FTFMODE , LMARSTAT , MAREND01_H (the same name in 2017-2019, not connected; no documented difference, but no source or rule connects them), RMARIT , SSMARCOH , VECL , VEST , WGT2022_2023 (see Weight and design above).
+MAREND01_H nothing in the documentation The same derived variable (pdt-nsfg’s, one name across releases)
+Only in 2017-2019: SECU , SEST , WGT2017_2019 (see Weight and design above).
+Only in 2022-2023: FTFMODE , LMARSTAT , RMARIT , SSMARCOH , VECL , VEST , WGT2022_2023 (see Weight and design above).
 Male respondents
 24 variables in both releases.
 Variable What changed How connected
-HIEDUC codes renumbered (8, 9, 10, 12, 13, 15) ; codes added (1, 2, 3, 4); code dropped (14); codes relabeled as others were added (5, 6, 7, 11); label A rule
-MARSTAT question wording; codes renumbered (8, 9) ; codes dropped (4, 5, 6); kind of missing value changed (8); new labels for 3 codes; label NCHS says so
+HIEDUC codes renumbered (8, 9, 10, 12, 13, 15) ; codes added (1 Less than high school completion; 2 12th grade, no diploma; 3 GED or equivalent; 4 High school graduate); code dropped (14 DOCTORATE DEGREE); codes relabeled as others were added (5, 6, 7, 11); label A rule
+MARSTAT question wording; codes renumbered (8, 9) ; codes dropped (4 Divorced or annulled; 5 Separated, because you and your spouse are not getting along; 6 Never been married); kind of missing value changed (8); new labels for 3 codes; label NCHS says so
 wording_changed is what the summary states. codes_changed is from the two codebooks: 1-6 (married, cohabiting, widowed, divorced, separated, never married) in 2017-2019; 1-3 (married, living together, neither) in 2022-2023.
-ATTND14 question wording; code added (8) A rule
-INTENT code added (4) A rule
-MFLASTP who is included; code dropped (7); label A rule
-POT12 question wording; code added (.); code dropped (7); label A rule
+ATTND14 question wording; code added (8 Refused) A rule
+INTENT code added (4 R did not provide his intent) A rule
+MFLASTP who is included; code dropped (7 Not ascertained); label A rule
+POT12 question wording; code added (. Inapplicable); code dropped (7 Not ascertained); label A rule
 EVRMARRY who is included changed (a judgment, 2026-11-19); label; a note on the variable’s page A judgment, 2026-11-19
 FMARITAL who is included changed (a judgment, 2026-11-19); label; a note on the variable’s page A judgment, 2026-11-19
 MAR1DISS who is included; new label for 1 code; label A rule
@@ -88,7 +90,7 @@ Only in 2022-2023: EVBIOKID , FTFMODE , LMARSTAT , NUMBIOKID , VECL , VEST , WGT
 Pregnancies reported by female respondents
 8 variables in both releases.
 Variable What changed How connected
-OUTCOME_I code dropped (1) A rule
+OUTCOME_I code dropped (1 MULTIPLE REGRESSION IMPUTATION) A rule
 BIRTHORD who is included; new labels for 11 codes A rule
 CASEID who is included; label A rule
 AGEPREG label A rule

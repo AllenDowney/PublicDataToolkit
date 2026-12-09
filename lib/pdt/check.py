@@ -1,6 +1,6 @@
 """`pdt check`: check a dataset repository against the standard (STANDARD.md §9).
 
-Implemented: C1-C12. C3-C5 and C12 read the common-format files in
+Implemented: C1-C14. C3-C5 and C12 read the common-format files in
 data/processed/ (written by the repo's `make data`) and are skipped, with a
 notice, when they're absent or were built from other records. C8 compares each
 generated view's manifest with the current records.
@@ -192,8 +192,9 @@ def check_schemas(repo, result):
              ("code_lists.jsonl", "code_list.schema.json", repo.code_lists),
              ("annotations", "annotation.schema.json", repo.annotations),
              ("derived", "derived.schema.json", repo.derived)]
-    from .lineages import read as read_lineages
+    from .lineages import read as read_lineages, read_declared
     files.append(("lineages.jsonl", "lineage.schema.json", read_lineages(repo.root) or []))
+    files.append(("lineage_names.jsonl", "lineage_name.schema.json", read_declared(repo.root)))
     files += [(f"releases/{rel}" + (f"/{tab}" if tab else ""), "variable.schema.json", recs)
               for rel, ts in (repo.stored or repo.tables).items() for tab, recs in ts.items()]
     for label, schema, records in files:
@@ -325,18 +326,21 @@ def check_concepts(repo, result):
         if key in seen:
             result.fail("C2", f"concept {c['id']}: declared twice" + (f" in table {tab}" if tab else ""))
         seen.add(key)
-        names = {e["name"].lower() for e in entries if e.get("table") == tab}
-        names |= {a.lower() for e in entries if e.get("table") == tab for a in e.get("aliases", [])}
-        if c["id"].lower() in names:
-            result.fail("C2", f"concept {c['id']}: a variable in table {tab} has that name")
+        clash = next((n for e in entries if e.get("table") == tab and e.get("status", "active") == "active"
+                      for n in [e["name"], *e.get("aliases", [])] if n.lower() == c["id"].lower()), None)
+        if clash:
+            result.fail("C2", f"concept {c['id']}: the variable {clash}" + (f" in table {tab}" if tab else "")
+                        + " has the same name, ignoring case; a concept's id and a variable's name share one "
+                          "namespace per table (STANDARD.md §5.6), so rename the concept")
         releases = [m["release"] for m in c["members"]]
         for rel in sorted({r for r in releases if releases.count(r) > 1}):
             result.fail("C2", f"concept {c['id']}: more than one variable in release {rel}")
         for m in c["members"]:
-            recs = repo.tables.get(m["release"], {}).get(tab, [])
+            mtab = m.get("table", tab)         # a member may be in another table (§5.6: NHIS samadult, then adult)
+            recs = repo.tables.get(m["release"], {}).get(mtab, [])
             if not any(r["name"] == m["name"] for r in recs):
                 result.fail("C2", f"concept {c['id']}: no variable {m['name']} in release {m['release']}"
-                                  + (f", table {tab}" if tab else ""))
+                                  + (f", table {mtab}" if mtab else ""))
 
 
 def check_lineages(repo, result):
@@ -359,6 +363,29 @@ def check_lineages(repo, result):
         if k in seen:
             result.fail("C2", f"metadata/lineages.jsonl: {e['name']} is used twice in table {e.get('table')}")
         seen[k] = e
+    # declared names (metadata/lineage_names.jsonl): each names a record that exists, and isn't the name of a record
+    # of another variable that shares a release with it (that would make the name mean two items)
+    held = {(rel, tab, r["name"]) for rel, ts in repo.tables.items() for tab, rs in ts.items() for r in rs}
+    active = [e for e in stored if e.get("status", "active") == "active"]
+    for d in lineages.read_declared(repo.root):
+        m = d["member"]
+        k = (m["release"], m.get("table"), m["name"])
+        if k not in held:
+            result.fail("C2", f"metadata/lineage_names.jsonl: {d['name']} names {m['release']} {m['name']}, which has "
+                              "no record")
+            continue
+        mine = next((e for e in active if k in {lineages.key(x) for x in e["members"]}), None)
+        if not mine:
+            continue
+        rels = {x["release"] for x in mine["members"]}
+        for e in active:
+            if e is mine or e.get("table") != mine.get("table"):
+                continue
+            if any(x["name"].lower() == d["name"].lower() and rels & {y["release"] for y in e["members"]}
+                   for x in e["members"]):
+                result.fail("C2", f"metadata/lineage_names.jsonl: {d['name']} is also the name of {e['name']}'s "
+                                  "record in a release both cover; choose a name no release uses for another item")
+                break
 
 
 def check_references(repo, result):
@@ -428,6 +455,13 @@ def check_references(repo, result):
         for s in r.get("sources", []):
             if s not in source_ids:
                 result.fail("C2", f"release {r['id']}: unknown source {s}")
+        for a in r.get("absent") or []:
+            if a["source"] not in source_ids:
+                result.fail("C2", f"release {r['id']}: absent {a['name']}: unknown source {a['source']}")
+            held = {rec["name"].lower() for rec in repo.tables.get(r["id"], {}).get(a.get("table"), [])}
+            if a["name"].lower() in held:
+                result.report("C2", f"warning: release {r['id']} declares {a['name']} absent, but has a record "
+                                    f"of it; remove one or the other")
         if r.get("key") and not r.get("tables"):
             names_here = {rec["name"] for rec in repo.tables[r["id"]].get(None, [])}
             for col in r["key"]:
@@ -475,49 +509,45 @@ def check_references(repo, result):
 
 
 def check_name_reuse(repo, result):
-    """C2 (warns): a name in two releases whose records aren't linked to each other, while one of
-    them is linked to a different name in the other release.
+    """C2 (warns), by lineage (STANDARD.md §5.5): a name that records of more than one lineage carry.
 
-    In a dataset that renumbers its variables in each release (the YRBSS combined datasets:
-    q26 is "Considered suicide" in sadc-2021 and "Sad or hopeless" in sadc-2023), the same
-    name can mean different items, and a user who matches by name gets the wrong one.
+    - Lineages that share a release: the name means different items (the YRBSS combined datasets renumber
+      their questions, so q26 is "Considered suicide" in sadc-2021 and "Sad or hopeless" in sadc-2023).
+      `load` refuses the plain name. Found whether or not a link touches the two records (q57).
+    - Lineages that follow one another: one variable split by a missing link (BRFSS INCOME3). `load` reads the
+      latest part with a caution; the fix is the link.
     """
-    dataset_id = repo.dataset.get("id")
-
-    def end(ref):
-        return ref["release"], ref.get("table"), ref["name"]
-
-    pairs = set()
-    for link in repo.links:
-        a, b = link["from"], link["to"]
-        if a.get("dataset", dataset_id) != dataset_id or b.get("dataset", dataset_id) != dataset_id:
+    from . import lineages
+    entries = lineages.read(repo.root)
+    if entries is None:
+        entries, _ = lineages.update(repo)
+    by_name = {}
+    for e in entries:
+        if e.get("status", "active") != "active":
             continue
-        if a["release"] != b["release"]:
-            pairs.add((end(a), end(b)))
-            pairs.add((end(b), end(a)))
-    partners = {}
-    for x, y in pairs:
-        partners.setdefault((x, y[0]), set()).add(y)            # (record, other release) -> linked records
-    where = {}
-    for rel, ts in repo.tables.items():
-        for tab, recs in ts.items():
-            for r in recs:
-                where.setdefault((tab, r["name"]), []).append(rel)
-    for (tab, name), rels in sorted(where.items(), key=lambda kv: (str(kv[0][0]), kv[0][1])):
-        for i, ra in enumerate(rels):
-            for rb in rels[i + 1:]:
-                a, b = (ra, tab, name), (rb, tab, name)
-                if (a, b) in pairs:
-                    continue
-                others = [(x, y) for x, y in ((a, partners.get((a, rb), set())), (b, partners.get((b, ra), set())))
-                          if any(p[2] != name for p in y)]
-                if others:
-                    x, y = others[0]
-                    to = sorted(f"{p[0]}/{p[2]}" for p in y)
-                    label = f"{tab}/{name}" if tab else name
-                    result.report("C2", f"warning: {label} is in {ra} and {rb}, but the two aren't linked; "
-                                        f"{x[0]}/{name} is linked to {', '.join(to)}, so the name may mean "
-                                        "a different item in each release")
+        for m in e["members"]:
+            by_name.setdefault((e.get("table"), m["name"].lower()), {})[id(e)] = e
+    different, split = [], []
+    for (tab, _), found in sorted(by_name.items(), key=lambda kv: (str(kv[0][0]), kv[0][1])):
+        if len(found) < 2:
+            continue
+        es = list(found.values())
+        rels = [{m["release"] for m in e["members"]} for e in es]
+        name = next(m["name"] for m in es[0]["members"] if m["name"].lower() == _)
+        label = f"{tab}/{name}" if tab else name
+        names = ", ".join(e["name"] for e in es)
+        if any(rels[i] & rels[j] for i in range(len(es)) for j in range(i + 1, len(es))):
+            different.append(f"{label} ({names})")
+        else:
+            split.append(f"{label} ({names})")
+    if different:
+        result.report("C2", f"warning: {len(different)} names mean different items in different releases, so load "
+                            "refuses them and asks for release:name: " + "; ".join(different[:LINT_SHOWN])
+                            + (f"; and {len(different) - LINT_SHOWN} more" if len(different) > LINT_SHOWN else ""))
+    if split:
+        result.report("C2", f"warning: {len(split)} names are one variable split by a missing link (load reads the "
+                            "latest part, with a caution): " + "; ".join(split[:LINT_SHOWN])
+                            + (f"; and {len(split) - LINT_SHOWN} more" if len(split) > LINT_SHOWN else ""))
 
 
 LINT_SHOWN = 10   # suspicious labels listed in the report; the count covers all
@@ -549,6 +579,40 @@ def check_provenance(repo, result):
     everything = [recs, repo.groups, repo.links, repo.annotations]
     unreviewed = sum(1 for o in origins(everything) if o["origin"] == "model" and not o.get("reviewed"))
     result.report("C6", f"{unreviewed} unreviewed model-made facts")
+    # a code whose label says it's missing, typed valid (yellow: BRFSS's "." labeled missing): its values are
+    # then counted as answers
+    MISSING_LABEL = re.compile(r"\b(missing|not ascertained|inapplicable|not applicable|refused|don.?t know|"
+                               r"no answer|unknown)\b", re.I)
+    mistyped = [f"{rel}/{tab + '/' if tab else ''}{r['name']} {v['code']!r} ({v['label']!r})"
+                for rel, ts in repo.tables.items() for tab, rs in ts.items() for r in rs
+                for v in r.get("values") or [] if v.get("kind") == "valid" and v.get("label")
+                and MISSING_LABEL.search(v["label"]) and (v["code"] == "." or not str(v["code"]).strip()
+                                                          or MISSING_LABEL.fullmatch(v["label"].strip(" ."))) ]
+    if mistyped:
+        result.report("C6", f"warning: {len(mistyped)} codes are labeled as missing but typed valid, so they count as "
+                            "answers: " + "; ".join(mistyped[:LINT_SHOWN])
+                            + (f"; and {len(mistyped) - LINT_SHOWN} more" if len(mistyped) > LINT_SHOWN else ""))
+    # U+FFFD, the replacement character, where a codebook's apostrophes, dashes or quotes didn't decode (yellow 5)
+    replaced = []
+    for rel, ts in repo.tables.items():
+        for tab, rs in ts.items():
+            for r in rs:
+                if "\ufffd" in json.dumps(r, ensure_ascii=False):
+                    replaced.append(f"{rel}/{tab + '/' if tab else ''}{r['name']}")
+    if replaced:
+        result.report("C6", f"warning: {len(replaced)} records have U+FFFD (a character that didn't decode) in their "
+                            "text: " + ", ".join(replaced[:LINT_SHOWN])
+                            + (f", and {len(replaced) - LINT_SHOWN} more" if len(replaced) > LINT_SHOWN else ""))
+    # implied decimals on a variable whose valid values are labeled codes: dividing them breaks the codes
+    # (pdt-brfss #1, _BMI5CAT's categories 1-4 read as 0.01-0.04)
+    for rel, ts in repo.tables.items():
+        for tab, rs in ts.items():
+            for r in rs:
+                labeled = [v for v in r.get("values") or [] if v.get("kind") == "valid" and v.get("label")]
+                if r.get("implied_decimals") and labeled and not r.get("valid_range"):
+                    result.report("C6", f"warning: {rel}/{tab + '/' if tab else ''}{r['name']} has implied_decimals "
+                                        f"{r['implied_decimals']} but its valid values are labeled codes "
+                                        f"({labeled[0]['code']} = {labeled[0]['label']!r}); dividing them breaks the codes")
 
 
 def check_code_lists(repo, result):
@@ -938,11 +1002,17 @@ def load_data(repo, result):
             if not path.exists():
                 missing.append((release, table, name))
                 continue
-            from .release import records_sha256
+            from .release import records_sha256, split_sha256
             ident = data.identity_of(path)
-            if ident.get("metadata_sha256") != records_sha256(repo.root, release, table) or \
+            fixed = [apply_corrections(r, release, table, repo.corrections)[0] for r in records]
+            if "split_sha256" in ident:
+                # since v0.6.0, judged per variable: a label or note edit doesn't make the file stale (§2.1)
+                stale = any(ident["split_sha256"].get(r["name"]) != split_sha256(r) for r in fixed)
+            else:
+                stale = ident.get("metadata_sha256") != records_sha256(repo.root, release, table) or \
                     ("corrections_sha256" in ident and ident["corrections_sha256"] != corrections_sha) or \
-                    ("code_lists_sha256" in ident and ident["code_lists_sha256"] != lists_sha):
+                    ("code_lists_sha256" in ident and ident["code_lists_sha256"] != lists_sha)
+            if stale:
                 result.report("C3-C5, C12", f"skipped {name}: built from other records, corrections or code lists; "
                                             "rebuild it (make data)")
                 continue
@@ -952,7 +1022,6 @@ def load_data(repo, result):
                 result.report("C3-C5, C12", f"skipped {name}: no record of a verified round trip; "
                                             "rebuild it (make data)")
                 continue
-            fixed = [apply_corrections(r, release, table, repo.corrections)[0] for r in records]
             frames[(release, table)] = (LazyFrame(path), fixed)
     # A release without data files is one the repo doesn't build data for (pdt-gss builds only its
     # current release), so its data checks don't run: noted, not warned.
@@ -1366,6 +1435,167 @@ def check_data(repo, result):
     for r in repo.dataset.get("releases", []):
         check_keys_in_data(r["id"], r.get("tables") or [], frames, result)
     check_design_joins(repo, frames, result)
+    check_links_in_data(repo, frames, result)
+
+
+C14_SAME = {"same_item", "labels_changed", "renamed"}       # links that say the values mean the same
+C14_ROLES = ("identifier", "weight", "design")              # renumbered legitimately (NHIS PSTRAT), skipped
+C14_SHOWN = 10
+C14_DISTINCT = 60          # more distinct values than this: compared only if the records say it's coded
+C14_MAX = 5000             # more than this on either side: not compared
+C14_SHARE = 0.5            # a same_item link whose values in common are less than this share of either side warns
+
+
+def _c14_value(x):
+    """A value as C14 compares it: every kind of null alike, numbers by value (Int64 1 is Float64 1.0), text as text
+    (review 6)."""
+    import pandas as pd
+    if x is None or (not isinstance(x, str) and pd.isna(x)):
+        return (0, None)
+    return (2, x) if isinstance(x, str) else (1, float(x))
+
+
+def _distinct(frame, name):
+    return {_c14_value(x) for x in frame[name].dropna().unique().tolist()}
+
+
+def _c14_skip(ra, rb, rels, note):
+    """Why C14 doesn't compare two linked records, or None: identifiers and weights, continuous variables, and
+    design variables unless the link is same_item with no note (the same skips for every C14 comparison)."""
+    if "continuous" in (ra.get("measure"), rb.get("measure")):
+        return "continuous"
+    roles = {ra.get("role"), rb.get("role")}
+    if roles & {"identifier", "weight"}:
+        return "identifier or weight"
+    if "design" in roles and not (set(rels) == {"same_item"} and not note):
+        return "design"
+    return None
+
+
+def check_links_in_data(repo, frames, result):
+    """C14, warnings only (alpha round 2, §2.7): a link checked against the data.
+
+    - A same_item, labels_changed or renamed link whose two variables have no value in common in the data
+      (green 2: a design variable that changed every value passes a documentation-only rule). Identifiers,
+      weights and design variables are skipped, since publishers renumber them, unless the link is same_item
+      with no note. Only coded variables are compared: at most C14_DISTINCT values on each side, or categorical,
+      ordinal or with labeled codes (BRFSS _STSTR); a variable holding one value per release is skipped.
+    - A same_item or renamed link whose values in common are less than half of either side's (C14_SHARE): codes
+      redefined under the link (BRFSS _STSTR 2012 -> 2013).
+    - For a cumulative release that supersedes another, each linked variable's values in the shared waves,
+      wave by wave (orange 5 and 9: pdt-yrbss's same_answers, as a check).
+    - Labels blanked: the same name and codes in consecutive releases, labeled in the first, blank in the second
+      (orange 8). This part reads only the records."""
+    recs = {(rel, tab, r["name"]): r for (rel, tab), (_, records) in frames.items() for r in records}
+    disjoint, few, compared = [], [], 0
+    for link in repo.links:
+        a = (link["from"].get("release"), link["from"].get("table"), link["from"]["name"])
+        b = (link["to"].get("release"), link["to"].get("table"), link["to"]["name"])
+        rels = set(link.get("relations") or [])
+        if a[0] == b[0] or not rels or not rels <= C14_SAME or a not in recs or b not in recs:
+            continue
+        if _c14_skip(recs[a], recs[b], rels, link.get("note")):
+            continue        # amounts and dates move (CPS FPOVCUT), ids have no values to share, strata are renumbered
+        fa, fb = frames[(a[0], a[1])][0], frames[(b[0], b[1])][0]
+        if a[2] not in fa or b[2] not in fb:
+            continue
+        va, vb = _distinct(fa, a[2]), _distinct(fb, b[2])
+        if len(va) == 1 and len(vb) == 1:
+            continue        # one value in each release labels the release (NHIS SRVY_YR): a different one is expected
+        coded = lambda r: r.get("measure") in ("categorical", "ordinal") or any(
+            v.get("kind") == "valid" and v.get("label") for v in r.get("values") or [])
+        many = len(va) > C14_DISTINCT or len(vb) > C14_DISTINCT
+        if many and not (coded(recs[a]) and coded(recs[b])):
+            continue        # amounts, dates, ids and free text (CPS FPOVCUT, HINTS's "other, specify") move each release
+        if len(va) > C14_MAX or len(vb) > C14_MAX:
+            continue
+        compared += 1
+        shared = len(va & vb)
+        if va and vb and not shared:
+            disjoint.append(f"{a[0]} {a[2]} -> {b[0]} {b[2]} ({', '.join(sorted(rels))})")
+        elif va and vb and rels <= {"same_item", "renamed"} and min(shared / len(va), shared / len(vb)) < C14_SHARE:
+            # a redefinition under a same_item link (BRFSS _STSTR 2012 -> 2013: _STATE x 1000 + 3 digits, then
+            # _STATE x 10000 + 4 digits; 24 codes in common of about 1,100 and 1,300)
+            few.append(f"{a[0]} {a[2]} -> {b[0]} {b[2]} ({shared:,} values in common, of {len(va):,} and {len(vb):,})")
+    if compared:
+        result.report("C14", f"{compared} links compared in the data; {len(disjoint)} with no value in common, "
+                             f"{len(few)} same_item links with few")
+    if few:
+        result.report("C14", "warning: same_item links whose two variables have less than half their values in common "
+                              "(redefined codes?): " + "; ".join(few[:C14_SHOWN])
+                      + (f"; and {len(few) - C14_SHOWN} more" if len(few) > C14_SHOWN else ""))
+    if disjoint:
+        result.report("C14", "warning: links whose two variables share no value in the data (check the link, or "
+                              "whether the values were recoded): " + "; ".join(disjoint[:C14_SHOWN])
+                      + (f"; and {len(disjoint) - C14_SHOWN} more" if len(disjoint) > C14_SHOWN else ""))
+
+    wave_column = ((repo.dataset.get("dimensions") or {}).get("wave") or {}).get("column")
+    for r in repo.dataset.get("releases", []):
+        old = r.get("supersedes")
+        if not old or not wave_column:
+            continue
+        for (rel, tab), (fb, _) in frames.items():
+            if rel != r["id"] or (old, tab) not in frames:
+                continue
+            fa = frames[(old, tab)][0]
+            if wave_column not in fa or wave_column not in fb:
+                continue
+            shared = sorted(set(fa[wave_column].dropna().unique().tolist()) & set(fb[wave_column].dropna().unique().tolist()))
+            if not shared:
+                continue
+            wa, wb = fa[wave_column].isin(shared), fb[wave_column].isin(shared)
+            same, differ = 0, []
+            for link in repo.links:
+                a = (link["from"].get("release"), link["from"].get("table"), link["from"]["name"])
+                b = (link["to"].get("release"), link["to"].get("table"), link["to"]["name"])
+                if (a[0], b[0]) != (old, rel) or a[1] != tab or b[1] != tab or a[2] not in fa or b[2] not in fb:
+                    continue
+                if a[2] == wave_column or (a in recs and b in recs and _c14_skip(
+                        recs[a], recs[b], link.get("relations") or [], link.get("note"))):
+                    continue        # review 5: the same skips as the link check (pdt-yrbss's `record`, an identifier)
+                counts = []
+                for frame, name, rows in ((fa, a[2], wa), (fb, b[2], wb)):
+                    sub = frame[[wave_column, name]][rows.to_numpy()]
+                    tally = {}
+                    for (w, v), n in sub.value_counts(dropna=False).items():
+                        k = (_c14_value(w), _c14_value(v))
+                        tally[k] = tally.get(k, 0) + n
+                    counts.append(sorted(tally.items(), key=repr))
+                if counts[0] == counts[1]:
+                    same += 1
+                else:
+                    differ.append(f"{a[2]} -> {b[2]}")
+            if same or differ:
+                result.report("C14", f"{old} -> {rel}" + (f" ({tab})" if tab else "") + f": in the {len(shared)} "
+                                     f"shared {wave_column} values, {same} linked variables have the same values")
+            if differ:
+                result.report("C14", f"warning: {old} -> {rel}: values differ in the shared {wave_column} values for "
+                                     + ", ".join(differ[:C14_SHOWN])
+                                     + (f", and {len(differ) - C14_SHOWN} more" if len(differ) > C14_SHOWN else ""))
+    check_blank_labels(repo, result)
+
+
+def check_blank_labels(repo, result):
+    """C14 (records): the same name and codes in consecutive releases, labeled before and blank after."""
+    from .views import release_order
+    order = release_order(repo.dataset)
+    blank = []
+    for x, y in zip(order, order[1:]):
+        for tab, rs in repo.tables.get(y, {}).items():
+            before = {r["name"].upper(): r for r in repo.tables.get(x, {}).get(tab, [])}
+            for r in rs:
+                p = before.get(r["name"].upper())
+                if not p or not r.get("values") or not p.get("values"):
+                    continue
+                if sorted(str(v["code"]) for v in p["values"]) != sorted(str(v["code"]) for v in r["values"]):
+                    continue
+                if any(v.get("label") for v in p["values"]) and not any(v.get("label") for v in r["values"]):
+                    blank.append(f"{y}/{tab + '/' if tab else ''}{r['name']}")
+    if blank:
+        result.report("C14", f"warning: {len(blank)} variables have the same codes as the release before but no "
+                             "value labels (blanked in the new documentation, or not parsed): "
+                             + ", ".join(blank[:C14_SHOWN]) + (f", and {len(blank) - C14_SHOWN} more"
+                                                               if len(blank) > C14_SHOWN else ""))
 
 
 VIEWS = [("agent/", "agent/manifest.json"), ("docs/", "docs/manifest.json"),

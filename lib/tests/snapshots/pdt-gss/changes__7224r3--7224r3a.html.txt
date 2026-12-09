@@ -5,7 +5,6 @@ This page compares the variables pdt-gss includes from the 7224r3 and 7224r3a re
 NORC’s own account: Release Notes for GSS 1972-2024 Release 3a (July 2026), with the notes for Releases 3, 2 and 1 (PDF) ; What's New in 2024 - The Latest on GSS Methodology, Release 3a (PDF) .
 Check first
 Data revised by NORC in 3 variables: dwellpre , racopen , strvbias . The table gives NORC’s reason for each, from its release notes.
-Codes added, dropped or reclassified in 1 variable: dwellpre . A variable is counted once per file, however many of its codes changed; reclassified means a code became missing or valid, or changed its kind of missing value.
 Question wording changed in 1 variable: strvbias .
 Renamed: strvbiasy → strvbias .
 Variables
@@ -16,7 +15,7 @@ How connected: the basis for linking the variables across releases. NORC says so
 Order: by the kind of change, the kinds most likely to need recoding first: renumbered codes; codes added, dropped or reclassified; who is included; question wording; names; other changes; nothing. It isn’t a measure of how much the meaning changed.
 36 variables in both releases, in 37 connections.
 Variable Name in 7224r3 What changed How connected
-dwellpre dwellpre code dropped (.x); data revised (NORC says so) NORC says so
+dwellpre dwellpre data revised (NORC says so); the same item, as linked; the documentation differs in codes dropped (.x not available in this release) NORC says so
 Years affected: 2024. NORC's fix: Recoded to .y "Not available in this year". The relations are pdt-gss's reading of NORC's entry.
 racopen racopen data revised (NORC says so) NORC says so
 Years affected: 2024. NORC's fix: Included. The relations are pdt-gss's reading of NORC's entry.
