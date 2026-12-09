@@ -10,3 +10,17 @@ Investigate changes in attitudes toward homosexuality across countries, time per
 
 - 2026-12-09 (Allen): start the task, from a brief written with GPT; use the time and time/cohort models from ~/CultureWar. Plan written by main. CultureWar has an ordinal model after all (Task 170, period-only; its period-cohort version retired 2026-10-25), noted in the plan.
 - 2026-12-09 (Allen): the analysis repo is ~/HomophobiaWVS, possibly a series of blog posts. Allen downloads the files (list given 2026-12-09) into ~/pdt-wvs/data/raw/.
+- 2026-12-09: plan reviewed cold ([review_5.md](../review_5.md)), every finding accepted: OWID's exact definition and versions (F118 1-4, DK in the denominator, S017, wave end year, WVS v4.0.0 + EVS v3.0.0); terms read, not assumed (the WVS page says no registration); a defined descriptive accounting; models pooled across countries with age bands, in phase 2; separate pdt-wvs and pdt-evs, with the IVS merge in HomophobiaWVS.
+
+## Files for Allen to download (2026-12-09)
+
+Into `~/pdt-wvs/data/raw/`, from https://www.worldvaluessurvey.org/WVSEVStrend.jsp (Data Download > WVS/EVS Trend 1981-2022):
+- WVS_Trend_1981_2022_v4.1, Stata version; and v4.0.0 too if it's offered (OWID used it);
+- EVS_WVS_MergeSyntax_Stata.zip;
+- Common_EVS_WVS_Dictionary_IVS.xlsx;
+- EVS_WVS_ParticipatingCountries.xlsx;
+- IVS_ConditionsOfUse.pdf, and the WVS Conditions of Use text if the page shows it.
+
+Into `~/pdt-evs/data/raw/`, from GESIS (https://search.gesis.org/research_data/ZA7503):
+- EVS Trend File 1981-2017, ZA7503 v3.0.0 (doi:10.4232/1.14021), Stata version;
+- its documentation (variable report or codebook) and terms of use.
