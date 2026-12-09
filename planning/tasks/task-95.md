@@ -169,7 +169,7 @@ Blue's OWID reproduction found Sweden 1996's F118 equal to OWID's reversed (11 �
 - **Reversed, the mean fits the trend.** F118's mean becomes 7.03, between EVS Sweden 1990 (4.55) and 1999 (7.72).
 - **Other scales are fine.** The survey's other 10-point scales (A170, A173, E033, E035–E037, E039, F063) aren't reversed.
 
-Recorded as a `repo_note` on F118 and in the release's `repo_note` (pdt-wvs 0edd2b0). It's not a correction.
+Recorded as a `repo_note` on F118 and in the release's `repo_note` (pdt-wvs 9b1d150). It's not a correction.
 
 **Toolkit gap 9: data corrections.** `corrections.jsonl` targets a field of a record, so it can't say "in these rows (S025 = 7521996), recode 1–10 as 11 − x". `load` and `make data` therefore give the reversed values; a client has to apply the recode itself. A data correction would need:
 - a row condition, like a table reference's `when`;
