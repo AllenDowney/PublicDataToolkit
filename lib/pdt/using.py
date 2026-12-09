@@ -95,8 +95,8 @@ def examples(repo):
         waves = numeric[-2:] or sorted(str(w) for w in seen if w is not None)[-2:]
     stack = not wave_col or len(current) == 1
     by_wave = weights_by_wave(design) if wave_col and len(weights) > 1 else None
-    from .loader import _replicates
-    replicates = (_replicates(design, latest, table, repo, None if by_wave else (weights or [None])[0],
+    from .design import replicate_info
+    replicates = (replicate_info(design, latest, table, repo, None if by_wave else (weights or [None])[0],
                               sorted(set(by_wave.values()), key=weights.index) if by_wave else None)
                   if weights else [])
     last = {e["name"]: records.get((e["members"][-1]["release"], e["members"][-1].get("table"),

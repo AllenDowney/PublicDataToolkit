@@ -131,3 +131,42 @@ def variance_formula(method, n, fay_factor=None):
     if method == "jk1":
         return f"Var(θ) = ({n}−1)/{n} · Σ (θr − θ)², over the replicates"
     return None
+
+
+def replicate_info(d, rel, tab, repo, weight, by_wave_weights):
+    """Each replicate set that goes with the weight load uses (pdt-atus #2): its weight, table, key, columns,
+    method and variance formula, and the load call that gets it. With weights by wave, the sets of every
+    weight used, each saying which weight it is for."""
+    out = []
+    used = by_wave_weights or [weight]
+    for w, rd in replicate_sets(d):
+        if w not in used:
+            continue
+        rep = rd["replicates"]
+        rtab = rep.get("table") or tab
+        names = [x["name"] for x in (repo.tables.get(rel, {}).get(rtab, []) if repo else [])] or None
+        _, cols = replicate_columns(rd, names)
+        if not cols:
+            continue
+        n = len(cols)
+        key = list(rep.get("key") or [])
+        m = re.fullmatch(r"(.*?)(0*)1", cols[0])
+        listed = (f"[f\"{m.group(1)}{{i:0{len(cols[0]) - len(m.group(1))}d}}\" for i in range(1, {n + 1})]"
+                  if m and cols[-1] == f"{m.group(1)}{n:0{len(cols[0]) - len(m.group(1))}d}" else repr(cols))
+        call = (f"load(repo, {listed}" + (f", table={rtab!r}" if rtab else "") + f", releases={rel!r})")
+        others = [x for x in used if x != w]
+        out.append({"weight": w, "table": rtab, "key": key, "columns": [cols[0], cols[-1]], "n": n,
+                    "method": rep.get("method"), "fay_factor": rep.get("fay_factor"),
+                    "formula": variance_formula(rep.get("method"), n, rep.get("fay_factor")),
+                    "load": call, "note": " ".join((rep.get("note") or "").split()) or None,
+                    "text": f"{cols[0]} to {cols[-1]} ({n}), the replicates of {w}"
+                            + (f" only, not {', '.join(others)}" if others else "")
+                            + (f", in table {rtab}" if rtab and rtab != tab else "")
+                            + (f", joined on {', '.join(key)}" if key and rtab != tab else "")
+                            + f"; {METHODS.get(rep.get('method'), rep.get('method') or 'method not declared')}"
+                            + (f", factor {rep['fay_factor']}" if rep.get("fay_factor") is not None else "")
+                            + (f": {variance_formula(rep.get('method'), n, rep.get('fay_factor'))}"
+                               if variance_formula(rep.get("method"), n, rep.get("fay_factor")) else
+                               "; the variance formula is in the publisher's guide")
+                            + f". Get them with {call}"})
+    return out
