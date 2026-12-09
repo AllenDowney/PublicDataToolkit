@@ -158,3 +158,23 @@ Missing codes: -1 to -5 in every numeric variable (GESIS's ZA7503_v3-0-0_missing
 - 2026-12-09 (yellow): pdt-evs built (cefd588; 224,434 rows, 160 surveys, 49 countries; 0 failures). Terms: data and documentation build-only (IVS Conditions; GESIS category A); metadata waits on GESIS's terms page, which is behind a Cloudflare check, so Allen saves it. Blue runs the OWID reproduction on both repos.
 - 2026-12-09: STANDARD §8 and the schema said silence in the terms is not a basis, contradicting the standing terms rule (2026-11-30); both now say the repository proceeds where terms are silent or ambiguous, records a dated reading, and stops on a clear prohibition (orange's finding). pdt-wvs: documentation and metadata ship (7c2f0a7).
 - 2026-12-09 (blue): OWID reproduction meets the stopping rule (HomophobiaWVS 3839dfd): 411 of 412 cells equal to 0.001 points. The exception, Sweden 1996 (WVS wave 3), equals OWID's value with F118 reversed (11 - F118), so the 2026-02-14 re-issue looks reversed for that survey (F118 rises with age there, unlike every other Swedish survey). Orange investigates in pdt-wvs; reporting it to the WVS is Allen's call. Confirmed OWID's method: DK and no answer in the denominator, S017, wave end years, duplicates pooled (37 cells), EVS's S036 ignored. Next toolkit batch: no documented way to get code labels from pdt (blue parsed a page); S025 is unique only within one file, so a survey across WVS and EVS is (S001, S025) and USING should say so.
+
+### Sweden 1996's reversed battery (orange, 2026-12-09)
+
+Blue's OWID reproduction found Sweden 1996's F118 equal to OWID's reversed (11 − F118). Checked in pdt-wvs's data file:
+- **The whole justifiability battery asked in that survey is reversed,** not F118 alone: F114A, F115–F123 and F139.
+  - For seven of these items, Sweden 1996's mean is the highest of all surveys, far above the next. F117 ("accepting a bribe") is 9.20, where no other survey exceeds 5.19; 694 of 1,009 respondents answered 10.
+  - Eleven minus each mean is close to Sweden's 2006 and 2011 surveys.
+- **The age gradient points the wrong way.** F118's correlation with age is +0.22, the highest of 288 surveys. Sweden's other WVS surveys are −0.28 and −0.08, and its five EVS surveys −0.15 to −0.24.
+- **Reversed, the mean fits the trend.** F118's mean becomes 7.03, between EVS Sweden 1990 (4.55) and 1999 (7.72).
+- **Other scales are fine.** The survey's other 10-point scales (A170, A173, E033, E035–E037, E039, F063) aren't reversed.
+
+Recorded as a `repo_note` on F118 and in the release's `repo_note` (pdt-wvs 0edd2b0). It's not a correction.
+
+**Toolkit gap 9: data corrections.** `corrections.jsonl` targets a field of a record, so it can't say "in these rows (S025 = 7521996), recode 1–10 as 11 − x". `load` and `make data` therefore give the reversed values; a client has to apply the recode itself. A data correction would need:
+- a row condition, like a table reference's `when`;
+- a recode map;
+- the same evidence, confidence and upstream fields;
+- the common format applying it and listing it in the file's metadata, as it already does for record corrections.
+
+It should probably be reported to the WVS: it's a clear error in a file that is widely used, and probably new in the 2026-02-14 re-issue. That's Allen's decision.
