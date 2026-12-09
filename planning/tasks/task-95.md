@@ -24,3 +24,4 @@ Into `~/pdt-wvs/data/raw/`, from https://www.worldvaluessurvey.org/WVSEVStrend.j
 Into `~/pdt-evs/data/raw/`, from GESIS (https://search.gesis.org/research_data/ZA7503):
 - EVS Trend File 1981-2017, ZA7503 v3.0.0 (doi:10.4232/1.14021), Stata version;
 - its documentation (variable report or codebook) and terms of use.
+- 2026-12-09: Allen downloaded the files; main copied them into ~/pdt-wvs/data/raw (WVS Trend v4.1, re-issued 2026-02-14; Dictionary; countries; merge syntax; conditions) and ~/pdt-evs/data/raw (ZA7503 v3.0.0 and its documentation). v4.0.0, which OWID used, wasn't offered. The IVS Conditions of Use: non-profit use only, data files not redistributed, citations required and sent to EVS and WVS. So both repos are local for data, with no data release; each blog post must cite both files and send the citation. Assigned: orange builds pdt-wvs, yellow pdt-evs, sharing a Dictionary parser approach.
