@@ -181,3 +181,20 @@ It should probably be reported to the WVS: it's a clear error in a file that is 
 - 2026-12-09 (orange): Sweden 1996 (S025 7521996): the whole justifiability battery (F114A, F115-F123, F139) is reversed in the re-issue; other 10-point scales aren't. Evidence in pdt-wvs 9b1d150 (repo_note on F118 and the release). Not a correction yet: corrections target a record field, with no row condition or recode (toolkit gap 9: a data correction with a `when` and a recode map). HomophobiaWVS applies 11 - x itself meanwhile. Reporting it to the WVS: Allen's decision.
 - 2026-12-09: correction: OWID matched the corrected (reversed back) Sweden 1996, so the re-issue is the reversed copy; with blue's 11 - x, 412 of 412 cells match. Allen will report the error; facts in ~/pdt-private/wvs_sweden1996_report.md. Blue (HomophobiaWVS): Step 3 done (outcome_variants.md, duplicate_rule.md, ordinal_view.md): a WVS/EVS house effect (EVS less accepting, +8 to +11 points in overlaps); answers concentrate at 1 and 10; thresholds move together, close to proportional odds; heaping at 6 in 26 surveys hints at other reversed cards. Step 2 done: 449 surveys ask F118 in 116 countries; the country rule selects 55. Next: Step 4. Orange checks issues #4 (partial code sets), #5 (no age) and the heaping-at-6 surveys.
 - 2026-12-09: OWID didn't catch the Sweden reversal; its copy (accessed 2025-06-27) predates it. Its pipeline (owid/etl 59cc3b8: Stata do-file, meadow, garden) has no Sweden-specific change and no check that would catch one, and its published 1998-wave values for the whole Swedish battery are in line with Sweden's other waves (bribe never/rarely justified 92.5%, against 85.7-94.8%). OWID's next IVS update (planned January 2027) would pick up the error from the re-issue. Added to the report facts.
+
+### Partial code sets, heaping, missing ages (orange, 2026-12-09; pdt-wvs 65396fe)
+
+- **Partial code sets** (HomophobiaWVS #4). In all four surveys, every justifiability item uses the same code set as F118.
+
+  | Survey | Codes | What the national documents say |
+  |---|---|---|
+  | India 2001 | 1, 3, 5, 7, 10 | Questionnaire Q81: a five-point spoken scale, coded 1, 3, 5, 7, 0 (that is, 10) |
+  | India 2006 | 1, 4, 6, 8, 10 | Questionnaire Q71: the same scale, printed as 1–5; the mapping isn't documented |
+  | Korea 1990 | 1, 6, 10 | No questionnaire found. The WVS's wave 2 results show the same three values |
+  | Venezuela 2021 | 1, 3, 5, 8, 10 | The questionnaire prints the full 1–10 card, and the interviews were on paper. Undocumented |
+
+  In both Indian questionnaires, F118's item reads "physical relations between people of the same sex".
+- **No ages** (#5). Finland 1981, Hungary 1982 and South Korea 1982 have no age or year of birth, and Finland 1981 has no sex either. The WVS's own wave 1 results tables show 100% "Not asked" for each, so the trend file isn't at fault.
+- **Heaping at 6:** none of those surveys looks reversed. The dishonesty items are mostly 1, F118 falls with age, and Slovenia's EVS surveys heap at 6 too. Haiti 2016 shows extreme responding, not a reversal.
+- **Not recorded: F114A in Czechia 1991 and Slovakia 1990.** "Claiming government benefits to which you are not entitled" has more than half its answers at 10, while the rest of the battery looks normal. F114A isn't in the slice, and the EVS file has no F114A before 2017, so there's nothing to compare it with.
+- **Documents:** eight national documents were fetched with a headless browser; the site's download needs its page script, and there was no bot check. Their source entries are in sources.yaml.
