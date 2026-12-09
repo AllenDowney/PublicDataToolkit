@@ -104,3 +104,53 @@ pdt-wvs is built, local only: a slice of 30 variables from the WVS Trend File, m
 6. **The publisher's name in each wave** (V197, V307, ... Q182) has no field. `source_columns` is for wide files, so it went into `notes` as text.
 7. **C12 doesn't check a release-level `key`** when the release has no tables. S007's uniqueness was checked in the build instead.
 8. **The file's own version string** has no field. The release id comes from the file name (`v4_1`), and the version is in `repo_note`. The load report prints the note's first sentence, which names the version.
+
+## pdt-evs, yellow
+
+Built 2026-12-09: ~/pdt-evs `cefd588`, local only, from the template at v0.6.1. One release, `v3.0.0` (kind cumulative, key S007): 36 variables, 224,434 rows, 160 surveys (country × wave) in 49 countries. `make data` round-trips exactly (17 s, 0.8 GB). `pdt check` v0.6.1: 0 failures, C13 0 inferred, 0 unresolved codes.
+
+### What the variables turned out to be
+
+| Variable | What it is |
+|---|---|
+| F118 | "Justifiable: Homosexuality", 1 Never justifiable to 10 Always justifiable; one master wording for all five waves (Q315, Q565, Q65, Q68, Q44). Not in Malta 1984 (all -4); Italy 2008 not integrated, because Italy asked about "homosexual behaviour". In the core of the EVS 2017 matrix design, so every matrix group was asked it. |
+| A124_09 | "Neighbours: Homosexuals", 0 Not mentioned / 1 Mentioned; EVS 1990-2017; Hungary 1999 not integrated (asked item by item). |
+| S001 | Study, 1 (EVS) in every row. |
+| S002EVS | The EVS wave, 1-5 (1981-1984 ... 2017-2021): the wave dimension. The Dictionary spells it `S002evs`. |
+| s002vs | Lowercase in the file: the waves among the WVS's, 1, 2, 4, 5, 7. |
+| S003 | ISO 3166-1 numeric, labels with a leading space (" Germany"). 826 is " Great Britain" (S009 GB-GBN; Northern Ireland is 909); the WVS file labels 826 "United Kingdom". Unassigned codes for Northern Ireland 909, Kosovo 915 and Northern Cyprus 197. |
+| S020, S022, S023 | Fieldwork year, and start and end year/month. A wave's surveys span up to five years (EVS 2017: 2017-2021). |
+| S021, S024, S025 | Survey ids: country-wave-study-set-year, country-wave, country-year. The data labels S021 for only 2 of 160 surveys; the Variable Report labels them all (and prints Latvia 2021 as 42804112021 where the data has 42805112021). |
+| S006, S007 | Original and unified respondent numbers; S007 is unique. |
+| S017 | Each survey's own weight. 1 ("No weighting") for every row of 31 surveys; 0 ("dropped by weighting") for 296 rows in EVS 2008. |
+| S018, pwght | Rescale each survey to 1,000, and to population; the Variable Report says pwght "must be applied" across countries (recorded as `pooling`). There is no S019, and no strata or PSU. |
+| mode, mm_* | Mode per respondent: "Face to face" for 1981-1999, then CAPI, PAPI, CAWI, mail, CATI. The mm_* variables describe the EVS 2017 mixed-mode and matrix design (7 countries). |
+| X001, X002, X003 | Sex; year of birth, bottom-coded at 1937 in EVS 2017; age, top-coded at 82 in EVS 2017, and "constructed for EVS 1999, EVS 2008, EVS 2017 from year of survey (S020) and year of birth (X002)". |
+| X025, X025A, X025A_01, X025R, X025CSEVS | Education: 8 harmonized categories (1999-2017), ISCED 97 (2008), ISCED 11 (2017), 3-level recode, and country-specific codes (2008-2017; the Variable Report also lists 1999). X025 -3 is "Not applicable; No formal education", typed [inap, other]. |
+
+Missing codes: -1 to -5 in every numeric variable (GESIS's ZA7503_v3-0-0_missing.do). Their types come from the Variable Report's Table 6 (p. 17): -1 dk; -2 no_answer and refused ("refusal, wild codes, system missing ..."); -3 inap; -4 not_asked; -5 not_available and other. Agreed with orange, who applies the same table to the WVS file.
+
+### Terms as recorded
+
+- `data: build-only`: the IVS Conditions of Use say "Data files are not redistributed".
+- `documentation: build-only`: GESIS category A, "Data and documents are released for academic research and teaching".
+- `metadata: unknown`. My reading: the Conditions restrict the data files only, and the records are labels, codes and short quotations from freely downloadable documentation. But silence isn't a basis, and GESIS's Terms of Use (https://www.gesis.org/en/institute/data-usage-terms) answered curl and a headless browser with a Cloudflare check, so they're unread. A person needs to save that page.
+- `llm_processing: allowed`: non-profit research use, and neither document mentions machine processing.
+- `notice`: the required citation, and a copy sent to EVS and WVS.
+
+### What the toolkit lacked for a cross-national cumulative file
+
+1. **No country × wave survey as a unit.** The surveys (S024) carry their own fieldwork years, mode, weight status, sample size, data-file version (versn_w) and per-country notes. The standard has nowhere for per-survey facts. Availability entries `{wave, geography, n}` are the nearest thing (4,922 of them for 36 variables). Everything else went into the build report's survey table and a prose `repo_note`.
+2. **C5 ignores geography.** `dimensions.geography.column: S003` is declared, but C5 reports "not run: 4,922 availability counts by form/geography/... because the data file doesn't say which rows each qualifier covers". The file does say: the column is named.
+3. **`dimensions.<dim>.codes` is unused.** The waves are S002EVS codes 1-5, so the availability values must be 1-5 for C5 to work. Pages then say "Every EVS wave, 1–5" instead of 1981 ... 2017. The country table on each page does use S003's labels, so labels for a dimension's codes are possible.
+4. **Pages for geography.** The variable page's count table has 49 country columns. The agent line form reads "geography 56 / geography 372 / geography 909 1-4; ...": countries treated like forms, by number, hundreds of characters per variable. The page heading for the wave dimension reads "Evs waves" (the label "EVS wave", capitalized).
+5. **Fieldwork year vs wave.** There is no field for a wave's fieldwork span, or for a survey's own years; it's in `dimensions.wave.note` as prose.
+6. **A cumulative release built from other datasets' releases.** The trend file is built from five integrated datasets (ZA4438, ZA4460, ZA3811, ZA4800, ZA7500), each versioned. `kind: compiled` with `built_from` only names releases of this repo. Those versions are in `repo_note` as prose.
+7. **Per-wave source variables.** The Dictionary gives each variable's name in each wave's dataset. `source_columns` is for a wide file's own columns, and would make the pages read the table as reshaped. So the names are an extension, `evs.wave_names`, shown on the page as raw JSON. pdt-wvs puts them in notes. A candidate for the standard.
+8. **One code, two documented meanings across sources.** The syntax and the data label -2 "No answer"; Table 6 says it also holds refusals. Typing it [no_answer, refused] is right, but `load` then recodes -2 only when both types are mapped (orange tested this). An analysis that maps `no_answer` alone silently loses the code. A warning in `load`, when a mapping covers some but not all of a code's types, would catch it.
+9. **Crashes instead of a schema failure.** Group members written as plain names made `pdt views` and `pdt check` stop with a Python traceback (`'str' object has no attribute 'get'`), not a C1 failure. The failed `views` run also left an empty `agent/` that the next run refused to overwrite ("wasn't generated by pdt").
+10. **Readers.** `pdt.readers.read_stata` reads `.dta` and `.dta.gz`, not a `.dta` inside a zip, which is how GESIS ships it. `scripts/build_data.py` unzips into `data/interim/` by hand.
+11. **Template defaults.** `make build` in the template has no memory cap and no `PYTHONPATH`. The `data` target's comment tells you to wrap `make` itself in `systemd-run`.
+12. **Codebook layout.** pdftotext drops the "ft" ligature in the Variable Report ("a er", "landwirtscha lich"). It can't be repaired by rule, so the build reports where it reaches the records' text (nowhere in this slice). Ligature characters such as "ﬀ" are replaced by a named rule (evs_codebook_layout 0.2).
+13. **Documentation that labels more than the data.** S021's labels are in the Variable Report but only 2 of 160 are in the data file. §4.2 prefers the data file's labels; the build takes the Variable Report's label for a code the data doesn't label, with a per-code origin. Nothing in the standard says which to prefer when the data's label set is nearly empty.
+14. **Sources for the release that aren't in it.** The Method Overview lists EVS 2008 Azerbaijan and EVS 2017 Greece (separate GESIS studies). `absent` is for variables; there's no way to say a release lacks a survey (a wave × country) that the publisher's documentation lists.
