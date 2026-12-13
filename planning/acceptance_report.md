@@ -79,6 +79,8 @@ Rules:
 
 The pipeline doesn't depend on homosexuality. The other justifiability items run on the same 1–10 scale over the same surveys: abortion, divorce, euthanasia, suicide, prostitution, casual sex. So do the "neighbours" items (A124_09 and the rest). Once the first item is done, each further one costs little. A set of estimates and a measurement record for many items is a larger contribution than any one report. It also tests the claim that PDT makes this kind of work cheap. This is worth stating as the long-run direction, without committing to it yet.
 
+The nearest next item is already planned. Task 95's plan records A124_09, "would not like to have homosexuals as neighbours", for later analysis. It is a social-distance item, a different construct from "justifiable". Afrobarometer asks a similar neighbours question (Rounds 7–9), so it is also the bridge to African countries, which the WVS/EVS cover thinly.
+
 ## What people see
 
 A modest site: a page for each country (trend with data points and band, the indicators above, the survey record, later the legal timeline), a methods page, and the data downloads. GGGR's consistent country-profile layout is the model. Its index is not. The review figures (HomophobiaWVS review/countries/) are a first draft of the country figure.
