@@ -12,3 +12,9 @@ Make the HomophobiaWVS site a report in the style of the WEF Global Gender Gap R
 ## Progress
 
 - 2026-12-13 (Allen): start the task; look for existing reports; think about the immediate opportunity and the potential for agent research and continuous updating. Plan written by main ([`../acceptance_report.md`](../acceptance_report.md)). The closest existing work is the Williams Institute's LGBTI Global Acceptance Index (175 countries, data through 2020, no country pages, last ranked in 2021). Equaldex has country pages with legal histories and a blended opinion score. Next: a cold review, then Allen's answers to the plan's five questions.
+- 2026-12-13: the plan was reviewed cold and revised (triage at the end of the plan). Changes:
+  - The prior-art claim is narrowed: the Global Acceptance Index is a per-country time series, and Pew, Ipsos and OWID were added.
+  - The report leads with trends and who changed; the ranking is secondary, and published only where a country's tier holds across the sensitivity variants.
+  - Phase 2 has stricter rules: structured records, quoted evidence, independent verification and a measured error rate.
+  - Phase 3 tests one survey (the ISSP) first.
+  - Allen's questions wait for the mode decision.
