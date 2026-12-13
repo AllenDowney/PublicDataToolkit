@@ -48,7 +48,7 @@ Before building anything, read the IVS conditions of use for published aggregate
 
 ## Output 1: the estimates dataset
 
-A versioned table of estimates for each country, in a PublicDataToolkit-style repository with a schema, a codebook, versions and recorded terms. Countries use ISO3 codes and OWID entity names (HomophobiaWVS already has owid_entities.csv), and years follow OWID's convention for this indicator.
+A versioned table of estimates for each country, in a PublicDataToolkit-style repository with a schema, a codebook, versions and recorded terms. Countries use ISO3 codes and OWID entity names (HomophobiaWVS already has owid_entities.csv), and years are calendar years of fieldwork, with an OWID-ready side file on OWID's wave-end years (Allen, 2026-12-13).
 
 | Indicator | What it says | Notes |
 |---|---|---|
