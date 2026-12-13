@@ -399,3 +399,7 @@ Several Claude threads work at once. The coordinator is the thread named **"main
 ### Task 95 — Attitudes toward homosexuality in the World Values Survey
 
 `TODO`. A cross-national analysis and the next alpha test: how attitudes toward homosexuality (WVS F118, also A124_09) changed across countries, survey years and birth cohorts, telling cohort replacement from within-cohort change. This phase: a local pdt-wvs (the licence forbids redistribution), coverage tables, outcome definitions with a reproduction of Our World in Data's indicator, exploratory analysis, and a modeling plan built on CultureWar's time, cohort, model10 and ordinal models. No Bayesian fit yet. Plan: [`planning/wvs_homosexuality.md`](planning/wvs_homosexuality.md). Details: [`planning/tasks/task-95.md`](planning/tasks/task-95.md).
+
+### Task 96 — A country report on acceptance of homosexuality
+
+`TODO`. Turn the HomophobiaWVS site into a report in the style of the WEF Global Gender Gap Report: a page for each country, comparison pages and a ranking with uncertainty. Phase 1 is quantitative, from Task 95. Phase 2 adds agent-researched legal and historical context, sourced and reviewed. Phase 3 updates the report as new waves and surveys (ESS, LAPOP, Afrobarometer) arrive through the toolkit. Plan: [`planning/acceptance_report.md`](planning/acceptance_report.md). Details: [`planning/tasks/task-96.md`](planning/tasks/task-96.md).
