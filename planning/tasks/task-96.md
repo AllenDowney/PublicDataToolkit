@@ -24,3 +24,15 @@ Make the HomophobiaWVS site a report in the style of the WEF Global Gender Gap R
   - analyses that need both: the timing of laws against opinion, and a survey-quality audit fed back to the publishers.
 
   The machinery generalizes to the other justifiability items.
+- 2026-12-13 (Allen): decisions on the plan:
+  - the estimates first, then the measurement record pilot, then the laws and opinion timing pilot;
+  - add replacement-only drift now;
+  - design for the Williams Institute and OWID as possible users, contacting no one;
+  - A124_09 as the second item, with the other items a long-run aim;
+  - the laws and opinion timing is a good choice.
+
+  The second cold review was triaged in the plan. Changes:
+  - drift is a counterfactual curve over f;
+  - the timing analysis uses survey-level cells, placebo tests and a European replication;
+  - the measurement record cites Survey Data Recycling, makes no equivalence claim, uses machine-checked quotes and a right-document check, and sets its threshold in advance (about 60 per key field);
+  - step 0 is the IVS terms for aggregates.
