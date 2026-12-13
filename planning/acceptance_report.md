@@ -101,12 +101,16 @@ The design avoids building in the answer. A smoothed curve bends before a step, 
 
 ## Order of work
 
-0. Terms for aggregates, and our licence.
-1. Output 1, version 0.1, for the 55 countries from the current fits, including replacement-only drift and the comparison with the Global Acceptance Index. Released as a data repository with a methods page.
-2. Output 2 pilot: about 60 surveys per key field, stratified, with the threshold above.
-3. Output 3 pilot: placebo tests, the European replication, then the six post 1 countries.
-4. A124_09 through Output 1.
-5. Country pages, generated from these, once the outputs exist.
+Reordered by Allen on 2026-12-13: the country pages now come right after the estimates, ahead of the posts and the other outputs. They start with the estimates alone, and each later output adds its section when it exists.
+
+0. Terms for aggregates, and our licence. Done.
+1. Output 1, version 0.1, for the 55 countries from the current fits, including replacement-only drift and the comparison with the Global Acceptance Index. Released as a data repository with a methods page. Built (HomophobiaWVS estimates/).
+2. Country pages, one per country, generated from Output 1. Plan: HomophobiaWVS planning/country_pages.md. Who changed appears by region until a per-country check passes.
+3. Output 2 pilot: about 60 surveys per key field, stratified, with the threshold above.
+4. Output 3 pilot: placebo tests, the European replication, then the six post 1 countries.
+5. A124_09 through Output 1.
+
+The posts are on hold.
 
 Deferred:
 - the survey-quality audit across all surveys, which comes mostly from Output 2; meanwhile problems go to the publishers one survey at a time, Sweden 1996 style;
