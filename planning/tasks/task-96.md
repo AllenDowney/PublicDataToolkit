@@ -18,3 +18,9 @@ Make the HomophobiaWVS site a report in the style of the WEF Global Gender Gap R
   - Phase 2 has stricter rules: structured records, quoted evidence, independent verification and a measured error rate.
   - Phase 3 tests one survey (the ISSP) first.
   - Allen's questions wait for the mode decision.
+- 2026-12-13 (Allen): agreed with leading with trends and who changed. The direction is not to compete with or synthesize existing reports, but to contribute measurement and analysis they could take in, built on modelling and agent research. The plan is rewritten around three outputs:
+  - a versioned estimates dataset: trends with uncertainty, change, the generation gap, who changed, built-in change from replacement, and survey-quality flags;
+  - an agent-built record of how each survey asked the question, quoted from national questionnaires and verified;
+  - analyses that need both: the timing of laws against opinion, and a survey-quality audit fed back to the publishers.
+
+  The machinery generalizes to the other justifiability items.

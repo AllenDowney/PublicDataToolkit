@@ -1,160 +1,123 @@
-# A country report on acceptance of homosexuality
+# Measuring change in acceptance of homosexuality: what we can contribute
 
-Task 96. A design for turning the HomophobiaWVS site into a report: one page per country and summary pages that compare countries, possibly with a ranking. The inspiration is the layout of the World Economic Forum's Global Gender Gap Report (GGGR). Written 2026-12-13 and revised the same day after a cold review (the triage is at the end). For Allen's review. Nothing is built yet.
+Task 96. Written 2026-12-13 and revised twice the same day: after a cold review, and after Allen's direction (below). For Allen's review. Nothing is built yet.
 
-## The idea in brief
+## Direction (Allen, 2026-12-13)
 
-- Phase 1 reports only the quantitative results from the WVS/EVS analysis (Task 95). Each country gets a page with its trend and uncertainty, and with who changed where the data support it. Comparison pages follow, and a ranking comes second.
-- Phase 2 adds legal and historical context to each country page. Legal facts come from maintained databases first, and agents fill gaps under strict sourcing and verification rules.
-- Phase 3 keeps the report current as new waves and possibly other surveys arrive.
+Don't compete with existing reports or try to synthesize across them. Aim instead for a kind of measurement and analysis that an existing report could take in. Two capabilities make it novel:
+1. **Modelling,** a step beyond descriptive statistics. It gives trends with honest uncertainty and decompositions like age, period and cohort.
+2. **Agents doing qualitative research** that would be too expensive to do with people.
 
-## What already exists
+So the product is not a GGGR-style index. It is three things that others can use:
+- a versioned set of estimates;
+- a documented record of how each survey asked the question;
+- analyses that need both.
 
-| Report | Publisher | What it measures | Coverage | Country pages | Updated |
-|---|---|---|---|---|---|
-| [LGBTI Global Acceptance Index](https://williamsinstitute.law.ucla.edu/research/gai-update/) | Williams Institute, UCLA | A latent acceptance score for each country and year, pooled from many cross-national surveys including WVS/EVS (Bayesian IRT). The 2021 edition adds attitudes toward transgender and intersex people | 175 countries and locations, 1981–2020 | No; a report with per-country tables | Editions in 2019 and 2021; the [2024 work](https://williamsinstitute.law.ucla.edu/publications/lgbt-acceptance-legal-inclusion) relates it to legal indices |
-| [Legal Environment Index](https://williamsinstitute.law.ucla.edu/press/lei-press-release) | Williams Institute | Legal inclusion | Global, 1990–2023 | No | 2024 |
-| [Equaldex](https://equaldex.com/equality-index) | Equaldex (crowd-edited) | An Equality Index averaging a legal index (13 issues) and a public opinion index; also [per-survey pages](https://www.equaldex.com/surveys/support-for-the-right-of-gay-and-lesbian-people-to-live-freely-2020) such as the ESS item by country | Global | Yes, with legal histories | Continuous |
-| [Rainbow Map](https://www.ilga-europe.org/report/rainbow-map-2025/) | ILGA-Europe | Laws and policies, 0–100% | 49 European countries | Yes | Annual |
-| ILGA World Database | ILGA World | Legal frameworks, with dates | Global | Yes | Continuous |
-| [Global Barometer of Gay Rights](https://theconversation.com/most-countries-score-an-f-on-our-lgbt-human-rights-report-card-78732) | Franklin & Marshall | 29 legal and social factors; letter grades | About 200 countries | No | Through 2020 (not verified) |
-| [Gallup World Poll](https://news.gallup.com/poll/711716/global-acceptance-gay-lesbian-people.aspx) | Gallup | "Is your area a good place to live for gay or lesbian people?", which asks about perceived climate rather than one's own view | 120+ countries a year since 2005 | No; news articles | Annual |
-| [Pew Global Attitudes](https://www.pewresearch.org/short-reads/2025/08/20/many-in-middle-income-countries-are-uncomfortable-with-hypothetically-having-a-child-who-comes-out-as-gay/) | Pew | "Should society accept homosexuality?" | 25–40 countries in some years | No; reports | Irregular |
-| [Ipsos Pride Survey](https://www.ipsos.com/en/ipsos/ipsos-pride-survey-2025) | Ipsos | Online opinion on LGBT+ issues | 26 countries | No | Annual |
-| Our World in Data | OWID | Per-country charts of the WVS/EVS share and of laws, with no model | Global | Chart pages | Occasional |
+Country pages are how people see them, not the point.
 
-So country-by-country trends already exist: the Global Acceptance Index has a score for each country and year, and OWID charts the raw WVS/EVS shares. What's missing is narrower: a set of per-country pages built openly from the survey data, with modelled trends and their uncertainty, an account of who changed, and a rebuild when new data arrive. Whether the Global Acceptance Index publishes uncertainty for each country is still to be checked in Flores (2021) before the report claims anything new on that point.
+## Who already does what
 
-## What this report would add, and what it wouldn't
+| Work | What it provides | What it lacks that we could supply |
+|---|---|---|
+| [Williams Institute, Global Acceptance Index](https://williamsinstitute.law.ucla.edu/research/gai-update/) | A latent acceptance score for 175 countries, 1981–2020, pooled across surveys; the 2021 edition adds attitudes to transgender and intersex people. A [Legal Environment Index](https://williamsinstitute.law.ucla.edu/press/lei-press-release), 1990–2023 | Who changed (cohort or period); survey-level corrections; documented item wording for each survey; updates after 2020 |
+| Our World in Data | Per-country charts of the WVS/EVS share, and of laws | A model: its chart shows raw shares, including Sweden 1996 reversed, which we reported to the WVS |
+| [Equaldex](https://equaldex.com/equality-index) | Country pages, legal histories, a blended opinion index; crowd-edited | Sourced and verified evidence; trends with uncertainty |
+| ILGA World Database; ILGA-Europe [Rainbow Map](https://www.ilga-europe.org/report/rainbow-map-2025/) | Legal frameworks with dates; an annual European ranking of laws | Opinion; how laws and opinion move together |
+| [Gallup](https://news.gallup.com/poll/711716/global-acceptance-gay-lesbian-people.aspx), [Pew](https://www.pewresearch.org/short-reads/2025/08/20/many-in-middle-income-countries-are-uncomfortable-with-hypothetically-having-a-child-who-comes-out-as-gay/), [Ipsos](https://www.ipsos.com/en/ipsos/ipsos-pride-survey-2025) | Their own polls, reported as articles | Not our place; their data could enter later |
+| The publishers (WVS, EVS) | The data and the documentation | Systematic checks across surveys; we have already found a reverse-coded survey and date errors |
 
-It adds:
-- **Modelled trends with honest uncertainty for each country,** including a principled reading of late changes (the late-dips figure in post 1).
-- **Who changed:** generations replacing one another against everyone changing (post 2). It is shown per country only where a check supports it, since synthetic check S9 found cohort claims reliable only when pooled.
-- **Reproducibility and updates.** It is built from pinned dataset repos with scripts, and it is a showcase for PublicDataToolkit.
+Each of these has a gap that our work fills, so the outputs are designed to plug into them, not to replace them.
 
-It doesn't:
-- **match the Global Acceptance Index on coverage.** That index covers 175 countries; this report has 55 with trends, mostly in Europe and the Americas. A "global ranking" of 55 countries on one item would read as a weaker version of that index. So the ranking is secondary, and the report cites the index and says how they differ.
-- **measure acceptance of LGBTI people in general.** It rests on one moral-judgment item ("justifiable"), not support for rights or attitudes toward transgender people.
+## What we can contribute
 
-The recommendation is to lead with trends and who changed, borrow GGGR's consistent country-profile layout, and not frame the report as a GGGR-style index.
+### 1. Modelled estimates: a dataset, not a ranking
 
-## Phase 1: the quantitative report
+A versioned table of estimates for each country, published with its methods. Each indicator, and why it is hard to get without a model:
 
-### Pages
+| Indicator | What it says | Why it needs the model |
+|---|---|---|
+| Trend with uncertainty, by country and year | Acceptance in any year, with a band | Surveys are years apart, programs and modes differ, and single surveys can be off as a whole. The model separates these and says how far to trust a late change |
+| Change per decade | Momentum | Same |
+| Generation gap | How much more accepting the young are | Needs age-band curvature and survey effects |
+| Who changed | The share of change from generations replacing one another, and from everyone changing | The age, period and cohort decomposition. It is stated with its assumption, and reported per country only where a check supports it (synthetic check S9 found cohort claims reliable only when pooled) |
+| Built-in change from replacement | How much acceptance would rise if no one changed their mind and older cohorts were replaced by younger ones (UN WPP population by age) | Cohort profiles plus demographic projection. This forward-looking number appears in none of the reports above. It inherits the age-versus-cohort assumption, so it is reported at the headline assumption with the sensitivity range |
+| Survey quality flags | Surveys that look reversed, read off as a whole, or have conflicting dates | Survey shocks from the model, plus the checks that found Sweden 1996 |
 
-| Page | Contents |
-|---|---|
-| Home | The headline (acceptance rose in 46 of the 55 countries studied, which is not a global sample), a map, and how to read the report |
-| Country (55) | The trend with data points and band; change per decade; the generation gap; who changed, where supported; data notes (flagged surveys, program and mode changes) |
-| Comparisons | Regions; fastest and slowest change; the generation gap by country |
-| Ranking (secondary) | Tiers with rank intervals, as described under Scoring |
-| Methods | Data, the outcome, the models, the country rule (country_rule.md), the ranking rule, limits, a use statement |
-| Data | Downloadable aggregate tables, if the WVS/EVS terms allow them (to be checked) |
+The program and mode offsets are estimated with their uncertainty and published, so a user can see how the WVS and EVS compare. Ranks are left to users. If the report shows any, they are tiers that hold across the sensitivity variants (DK treatment, offsets, population weights).
 
-The country page is the core of the report. It should be one screen with the same layout for every country. The review figures (HomophobiaWVS review/countries/) are a first draft of its main figure. Short pages for the 61 countries with only one or two surveys are deferred.
+The release would go out as a PublicDataToolkit-style repository: a schema, a codebook for the estimates, versions, and terms checked. It holds aggregates only, since the IVS forbids redistributing the data files; first check what its terms say about per-country aggregates.
 
-### Scoring
+### 2. How each survey asked: an agent-built measurement record
 
-Recommended: each country's acceptance share at a reference year (e.g. 2022), at a program-neutral level, published as tiers with 90% rank intervals. Change per decade and the generation gap are reported beside it, not combined into it. A composite score is not proposed: it would mix a level with a rate of change under arbitrary weights.
+Orange documented India's item in four surveys in an afternoon. It found the national questionnaires, quoted the item in English and Hindi, recorded the scale, and showed that a published note didn't apply to the surveys we use. A person would take days for that. Doing it for all 449 surveys that ask F118 would give a record no one has. For each survey it would hold:
+- the item's wording in the original language and in English, quoted from the national questionnaire;
+- the scale and its labels, and the order and format of the show card;
+- how the survey was conducted (mode, fieldwork dates, sample), quoted from the method reports;
+- differences from the master questionnaire, such as India 2001 and 2006, and anything odd (Sweden 1996).
 
-The level is fragile on these data, so before any rank is published:
-- **Extrapolation:** check that each country's band widens with the gap since its last survey, so its rank interval widens automatically, rather than applying a fixed cutoff. Check that the trend model doesn't extrapolate with false confidence.
-- **Offsets:** the program-neutral level depends on the EVS–WVS house effect and on the mode decision. Countries surveyed by only one program are shifted systematically. The rank intervals must carry that uncertainty.
-- **Variants:** compute ranks under each sensitivity variant: DK treatment, the mode term, the house-effect prior and population weights. Publish a country's tier only if it holds across the variants, and otherwise mark it as uncertain.
-- **Clustering:** posterior intervals are model-based. The posts needed clustered intervals, and the rank intervals need the same check.
+Why it matters:
+- **For the estimates:** survey-level covariates (mode, dates, wording variants) improve the model, and odd surveys are flagged with evidence rather than by eye.
+- **For others:** measurement equivalence across countries and languages is the standard objection to cross-national attitude comparisons. A documented, quoted record of wording and translations is useful to the Williams Institute, OWID and the publishers themselves.
+- **For the toolkit:** it is the natural extension of PDT's source documentation to the survey level, and it reuses the headless-browser and source-recording workflow orange already uses.
 
-### Prerequisites from Task 95
+Rules:
+- every field is a quotation with a document, page and archived copy;
+- a second agent checks each record against its quote;
+- a hand-checked sample gives the error rate before the record is published;
+- translations into English are marked as agent translations.
 
-- The mode decision (blue's planning note, in progress). EVS 2017's split-sample experiment shows a much smaller effect than the hierarchical fit's estimate (−0.10 against −0.37 logits), so the fit's estimate may be mostly real change.
-- A program-neutral level, and which model draws the country curves: per-country or hierarchical.
-- The sensitivity runs listed under Scoring.
+### 3. Analyses that need both
 
-### Build
+**Do laws follow opinion, or lead it?** For each country, the timing of legal changes (decriminalization, civil unions, marriage, anti-"propaganda" laws) set against the modelled trend, with its uncertainty, around each change.
+- The question has a literature; for example, studies of same-sex unions in Europe asking whether recognition shifted attitudes. Our addition would be wider coverage, trend bands in place of before-and-after points, and dates that are sourced.
+- Legal dates come from the ILGA World Database or the Williams Legal Environment Index, once their terms are recorded. Agents reconcile conflicts and add sourced evidence. Each entry records separately the dates of enactment, court ruling, taking effect and repeal, with their precision, and whether the change was national or subnational.
+- The results describe timing. They don't make causal claims, and the pages say so.
 
-The report extends the jb/ Jupyter Book, or a separate book next to it. Country pages are generated from a template and the aggregate tables. Fits run on Unity, and the figures and tables are committed.
+**Survey-quality audit, fed back to the publishers.** Run the model's checks and the agent's documentation checks over every survey, and report the problems as documented findings, as was done for Sweden 1996. That improves the data for everyone, including the other reports. Correspondence is drafted outside this repo.
 
-## Phase 2: legal and historical context
+### 4. Generality: the same machinery for other items
 
-For each country, the page gets:
-- a legal timeline: decriminalization, equal age of consent, anti-discrimination law, civil unions, marriage, adoption, and constitutional bans;
-- notable events: court rulings, referendums, anti-"propaganda" laws.
+The pipeline doesn't depend on homosexuality. The other justifiability items run on the same 1–10 scale over the same surveys: abortion, divorce, euthanasia, suicide, prostitution, casual sex. So do the "neighbours" items (A124_09 and the rest). Once the first item is done, each further one costs little. A set of estimates and a measurement record for many items is a larger contribution than any one report. It also tests the claim that PDT makes this kind of work cheap. This is worth stating as the long-run direction, without committing to it yet.
 
-### Rules
+## What people see
 
-1. **Existing datasets first.** Legal dates come from a maintained database (the ILGA World Database or the Williams Legal Environment Index), with its terms recorded before use. Equaldex is crowd-edited, so it is a lead to check, not a source. Agents fill gaps and check conflicts.
-2. **Structured records.** Each entry records:
-   - the event type and jurisdiction, national or subnational;
-   - the dates of enactment, ruling, effect and repeal, with their precision;
-   - its status: de jure, de facto or contested.
+A modest site: a page for each country (trend with data points and band, the indicators above, the survey record, later the legal timeline), a methods page, and the data downloads. GGGR's consistent country-profile layout is the model. Its index is not. The review figures (HomophobiaWVS review/countries/) are a first draft of the country figure.
 
-   Most misdating comes from mixing these dates up. Repeals and reinstatements are kept as a sequence.
-3. **Quoted evidence.** Each claim stores a quoted passage from its source, the URL, an archived copy and the retrieval date.
-4. **Independent verification.** A verifier that didn't write the entry checks each claim against its quote. It is a different model or prompt, and a person for a sample.
-5. **A measured error rate.** The pilot is labelled by hand, and scaling up waits until its error rate is below a stated threshold.
-6. **Gaps stay gaps.** A missing entry is shown as missing, not as "none".
-7. **No story for every dip.** A period with no events is allowed and expected.
-8. **No causation by placement.** Events go on a separate timeline strip under the trend, not on the curve, and the page says that closeness in time isn't evidence of cause.
-9. **Labelled as derived.** Agent-researched text is marked as such on the page, separate from the survey results.
+## Order of work
 
-Pilot on the six post 1 stories: the US, Spain, Japan, Poland, Russia and Peru. Include at least one country where sources conflict, to test the verifier. The US needs subnational handling.
+1. **Estimates dataset, version 0.1:** the indicators above for the 55 countries, from the current fits. Add the built-in-change projection first, since it's new. Run the sensitivity variants, and check the terms for aggregates.
+2. **Measurement record pilot:** about 30 surveys (the six post 1 countries, all their surveys), with verification and an error rate. If the error rate is low, extend to all 449.
+3. **Law and opinion timing pilot:** the same six countries, legal dates from an existing database, with the full record format.
+4. **Country pages,** generated from 1–3.
+5. **Afterwards:** the audit across all surveys; then other items.
 
-## Phase 3: keeping it current
+Each step goes through a planning doc and a cold review in HomophobiaWVS, as before. Fits run on Unity.
 
-| Source of change | How the report picks it up |
-|---|---|
-| A new WVS or EVS release | Rebuild pdt-wvs and pdt-evs, rerun the fits on Unity, regenerate every page, and write a page on what changed |
-| Legal changes | A manual quarterly check against the legal database; a scheduled agent only once someone owns its review queue |
-| Other surveys | One survey first, as a validation test rather than for coverage: the ISSP religion modules ask about "sexual relations between two adults of the same sex", the item closest to WVS F118 |
+## Keeping it current
 
-Other surveys don't ask the same question:
-- the ESS asks whether gays and lesbians should be free to live as they wish (a rights item; its rounds need checking);
-- LAPOP asks about same-sex marriage (rights);
-- Afrobarometer asks about homosexuals as neighbours (social distance; Rounds 7–9);
-- Pew asks whether society should accept homosexuality, in some years only.
-
-Pooling them is a latent-variable project, which is what the Global Acceptance Index already does. So they are deferred. Each would also need its terms checked and would be a new PublicDataToolkit dataset.
-
-Dated annual editions are deferred until the pilot shows the pages are used.
+- A new WVS or EVS release triggers a rebuild of pdt-wvs and pdt-evs. The fits rerun, the estimates get a new version with a note on what changed, and the measurement record is extended to the new surveys.
+- Legal dates are checked against the source database on each release, not by a scheduled agent, until someone owns a review queue.
+- Other surveys (ISSP first, as the closest item) are deferred. Pooling different questions is what the Global Acceptance Index already does.
 
 ## Risks
 
-- **Misuse of a ranking.** A ranked list of countries on this topic can be quoted as a shaming table or as asylum evidence. The site needs a use statement: the ranking reflects one survey item and is not a safety assessment. In repressive countries, answers may also be biased by fear and refusal.
-- **Selection.** The 55 countries aren't a global sample. Every summary has to say so.
-- **One item.** "Justifiable" is a moral judgment. Every page says what the item asks.
-- **Errors in legal facts.** These would discredit the quantitative work. That is the reason for the rules above.
-- **Maintenance.** Rebuilds, fits and legal checks are a standing cost. The plan names no owner beyond the current threads, so phase 3 is scoped to what can be rerun from scripts.
-- **Terms.** The IVS forbids redistributing the data files. Check what it says about derived aggregates published per country, and record the terms of every legal database before use.
-- **Overlap with the Williams Institute.** Cite the Global Acceptance Index and state the difference.
+- **Misuse.** Estimates on this topic can be quoted as a shaming table or as asylum evidence. The methods page states that this is one survey item and not a safety assessment. Answers in repressive countries may be biased by fear and refusal.
+- **Selection.** The 55 countries aren't a global sample.
+- **One item.** "Justifiable" is a moral judgment, not support for rights.
+- **Agent errors.** Misquoted wording or misdated laws would undermine the estimates. That is the reason for the quotes, the verification and the measured error rates.
+- **The decomposition's assumption.** Who changed and built-in change both depend on the age-versus-cohort assumption. They are published with it stated and with the sensitivity range.
+- **Maintenance.** Everything has to be rerunnable from scripts. Nothing depends on manual curation that no one owns.
+- **Terms.** Check the IVS terms on per-country aggregates, and record the legal databases' terms, before publishing anything built from them.
 
 ## Questions for Allen
 
-These come after the mode decision and the sensitivity runs, since the ranking depends on them.
+1. **Order:** estimates first, then the measurement record pilot, then the law and opinion timing pilot. Or is the measurement record, the most distinctive use of agents, the place to start?
+2. **Built-in change:** is the replacement projection worth adding to the estimates now?
+3. **Audience:** should the outputs be designed with the Williams Institute and OWID in mind as possible users, which would mean matching their country codes and year conventions, without contacting anyone yet?
+4. **Other items:** keep the generalization to other justifiability items as a stated long-run aim only, or plan a second item soon?
 
-1. **Framing:** lead with country trends and who changed, with the ranking secondary (recommended), or a ranking-led index?
-2. **Ranking:** tiers with rank intervals, published only where stable across variants (recommended), or no ranking?
-3. **Where it lives:** grow the HomophobiaWVS jb/ book into the report, with the posts as a section, or keep a separate site?
-4. **Phase 2:** go ahead with the pilot on six countries under the rules above, once the legal databases' terms are recorded?
-5. **Phase 3:** test the ISSP as a second survey (a PublicDataToolkit dataset), or defer all other surveys?
+## History
 
-## Next steps
-
-1. Check whether the Global Acceptance Index publishes uncertainty (Flores 2021), and what the WVS/EVS terms say about per-country aggregates.
-2. After the mode decision: rank-stability runs across the variants.
-3. Allen answers the questions.
-4. A prototype country page for three countries. Blue builds it in HomophobiaWVS.
-
-## Review triage (2026-12-13)
-
-A cold review (Sonnet agent) made nine findings. All were accepted except where noted.
-
-| Finding | Decision |
-|---|---|
-| "Nothing like this exists" was too strong; the Global Acceptance Index is a per-country time series and its 2021 edition covers transgender and intersex attitudes; Pew, Ipsos, Equaldex survey pages and OWID charts were missing | Accepted; the claim is narrowed, and the rows are added. The index's uncertainty is to be checked |
-| Table details (Gallup's construct, Equaldex's method) | Accepted |
-| The gap is real for openness, who changed and honest intervals, but the ranking is the weakest point | Accepted; the ranking is secondary, and the framing borrows GGGR's layout, not its index |
-| Scoring is fragile: extrapolation, offsets, mode, DK, clustering | Accepted; ranks are published only where stable across variants. The reviewer's figures for the house effect by overlap and for DK effects on curvature weren't checked here, so they aren't repeated in the plan |
-| Phase 2 rules not enough | Accepted; structured records, quoted evidence, independent verification, a measured error rate, gaps, subnational law, no causation by placement |
-| Phase 3 surveys measure different things | Accepted; the ISSP as a validation test, the rest deferred |
-| Risks understated: misuse and asylum, selection, maintenance, terms | Accepted |
-| Cuts: composite option, short pages, annual editions, scheduled legal agent | Accepted; the composite is dropped, and the rest deferred |
-| Process: decide the ranking after mode and the sensitivities | Accepted |
+- First draft (2026-12-13): a GGGR-style report with a ranking.
+- Cold review (Sonnet agent, same day): nine findings, all accepted. The prior-art claim was too strong, since the Global Acceptance Index is a per-country time series. A ranking is fragile on these data (extrapolation, offsets, mode, DK). The rules for agent research needed structured records, quoted evidence, independent verification and a measured error rate. Other surveys ask different questions. The misuse risk was understated.
+- Allen's direction (same day): contribute measurement and analysis that existing reports could take in, built on modelling and agent research. That produced this version. The rejected composite score, the short pages for countries with few surveys and the annual editions are gone.

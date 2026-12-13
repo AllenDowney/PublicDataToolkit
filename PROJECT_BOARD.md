@@ -400,6 +400,11 @@ Several Claude threads work at once. The coordinator is the thread named **"main
 
 `TODO`. A cross-national analysis and the next alpha test: how attitudes toward homosexuality (WVS F118, also A124_09) changed across countries, survey years and birth cohorts, telling cohort replacement from within-cohort change. This phase: a local pdt-wvs (the licence forbids redistribution), coverage tables, outcome definitions with a reproduction of Our World in Data's indicator, exploratory analysis, and a modeling plan built on CultureWar's time, cohort, model10 and ordinal models. No Bayesian fit yet. Plan: [`planning/wvs_homosexuality.md`](planning/wvs_homosexuality.md). Details: [`planning/tasks/task-95.md`](planning/tasks/task-95.md).
 
-### Task 96 — A country report on acceptance of homosexuality
+### Task 96 — Measuring change in acceptance of homosexuality: what we can contribute
 
-`TODO`. Turn the HomophobiaWVS site into a report in the style of the WEF Global Gender Gap Report: a page for each country, comparison pages and a ranking with uncertainty. Phase 1 is quantitative, from Task 95. Phase 2 adds agent-researched legal and historical context, sourced and reviewed. Phase 3 updates the report as new waves and surveys (ESS, LAPOP, Afrobarometer) arrive through the toolkit. Plan: [`planning/acceptance_report.md`](planning/acceptance_report.md). Details: [`planning/tasks/task-96.md`](planning/tasks/task-96.md).
+`TODO`. Not a competing report: measurement and analysis that existing reports (the Williams Institute's Global Acceptance Index, OWID, ILGA) could take in, built on modelling and agent research. Three outputs:
+- a versioned estimates dataset: trends with uncertainty, who changed, built-in change from replacement, survey-quality flags;
+- an agent-built record of how each survey asked the question;
+- analyses that need both, such as whether laws follow or lead opinion.
+
+Country pages present them. Plan: [`planning/acceptance_report.md`](planning/acceptance_report.md). Details: [`planning/tasks/task-96.md`](planning/tasks/task-96.md).
