@@ -36,3 +36,4 @@ Make the HomophobiaWVS site a report in the style of the WEF Global Gender Gap R
   - the timing analysis uses survey-level cells, placebo tests and a European replication;
   - the measurement record cites Survey Data Recycling, makes no equivalence claim, uses machine-checked quotes and a right-document check, and sets its threshold in advance (about 60 per key field);
   - step 0 is the IVS terms for aggregates.
+- 2026-12-13 (Allen): go ahead with step 0 and start blue on step 1. Step 0 is done (the plan's "Step 0"). The IVS Conditions of Use forbid redistributing data files and require non-profit use and citations; they don't mention derived aggregates, so we proceed on a dated basis, with OWID and the Williams Institute as precedents. The outputs are CC BY 4.0 with a notice on the underlying data. No cells below about 30 respondents. The legal databases' terms are still to be recorded before Output 3. Blue started on step 1, estimates version 0.1.

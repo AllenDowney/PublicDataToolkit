@@ -35,6 +35,17 @@ Decompositions of attitude change into cohort replacement and change within coho
 
 Before building anything, read the IVS conditions of use for published aggregates by country and year. The data files can't be redistributed, but the question is whether a downloadable table of estimates can be. Record the answer with its date. Then choose an open licence for our outputs (OWID needs one).
 
+**Done, 2026-12-13.** The IVS Conditions of Use apply to both trend files. They are recorded in pdt-wvs and pdt-evs dataset.yaml, from the copies saved on 2026-12-09. They say: "The data are available without restrictions, provided that 1. They are used for non-profit purposes (scientific publications, research, teaching and similar) 2. Data files are not redistributed 3. Correct citations are provided wherever results based on the data are published." In addition, a citation or copy of each completed report goes to the EVS and WVS.
+
+- **Aggregates are allowed.** A table of model estimates by country and year is a result based on the data, not a data file. The Conditions forbid redistributing data files and require citations wherever results are published, so they expect results to be published. They don't mention derived aggregates explicitly. Under the terms rule (comply; where the terms are silent, proceed with a dated basis), we proceed. The precedents: OWID publishes WVS/EVS-derived country-year shares, and the Williams Institute publishes country scores built partly from the WVS and EVS.
+- **What we must do:**
+  - Our use must stay non-profit: research and publication, no commercial product.
+  - Every release and page cites both trend files as the publishers specify, in a references section.
+  - A citation of each completed publication goes to the EVS and WVS repositories, as HomophobiaWVS's CLAUDE.md already requires.
+  - No row-level data, and no tables fine enough to reconstruct respondents. Cell counts by country, year and age band are aggregates, but don't publish cells below about 30 respondents.
+- **Our licence:** CC BY 4.0 for the estimates and the measurement record, the licence OWID uses, with a notice that the underlying survey data are under the IVS Conditions of Use and must be obtained from the publishers. The Conditions bind our use of the data. They don't restrict how others use our published results.
+- **Still to record:** the terms of the legal databases (ILGA World, the Williams Legal Environment Index) before Output 3 uses them, and the terms of each questionnaire source for the quotes in Output 2. Short quotations with citation are ordinary scholarly use.
+
 ## Output 1: the estimates dataset
 
 A versioned table of estimates for each country, in a PublicDataToolkit-style repository with a schema, a codebook, versions and recorded terms. Countries use ISO3 codes and OWID entity names (HomophobiaWVS already has owid_entities.csv), and years follow OWID's convention for this indicator.
