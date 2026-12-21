@@ -408,3 +408,7 @@ Several Claude threads work at once. The coordinator is the thread named **"main
 - analyses that need both, such as whether laws follow or lead opinion.
 
 Country pages present them. Plan: [`planning/acceptance_report.md`](planning/acceptance_report.md). Details: [`planning/tasks/task-96.md`](planning/tasks/task-96.md).
+
+### Task 97 — Agent-built event datasets: territorial conquest and others
+
+`TODO`. A new kind of PDT dataset: events that no one publishes as a file, found, checked, sourced and maintained by agents. The example is territorial conquest (populated land taken from one state by another by force). COW Territorial Change (to 2018) and Dan Altman's conquest data already exist, so the value would be maintenance, a source for each value, dated stages and population affected, possibly pitched to OWID. Also covers other candidates, a claim-based format and a staged pipeline from candidate to published. Plan: [`planning/agent_built_datasets.md`](planning/agent_built_datasets.md). Criteria for datasets that support long-run, global claims of progress, with examples: [`planning/progress_datasets.md`](planning/progress_datasets.md); screen: [`planning/progress_screen.md`](planning/progress_screen.md); prior art: [`planning/prior_art_registry.md`](planning/prior_art_registry.md). Details: [`planning/tasks/task-97.md`](planning/tasks/task-97.md).
