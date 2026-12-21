@@ -476,6 +476,8 @@ The models have probably seen WBL, Wikipedia's tables and the World Bank's citat
 - **Blocked and logged sources.** worldbank.org and known mirrors of WBL data are blocked at the fetch layer, every URL fetched is logged, and sources citing WBL are flagged (the circular-sourcing check).
 - **The uncontaminated test.** 1900–1969 and the added strands have no benchmark in the training data in this form, so hypothesis 3 is tested there.
 
+**Probe run, 2026-12-21** ([`pilot/probe_results.md`](pilot/probe_results.md)). From memory, Sonnet and Opus place 8 of the 17 benchmark changes in the right year and get 84% and 88% of country-years right (holding each country at its 2023 status gives 75%). Neither knows either reversal. Most disagreements are definitional (Germany's duty to reconcile work and family, the Philippines' objection open to either spouse, Afghanistan's uncodified law) or about which date counts (Switzerland), so the coding rule needs those cases settled against the WBL methodology before the dev run.
+
 ### Phases
 
 1. **Development.** Build the pipeline on the six dev countries, from 1970. The checking agent uses a different model from the extracting agent, or reaches each value by a different route (from the statute rather than a legal history). Then freeze.
