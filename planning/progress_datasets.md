@@ -35,7 +35,7 @@ Our World in Data, Hans Rosling's Gapminder, and books like *Factfulness* and Ha
 | Dated legal and policy changes | the number of countries where women can vote, where same-sex relations are legal, where the death penalty is abolished | advocacy groups, academic projects, Wikipedia | a lot |
 | Firsts, introductions and representation | women in parliaments; the year each country introduced old-age pensions | IPU, scattered lists | a lot |
 
-Of these, **dated legal changes** may be the best fit. Every country has laws, laws are written down, and their dates are recorded in official gazettes, court records and legal histories, so a dataset can approach complete coverage, and the denominator is known. OWID already makes charts of this kind, such as maps of women's suffrage and the abolition of the death penalty, and they are among its clearest pictures of progress.
+Of these, **dated legal changes** may be the best fit. Every country has laws, laws are written down, and their dates are recorded in official gazettes, court records and legal histories, so a dataset can approach complete coverage, and the denominator is known. OWID already makes charts of this kind, such as maps of women's suffrage and of laws on same-sex relations, and they are among its clearest pictures of progress.
 
 ## The categories from *You Would Choose Now*
 
@@ -221,7 +221,7 @@ This is the divergent stage, so the list is long and includes long shots. About 
 
 | Candidate | Headline claim | What exists | Gap | Gates at risk |
 |---|---|---|---|---|
-| **Death penalty**: abolition for ordinary and for all crimes, de facto abolition, reinstatements, juvenile executions, crimes such as drugs or adultery | is the death penalty narrowing? | Amnesty International; OWID; Cornell Center; Anckar's comparative data | the detail: stages, reinstatements, crimes covered | Gap (abolition itself is charted) |
+| **Death penalty**: abolition for ordinary and for all crimes, de facto abolition, reinstatements, juvenile executions, crimes such as drugs or adultery | is the death penalty narrowing? | Amnesty International; Cornell Center; the Comparative Death Penalty Database (Anckar and Denk 2024, CC0, 1800–2022, checked) | the detail: stages, reinstatements, crimes covered | Gap (abolition itself is charted) |
 | **Abolition of conscription; conscientious objection** | where conscription ended | scattered | long history | Findable |
 | **Decriminalization of defamation; repeal of sedition laws** | is press freedom spreading in law? | scattered | probably none | Definition |
 | **Freedom of information laws** | the spread of the right to information | Global RTI Rating (partial) | dates and sources | Gap |
