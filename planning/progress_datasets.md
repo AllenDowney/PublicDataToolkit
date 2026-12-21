@@ -414,6 +414,51 @@ Two measures to build in:
 
 Phase 1 is itself the calibration-only run, so a separate pilot on a fully covered topic (the death penalty against Amnesty, coups against Powell and Thyne) isn't needed first. It stays an option if phase 1 is hard to interpret.
 
+### The question and the countries
+
+Chosen 2026-12-21 from the Women, Business and the Law 1.0 panel (report years 1971–2024, downloaded from the WBL data page).
+
+**The question: "Can a woman get a job in the same way as a man?"** The rule behind it is whether a husband's permission is needed, or whether he can object to his wife's work. It was chosen over "Can a woman be head of household in the same way as a man?" for four reasons:
+
+| | Get a job | Head of household |
+|---|---|---|
+| Economies answering No, 1971 → 2024 | 67 → 19 | 72 → 28 |
+| Economies that change after 1970 | 51 | 44 |
+| Reversals | 2 (Bolivia 1974, Afghanistan 2023) | none |
+| What it joins | women's employment, directly | household and family data |
+
+Both rules sit in the civil code, so either starts the civil-code family. The reversals decide it: a pilot should test whether the pipeline catches a change in the wrong direction. The head-of-household question can be the second strand if the first goes well.
+
+What the panel gives as a benchmark: a Yes or No for each country and report year, and a statute and article for each value (for Spain in 1976, "Ley 14/1975 modifica Código Civil, Art. 2"). Two things to handle:
+- **Report years lag the law.** Each report year's data is current as of the previous year (WBL 2024 as of 1 October 2023), so a report-year change in 1978 is a law of 1977 or earlier. The pilot records the law's own dates and converts before comparing.
+- **Some benchmark values look doubtful.** Senegal is No in report year 1973 with "No applicable provisions could be located", and Germany cites Civil Code Article 1365 for 1977, an article about property, where Article 1356 is the one on a wife's work. These are the kind of disagreement phase 2 investigates, not errors established here.
+
+**The countries: 19**, in three groups, so the benchmark tests changes, stability and a rule still in force. The benchmark column is from the panel; the historical notes in the last column are from memory and are for the pilot to check, not facts it starts from:
+
+| Country | Benchmark, report year | Language of sources | Why |
+|---|---|---|---|
+| Spain | Yes from 1976 | Spanish | civil-code reform under late Franco; divorce legal 1932, abolished 1939, restored 1981 |
+| Portugal | Yes from 1979 | Portuguese | colonial metropole; divorce restricted by the 1940 Concordat |
+| Germany | Yes from 1978 | German | earlier reform in 1957; the split into West and East Germany tests the entity rule |
+| Switzerland | Yes from 1986 | German, French, Italian | late reform; its civil code was copied by Turkey |
+| Belgium | Yes from 1978 | French, Dutch | metropole for the Congo |
+| Mexico | Yes from 1976 | Spanish | federal: civil codes are state law (the subnational check) |
+| Brazil | Yes from 1991 | Portuguese | the change came through labour law; the 1962 Married Women's Statute is earlier |
+| Bolivia | Yes, No from 1974, Yes from 2016 | Spanish | a reversal |
+| Indonesia | Yes from 1975 | Indonesian, Dutch | colonial civil code of 1847; plural legal systems; large population |
+| Türkiye | Yes from 1992 | Turkish | civil code adopted from Switzerland in 1926 |
+| Senegal | Yes from 1974 | French | French colonial law before the 1972 family code; a doubtful benchmark value |
+| DR Congo | Yes from 2018 | French | Belgian colonial code; thin online sources, chosen to be hard |
+| Philippines | Yes from 1989 | English, Spanish | Spanish, then American law; still no general divorce law (Muslim personal law allows it) |
+| France | Yes throughout | French | the restriction ended before 1970 (reforms of 1938 and 1965), so the change is in the extension period |
+| Japan | Yes throughout | Japanese | the 1898 Meiji code made wives legally incapable; the 1947 reform ended it |
+| United Kingdom | Yes throughout | English | common law and the Married Women's Property Acts; the easy control |
+| India | Yes throughout | English, others | personal law differs by religion; colonial law; large population |
+| China | Yes throughout | Chinese | 1930 Republican civil code, 1950 Marriage Law; the largest population; the split with Taiwan tests the entity rule |
+| Egypt | No throughout | Arabic | a rule still in force: tests that the pipeline doesn't invent a reform, and the record of absence |
+
+Together they cover thirteen phase-1 changes (one a reversal), five histories whose change falls before 1970, and one that hasn't changed. They span twelve languages, the French, German, Spanish and Portuguese civil-law families, common law, religious personal law and socialist law, and about half the world's population, so a population-weighted error can be measured. The design rule was that at least a third should be hard: DR Congo, Senegal, Indonesia, India, Egypt and China are expected to be.
+
 ## Shared infrastructure
 
 Two things are worth building once, because every dataset needs them.
@@ -436,7 +481,7 @@ Two ideas that depend on the pilot working.
 2. Screen the candidates against the gates: done, in [`progress_screen.md`](progress_screen.md). 16 in tier A, 53 in tier B, about 60 in reserve, about 110 dropped; 18 go to the prior-art checks.
 3. Prior-art checks: done for the 18 candidates, in [`prior_art_registry.md`](prior_art_registry.md). Open follow-ups are listed there. The original plan for this step was: first the items that could knock out a shortlisted candidate: WeSIS and Schmitt (social insurance), Hallward-Driemeier, Hasan and Rusu (married women before 1970), Frank, Camp and Boutcher (sex laws), Paglayan and Benavot and Riddle (schooling). Then the broad leads: the Historical Gender Equality Index (Clio Infra), V-Dem's historical indicators (back to 1789), the WORLD Policy Analysis Center, International IDEA, and HYDE. V-Dem in particular may overlap with many candidates.
 4. Incumbent audits where the only gap is sourcing.
-5. Design the pilot as above: one Women, Business and the Law strand as the benchmark, with divorce, marriage age and children born outside marriage added in the extension phase (Allen, 2026-12-21).
+5. Design the pilot as above: one Women, Business and the Law strand as the benchmark ("Can a woman get a job in the same way as a man?", 19 countries, chosen 2026-12-21), with divorce, marriage age and children born outside marriage added in the extension phase (Allen, 2026-12-21).
 6. Contact OWID after the pilot, not before (Allen, 2026-12-21).
 
 ## Cold review and triage

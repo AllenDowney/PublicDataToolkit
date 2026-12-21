@@ -60,3 +60,5 @@ Consider a new kind of dataset for PDT: a database of events found, fact-checked
 - OWID has no chart of death penalty status; the main document no longer says it does.
 - Women's independent nationality: no historical dataset found; GLOBALCIT's modes don't distinguish by sex and cover 2020–2024. GLOBALCIT's codebook on Cadmus couldn't be reached.
 - WeSIS: account needed, terms set per source. Not decisive, since social insurance is already dropped.
+
+2026-12-21: pilot question and countries chosen, from the WBL 1.0 panel (1971–2024). Question: "Can a woman get a job in the same way as a man?" (51 changes after 1970, two reversals; head of household has 44 and none). 19 countries: 13 that change after 1970, 5 whose change is before 1970, and Egypt, unchanged. Details in [`progress_datasets.md`](../progress_datasets.md), under "The question and the countries". Found on the way: the panel cites a statute and article for each value, so the registry's "no sources per value" was corrected; two benchmark values look doubtful (Senegal 1973, Germany 1977).

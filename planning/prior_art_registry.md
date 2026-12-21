@@ -39,7 +39,7 @@ Existing datasets found, by family. Coverage and terms as reported.
 
 | Dataset | Maintainer | Coverage | Codes | History | Sources per value | Maintained | Terms | Tag |
 |---|---|---|---|---|---|---|---|---|
-| Women, Business and the Law panel | World Bank | 190 economies, 1970–2023 | yes/no on legal restrictions in 8 areas | yes | no | yes (catalog updated April 2026) | CC BY 4.0 in the catalog; none on the download page | V |
+| Women, Business and the Law panel | World Bank | 190 economies, 1970–2023 | yes/no on legal restrictions in 8 areas | yes | a statute and article for each value, in the indicator sheets of the 1971–2024 panel; no quotes (V, corrected 2026-12-21) | yes (catalog updated April 2026) | CC BY 4.0 in the catalog; none on the download page | V |
 | Women's Legal Rights over 50 Years (WP 6616, 6617) | Hallward-Driemeier, Hasan, Rusu | about 100 countries, 1960–2010, traced back from current law | property and legal capacity, 14 to 17 indicators (S) | yes | unknown | no | no download found; the paper is CC BY 3.0 IGO | V (paper) |
 | Gender-equal inheritance | DataverseNL, doi:10.34894/0ZG6Q3 | about 1920 (from the Ethnographic Atlas), 1960, 1980, 2000 | inheritance only; the later years taken from the 50-years data | snapshots | unknown | version 1.1, 2026 | CC0 | V (via b2find) |
 | Gender-equal Inheritance | Carmichael, Dilli, Rijpma (DataverseNL) | c. 1920, 1960, 1980, 2000 | inheritance by gender | four points | unknown | 2026 | CC0 | V |
