@@ -418,18 +418,17 @@ Both rules sit in the civil code, so either starts the civil-code family. The re
 
 What the panel gives as a benchmark: Yes or No for each economy and report year, with a statute and article for each value (for Spain in 1976, "Ley 14/1975 modifica Código Civil, Art. 2"). Three properties of the benchmark shape the comparison:
 - **Report years lag the law.** Each report year is current as of the previous year (WBL 2024 as of 1 October 2023). The pilot records the law's own dates and converts before comparing.
-- **The benchmark codes one city.** For Mexico it cites the civil code of the Federal District (Mexico City), consistent with WBL's practice of coding the main business city (the practice itself is from memory, to verify). The pilot codes the same jurisdiction for comparison and records other states' codes only as notes.
-- **Unwritten restrictions are coded No.** Senegal before 1974 and Botswana before 2006 are No with "No applicable provisions could be located"; where no provision restricts, the text is "No restrictions could be located" and the value is Yes. This looks like a convention for received or customary law (French colonial law, Roman-Dutch marital power), not an error. The coding rule below has to say how the agents treat it. Germany's citation of Civil Code Article 1365 for 1977, where Article 1356 is the article on a wife's work, may be a real citation error.
+- **The benchmark codes one city.** For Mexico it cites the civil code of the Federal District (Mexico City), consistent with WBL's stated practice of coding the main business city (WBL 2024 Data Notes, Box A.1). The pilot codes the same jurisdiction for comparison and records other states' codes only as notes.
+- **Unwritten restrictions are coded No.** Senegal before 1974 and Botswana before 2006 are No with "No applicable provisions could be located"; where no provision restricts, the text is "No restrictions could be located" and the value is Yes. WBL's Data Notes say only codified law counts, so these values reflect received general law (French colonial law, Roman-Dutch marital power) treated as written law; the coding rule follows that. Germany's citation of Civil Code Article 1365, where Article 1356 is the article on a wife's work, is probably a transposition of digits.
 
 ### The coding rule
 
-Written before any run, and given to the agents without the benchmark:
-- **Restricted** if any rule in force lets a husband forbid, or requires his permission for, his wife taking or keeping a job: a permission requirement, a right to object, or a right to have her contract ended. A rule that lets a court override the husband still counts as a restriction.
-- **Not restricted** otherwise. An obedience or household-headship clause with no stated effect on work is recorded as a note and not coded as a restriction (it belongs to the head-of-household strand). Bans on women in particular occupations are a separate WBL question and are not coded.
-- **Received or customary law** (a colonial code still applied, marital power under common law) counts when a source establishes that it was applied to the jurisdiction; the claim cites that source.
-- **Status** is one of present, absent, unknown or disputed, as in the Status and absence gate.
-
-Agreement is reported at two tolerances: the same year, and within one year, both after the report-year conversion.
+Settled before any run, in [`pilot/coding_rule.md`](pilot/coding_rule.md), from the definition in WBL 2024's Data Notes. In short:
+- **Restricted** if a husband can prevent his wife from working (even if a court can override him), if her work is subject to a condition not placed on his (Germany's "compatible with her duties in marriage and family"), if her working counts as disobedience with a legal consequence such as the loss of maintenance, or if women in general are barred from working outside the home.
+- **Not restricted** if a rule treats both spouses the same (the Philippines' objection open to either spouse), or an obedience clause has no stated effect on work. Bans on particular occupations are not coded.
+- **Written law only**: codes, statutes, decrees and published official guidelines, plus received general law (a colonial code or common law still applied) when a source shows it was applied; never uncodified religious or customary law. The majority's personal law; the main business city.
+- **Dates**: record passage and entry into force; the status changes at entry into force, converted to a report year with WBL's 1 October cutoff.
+- Four disagreements with the benchmark are listed in advance (Switzerland's date, Afghanistan 1996–2001, Senegal's Article 154, Germany's citation), so they can't be explained away after the run.
 
 ### Countries
 
@@ -476,7 +475,7 @@ The models have probably seen WBL, Wikipedia's tables and the World Bank's citat
 - **Blocked and logged sources.** worldbank.org and known mirrors of WBL data are blocked at the fetch layer, every URL fetched is logged, and sources citing WBL are flagged (the circular-sourcing check).
 - **The uncontaminated test.** 1900–1969 and the added strands have no benchmark in the training data in this form, so hypothesis 3 is tested there.
 
-**Probe run, 2026-12-21** ([`pilot/probe_results.md`](pilot/probe_results.md)). From memory, Sonnet and Opus place 8 of the 17 benchmark changes in the right year and get 84% and 88% of country-years right (holding each country at its 2023 status gives 75%). Neither knows either reversal. Most disagreements are definitional (Germany's duty to reconcile work and family, the Philippines' objection open to either spouse, Afghanistan's uncodified law) or about which date counts (Switzerland), so the coding rule needs those cases settled against the WBL methodology before the dev run.
+**Probe run, 2026-12-21** ([`pilot/probe_results.md`](pilot/probe_results.md)). From memory, Sonnet and Opus place 8 of the 17 benchmark changes in the right year and get 84% and 88% of country-years right (holding each country at its 2023 status gives 75%). Neither knows either reversal. Most disagreements are definitional (Germany's duty to reconcile work and family, the Philippines' objection open to either spouse, Afghanistan's uncodified law) or about which date counts (Switzerland), so the coding rule was then settled against the WBL methodology ([`pilot/coding_rule.md`](pilot/coding_rule.md)).
 
 ### Phases
 

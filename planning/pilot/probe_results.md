@@ -49,7 +49,7 @@ Every disagreement falls into one of the pilot's disagreement classes. Three cla
 
 ## What this changes in the pilot
 
-- **The coding rule needs three more cases**, decided before the dev run and matched to the benchmark's definition where possible: a duty to reconcile work with family duties (Germany), an objection open to either spouse (Philippines), and uncodified religious or customary law (Afghanistan). That needs the WBL methodology note for this question, which hasn't been read yet. Without it, the calibration will mostly measure definitional differences.
+- **The coding rule needs three more cases**, decided before the dev run and matched to the benchmark's definition where possible: a duty to reconcile work with family duties (Germany), an objection open to either spouse (Philippines), and uncodified religious or customary law (Afghanistan). Without them, the calibration would mostly measure definitional differences. Settled on 2026-12-21 from WBL's Data Notes, in [`coding_rule.md`](coding_rule.md): Germany's condition counts as a restriction, an objection open to either spouse doesn't, and only written law counts.
 - **"Which date" applies to the benchmark too.** Switzerland suggests the benchmark dates some changes by passage, not by taking effect. The pilot records both dates for every change and compares on each.
 - **The probe-wrong set for stratification**, by the probe on held-out countries: Switzerland, Bolivia (both reversals), Afghanistan, Philippines and Brazil for at least one model, plus Indonesia, Morocco and Belgium for one. Accuracy on these is the better estimate of what retrieval adds.
 - **The reversals are the hardest test.** Neither model knows either reversal, which supports choosing this question for them.

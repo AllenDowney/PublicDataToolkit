@@ -1,0 +1,81 @@
+# Coding rule for the pilot question
+
+Task 97. Written 2026-12-21, before any pipeline run, after the closed-book probe ([`probe_results.md`](probe_results.md)) showed that most disagreements with the benchmark were about definitions. This rule replaces the draft in [`../progress_datasets.md`](../progress_datasets.md) ("The coding rule"). It is given to the agents without the benchmark, without the list of anticipated disagreements at the end, and without the WBL citations quoted here.
+
+The pilot's rule follows the benchmark's definition wherever the benchmark states one, so that calibration measures finding and reading the law, not a difference in definitions. Where the benchmark's own values depart from its stated rule, the pilot follows the stated rule and lists the departure in advance.
+
+## The source
+
+The question is "Can a woman get a job in the same way as a man?" from the Women, Business and the Law (WBL) 1.0 index. The definition is in WBL 2024, Appendix A, "Data Notes" (World Bank, 2024), pages 103–108. It is the edition that goes with the panel file (version of 4 March 2024). The document was downloaded on 2026-12-21 from https://wbl.worldbank.org/content/dam/sites/wbl/documents/2024/WBL2024-Data-Notes.pdf and is not kept in this repo.
+
+What it says about this question (quoted):
+
+> A score of 1 is assigned if there are no restrictions on a woman's legal capacity and ability to get a job or pursue a trade or profession. A score of 0 is assigned if a husband can prevent his wife from working or if permission or additional documentation is required for a woman to work that is not required for a man. A score of 0 is also assigned if a woman's work is considered a form of disobedience with legal consequences, such as loss of maintenance.
+
+The general rules that apply to every question (quoted, p. 103):
+
+> Answers to the questions in these indexes are based only on codified law. Customary law is not considered unless it has been codified. When the answers differ according to the legal system (for example, in mixed legal systems in which different laws govern different groups of people within an economy), the answer used is the one that applies to the majority of the population. Supranational law, such as that enacted by the Organization for the Harmonization of Business Law in Africa (OHADA), is not considered when domestic law contravenes supranational rules and limits the legal capacity of women.
+
+The assumptions (Box A.1, p. 104). The woman lives in the economy's main business city. She is an adult citizen and is in a registered, monogamous first marriage. She is of the same religion as her husband. She is married under the default marital property regime, or under the most common one. De facto marriages and customary unions are not measured. Each report year describes the law in force on 1 October of the year before.
+
+The Data Notes don't say how the historical panel (1971–2023) treated a period with no written provision. The panel's own values settle part of that question (see rule 6).
+
+## The rule
+
+The woman is the one described in the assumptions above. For each date, her status is:
+
+**Restricted** if any of these is in force:
+1. **A husband's veto.** A rule requires her husband's permission or authorization for her to take or keep a job or pursue a trade or profession, or lets him object to it, or lets him have her contract ended. This counts even if a court can override him: absent a court, he can prevent her from working. Example: Swiss Civil Code Art. 167 before the 1984 reform.
+2. **A condition only on the wife.** A rule allows her to work only insofar as her work is compatible with her duties in marriage and the family, or attaches some other condition to her work that it doesn't attach to his. Example: German Civil Code §1356 from 1957 to 1977. This follows "not required for a man". It settles the probe's disagreement on Germany: the benchmark codes Germany as restricted until 1977, and so does this rule.
+3. **Disobedience with a legal consequence.** Her working, or working without his consent, counts as disobedience (nushuz) and has a legal consequence, such as the loss of maintenance. Example: Egypt, Personal Status Law 25/1929, Art. 1 as amended in 1985.
+4. **A general bar.** A rule bars women in general from working outside the home, or requires a male guardian's permission or presence for any employment. Bans on particular occupations, hours or industries are not coded. They are a separate WBL question.
+
+**Not restricted** otherwise, including:
+- **A rule that treats both spouses the same.** For example, either spouse may object to the other's work on serious grounds. This follows "in the same way as a man". It settles the probe's disagreement on the Philippines: Family Code Art. 73 (1987) is not a restriction.
+- **An obedience or headship clause with no legal consequence for work.** For example, "the husband is the head of the family" with nothing tying it to her employment. It is recorded as a note and belongs to the head-of-household strand.
+
+**What counts as law:**
+
+5. **Written law only.** Codified, written law counts: constitutions, codes, statutes, decrees, and published regulations or official guidelines issued by the authority that governs the main business city. Uncodified religious jurisprudence and customary law don't count, however widely they are followed. This settles the probe's disagreement on Afghanistan. Hanafi jurisprudence that was never written into a code is not coded, and the 1977 Civil Code and later statutes are read for what they say. The Taliban's written guidelines of December 2021 do count, under rule 4 or rule 1, according to their text.
+6. **Received general law.** A colonial code that courts went on applying after independence, or a received common law such as Roman-Dutch marital power, counts as written law. That holds only when a source establishes that courts applied it in the jurisdiction at that date, and the claim cites that source. The panel treats this law the same way: it codes Senegal before 1974 and Botswana before 2006 as restricted, under "No applicable provisions could be located". Customary law still doesn't count under this rule.
+7. **The majority's law.** Where personal law differs by community, the law coded is the one that applies to the largest group (in India, Hindu law; in the Philippines, the Family Code, not the Code of Muslim Personal Laws). Minority systems are recorded as notes.
+8. **The main business city.** In a federal country, the code is the one in force in the main business city. For Mexico, the panel cites the Federal District (Mexico City) code.
+9. **Supranational law** (OHADA, EU directives) doesn't override a domestic rule that restricts her.
+
+**Dates:**
+
+10. **Record every date that applies, with its precision:** passage, promulgation and entry into force. Where a referendum is required, record its date too.
+11. **The status changes on the date of entry into force.** To compare with the benchmark, a change in force on date d maps to report year year(d)+1 if d is on or before 1 October, and to year(d)+2 otherwise. This conversion fits every change checked so far except Switzerland's:
+
+    | Country | In force | Expected report year | Panel |
+    |---|---|---|---|
+    | Germany | 1 July 1977 | 1978 | 1978 |
+    | Spain | May 1975 | 1976 | 1976 |
+    | Philippines | 3 August 1988 | 1989 | 1989 |
+    | Senegal | 1 January 1973 | 1974 | 1974 |
+
+    The dates in this table are from memory, for the dev run to confirm. Agreement is reported for the exact report year after conversion and within one report year.
+
+**Status:** each country-date is present (restricted), absent (not restricted), unknown or disputed, as in the Status and absence gate. An `absent` status needs a source that covers the period, such as a dated legal history or a code's full text, not merely the failure to find a restriction.
+
+## Anticipated disagreements with the benchmark
+
+Listed before the run so that they can't be explained away after it. In the comparison, each one is classed as "definitional" or "benchmark wrong" only if the primary text bears out the reason given here. The agents don't see this list.
+
+| Country | Panel | This rule would give | Why |
+|---|---|---|---|
+| Switzerland (held out) | Yes from report year 1986, citing "Federal Law of October 16, 1984, Art. 1" | Yes from 1989, if the reform took effect on 1 January 1988 | The Swiss Parliament's history says the new marriage law came into force in 1988. The panel's date fits the law's passage, not its entry into force, which departs from WBL's stated rule. The citation's date (16 October) doesn't match the marriage law as remembered (adopted 5 October 1984, referendum 22 September 1985). These dates are to confirm |
+| Afghanistan (held out) | Yes for report years 1997–2002, citing the Commercial Law | Possibly restricted, if the Taliban's 1996–2001 edicts were written and barred women's employment | The panel codes the 2021 guidelines but not the earlier edicts. Under rule 5 both count if written. To settle from the text of the edicts |
+| Senegal (dev) | Yes from 1974, citing Family Code Art. 371 | Restricted until 1989, if Art. 154 let a husband object to his wife's separate profession until it was amended | From the probe (Opus) and memory; to check against the code's text in the dev run. If confirmed, it is a benchmark error under WBL's own rule |
+| Germany (dev) | No to 1977, citing Civil Code Art. 1365 | The same values, citing §1356 | Art. 1365 concerns disposing of property as a whole. "1365" is probably a transposition of "1356". The value agrees; only the citation is wrong |
+
+Senegal and Germany are dev countries, so they help test the rule but don't count toward the thresholds.
+
+## What the probe got wrong under this rule
+
+- **Germany:** both models said the restriction ended in 1953 or 1958. Under rule 2 it lasted until 1977, as the benchmark says.
+- **Philippines:** Opus noted that Art. 73 would count as restricted if an objection open to either spouse counted. Under the rule above it doesn't.
+- **Afghanistan:** Opus coded uncodified Hanafi law as a restriction and left out the 2021 guidelines as occupational bans. Rule 5 excludes the first, and rule 4 or rule 1 includes the second.
+- **Switzerland:** the models gave the entry into force (1988), which is what WBL's stated rule calls for. The difference is listed above as a probable benchmark date error.
+
+The probe's scores are left as they were, against the benchmark's values; they were not rescored under this rule.
