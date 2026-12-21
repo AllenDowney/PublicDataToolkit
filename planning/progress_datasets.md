@@ -399,26 +399,13 @@ The pilot's first job is to find out whether the approach works, not to produce 
 |---|---|
 | Agents can extract historical facts accurately | compare their claims with a person's reading of the same documents |
 | Agents can find most of the relevant events | blind reconstruction of an existing dataset |
-| Agents can extend coverage at a reasonable cost | apply the calibrated pipeline to a period nothing covers |
+| Agents can extend coverage at a reasonable cost | apply the frozen pipeline to a period, and to strands, nothing covers |
 
-A possible design, using one strand: one concrete question from Women, Business and the Law, such as whether a married woman could take a job without her husband's permission, or could be head of household in the same way as a man:
-1. **Blind reconstruction.** 15 to 20 countries chosen for a range of languages, legal traditions and source availability, including countries where the pipeline is likely to struggle; a pilot of the US, Britain, France and Canada would show feasibility only under easy conditions. Reconstruct each country's history from 1970 without seeing the benchmark, and without any source that cites it (the circular-sourcing check). The checking agent uses a different model from the extracting agent, or reaches each value by a different route (from the statute rather than a legal history).
-2. **Calibration.** Compare with Women, Business and the Law, and investigate every disagreement: missed changes, unsupported claims, wrong country-year status. Some disagreements will be errors in the benchmark.
-3. **Extension.** Run the same pipeline on 1900 to 1969, and measure how source availability, uncertainty and the need for human review change. In the same countries and from the same civil codes, also collect three more strands, for their whole history: the legalization of divorce, the minimum marriage age, and the legal status of children born outside marriage (Allen, 2026-12-21). This tests the shared-sources claim directly: the cost of each added strand, in agent runs and human minutes, against the cost of the first. It also starts the civil-code family, which the prior-art checks found to be the strongest. The added strands have thinner benchmarks: the WORLD Policy Analysis Center's 2019 and 2023 snapshots give an end point for marriage age (used for comparison only, since its licence is non-commercial), the 18-country European tables give one region for divorce, and children born outside marriage has none, so its error is measured by the sampled human review alone.
-4. **Evaluation.** Publish the data, the coverage statement, the error estimates, the costs, and a report on what worked, even if the dataset itself is not new.
+With 24 countries the pilot estimates feasibility, not precise rates: if the agents find 12 of 13 benchmark changes, the 95% interval for recall runs from about 64% to 99%. Every result is reported with its interval, and accuracy is estimated over claims (hundreds), not countries. The design was revised after a cold review; the triage is at the end of this document.
 
-Two measures to build in:
-- **Human minutes per verified country history**, as the main cost. People's time, not tokens, is likely to be the limit.
-- **A one-agent baseline**, to measure what the second agent buys in accuracy and completeness.
-- **The marginal cost of each added strand**, once a country's codes have been found and read for the first.
+### The question
 
-Phase 1 is itself the calibration-only run, so a separate pilot on a fully covered topic (the death penalty against Amnesty, coups against Powell and Thyne) isn't needed first. It stays an option if phase 1 is hard to interpret.
-
-### The question and the countries
-
-Chosen 2026-12-21 from the Women, Business and the Law 1.0 panel (report years 1971–2024, downloaded from the WBL data page).
-
-**The question: "Can a woman get a job in the same way as a man?"** The rule behind it is whether a husband's permission is needed, or whether he can object to his wife's work. It was chosen over "Can a woman be head of household in the same way as a man?" for four reasons:
+**"Can a woman get a job in the same way as a man?"**, from the World Bank's Women, Business and the Law 1.0 panel (report years 1971–2024, downloaded from the WBL data page on 2026-12-21). The rule behind it is whether a husband's permission is needed, or whether he can object to his wife's work. It was chosen over "Can a woman be head of household in the same way as a man?":
 
 | | Get a job | Head of household |
 |---|---|---|
@@ -427,37 +414,105 @@ Chosen 2026-12-21 from the Women, Business and the Law 1.0 panel (report years 1
 | Reversals | 2 (Bolivia 1974, Afghanistan 2023) | none |
 | What it joins | women's employment, directly | household and family data |
 
-Both rules sit in the civil code, so either starts the civil-code family. The reversals decide it: a pilot should test whether the pipeline catches a change in the wrong direction. The head-of-household question can be the second strand if the first goes well.
+Both rules sit in the civil code, so either starts the civil-code family. The reversals decide it. Head of household can be the second strand. A single binary question shows little about ordered or multi-date strands, and the report will say so.
 
-What the panel gives as a benchmark: a Yes or No for each country and report year, and a statute and article for each value (for Spain in 1976, "Ley 14/1975 modifica Código Civil, Art. 2"). Two things to handle:
-- **Report years lag the law.** Each report year's data is current as of the previous year (WBL 2024 as of 1 October 2023), so a report-year change in 1978 is a law of 1977 or earlier. The pilot records the law's own dates and converts before comparing.
-- **Some benchmark values look doubtful.** Senegal is No in report year 1973 with "No applicable provisions could be located", and Germany cites Civil Code Article 1365 for 1977, an article about property, where Article 1356 is the one on a wife's work. These are the kind of disagreement phase 2 investigates, not errors established here.
+What the panel gives as a benchmark: Yes or No for each economy and report year, with a statute and article for each value (for Spain in 1976, "Ley 14/1975 modifica Código Civil, Art. 2"). Three properties of the benchmark shape the comparison:
+- **Report years lag the law.** Each report year is current as of the previous year (WBL 2024 as of 1 October 2023). The pilot records the law's own dates and converts before comparing.
+- **The benchmark codes one city.** For Mexico it cites the civil code of the Federal District (Mexico City), consistent with WBL's practice of coding the main business city (the practice itself is from memory, to verify). The pilot codes the same jurisdiction for comparison and records other states' codes only as notes.
+- **Unwritten restrictions are coded No.** Senegal before 1974 and Botswana before 2006 are No with "No applicable provisions could be located"; where no provision restricts, the text is "No restrictions could be located" and the value is Yes. This looks like a convention for received or customary law (French colonial law, Roman-Dutch marital power), not an error. The coding rule below has to say how the agents treat it. Germany's citation of Civil Code Article 1365 for 1977, where Article 1356 is the article on a wife's work, may be a real citation error.
 
-**The countries: 19**, in three groups, so the benchmark tests changes, stability and a rule still in force. The benchmark column is from the panel; the historical notes in the last column are from memory and are for the pilot to check, not facts it starts from:
+### The coding rule
 
-| Country | Benchmark, report year | Language of sources | Why |
+Written before any run, and given to the agents without the benchmark:
+- **Restricted** if any rule in force lets a husband forbid, or requires his permission for, his wife taking or keeping a job: a permission requirement, a right to object, or a right to have her contract ended. A rule that lets a court override the husband still counts as a restriction.
+- **Not restricted** otherwise. An obedience or household-headship clause with no stated effect on work is recorded as a note and not coded as a restriction (it belongs to the head-of-household strand). Bans on women in particular occupations are a separate WBL question and are not coded.
+- **Received or customary law** (a colonial code still applied, marital power under common law) counts when a source establishes that it was applied to the jurisdiction; the claim cites that source.
+- **Status** is one of present, absent, unknown or disputed, as in the Status and absence gate.
+
+Agreement is reported at two tolerances: the same year, and within one year, both after the report-year conversion.
+
+### Countries
+
+24 countries, in three groups, so the benchmark tests changes, stability and rules still in force. The benchmark column is from the panel. The historical notes in the last column are from memory, for the pilot to check, not facts it starts from.
+
+| Country | Benchmark, report year | Language of sources | Set | Why |
+|---|---|---|---|---|
+| Spain | Yes from 1976 | Spanish | dev | civil-code reform under late Franco; divorce legal 1932, abolished 1939, restored 1981 |
+| Germany | Yes from 1978 | German | dev | earlier reform in 1957; West and East Germany test the entity rule; a doubtful citation |
+| Senegal | Yes from 1974 | French | dev | French colonial law before the 1972 family code; the "no applicable provisions" convention |
+| Switzerland | Yes from 1986 | German, French, Italian | held out | late reform; its civil code was copied by Turkey |
+| Belgium | Yes from 1978 | French, Dutch | held out | metropole for the Congo |
+| Mexico | Yes from 1976 | Spanish | held out | federal: civil codes are state law; the benchmark codes Mexico City |
+| Brazil | Yes from 1991 | Portuguese | held out | the change came through labour law; the 1962 Married Women's Statute is earlier |
+| Chile | Yes from 1990 | Spanish | held out | the panel cites the Código Civil of 1885 (the code dates from 1855); divorce only in 2004 |
+| Bolivia | Yes, No from 1974, Yes from 2016 | Spanish | held out | a reversal by the 1972 family code |
+| Indonesia | Yes from 1975 | Indonesian, Dutch | held out | colonial civil code of 1847; plural legal systems; large population |
+| Türkiye | Yes from 1992 | Turkish | held out | civil code adopted from Switzerland in 1926 |
+| Morocco | Yes from 1997 | Arabic, French | held out | the change came through labour and commercial codes; Islamic family law |
+| Botswana | Yes from 2006 | English | held out | Roman-Dutch marital power, abolished by statute; English-speaking Africa |
+| DR Congo | Yes from 2018 | French | held out | Belgian colonial code; thin online sources, chosen to be hard |
+| Philippines | Yes from 1989 | English, Spanish | held out | Spanish, then American law; still no general divorce law (Muslim personal law allows it) |
+| Afghanistan | Yes, No from 2023 | Dari, Pashto | held out | a reversal by decree (the panel cites the Taliban's guidelines of December 2021) |
+| France | Yes throughout | French | dev | the restriction ended before 1970 (reforms of 1938 and 1965) |
+| Japan | Yes throughout | Japanese | dev | the 1898 Meiji code made wives legally incapable; the 1947 reform ended it |
+| United Kingdom | Yes throughout | English | held out | common law and the Married Women's Property Acts; the easy control |
+| India | Yes throughout | English, others | held out | personal law differs by religion; colonial law; large population |
+| China | Yes throughout | Chinese | held out | 1930 Republican civil code, 1950 Marriage Law; the split with Taiwan tests the entity rule |
+| Russia | Yes throughout | Russian | held out | Soviet family codes from 1918; the change, if any, is before 1970 |
+| Egypt | No throughout | Arabic | dev | a rule still in force (the panel cites the Personal Status Law of 1929) |
+| Iran | No throughout | Persian | held out | a rule still in force (Civil Code Article 1117) |
+
+Together: sixteen countries that change after 1970, with seventeen changes in all (Bolivia changes twice; two changes are reversals), of which fourteen are in held-out countries; six histories whose change, if any, falls before 1970, and two that haven't changed. Fifteen languages; the French, German, Spanish, Portuguese and Roman-Dutch civil-law families, common law, Islamic and other religious personal law, and socialist law; about half the world's population.
+
+- **Development and held-out sets.** Six countries (dev) are used to build and tune the pipeline. The pipeline, its prompts and the matching rules are then frozen, and the 18 held-out countries are run once. The held-out numbers are the headline; the dev numbers are reported but not counted.
+- **Difficulty, measured.** Before any extraction, a fixed search budget is run for each country and the number of primary-source pages found is recorded. Results are reported by that measure, so "hard" is measured, not assumed.
+
+### Contamination
+
+The models have probably seen WBL, Wikipedia's tables and the World Bank's citations in training, so blind sources don't make a blind model.
+- **A closed-book probe first.** With no tools, the model is asked for each country's history on the question; its answers are scored against the benchmark. That is the contamination floor.
+- **Accuracy stratified by the probe.** The pipeline's accuracy is reported separately for items the probe got right and items it got wrong. The second group is the better estimate of what retrieval adds.
+- **Every claim from a retrieved text.** Each value needs a quote from a fetched source; the sampled review checks that the quote supports it, not just that the value is right.
+- **Blocked and logged sources.** worldbank.org and known mirrors of WBL data are blocked at the fetch layer, every URL fetched is logged, and sources citing WBL are flagged (the circular-sourcing check).
+- **The uncontaminated test.** 1900–1969 and the added strands have no benchmark in the training data in this form, so hypothesis 3 is tested there.
+
+### Phases
+
+1. **Development.** Build the pipeline on the six dev countries, from 1970. The checking agent uses a different model from the extracting agent, or reaches each value by a different route (from the statute rather than a legal history). Then freeze.
+2. **Blind reconstruction.** Run the frozen pipeline once on the 18 held-out countries, from 1970.
+3. **Calibration.** Compare with the benchmark. Report raw agreement before any adjudication. Then classify every disagreement into one of: date offset, definitional, agent missed, agent unsupported, benchmark wrong, ambiguous. Adjudication is blind: the adjudicator sees the two values unlabelled, with the statute text, and the primary text decides; unresolved cases stay disputed. A second adjudicator repeats a random 20% of cases, and their agreement is reported. Benchmark errors are never silently counted as agent wins.
+4. **Extension, same strand.** Run the frozen pipeline on 1900–1969 for all 24 countries. A sampled human review measures its error with the same method as phase 3, so cost and accuracy are measured together.
+5. **Extension, added strands.** On eight countries spanning the measured difficulty, collect three more strands for their whole history: the legalization of divorce, the minimum marriage age, and the legal status of children born outside marriage (Allen, 2026-12-21). The order of the strands is rotated across countries, so that learning and order effects can be separated from strand difficulty. This tests the shared-sources claim: the cost of each added strand against the first. Benchmarks are thin: the WORLD Policy Analysis Center's 2019 and 2023 snapshots for marriage age (comparison only, non-commercial licence), the 18-country European tables for divorce, nothing for children born outside marriage, whose error comes from the sampled review alone.
+6. **Evaluation.** Publish the data, the raw claims, the review and adjudication logs (so others can re-score), the coverage statement, the error estimates, the costs, and a report on what worked, even if the dataset itself is not new.
+
+Phase 2 is itself the calibration-only run, so a separate pilot on a fully covered topic (the death penalty against the Comparative Death Penalty Database, coups against Powell and Thyne) isn't needed first. It stays an option if phase 2 is hard to read.
+
+### Analysis plan and thresholds
+
+Fixed before phase 1; the numbers are judgments, chosen so a pass would justify a 190-country run and a fail would stop it.
+
+| Hypothesis | Measure (held-out countries) | Pass | Fail |
 |---|---|---|---|
-| Spain | Yes from 1976 | Spanish | civil-code reform under late Franco; divorce legal 1932, abolished 1939, restored 1981 |
-| Portugal | Yes from 1979 | Portuguese | colonial metropole; divorce restricted by the 1940 Concordat |
-| Germany | Yes from 1978 | German | earlier reform in 1957; the split into West and East Germany tests the entity rule |
-| Switzerland | Yes from 1986 | German, French, Italian | late reform; its civil code was copied by Turkey |
-| Belgium | Yes from 1978 | French, Dutch | metropole for the Congo |
-| Mexico | Yes from 1976 | Spanish | federal: civil codes are state law (the subnational check) |
-| Brazil | Yes from 1991 | Portuguese | the change came through labour law; the 1962 Married Women's Statute is earlier |
-| Bolivia | Yes, No from 1974, Yes from 2016 | Spanish | a reversal |
-| Indonesia | Yes from 1975 | Indonesian, Dutch | colonial civil code of 1847; plural legal systems; large population |
-| Türkiye | Yes from 1992 | Turkish | civil code adopted from Switzerland in 1926 |
-| Senegal | Yes from 1974 | French | French colonial law before the 1972 family code; a doubtful benchmark value |
-| DR Congo | Yes from 2018 | French | Belgian colonial code; thin online sources, chosen to be hard |
-| Philippines | Yes from 1989 | English, Spanish | Spanish, then American law; still no general divorce law (Muslim personal law allows it) |
-| France | Yes throughout | French | the restriction ended before 1970 (reforms of 1938 and 1965), so the change is in the extension period |
-| Japan | Yes throughout | Japanese | the 1898 Meiji code made wives legally incapable; the 1947 reform ended it |
-| United Kingdom | Yes throughout | English | common law and the Married Women's Property Acts; the easy control |
-| India | Yes throughout | English, others | personal law differs by religion; colonial law; large population |
-| China | Yes throughout | Chinese | 1930 Republican civil code, 1950 Marriage Law; the largest population; the split with Taiwan tests the entity rule |
-| Egypt | No throughout | Arabic | a rule still in force: tests that the pipeline doesn't invent a reform, and the record of absence |
+| Accurate extraction | share of sampled claims whose quote supports the value | ≥ 95%, lower 95% bound ≥ 90% | < 90% |
+| Recall | benchmark changes found within one year, after adjudication removes benchmark errors | ≥ 12 of the 14 changes, including both reversals | ≤ 10 of 14 |
+| Recall | country-year agreement, raw | ≥ 95% | < 90% |
+| Economical extension | human minutes per verified country history, first strand | ≤ 60 (about 190 hours for every country) | > 180 |
+| Economical extension | marginal cost of an added strand | ≤ half the first strand | ≥ the first strand |
 
-Together they cover thirteen phase-1 changes (one a reversal), five histories whose change falls before 1970, and one that hasn't changed. They span twelve languages, the French, German, Spanish and Portuguese civil-law families, common law, religious personal law and socialist law, and about half the world's population, so a population-weighted error can be measured. The design rule was that at least a third should be hard: DR Congo, Senegal, Indonesia, India, Egypt and China are expected to be.
+Between pass and fail, the result is "revise and rerun on new countries", not success. Results are also reported:
+- with and without China and India, since they dominate any population-weighted error;
+- by measured difficulty and by language;
+- against the closed-book probe.
+
+### Measures
+
+- **A time log by task**: review, adjudication, rescuing a failed search, maintaining prompts, each with the reviewer's expertise. Human minutes per verified country history is computed from it, at a stated review sampling rate.
+- **A one-agent baseline** on eight held-out countries, with the same prompts and search budget, to measure what the second agent buys.
+- **The second agent's disagreements**: how often it disagrees with the first, and which was right.
+- **Escalations**: the share of claims sent to a person.
+- **Agent cost and wall time**, with the model versions and dates.
+- **Run-to-run variance**: three countries run three times.
+- **Search failures by language.**
 
 ## Shared infrastructure
 
@@ -481,7 +536,7 @@ Two ideas that depend on the pilot working.
 2. Screen the candidates against the gates: done, in [`progress_screen.md`](progress_screen.md). 16 in tier A, 53 in tier B, about 60 in reserve, about 110 dropped; 18 go to the prior-art checks.
 3. Prior-art checks: done for the 18 candidates, in [`prior_art_registry.md`](prior_art_registry.md). Open follow-ups are listed there. The original plan for this step was: first the items that could knock out a shortlisted candidate: WeSIS and Schmitt (social insurance), Hallward-Driemeier, Hasan and Rusu (married women before 1970), Frank, Camp and Boutcher (sex laws), Paglayan and Benavot and Riddle (schooling). Then the broad leads: the Historical Gender Equality Index (Clio Infra), V-Dem's historical indicators (back to 1789), the WORLD Policy Analysis Center, International IDEA, and HYDE. V-Dem in particular may overlap with many candidates.
 4. Incumbent audits where the only gap is sourcing.
-5. Design the pilot as above: one Women, Business and the Law strand as the benchmark ("Can a woman get a job in the same way as a man?", 19 countries, chosen 2026-12-21), with divorce, marriage age and children born outside marriage added in the extension phase (Allen, 2026-12-21).
+5. Design the pilot as above: one Women, Business and the Law strand as the benchmark ("Can a woman get a job in the same way as a man?", 24 countries, revised after a cold review, 2026-12-21), with divorce, marriage age and children born outside marriage added in the extension phase (Allen, 2026-12-21).
 6. Contact OWID after the pilot, not before (Allen, 2026-12-21).
 
 ## Cold review and triage
@@ -558,3 +613,21 @@ A second external review (2026-12-21) raised issues with the criteria, named pri
 | Derived charts: diffusion, reversals by decade, population covered | Accepted, in the Claim test |
 | New candidates: women's independent nationality, alcohol prohibition, serfdom and colonial forced labour, religious disabilities, literacy qualifications, leprosy segregation, school fees, recruitment age, animal welfare, factory acts | Accepted as examples; the others the review named were already listed |
 | Add women's independent nationality to the shortlist | Accepted, for research value; as a pilot it lacks a known benchmark |
+
+## Pilot cold review and triage
+
+A cold review of the pilot design (Sonnet agent, 2026-12-21) made ten findings. The reviewer didn't check the web; two of its factual claims were checked against the WBL panel and were wrong.
+
+| Finding | Decision |
+|---|---|
+| No thresholds, sample sizes or analysis plan; nothing counts as failure | Accepted: an analysis plan with pass and fail thresholds, fixed before phase 1, and a middle band meaning "revise and rerun" |
+| 13 changes and one reversal are too few for rates | Accepted: results reported as intervals, accuracy over claims, the pilot framed as feasibility. Countries added: Chile, Botswana, Morocco and Afghanistan (a second reversal) bring the changes to 16. Partly rejected: Italy, the Netherlands, Ireland and Greece, which it proposed as more changes, don't change in the benchmark |
+| Contamination is handled for sources but not for models | Accepted: a closed-book probe, accuracy stratified by it, WBL blocked at the fetch layer, every URL logged |
+| The benchmark's definition and the matching rule are underspecified | Accepted: a written coding rule, two tolerances, a fixed list of disagreement classes. Rejected in part: the reviewer said absence of a provision is coded Yes; the panel codes "No applicable provisions could be located" as No (Senegal, Botswana) and "No restrictions could be located" as Yes |
+| Adjudication is unblinded | Accepted: unlabelled values with the statute text, the primary text decides, a second adjudicator on 20%, raw agreement first. Sending confirmed benchmark errors to WBL is outreach, Allen's decision after the pilot |
+| The extension phase changes three things at once | Accepted: split into the same strand on 1900–1969 (all countries) and added strands on eight countries, with strand order rotated, and a sampled review of the extension period |
+| Tuning on the test countries | Accepted: six dev countries, then a frozen pipeline run once on 18 held-out countries |
+| The sample leans to Iberian civil law and misses kinds of country | Accepted: Portugal dropped; Iran (still restricted), Botswana (English-speaking Africa), Morocco, Russia (socialist law) and Afghanistan added. Difficulty is measured by a fixed pre-run search, not assumed. Not added: Nigeria and Kenya, which have no restriction in the benchmark at any time |
+| Cost measures are underspecified | Accepted: a time log by task, a one-agent baseline with identical budgets, escalation share, second-agent disagreements, agent cost, run-to-run variance, failures by language |
+| Other risks: one binary question, a thin absence control, federal dates, population weighting, publishing raw logs | Accepted: all five addressed; Iran joins Egypt as a rule still in force; for Mexico the benchmark's own jurisdiction (Mexico City) is coded |
+
