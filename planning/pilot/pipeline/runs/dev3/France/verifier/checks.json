@@ -1,0 +1,37 @@
+{
+ "C001": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Version history shows art. 223 text 'La femme a le droit d'exercer une profession sans le consentement de son mari' in force 1 Feb 1966 to 1 Jul 1986, covering 1970; no husband's veto. The quote itself does not name Loi 65-570, but the same page attributes the change to the 13 July 1965 law (see C002)."
+ },
+ "C002": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Context shows the earlier art. 216 husband's power to oppose (a veto even with court override) and states the 13 July 1965 law abolished it; entry into force 1 Feb 1966 shown via C001. Law number 65-570 is not in the quote."
+ },
+ "C003": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Text of the 1985 law, art. 4, rewrites art. 223 as a gender-neutral freedom for each spouse; header shows law date 23 Dec 1985 and entry into force 1 Jul 1986."
+ },
+ "C004": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Page gives art. 223 'en vigueur depuis le 1er juillet 1986' as the current version with gender-neutral text. Because the page is undated, it shows the text was current only up to the date the page was archived."
+ },
+ "C005": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Header shows Loi n° 85-1372 du 23 décembre 1985 and 'Entrée en vigueur le 01 Juillet 1986'. The art. 56 mechanism in the date note is not shown in the context, but both dates are."
+ }
+}

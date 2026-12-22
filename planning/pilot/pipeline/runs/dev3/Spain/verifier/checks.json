@@ -1,0 +1,86 @@
+{
+ "C001": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "yes",
+  "reason": "Commentary quotes LCT 1944 Art. 11 d): a married woman contracts her labour with her husband's authorization (deemed granted only if separated); a husband's veto."
+ },
+ "C002": {
+  "supports": "partly",
+  "effect_correct": true,
+  "dates_supported": "no",
+  "translation_ok": "yes",
+  "reason": "Quote shows the 1970 decree kept marital authorization with only a court override for bad faith/abuse, still a veto. But 2 Aug 1970 is the decree's date, not a shown entry-into-force date, so the recorded in_force_date is not supported."
+ },
+ "C003": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "yes",
+  "reason": "Footnote states a married woman needs her husband's authorization to work under LCT Art. 11 d) (licencia marital), repealed in 1975 by Ley 14/75."
+ },
+ "C004": {
+  "supports": "partly",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "yes",
+  "reason": "Original 1889 Art. 61 requires the husband's licence for the wife to bind herself (obligarse); applying this to employment contracts is an inference not stated in the text, and the quote does not show how long the 1889 wording stayed in force."
+ },
+ "C005": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "yes",
+  "reason": "1889 Art. 57 obedience clause, correctly recorded as context with no effect."
+ },
+ "C006": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "BOE analysis record gives disposition 02/05/1975, publication 05/05/1975, entry into force 25/05/1975."
+ },
+ "C007": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "New CC Art. 62 enacted by Ley 14/1975: marriage does not restrict either spouse's capacity to act; dates via C006."
+ },
+ "C008": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Preamble says the obedience formula in Art. 57 was removed in favour of reciprocity; dates via C006."
+ },
+ "C009": {
+  "supports": "partly",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Quote shows only that the Commercial Code articles were amended. Neither the quote nor the context shows that the earlier text required the husband's authorization; the new articles' spousal-consent rules for common property are symmetric."
+ },
+ "C010": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Amended Commercial Code Art. 4 grants trading capacity to adults with free disposal of their property, with no marital condition; the spousal-consent rules in Arts. 6-10 apply to either spouse. Dates via C006."
+ },
+ "C011": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "yes",
+  "reason": "Consolidated CC Art. 66: spouses are equal in rights and duties; Art. 67's duties are reciprocal; the context shows the chapter was added by Ley 30/1981 and in force from 09/08/1981."
+ },
+ "C012": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "yes",
+  "reason": "Current ET Art. 7(a): anyone with full capacity to act under the Civil Code may contract their work, with no marital condition."
+ }
+}

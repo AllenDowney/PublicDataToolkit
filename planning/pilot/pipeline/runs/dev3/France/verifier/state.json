@@ -1,0 +1,156 @@
+{
+ "claims": {
+  "C001": {
+   "id": "C001",
+   "agent": "France/verifier",
+   "url": "https://gdroit.fr/droit-de-la-famille/autonomie-professionnelle-des-epoux-la-liberte-dexercice-dune-profession-art-223-c-civ/",
+   "doc_sha256": "82e5ab89fc62710cf13f731b023a338fe9a925b993b7d891a8684fe5c7ad8535",
+   "doc_id": "D82e5ab89fc",
+   "quote": "Du 1er février 1966 au 1er juillet 1986\n\nLa femme a le droit d'exercer une profession sans le consentement de son mari, et elle peut toujours, pour les besoins de cette profession, aliéner et obliger seule ses biens personnels en pleine propriété.",
+   "translation": "From 1 February 1966 to 1 July 1986: The wife has the right to exercise a profession without her husband's consent, and she may always, for the needs of that profession, alienate and bind her personal property in full ownership alone.",
+   "claim_type": "provision_in_force",
+   "law": "Code civil, art. 223 (as issued by Loi 65-570 of 13 July 1965)",
+   "effect": "does_not_restrict",
+   "rule_clause": "not_applicable",
+   "passage_date": null,
+   "promulgation_date": null,
+   "in_force_date": "1966-02-01",
+   "date_note": null,
+   "source_type": "scholarly",
+   "supports": "Art. 223 in force in 1970 gave the wife the right to work without her husband's consent (secondary source quoting the consolidated version history; Legifrance was blocked)."
+  },
+  "C002": {
+   "id": "C002",
+   "agent": "France/verifier",
+   "url": "https://gdroit.fr/droit-de-la-famille/autonomie-professionnelle-des-epoux-la-liberte-dexercice-dune-profession-art-223-c-civ/",
+   "doc_sha256": "82e5ab89fc62710cf13f731b023a338fe9a925b993b7d891a8684fe5c7ad8535",
+   "doc_id": "D82e5ab89fc",
+   "quote": "C’est la loi du 13 juillet 1965 qui a aboli la dernière restriction à l’indépendance professionnelle de la femme mariée.\n\nDésormais, elle est libre d’exercer la profession de son choix sans que son mari ne puisse s’y opposer.",
+   "translation": "It is the law of 13 July 1965 that abolished the last restriction on the married woman's professional independence. From now on she is free to exercise the profession of her choice without her husband being able to object.",
+   "claim_type": "amendment_or_repeal",
+   "law": "Loi n° 65-570 du 13 juillet 1965",
+   "effect": "removes_restriction",
+   "rule_clause": "husband_veto",
+   "passage_date": null,
+   "promulgation_date": "1965-07-13",
+   "in_force_date": null,
+   "date_note": "Promulgation date shown in quote; entry into force 1 Feb 1966 shown in C001.",
+   "source_type": "scholarly",
+   "supports": "The husband's power to oppose his wife's work ended with the 1965 law, before 1970."
+  },
+  "C003": {
+   "id": "C003",
+   "agent": "France/verifier",
+   "url": "http://martin.michel47.free.fr/genealogie/divers/L_1985_12_23_n1372.htm",
+   "doc_sha256": "e8a322f3af80e79cba718bde89b0ae7cc130f4594973bc71c99d3d83e9d93abe",
+   "quote": "Article \n  4\n - L'article 223 \n  du code civil est ainsi rédigé :\n\n\" Art. 223. - Chaque \n  époux peut librement exercer une profession, percevoir ses gains et salaires \n  et en disposer après s'être acquitté des charges du mariage.",
+   "supports": "The 1985 law restated art. 223 as a gender-neutral freedom; no restriction before or after.",
+   "translation": "Art. 4: Article 223 of the Civil Code is rewritten: Each spouse may freely exercise a profession, receive his or her earnings and salaries and dispose of them after meeting the expenses of the marriage.",
+   "rule_clause": "same_for_both_spouses",
+   "passage_date": null,
+   "promulgation_date": "1985-12-23",
+   "doc_id": "De8a322f3af",
+   "in_force_date": null,
+   "claim_type": "amendment_or_repeal",
+   "law": "Loi n° 85-1372 du 23 décembre 1985, art. 4",
+   "effect": "does_not_restrict",
+   "date_note": "Law dated 23 December 1985, in force 1 July 1986: see C005.",
+   "source_type": "statute_text",
+   "revisions": [
+    {
+     "date_note": "Law dated 23 December 1985 (see C004); in force 1 July 1986 per C004."
+    }
+   ]
+  },
+  "C004": {
+   "id": "C004",
+   "agent": "France/verifier",
+   "url": "https://gdroit.fr/droit-de-la-famille/autonomie-professionnelle-des-epoux-la-liberte-dexercice-dune-profession-art-223-c-civ/",
+   "doc_sha256": "82e5ab89fc62710cf13f731b023a338fe9a925b993b7d891a8684fe5c7ad8535",
+   "doc_id": "D82e5ab89fc",
+   "quote": "Article 223\n\ndu \ncode civil\nen vigueur depuis le 1er juillet 1986\n\nChaque époux peut librement exercer une profession, percevoir ses gains et salaires et en disposer après s'être acquitté des charges du mariage.",
+   "translation": "Article 223 of the Civil Code, in force since 1 July 1986: Each spouse may freely exercise a profession, receive earnings and salaries and dispose of them after meeting the expenses of marriage.",
+   "claim_type": "provision_in_force",
+   "law": "Code civil, art. 223 (current)",
+   "effect": "does_not_restrict",
+   "rule_clause": "same_for_both_spouses",
+   "passage_date": null,
+   "promulgation_date": null,
+   "in_force_date": "1986-07-01",
+   "date_note": null,
+   "source_type": "scholarly",
+   "supports": "Current text of art. 223 (as reproduced by a legal commentary site; undated page, Legifrance blocked), unchanged since 1986."
+  },
+  "C005": {
+   "id": "C005",
+   "agent": "France/verifier",
+   "url": "http://martin.michel47.free.fr/genealogie/divers/L_1985_12_23_n1372.htm",
+   "doc_sha256": "e8a322f3af80e79cba718bde89b0ae7cc130f4594973bc71c99d3d83e9d93abe",
+   "doc_id": "De8a322f3af",
+   "quote": "Loi n° 85-1372 du 23 décembre 1985\n\nrelative \n  à l'égalité des époux dans les régimes matrimoniaux\n\n  et des parents dans la gestion des biens des enfants mineurs \n\nEntrée \n  en vigueur le 01 Juillet 1986",
+   "translation": "Law no. 85-1372 of 23 December 1985 on equality of spouses in matrimonial regimes... Entry into force 1 July 1986.",
+   "claim_type": "dating_evidence",
+   "law": "Loi n° 85-1372 du 23 décembre 1985",
+   "effect": "none",
+   "rule_clause": "not_applicable",
+   "passage_date": null,
+   "promulgation_date": "1985-12-23",
+   "in_force_date": "1986-07-01",
+   "date_note": "Art. 56 sets entry into force on the first day of the seventh month after promulgation.",
+   "source_type": "statute_text",
+   "supports": "Dates of the 1985 law."
+  }
+ },
+ "history": {
+  "status_on_1970_01_01": {
+   "status": "not_restricted",
+   "claim_ids": [
+    "C001",
+    "C002"
+   ],
+   "explanation": "Art. 223 Code civil as issued by the law of 13 July 1965 (in force 1 Feb 1966) gave the wife the right to work without her husband's consent; the husband's right to oppose, left by the 1938 law, was abolished in 1965."
+  },
+  "changes": [],
+  "status_on_2024_12_31": "not_restricted",
+  "notes": "No change of status in 1970-2024. The 1985 law (23 Dec 1985, in force 1 July 1986) made art. 223 gender-neutral ('Chaque époux peut librement exercer une profession'), no change of substance (C003, C004, C005). The 1970 version of art. 213 (husband head of family) and the 1970 reform of paternal authority were not examined as texts; no legal consequence for her work is stated in the sources seen. Legifrance and other primary consolidation sites returned 403, so the 1966-1986 text of art. 223 and the current text rest on a secondary commentary site (gdroit.fr) quoting the consolidated versions; C004 is undated, so continuity to 2024 is only moderately verified. Art. 224 (1965 version, on earnings) was not read directly.",
+  "open_questions": [
+   "Primary quote of art. 223 (1966-1986) and the current Legifrance text not obtained.",
+   "Art. 213 text as of 1970 (head of family) not checked."
+  ]
+ },
+ "fetches": 11,
+ "refusals": [
+  {
+   "tool": "fetch_document",
+   "reason": "HTTP 403; the site requires a human check"
+  },
+  {
+   "tool": "fetch_document",
+   "reason": "HTTP 403; the site requires a human check"
+  },
+  {
+   "tool": "fetch_document",
+   "reason": "HTTP 403; the site requires a human check"
+  },
+  {
+   "tool": "fetch_document",
+   "reason": "HTTP 403; the site requires a human check"
+  },
+  {
+   "tool": "fetch_document",
+   "reason": "HTTP 403; the site requires a human check"
+  },
+  {
+   "tool": "fetch_document",
+   "reason": "HTTP 503; the site requires a human check"
+  },
+  {
+   "tool": "fetch_document",
+   "reason": "HTTP 520"
+  },
+  {
+   "tool": "record_claim",
+   "reason": "promulgation_date 1985-12-23: the year 1985 is not in this quote. Record only dates a quote shows: set it to null, or record a claim whose quote shows the date and name it in date_note (for example 'in force date: see C005')."
+  }
+ ]
+}

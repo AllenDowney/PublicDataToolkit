@@ -1,0 +1,100 @@
+{
+ "C001": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "yes",
+  "reason": "Quote gives LCT art. 11(d) requiring husband's authorization; context ties it to the 1944 text and says abolition came only in 1975."
+ },
+ "C002": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Art. 5 text quoted; the context shows disposition, publication and 1 Jan 1962 entry into force; court-overridable veto counts as restricted."
+ },
+ "C003": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "no",
+  "translation_ok": "yes",
+  "reason": "Art. 2.3 quote supports requirement with court override; publication date 24/08/1970 and replacement of Decreto 258/1962 are not shown in the context."
+ },
+ "C004": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Scholar states marital authorization for work contracts lasted until the 1975 reform; exact date via C006."
+ },
+ "C005": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "New art. 62 quoted; preamble context says licencia marital was removed; dates via C006."
+ },
+ "C006": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "BOE analysis block shows the three dates."
+ },
+ "C007": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Montoya Melgar says suppression resulted from the art. 62 CC reform; law-number error (20/1975) is flagged in the note; dates via C005/C006."
+ },
+ "C008": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Art. 10.2 quoted; dates and 15/03/1980 repeal shown via C009 context."
+ },
+ "C009": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "BOE analysis block shows disposition, publication, entry into force."
+ },
+ "C010": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Arts. 4-12 in context apply equally to either spouse; consent only governs common property liability; in force date via C006."
+ },
+ "C011": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Art. 66 quoted; arts. 67-68 shown as reciprocal duties; 1981 entry into force and Ley 13/2005 amendment shown in context."
+ },
+ "C012": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "no",
+  "translation_ok": "yes",
+  "reason": "Art. 7(a) requires only full capacity under the Civil Code; the stated in-force and last-update dates are not shown in the context."
+ },
+ "C013": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Preamble says the obedience formula in art. 57 was suppressed; recorded as context with no effect; date via C006."
+ },
+ "C014": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Preamble states the aim of facilitating commerce by either spouse and eliminating the old marital authority rule; date via C006."
+ }
+}

@@ -1,0 +1,93 @@
+{
+ "C001": {
+  "supports": "partly",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "The quote shows Arts 14-18 deleted and the husband references removed from Art 19; what the old articles said (wife incapacity, permission to carry on business) is not shown in the quote or context. Dates are shown by C002 and C003."
+ },
+ "C002": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Supplementary Provisions Art 1 sets entry into force on 1 January 1948; context shows the Act's text including the new Book IV."
+ },
+ "C003": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "The preamble is dated Showa 22-12-22 and signed by the Prime Minister, with Act No. 222, amending the Civil Code."
+ },
+ "C004": {
+  "supports": "partly",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "yes",
+  "reason": "Art 5 shows old Art 14(1) restricted a wife's acts and that the Emergency Measures Act (Act 74, defined in Art 3) preceded; it does not itself state that the restriction was suspended or did not survive."
+ },
+ "C005": {
+  "supports": "partly",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Art 752 text is as enacted in 1947 and is sex-neutral; the claim that this text was still in force on 1 January 1970 is not shown by a 1947 enactment, and absence of a veto is inferred."
+ },
+ "C006": {
+  "supports": "partly",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Quote shows 'or wife' deleted from Commercial Code Arts 5 and 6; the text of those articles and the husband-permission nature of the wife provision are not shown. Dates are shown by C007 and C008."
+ },
+ "C007": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Art 29 gives entry into force on 1 January 1948; Art 30 refers to a wife's acts without the husband's permission before Act 74, consistent with the claim."
+ },
+ "C008": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Quote gives 22 December 1947, Prime Minister Katayama, Act No. 223."
+ },
+ "C009": {
+  "supports": "partly",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "yes",
+  "reason": "Current Art 752 text is sex-neutral and context shows neighbouring articles on name and marriage effects; no work restriction is seen there, but the claim is an absence inference limited to the visible context."
+ },
+ "C010": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "yes",
+  "reason": "Current Art 2 requires interpretation by dignity of individuals and essential equality of the sexes."
+ },
+ "C011": {
+  "supports": "partly",
+  "effect_correct": true,
+  "dates_supported": "no",
+  "translation_ok": "yes",
+  "reason": "Art 22 text supports freedom of occupation for everyone; the promulgation and in-force dates, Art 100, and never-amended / throughout 1970-2024 are not in the quote's context."
+ },
+ "C012": {
+  "supports": "partly",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "yes",
+  "reason": "Art 24 text states equal rights of husband and wife; that this excludes a husband's power over her work is an inference not stated in the quote."
+ },
+ "C013": {
+  "supports": "partly",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "yes",
+  "reason": "Art 5 as quoted applies only to minors; Art 6 (guardians) is not shown, and that no rule conditions a wife's trade is an absence inference beyond this article."
+ }
+}

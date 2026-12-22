@@ -1,0 +1,65 @@
+{
+ "C001": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "yes",
+  "reason": "Quote is the 1957 text of BGB 1356 with the compatibility condition on the wife only; clause 2 correct."
+ },
+ "C002": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "bpb states the new rules entered into force 1 July 1958; context ties it to the Gleichberechtigungsgesetz."
+ },
+ "C003": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "yes",
+  "reason": "Quote says only in 1977 was the rule that women could work only if not neglecting family removed, so it applied in 1970; context quotes the 1958 text of 1356."
+ },
+ "C004": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Art. 1 Nr. 3 text gives both spouses the right to work with mutual consideration; in force date shown in C005, 14 June 1976 act date and 15 June issue date shown in C006 context."
+ },
+ "C005": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Art. 12 Nr. 13 gives 1 July 1977 as default entry into force; Art. 1 Nr. 3 is not in the early-entry lists shown."
+ },
+ "C006": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Gazette header shows issue at Bonn on 15 June 1976, No. 67; act dated 14 June 1976."
+ },
+ "C007": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "yes",
+  "reason": "Art. 12 Nr. 12 is the Berlin clause applying the Act in Land Berlin under the Third Transition Act."
+ },
+ "C008": {
+  "supports": "partly",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "yes",
+  "reason": "Current text of 1356(2) shows equal right to work, correctly not restricted, but the page carries no date or amendment history, so continuity through 2024 rests on identity with the 1976 text only."
+ },
+ "C009": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Quote gives 14 June 1976 for the law and entry into force 1 July 1977; translation renders verkuendet as enacted, acceptable."
+ }
+}

@@ -1,0 +1,129 @@
+{
+ "claims": {
+  "C001": {
+   "id": "C001",
+   "agent": "Japan/verifier",
+   "url": "https://www.shugiin.go.jp/internet/itdb_housei.nsf/html/houritsu/00119471222222.htm",
+   "doc_sha256": "ce5f879920cb3cf423006dd19ac4ea93bc0afaabc7d16440160c1f260a43441a",
+   "doc_id": "Dce5f879920",
+   "quote": "この法律は、昭和二十三年一月一日から、これを施行する。",
+   "translation": "This Act comes into force on 1 January 1948.",
+   "claim_type": "enactment",
+   "law": "Act No. 222 of 1947, Supplementary Provisions Art. 1",
+   "effect": "removes_restriction",
+   "rule_clause": "husband_veto",
+   "passage_date": null,
+   "promulgation_date": null,
+   "in_force_date": "1948-01-01",
+   "date_note": null,
+   "source_type": "official_gazette",
+   "supports": "The Civil Code amendment, including deletion of the wife's incapacity, entered into force on 1 January 1948."
+  },
+  "C002": {
+   "id": "C002",
+   "agent": "Japan/verifier",
+   "url": "https://www.shugiin.go.jp/internet/itdb_housei.nsf/html/houritsu/00119471222222.htm",
+   "doc_sha256": "ce5f879920cb3cf423006dd19ac4ea93bc0afaabc7d16440160c1f260a43441a",
+   "doc_id": "Dce5f879920",
+   "quote": "夫婦は同居し、互に協力し扶助しなければならない。",
+   "translation": "Husband and wife shall cohabit and shall cooperate and assist each other.",
+   "claim_type": "provision_in_force",
+   "law": "Civil Code Art. 752 (as amended 1947)",
+   "effect": "does_not_restrict",
+   "rule_clause": "same_for_both_spouses",
+   "passage_date": null,
+   "promulgation_date": null,
+   "in_force_date": null,
+   "date_note": "in force date: see C002",
+   "source_type": "statute_text",
+   "supports": "The post-1948 text of the marital effects provisions is symmetric and has no employment permission or condition on the wife."
+  },
+  "C003": {
+   "id": "C003",
+   "agent": "Japan/verifier",
+   "url": "https://laws.e-gov.go.jp/api/1/lawdata/129AC0000000089",
+   "doc_sha256": "1309a2d5842665ffaf070e7ddd1883ba10e16371c26204e4039bb04695c4e90e",
+   "doc_id": "D1309a2d584",
+   "quote": "互いに協力し扶助しなければならない",
+   "translation": "[Spouses] must cooperate and assist each other.",
+   "claim_type": "provision_in_force",
+   "law": "Civil Code (Act No. 89 of 1896, consolidated), Art. 752",
+   "effect": "does_not_restrict",
+   "rule_clause": "same_for_both_spouses",
+   "passage_date": null,
+   "promulgation_date": null,
+   "in_force_date": null,
+   "date_note": "current consolidated text from e-Gov, fetched 2026",
+   "source_type": "statute_text",
+   "supports": "The current consolidated Civil Code Art. 752 imposes the duty on both spouses equally; Art. 750 lets spouses choose either name; no employment restriction on wives."
+  },
+  "C004": {
+   "id": "C004",
+   "agent": "Japan/verifier",
+   "url": "https://www.shugiin.go.jp/internet/itdb_housei.nsf/html/houritsu/00119471222222.htm",
+   "doc_sha256": "ce5f879920cb3cf423006dd19ac4ea93bc0afaabc7d16440160c1f260a43441a",
+   "doc_id": "Dce5f879920",
+   "quote": "第十四条乃至第十八条　削除　　第十九条第二項中「夫又ハ法定代理人ニ対シ」を「法定代理人ニ対シ其権限内ノ行為ニ付キ」に改め、同項但書を削り、同条第四項中「及ヒ妻」、「又ハ夫ノ許可」、「又ハ妻」及び「又ハ許可」を削る。",
+   "translation": "Articles 14 to 18 [wife's incapacity] are deleted; in Art. 19, references to the husband, 'and wife', 'or the husband's permission' are deleted.",
+   "claim_type": "amendment_or_repeal",
+   "law": "Act No. 222 of 1947 (Act to amend the Civil Code)",
+   "effect": "removes_restriction",
+   "rule_clause": "husband_veto",
+   "passage_date": null,
+   "promulgation_date": null,
+   "in_force_date": null,
+   "date_note": "in force date: see C001",
+   "source_type": "official_gazette",
+   "supports": "The 1947 amendment deleted the old Civil Code provisions on the wife's incapacity and husband's permission, effective 1 January 1948, before 1970."
+  },
+  "C005": {
+   "id": "C005",
+   "agent": "Japan/verifier",
+   "url": "https://jahis.law.nagoya-u.ac.jp/lawdb/l/322a0223",
+   "doc_sha256": "056001eac5fc62634f3204e10a049f4bb7cbd4ded98e65faefd69532f13988d1",
+   "doc_id": "D056001eac5",
+   "quote": "昭和二十二年法律第七十四号（日本國憲法の施行に伴う民法の應急的措置に関する法律）施行前に妻が夫の許可を受けないでした信託の引受はこれを取り消すことができない。",
+   "translation": "A trust acceptance made by a wife without her husband's permission before the Emergency Measures Act (Act No. 74 of 1947) took effect cannot be cancelled.",
+   "claim_type": "context",
+   "law": "Act No. 223 of 1947, Supp. Art. 30",
+   "effect": "none",
+   "rule_clause": "not_applicable",
+   "passage_date": null,
+   "promulgation_date": null,
+   "in_force_date": null,
+   "date_note": null,
+   "source_type": "government_publication",
+   "supports": "The related-laws Act treats wives' acts without husband's permission as a closed past category, consistent with removal of the permission rule."
+  }
+ },
+ "history": {
+  "status_on_1970_01_01": {
+   "status": "not_restricted",
+   "claim_ids": [
+    "C001",
+    "C002",
+    "C003",
+    "C004"
+   ],
+   "explanation": "Act No. 222 of 1947, in force 1 January 1948, deleted old Civil Code Arts. 14-18 (wife's incapacity and husband's permission) and removed the husband's permission references in Art. 19. The post-1948 marital effects provisions (Art. 750, 752) are symmetric. So by 1970 no husband's veto or wife-only condition existed in the Civil Code."
+  },
+  "changes": [],
+  "status_on_2024_12_31": "not_restricted",
+  "notes": "Continuity: the current consolidated Art. 752 (e-Gov API text, C003) is symmetric; Art. 750 lets spouses choose either surname. I did not fetch a consolidated text of the Commercial Code or a 1970-dated text; the repeal of the wife's trade-permission rules in Commercial Code Arts. 5-6 rests on a search summary of Act No. 223 of 1947 (not quoted). Occupation-specific limits on women (e.g. Labor Standards Act protections, the Equal Employment Opportunity Act of 1985) are not coded here. Quotes from the Act No. 222 of 1947 text give the law only at 1947/48; gaps for 1948-1970 and 1970-2024 are covered by absence of later amendments, not by a quoted intermediate text.",
+  "open_questions": [
+   "Quote the consolidated Commercial Code (and the old Arts. 5-6) to confirm repeal of the wife's trade-permission rule.",
+   "Quote a 1970-dated Civil Code text."
+  ]
+ },
+ "fetches": 6,
+ "refusals": [
+  {
+   "tool": "record_claim",
+   "reason": "The quote is too short to check. Quote the sentence that supports the claim."
+  },
+  {
+   "tool": "record_claim",
+   "reason": "promulgation_date 1947-12-22: the year 1947 is not in this quote. Record only dates a quote shows: set it to null, or record a claim whose quote shows the date and name it in date_note (for example 'in force date: see C005')."
+  }
+ ]
+}

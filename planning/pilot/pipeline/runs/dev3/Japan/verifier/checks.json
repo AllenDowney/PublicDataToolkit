@@ -1,0 +1,37 @@
+{
+ "C001": {
+  "supports": "partly",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Supp. Art. 1 shows entry into force 1948-01-01. But Supp. Art. 5 in the same context says acts by a wife in breach of old Art. 14 before the Emergency Measures Act (Act No. 74 of 1947) cannot be cancelled. That implies the wife's incapacity had already stopped applying under Act 74 before 1948. So 1948-01-01 may not be the date the restriction ended in practice. The quote also doesn't show the deletion itself (that is C004)."
+ },
+ "C002": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "yes",
+  "reason": "Art. 752 as enacted in 1947 is symmetric, and the whole marriage-effects section (Arts. 750-754) in the context has no permission or condition on the wife. The date note points back to C002 itself, so no date is actually recorded."
+ },
+ "C003": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "yes",
+  "reason": "The current e-Gov text of Art. 752 binds both spouses alike. Art. 750 (either spouse's surname) is in the context, and the marriage-effects section has no employment restriction."
+ },
+ "C004": {
+  "supports": "partly",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "The quote shows Arts. 14-18 deleted and the husband/permission wording struck from Art. 19, with in force 1948-01-01 via C001. The context doesn't show that Arts. 14-18 covered a wife's employment or trade, and the bracket '[wife's incapacity]' is not in the source. Supp. Art. 5 (C001 context) suggests these rules had already lapsed under Act No. 74 of 1947, so the effective removal may predate 1948. The translation is a loose but fair summary."
+ },
+ "C005": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "yes",
+  "reason": "Supp. Art. 30 says exactly this. It treats a wife's acts without her husband's permission as a past category that ends with Act No. 74 of 1947. It is consistent with removal and, if anything, dates it to Act 74."
+ }
+}

@@ -1,0 +1,140 @@
+{
+ "claims": {
+  "C001": {
+   "id": "C001",
+   "agent": "Germany/verifier",
+   "url": "https://www.buergerliches-gesetzbuch.info/bgb/1356.html",
+   "doc_sha256": "03b2eb5c7da8774334a0508da485914b6f250a40edeb46d33e364a05f1b26303",
+   "doc_id": "D03b2eb5c7d",
+   "quote": "(2) Beide Ehegatten sind berechtigt, erwerbstätig zu sein. Bei der Wahl und Ausübung einer Erwerbstätigkeit haben sie auf die Belange des anderen Ehegatten und der Familie die gebotene Rücksicht zu nehmen.",
+   "translation": "(2) Both spouses are entitled to be gainfully employed. In choosing and pursuing employment they must give due regard to the concerns of the other spouse and of the family.",
+   "claim_type": "provision_in_force",
+   "law": "BGB § 1356(2) (current text)",
+   "effect": "does_not_restrict",
+   "rule_clause": "same_for_both_spouses",
+   "passage_date": null,
+   "promulgation_date": null,
+   "in_force_date": null,
+   "date_note": "Current text of the provision; date of entry into force not in quote.",
+   "source_type": "statute_text",
+   "supports": "Current BGB 1356(2) is symmetrical; supports continuity to 2024 (unofficial reproduction of the consolidated text)."
+  },
+  "C002": {
+   "id": "C002",
+   "agent": "Germany/verifier",
+   "url": "https://dserver.bundestag.de/btd/06/025/0602577.pdf",
+   "doc_sha256": "57ce84afa1f21b2055352d1191698ab4ac8281e6ddb43fedf2f97ec488f5f8c1",
+   "doc_id": "D57ce84afa1",
+   "quote": "§ 1356 Abs. 1 BGB führt die Ehefrau den Haushalt\nin eigener Verantwortung; sie ist nur insoweit be-\nrechtigt, erwerbstätig zu sein, als dies mit ihren\nPflichten in Ehe und Familie vereinbar ist.",
+   "translation": "Under § 1356(1) BGB the wife runs the household on her own responsibility; she is entitled to work only so far as this is compatible with her duties in marriage and family.",
+   "claim_type": "provision_in_force",
+   "law": "BGB § 1356(1), as amended by Gleichberechtigungsgesetz of 18 June 1957 (BGBl. I S. 609)",
+   "effect": "restricts",
+   "rule_clause": "condition_on_wife_only",
+   "passage_date": null,
+   "promulgation_date": null,
+   "in_force_date": null,
+   "date_note": "Government bill BT-Drs. VI/2577 (1971) describing the law then in force; no date of entry into force in quote.",
+   "source_type": "government_publication",
+   "supports": "Shows the wife-only condition on employment in BGB 1356(1) was the law in force when the 1971 bill was drafted, i.e. through 1970."
+  },
+  "C003": {
+   "id": "C003",
+   "agent": "Germany/verifier",
+   "url": "https://www.gesetze-im-internet.de/eherg_1/1._EheRG.pdf",
+   "doc_sha256": "3a1e001b0789634f50389a4fd53c7f876780a68e8f441260803b28abcebc0450",
+   "doc_id": "D3a1e001b07",
+   "quote": "13.   a)   Dieses Gesetz tritt vorbehaltlich der Buchstaben b und c am 1. Juli 1977 in Kraft.",
+   "translation": "13. a) Subject to letters b and c, this Act enters into force on 1 July 1977.",
+   "claim_type": "enactment",
+   "law": "1. EheRG of 14 June 1976, BGBl. I S. 1421, Art. 12 Nr. 13",
+   "effect": "none",
+   "rule_clause": "not_applicable",
+   "passage_date": null,
+   "promulgation_date": null,
+   "in_force_date": "1977-07-01",
+   "date_note": "Exceptions in letters b and c concern other provisions.",
+   "source_type": "official_gazette",
+   "supports": "Main entry into force of the 1. EheRG is 1 July 1977."
+  },
+  "C004": {
+   "id": "C004",
+   "agent": "Germany/verifier",
+   "url": "https://lexetius.com/BGB/1356/haushaltsfuhrung-erwerbstatigkeit",
+   "doc_sha256": "aece339804bc7e2647155f6bb34bf926a1ac57f0b2e07fbb317e3a8603c40b8b",
+   "doc_id": "Daece339804",
+   "quote": "1. Juli 1977: Artt. 1 Nr. 3, 12 Nr. 13 Buchst. a des \nGesetzes vom 14. Juni 1976",
+   "translation": "1 July 1977: Art. 1 no. 3 and Art. 12 no. 13 letter a of the Act of 14 June 1976.",
+   "claim_type": "amendment_or_repeal",
+   "law": "1. EheRG of 14 June 1976, Art. 1 Nr. 3 (new BGB § 1356)",
+   "effect": "removes_restriction",
+   "rule_clause": "condition_on_wife_only",
+   "passage_date": null,
+   "promulgation_date": "1976-06-14",
+   "in_force_date": "1977-07-01",
+   "date_note": "Secondary legal-database annotation (lexetius) of the amendment history of BGB 1356; the consolidated text it lists as valid from 1 July 1977 is the symmetrical version. Corroborated by C003 (Art. 12 Nr. 13a).",
+   "source_type": "other",
+   "supports": "BGB 1356 was replaced with effect from 1 July 1977 by the 1. EheRG, with the earlier wife-only version running 1 July 1958 to 1 July 1977 per the same page."
+  },
+  "C005": {
+   "id": "C005",
+   "agent": "Germany/verifier",
+   "url": "https://www.buzer.de/1356_BGB.htm",
+   "doc_sha256": "540b98cf6e85582f30e95970748bcc2d7300aa2d1a92a3ee1173ab6d80875fe3",
+   "doc_id": "D540b98cf6e",
+   "quote": "(2) \n1\nBeide Ehegatten sind berechtigt, erwerbstätig zu sein. \n2\nBei der Wahl und Ausübung einer Erwerbstätigkeit haben sie auf die Belange des anderen Ehegatten und der Familie die gebotene Rücksicht zu nehmen.",
+   "translation": "(2) Both spouses are entitled to be gainfully employed. In choosing and pursuing employment they must give due regard to the other spouse and the family.",
+   "claim_type": "provision_in_force",
+   "law": "BGB § 1356(2), consolidated text (buzer.de, last amended by a 2026 act, text unchanged)",
+   "effect": "does_not_restrict",
+   "rule_clause": "same_for_both_spouses",
+   "passage_date": null,
+   "promulgation_date": null,
+   "in_force_date": null,
+   "date_note": "Consolidated current text; no entry into force date in quote.",
+   "source_type": "other",
+   "supports": "Current consolidated text is symmetrical, so status continues unchanged to 2024."
+  }
+ },
+ "history": {
+  "status_on_1970_01_01": {
+   "status": "restricted",
+   "claim_ids": [
+    "C002",
+    "C004"
+   ],
+   "explanation": "BGB 1356(1) as amended by the Gleichberechtigungsgesetz (BGBl. I 609, version valid 1 July 1958 to 1 July 1977 per C004) let the wife work only so far as compatible with her duties in marriage and family, a condition not placed on the husband (condition_on_wife_only). The 1971 government bill (C002) describes this text as the law then in force."
+  },
+  "changes": [
+   {
+    "in_force_date": "1977-07-01",
+    "passage_date": null,
+    "to_status": "not_restricted",
+    "law": "Erstes Gesetz zur Reform des Ehe- und Familienrechts of 14 June 1976 (BGBl. I S. 1421), Art. 1 Nr. 3, new BGB 1356(2)",
+    "claim_ids": [
+     "C003",
+     "C004"
+    ],
+    "explanation": "New 1356(2): both spouses may work, each with due regard to the other and the family; symmetrical, so no restriction. Art. 12 Nr. 13a sets entry into force on 1 July 1977.",
+    "confidence": "high"
+   }
+  ],
+  "status_on_2024_12_31": "not_restricted",
+  "notes": "Continuity: C001 and C005 quote the current symmetrical text of 1356(2) from unofficial consolidations (not the official gazette). No later amendment to 1356(2) known. 1356(1) obedience/household clause removed in 1977. The 1958 text also contained a mutual duty to assist in the other spouse's business (1356(2) old), applying to both spouses. Before 1 July 1958 the husband had a veto (old 1358); outside the period. GDR (1970-1990): not researched; Familiengesetzbuch 1965 provided equal rights to work, recorded only as unverified from memory. Passage date of the 1. EheRG (Bundestag vote 8 April 1976 per a search snippet) not verified in a fetched document. The 1977 text date relies on a secondary annotation (lexetius, C004) plus the official 1. EheRG Art. 12 (C003); the link that Art. 1 Nr. 3 is 1356 relies on C004.",
+  "open_questions": [
+   "Official gazette text of BGBl. I 1976 S. 1421 Art. 1 Nr. 3 and of BGBl. I 1957 S. 609 was not retrieved (bgbl.de archive not readable).",
+   "GDR law not verified."
+  ]
+ },
+ "fetches": 7,
+ "refusals": [
+  {
+   "tool": "record_claim",
+   "reason": "The quote is not in the archived text of this document. Copy it exactly (the part not found begins: 'Nach § 1356 Abs. 1 BGB führt die Ehefrau den Haushalt in eigener Verantwortung; ')."
+  },
+  {
+   "tool": "record_claim",
+   "reason": "promulgation_date 1976-06-14: the year 1976 is not in this quote. Record only dates a quote shows: set it to null, or record a claim whose quote shows the date and name it in date_note (for example 'in force date: see C005')."
+  }
+ ]
+}

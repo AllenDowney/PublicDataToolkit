@@ -1,0 +1,195 @@
+{
+ "claims": {
+  "C001": {
+   "id": "C001",
+   "agent": "Senegal/verifier",
+   "url": "https://sergeguinchard.blogspot.com/2017/05/belles-pages-39-droit-senegalais.html",
+   "doc_sha256": "05a16fd12fdb8c91e47ef1f8afc2af15ef109f4ed20e248fa4ff7d1119b7faeb",
+   "doc_id": "D05a16fd12f",
+   "quote": "le\nSénégal s'est donné en 1972 un Code de la famille",
+   "translation": "Senegal gave itself a Family Code in 1972.",
+   "claim_type": "enactment",
+   "law": "Loi 72-61 Code de la famille",
+   "effect": "none",
+   "rule_clause": "not_applicable",
+   "passage_date": "1972",
+   "promulgation_date": null,
+   "in_force_date": null,
+   "date_note": "in force date: see next claim",
+   "source_type": "scholarly",
+   "supports": "Family Code enacted 1972."
+  },
+  "C002": {
+   "id": "C002",
+   "agent": "Senegal/verifier",
+   "url": "https://sergeguinchard.blogspot.com/2017/05/belles-pages-39-droit-senegalais.html",
+   "doc_sha256": "05a16fd12fdb8c91e47ef1f8afc2af15ef109f4ed20e248fa4ff7d1119b7faeb",
+   "doc_id": "D05a16fd12f",
+   "quote": "Entré en vigueur le 1\ner\n\njanvier 1973",
+   "translation": "Entered into force on 1 January 1973.",
+   "claim_type": "dating_evidence",
+   "law": "Loi 72-61 Code de la famille",
+   "effect": "none",
+   "rule_clause": "not_applicable",
+   "passage_date": null,
+   "promulgation_date": null,
+   "in_force_date": "1973-01-01",
+   "date_note": "Secondary source (Guinchard); text of the quote has a line break splitting '1er'.",
+   "source_type": "scholarly",
+   "supports": "Family Code (with its Art. 154 husband's opposition right) in force 1 Jan 1973."
+  },
+  "C003": {
+   "id": "C003",
+   "agent": "Senegal/verifier",
+   "url": "https://rivieresdusud.uasz.sn/bitstream/handle/123456789/2703/sarr_memoire_2025.pdf?sequence=1&isAllowed=y",
+   "doc_sha256": "206af17c7edb0553cfaf6dafdb593f517b4da6fad8802e33fbc8fe5e9b6eb20c",
+   "doc_id": "D206af17c7e",
+   "quote": "Le mari avait le droit de s’opposer à \nl’exercice par la femme d’une profession indépendante, surtout lorsque cette activité n’était \npas considérée comme entrant dans l’intérêt du ménage.",
+   "translation": "The husband had the right to object to his wife's exercise of an independent profession, especially when the activity was not regarded as being in the household's interest.",
+   "claim_type": "provision_in_force",
+   "law": "Family Code (Loi 72-61), former Art. 154",
+   "effect": "restricts",
+   "rule_clause": "husband_veto",
+   "passage_date": null,
+   "promulgation_date": null,
+   "in_force_date": null,
+   "date_note": "Secondary source (2025 thesis); original text of Art. 154 not found. In force from the Code's entry into force: see C002.",
+   "source_type": "scholarly",
+   "supports": "Before the 1989 reform the husband had a right of opposition to his wife's profession."
+  },
+  "C004": {
+   "id": "C004",
+   "agent": "Senegal/verifier",
+   "url": "https://justice.sec.gouv.sn/wp-content/uploads/2021/01/CODE-DE-LA-FAMILLE.pdf",
+   "doc_sha256": "200c5df13030333080dc3b1728f2872008d6312167b458c00b34b0a0bd563daf",
+   "passage_date": "1989-01-17",
+   "doc_id": "D200c5df130",
+   "in_force_date": null,
+   "quote": "Article 154\n(Abrogé par la loi n° 89-01 du\n17 janvier 1989)",
+   "law": "Loi 89-01 of 17 January 1989, repealing Family Code Art. 154",
+   "claim_type": "amendment_or_repeal",
+   "effect": "removes_restriction",
+   "supports": "Art. 154 repealed by the 1989 law; official consolidated Code.",
+   "source_type": "government_publication",
+   "rule_clause": "husband_veto",
+   "promulgation_date": null,
+   "date_note": "in force date: see C005 (publication in JO 18 Feb 1989); no explicit entry-into-force clause seen",
+   "translation": "Article 154 (Repealed by law no. 89-01 of 17 January 1989)",
+   "revisions": [
+    {
+     "date_note": "in force date: see C006 (publication in JO 18 Feb 1989); no explicit entry-into-force clause seen"
+    }
+   ]
+  },
+  "C005": {
+   "id": "C005",
+   "agent": "Senegal/verifier",
+   "url": "https://www.vie-publique.sn/documents/3477/JO-5293-du-03-juin-1989",
+   "doc_sha256": "68a07c484704ecea3e37a4a1447ca942a9100af001a72bf723e59074e4fe208d",
+   "doc_id": "D68a07c4847",
+   "quote": "Erratum à la loi n° 89-01 du 17 janvier 1989 modifiant la Code de la Famille, publiée dans le Journal officiel n° 5276 du 18 février 1989",
+   "translation": "Erratum to law no. 89-01 of 17 January 1989 amending the Family Code, published in Journal officiel no. 5276 of 18 February 1989.",
+   "claim_type": "dating_evidence",
+   "law": "Loi 89-01",
+   "effect": "none",
+   "rule_clause": "not_applicable",
+   "passage_date": "1989-01-17",
+   "promulgation_date": null,
+   "in_force_date": "1989-02-18",
+   "date_note": "Publication date used as entry-into-force date (assumed on publication; no entry-into-force clause seen). Entry in force could be earlier, between 17 Jan and 18 Feb 1989.",
+   "source_type": "official_gazette",
+   "supports": "Law published in JO 18 Feb 1989."
+  },
+  "C006": {
+   "id": "C006",
+   "agent": "Senegal/verifier",
+   "url": "https://justice.sec.gouv.sn/wp-content/uploads/2021/01/CODE-DE-LA-FAMILLE.pdf",
+   "doc_sha256": "200c5df13030333080dc3b1728f2872008d6312167b458c00b34b0a0bd563daf",
+   "doc_id": "D200c5df130",
+   "quote": "La femme, comme le mari, a\nle plein exercice de sa capacité\ncivile. Ses droits et pouvoirs ne\nsont limités que par l’effet des\ndispositions du présent livre.",
+   "translation": "The wife, like the husband, has full exercise of her civil capacity. Her rights and powers are limited only by the provisions of this book.",
+   "claim_type": "provision_in_force",
+   "law": "Family Code Art. 371 (as amended by Loi 89-01)",
+   "effect": "does_not_restrict",
+   "rule_clause": "same_for_both_spouses",
+   "passage_date": null,
+   "promulgation_date": null,
+   "in_force_date": null,
+   "date_note": null,
+   "source_type": "statute_text",
+   "supports": "Current consolidated Code (Art. 371, Art. 154 repealed) shows equal capacity, no husband veto."
+  },
+  "C007": {
+   "id": "C007",
+   "agent": "Senegal/verifier",
+   "url": "https://justice.sec.gouv.sn/wp-content/uploads/2021/01/CODE-DE-LA-FAMILLE.pdf",
+   "doc_sha256": "200c5df13030333080dc3b1728f2872008d6312167b458c00b34b0a0bd563daf",
+   "doc_id": "D200c5df130",
+   "quote": "Le mari est le chef de la famil-\nle, il exerce ce pouvoir dans l’in-\ntérêt commun du ménage et des\nenfants.",
+   "translation": "The husband is head of the family; he exercises this power in the common interest of the household and children.",
+   "claim_type": "provision_in_force",
+   "law": "Family Code Art. 152",
+   "effect": "does_not_restrict",
+   "rule_clause": "obedience_clause_no_effect",
+   "passage_date": null,
+   "promulgation_date": null,
+   "in_force_date": null,
+   "date_note": null,
+   "source_type": "statute_text",
+   "supports": "Head-of-family clause with no stated consequence for her work."
+  }
+ },
+ "history": {
+  "status_on_1970_01_01": {
+   "status": "unknown",
+   "claim_ids": [],
+   "explanation": "The pre-1973 law (received French Civil Code / custom) on a wife's profession was not established from primary texts; the Family Code only entered into force on 1 Jan 1973."
+  },
+  "changes": [
+   {
+    "in_force_date": "1973-01-01",
+    "passage_date": "1972-06-12",
+    "to_status": "restricted",
+    "law": "Loi 72-61 (Family Code), former Art. 154",
+    "claim_ids": [
+     "C001",
+     "C002",
+     "C003"
+    ],
+    "explanation": "The Code gave the husband a right to oppose his wife's independent profession (husband's veto). Original text of Art. 154 not obtained; reading rests on secondary source (C003).",
+    "confidence": "medium"
+   },
+   {
+    "in_force_date": "1989-02-18",
+    "passage_date": "1989-01-17",
+    "to_status": "not_restricted",
+    "law": "Loi 89-01 of 17 Jan 1989 (repeal of Art. 154; Art. 371)",
+    "claim_ids": [
+     "C004",
+     "C005",
+     "C006"
+    ],
+    "explanation": "Art. 154 repealed; Art. 371 gives wife full civil capacity like the husband. Entry into force assumed at publication in JO no. 5276 of 18 Feb 1989; could be earlier, between 17 Jan and 18 Feb 1989.",
+    "confidence": "medium"
+   }
+  ],
+  "status_on_2024_12_31": "not_restricted",
+  "notes": "Consolidated Code (Ministry of Justice PDF, undated, post-2015 hosting) shows Art. 154 repealed and Art. 371 in force; Art. 152 head-of-family clause carries no stated consequence for her work (C007). Continuity to 2024 relies on this consolidated text. Passage date 1972-06-12 for Loi 72-61 is from a thesis not quoted in a claim.",
+  "open_questions": [
+   "Law for 1970-1972 before the Family Code.",
+   "Exact original wording of Art. 154.",
+   "Exact entry-into-force date of Loi 89-01."
+  ]
+ },
+ "fetches": 9,
+ "refusals": [
+  {
+   "tool": "fetch_document",
+   "reason": "Network error: ConnectError"
+  },
+  {
+   "tool": "fetch_document",
+   "reason": "The page has almost no extractable text (it may need JavaScript, or be a scanned image)."
+  }
+ ]
+}

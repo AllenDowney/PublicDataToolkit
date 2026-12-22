@@ -1,0 +1,51 @@
+{
+ "C001": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Guinchard states Senegal gave itself a Family Code in 1972; passage year matches."
+ },
+ "C002": {
+  "supports": "partly",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Context shows the Family Code entered into force 1 Jan 1973. The parenthetical that the Code contained an Art. 154 husband's opposition right is not in this passage."
+ },
+ "C003": {
+  "supports": "partly",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Thesis states the husband had a right to object to his wife's independent profession, abolished by the 1989 law reforming the Family Code: a husband veto. It does not name Art. 154 or show the right's text; that it ran from the Code's 1973 entry into force (C002) is inferred, not stated."
+ },
+ "C004": {
+  "supports": "partly",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Official consolidated Code shows Art. 154 repealed by Loi 89-01 of 17 Jan 1989. The context doesn't show what Art. 154 said, so that the repeal removed the husband's veto rests on other sources (C003 doesn't name the article)."
+ },
+ "C005": {
+  "supports": "partly",
+  "effect_correct": true,
+  "dates_supported": "no",
+  "translation_ok": "yes",
+  "reason": "JO summary shows Loi 89-01 of 17 Jan 1989 was published in JO no. 5276 of 18 Feb 1989. The 18 Feb in-force date is an assumption from publication; the date note says so and gives bounds, but the quote doesn't show entry into force."
+ },
+ "C006": {
+  "supports": "partly",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "yes",
+  "reason": "Current official Code Art. 371 (headed civil capacity and professional activity of the married woman) gives the wife full civil capacity like the husband; with Art. 154 repealed, no husband veto is visible. The text doesn't show that Art. 371 was amended by Loi 89-01, and the undated consolidation doesn't show from when this applied."
+ },
+ "C007": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "yes",
+  "reason": "Art. 152 makes the husband head of the family with no stated consequence for her work; correctly coded as head-of-family clause with no effect."
+ }
+}

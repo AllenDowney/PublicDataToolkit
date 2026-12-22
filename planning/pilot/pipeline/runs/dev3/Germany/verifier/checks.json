@@ -1,0 +1,37 @@
+{
+ "C001": {
+  "supports": "partly",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "yes",
+  "reason": "Context shows the symmetrical text of BGB 1356(2) (both spouses may work, mutual regard), correctly coded same_for_both_spouses. The page is an undated unofficial reproduction, so it does not by itself show the text was in force in 2024 (continuity part unsupported here)."
+ },
+ "C002": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "yes",
+  "reason": "The 1971 government bill states that under BGB 1356(1) as framed by the Gleichberechtigungsgesetz of 18 June 1957 the wife may work only so far as compatible with her marital and family duties: a wife-only condition, describing the law then in force."
+ },
+ "C003": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Art. 12 Nr. 13a of the 1. EheRG states the Act enters into force on 1 July 1977, subject to exceptions in b and c, which list other provisions."
+ },
+ "C004": {
+  "supports": "partly",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Context shows BGB 1356 changed on 1 July 1977 by Art. 1 Nr. 3 and Art. 12 Nr. 13a of the Act of 14 June 1976, with a version bracket 1958-1977. But the page shows only date brackets, not the text of the 1958 or 1977 versions; the wife-only content removed rests on C002, not this context. The text shown is the 2002 version."
+ },
+ "C005": {
+  "supports": "partly",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "yes",
+  "reason": "Consolidated buzer text of BGB 1356(2) is symmetrical, current as of the BGB's last amendment of 30.11.2026. The header refers to the BGB as a whole and doesn't show 1356 was unchanged, or show the text in force in 2024; continuity part unsupported by this context alone."
+ }
+}

@@ -1,0 +1,58 @@
+{
+ "C001": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Context shows Art. 2 of the law replacing Art. 1 of Law 25/1920: lawful work does not forfeit maintenance unless abusive or against the family's interest and the husband asked her to desist; maintenance loss on his request fits the rule (wife-only condition with a consequence). In-force date via C003 (publication of SCC judgment, 16 May 1985), which is the trigger in Art. 7 (C002)."
+ },
+ "C002": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Art. 7 text shown verbatim: in force from publication of the SCC judgment on Decree-Law 44/1979 (except Art. 23 bis, omitted in translation but immaterial); closing line shows issue on 3 July 1985; C003 shows publication 16 May 1985."
+ },
+ "C003": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Cassation text states the SCC judgment in case 28/2 was issued 4 May 1985 and published in the Official Gazette 16 May 1985. Recording the judgment date as passage_date is a loose label but the dates themselves are shown."
+ },
+ "C004": {
+  "supports": "partly",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "yes",
+  "reason": "Cassation 2007 does apply the preferred Hanafi opinions under Art. 280 as binding, but the context concerns proof of harm in obedience cases; it does not state the 'where statute is silent' formula or that this was the route for pre-1985 Hanafi rules on a wife's work."
+ },
+ "C005": {
+  "supports": "partly",
+  "effect_correct": false,
+  "dates_supported": "none_recorded",
+  "translation_ok": "yes",
+  "reason": "The memorandum states the jurists' general doctrine that a disobedient wife is nashiza and loses maintenance, but says nothing about work, so it does not establish a work-related restriction. It also refers to Art. '6 bis second', the numbering of Decree-Law 44/1979, so the reproduced memorandum may be the 1979 one rather than Law 100/1985's."
+ },
+ "C006": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "yes",
+  "reason": "Secondary source quotes Qadri Pasha Art. 169 (working wife who goes out against husband's prohibition has no maintenance) and states that leaving home for work without permission is nushuz in Hanafi doctrine, followed by most writers incl. Khallaf, Abu Zahra, Azhar fatwa committee 1971. As doctrine (context claim) the effect is right; it counts as written law only via a referring statute."
+ },
+ "C007": {
+  "supports": "partly",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "yes",
+  "reason": "Context shows the SCC reading para. 5 as requiring the husband's express or implied permission for work, with a conditional power to stop her afterward: a husband's veto. But the shown context does not show the case date (3 May 1997) or that the Court upheld the provision."
+ },
+ "C008": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "yes",
+  "reason": "Consolidated text of Art. 1 as amended by Law 100/1985 carries the work clause (with typo 'mansub' for 'mashub'); loss of maintenance when husband asks her to desist on family-interest grounds is a wife-only condition with consequence. Undated, so it shows the wording only, not that it was in force at any later date; the claim records no dates."
+ }
+}

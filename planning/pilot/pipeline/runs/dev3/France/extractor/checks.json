@@ -1,0 +1,65 @@
+{
+ "C001": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Dated version text shows wife may work without husband's consent, 1 Feb 1966 to 1 July 1986."
+ },
+ "C002": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Commentary says the 1965 law abolished the last restriction (husband's opposition, art. 216); in force date shown in C001."
+ },
+ "C003": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "HCE page states married women may work without husband's consent under the 1965 law; in force date via C001."
+ },
+ "C004": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Senate archive says wife no longer needed spouse's agreement for outside salaried job; law promulgated 13 July 1965."
+ },
+ "C005": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Art. 4 of the 1985 law rewrites Art. 223 in gender-neutral terms; dates in C006 quote."
+ },
+ "C006": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Title gives 23 Dec 1985 and entry into force 1 July 1986; the note's Art. 56 and Paris signing are not in the shown context but the dates are."
+ },
+ "C007": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Page gives current Art. 223 as in force since 1 July 1986, read as at 22 Dec 2026; earlier text differs, so unchanged since 1986 follows."
+ },
+ "C008": {
+  "supports": "partly",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Text and 1942-1971 dates shown; that no legal consequence attached to her work is not shown by the quote, and the 4 June 1970 law is not in the context."
+ },
+ "C009": {
+  "supports": "partly",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "yes",
+  "reason": "Quote shows only that the 1965 law moved the text to Art. 4 unchanged and context shows the trader-status rule; the 1966 start and the 'retails husband's goods' wording are not shown. It is a qualification rule, not a veto."
+ }
+}

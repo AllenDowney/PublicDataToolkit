@@ -1,0 +1,100 @@
+{
+ "C001": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "yes",
+  "reason": "Text shows loss of maintenance for going out without permission, with work excepted unless abusive or contrary to family interest and husband asked her to refrain; header shows latest amendment 4 July 1985 and footnote shows Art. 1 replaced by Law 100/1985."
+ },
+ "C002": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Footnote states Art. 1 replaced by Law 100/1985, Official Gazette issue 27 of 4 July 1985; the claim's date note correctly says in-force date is not shown."
+ },
+ "C003": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "yes",
+  "reason": "Quote states jurists agree that a wife going out to work without permission is nashiz and has no maintenance; Hanafi is not named in the quote but context treats Hanafi views in the neighbouring permitted-work case. Context claim, undated."
+ },
+ "C004": {
+  "supports": "partly",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "yes",
+  "reason": "Quote supports the rule (husband forbids, she goes out, no maintenance) and cites it as Art. 169 of the 'civil law'; the identification with Qadri Pasha's Hanafi code is the extractor's inference, not shown in the quote or context."
+ },
+ "C005": {
+  "supports": "partly",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "yes",
+  "reason": "The article quotes the provision (cited as Law 25 of 1929, as amended by Law 100/1985) with the husband-asked-her-to-refrain condition, but only describes it in a scholarly discussion; it does not explicitly state the provision is in force in 2020, and the law year is mislabelled."
+ },
+ "C006": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "yes",
+  "reason": "Quote says Art. 280 of the regulation (Decree-Law 78/1931) requires judgments, where neither the regulation nor the personal status laws has a text, to follow the most preponderant opinions in the Abu Hanifa school; no dates are recorded in the fields."
+ },
+ "C007": {
+  "supports": "partly",
+  "effect_correct": true,
+  "dates_supported": "no",
+  "translation_ok": "yes",
+  "reason": "Quote shows Art. 280 was not repealed by the 1955 law abolishing the Sharia courts, but the quote says Law 452 of 1955 while the claim names Law 462 (the claim's own sic); the 3 July 1976 decision date and 'applied in 1970' are not shown in the context."
+ },
+ "C008": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "yes",
+  "reason": "Memorandum text lists going out to lawful work (permitted, unopposed, or known at marriage) among permitted exits unless contrary to family interest or abusive and the husband asked her to refrain; supports a husband-objection-with-consequence reading. It describes the bill (al-mashru')."
+ },
+ "C009": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "yes",
+  "reason": "Quote says Art. 2 of Decree-Law 44/1979 replaces Art. 1 of Law 25/1920 with a new text on conditions for and lapse of wife's maintenance; context says it takes effect from publication. 'Predecessor of 1985 wording' is an inference not in the quote."
+ },
+ "C010": {
+  "supports": "partly",
+  "effect_correct": true,
+  "dates_supported": "no",
+  "translation_ok": "yes",
+  "reason": "Quote and context show the Court struck down Decree-Law 44/1979 in its entirety; but the 4 May 1985 date (heading) is not in the context shown, and the claim about the prior regime applying until Law 100/1985 is not shown by this quote."
+ },
+ "C011": {
+  "supports": "partly",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "yes",
+  "reason": "Site text (dated 3/03/2026) gives Art. 1 with the same work-exception and husband-asked-to-refrain condition (one typo, 'mansub' for 'mashub'); but nothing in the context shows amendment history, so 'unchanged through 2024' is only an inference from a 2026 consolidated text."
+ },
+ "C012": {
+  "supports": "partly",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "yes",
+  "reason": "Cassation decision of 29-01-1985 (appeal 26/54) is shown and applies Art. 280 to facts predating Law 44/1979, but it concerns mut'a after divorce, not work; extension to 'the pre-1979 period including 1970' for the working wife is an inference."
+ },
+ "C013": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Quote states the SCC ruling striking down Decree-Law 44/1979 was published in the Official Gazette on 16/5/1985."
+ },
+ "C014": {
+  "supports": "partly",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "yes",
+  "reason": "Quote says courts award maintenance to a working wife if the husband married her knowing of her work, unless he forbids her; this is an undated description of practice, so a husband-veto-with-consequence reading is implied rather than stated as law."
+ }
+}

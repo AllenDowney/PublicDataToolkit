@@ -1,0 +1,100 @@
+{
+ "C001": {
+  "supports": "partly",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Quote shows Art. 154 repealed by law 89-01 of 17 Jan 1989, but not what Art. 154 said; that it was the wife's profession/husband veto article is not shown in this context."
+ },
+ "C002": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Art. 829 states the Code applies from 1 January 1973."
+ },
+ "C003": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Art. 830 says Civil Code provisions, customs and particular statuses cease to have force in matters covered by the Code, from that date (1973, per Art. 829)."
+ },
+ "C004": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Art. 152 makes the husband head of family with no stated consequence for her work; not a restriction per the rule."
+ },
+ "C005": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Art. 371 gives the wife, like the husband, full civil capacity and reserved property from her separate profession; no authorization requirement appears."
+ },
+ "C006": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Source says under Art. 154 the wife could practise a separate profession unless husband objected; husband veto (clause 1) even with judicial override. Dates via C002 and C007."
+ },
+ "C007": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Quote states Art. 154 para 2 judicial override and that Law 89-01 of 17 Jan 1989 repealed Art. 154, freeing married women to work; passage date shown."
+ },
+ "C008": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "n/a",
+  "reason": "Summary says Act repeals Art. 154 (husband's right to prevent wife's separate profession); corrections published 29 April 1989 bound the year, consistent with year-precision in-force date."
+ },
+ "C009": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "n/a",
+  "reason": "Quote says family law ending pluralism came 12 years after independence and that until then people could choose between customary and modern law; Code date via C002."
+ },
+ "C010": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "n/a",
+  "reason": "Scholar states the 1989 reform meant the husband could no longer prevent his wife from working; year supported, exact dates via other claims."
+ },
+ "C011": {
+  "supports": "partly",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "yes",
+  "reason": "Decree extends the 1942 law on spouses' rights to overseas territories (except Indochina); Senegal is not named, the content (husband veto, Art. 223) is not in this quote, and no decree date is shown."
+ },
+ "C012": {
+  "supports": "partly",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Text of Art. 223 shows husband objection with judicial override (clause 1), but the source is a Chad text; that this wording applied in Senegal is not shown by the quote. 22 Sept 1942 law date is shown by C011."
+ },
+ "C013": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Quote says Ordinance 60-56 of 14 Nov 1960 made customary status an exception to common law, applying only to those who kept it."
+ },
+ "C014": {
+  "supports": "partly",
+  "effect_correct": false,
+  "dates_supported": "none_recorded",
+  "translation_ok": "yes",
+  "reason": "L.10 lets married women join unions without husband's authorization, but concerns union membership, not taking or keeping a job; 'no husband-consent rule for employment' is not shown by this article alone, and no date is shown for the code beyond the header."
+ }
+}
