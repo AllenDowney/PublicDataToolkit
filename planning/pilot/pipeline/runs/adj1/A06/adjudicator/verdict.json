@@ -1,0 +1,20 @@
+{
+ "spans": [
+  {
+   "from_report_year": 1990,
+   "to_report_year": 1990,
+   "status": "not_restricted",
+   "claim_ids": [
+    "C001",
+    "C002",
+    "C003",
+    "C005",
+    "C004",
+    "C006"
+   ],
+   "reason_type": "date",
+   "reason": "CLT Art. 446 (husband could oppose his wife's work and seek termination of her contract) was the last restriction; the Civil Code had dropped the marital authorization for a profession in 1962. Provisional Measure 89 of 22 Sept 1989 expressly repealed Art. 446 and entered into force on publication in the DOU of 25 Sept 1989, before 1 Oct 1989; Law 7.855 of 24 Oct 1989 converted it and kept the repeal, so it never lapsed. Coding restricted for 1990 dates the repeal to Law 7.855 (25 Oct 1989) and overlooks the MP; the 1988 Constitution (Arts. 5(I), 226 §5) points the same way."
+  }
+ ],
+ "notes": "The decisive point is that MP 89 was in force from 25 Sept 1989 (Art. 10, entry into force on publication) and was converted within 30 days, so its repeal took effect then. If one dated the change only to Law 7.855 (in force 25 Oct 1989), report year 1990 would be restricted unless the 1988 Constitution is read as having already made Art. 446 inapplicable (rule 12); I did not cite a court or scholarly source reading it that way. The Civil Code (Art. 233 husband as head of the conjugal partnership) remained but carried no consequence for her work."
+}

@@ -1,0 +1,20 @@
+{
+ "spans": [
+  {
+   "from_report_year": 1990,
+   "to_report_year": 1990,
+   "status": "not_restricted",
+   "claim_ids": [
+    "C001",
+    "C003",
+    "C002",
+    "C004",
+    "C005",
+    "C006"
+   ],
+   "reason_type": "date",
+   "reason": "The Civil Code husband's veto on a wife's profession (Art. 233 IV, 242 VII) was removed by Lei 4.121/1962 (C005, C006), leaving CLT Art. 446 (husband's opposition, right to seek rescission; C001) as the only restriction. Provisional Measure 89 revoked Art. 446 whole (Art. 11) and entered into force on publication, 25 Sept 1989 (C003), before 1 Oct 1989; so on 1 Oct 1989 no restriction was in force. Lei 7.855 of 24 Oct 1989 (published 25 Oct 1989) only converted the MP and repeated the revocation (C004); treating it as the repeal date would wrongly give 'restricted'."
+  }
+ ],
+ "notes": "The restricted reading depends on using Lei 7.855 (25 Oct 1989) as the repeal date, ignoring MP 89. Doubts: (1) the Planalto compiled CLT credits the caput's revocation to Lei 7.855 and only the sole paragraph to MP 89 (C002), but the MP text itself (Art. 11) revokes 'o art. 446' in full; (2) MPs under Art. 62 of the 1988 Constitution had force of law from publication, subject to conversion, and it was converted within 30 days, so no loss of effect; I did not retrieve a source on that or on any court treatment of the MP's immediate effect. (3) The Constitution (Art. 5 I, 226 §5, in force 5 Oct 1988) arguably already made Art. 446 inapplicable, but I found no source reading it so; the verdict does not depend on this. Occupation-specific limits on women's work (other revoked CLT articles such as 374-380, 387) are not coded. Official DOU image of 25 Sept 1989 not checked; publication date comes from the Câmara page footer."
+}

@@ -1,0 +1,33 @@
+{
+ "spans": [
+  {
+   "from_report_year": 1971,
+   "to_report_year": 1976,
+   "status": "not_restricted",
+   "claim_ids": [
+    "C001",
+    "C002",
+    "C003",
+    "C006",
+    "C007",
+    "C008"
+   ],
+   "reason_type": "reading",
+   "reason": "From 1958 until 28 September 1976, Civil Code Art. 215 (Law of 30 April 1958) gave each spouse the right to exercise a profession, trade or business without the other spouse's or a court's consent. The right to go to court over serious prejudice belonged to the other spouse, whichever that was, so it is the same for both spouses. Art. 226quinquies made the husband's express consent decide only whether the wife's professional debts bound him and the community property, not whether she could work, so reading it, or the objection procedure, as a husband's veto is wrong."
+  },
+  {
+   "from_report_year": 1977,
+   "to_report_year": 1977,
+   "status": "not_restricted",
+   "claim_ids": [
+    "C003",
+    "C004",
+    "C005",
+    "C006"
+   ],
+   "reason_type": "reading",
+   "reason": "The Law of 14 July 1976 (Moniteur belge 18 September 1976, in force 28 September 1976, before 1 October 1976) replaced Arts. 212-226septies. New Art. 216 §1 expressly gives each spouse the right to work without the other's agreement, with a recourse open to either spouse. It also repealed Art. 226quinquies. Under any reading, the status on 1 October 1976 was not restricted."
+  }
+ ],
+ "notes": "I found no French original of the 1958 Art. 215. The symmetric wording rests on Dutch-language scholarly paraphrases (TPR 1964, which renders it 'Iedere echtgenoot', and TPR 1978 by Baeteman) and on the 1977 De Gavre and Lampe commentary, which says the 1976 law hardly changed the 1958 principle. The Moniteur belge text of 5 May 1958 (Law of 30 April 1958, Art. 1) should be checked to confirm the gender-neutral wording. If Art. 215 actually named only the husband as able to object, report years 1971-1976 would be restricted (husband_veto) and 1977 not restricted. The 1958 Art. 226quinquies, under which the wife's professional debts bound the husband and the community only with his express consent, is a property-regime asymmetry and is not coded here. A reader who treats it as a condition placed only on the wife would code 1971-1976 restricted. The 28 September 1976 date rests on Raucent (1986): published 18 September 1976, plus the ten-day rule."
+}

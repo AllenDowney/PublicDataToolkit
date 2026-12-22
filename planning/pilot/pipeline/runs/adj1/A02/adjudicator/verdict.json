@@ -1,0 +1,48 @@
+{
+ "spans": [
+  {
+   "from_report_year": 1978,
+   "to_report_year": 1997,
+   "status": "restricted",
+   "claim_ids": [
+    "C001",
+    "C002",
+    "C003",
+    "C004",
+    "C010"
+   ],
+   "reason_type": "reading",
+   "reason": "The Civil Code, published 5 January 1977 and in force 30 days later, says in Art. 122(1) that a wife who leaves the home without her husband's permission loses her right to maintenance. Going out to work falls under this, and the Max Planck Manual reads it that way: a wife who works against her husband's wishes is disobedient and loses maintenance (clause 3). No family-law statute of 1978-1996 amended Art. 122. Coding these years not restricted rests on Commercial Law Art. 4, a gender-neutral rule on age and capacity that does not touch the maintenance consequence."
+  },
+  {
+   "from_report_year": 1998,
+   "to_report_year": 2002,
+   "status": "restricted",
+   "claim_ids": [
+    "C001",
+    "C002",
+    "C010",
+    "C011"
+   ],
+   "reason_type": "reading",
+   "reason": "Art. 122 was still unrepealed. In addition, Taliban edicts issued on the capture of Kabul in 1996 barred women from working outside the home, a general bar (clause 4) in force on 1 October 1997 through 1 October 2001. A not restricted status has no support in these years."
+  },
+  {
+   "from_report_year": 2003,
+   "to_report_year": 2022,
+   "status": "restricted",
+   "claim_ids": [
+    "C001",
+    "C002",
+    "C005",
+    "C006",
+    "C007",
+    "C008",
+    "C009"
+   ],
+   "reason_type": "unsupported",
+   "reason": "The Bonn Agreement and Art. 162 of the 2004 Constitution kept the 1977 Civil Code in force, and courts in the Islamic Republic applied it. Judges still treated a wife's leaving home to work as needing her husband's permission. Labour Law 2007 Art. 9 bans discrimination in recruitment and pay but says nothing about marriage or maintenance. Neither it nor the constitutional equality clause is a general provision that makes Art. 122 inapplicable under rule 12, so the not restricted reading built on Labour Law Art. 9 is unsupported."
+  }
+ ],
+ "notes": "The whole case turns on reading Art. 122(1) ('زوجه بدون اجازه زوج یا بغیر مقاصد جایز از مسکن خارج گردد') as covering work. The text does not name work. The reading rests on the text plus the Max Planck Manual (C002) and the court observations in C008. A Musawah overview reads the Civil Code as leaving the wife free to work; a Kabul court decision or Supreme Court fatwa applying Art. 122 to employment would settle this. The Dari text was taken from a non-gazette web copy (cjnnews.com); it matches the ALEP English translation. The Labour Law was read in the ILO's English gazette translation. Report year 2022 (status on 1 October 2021) falls after the Taliban takeover of August 2021. No Taliban repeal of the Civil Code was found, and Hanafi doctrine on nushuz leads to the same result, but what was applied in Kabul in late 2021 was not documented. The Taliban 1996 general bar rests on a secondary source (US State Department 2001); the edict text was not found. For the Shia minority, the 2009 Shia Personal Status Law has similar obedience and maintenance provisions; these were not checked."
+}

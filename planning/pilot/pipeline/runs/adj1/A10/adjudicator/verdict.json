@@ -1,0 +1,19 @@
+{
+ "spans": [
+  {
+   "from_report_year": 1986,
+   "to_report_year": 1988,
+   "status": "restricted",
+   "claim_ids": [
+    "C001",
+    "C002",
+    "C004",
+    "C005",
+    "C003"
+   ],
+   "reason_type": "date",
+   "reason": "On 1 October 1985, 1986 and 1987 the original ZGB Art. 167 was still in force: a wife could exercise a profession or trade only with her husband's express or tacit permission, with court authorization possible over his refusal, which is a husband's veto. The Federal Act of 5 October 1984 replaced it with a gender-neutral Art. 167, but it entered into force only on 1 January 1988, so it counts from report year 1989. Researchers who coded not restricted dated the change from the 1984 passage rather than the 1988 entry into force."
+  }
+ ],
+ "notes": "The 'Federal Law of 16 October 1984, Art. 1' cited by an earlier researcher appears to be a garbled reference to the Act of 5 October 1984 (AS 1986 122; the consolidated footnote also cites 'AS 1986 122 153 Art. 1', i.e. the entry-into-force provision). The referendum on the Act was held on 22 September 1985 (from a search result only, not fetched); it does not change the in-force date. The old-law text comes from a Schulthess reprint of the 1907 version, not from the original gazette."
+}

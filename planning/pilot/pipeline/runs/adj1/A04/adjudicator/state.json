@@ -1,0 +1,209 @@
+{
+ "claims": {
+  "C001": {
+   "id": "C001",
+   "agent": "A04/adjudicator",
+   "url": "https://www.lexivox.org/norms/BO-COD-18341113.html",
+   "doc_sha256": "cd0b06a5a6e43f20677a90dad93181fe62c941f8dced42c38fbebbfee2d54f32",
+   "translation": "A married woman over twenty years of age may be a merchant provided her husband authorizes her by public deed, or when she is separated from him by a final judgment in divorce proceedings.",
+   "promulgation_date": null,
+   "date_note": "Code dated 13 November 1834 (document title; the date appears in the quote of C002). It remained the commercial code until abrogated by the 1977 Commercial Code: see C002 and C003.",
+   "supports": "Under the 1834 Commercial Code a married woman could pursue trade as a merchant only with her husband's authorization by public deed, a husband's veto on pursuing a trade.",
+   "source_type": "statute_text",
+   "in_force_date": null,
+   "doc_id": "Dcd0b06a5a6",
+   "claim_type": "provision_in_force",
+   "quote": "La mu*er casada mayor de veinte años podrá ser comerciante, siempre que la autorize [su marido por escritura pública, ó bien cuando se halle separada de él por sentencia ejecutoriada en juicio de divorcio.",
+   "effect": "restricts",
+   "rule_clause": "husband_veto",
+   "law": "Código Mercantil (13 November 1834), Art. 3",
+   "passage_date": null,
+   "revisions": [
+    {
+     "passage_date": "1834-11-13",
+     "date_note": "Date of the code is from the document title (Código Mercantil, 13 de noviembre de 1834). Its continued force until replacement by the 1977 Commercial Code: see C002 and C003."
+    }
+   ]
+  },
+  "C002": {
+   "id": "C002",
+   "agent": "A04/adjudicator",
+   "url": "https://www.lexivox.org/norms/BO-COD-DL14379.html",
+   "doc_sha256": "bea49a76b4910c5c36f37821e8d24ec4689e4a62d419fbdc0386ee3faf94e7f3",
+   "doc_id": "Dbea49a76b4",
+   "quote": "Se abrogan las disposiciones del \nCódigo Mercantil\n de 13 de noviembre de 1834, las leyes modificatorias y complementarias, y se derogan todas las disposiciones legales contrarias al presente Código.",
+   "translation": "The provisions of the Commercial Code of 13 November 1834, its amending and complementary laws, are abrogated, and all legal provisions contrary to this Code are repealed.",
+   "claim_type": "amendment_or_repeal",
+   "law": "Código de Comercio, Decreto Ley 14379 (25 February 1977), Art. 1693",
+   "effect": "removes_restriction",
+   "rule_clause": "not_applicable",
+   "passage_date": null,
+   "promulgation_date": null,
+   "in_force_date": null,
+   "date_note": "The new code is Decreto Ley 14379 of 25 February 1977 (document title); its entry into force was after that, well after the years in question.",
+   "source_type": "statute_text",
+   "supports": "The 1834 Commercial Code, with Art. 3, was abrogated only by the 1977 Commercial Code, so it was still the commercial code in 1970-1972."
+  },
+  "C003": {
+   "id": "C003",
+   "agent": "A04/adjudicator",
+   "url": "https://s1.boliviaimpuestos.com/img/2026/05/14122947/Codigo_Comercio_Bolivia-anotado.pdf",
+   "doc_sha256": "00a568c4282f2bae7daf6e1338f7e9799c9c095dfef08123b28333d2b3020032",
+   "doc_id": "D00a568c428",
+   "quote": "En el régimen legal abrg. la mujer casada era considerada incapaz y para ejercer el comercio \nrequería autorización expresa del marido, otorgada en escritura pública. La igualdad jurídica de \nlos cónyuges (Const. Art. 194 y c.f. Art. 96), hoy vigente, permite a la mujer casada el ejercicio \nde cualquier profesión liberal o de la actividad mercantil (c.f. Art. 99)",
+   "translation": "Under the abrogated legal regime the married woman was considered incapable and, to engage in commerce, required her husband's express authorization granted by public deed. The legal equality of spouses (Constitution Art. 194 and Family Code Art. 96), now in force, allows the married woman to exercise any liberal profession or commercial activity (Family Code Art. 99).",
+   "claim_type": "comprehensive_statement",
+   "law": "Código Mercantil 1834, Art. 3 (annotation to Código de Comercio 1977, Art. 17)",
+   "effect": "restricts",
+   "rule_clause": "husband_veto",
+   "passage_date": null,
+   "promulgation_date": null,
+   "in_force_date": null,
+   "date_note": null,
+   "source_type": "scholarly",
+   "supports": "An annotated edition of the 1977 Commercial Code (secondary source) reads the abrogated 1834 regime as requiring the husband's express authorization for a married woman to trade, ended by the new code together with the Family Code (Art. 99) and the constitutional equality clause."
+  },
+  "C004": {
+   "id": "C004",
+   "agent": "A04/adjudicator",
+   "url": "https://bolivia.unfpa.org/sites/default/files/pub-pdf/mujeres_en_la_historia-dmp-2017.pdf",
+   "doc_sha256": "8841040800a6fd041260b859e06b76f5c9bbfe080ed4d7b56c3c61f2e69df65f",
+   "doc_id": "D8841040800",
+   "quote": "A pesar de ello, los Códigos Santa Cruz se mantuvieron en gran parte \nvigentes hasta 1975, cuando fueron sustituidos por los llamados Códigos Banzer.",
+   "translation": "Despite this, the Santa Cruz Codes remained largely in force until 1975, when they were replaced by the so-called Banzer Codes.",
+   "claim_type": "dating_evidence",
+   "law": "Santa Cruz Codes (Civil Code 1830/1831, Commercial Code 1834)",
+   "effect": "none",
+   "rule_clause": "not_applicable",
+   "passage_date": null,
+   "promulgation_date": null,
+   "in_force_date": null,
+   "date_note": null,
+   "source_type": "government_publication",
+   "supports": "A UNFPA Bolivia history (secondary) states that the Santa Cruz codes stayed largely in force until replaced by the Banzer codes of the mid-1970s, covering 1970-1972."
+  },
+  "C005": {
+   "id": "C005",
+   "agent": "A04/adjudicator",
+   "url": "https://www.lexivox.org/norms/BO-DS-19361024-1.xhtml",
+   "doc_sha256": "f6c6ac1a55c87ffb8c03fe560af5d39d50804abda004937bcbd9e0bdfba5d7bc",
+   "doc_id": "Df6c6ac1a55",
+   "quote": "Derechos Civiles de la Mujer.- Concédese. (Este decreto no llegó a aplicarse.)",
+   "translation": "Civil Rights of Women.- Granted. (This decree was never applied.)",
+   "claim_type": "context",
+   "law": "Decreto Ley de 24 de octubre de 1936, De los derechos civiles de la mujer, Art. 1",
+   "effect": "none",
+   "rule_clause": "not_applicable",
+   "passage_date": null,
+   "promulgation_date": null,
+   "in_force_date": null,
+   "date_note": "The decree is dated 24 October 1936 (title). Its Art. 1 says 'La mujer tiene el pleno goce de los derechos civiles, puede ejercer profesión o industria lícita'; the Lexivox summary records it was never applied.",
+   "source_type": "other",
+   "supports": "The 1936 Toro decree, which would have let women exercise any lawful profession or industry, is recorded by the Lexivox compilation as never applied, so it did not displace Commercial Code Art. 3."
+  },
+  "C006": {
+   "id": "C006",
+   "agent": "A04/adjudicator",
+   "url": "https://bolivia.unfpa.org/sites/default/files/pub-pdf/mujeres_en_la_historia-dmp-2017.pdf",
+   "doc_sha256": "8841040800a6fd041260b859e06b76f5c9bbfe080ed4d7b56c3c61f2e69df65f",
+   "doc_id": "D8841040800",
+   "quote": "En \nresumen, los nuevos derechos civiles de las mujeres se limitaron a un nuevo \ndiscurso pero que no se pudo poner en práctica.",
+   "translation": "In sum, the new civil rights of women were limited to a new discourse that could not be put into practice.",
+   "claim_type": "context",
+   "law": "Decreto Ley de 24 de octubre de 1936, De los derechos civiles de la mujer",
+   "effect": "none",
+   "rule_clause": "not_applicable",
+   "passage_date": null,
+   "promulgation_date": null,
+   "in_force_date": null,
+   "date_note": null,
+   "source_type": "government_publication",
+   "supports": "A UNFPA Bolivia history (secondary) confirms the 1936 decree on women's civil rights was not put into practice."
+  },
+  "C007": {
+   "id": "C007",
+   "agent": "A04/adjudicator",
+   "url": "https://www.lexivox.org/norms/BO-CPE-19670202.html",
+   "doc_sha256": "98c34f66cae81c585e89c382c6f116cba597a7b3eb2511baeacda2ab7f81830a",
+   "doc_id": "D98c34f66ca",
+   "quote": "El matrimonio descansa en la igualdad de derechos y deberes de los cónyuges.",
+   "translation": "Marriage rests on the equality of rights and duties of the spouses.",
+   "claim_type": "context",
+   "law": "Constitución Política del Estado (2 February 1967), Art. 194",
+   "effect": "none",
+   "rule_clause": "same_for_both_spouses",
+   "passage_date": null,
+   "promulgation_date": null,
+   "in_force_date": null,
+   "date_note": "Constitution of 2 February 1967 (document title). Art. 229 says its principles need no prior regulation; no source found that read Art. 194 as making Commercial Code Art. 3 inapplicable before the new codes.",
+   "source_type": "statute_text",
+   "supports": "The 1967 Constitution declared spousal equality in general terms; the annotated Commercial Code (C003) treats the authorization requirement as ended by the new codes, not by this clause, and the 1972 Family Code still let the husband oppose his wife's work."
+  },
+  "C008": {
+   "id": "C008",
+   "agent": "A04/adjudicator",
+   "url": "https://www.lexivox.org/norms/BO-COD-DL10426.html",
+   "doc_sha256": "958c295406932cdd337c7ee2a1b76948be1723bc4dbf507e7a928c6c9b7cf989",
+   "doc_id": "D958c295406",
+   "quote": "Este Código regirá desde el día dos de abril de mil novecientos setenta y tres.",
+   "translation": "This Code shall govern from the second day of April, nineteen seventy-three (1973).",
+   "claim_type": "dating_evidence",
+   "law": "Código de Familia, Decreto Ley 10426 (23 August 1972), Art. 480",
+   "effect": "none",
+   "rule_clause": "not_applicable",
+   "passage_date": null,
+   "promulgation_date": null,
+   "in_force_date": null,
+   "date_note": "The quote sets entry into force on 2 April 1973 (year written in words). A later decree (DS 10772, per the Gaceta Oficial, not fetched) reportedly moved it to 6 August 1973. Either date is after 1 October 1972.",
+   "source_type": "statute_text",
+   "supports": "The 1972 Family Code did not enter into force until 1973, after the last date in question (1 October 1972), so it does not govern report years 1971-1973."
+  },
+  "C009": {
+   "id": "C009",
+   "agent": "A04/adjudicator",
+   "url": "https://www.lexivox.org/norms/BO-COD-DL10426.html",
+   "doc_sha256": "958c295406932cdd337c7ee2a1b76948be1723bc4dbf507e7a928c6c9b7cf989",
+   "doc_id": "D958c295406",
+   "quote": "En particular el marido puede obtener que se restrinja o no se permita a la mujer el ejercicio de cierta profesión u oficio, por razones de moralidad o cuando resulte gravemente perjudicada la función que le señala el articulo anterior.",
+   "translation": "In particular, the husband may obtain that the wife's exercise of a certain profession or trade be restricted or not permitted, for reasons of morality or when the function assigned to her in the preceding article is seriously harmed.",
+   "claim_type": "context",
+   "law": "Código de Familia (1972), Art. 99",
+   "effect": "restricts",
+   "rule_clause": "husband_veto",
+   "passage_date": null,
+   "promulgation_date": null,
+   "in_force_date": null,
+   "date_note": "Entry into force 2 April 1973 (or 6 August 1973): see C008.",
+   "source_type": "statute_text",
+   "supports": "Even the reforming 1972 Family Code, enacted under the 1967 Constitution's equality clause, kept a husband's power to object to his wife's profession, so that clause was not read as ending husband vetoes."
+  }
+ },
+ "history": null,
+ "fetches": 11,
+ "refusals": [
+  {
+   "tool": "fetch_document",
+   "reason": "Network error: ConnectError"
+  },
+  {
+   "tool": "fetch_document",
+   "reason": "Network error: ConnectError"
+  },
+  {
+   "tool": "fetch_document",
+   "reason": "The page has almost no extractable text (it may need JavaScript, or be a scanned image)."
+  },
+  {
+   "tool": "record_claim",
+   "reason": "promulgation_date 1977-02-25: the year 1977 is not in this quote. Record only dates a quote shows: set it to null, or record a claim whose quote shows the date and name it in date_note (for example 'in force date: see C005')."
+  },
+  {
+   "tool": "record_claim",
+   "reason": "in_force_date 1973-04-02: the year 1973 is not in this quote. Record only dates a quote shows: set it to null, or record a claim whose quote shows the date and name it in date_note (for example 'in force date: see C005')."
+  },
+  {
+   "tool": "record_claim",
+   "reason": "in_force_date 1973-04-02: the year 1973 is not in this quote. Record only dates a quote shows: set it to null, or record a claim whose quote shows the date and name it in date_note (for example 'in force date: see C005')."
+  }
+ ]
+}

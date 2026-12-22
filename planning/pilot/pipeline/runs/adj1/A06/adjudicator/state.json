@@ -1,0 +1,138 @@
+{
+ "claims": {
+  "C001": {
+   "id": "C001",
+   "agent": "A06/adjudicator",
+   "url": "https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452.htm",
+   "doc_sha256": "3c3b7dcfb65e274fb3eeaed9e6c08efe8911763813f5231f90b576dbed26985f",
+   "doc_id": "D3c3b7dcfb6",
+   "quote": "Parágrafo único. Ao marido ou pai é \nfacultado pleitear a recisão do contrato de trabalho, quando a sua continuação \nfor suscetível de acarretar ameaça aos vínculos da família, perigo manifesto às \ncondições peculiares da mulher ou prejuízo de ordem física ou moral para o \nmenor.",
+   "translation": "Sole paragraph. The husband or father may seek termination of the employment contract when its continuation is liable to threaten family ties, manifestly endanger the particular conditions of the woman, or cause physical or moral harm to the minor.",
+   "claim_type": "provision_in_force",
+   "law": "Consolidation of Labor Laws (Decree-Law 5.452/1943), Art. 446 sole paragraph",
+   "effect": "restricts",
+   "rule_clause": "husband_veto",
+   "passage_date": null,
+   "promulgation_date": null,
+   "in_force_date": null,
+   "date_note": "In force until repealed by Provisional Measure 89 (in force on publication, 25 Sept 1989): see C003.",
+   "source_type": "statute_text",
+   "supports": "Before its repeal, CLT Art. 446 let a husband seek termination of his wife's employment contract (and the caput allowed spousal opposition, with judicial override), a husband's veto under the rule."
+  },
+  "C002": {
+   "id": "C002",
+   "agent": "A06/adjudicator",
+   "url": "https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452.htm",
+   "doc_sha256": "3c3b7dcfb65e274fb3eeaed9e6c08efe8911763813f5231f90b576dbed26985f",
+   "doc_id": "D3c3b7dcfb6",
+   "quote": "Art. 446 - Presume-se autorizado o trabalho \nda mulher casada e do menor de 21 anos e maior de 18. Em caso de oposição \nconjugal ou paterna, poderá a mulher ou o menor recorrer ao suprimento da \nautoridade judiciária competente.",
+   "translation": "Art. 446 - The work of a married woman and of a minor between 18 and 21 is presumed authorized. In case of opposition by the husband or father, the woman or minor may apply to the competent judicial authority for authorization.",
+   "claim_type": "provision_in_force",
+   "law": "Consolidation of Labor Laws (Decree-Law 5.452/1943), Art. 446 caput",
+   "effect": "restricts",
+   "rule_clause": "husband_veto",
+   "passage_date": null,
+   "promulgation_date": null,
+   "in_force_date": null,
+   "date_note": "Repealed by Provisional Measure 89 of 1989 (see C003) and Law 7.855 of 24 Oct 1989 (see C004).",
+   "source_type": "statute_text",
+   "supports": "The caput let a husband oppose his wife's work, subject to judicial override, which counts as a husband's veto under rule clause 1."
+  },
+  "C003": {
+   "id": "C003",
+   "agent": "A06/adjudicator",
+   "url": "https://www2.camara.leg.br/legin/fed/medpro/1989/medidaprovisoria-89-22-setembro-1989-370424-publicacaooriginal-1-pe.html",
+   "doc_sha256": "946967dda56aa91cb9bc1df8730f52b77a234effe3bdba64654248e7285509b5",
+   "supports": "MP 89 repealed CLT Art. 446 with effect from its publication in the DOU on 25 Sept 1989, before 1 Oct 1989.",
+   "promulgation_date": "1989-09-22",
+   "in_force_date": "1989-09-25",
+   "doc_id": "D946967dda5",
+   "claim_type": "amendment_or_repeal",
+   "rule_clause": "not_applicable",
+   "translation": "Art. 10. This Provisional Measure enters into force on the date of its publication. Art. 11. The sole paragraph of Art. 16, Articles 18, 19, 27, 28, 43, 44, 324, 374, 375, 378, 379, 380, 387, 418 and 446 of the CLT, and other contrary provisions, are repealed.",
+   "law": "Provisional Measure 89 of 22 September 1989, Arts. 10-11",
+   "passage_date": null,
+   "date_note": "Promulgation date from the title 'MEDIDA PROVISÓRIA Nº 89, DE 22 DE SETEMBRO DE 1989' on the same page; in force on publication, which the same page gives as 'Diário Oficial da União - Seção 1 - 25/9/1989, Página 17086'. Conversion into law: see C005.",
+   "effect": "removes_restriction",
+   "quote": "Art. 10. Esta Medida Provisória entra \nem vigor na data de sua publicação. \n     Art. \n11. Revogam-se o parágrafo único do art. 16, os artigos 18, 19, 27, 28, 43, \n44, 324, 374, 375, 378, 379, 380, 387, 418 e 446 da CLT e demais disposições em \ncontrário.",
+   "source_type": "official_gazette",
+   "revisions": [
+    {
+     "date_note": "Promulgation date from the title 'MEDIDA PROVISÓRIA Nº 89, DE 22 DE SETEMBRO DE 1989'; in force on publication, and the same page gives 'Diário Oficial da União - Seção 1 - 25/9/1989, Página 17086'. See C005 for conversion into law."
+    },
+    {
+     "date_note": "Promulgation date from the title 'MEDIDA PROVISÓRIA Nº 89, DE 22 DE SETEMBRO DE 1989' on the same page; in force on publication, which the same page gives as 'Diário Oficial da União - Seção 1 - 25/9/1989, Página 17086'. Conversion into law: see C004."
+    }
+   ]
+  },
+  "C004": {
+   "id": "C004",
+   "agent": "A06/adjudicator",
+   "url": "https://www.planalto.gov.br/ccivil_03/leis/l3071.htm",
+   "doc_sha256": "f62378ddcc51cb5f77b97b73587e12b275527ed6716b16c2877cb066892b5ff0",
+   "doc_id": "Df62378ddcc",
+   "quote": "Art. 242. \n\t\tA \n\t\tmulher não pode, sem autorização do marido (art. 251):        \n\n(Redação dada pela Lei nº 4.121, de \n1962)",
+   "translation": "Art. 242. The wife may not, without the husband's authorization (art. 251): (Wording given by Law 4.121 of 1962) [items I-IV: acts the husband could not do without her consent; alienating or encumbering her own immovables; alienating real rights over others' immovables; contracting obligations that may alienate common property]",
+   "claim_type": "provision_in_force",
+   "law": "Civil Code 1916, Art. 242 as amended by Law 4.121 of 1962",
+   "effect": "does_not_restrict",
+   "rule_clause": "not_applicable",
+   "passage_date": null,
+   "promulgation_date": null,
+   "in_force_date": null,
+   "date_note": "Wording of Law 4.121 of 1962, in force in 1989 until the 2002 Civil Code; the 1962 list ends at item IV, 'Contrair obrigações que possam importar em alheação de bens do casal', and drops the original item VII 'Exercer profissão'.",
+   "source_type": "statute_text",
+   "supports": "After 1962 the Civil Code's list of acts needing marital authorization no longer included exercising a profession, so the Civil Code did not restrict her work in 1989."
+  },
+  "C005": {
+   "id": "C005",
+   "agent": "A06/adjudicator",
+   "url": "https://www.planalto.gov.br/ccivil_03/leis/l7855.htm",
+   "doc_sha256": "58b031a8d5294328d3182f925e6cc2d4c2cacee0025db8871372f06e6a5a21f8",
+   "doc_id": "D58b031a8d5",
+   "quote": "Brasília, 24 de outubro de 1989; 168º da Independência e 101º da República.\n\nJOSÉ SARNEY\n\nDorothea Werneck\n\nEste texto não\nsubstitui o publicado no DOU de 25.10.1989",
+   "translation": "Brasília, 24 October 1989 ... This text does not replace the one published in the DOU of 25.10.1989.",
+   "claim_type": "amendment_or_repeal",
+   "law": "Law 7.855 of 24 October 1989 (conversion of Provisional Measure 89 of 1989), Arts. 12-13",
+   "effect": "removes_restriction",
+   "rule_clause": "not_applicable",
+   "passage_date": null,
+   "promulgation_date": "1989-10-24",
+   "in_force_date": "1989-10-25",
+   "date_note": "Same page: header 'LEI Nº 7.855, DE 24 DE OUTUBRO DE 1989. ... Conversão da Medida Provisória nº 89, de 1989'; 'Art. 12. Esta Lei entra em vigor na data de sua publicação.'; 'Art. 13. Revogam-se ... 418 e 446 da CLT e demais disposições em contrário.'",
+   "source_type": "statute_text",
+   "supports": "Congress converted MP 89 into Law 7.855, keeping the repeal of CLT Art. 446 (Art. 13), so the MP's repeal, in force since 25 Sept 1989, did not lapse."
+  },
+  "C006": {
+   "id": "C006",
+   "agent": "A06/adjudicator",
+   "url": "https://www.planalto.gov.br/ccivil_03/constituicao/constituicaocompilado.htm",
+   "doc_sha256": "55e81d1ccdbc5e355a62ad85d6dfd6d48dec927f472a8d1ee4fa017e66b0c798",
+   "doc_id": "D55e81d1ccd",
+   "quote": "§ 5º Os direitos e deveres referentes à sociedade conjugal são\nexercidos igualmente pelo homem e pela mulher.",
+   "translation": "§5. The rights and duties relating to the conjugal partnership are exercised equally by the man and the woman.",
+   "claim_type": "provision_in_force",
+   "law": "Constitution of 1988, Art. 226 §5 (with Art. 5(I): 'homens e mulheres são iguais em direitos e obrigações')",
+   "effect": "does_not_restrict",
+   "rule_clause": "same_for_both_spouses",
+   "passage_date": null,
+   "promulgation_date": null,
+   "in_force_date": null,
+   "date_note": "Promulgated 5 Oct 1988 ('Brasília, 5 de outubro de 1988.' at the end of the same text).",
+   "source_type": "statute_text",
+   "supports": "From October 1988 the Constitution set equal rights and duties of spouses, a general provision arguably making CLT Art. 446 inapplicable even before its express repeal."
+  }
+ },
+ "history": null,
+ "fetches": 5,
+ "refusals": [
+  {
+   "tool": "record_claim",
+   "reason": "promulgation_date 1989-10-24: the year 1989 is not in this quote. Record only dates a quote shows: set it to null, or record a claim whose quote shows the date and name it in date_note (for example 'in force date: see C005')."
+  },
+  {
+   "tool": "record_claim",
+   "reason": "promulgation_date 1988-10-05: the year 1988 is not in this quote. Record only dates a quote shows: set it to null, or record a claim whose quote shows the date and name it in date_note (for example 'in force date: see C005')."
+  }
+ ]
+}

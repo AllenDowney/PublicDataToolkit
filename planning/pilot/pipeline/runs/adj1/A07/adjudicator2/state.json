@@ -1,0 +1,161 @@
+{
+ "claims": {
+  "C001": {
+   "id": "C001",
+   "agent": "A07/adjudicator2",
+   "url": "https://leganews.pro/works/018775ca-5e00-73e4-874e-7375bb91afaf",
+   "doc_sha256": "920e005d416e5750fd15af36f8bc06f99bd72841753b157a521f2f8b9181d42d",
+   "doc_id": "D920e005d41",
+   "quote": "Article. 4. La présente loi entre en vigueur à la date de sa promulgation.\nFait à Kinshasa, le 15 juillet 2016.",
+   "translation": "Art. 4. This law enters into force on the date of its promulgation. Done at Kinshasa, 15 July 2016.",
+   "claim_type": "enactment",
+   "law": "Law 16/008 of 15 July 2016, Art. 4",
+   "effect": "none",
+   "rule_clause": "not_applicable",
+   "passage_date": null,
+   "promulgation_date": "2016-07-15",
+   "in_force_date": "2016-07-15",
+   "date_note": null,
+   "source_type": "official_gazette",
+   "supports": "The law entered into force on promulgation, 15 July 2016, before 1 October 2016."
+  },
+  "C002": {
+   "id": "C002",
+   "agent": "A07/adjudicator2",
+   "url": "https://leganews.pro/works/018775ca-5e00-73e4-874e-7375bb91afaf",
+   "doc_sha256": "920e005d416e5750fd15af36f8bc06f99bd72841753b157a521f2f8b9181d42d",
+   "doc_id": "D920e005d41",
+   "quote": "la suppression de l’autorisation maritale pour la femme mariée et en l’obligation faite aux époux de s’accorder pour tous les actes juridiques dans lesquels ils s’obligent, individuellement ou collectivement;",
+   "translation": "the abolition of marital authorization for the married woman and the obligation on spouses to agree on all legal acts in which they bind themselves, individually or collectively;",
+   "claim_type": "comprehensive_statement",
+   "law": "Law 16/008 of 15 July 2016, Exposé des motifs",
+   "effect": "removes_restriction",
+   "rule_clause": "husband_veto",
+   "passage_date": null,
+   "promulgation_date": null,
+   "in_force_date": null,
+   "date_note": null,
+   "source_type": "official_gazette",
+   "supports": "The legislature's own statement that the law abolishes the wife's marital authorization requirement."
+  },
+  "C003": {
+   "id": "C003",
+   "agent": "A07/adjudicator2",
+   "url": "https://leganews.pro/works/018775ca-5e00-73e4-874e-7375bb91afaf",
+   "doc_sha256": "920e005d416e5750fd15af36f8bc06f99bd72841753b157a521f2f8b9181d42d",
+   "doc_id": "D920e005d41",
+   "quote": "Article. 448. Les époux doivent s’accorder pour tous les actes juridiques dans lesquels ils s’obligent à une prestation qu’ils doivent effectuer.",
+   "translation": "Art. 448. The spouses must agree on all legal acts in which they bind themselves to a performance that they must carry out.",
+   "claim_type": "provision_in_force",
+   "law": "Family Code (Law 87-010), Art. 448 as amended by Law 16/008",
+   "effect": "does_not_restrict",
+   "rule_clause": "same_for_both_spouses",
+   "passage_date": null,
+   "promulgation_date": "2016-07-15",
+   "in_force_date": "2016-07-15",
+   "date_note": "dates: see C001",
+   "source_type": "official_gazette",
+   "supports": "Amended Art. 448 imposes a reciprocal duty to agree on both spouses, replacing the wife-only marital authorization."
+  },
+  "C004": {
+   "id": "C004",
+   "agent": "A07/adjudicator2",
+   "url": "https://leganews.pro/works/018775ca-5e00-73e4-874e-7375bb91afaf",
+   "doc_sha256": "920e005d416e5750fd15af36f8bc06f99bd72841753b157a521f2f8b9181d42d",
+   "doc_id": "D920e005d41",
+   "quote": "Article. 3. Sont abrogés, les articles 288, 358, 359, 360, 418, 419, 421, 450, 497, 501, 515, 531, 537, 835, 915, 916, 917, 918, 919, 920, 921, 922, 930, 931, 932 et 933 de la loi 87-010 du 1er août 1987 portant Code de la famille.",
+   "translation": "Art. 3. Articles 288, ..., 450, ... of Law 87-010 of 1 August 1987 on the Family Code are repealed.",
+   "claim_type": "amendment_or_repeal",
+   "law": "Law 16/008 of 15 July 2016, Art. 3 (repeal of Family Code Art. 450)",
+   "effect": "removes_restriction",
+   "rule_clause": "husband_veto",
+   "passage_date": null,
+   "promulgation_date": "2016-07-15",
+   "in_force_date": "2016-07-15",
+   "date_note": "dates: see C001",
+   "source_type": "official_gazette",
+   "supports": "Art. 450 (cited by earlier researchers) was repealed by Law 16/008."
+  },
+  "C005": {
+   "id": "C005",
+   "agent": "A07/adjudicator2",
+   "url": "https://leganews.pro/works/018775ca-5e00-73e4-874e-7375bb91afaf",
+   "doc_sha256": "920e005d416e5750fd15af36f8bc06f99bd72841753b157a521f2f8b9181d42d",
+   "doc_id": "D920e005d41",
+   "quote": "Article. 444. Le mari est le chef du ménage.\nLes époux se doivent protection mutuelle.",
+   "translation": "Art. 444. The husband is the head of the household. The spouses owe each other mutual protection.",
+   "claim_type": "provision_in_force",
+   "law": "Family Code, Art. 444 as amended by Law 16/008",
+   "effect": "does_not_restrict",
+   "rule_clause": "obedience_clause_no_effect",
+   "passage_date": null,
+   "promulgation_date": "2016-07-15",
+   "in_force_date": "2016-07-15",
+   "date_note": "dates: see C001",
+   "source_type": "official_gazette",
+   "supports": "Husband remains head of household but no obedience duty or consequence for her work is stated; noted only."
+  },
+  "C006": {
+   "id": "C006",
+   "agent": "A07/adjudicator2",
+   "url": "https://leganews.pro/works/018775ca-5e00-73e4-874e-7375bb91afaf",
+   "doc_sha256": "920e005d416e5750fd15af36f8bc06f99bd72841753b157a521f2f8b9181d42d",
+   "doc_id": "D920e005d41",
+   "quote": "Article. 215. Sont incapables aux termes de la loi:\nles mineurs;\nles majeurs aliénés interdits;\nles majeurs faibles d’esprit, prodigues, affaiblis par l’âge ou infirmes placés sous curatelle.",
+   "translation": "Art. 215. The following are incapable under the law: minors; adults of unsound mind under interdiction; adults who are feeble-minded, prodigal, weakened by age or infirm and placed under curatorship.",
+   "claim_type": "provision_in_force",
+   "law": "Family Code, Art. 215 as amended by Law 16/008",
+   "effect": "does_not_restrict",
+   "rule_clause": "other",
+   "passage_date": null,
+   "promulgation_date": null,
+   "in_force_date": null,
+   "date_note": "dates: see C001 (law in force 15 July 2016)",
+   "source_type": "official_gazette",
+   "supports": "General capacity provision: married women are not listed among the legally incapable, so marriage does not limit a woman's capacity to contract (including for work or trade)."
+  },
+  "C007": {
+   "id": "C007",
+   "agent": "A07/adjudicator2",
+   "url": "https://www.village-justice.com/articles/capacite-juridique-femme-mariee-pouvoir-conclure-contrat-travail,47000.html",
+   "doc_sha256": "ff7ec1a1d5d6ed3f940bd0f1a52f3d0f834a283010d02640936bd0fb5207322c",
+   "doc_id": "Dff7ec1a1d5",
+   "quote": "Dans cette énonciation, la femme mariée n’est pas répertoriée comme incapable, bien au contraire elle est totalement capable de conclure valablement un contrat de travail sans préalablement obtenir l’autorisation de son mari.",
+   "translation": "In this list, the married woman is not listed as incapable; on the contrary she is fully capable of validly concluding an employment contract without first obtaining her husband's authorization.",
+   "claim_type": "comprehensive_statement",
+   "law": "Family Code Art. 215 as amended by Law 16/008; Labour Code Art. 6",
+   "effect": "does_not_restrict",
+   "rule_clause": "other",
+   "passage_date": null,
+   "promulgation_date": null,
+   "in_force_date": null,
+   "date_note": null,
+   "source_type": "scholarly",
+   "supports": "Secondary source (Village de la Justice article by two Congolese jurists) reads the amended Code as allowing a married woman to sign an employment contract without marital authorization."
+  }
+ },
+ "history": null,
+ "fetches": 5,
+ "refusals": [
+  {
+   "tool": "fetch_document",
+   "reason": "Network error: ConnectError"
+  },
+  {
+   "tool": "fetch_document",
+   "reason": "Network error: ConnectError"
+  },
+  {
+   "tool": "record_claim",
+   "reason": "promulgation_date 2016-07-15: the year 2016 is not in this quote. Record only dates a quote shows: set it to null, or record a claim whose quote shows the date and name it in date_note (for example 'in force date: see C005')."
+  },
+  {
+   "tool": "record_claim",
+   "reason": "promulgation_date 2016-07-15: the year 2016 is not in this quote. Record only dates a quote shows: set it to null, or record a claim whose quote shows the date and name it in date_note (for example 'in force date: see C005')."
+  },
+  {
+   "tool": "record_claim",
+   "reason": "promulgation_date 2016-07-15: the year 2016 is not in this quote. Record only dates a quote shows: set it to null, or record a claim whose quote shows the date and name it in date_note (for example 'in force date: see C005')."
+  }
+ ]
+}

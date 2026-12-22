@@ -1,0 +1,146 @@
+{
+ "claims": {
+  "C001": {
+   "id": "C001",
+   "agent": "A05/adjudicator",
+   "url": "https://www.lexivox.org/norms/BO-COD-DL10426.html",
+   "doc_sha256": "958c295406932cdd337c7ee2a1b76948be1723bc4dbf507e7a928c6c9b7cf989",
+   "doc_id": "D958c295406",
+   "quote": "Artículo 99°.- (Ejercicio de una profesion u oficio) \nCada cónyuge puede ejercer libremente la profesión u oficio que elija o haya elegido antes del matrimonio, salvo que uno de ellos obtenga, en interés de la comunidad familiar, una prohibición expresa respecto al otro.\n\nEn particular el marido puede obtener que se restrinja o no se permita a la mujer el ejercicio de cierta profesión u oficio, por razones de moralidad o cuando resulte gravemente perjudicada la función que le señala el articulo anterior.",
+   "translation": "Art. 99 (Exercise of a profession or trade). Each spouse may freely exercise the profession or trade he or she chooses or chose before marriage, unless one of them obtains, in the interest of the family community, an express prohibition regarding the other. In particular the husband may obtain that the wife's exercise of a certain profession or trade be restricted or not permitted, for reasons of morality or when the function assigned to her by the preceding article [her role in the home] is seriously harmed.",
+   "claim_type": "provision_in_force",
+   "law": "Family Code (Decreto Ley 10426 of 23 Aug 1972, raised to statute by Ley 996 of 1988), Art. 99, second paragraph",
+   "effect": "restricts",
+   "rule_clause": "husband_veto",
+   "passage_date": null,
+   "promulgation_date": null,
+   "in_force_date": null,
+   "date_note": "Code dated 23 August 1972 per the document's title (Lexivox).",
+   "source_type": "statute_text",
+   "supports": "The 1972 Family Code's Art. 99 para. 2 gives only the husband a right to obtain a restriction or prohibition of the wife's profession or trade, a husband's veto (rule 1) even though exercised through a court."
+  },
+  "C002": {
+   "id": "C002",
+   "agent": "A05/adjudicator",
+   "url": "https://repositorio.uasb.edu.bo/server/api/core/bitstreams/2a74e7ae-d3b6-4cc2-a647-eefb0ef5688c/content",
+   "doc_sha256": "b4d764a1a99a27c2ae013cc107affe904f966652a6707795a68b8c7eab26df47",
+   "doc_id": "Db4d764a1a9",
+   "quote": "Este párrafo fue declarado inconstitucional por el Tribunal Constitucional de \nBolivia mediante Sentencia Constitucional 0058/2003 con el fundamento de que \n“hace una distinción injusta en razón del sexo, privilegiando al marido y \ncolocando a la esposa en una situación inferior, sin ninguna justificación \nrazonable”.",
+   "translation": "This paragraph was declared unconstitutional by the Constitutional Tribunal of Bolivia by Constitutional Judgment 0058/2003, on the ground that it 'makes an unjust distinction on the basis of sex, privileging the husband and placing the wife in an inferior position, without any reasonable justification'.",
+   "claim_type": "amendment_or_repeal",
+   "law": "Constitutional Tribunal, Sentencia Constitucional 0058/2003 (on Family Code Art. 99, second paragraph)",
+   "effect": "removes_restriction",
+   "rule_clause": "husband_veto",
+   "passage_date": null,
+   "promulgation_date": null,
+   "in_force_date": null,
+   "date_note": "Year 2003 from the judgment number; exact date: see Dermizaky claim.",
+   "source_type": "scholarly",
+   "supports": "Secondary source (UASB master's thesis) stating that SC 0058/2003 declared the husband's-veto paragraph of Art. 99 unconstitutional."
+  },
+  "C003": {
+   "id": "C003",
+   "agent": "A05/adjudicator",
+   "url": "https://www.cepc.gob.es/sites/default/files/2021-12/27225pablodermizakyperedoaijc12.pdf",
+   "doc_sha256": "5a896ddbbe597959900ae7e64abe244f908f150b42ebd6121f8fd4f078f3ad26",
+   "doc_id": "D5a896ddbbe",
+   "quote": "0491/2003-R, de 15 de abril, y 0058/2003, de 25 de junio.",
+   "translation": "[Constitutional judgments] 0491/2003-R, of 15 April, and 0058/2003, of 25 June.",
+   "claim_type": "dating_evidence",
+   "law": "Constitutional Tribunal, Sentencia Constitucional 0058/2003",
+   "effect": "none",
+   "rule_clause": "not_applicable",
+   "passage_date": null,
+   "promulgation_date": null,
+   "in_force_date": null,
+   "date_note": "Judgment dated 25 June 2003 (year from the judgment number 0058/2003 in the quote).",
+   "source_type": "scholarly",
+   "supports": "Secondary source (Dermizaky Peredo, Anuario Iberoamericano de Justicia Constitucional 2008) dates SC 0058/2003 to 25 June 2003."
+  },
+  "C004": {
+   "id": "C004",
+   "agent": "A05/adjudicator",
+   "url": "https://www.cepc.gob.es/sites/default/files/2021-12/27225pablodermizakyperedoaijc12.pdf",
+   "doc_sha256": "5a896ddbbe597959900ae7e64abe244f908f150b42ebd6121f8fd4f078f3ad26",
+   "doc_id": "D5a896ddbbe",
+   "quote": "«II. La sentencia que declara la inconstitucionalidad de una ley,\ndecreto o cualquier género de resolución no judicial, hace inaplicable\nla norma impugnada y surte plenos efectos respecto a todos.",
+   "translation": "II. A judgment that declares a law, decree or any kind of non-judicial resolution unconstitutional makes the challenged norm inapplicable and has full effect with respect to everyone.",
+   "claim_type": "context",
+   "law": "Constitución Política del Estado (1967, as reformed), Art. 121-II",
+   "effect": "none",
+   "rule_clause": "not_applicable",
+   "passage_date": null,
+   "promulgation_date": null,
+   "in_force_date": null,
+   "date_note": null,
+   "source_type": "scholarly",
+   "supports": "Under the Constitution then in force, a declaration of unconstitutionality makes the norm inapplicable erga omnes, so SC 0058/2003 removed Art. 99 para. 2 for everyone."
+  },
+  "C005": {
+   "id": "C005",
+   "agent": "A05/adjudicator",
+   "url": "https://www.cepc.gob.es/sites/default/files/2021-12/25853aijc011009.pdf",
+   "doc_sha256": "ad2b2915d8455c6354610f3911dffbfffa705938feed0e472e9ef004c3881630",
+   "doc_id": "Dad2b2915d8",
+   "quote": "en su SC 0058/2003 25 de junio, emitida\nal conocer y resolver el recurso directo o abstracto de inconstitucionalidad\nplanteado por la Defensoría del Pueblo impugnando las normas previstas\npor el art. 99 del Código de Familia, por establecer un tratamiento dis-\ncriminatorio para las cónyuges mujeres en el ejercicio de la profesión u\noficio.",
+   "translation": "in its SC 0058/2003 of 25 June, issued on hearing and deciding the direct or abstract action of unconstitutionality brought by the Ombudsman's Office challenging the provisions of Art. 99 of the Family Code, for establishing discriminatory treatment of wives in the exercise of a profession or trade.",
+   "claim_type": "amendment_or_repeal",
+   "law": "Constitutional Tribunal, Sentencia Constitucional 0058/2003 of 25 June 2003 (abstract review of Family Code Art. 99)",
+   "effect": "removes_restriction",
+   "rule_clause": "husband_veto",
+   "passage_date": null,
+   "promulgation_date": "2003-06-25",
+   "in_force_date": "2003-06-25",
+   "date_note": "Date of judgment 25 June 2003 shown in quote. Under CPE Art. 121-II (C004) an unconstitutionality declaration has erga omnes effect; treated as effective from the judgment; publication/notification date not established, but any plausible lag falls well before 1 Oct 2003.",
+   "source_type": "scholarly",
+   "supports": "Secondary source (Rivera Santiváñez, then a Constitutional Tribunal magistrate, in Anuario Iberoamericano de Justicia Constitucional) states SC 0058/2003 of 25 June 2003 decided the Ombudsman's abstract challenge to Art. 99 for discriminating against wives; with C002 it shows the husband's-veto paragraph was struck down."
+  },
+  "C006": {
+   "id": "C006",
+   "agent": "A05/adjudicator",
+   "url": "https://www.lexivox.org/norms/BO-CPE-20090207.html",
+   "doc_sha256": "8ac80c8e81615b4ebfb187c22d8bf7bb8d1f92c68699d88df0872d5dbcee0492",
+   "doc_id": "D8ac80c8e81",
+   "quote": "El matrimonio entre una mujer y un hombre se constituye por vínculos jurídicos y se basa en la igualdad de derechos y deberes de los cónyuges.",
+   "translation": "Marriage between a woman and a man is constituted by legal ties and is based on the equality of rights and duties of the spouses.",
+   "claim_type": "provision_in_force",
+   "law": "Constitución Política del Estado 2009 (7 Feb 2009), Art. 63-I",
+   "effect": "does_not_restrict",
+   "rule_clause": "same_for_both_spouses",
+   "passage_date": null,
+   "promulgation_date": null,
+   "in_force_date": null,
+   "date_note": "Constitution dated 7 February 2009 per the document title (Lexivox).",
+   "source_type": "statute_text",
+   "supports": "From February 2009 the Constitution bases marriage on equal rights and duties of the spouses, reinforcing that no husband's veto applied in 2009-2014."
+  }
+ },
+ "history": null,
+ "fetches": 13,
+ "refusals": [
+  {
+   "tool": "record_claim",
+   "reason": "passage_date 1972-08-23: the year 1972 is not in this quote. Record only dates a quote shows: set it to null, or record a claim whose quote shows the date and name it in date_note (for example 'in force date: see C005')."
+  },
+  {
+   "tool": "fetch_document",
+   "reason": "The page has almost no extractable text (it may need JavaScript, or be a scanned image)."
+  },
+  {
+   "tool": "fetch_document",
+   "reason": "The page has almost no extractable text (it may need JavaScript, or be a scanned image)."
+  },
+  {
+   "tool": "fetch_document",
+   "reason": "The page has almost no extractable text (it may need JavaScript, or be a scanned image)."
+  },
+  {
+   "tool": "fetch_document",
+   "reason": "HTTP 403; the site requires a human check"
+  },
+  {
+   "tool": "record_claim",
+   "reason": "promulgation_date 2009-02-07: the year 2009 is not in this quote. Record only dates a quote shows: set it to null, or record a claim whose quote shows the date and name it in date_note (for example 'in force date: see C005')."
+  }
+ ]
+}

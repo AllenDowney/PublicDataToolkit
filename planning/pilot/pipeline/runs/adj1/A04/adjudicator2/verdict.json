@@ -1,0 +1,20 @@
+{
+ "spans": [
+  {
+   "from_report_year": 1971,
+   "to_report_year": 1973,
+   "status": "restricted",
+   "claim_ids": [
+    "C001",
+    "C002",
+    "C003",
+    "C004",
+    "C006",
+    "C007"
+   ],
+   "reason_type": "reading",
+   "reason": "The three dates (1 Oct 1970, 1971, 1972) all precede 2 April 1973, when the 1972 Family and Commercial Codes entered into force (DL 10426 Arts. 2-3, which also abrogate the 1834 Commercial Code and the family provisions of the Civil Code, showing they were still in force). Until then Commercial Code Art. 3 let a married woman be a merchant only if her husband authorized her by public deed (a husband's veto). The only contrary text, the 1936 decree (Art. 1: woman may practise a profession or industry), is recorded by the Gaceta Oficial and by a scholarly article as never applied or never in force, and nothing found shows that any text repealed Art. 3 earlier. A 'not restricted' reading for these years has no text behind it."
+  }
+ ],
+ "notes": "Weak points: (1) I could not fetch a primary text of the 1831 Civil Code (sites blocked); Art. 130 (obedience) is quoted from a UNFPA secondary source and is coded as no effect by itself; the restriction rests on Commercial Code Art. 3 (Lexivox transcription, OCR errors; the DL 10426 Art. 3 cites the code as of 13 April 1834 while Lexivox titles it 13 November 1834). (2) The 1936 decree's non-application rests on a Gaceta Oficial editorial note and one scholarly article; a court decision or legal history showing how courts treated wives' trade or profession in 1950-72 (or a 1945/1947 constitutional or statutory change) would test it. (3) The 1936 decree was not formally repealed as far as found. (4) 1973 Family Code Art. 99 (husband may obtain a restriction) keeps the restriction from 2 April 1973, outside the years asked."
+}

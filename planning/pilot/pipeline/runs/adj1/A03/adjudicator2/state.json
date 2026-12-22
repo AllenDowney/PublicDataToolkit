@@ -1,0 +1,182 @@
+{
+ "claims": {
+  "C001": {
+   "id": "C001",
+   "agent": "A03/adjudicator2",
+   "url": "https://tpr.be/wp-content/uploads/tpr/1966/Moderne-tendensen-van-het-huwelijksstatuut.pdf",
+   "doc_sha256": "d0b8c01521c0d7c07cdbea5bf323accfaece543cb98a7c38d7437358c5dfedff",
+   "doc_id": "Dd0b8c01521",
+   "quote": "De wet van 30 april 1958 schaft natuurlijk deze ongelijkheid af, vermits artikel 215 B.W. bepaalt : ,iedere echtgenoot heeft het recht een beroep, een nijverheidsbedrijf of een handelsbedrijf uit te oefenen, zonder toestemrning van de andere echtgenoot\".",
+   "translation": "The law of 30 April 1958 of course abolishes this inequality, since Article 215 of the Civil Code provides: 'each spouse has the right to practise a profession, an industry or a trade, without the consent of the other spouse'.",
+   "claim_type": "provision_in_force",
+   "law": "Civil Code, Art. 215 (law of 30 April 1958)",
+   "effect": "does_not_restrict",
+   "rule_clause": "same_for_both_spouses",
+   "passage_date": null,
+   "promulgation_date": null,
+   "in_force_date": null,
+   "date_note": "Law date 30 April 1958 shown in quote; entry into force (MB 10 May 1958) not shown in any fetched quote; precedes 1970 in any case.",
+   "source_type": "scholarly",
+   "supports": "Art. 215 as introduced in 1958 gives each spouse equally the right to work without the other's consent, abolishing the earlier wife-only requirement (Renard 1966, quoting the text)."
+  },
+  "C002": {
+   "id": "C002",
+   "agent": "A03/adjudicator2",
+   "url": "https://tpr.be/wp-content/uploads/tpr/1976/Gelijkheid-van-man-en-vrouw-en-het-Burgerlijk-Wetboek.pdf",
+   "doc_sha256": "cc05e324632209d0a69fcb6305f366704b9c5d5964b9d30580ff751a5758946e",
+   "doc_id": "Dcc05e32463",
+   "quote": "Voortaan heeft iedere echtgenoot het recht een beroep, nijverheids­ of handelsbedrijf uit te oefenen zonder toestemming van de andere echtgenoot;",
+   "translation": "From now on each spouse has the right to practise a profession, industry or trade without the consent of the other spouse;",
+   "claim_type": "comprehensive_statement",
+   "law": "Civil Code, Art. 215 (law of 30 April 1958)",
+   "effect": "does_not_restrict",
+   "rule_clause": "same_for_both_spouses",
+   "passage_date": null,
+   "promulgation_date": null,
+   "in_force_date": null,
+   "date_note": null,
+   "source_type": "scholarly",
+   "supports": "Confirms (1976 article) that the 1958 Art. 215 is reciprocal; recourse to the court is open to 'the other spouse' (either one)."
+  },
+  "C003": {
+   "id": "C003",
+   "agent": "A03/adjudicator2",
+   "url": "https://tpr.be/wp-content/uploads/tpr/1966/Moderne-tendensen-van-het-huwelijksstatuut.pdf",
+   "doc_sha256": "d0b8c01521c0d7c07cdbea5bf323accfaece543cb98a7c38d7437358c5dfedff",
+   "doc_id": "Dd0b8c01521",
+   "quote": "Vroeger mocht de vrouw, zelfs indien zij van goederen gescheiden was, geen enkel beroep uitoefenen zonder de toestemming van haar man, terwijl hij integendeel volledig vrij bleef wat het beroep van zijn keuze betreft.",
+   "translation": "Formerly the wife, even if separated as to property, could not practise any profession without her husband's consent, whereas he remained entirely free as to the profession of his choice.",
+   "claim_type": "amendment_or_repeal",
+   "law": "Law of 30 April 1958 (formerly Civil Code Art. 223a-b, law of 20 July 1932)",
+   "effect": "removes_restriction",
+   "rule_clause": "husband_veto",
+   "passage_date": null,
+   "promulgation_date": null,
+   "in_force_date": null,
+   "date_note": "The 1958 law is named in the next sentence of the same source (C001); date of entry into force not shown.",
+   "source_type": "scholarly",
+   "supports": "The husband's veto existed before 1958 and the 1958 law abolished it, well before the years in question."
+  },
+  "C004": {
+   "id": "C004",
+   "agent": "A03/adjudicator2",
+   "url": "https://tpr.be/wp-content/uploads/tpr/1966/Moderne-tendensen-van-het-huwelijksstatuut.pdf",
+   "doc_sha256": "d0b8c01521c0d7c07cdbea5bf323accfaece543cb98a7c38d7437358c5dfedff",
+   "doc_id": "Dd0b8c01521",
+   "quote": "Dit voorbehoud bestaat trouwens oak met betrekking tot het bij art. 215 B.W. aan de vrouw toegekend recht om een beroep of handel uit te oefenen zonder de toestemming van haar echtgenoot;",
+   "translation": "This reservation also exists with respect to the right granted to the wife by Art. 215 to practise a profession or trade without her husband's consent; [if the wife married in community has not obtained that consent, she can, as to her profession or trade, bind only the bare ownership of her own goods].",
+   "claim_type": "context",
+   "law": "Civil Code, Art. 215 with Art. 226 quinquies (1958)",
+   "effect": "none",
+   "rule_clause": "other",
+   "passage_date": null,
+   "promulgation_date": null,
+   "in_force_date": null,
+   "date_note": null,
+   "source_type": "scholarly",
+   "supports": "Under community regime a wife acting without her husband's consent has limited credit/asset power for her trade, but the right to work itself is stated to be without his consent; this is a financial limit, not a veto on employment."
+  },
+  "C005": {
+   "id": "C005",
+   "agent": "A03/adjudicator2",
+   "url": "https://bib.kuleuven.be/rbib/collectie/archieven/boeken/jbb-reformedroits-1977.pdf",
+   "doc_sha256": "9496e8770c6668e70bfb2daca7c903663e748540d1b94ac5a585353f429e252b",
+   "effect": "does_not_restrict",
+   "promulgation_date": null,
+   "supports": "The 1976 text keeps the symmetrical right; status is unchanged by the 1976 reform.",
+   "rule_clause": "same_for_both_spouses",
+   "doc_id": "D9496e8770c",
+   "in_force_date": null,
+   "date_note": "Promulgation 14 July 1976 and publication 18 Sept 1976: see C007.",
+   "quote": "Art. 216. § 1er. Chaque époux a le droit d'exercer une profession sans l'accord de son conjoint.",
+   "claim_type": "provision_in_force",
+   "passage_date": null,
+   "translation": "Art. 216. § 1. Each spouse has the right to practise a profession without the agreement of his or her spouse.",
+   "law": "Civil Code, Art. 216 (law of 14 July 1976)",
+   "source_type": "statute_text",
+   "revisions": [
+    {
+     "promulgation_date": "1976-07-14",
+     "date_note": "promulgation and publication dates: see C007"
+    }
+   ]
+  },
+  "C006": {
+   "id": "C006",
+   "agent": "A03/adjudicator2",
+   "url": "https://bib.kuleuven.be/rbib/collectie/archieven/boeken/jbb-reformedroits-1977.pdf",
+   "doc_sha256": "9496e8770c6668e70bfb2daca7c903663e748540d1b94ac5a585353f429e252b",
+   "doc_id": "D9496e8770c",
+   "quote": "Article 1er. - Les articles 212 à 226septies, introduits dans le Code civil par les articles 1er et 8 de la loi du 30 avril 1958 relative aux droits et devoirs respectifs des époux, sont remplacés par les dispositions suivantes",
+   "translation": "Article 1. The articles 212 to 226septies, introduced into the Civil Code by articles 1 and 8 of the law of 30 April 1958 on the respective rights and duties of spouses, are replaced by the following provisions",
+   "claim_type": "enactment",
+   "law": "Law of 14 July 1976",
+   "effect": "none",
+   "rule_clause": "not_applicable",
+   "passage_date": null,
+   "promulgation_date": null,
+   "in_force_date": null,
+   "date_note": null,
+   "source_type": "scholarly",
+   "supports": "The 1976 law replaced the 1958 Arts. 212-226septies (including 215 and 226quinquies), the provisions cited by earlier researchers; 1958 law Arts. 1 and 8 are the source of those articles."
+  },
+  "C007": {
+   "id": "C007",
+   "agent": "A03/adjudicator2",
+   "url": "https://bib.kuleuven.be/rbib/collectie/archieven/boeken/raucent-regimesmatrimoniaux-1986.pdf",
+   "doc_sha256": "94998d09c01f6a7ee91211dae42ddaf34039dfcbbb0628ea7f2a47afe722a177",
+   "doc_id": "D94998d09c0",
+   "quote": "La loi est promulguée Ie 14 juillet 1976 et publiée au Moniteur du 18 septembre 1976.",
+   "translation": "The law was promulgated on 14 July 1976 and published in the Moniteur of 18 September 1976.",
+   "claim_type": "dating_evidence",
+   "law": "Law of 14 July 1976",
+   "effect": "none",
+   "rule_clause": "not_applicable",
+   "passage_date": null,
+   "promulgation_date": "1976-07-14",
+   "in_force_date": null,
+   "date_note": "Publication 1976-09-18 shown in quote; no entry-into-force clause found in the law text (C006 shows no date clause); under the general Belgian rule, about 10 days after publication (late Sept 1976), not established by a quote. Status is the same before and after.",
+   "source_type": "scholarly",
+   "supports": "Promulgation 14 July 1976, publication 18 September 1976 of the reform that replaced Arts. 212-226septies."
+  },
+  "C008": {
+   "id": "C008",
+   "agent": "A03/adjudicator2",
+   "url": "https://www.persee.fr/doc/ridc_0035-3337_1971_num_23_3_16088",
+   "doc_sha256": "4891d59da931ab0790ae54502bf0c652ddca017dcd2de3379c6a71ef71f50fbe",
+   "doc_id": "D4891d59da9",
+   "quote": "Mais, réciproquement, la femme peut s'opposer à l'exercice de la profession choisie par le mari, dans les mêmes conditions, de sorte qu'il y a égalité entre les époux.",
+   "translation": "But, reciprocally, the wife may oppose her husband's exercise of the profession he has chosen, on the same conditions, so that there is equality between the spouses.",
+   "claim_type": "comprehensive_statement",
+   "law": "Civil Code, Art. 215 (law of 30 April 1958)",
+   "effect": "does_not_restrict",
+   "rule_clause": "same_for_both_spouses",
+   "passage_date": null,
+   "promulgation_date": null,
+   "in_force_date": null,
+   "date_note": null,
+   "source_type": "scholarly",
+   "supports": "A 1971 review describing the law then in force (before the 1976 reform): the husband's recourse against his wife's profession is mirrored by hers, so equal."
+  }
+ },
+ "history": null,
+ "fetches": 8,
+ "refusals": [
+  {
+   "tool": "record_claim",
+   "reason": "The quote is not in the archived text of this document. Copy it exactly (the part not found begins: 'iedere echtgenoot mag door de rechtbank van eerste aanleg aan de\\nandere echtgeno')."
+  },
+  {
+   "tool": "record_claim",
+   "reason": "The quote is not in the archived text of this document. Copy it exactly (the part not found begins: 'heeft de in gemeenschap van goederen gehuwde vrouw die toestem\\xad\\nming niet gekreg')."
+  },
+  {
+   "tool": "record_claim",
+   "reason": "The quote is not in the archived text of this document. Copy it exactly (the part not found begins: 'iedere echtgenoot mag door de rechtbank van eerste aanleg aan de andere echtgeno')."
+  },
+  {
+   "tool": "record_claim",
+   "reason": "promulgation_date 1976-07-14: the year 1976 is not in this quote. Record only dates a quote shows: set it to null, or record a claim whose quote shows the date and name it in date_note (for example 'in force date: see C005')."
+  }
+ ]
+}

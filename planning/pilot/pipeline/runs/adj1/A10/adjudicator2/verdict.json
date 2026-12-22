@@ -1,0 +1,19 @@
+{
+ "spans": [
+  {
+   "from_report_year": 1986,
+   "to_report_year": 1988,
+   "status": "restricted",
+   "claim_ids": [
+    "C001",
+    "C002",
+    "C003",
+    "C004",
+    "C005"
+   ],
+   "reason_type": "date",
+   "reason": "Art. 167 ZGB in its 1907 text made a wife's profession or trade depend on the husband's permission, with a court able to authorise her only if he refused (husband's veto, rule clause 1). It stayed unchanged until the Federal Act of 5 October 1984 (AS 1986 122), which entered into force on 1 January 1988 and replaced it with a symmetric consideration clause. The 1 October dates of 1985, 1986 and 1987 all precede 1 Jan 1988, so the new text counts only from report year 1989; a not-restricted reading for 1986-1988 treats the 1984 enactment date as the change date, which is wrong."
+  }
+ ],
+ "notes": "The 1984 Act was passed 5 Oct 1984 and put to a referendum (22 Sept 1985 per a search summary, not verified from a fetched primary text). Entry into force 1 Jan 1988 is from the Fedlex consolidated-text footnote, JAAC 51.24 and the Schulthess reprint. I did not locate the text of a 'Federal Law of 16 October 1984' and could not fetch the AS 1986 122 original (Fedlex requires JavaScript); the cited law is probably the 5 Oct 1984 act. Not checked: whether the 1981 equal-rights article (Art. 4 para 2 BV) was read by courts as displacing old Art. 167 before 1988; no evidence found that it did, and rule 12 requires a provision that makes the restriction inapplicable. The 1907 text was drawn from a transcription and a reprint; no intermediate amendment to Art. 167 was found."
+}

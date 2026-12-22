@@ -1,0 +1,20 @@
+{
+ "spans": [
+  {
+   "from_report_year": 2004,
+   "to_report_year": 2015,
+   "status": "not_restricted",
+   "claim_ids": [
+    "C001",
+    "C002",
+    "C003",
+    "C004",
+    "C005",
+    "C006"
+   ],
+   "reason_type": "date",
+   "reason": "Family Code Art. 99 para. 2 gave the husband alone the right to have the wife's profession restricted or barred (a husband's veto), but the Constitutional Tribunal struck it down in SC 0058/2003 of 25 June 2003 on the Ombudsman's abstract challenge. Under CPE Art. 121-II that declaration had erga omnes effect, so by 1 October 2003 the veto was inapplicable; what remained of Art. 99 (para. 1) treats both spouses alike, and from 2009 CPE Art. 63-I bases marriage on spousal equality. Coding restricted for 2004 onward reads the Code's unannotated text and ignores the 2003 annulment (or dates it too late)."
+  }
+ ],
+ "notes": "The text of SC 0058/2003 itself could not be fetched (jurisprudenciaconstitucional.com renders by JavaScript; juristeca blocked). Its date (25 June 2003), its subject (Ombudsman's abstract challenge to Art. 99) and its holding (para. 2 unconstitutional as sex discrimination) rest on three secondary sources: Dermizaky Peredo and Rivera Santiváñez (Anuario Iberoamericano de Justicia Constitucional) and a UASB thesis. Whether the Tribunal annulled only para. 2 or all of Art. 99 is not confirmed from the judgment; either way no husband's veto remained. The notification/Gaceta Constitucional publication date was not established; any normal lag would still fall before 1 October 2003, but if publication came after that date, report year 2004 would be restricted. Reading the judgment on the TCP database would settle both points. Lexivox's 1972 Code text still prints Art. 99 para. 2 without annotation."
+}

@@ -159,6 +159,8 @@ def classify(run: str, source_run: str):
                     cls = "pending"
                 elif final == "ambiguous":
                     cls = "ambiguous"
+                elif a in ("unknown", "disputed"):
+                    cls = "agent unknown"
                 elif final == a:
                     cls = "benchmark wrong"
                 elif final == b:

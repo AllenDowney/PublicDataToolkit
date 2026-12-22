@@ -1,0 +1,21 @@
+{
+ "spans": [
+  {
+   "from_report_year": 1997,
+   "to_report_year": 1997,
+   "status": "restricted",
+   "claim_ids": [
+    "C002",
+    "C004",
+    "C005",
+    "C006",
+    "C007",
+    "C001",
+    "C003"
+   ],
+   "reason_type": "date",
+   "reason": "On 1 October 1996 Art. 6 of the 1913 Commercial Code, which required the husband's consent for a married woman to trade, was still in force (C002). The new Commercial Code (Law 15-95), whose Art. 17 lets a married woman trade without his authorization and whose Art. 733 repeals the 1913 code, entered into force on publication (Art. 735) in BO 4418 of 3 October 1996, two days after the reference date (C004-C007). DOC Art. 726 had already been repealed in 1995 (C001, C003), and the Labour Code Art. 9 dates from 2003-2004, so 'not restricted' rests on applying Art. 17 before it took effect."
+  }
+ ],
+ "notes": "The status turns on two days: Law 15-95 was promulgated on 1 August 1996 but published and in force on 3 October 1996. Report year 1998 would be not restricted on the commercial-code point. The text of old Art. 6 is established from a secondary source (HCP study, C002) and course notes, not from the 1913 gazette; a course note quotes it as applying 'quels que soient les dispositions de son statut personnel', i.e. also to Moroccan Muslim women despite the Moudawana's separation of property (Art. 35). A reader could check the original 1913 dahir text and any case law on whether Art. 6 was applied to Muslim Moroccan women. No Moudawana (1957, amended 1993) provision attaching a legal consequence to the wife's work was found or relied on; the husband's obedience rights there would not by themselves be a restriction."
+}

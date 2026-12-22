@@ -1,0 +1,160 @@
+{
+ "claims": {
+  "C001": {
+   "id": "C001",
+   "agent": "A09/adjudicator2",
+   "url": "https://e-commerce-houda.over-blog.com/pages/Droit-des-obligations-et-des-contrats-marocain-louage-5244052.html",
+   "doc_sha256": "e7b62b25d47876efe78ed08224f2deedabbaca81302da00e2bc6edb6e1ebb669",
+   "doc_id": "De7b62b25d4",
+   "quote": "La femme mariée ne peut engager ses services comme nourrice ou autrement qu'avec l'autorisation de son mari. Ce dernier a le droit de résoudre l'engagement qui\n    aurait été conclu sans son aveu.",
+   "translation": "A married woman may not hire out her services as a wet nurse or otherwise except with her husband's authorization. He has the right to terminate an engagement concluded without his consent.",
+   "claim_type": "provision_in_force",
+   "law": "Code of Obligations and Contracts (1913), Art. 726 (original text)",
+   "effect": "restricts",
+   "rule_clause": "husband_veto",
+   "passage_date": null,
+   "promulgation_date": null,
+   "in_force_date": null,
+   "date_note": "Original 1913 text; repealed in 1995, see the repeal claim.",
+   "source_type": "other",
+   "supports": "Before its repeal, Art. 726 DOC gave the husband a veto over his wife's employment (blog reproduction of the original text)."
+  },
+  "C002": {
+   "id": "C002",
+   "agent": "A09/adjudicator2",
+   "url": "https://aeh.ma/wp-content/uploads/2022/03/Code-des-Obligations-et-des-Contrats-FR.pdf",
+   "doc_sha256": "82b943b2ec39a4c746ae007a2f286eb60416a25ab1310e9b50065acdc79225b3",
+   "doc_id": "D82b943b2ec",
+   "quote": "Dahir n° 1-95-153 du 13 rabii I 1416 (11 août 1995) portant promulgation de la loi n° 25-95 abrogeant l’article 726 du code \ndes obligations et contrats; Bulletin Officiel n° 4323 du 10 rabii II \n1416 (6 septembre 1995), p.602;",
+   "translation": "Dahir no. 1-95-153 of 13 Rabii I 1416 (11 August 1995) promulgating Law no. 25-95 repealing Article 726 of the Code of Obligations and Contracts; Official Bulletin no. 4323 of 6 September 1995, p. 602.",
+   "claim_type": "amendment_or_repeal",
+   "law": "Law 25-95 / Dahir 1-95-153 repealing Code of Obligations and Contracts Art. 726",
+   "effect": "removes_restriction",
+   "rule_clause": "husband_veto",
+   "passage_date": null,
+   "promulgation_date": "1995-08-11",
+   "in_force_date": null,
+   "date_note": "Published 1995-09-06 in BO 4323; entry into force on or before 1995-10-01 either way (published before 1 Oct 1995), so no restriction under Art. 726 on 1 Oct 1996.",
+   "source_type": "government_publication",
+   "supports": "Art. 726 DOC was repealed by Law 25-95, published 6 Sept 1995, so it was not in force on 1 Oct 1996."
+  },
+  "C003": {
+   "id": "C003",
+   "agent": "A09/adjudicator2",
+   "url": "https://www.hcp.ma/file/231184/",
+   "doc_sha256": "97595bebeab37ecf27c6fbcf42a9181237e97e9728301606bae2179d21442c5e",
+   "doc_id": "D97595bebea",
+   "quote": "Le code de commerce interdisait par son article 6 à la femme \nl’exercice des activités commerciales sans le consentement de son mari. \nCette disposition qui a fait l’objet de critiques virulentes de la part des \nassociations féminines a été supprimée dans le nouveau code du \ncommerce.",
+   "translation": "The commercial code prohibited, in its Article 6, the wife from engaging in commercial activities without her husband's consent. This provision, heavily criticised by women's associations, was removed in the new commercial code.",
+   "claim_type": "provision_in_force",
+   "law": "Commercial Code (Dahir of 12 August 1913), Art. 6",
+   "effect": "restricts",
+   "rule_clause": "husband_veto",
+   "passage_date": null,
+   "promulgation_date": null,
+   "in_force_date": null,
+   "date_note": "Secondary source (Haut-Commissariat au Plan study); the 1913 text itself was not retrieved. In force until replaced by Law 15-95, see the claim on Art. 735.",
+   "source_type": "government_publication",
+   "supports": "Until the 1996 Commercial Code, a married woman needed her husband's consent to engage in commerce (secondary source)."
+  },
+  "C004": {
+   "id": "C004",
+   "agent": "A09/adjudicator2",
+   "url": "https://www.revisorhouse.ma/wp-content/uploads/2017/01/CODE-DE-COMMERCE.pdf",
+   "doc_sha256": "25d01bea641381272650b1e6bec4c9b12cb1fbff2a7116cef2e51295dd7a6a9b",
+   "effect": "removes_restriction",
+   "passage_date": null,
+   "doc_id": "D25d01bea64",
+   "promulgation_date": null,
+   "rule_clause": "not_applicable",
+   "source_type": "official_gazette",
+   "translation": "Article 17: A married woman may engage in commerce without her husband's authorization. Any contrary agreement is deemed void.",
+   "supports": "The new Commercial Code removed the husband's consent requirement for commerce.",
+   "quote": "Article 17 : La femme mariée peut exercer le commerce sans autorisation de son mari.  \n  \nToute convention contraire est réputée nulle.",
+   "law": "Law 15-95 (Commercial Code), Art. 17",
+   "claim_type": "enactment",
+   "in_force_date": null,
+   "date_note": "Passage and promulgation dates: see C007; entry into force on publication, see C005 and C006.",
+   "revisions": [
+    {
+     "passage_date": "1996-05-13",
+     "promulgation_date": "1996-08-01",
+     "date_note": "Passage 13 May 1996 and promulgation 1 Aug 1996 per the dahir; entry into force on publication, see C005 and C006."
+    }
+   ]
+  },
+  "C005": {
+   "id": "C005",
+   "agent": "A09/adjudicator2",
+   "url": "https://www.revisorhouse.ma/wp-content/uploads/2017/01/CODE-DE-COMMERCE.pdf",
+   "doc_sha256": "25d01bea641381272650b1e6bec4c9b12cb1fbff2a7116cef2e51295dd7a6a9b",
+   "doc_id": "D25d01bea64",
+   "quote": "Article 735 : La présente loi entre en vigueur à la date de sa publication au Bulletin officiel, sous \nréserve des dispositions ci-après:",
+   "translation": "Article 735: This law enters into force on the date of its publication in the Official Bulletin, subject to the following provisions:",
+   "claim_type": "provision_in_force",
+   "law": "Law 15-95 (Commercial Code), Art. 735",
+   "effect": "none",
+   "rule_clause": "not_applicable",
+   "passage_date": null,
+   "promulgation_date": null,
+   "in_force_date": null,
+   "date_note": "Entry into force on publication; publication date: see C006. The reserved provisions (Books III, IV, V) do not concern Art. 17.",
+   "source_type": "official_gazette",
+   "supports": "Art. 17 entered into force on publication of the law in the BO."
+  },
+  "C006": {
+   "id": "C006",
+   "agent": "A09/adjudicator2",
+   "url": "https://hassanrahmouni.com/wp-content/uploads/2018/04/The_Moroccan_Code_of_Commerce.pdf",
+   "doc_sha256": "5f2d6c0c23b0cc4fdd1f9bf4edea64b615a0f73ef5e78d3f057236934a957bd9",
+   "doc_id": "D5f2d6c0c23",
+   "quote": "Bulletin Officiel du Royaume du Maroc n° 4418 du Jeudi 3 Octobre 1996",
+   "translation": "Official Bulletin of the Kingdom of Morocco no. 4418 of Thursday 3 October 1996",
+   "claim_type": "dating_evidence",
+   "law": "Law 15-95 (Commercial Code), publication",
+   "effect": "none",
+   "rule_clause": "not_applicable",
+   "passage_date": null,
+   "promulgation_date": null,
+   "in_force_date": "1996-10-03",
+   "date_note": "Publication in BO 4418 of 3 Oct 1996 (this quote); entry into force on publication per C005. Two days after the 1 Oct 1996 reference date.",
+   "source_type": "other",
+   "supports": "The Commercial Code was published, and so entered into force, on 3 October 1996, after 1 October 1996."
+  },
+  "C007": {
+   "id": "C007",
+   "agent": "A09/adjudicator2",
+   "url": "https://www.revisorhouse.ma/wp-content/uploads/2017/01/CODE-DE-COMMERCE.pdf",
+   "doc_sha256": "25d01bea641381272650b1e6bec4c9b12cb1fbff2a7116cef2e51295dd7a6a9b",
+   "doc_id": "D25d01bea64",
+   "quote": "Est promulguée au bulletin officiel, à la suite du présent dahir, la loi n° 15-95 formant code de \ncommerce adoptée par la Chambre des représentants le 24 hija 1416 (13 mai 1996).  \n  \nFait à Rabat, le 15 rabii I 1417 (1 er  août 1996).",
+   "translation": "Law no. 15-95 forming the commercial code, adopted by the Chamber of Representatives on 24 Hija 1416 (13 May 1996), is promulgated in the Official Bulletin following this dahir. Done at Rabat, 15 Rabii I 1417 (1 August 1996).",
+   "claim_type": "enactment",
+   "law": "Dahir 1-96-83 promulgating Law 15-95 (Commercial Code)",
+   "effect": "none",
+   "rule_clause": "not_applicable",
+   "passage_date": "1996-05-13",
+   "promulgation_date": "1996-08-01",
+   "in_force_date": null,
+   "date_note": "Entry into force on publication, 3 Oct 1996: see C005 and C006.",
+   "source_type": "official_gazette",
+   "supports": "Passage and promulgation dates of the Commercial Code."
+  }
+ },
+ "history": null,
+ "fetches": 9,
+ "refusals": [
+  {
+   "tool": "fetch_document",
+   "reason": "Network error: ConnectTimeout"
+  },
+  {
+   "tool": "fetch_document",
+   "reason": "Network error: ConnectTimeout"
+  },
+  {
+   "tool": "fetch_document",
+   "reason": "Network error: ConnectTimeout"
+  }
+ ]
+}

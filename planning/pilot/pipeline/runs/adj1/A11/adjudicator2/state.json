@@ -1,0 +1,92 @@
+{
+ "claims": {
+  "C001": {
+   "id": "C001",
+   "agent": "A11/adjudicator2",
+   "url": "https://www.resmigazete.gov.tr/arsiv/21272.pdf",
+   "doc_sha256": "3b95ab8c81f8933478b8fc9652548ec26506bf42a9cb2b05f162a1e5eec7081c",
+   "doc_id": "D3b95ab8c81",
+   "quote": "4 Nisan 1926 günü yayımlanıp 4 Ekim 1926 gününde yürürlüğe giren\n17.2.1926 günlü, 743 sayılı Türk Kanunu Medenisı'nin 159. maddesi şöyledir:",
+   "translation": "Article 159 of the Turkish Civil Code, no. 743 of 17.2.1926, published 4 April 1926 and in force 4 October 1926, reads as follows:",
+   "claim_type": "dating_evidence",
+   "law": "Turkish Civil Code (Law 743)",
+   "effect": "none",
+   "rule_clause": "not_applicable",
+   "passage_date": "1926-02-17",
+   "promulgation_date": "1926-04-04",
+   "in_force_date": "1926-10-04",
+   "date_note": null,
+   "source_type": "court_decision",
+   "supports": "Dates of the Civil Code whose Art. 159 was challenged."
+  },
+  "C002": {
+   "id": "C002",
+   "agent": "A11/adjudicator2",
+   "url": "https://www.resmigazete.gov.tr/arsiv/21272.pdf",
+   "doc_sha256": "3b95ab8c81f8933478b8fc9652548ec26506bf42a9cb2b05f162a1e5eec7081c",
+   "doc_id": "D3b95ab8c81",
+   "quote": "Kuruluşu : 7 Ekim 1920 2 Temmuz 1992 PERŞEMBE Sayı : 21272",
+   "translation": "Established 7 October 1920; 2 July 1992 Thursday, issue no. 21272.",
+   "claim_type": "dating_evidence",
+   "law": "Constitutional Court E.1990/30, K.1990/31",
+   "effect": "none",
+   "rule_clause": "not_applicable",
+   "passage_date": null,
+   "promulgation_date": "1992-07-02",
+   "in_force_date": null,
+   "date_note": "Publication date of the gazette issue that carries the annulment decision.",
+   "source_type": "official_gazette",
+   "supports": "The decision annulling Art. 159 was published in the Official Gazette on 2 July 1992."
+  },
+  "C003": {
+   "id": "C003",
+   "agent": "A11/adjudicator2",
+   "url": "https://www.resmigazete.gov.tr/arsiv/21272.pdf",
+   "doc_sha256": "3b95ab8c81f8933478b8fc9652548ec26506bf42a9cb2b05f162a1e5eec7081c",
+   "doc_id": "D3b95ab8c81",
+   "quote": "Karı koca mallarını idare için hangi usulü kabul etmiş olursa\nolsun karı, kocanın sarahaten veya zımnen müsaadesi ile bir iş veya sanatla iştigal\nedebilir.",
+   "translation": "Whatever property regime the spouses have adopted, the wife may engage in a job or trade with her husband's express or implied permission.",
+   "claim_type": "provision_in_force",
+   "law": "Turkish Civil Code (Law 743), Art. 159",
+   "effect": "restricts",
+   "rule_clause": "husband_veto",
+   "passage_date": null,
+   "promulgation_date": null,
+   "in_force_date": null,
+   "date_note": "in force date: see C001",
+   "source_type": "court_decision",
+   "supports": "Art. 159 made the wife's job or trade depend on the husband's permission (a court may substitute permission), as quoted in the Constitutional Court decision."
+  },
+  "C004": {
+   "id": "C004",
+   "agent": "A11/adjudicator2",
+   "url": "https://www.resmigazete.gov.tr/arsiv/21272.pdf",
+   "doc_sha256": "3b95ab8c81f8933478b8fc9652548ec26506bf42a9cb2b05f162a1e5eec7081c",
+   "doc_id": "D3b95ab8c81",
+   "quote": "17.2.1926 günlü, 713 sayılı \"Türk Kanunu Medenisi\"nin 159. maddesinin\nAnayasa'ya aykırı olduğuna ve İPTALİNE,\n29.11.1990 gününde oybirliğiyle karar verildi.",
+   "translation": "Article 159 of the Turkish Civil Code of 17.2.1926 is contrary to the Constitution and is ANNULLED; decided unanimously on 29.11.1990.",
+   "claim_type": "amendment_or_repeal",
+   "law": "Constitutional Court E.1990/30, K.1990/31",
+   "effect": "removes_restriction",
+   "rule_clause": "husband_veto",
+   "passage_date": "1990-11-29",
+   "promulgation_date": null,
+   "in_force_date": null,
+   "date_note": "Decision dated 29.11.1990; published in Resmi Gazete 2 July 1992: see C002. Annulment takes effect on publication (Constitution Art. 153; not quoted); no delayed-effect clause in the result. In force date therefore 1992-07-02 (see C002).",
+   "source_type": "court_decision",
+   "supports": "Art. 159 was annulled by a decision of 29 Nov 1990, but the decision was published only on 2 July 1992, so the restriction stayed in force until then."
+  }
+ },
+ "history": null,
+ "fetches": 1,
+ "refusals": [
+  {
+   "tool": "record_claim",
+   "reason": "in_force_date 1926-10-04: the year 1926 is not in this quote. Record only dates a quote shows: set it to null, or record a claim whose quote shows the date and name it in date_note (for example 'in force date: see C005')."
+  },
+  {
+   "tool": "record_claim",
+   "reason": "in_force_date 1992-07-02: the year 1992 is not in this quote. Record only dates a quote shows: set it to null, or record a claim whose quote shows the date and name it in date_note (for example 'in force date: see C005')."
+  }
+ ]
+}

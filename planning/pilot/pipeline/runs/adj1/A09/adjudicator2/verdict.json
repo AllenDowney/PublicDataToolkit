@@ -1,0 +1,20 @@
+{
+ "spans": [
+  {
+   "from_report_year": 1997,
+   "to_report_year": 1997,
+   "status": "restricted",
+   "claim_ids": [
+    "C003",
+    "C002",
+    "C004",
+    "C005",
+    "C006",
+    "C007"
+   ],
+   "reason_type": "date",
+   "reason": "Art. 726 DOC (husband's veto on employment) was repealed by Law 25-95, published 6 Sept 1995, so it no longer applied on 1 Oct 1996. But the 1913 Commercial Code Art. 6 still required the husband's consent for a wife to trade; it was replaced by Art. 17 of Law 15-95, which entered into force on publication in BO 4418 on 3 Oct 1996, two days after the reference date. Under the report-year rule the change counts from report year 1998, so the earlier 'not restricted' reading (relying on Art. 17 or Art. 726's repeal) misdates the change for 1997."
+  }
+ ],
+ "notes": "Weak point: the old Art. 6 (1913 Commercial Code) text was not retrieved; its content rests on a Haut-Commissariat au Plan study (secondary). Moudawana and Labour Code provisions were not separately checked for a general employment veto; the cited Labour Code Art. 9 is likely the 2003 code, after this period. If the old Art. 6 text were shown not to cover a wife's trade, the status for 1997 would be not restricted. Would settle it: the 1913 Dahir text of Commercial Code Art. 6 and BO 4418 itself."
+}

@@ -1,0 +1,18 @@
+{
+ "spans": [
+  {
+   "from_report_year": 1992,
+   "to_report_year": 1992,
+   "status": "restricted",
+   "claim_ids": [
+    "C001",
+    "C002",
+    "C003",
+    "C004"
+   ],
+   "reason_type": "date",
+   "reason": "Civil Code Art. 159 (in force since 4 Oct 1926) made a wife's work subject to her husband's express or implied permission, with court authorization only on proof of family interest: a husband's veto. The Constitutional Court annulled it by decision of 29 Nov 1990, but under Constitution Art. 153 an annulled provision ceases to be in force on publication of the decision, and the decision (which sets no other date) was published in the Official Gazette only on 2 July 1992. On 1 Oct 1991 Art. 159 was still in force; reading the annulment as effective from the 1990 decision date is what produces the wrong 'not restricted'."
+  }
+ ],
+ "notes": "The annulment entered into force 2 July 1992 (before 1 Oct 1992), so report year 1993 onward would be not restricted on this point. C003 quotes the current consolidated Constitution; the rule that annulments take effect on publication (and are not retroactive) is in the original 1982 Art. 153 text, though the wording listing instruments has been amended since; a reader may confirm against the 1982 gazette text. The decision also notes that a wife working despite the husband's prohibition could be a factual presumption of fault in divorce (Art. 134), which reinforces rather than changes the coding."
+}

@@ -1,0 +1,39 @@
+{
+ "spans": [
+  {
+   "from_report_year": 1971,
+   "to_report_year": 1973,
+   "status": "restricted",
+   "claim_ids": [
+    "C001",
+    "C002",
+    "C003",
+    "C005",
+    "C006",
+    "C007",
+    "C008",
+    "C009",
+    "C004"
+   ],
+   "reason_type": "reading",
+   "reason": "On 1 Oct 1970, 1971 and 1972 the 1964 Constitution (in force 1 Oct 1964) made Hanafi jurisprudence law where no statute existed (Art. 69) and directed courts to apply it (Art. 102). No statute regulated the spouses' duties before the 1977 Civil Code, and the Hanafi rule (Radd al-Muhtar) lets the husband forbid his wife any work and treats her going out to it against his prohibition as nushuz, which forfeits maintenance: a husband's veto and a disobedience consequence. Commercial Law Art. 4 is gender-neutral but expressly subject to any 'legal impediment' and is not a general provision that marriage leaves a wife's capacity intact, so it does not support not restricted."
+  },
+  {
+   "from_report_year": 1974,
+   "to_report_year": 1977,
+   "status": "disputed",
+   "claim_ids": [
+    "C010",
+    "C011",
+    "C012",
+    "C013",
+    "C005",
+    "C006",
+    "C008"
+   ],
+   "reason_type": "missing_text",
+   "reason": "After the coup of 17 July 1973 the 1964 Constitution was implicitly abrogated by decree, so its Hanafi referral no longer supplies the rule-5 basis for 1 Oct 1973 to 1 Oct 1976; the 1977 Constitution (27 Feb 1977) and Civil Code (Jan 1977) came after the last status date. Courts kept applying Hanafi law and the substantive rule did not change (the 1977 Code carried it forward), and the 1957 Law of Civil Procedure required qadis to apply Hanafi rules, but I found no text showing a statutory referral in force in 1973-1976. No evidence supports not restricted either, so the status is disputed."
+  }
+ ],
+ "notes": "To settle 1974-1977: obtain the text of the 1973 decree that abrogated the 1964 Constitution (whether it kept existing law and the Hanafi-referral principle in force) and check whether the 1957 Law of Civil Procedure Art. 2/4 or the 1967 Law on the Organisation and Jurisdiction of Courts, both apparently still in force, directed courts to apply Hanafi/sharia law. If either did, 1974-1977 is restricted on the same Hanafi rule. The abrogation claim rests on a news article (8am); the 1957 law is known only through Moschtaghi citing Kamali. The Hanafi rule comes from Ibn Abidin; a minority Hanafi view and Ibn Abidin's own reasoning tie nushuz to going out of the house against the husband's prohibition, not to the work as such, which is still a husband's veto over outside work. 1964 Constitution Art. 37 ('work and trade may be freely chosen, within the conditions determined by the law') and Art. 25 equality do not make the Hanafi rule inapplicable, because Art. 69 makes Hanafi doctrine part of 'the law'. Dari/Pashto gazette texts were not found online; the English translations of the Constitution and Commercial Code were used."
+}

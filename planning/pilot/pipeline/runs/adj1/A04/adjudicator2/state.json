@@ -1,0 +1,202 @@
+{
+ "claims": {
+  "C001": {
+   "id": "C001",
+   "agent": "A04/adjudicator2",
+   "url": "https://www.lexivox.org/norms/BO-COD-18341113.html",
+   "doc_sha256": "cd0b06a5a6e43f20677a90dad93181fe62c941f8dced42c38fbebbfee2d54f32",
+   "doc_id": "Dcd0b06a5a6",
+   "quote": "La mu*er casada mayor de veinte años podrá ser comerciante, siempre que la autorize [su marido por escritura pública, ó bien cuando se halle separada de él por sentencia ejecutoriada en juicio de divorcio.",
+   "translation": "A married woman over twenty may be a merchant, provided her husband authorizes her by public deed, or when she is separated from him by a final divorce judgment.",
+   "claim_type": "provision_in_force",
+   "law": "Código Mercantil 1834, Art. 3",
+   "effect": "restricts",
+   "rule_clause": "husband_veto",
+   "passage_date": null,
+   "promulgation_date": null,
+   "in_force_date": null,
+   "date_note": "Code dated 13 November 1834 per the Lexivox page title; in force until 1973-04-02, see C002 and C003.",
+   "source_type": "statute_text",
+   "supports": "A married woman's commerce required her husband's authorization by public deed; this is a husband's veto on a trade, in force until the 1972 codes took effect."
+  },
+  "C002": {
+   "id": "C002",
+   "agent": "A04/adjudicator2",
+   "url": "https://bolivia.infoleyes.com/articulo/16751",
+   "doc_sha256": "d6568fee2d2e8a5b9c67950ac72299a9293c90437a49d4d42fd66694171d913c",
+   "doc_id": "Dd6568fee2d",
+   "quote": "Los Códigos señalados en el artículo anterior, entrarán en vigencia en todo el territorio de la República, a partir del día 2 de abril de 1973.",
+   "translation": "The Codes named in the previous article shall enter into force throughout the territory of the Republic from 2 April 1973.",
+   "claim_type": "enactment",
+   "law": "Decreto Ley 10426, Art. 2 (Código de Familia and Código de Comercio)",
+   "effect": "none",
+   "rule_clause": "not_applicable",
+   "passage_date": null,
+   "promulgation_date": null,
+   "in_force_date": "1973-04-02",
+   "date_note": "Decree dated 23 August 1972 per page header.",
+   "source_type": "official_gazette",
+   "supports": "The 1972 Family Code and Commercial Code entered into force on 2 April 1973, after all three 1 October dates in question (1970, 1971, 1972)."
+  },
+  "C003": {
+   "id": "C003",
+   "agent": "A04/adjudicator2",
+   "url": "https://bolivia.infoleyes.com/articulo/16752",
+   "doc_sha256": "f374b670ec72779585e008d98b7f019ed630b659c9a758b31635a25d5545e20d",
+   "doc_id": "Df374b670ec",
+   "quote": "A partir de la fecha de vigencia de estos Códigos, quedarán derogadas todas las disposiciones del Código Civil y del Procedimiento Civil referentes a la Familia, así como las demás leyes especiales sobre la materia; y abrogadas las disposiciones del Código Mercantil de 13 de abril de 1834;",
+   "translation": "From the date these Codes enter into force, all provisions of the Civil Code and Civil Procedure referring to the family are repealed, as are the other special laws on the matter; and the provisions of the Commercial Code of 13 April 1834 are abrogated.",
+   "claim_type": "amendment_or_repeal",
+   "law": "Decreto Ley 10426, Art. 3",
+   "effect": "none",
+   "rule_clause": "not_applicable",
+   "passage_date": null,
+   "promulgation_date": null,
+   "in_force_date": null,
+   "date_note": "Entry into force 2 April 1973: see C002.",
+   "source_type": "official_gazette",
+   "supports": "The 1834 Commercial Code and the family provisions of the Civil Code remained in force until the new codes took effect, confirming the old rules applied through 1 October 1972."
+  },
+  "C004": {
+   "id": "C004",
+   "agent": "A04/adjudicator2",
+   "url": "https://www.derechoteca.com/gacetabolivia/decreto-supremo-24-10-1936-1-del-24-octubre-1936",
+   "doc_sha256": "24fe23d372438ae67dadd3ce9b4cb73b8490d19d6ad6a83f98b16cc10f03178f",
+   "doc_id": "D24fe23d372",
+   "quote": "DERECHOS CIVILES DE LA MUJER.-\n\n Concédese. (Este Decreto no llegó a aplicarse.)",
+   "translation": "Civil rights of women: granted. (This Decree was never applied.)",
+   "claim_type": "context",
+   "law": "Decreto Supremo / Decreto Ley of 24 October 1936 (derechos civiles de la mujer)",
+   "effect": "none",
+   "rule_clause": "not_applicable",
+   "passage_date": null,
+   "promulgation_date": null,
+   "in_force_date": null,
+   "date_note": "Decree dated 24 October 1936 (see C005 for the text).",
+   "source_type": "official_gazette",
+   "supports": "The Gaceta Oficial index entry (via a Derechoteca reproduction, an editorial note) states that the 1936 decree recognising women's right to practice a profession or industry was never applied, so it did not displace the Civil and Commercial Code rules."
+  },
+  "C005": {
+   "id": "C005",
+   "agent": "A04/adjudicator2",
+   "url": "https://www.lexivox.org/norms/BO-DS-19361024-1.xhtml",
+   "doc_sha256": "f6c6ac1a55c87ffb8c03fe560af5d39d50804abda004937bcbd9e0bdfba5d7bc",
+   "in_force_date": null,
+   "claim_type": "context",
+   "date_note": "Decree dated 24 October 1936 per the page title; scholarly and Gaceta notes say it was never applied or never entered into force (see C004, C006).",
+   "effect": "none",
+   "doc_id": "Df6c6ac1a55",
+   "quote": "La mujer tiene el pleno goce de los derechos civiles, puede ejercer profesión o industria lícita y ocupar las funciones, cargos o empleos para cuyo desempeño la Constitución no exige otro requisito que la idoneidad.",
+   "passage_date": null,
+   "promulgation_date": null,
+   "translation": "Women have full enjoyment of civil rights, may practice a lawful profession or industry and hold functions, posts or jobs for which the Constitution requires nothing beyond suitability.",
+   "source_type": "statute_text",
+   "law": "Decreto of 24 October 1936, Art. 1",
+   "supports": "A 1936 decree on its face lets women practice a profession or industry, but sources say it was never applied; the same decree (Art. 15) kept husband's authorization for other acts.",
+   "rule_clause": "not_applicable",
+   "revisions": [
+    {
+     "promulgation_date": "1936-10-24",
+     "date_note": "Date of decree: 24 de octubre de 1936 per the page title; scholarly and Gaceta notes say it was never applied or never entered into force (see C004, C006)."
+    }
+   ]
+  },
+  "C006": {
+   "id": "C006",
+   "agent": "A04/adjudicator2",
+   "url": "http://www.revistasbolivianas.ciencia.bo/scielo.php?script=sci_arttext&pid=S1997-44852011000400003&lng=pt&nrm=iso&tlng=es",
+   "doc_sha256": "5bf0deb1be93aed54f121b34390c30883ef68ce584f0f73d294cf3b5eb2a6688",
+   "doc_id": "D5bf0deb1be",
+   "quote": "Sin embargo este decreto nunca entró en vigencia.",
+   "translation": "However, this decree never entered into force.",
+   "claim_type": "context",
+   "law": "Decreto of 24 October 1936 (derechos civiles de la mujer)",
+   "effect": "none",
+   "rule_clause": "not_applicable",
+   "passage_date": null,
+   "promulgation_date": null,
+   "in_force_date": null,
+   "date_note": null,
+   "source_type": "scholarly",
+   "supports": "Secondary source (Fuentes, Revista de la Biblioteca y Archivo Histórico de la Asamblea Legislativa Plurinacional) says the 1936 decree never entered into force, so the 1831 Civil Code and 1834 Commercial Code rules continued."
+  },
+  "C007": {
+   "id": "C007",
+   "agent": "A04/adjudicator2",
+   "url": "https://bolivia.unfpa.org/sites/default/files/pub-pdf/mujeres_en_la_historia-dmp-2017.pdf",
+   "doc_sha256": "8841040800a6fd041260b859e06b76f5c9bbfe080ed4d7b56c3c61f2e69df65f",
+   "doc_id": "D8841040800",
+   "quote": "\"El marido debe protección a su mujer, y ésta obediencia al marido\" (Art. 130).",
+   "translation": "The husband owes protection to his wife, and she obedience to her husband (Art. 130).",
+   "claim_type": "provision_in_force",
+   "law": "Código Civil Santa Cruz (1831), Art. 130",
+   "effect": "none",
+   "rule_clause": "obedience_clause_no_effect",
+   "passage_date": null,
+   "promulgation_date": null,
+   "in_force_date": null,
+   "date_note": "Same source says the Santa Cruz codes remained largely in force until 1975 (the 1831 code per the source).",
+   "source_type": "scholarly",
+   "supports": "Secondary source (UNFPA) quotes the Civil Code's obedience clause; no legal consequence for work is stated in the quote, so noted only. The same source says the Santa Cruz codes largely remained in force until 1975."
+  },
+  "C008": {
+   "id": "C008",
+   "agent": "A04/adjudicator2",
+   "url": "https://www.lexivox.org/norms/BO-COD-DL10426.html",
+   "doc_sha256": "958c295406932cdd337c7ee2a1b76948be1723bc4dbf507e7a928c6c9b7cf989",
+   "doc_id": "D958c295406",
+   "quote": "En particular el marido puede obtener que se restrinja o no se permita a la mujer el ejercicio de cierta profesión u oficio, por razones de moralidad o cuando resulte gravemente perjudicada la función que le señala el articulo anterior.",
+   "translation": "In particular the husband may obtain that the wife be restricted or not permitted to practice a certain profession or trade, for reasons of morality or when the function assigned to her in the previous article is gravely harmed.",
+   "claim_type": "provision_in_force",
+   "law": "Código de Familia (DL 10426), Art. 99",
+   "effect": "restricts",
+   "rule_clause": "husband_veto",
+   "passage_date": null,
+   "promulgation_date": null,
+   "in_force_date": "1973-04-02",
+   "date_note": "Enters into force 2 April 1973: see C002. Not in force on any of the three 1 October dates 1970-1972.",
+   "source_type": "statute_text",
+   "supports": "The successor Family Code also restricts the wife (husband may obtain a restriction), from 2 April 1973; it is outside the years asked but shows the later line."
+  }
+ },
+ "history": null,
+ "fetches": 19,
+ "refusals": [
+  {
+   "tool": "record_claim",
+   "reason": "promulgation_date 1834-11-13: the year 1834 is not in this quote. Record only dates a quote shows: set it to null, or record a claim whose quote shows the date and name it in date_note (for example 'in force date: see C005')."
+  },
+  {
+   "tool": "record_claim",
+   "reason": "promulgation_date 1972-08-23: the year 1972 is not in this quote. Record only dates a quote shows: set it to null, or record a claim whose quote shows the date and name it in date_note (for example 'in force date: see C005')."
+  },
+  {
+   "tool": "record_claim",
+   "reason": "promulgation_date 1972-08-23: the year 1972 is not in this quote. Record only dates a quote shows: set it to null, or record a claim whose quote shows the date and name it in date_note (for example 'in force date: see C005')."
+  },
+  {
+   "tool": "fetch_document",
+   "reason": "Network error: RemoteProtocolError"
+  },
+  {
+   "tool": "fetch_document",
+   "reason": "Network error: RemoteProtocolError"
+  },
+  {
+   "tool": "fetch_document",
+   "reason": "Network error: ConnectError"
+  },
+  {
+   "tool": "fetch_document",
+   "reason": "HTTP 403; the site requires a human check"
+  },
+  {
+   "tool": "fetch_document",
+   "reason": "Network error: ConnectError"
+  },
+  {
+   "tool": "fetch_document",
+   "reason": "HTTP 403; the site requires a human check"
+  }
+ ]
+}

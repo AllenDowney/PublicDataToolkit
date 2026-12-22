@@ -1,0 +1,28 @@
+{
+ "spans": [
+  {
+   "from_report_year": 1971,
+   "to_report_year": 1974,
+   "status": "restricted",
+   "claim_ids": [
+    "C001",
+    "C002",
+    "C007",
+    "C011",
+    "C012",
+    "C013",
+    "C005",
+    "C006",
+    "C004",
+    "C010",
+    "C015",
+    "C014",
+    "C008",
+    "C009"
+   ],
+   "reason_type": "missing_text",
+   "reason": "Both earlier positions rest on the Civil Code, which the official Elucidation of Law 1/1974 shows governed marriage only for Chinese and Europeans before 1974; the majority (native Muslims) were under Islamic law as received into adat, applied to spouses' disputes and maintenance by religious courts in Java under Stb 1882:152 art. 2a (Stb 1937:116) and IS art. 134(2), using Shafi'i texts designated by the 1958 circular, under which a wife who goes out without her husband's consent is nusyuz and forfeits maintenance (clause 3). Even for BW subjects, SEMA 3/1963 lists only Arts. 108 and 110, not Art. 113 (husband's revocable permission for the wife's trade), and a circular's power to repeal a statute is contested. Law 1/1974 (Art. 31 equal capacity) entered into force on 2 January 1974, after 1 October 1973, so it affects none of these report years."
+  }
+ ],
+ "notes": "Doubts: (1) The referral to Islamic law is qualified by receptie (IS 134(2): only insofar as received into adat), and the 1958 circular was issued for courts outside Java and Madura; its use in Jakarta religious courts rests on secondary sources. If the Islamic-law referral were rejected, the majority's law would be unwritten adat, and the status for the majority would be unknown rather than not restricted. (2) The nusyuz rule is evidenced by a scholarly comparative-fiqh article, not by a fetched text of al-Bajuri or Fath al-Mu'in; it concerns leaving the home without permission generally, which covers outside employment. (3) The BW route (Art. 113, with Art. 108 possibly displaced by SEMA 3/1963) independently yields restricted for the BW-governed minority. A reader could settle doubt (1) with a Jakarta religious-court decision from 1970-73 denying maintenance to a wife who worked or left home without consent, or with the original 1958 circular text. Not restricted is not supported for 1970-73 by any text: SEMA 3/1963 does not reach Art. 113 nor the majority's law, and Law 1/1974 came later."
+}

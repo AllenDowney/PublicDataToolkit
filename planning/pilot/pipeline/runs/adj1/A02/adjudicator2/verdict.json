@@ -1,0 +1,46 @@
+{
+ "spans": [
+  {
+   "from_report_year": 1978,
+   "to_report_year": 1997,
+   "status": "restricted",
+   "claim_ids": [
+    "C001",
+    "C002",
+    "C003",
+    "C004",
+    "C018"
+   ],
+   "reason_type": "reading",
+   "reason": "The 1977 Civil Code (gazette 353, 5 Jan 1977) Art. 122 denies a wife maintenance if she leaves the home without her husband's permission or is disobedient in marital matters; Art. 1(2) sends gaps to Hanafi law. The Max Planck manual reads this as treating a wife who works against her husband's wishes as disobedient and so losing maintenance (rule clause 3). The cited Labour Law Art. 9 (2007) and Commercial Law Art. 4 do not address a husband's permission and do not repeal Art. 122; no text found in the 1977-1996 period (including DRA decrees) ends the rule."
+  },
+  {
+   "from_report_year": 1998,
+   "to_report_year": 2003,
+   "status": "restricted",
+   "claim_ids": [
+    "C004",
+    "C007",
+    "C009",
+    "C008",
+    "C018"
+   ],
+   "reason_type": "reading",
+   "reason": "Taliban authority in Kabul from Sept 1996 barred women from work outside the home except in health care (general bar), according to the US State Department and HRW; decree texts were not found, so this rests on secondary reports. Civil Code Art. 122 also stayed in the Code, so the status is restricted in any case, including the years just after the Taliban fell."
+  },
+  {
+   "from_report_year": 2004,
+   "to_report_year": 2022,
+   "status": "restricted",
+   "claim_ids": [
+    "C001",
+    "C004",
+    "C017",
+    "C018"
+   ],
+   "reason_type": "reading",
+   "reason": "Art. 122 remained in force and applied: the Max Planck manual (2012) and a study of Islamic Republic courts report that a wife needs her husband's permission to leave home for work, and disobedience costs maintenance. The 2004 Constitution Arts. 22 and 48, the Labour Law 2007 Art. 9 and EVAW Law 2009 Arts. 35 and 43 are general or criminal-law provisions; none says marriage leaves capacity or employment unaffected, and no source reads them as ending Art. 122, so rule 12 is not met."
+  }
+ ],
+ "notes": "Main doubt: Art. 122's text never mentions employment; the work reading rests on the Max Planck manual (2012) and a court-practice study, not on a primary text or case law for 1977-2000. The gazette English PDF has Art. 122 illegible; the Dari text came from a web reproduction (nezamat.ir), not the gazette itself. EVAW Arts. 35 (criminalizes preventing a woman from working) and 43 (EVAW prevails over contradictory laws), in force 1 Aug 2009 (report year 2010), are the best argument for 'not restricted' from 2010 on; a source reading them as displacing Art. 122, or an Afghan court decision, would change those years. Shia Personal Status Law 2009 (minority) not examined. DRA Decree 7 (1978), 1980/1987 constitutions and the 1987 Labour Law were not read in primary text. Taliban decree texts were not found. Years 1978-1997 span the 1977 Code only; I did not find primary evidence of a not-restricted period."
+}

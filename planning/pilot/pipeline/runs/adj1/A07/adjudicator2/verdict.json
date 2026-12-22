@@ -1,0 +1,21 @@
+{
+ "spans": [
+  {
+   "from_report_year": 2017,
+   "to_report_year": 2017,
+   "status": "not_restricted",
+   "claim_ids": [
+    "C001",
+    "C002",
+    "C003",
+    "C004",
+    "C005",
+    "C006",
+    "C007"
+   ],
+   "reason_type": "date",
+   "reason": "Law 16/008 amended Family Code Art. 448 to a reciprocal duty of spouses to agree (no wife-only authorization) and repealed Art. 450 (Art. 3). Under its Art. 4 it entered into force on promulgation, 15 July 2016, before 1 October 2016, so the pre-2016 husband's-authorization rules (Arts. 448-450 as originally enacted) no longer applied on the reference date; the restricted answers rest on the pre-amendment text."
+  }
+ ],
+ "notes": "Date: entry into force is promulgation (15 July 2016); the leganews text cites the JO special number of 27 July 2016 for publication, which does not change the entry-into-force date under Art. 4. I did not fetch the original 1987 text of Arts. 448-450 (restricted readings rest on it) nor the 2002 Labour Code; the leganet.cd copy of Law 16/008 was unreachable, and the text used is a Leganews Pro transcription of the Journal officiel. Art. 444 still makes the husband head of household, but no consequence for her work is stated (noted only). Reports exist that practice lagged (e.g. a GUCE notice of 18 April 2017 about dropping marital authorization for RCCM registration); that is practice, not a statutory restriction. Rival date reading: if someone treated publication (27 July 2016) as the date, the result is the same."
+}

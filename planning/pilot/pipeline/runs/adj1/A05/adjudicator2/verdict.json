@@ -1,0 +1,20 @@
+{
+ "spans": [
+  {
+   "from_report_year": 2004,
+   "to_report_year": 2015,
+   "status": "not_restricted",
+   "claim_ids": [
+    "C001",
+    "C002",
+    "C003",
+    "C004",
+    "C005",
+    "C006"
+   ],
+   "reason_type": "missing_text",
+   "reason": "The only husband-specific rule, Family Code Art. 99 para. 2 (husband may obtain a restriction on the wife's profession), was declared unconstitutional by SC 0058/2003 of 25 June 2003, and under Ley 1836 Art. 58 a partial-unconstitutionality judgment itself repeals the article, so it was gone before 1 October 2003. What remains of Art. 99 (para. 1) is symmetric between spouses, so this is not a restriction. The restricting reading comes from citing Art. 99 without the judgment that struck its second paragraph."
+  }
+ ],
+ "notes": "Weak points: (1) the text of SC 0058/2003 was not retrieved; its holding rests on a university thesis (UASB) and its date on Dermizaky (25 June 2003). (2) Exact notification/publication date of the judgment (Gaceta Constitucional) not found; Art. 58 states no later start and Art. 67 requires immediate notification, but if it took effect only on publication after 1 Oct 2003, report year 2004 would be restricted. Check the judgment and Gaceta Constitucional. (3) Not-restricted for 2005-2015 rests on Ley 996 (Code raised to law) plus the symmetric Art. 99 para. 1; the full current text of Art. 99 after the strike was not seen in a consolidated source. Ley 603 (2014 Familias Code) not checked for entry-into-force date, but nothing in it found to restrict wives' work. Art. 98 (wife's household function protected) carries no legal consequence for working; noted as no effect."
+}

@@ -1,0 +1,20 @@
+{
+ "spans": [
+  {
+   "from_report_year": 1971,
+   "to_report_year": 1974,
+   "status": "not_restricted",
+   "claim_ids": [
+    "C003",
+    "C005",
+    "C006",
+    "C008",
+    "C009",
+    "C007"
+   ],
+   "reason_type": "reading",
+   "reason": "BW Arts. 108, 110, 113 (C001, C002) are a husband-permission regime, but the BW governed only Europeans, Chinese and some Foreign Orientals (C005), not the largest group, indigenous Indonesians, who lived under adat law, with Islam received through adat (C003, C009). Adat of the parental system (Java) gives the wife the same position and full capacity (C006, C008). For BW couples, SEMA 3/1963 had disapplied Arts 108 and 110 since 1963 (C007), though Art. 113 is not on its list. Law 1/1974 (Art. 31) postdates these years."
+  }
+ ],
+ "notes": "Weak points: the not-restricted finding for the majority rests on secondary scholarly sources (a university thesis quoting Wirjono Prodjodikoro), not on primary texts; no primary text on adat or Islamic doctrine regarding wife's work was found, and Islamic fiqh on nushuz (leaving home without permission) as applied by religious courts could support a restriction under rule 5 if a source showed the doctrine applied in Jakarta. The SEMA original (refworld) returned 403 and was not read; its date is given as 4 Aug 1963 (thesis) or 5 Sept 1963 elsewhere. SEMA is a circular with contested legal force, so for BW minority couples Art. 113 may still have operated. The cited texts relate to a minority, not the Jakarta majority. Settling evidence: a primary or scholarly source on Betawi/Islamic-court doctrine on wife's work before 1974."
+}

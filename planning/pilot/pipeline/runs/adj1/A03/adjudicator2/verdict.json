@@ -1,0 +1,22 @@
+{
+ "spans": [
+  {
+   "from_report_year": 1971,
+   "to_report_year": 1977,
+   "status": "not_restricted",
+   "claim_ids": [
+    "C001",
+    "C002",
+    "C004",
+    "C007",
+    "C008",
+    "C003",
+    "C006",
+    "C005"
+   ],
+   "reason_type": "reading",
+   "reason": "From the 1958 law (well before 1970) Art. 215 gave each spouse the right to practise a profession, industry or trade without the other's consent, with a court recourse open equally to either spouse on serious-harm grounds; this is a symmetrical rule, not a husband's veto. The 1976 law (promulgated 14 July 1976, published 18 Sept 1976) replaced Arts. 212-226septies with an equally symmetrical Art. 216, so nothing changes in 1976-77. Arts. 215 and 226quinquies were cited as restricting but the first is symmetrical and the second concerns only a community-regime wife's power to bind assets for her trade, not her right to work."
+  }
+ ],
+ "notes": "Primary 1958 Moniteur text not fetched; Art. 215's wording rests on Renard (1966 TPR) quoting it and on 1971/1976 scholarship. 226quinquies text itself not retrieved; described only by Renard (C006-adjacent claim C005). Art. 215's court-recourse sentence is quoted in a 1976 article (C002) and 1971 review (C008); the 1976 entry-into-force date (about 28 Sept 1976 by the general ten-day rule) is not shown by a quote but does not affect status. Residual risk: a reader who counts the community-regime limits on the wife (husband as head of community) as a condition on the wife only could code earlier years restricted; I treat that as not about taking or keeping a job."
+}

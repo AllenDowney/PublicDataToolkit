@@ -1,0 +1,20 @@
+{
+ "spans": [
+  {
+   "from_report_year": 2017,
+   "to_report_year": 2017,
+   "status": "not_restricted",
+   "claim_ids": [
+    "C001",
+    "C002",
+    "C003",
+    "C004",
+    "C005",
+    "C006"
+   ],
+   "reason_type": "date",
+   "reason": "Law 16/008 replaced the original Art. 448 of the Family Code, which required the husband's authorization (C004), with a symmetric rule that the spouses must agree on acts binding either of them to a performance, with a deadlock going to the Tribunal de paix (C001). It also repealed Art. 450 and entered into force on promulgation, 15 July 2016 (C003), so it was in force on 1 October 2016. A 'restricted' coding rests on the 1987 text of Arts. 448-450, which was no longer in force; the new rule binds both spouses equally, so it is not a restriction."
+  }
+ ],
+ "notes": "The remaining rules are not restrictions. The husband is still head of household (Art. 444, C005), but no consequence for the wife's work is attached. The Labour Code (Art. 6, C006) has no husband-objection clause and refers capacity to the personal law. The entry-into-force date comes from Art. IV of the law as reproduced from leganet.cd (FAOLEX copy); I did not check the Journal Officiel publication date, but that does not affect the outcome because entry into force is on promulgation. A 2026 commentary notes uncertainty about which acts new Art. 448 covers; any requirement of agreement it creates applies to both spouses."
+}

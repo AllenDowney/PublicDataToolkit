@@ -1,0 +1,19 @@
+{
+ "spans": [
+  {
+   "from_report_year": 1971,
+   "to_report_year": 1977,
+   "status": "restricted",
+   "claim_ids": [
+    "C001",
+    "C002",
+    "C004",
+    "C005",
+    "C006"
+   ],
+   "reason_type": "missing_text",
+   "reason": "No statute in force on 1 Oct 1970-1976 addressed a wife's employment; the Civil Code only came in January 1977 (after 1 Oct 1976). Under Constitution Art. 69, Hanafi jurisprudence applied as law where no statute exists, and the Hanafi rule (as described by the Max Planck manual) treats a wife working against her husband's wishes as disobedient and loses maintenance. Commercial Law Art. 4 and Constitution Art. 37 are general and do not override that rule, so a not-restricted reading rests on them without addressing the Hanafi referral."
+  }
+ ],
+ "notes": "Thin evidence: the doctrine's rule is sourced only from a secondary manual describing it as codified in the 1977 Civil Code (Art. 122) and as a compilation of Hanafi jurisprudence; the manual also says Art. 69 'proved ineffective in practice'. Exact day of the 1964 Constitution's entry into force not quoted. Commercial Law date not shown. Settling evidence: a pre-1977 court decision or Kamali's Law in Afghanistan on wife's work and nushuz; the 1971 Marriage Law text; the 1965/1976 labor law. Could be disputed if one doubts the Hanafi rule applied in practice before 1977."
+}

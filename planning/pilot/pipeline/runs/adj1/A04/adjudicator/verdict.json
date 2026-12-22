@@ -1,0 +1,23 @@
+{
+ "spans": [
+  {
+   "from_report_year": 1971,
+   "to_report_year": 1973,
+   "status": "restricted",
+   "claim_ids": [
+    "C001",
+    "C002",
+    "C003",
+    "C004",
+    "C005",
+    "C006",
+    "C007",
+    "C008",
+    "C009"
+   ],
+   "reason_type": "reading",
+   "reason": "On 1 October 1970, 1971 and 1972 the 1834 Commercial Code was still in force (abrogated only by the 1977 Commercial Code, C002, C004), and its Art. 3 let a married woman be a merchant only with her husband's authorization by public deed (C001, C003): a husband's veto on pursuing a trade. The 1936 decree granting women free exercise of a profession was never applied (C005, C006), the 1967 constitutional equality clause was not read as ending the authorization requirement (C003, C007, C009), and the Family Code took effect only in 1973 (C008), so 'not restricted' is unsupported for these years."
+  }
+ ],
+ "notes": "The restriction rests on Commercial Code Art. 3 (trade as a merchant), not on any express employment rule in the 1830 Civil Code, whose marital-authorization articles (130-134) concern litigation and property acts. A reader might argue that the 1967 Constitution, Art. 194 (spousal equality) with Art. 229 (principles need no regulation), made Art. 3 inapplicable from 1967 under rule 12; no source found reads it that way, and the 1972 Family Code itself kept a husband's power to object (Art. 99), which argues against that reading. The Family Code's entry into force (2 April 1973 in its own text, reportedly postponed to 6 August 1973 by DS 10772) was not checked in the gazette but is after 1 October 1972 either way. The 1834 code text is from Lexivox, a non-official compilation with OCR errors."
+}
