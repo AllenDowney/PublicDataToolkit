@@ -118,6 +118,12 @@ class FetchLayer:
             self._log(agent=agent, url=url, final_url=final_url, outcome="blocked")
             raise FetchError("This site is blocked for this task. Use other sources.")
         title, text = extract_text(body, ctype)
+        if len(text.strip()) < 200 and via == "httpx" and "pdf" not in ctype.lower():
+            try:  # the page may build its text with JavaScript
+                body, ctype, final_url, via = self._browser_get(url, "page needs JavaScript")
+                title, text = extract_text(body, ctype)
+            except FetchError:
+                pass
         if len(text.strip()) < 200:
             self._log(agent=agent, url=url, final_url=final_url, outcome="empty", content_type=ctype)
             raise FetchError("The page has almost no extractable text (it may need JavaScript, or be a scanned image).")

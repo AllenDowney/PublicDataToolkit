@@ -16,7 +16,10 @@ Enforced in code, not left to the prompts:
 - **Blocked sources.** The World Bank's sites and known republishers of WBL data are blocked, in search results and at the fetch layer. Every URL requested is logged in `fetch_log.jsonl`, blocked or not.
 - **Quotes are checked.** Every fetched page is archived; a claim is refused unless its quote appears in the archived text (after normalizing whitespace, quote marks and case).
 - **No tertiary or circular evidence.** Claims citing encyclopedias and wikis are refused, and so are claims citing any document that mentions Women, Business and the Law.
-- **Consistent histories.** A history is refused if its changes are out of order, don't change the status, cite unknown claims, or don't end in its stated final status.
+- **Consistent histories.** A history is refused if its changes are out of order, don't change the status, cite unknown claims, don't end in its stated final status, or include a change that cites no claim showing its in-force date.
+- **Dates are shown** (prompts v3). A claim's recorded date is refused unless its year appears in the claim's quote (digits in any script, Japanese era years, marked Hijri years) or in the quote of a claim its date note names by id. A date note may name a claim recorded later; every claim's dates are checked again at submission.
+- **Effect and rule clause agree** (v3). "Restricts" needs one of the four restricting clauses, and a restricting clause can't be coded "does not restrict".
+- **Corrections are kept.** `correct_claim` changes a claim in place, re-runs every check on it, and keeps the earlier values in the claim's `revisions`; a correction withdraws a submitted history.
 - **Held-out countries are refused** until `wblpilot/FROZEN` exists.
 
 ## Running

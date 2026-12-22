@@ -9,6 +9,7 @@ submitted history must be consistent and cite only recorded claims.
 from __future__ import annotations
 
 import re
+import unicodedata
 from dataclasses import dataclass, field
 
 from .fetch import FetchError, FetchLayer, normalize
@@ -100,6 +101,15 @@ CLIENT_TOOLS = [
         },
     },
     {
+        "name": "correct_claim",
+        "description": (
+            "Correct a claim you recorded: give its id and only the fields to change. The corrected "
+            "claim is checked again as a whole and keeps its id."
+        ),
+        "input_schema": {"type": "object", "properties": {"claim_id": {"type": "string"}},
+                         "required": ["claim_id"], "additionalProperties": True},
+    },
+    {
         "name": "submit_history",
         "description": (
             "Submit the finished history. Call once, at the end. It is checked; if it is refused, "
@@ -147,7 +157,48 @@ CLIENT_TOOLS = [
 ]
 
 for _t in CLIENT_TOOLS:
-    _t["strict"] = True
+    _t["strict"] = _t["name"] != "correct_claim"  # its fields are optional, which strict mode doesn't allow
+
+RESTRICTING = {"husband_veto", "condition_on_wife_only", "disobedience_consequence", "general_bar"}
+DATE_FIELDS = ("passage_date", "promulgation_date", "in_force_date")
+ERAS = {"明治": 1867, "大正": 1911, "昭和": 1925, "平成": 1988, "令和": 2018}  # era year 1 = base + 1
+
+
+KANJI = {c: i for i, c in enumerate("〇一二三四五六七八九")}
+
+
+def kanji_number(n: str) -> int | None:
+    """23, 二十三 or 二三 -> 23."""
+    if n.isdigit():
+        return int(n)
+    if "十" in n:
+        a, _, b = n.partition("十")
+        tens = KANJI.get(a, 0) if a else 1
+        return tens * 10 + (KANJI.get(b, 0) if b else 0)
+    if all(c in KANJI for c in n):
+        return int("".join(str(KANJI[c]) for c in n))
+    return None
+
+
+def years_shown(text: str) -> set[int]:
+    """Years a quote shows: four-digit years in any digit script, Japanese era years and Hijri years.
+
+    A Hijri year is mapped to the two Gregorian years it can overlap. A Hijri year counts only when
+    the text marks it (هـ or AH), so a Gregorian year is not read as Hijri.
+    """
+    t = "".join(str(unicodedata.digit(ch)) if ch.isdigit() else ch for ch in text)
+    t = unicodedata.normalize("NFKC", t)
+    years = {int(y) for y in re.findall(r"(?<!\d)(1[6-9]\d\d|20\d\d)(?!\d)", t)}
+    for era, base in ERAS.items():
+        # 昭和二十三年, 昭和23年, 昭和元年, and the short form in law numbers, 昭二二・一二・二二
+        for n in re.findall(f"(?:{era}|{era[0]})" + r"\s*([\d〇一二三四五六七八九十]{1,4}|元)\s*(?:年|・|\.)", t):
+            v = 1 if n == "元" else kanji_number(n)
+            if v and v <= 64:
+                years.add(base + v)
+    for n in re.findall(r"(?<!\d)(1[23]\d\d)\s*(?:هـ|ه\b|ھ|AH\b|A\.H\.)", t):
+        g = int(int(n) * 0.970229 + 621.5643)
+        years |= {g, g + 1}
+    return years
 
 
 def date_key(s: str) -> str:
@@ -232,6 +283,59 @@ class Session:
         return f"{len(hits)} matches; showing {len(out)} passages.\n" + "\n".join(out)
 
     def t_record_claim(self, **c):
+        cid = f"C{len(self.claims) + 1:03d}"
+        d = self._check_claim(c, own_id=cid)
+        self.claims[cid] = {"id": cid, "agent": self.agent, "url": d.final_url, "doc_sha256": d.sha256, **c}
+        pending = self._date_error(c, cid)
+        if pending:
+            return f"Recorded {cid}. Note: {pending[9:]}; its dates are checked again when you submit."
+        return f"Recorded {cid}."
+
+    def t_correct_claim(self, claim_id, **changes):
+        if claim_id not in self.claims:
+            raise ToolError(f"No claim {claim_id}.")
+        old = self.claims[claim_id]
+        allowed = set(next(t for t in CLIENT_TOOLS if t["name"] == "record_claim")["input_schema"]["properties"])
+        bad = sorted(set(changes) - allowed)
+        if bad:
+            raise ToolError(f"Unknown fields: {', '.join(bad)}.")
+        if not changes:
+            raise ToolError("Give at least one field to change.")
+        c = {k: old[k] for k in allowed} | changes
+        d = self._check_claim(c, own_id=claim_id)
+        revisions = old.get("revisions", []) + [{k: old[k] for k in changes}]
+        self.claims[claim_id] = {"id": claim_id, "agent": self.agent, "url": d.final_url,
+                                 "doc_sha256": d.sha256, **c, "revisions": revisions}
+        msg = f"Corrected {claim_id}."
+        if self.history is not None:
+            self.history = None
+            msg += " Your submitted history was withdrawn; submit it again."
+        return msg
+
+    def _date_error(self, c, own_id=None) -> str | None:
+        """A recorded date must be shown: by the claim's quote, or by the quote of a claim named in its date note.
+
+        Returns None if every date is shown, an error if one isn't, or 'pending: ...' if a date could be
+        shown by a named claim that hasn't been recorded yet (checked again at submission).
+        """
+        refs = [r for r in re.findall(r"C\d{3}", c["date_note"] or "") if r != own_id]
+        later = [r for r in refs if r not in self.claims]
+        shown = years_shown(c["quote"])
+        for r in refs:
+            if r in self.claims:
+                shown |= years_shown(self.claims[r]["quote"])
+        for k in DATE_FIELDS:
+            if c[k] is not None and int(c[k][:4]) not in shown:
+                if later:
+                    return f"pending: {k} is to be shown by {', '.join(later)}, not recorded yet"
+                return (f"{k} {c[k]}: the year {c[k][:4]} is not in this quote" +
+                        (f" or in the quotes of {', '.join(refs)}" if refs else "") +
+                        ". Record only dates a quote shows: set it to null, or record a claim whose quote "
+                        "shows the date and name it in date_note (for example 'in force date: see C005').")
+        return None
+
+    def _check_claim(self, c, own_id=None):
+        """Every check a claim must pass, for record_claim and correct_claim. Returns the document."""
         d = self._doc(c["doc_id"])
         if d.tertiary:
             raise ToolError("Tertiary sources (encyclopedias, wikis) can't be cited. Find the source they rely on.")
@@ -250,12 +354,19 @@ class Session:
                 raise ToolError("The quote is not in the archived text of this document. Copy it exactly "
                                 f"(the part not found begins: {part[:80]!r}).")
             pos = i + len(normalize(part))
-        for k in ("passage_date", "promulgation_date", "in_force_date"):
+        for k in DATE_FIELDS:
             if c[k] is not None and not DATE_RE.match(c[k]):
                 raise ToolError(f"{k} must be YYYY, YYYY-MM or YYYY-MM-DD, or null.")
-        cid = f"C{len(self.claims) + 1:03d}"
-        self.claims[cid] = {"id": cid, "agent": self.agent, "url": d.final_url, "doc_sha256": d.sha256, **c}
-        return f"Recorded {cid}."
+        err = self._date_error(c, own_id)
+        if err and not err.startswith("pending"):
+            raise ToolError(err)
+        # Effect and rule clause must agree.
+        if c["effect"] in ("restricts", "creates_restriction") and c["rule_clause"] not in RESTRICTING:
+            raise ToolError(f"effect {c['effect']} needs a restricting rule_clause "
+                            f"({', '.join(sorted(RESTRICTING))}), not {c['rule_clause']}.")
+        if c["effect"] == "does_not_restrict" and c["rule_clause"] in RESTRICTING:
+            raise ToolError(f"rule_clause {c['rule_clause']} is a restriction; effect can't be does_not_restrict.")
+        return d
 
     def t_submit_history(self, **h):
         errors = []
@@ -284,6 +395,11 @@ class Session:
             cited += ch["claim_ids"]
         if h["status_on_2024_12_31"] != status:
             errors.append(f"status_on_2024_12_31 is {h['status_on_2024_12_31']} but the changes end in {status}.")
+        for cid, c in self.claims.items():
+            err = self._date_error(c, cid)
+            if err:
+                errors.append(f"Claim {cid}: " + (err[9:] + " (the claim it names was never recorded; "
+                              "correct the claim)" if err.startswith("pending") else err))
         missing = sorted({c for c in cited if c not in self.claims})
         if missing:
             errors.append(f"Unknown claim ids: {', '.join(missing)}.")

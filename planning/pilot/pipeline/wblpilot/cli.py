@@ -8,10 +8,11 @@ Commands (the same tools, and the same checks, as the API pipeline):
     read_document DOC_ID OFFSET LENGTH
     find_in_document DOC_ID TERM [TERM ...]
     record_claim                  JSON object on stdin (fields as in the brief)
+    correct_claim                 JSON on stdin: claim_id and the fields to change
     submit_history                JSON object on stdin
     log_search QUERY              record a web search the agent ran
     claims                        list the claims recorded so far
-    check_pack [PART]             print one agent's claims with their archived context, 8 per part
+    check_pack [PART]             print one agent's claims with their archived context, 5 per part
     record_checks                 JSON {"verdicts": [...]} on stdin, for the other agent's claims
     finalize                      write <Country>/result.json and compare the two histories
 
@@ -109,13 +110,13 @@ def main(argv=None):
         return
     tools = {"fetch_document": ["url"], "read_document": ["doc_id", "offset", "length"],
              "find_in_document": ["doc_id"]}
-    if a.command in ("record_claim", "submit_history"):
+    if a.command in ("record_claim", "correct_claim", "submit_history"):
         try:
             inp = json.loads(sys.stdin.read())
         except json.JSONDecodeError as e:
             print(f"Error: the JSON on stdin doesn't parse ({e}).")
             sys.exit(1)
-        err = validate(a.command, inp)
+        err = validate(a.command, inp) if a.command != "correct_claim" else validate_correction(inp)
         if err:
             print(f"Error: {err}")
             st.log(command=a.command, error=err)
@@ -147,6 +148,22 @@ def validate(command: str, inp: dict) -> str | None:
     from .tools import CLIENT_TOOLS
     schema = next(t for t in CLIENT_TOOLS if t["name"] == command)["input_schema"]
     return _check(inp, schema, "")
+
+
+def validate_correction(inp: dict) -> str | None:
+    from .tools import CLIENT_TOOLS
+    if not isinstance(inp, dict) or not isinstance(inp.get("claim_id"), str):
+        return "the JSON needs claim_id"
+    props = next(t for t in CLIENT_TOOLS if t["name"] == "record_claim")["input_schema"]["properties"]
+    for k, v in inp.items():
+        if k == "claim_id":
+            continue
+        if k not in props:
+            return f"unknown field: {k}"
+        e = _check(v, props[k], k)
+        if e:
+            return e
+    return None
 
 
 def _check(v, s, path) -> str | None:
@@ -187,7 +204,8 @@ def checks(a):
     st = State(a.run, a.country, a.role)
     if a.command == "check_pack":
         claims = list(st.session.claims.values())
-        size, parts = 8, max(1, -(-len(claims) // 8))
+        size = 5
+        parts = max(1, -(-len(claims) // size))
         part = int(a.args[0]) if a.args else 1
         if part == 1:
             rule = prompt("rule", city=yaml.safe_load((PKG / "countries.yaml").read_text())[a.country]["city"])
