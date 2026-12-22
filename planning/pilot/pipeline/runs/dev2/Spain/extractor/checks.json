@@ -1,0 +1,93 @@
+{
+ "C001": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "yes",
+  "reason": "Art. 11(d) admits the married woman to contract services only with husband's authorization; husband_veto."
+ },
+ "C002": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Footnote says the limitation was repealed in 1975 by Law of 2 May 1975 no. 14/75; passage date shown, in-force date deferred to C009."
+ },
+ "C003": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "yes",
+  "reason": "Source says decree does not eliminate marital authorization; court override only for bad faith, still a veto. Source says 2 August, translation brackets 20; explained in date note."
+ },
+ "C004": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "yes",
+  "reason": "Art. 5 preserves marital authorization where other laws require it, with court override only for bad faith; veto counts."
+ },
+ "C005": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "no",
+  "translation_ok": "yes",
+  "reason": "Art. 2.Tres requires husband's authorization (presumed if already working); but the 20 August 1970 date is not visible in the quote's context."
+ },
+ "C006": {
+  "supports": "partly",
+  "effect_correct": true,
+  "dates_supported": "no",
+  "translation_ok": "yes",
+  "reason": "Quote only says without prejudice to rules regulating the married woman's capacity; it does not itself mention marital authorization or the LCT (that link rests on C001). Dates 1 Feb 1962, in force 1970 and repeal are not shown in context or in C005's quote."
+ },
+ "C007": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "New art. 62 states marriage does not restrict either spouse's capacity to act; dates shown by C009."
+ },
+ "C008": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "yes",
+  "reason": "Preamble states the new Commercial Code regime aims to ease either spouse's trade, eliminating the old marital authority rule; this is preamble text, not the operative articles."
+ },
+ "C009": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "BOE analysis block shows disposition 02/05/1975, publication 05/05/1975, in force 25/05/1975; the context also shows the law was given on 2 May 1975."
+ },
+ "C010": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Montoya Melgar says marital authorization was suppressed by the art. 62 CC reform of 2 May 1975 and the LRL only reiterated it. Source says Ley 20/1975, translation brackets [14]; the miscitation is flagged in the date note."
+ },
+ "C011": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "no",
+  "translation_ok": "yes",
+  "reason": "Art. 10.Dos gives a woman of any marital status the same capacity to contract work as men. The recorded dates (8 Apr, 21 Apr, 22 Apr 1976) are not in the context shown, and no other claim is named for them."
+ },
+ "C012": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "no",
+  "translation_ok": "yes",
+  "reason": "Art. 35.1 guarantees free choice of profession without sex discrimination. The 29 Dec 1978 entry-into-force date and the through-2024 continuity are not shown in the context."
+ },
+ "C013": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Art. 66 says spouses are equal in rights and duties. The context shows chapter V added by Ley 30/1981, in force from 09/08/1981, with later amendments including Ley 13/2005. Husband's authority over work is inferred from the equality, not stated; continuity through 2024 is not shown."
+ }
+}

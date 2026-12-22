@@ -1,0 +1,188 @@
+{
+ "claims": {
+  "C001": {
+   "id": "C001",
+   "agent": "Egypt/verifier",
+   "url": "https://www.laweg.net/framePlain.aspx?action=ViewActivePages&ItemID=30080&Type=6&NID=35976",
+   "doc_sha256": "b13f58fdb7cbaf5264880b597e7e672e4d1715837e69b8b279bd68abbbeadb6a",
+   "doc_id": "Db13f58fdb7",
+   "quote": "ولا تجب النفقة للزوجة إذا ارتدت، أو امتنعت مختارة عن تسليم نفسها دون حق، أو اضطرت \nإلى ذلك بسبب ليس من قبل الزوج، أو خرجت دون إذن زوجها.",
+   "translation": "Maintenance is not due to the wife if she apostatizes, or refuses to give herself without right, or is compelled to do so for a reason not attributable to the husband, or goes out without her husband's permission.",
+   "claim_type": "enactment",
+   "law": "Law 100/1985, art. 2 (replacing art. 1 of Law 25/1920), para. 4",
+   "effect": "creates_restriction",
+   "rule_clause": "disobedience_consequence",
+   "passage_date": null,
+   "promulgation_date": "1985-07-03",
+   "in_force_date": null,
+   "date_note": "in force date: see the article 7 claim and the SCC publication claim",
+   "source_type": "official_gazette",
+   "supports": "Gazette text of Law 100/1985: a wife who leaves without her husband's permission loses maintenance."
+  },
+  "C002": {
+   "id": "C002",
+   "agent": "Egypt/verifier",
+   "url": "https://www.laweg.net/framePlain.aspx?action=ViewActivePages&ItemID=30080&Type=6&NID=35976",
+   "doc_sha256": "b13f58fdb7cbaf5264880b597e7e672e4d1715837e69b8b279bd68abbbeadb6a",
+   "doc_id": "Db13f58fdb7",
+   "quote": "ولا خروجها \nللعمل المشروع ما لم يظهر أن استعمالها لهذا الحق المشروط مشوب \n(\n1\n)\n\nبإساءة استعمال الحق، أو مناف لمصلحة الأسرة وطلب منها الزوج الامتناع عنه.",
+   "translation": "...nor her going out to lawful work, unless it appears that her use of this right is tainted by abuse of the right or is contrary to the family's interest, and the husband asked her to refrain from it.",
+   "claim_type": "provision_in_force",
+   "law": "Law 100/1985, art. 2 (art. 1 of Law 25/1920, para. 5)",
+   "effect": "restricts",
+   "rule_clause": "husband_veto",
+   "passage_date": null,
+   "promulgation_date": "1985-07-03",
+   "in_force_date": null,
+   "date_note": "in force date: see the article 7 claim and the SCC publication claim",
+   "source_type": "official_gazette",
+   "supports": "Work does not forfeit maintenance only unless abusive or against family interest and the husband demanded she stop; the husband's objection plus a judicial finding has a legal consequence, a condition on the wife only."
+  },
+  "C003": {
+   "id": "C003",
+   "agent": "Egypt/verifier",
+   "url": "https://www.laweg.net/framePlain.aspx?action=ViewActivePages&ItemID=30080&Type=6&NID=35976",
+   "doc_sha256": "b13f58fdb7cbaf5264880b597e7e672e4d1715837e69b8b279bd68abbbeadb6a",
+   "doc_id": "Db13f58fdb7",
+   "quote": "ينشر هذا القانون فى الجريدة الرسمية، ويعمل به من تاريخ نشر الحكم \nالصادر من المحكمة الدستورية العليا بعدم دستورية القرار بقانون رقم 44 لسنة 1979",
+   "translation": "This law is published in the Official Gazette and takes effect from the date of publication of the Supreme Constitutional Court judgment holding Decree-Law 44 of 1979 unconstitutional.",
+   "claim_type": "enactment",
+   "law": "Law 100/1985, art. 7",
+   "effect": "none",
+   "rule_clause": "not_applicable",
+   "passage_date": null,
+   "promulgation_date": "1985-07-03",
+   "in_force_date": null,
+   "date_note": "in force date is the SCC judgment's publication date: see C004",
+   "source_type": "official_gazette",
+   "supports": "Law 100/1985 entered into force on the publication of the SCC judgment on Decree-Law 44/1979."
+  },
+  "C004": {
+   "id": "C004",
+   "agent": "Egypt/verifier",
+   "url": "https://egyls.com/%D8%AD%D9%83%D9%85-%D8%A7%D9%84%D9%85%D8%AD%D9%83%D9%85%D8%A9-%D8%A7%D9%84%D8%AF%D8%B3%D8%AA%D9%88%D8%B1%D9%8A%D8%A9-%D8%A7%D9%84%D8%B9%D9%84%D9%8A%D8%A7-%D8%B1%D9%82%D9%85-%D9%A2%D9%A8-%D9%84%D8%B3-2/",
+   "doc_sha256": "f0bcc728bf425b2a667e588fe67a6ff1d6b02a740826396ace707d2cf4f65484",
+   "doc_id": "Df0bcc728bf",
+   "quote": "تاريخ النشر : \n١٦ – ٠٥ – ١٩٨٥\n\nمنطوق الحكم : \nعدم دستورية",
+   "translation": "Date of publication: 16-05-1985. Operative part: unconstitutional.",
+   "claim_type": "dating_evidence",
+   "law": "SCC judgment, case 28 of 2 (4 May 1985) on Decree-Law 44/1979",
+   "effect": "none",
+   "rule_clause": "not_applicable",
+   "passage_date": "1985-05-04",
+   "promulgation_date": null,
+   "in_force_date": "1985-05-16",
+   "date_note": "Publication date 1985-05-16 triggers entry into force of Law 100/1985 per C003; judgment date 4 May 1985 from the judgment text (a bar association site transcription)",
+   "source_type": "court_decision",
+   "supports": "The SCC judgment was published 16 May 1985, the date Law 100/1985 took effect."
+  },
+  "C005": {
+   "id": "C005",
+   "agent": "Egypt/verifier",
+   "url": "https://hrlibrary.umn.edu/arabic/Egypt-SCC-SC/Egypt-SCC-28-Y2.html",
+   "doc_sha256": "771ba88f225ed71046366bf0ed8f75f4d2ef3b38b989cb1df199e98e28b6b687",
+   "doc_id": "D771ba88f22",
+   "quote": "المادة الأولى من القانون رقم 25 لسنة 1920 والمادة 16 من القانون رقم 25 لسنة 1929 المعدلتين بمقتضى المادتين الثانية والثالثة من القرار بقانون رقم 44 لسنة 1979",
+   "translation": "Art. 1 of Law 25/1920 and art. 16 of Law 25/1929, as amended by arts. 2 and 3 of Decree-Law 44/1979.",
+   "claim_type": "context",
+   "law": "Decree-Law 44/1979; SCC case 28/2 (1985)",
+   "effect": "none",
+   "rule_clause": "not_applicable",
+   "passage_date": null,
+   "promulgation_date": null,
+   "in_force_date": null,
+   "date_note": "1979 publication date not in a fetched text",
+   "source_type": "court_decision",
+   "supports": "Art. 1 of Law 25/1920 had been amended by Decree-Law 44/1979 (struck down in 1985), so the 1985 text re-enacted a 1979-era amendment; the pre-1979 text is not established by my sources."
+  },
+  "C006": {
+   "id": "C006",
+   "agent": "Egypt/verifier",
+   "url": "https://hrlibrary.umn.edu/arabic/Egypt-SCC-SC/Egypt-SCC-18-Y14.html",
+   "doc_sha256": "a01252c335ebd2c58a090a221ef79a04947e59439e387fcb1aa674eabcc33cf1",
+   "doc_id": "Da01252c335",
+   "quote": "عصيانها\nزوجها فيما\nيباشره عليها\nمن الحقوق التي\nيوجبها\nالنكاح، يدل\nعلى نشوزها،\nويعتبر مسقطا\nلنفقتها",
+   "translation": "Her disobedience to her husband in the rights that marriage imposes indicates her nushuz and is treated as dropping her maintenance.",
+   "claim_type": "provision_in_force",
+   "law": "SCC case 18/14 (3 May 1997), on art. 1 of Law 25/1920 as amended by Law 100/1985",
+   "effect": "restricts",
+   "rule_clause": "disobedience_consequence",
+   "passage_date": null,
+   "promulgation_date": null,
+   "in_force_date": null,
+   "date_note": "judgment dated 1997-05-03 in text; confirms the 1985 provision still applied in 1997",
+   "source_type": "court_decision",
+   "supports": "The SCC upheld art. 1 para. 5 and treated disobedience as nushuz forfeiting maintenance, so the provision was in force in 1997."
+  },
+  "C007": {
+   "id": "C007",
+   "agent": "Egypt/verifier",
+   "url": "https://hrlibrary.umn.edu/arabic/Egypt-SCC-SC/Egypt-SCC-18-Y14.html",
+   "doc_sha256": "a01252c335ebd2c58a090a221ef79a04947e59439e387fcb1aa674eabcc33cf1",
+   "doc_id": "Da01252c335",
+   "quote": "إذا\nامتنعت\nالزوجة عن\nطاعة الزوج\nدون حق، توقف\nنفقة الزوجة\nمن تاريخ\nالامتناع",
+   "translation": "If the wife refuses to obey the husband without right, her maintenance stops from the date of refusal.",
+   "claim_type": "provision_in_force",
+   "law": "Law 25/1929, art. 11 bis (2), added by Law 100/1985, as quoted in SCC 18/14",
+   "effect": "restricts",
+   "rule_clause": "obedience_clause_no_effect",
+   "passage_date": null,
+   "promulgation_date": null,
+   "in_force_date": null,
+   "date_note": "see C001-C004 for entry into force",
+   "source_type": "court_decision",
+   "supports": "Obedience mechanism with maintenance consequence existed in 1997."
+  }
+ },
+ "history": {
+  "status_on_1970_01_01": {
+   "status": "unknown",
+   "claim_ids": [
+    "C005"
+   ],
+   "explanation": "I could not fetch the text of art. 1 of Law 25/1920 as it stood in 1970 (before Decree-Law 44/1979). Art. 280 of the 1931 Sharia procedure regulations sent unaddressed maintenance questions to Hanafi doctrine, under which leaving without permission forfeits maintenance, but I found that only in secondary summaries and have no primary text. Status is therefore unknown rather than restricted; restricted is likely."
+  },
+  "changes": [
+   {
+    "in_force_date": "1985-05-16",
+    "passage_date": null,
+    "to_status": "restricted",
+    "law": "Law 100 of 1985, art. 2, replacing art. 1 of Law 25/1920 (and art. 11 bis (2) of Law 25/1929)",
+    "claim_ids": [
+     "C001",
+     "C002",
+     "C003",
+     "C004"
+    ],
+    "explanation": "Law 100/1985 (issued 3 July 1985, Gazette 27 bis, 4 July 1985) took effect on publication of the SCC judgment striking down Decree-Law 44/1979, published 16 May 1985. A wife who leaves without her husband's permission loses maintenance. Work stays protected only unless it is abusive or against family interest and the husband asked her to stop; a condition on the wife only, with a maintenance consequence (clauses 1-3). Earliest date a restricting text is established by my sources; the 1979-85 decree (in force from about 22 June 1979 per a search summary only) likely had similar text, and the restriction may predate 1985.",
+    "confidence": "medium"
+   }
+  ],
+  "status_on_2024_12_31": "restricted",
+  "notes": "SCC case 18/14 (3 May 1997) upheld art. 1 para. 5 and described disobedience as nushuz forfeiting maintenance (C006). Art. 11 bis (2) of Law 25/1929 stops maintenance on refusal of obedience (C007). No later amendment to art. 1 of Law 25/1920 was found, but I did not verify this exhaustively (no consolidated 2024 gazette text). Labor law and constitution not examined. The Gazette publication date 4 July 1985 for Law 100 is from the laweg gazette header; Law 100 art. 7 ties entry into force to the 16 May 1985 SCC publication date (C003, C004). Source sites are private legal-text sites reproducing gazette text.",
+  "open_questions": [
+   "Text of art. 1 of Law 25/1920 before 1979 and whether it or art. 280 of Law 78/1931 made leaving for work without permission forfeit maintenance in 1970.",
+   "Exact text and gazette date of Decree-Law 44/1979 (reported in force 22 June 1979) and whether it already contained the work clause.",
+   "Whether any amendment after 1985 (to 2024) changed art. 1 or art. 11 bis (2)."
+  ]
+ },
+ "fetches": 11,
+ "refusals": [
+  {
+   "tool": "fetch_document",
+   "reason": "HTTP 523"
+  },
+  {
+   "tool": "fetch_document",
+   "reason": "HTTP 403; the site requires a human check"
+  },
+  {
+   "tool": "fetch_document",
+   "reason": "HTTP 523"
+  },
+  {
+   "tool": "fetch_document",
+   "reason": "Network error: ConnectError"
+  }
+ ]
+}

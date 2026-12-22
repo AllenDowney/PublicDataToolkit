@@ -1,0 +1,128 @@
+{
+ "C001": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Art. 5 text and final provision 1 (1 Jan 1962) quoted; the provision preserves marital authorization imposed by other laws with judicial override; header gives 22/07/1961 and 24/07/1961."
+ },
+ "C002": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "no",
+  "translation_ok": "yes",
+  "reason": "Article states LCT art. 11(d) requires marital authorization to contract services; OCR 'II' is art. 11. The recorded in_force_date 1944 is not in the context."
+ },
+ "C003": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "yes",
+  "reason": "Footnote says art. 6 Commercial Code requires marital authorization to engage in commerce; 1975 end date is not in this source but no date is recorded as evidence."
+ },
+ "C004": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "yes",
+  "reason": "Text says the general sense of the laws is to give the husband control of her professional activity, with art. 61 CC, art. 6 CCom and art. 11 LCT cited in context."
+ },
+ "C005": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Source states the 26 Jan 1944 Decree required marital authorization for hiring (arts. 11, 12) and let the husband manage her wage (art. 58)."
+ },
+ "C006": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "States that in 1975 the CC was reformed and obedience and marital permission abolished; law number not given in the source but year matches."
+ },
+ "C007": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "no",
+  "translation_ok": "yes",
+  "reason": "Art. 2.3 requires husband's authorization (presumed if already working) with judicial override for bad faith. The decree date, BOE date and 14/09/1970 are not in this context."
+ },
+ "C008": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "no",
+  "translation_ok": "yes",
+  "reason": "Preamble III says the reform revised provisions imposing marital licence. The recorded dates are not in this context (C012 covers them)."
+ },
+ "C009": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "no",
+  "translation_ok": "yes",
+  "reason": "New art. 62 'El matrimonio no restringe la capacidad de obrar de ninguno de los cónyuges' appears in the law text. Only 5 May 1975 appears (page header); other dates are not in context (C012 covers them)."
+ },
+ "C010": {
+  "supports": "partly",
+  "effect_correct": true,
+  "dates_supported": "no",
+  "translation_ok": "yes",
+  "reason": "New art. 57 is reciprocal respect and protection, but the context does not show the old obedience duty being replaced. Dates are not in this context."
+ },
+ "C011": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "no",
+  "translation_ok": "yes",
+  "reason": "Art. 4 and 6-12 text refers to a married person of either sex, with consent only to bind common property and no husband authorization. Dates are not in this context."
+ },
+ "C012": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "BOE analysis block gives disposition 02/05/1975, publication 05/05/1975, in force 25/05/1975."
+ },
+ "C013": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Montoya Melgar says the marital authorization was removed by the 2 May 1975 reform of art. 62 CC (he misnumbers it Ley 20/1975), before LRL art. 10; the date note flags this."
+ },
+ "C014": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "no",
+  "translation_ok": "yes",
+  "reason": "Art. 10.2 text confirms equal capacity to contract for women whatever their marital status. The dates (8 Apr, 21 Apr, 22 Apr 1976) are not in this context, and the 'removing doubt' remark is gloss."
+ },
+ "C015": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "no",
+  "translation_ok": "yes",
+  "reason": "Preamble says the married woman's capacity is fully equated with the man's; the link to the 1975 reform comes from C013. Dates are not in this context."
+ },
+ "C016": {
+  "supports": "partly",
+  "effect_correct": true,
+  "dates_supported": "no",
+  "translation_ok": "yes",
+  "reason": "Art. 35.1 text confirms free choice of profession without sex discrimination. The 1978 dates are admitted to be from general knowledge, and the 'unamended to the present' claim is not shown in the context."
+ },
+ "C017": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "no",
+  "translation_ok": "yes",
+  "reason": "Art. 32.1 text confirms equality in marriage. Dates and 'in force through 2024' are not in this context."
+ },
+ "C018": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Historian states Ley 14/1975 of 2 May eliminated obedience and marital licence, leaving joint parental authority and joint administration of gananciales to the 13 May 1981 law."
+ }
+}

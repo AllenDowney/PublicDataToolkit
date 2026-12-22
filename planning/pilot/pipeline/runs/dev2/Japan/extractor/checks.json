@@ -1,0 +1,114 @@
+{
+ "C001": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "yes",
+  "reason": "Imperial Diet text of Art. 14 shows the husband's permission requirement and rescission; 'including service contracts' is a gloss on the contract binding her person, and law number is not shown in context."
+ },
+ "C002": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Art. 2 disapplies provisions limiting capacity because of being a wife; supplementary provisions show entry into force with the Constitution and lapse on 1948-01-01."
+ },
+ "C003": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Page states promulgated Showa 21-11-03 and enforced Showa 22-05-03."
+ },
+ "C004": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Art. 22 text applies to every person; Art. 14 in context bars sex discrimination. 'Never amended' rests on this being the current text with the C003 dates."
+ },
+ "C005": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Art. 24 text quoted exactly; in-force date from C003."
+ },
+ "C006": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Heading shows Law No. 222 (Showa 22-12-22). Date note points to C008 for in-force date, but that quote (Art. 752) does not show it; C007 does."
+ },
+ "C007": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Supplementary Art. 1 says in force from 1 Jan Showa 23. Deletion of Arts. 14-18 is not in this context but is not the point of the claim."
+ },
+ "C008": {
+  "supports": "partly",
+  "effect_correct": true,
+  "dates_supported": "no",
+  "translation_ok": "yes",
+  "reason": "Shows Art. 752 as enacted in 1947 with equal duties, but nothing shows this text was still in force on 1 Jan 1970; 'no husband's power over work' is inferred from absence. Date note cites C008 for the 1948 date, which is a self-reference (should be C007)."
+ },
+ "C009": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Quote shows Arts. 14-18 deleted and the husband-permission words removed from Art. 19; promulgation from C006 heading, in force from C007."
+ },
+ "C010": {
+  "supports": "partly",
+  "effect_correct": true,
+  "dates_supported": "no",
+  "translation_ok": "yes",
+  "reason": "Shows Art. 752 as enacted in 1947 with equal duties; nothing shows this was the text in force on 1 Jan 1970, and 'no husband's power over work' is inferred from silence. In-force 1948 date is supported via C007."
+ },
+ "C011": {
+  "supports": "partly",
+  "effect_correct": true,
+  "dates_supported": "no",
+  "translation_ok": "yes",
+  "reason": "Art. 11 deleting 'or wife' from Commercial Code Arts. 5-6 is shown, but what those articles said (wife as minor, registration, husband's permission) and the law number are not in the context. Date note names C012, whose quote shows only the in-force date, not the 1947-12-22 promulgation."
+ },
+ "C012": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Supplementary Art. 29 gives in force 1 Jan 1948 for the law whose arrangement provisions follow; the promulgation date is only in the claim's note, not the quote."
+ },
+ "C013": {
+  "supports": "partly",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "yes",
+  "reason": "Shows current Art. 752 (2019 text) symmetric between spouses. The claim that no husband's veto arose across 1970-2024 goes beyond one article's current text."
+ },
+ "C014": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Art. 2 quoted exactly; interpretive principle of equality of the sexes. Introduction as Art. 1-2 is in C006 context and in force date via C007; renumbering not shown."
+ },
+ "C015": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Quote states that under Art. 14 (Meiji 29 promulgated, Meiji 31 in force) a wife was treated as incapacitated and needed her husband's consent or permission for deposits."
+ },
+ "C016": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Quote says Art. 14 was entirely deleted at the 1947 new Constitution; year precision matches. Secondary source, and it blurs the 1947 suspension with the 1948 deletion."
+ }
+}

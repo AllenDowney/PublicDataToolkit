@@ -1,0 +1,65 @@
+{
+ "C001": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Dated wording gives wife the right to work without husband's consent; 1966 start shown; 1965 attribution via C002."
+ },
+ "C002": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Passage says the 1965 law abolished the last restriction and the husband can no longer oppose."
+ },
+ "C003": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Links the 1965 wording to art. 223 and says the 1985 law only made the rule bilateral; in force date via C004."
+ },
+ "C004": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Current wording in force since 1 July 1986 gives each spouse the same freedom."
+ },
+ "C005": {
+  "supports": "partly",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Report supports removal of the husband's opposition right by the 1965 law. But the context says art. 4 para 2 still disadvantages the wife (not deemed a merchant if she only retails her husband's goods), so 'no commercial-code restriction in 1970' overstates; that residual rule is not a veto or wife-only work condition."
+ },
+ "C006": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "yes",
+  "reason": "Art. 216 quoted: husband may oppose wife's separate profession (court may override); a veto under the rule. Context ties it to the post-1938 period; abolished 1965."
+ },
+ "C007": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Dated wording shows husband as head of family 1942-11-04 to 1971-01-01; no work-related consequence stated, so not a restriction."
+ },
+ "C008": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Wording in force since 1 Jan 1971 gives joint direction of the family."
+ },
+ "C009": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "yes",
+  "reason": "Art. 220-1 applies to either spouse; context says a judge might bar a harmful profession only on grave breach of duties, doctrine doubtful. Symmetric, so not a restriction. Translation is of a truncated quote, fine."
+ }
+}

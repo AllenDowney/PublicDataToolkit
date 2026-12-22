@@ -1,0 +1,657 @@
+{
+ "country": "Japan",
+ "prompt_version": "v2",
+ "config": {
+  "extractor": {
+   "model": "claude-opus-5-5",
+   "effort": "high",
+   "prompt": "extractor"
+  },
+  "verifier": {
+   "model": "claude-sonnet-5-5",
+   "effort": "high",
+   "prompt": "verifier"
+  },
+  "max_fetches": 45,
+  "max_searches": 50,
+  "max_turns": 90
+ },
+ "harness": "claude-code-subagents",
+ "agents": {
+  "extractor": {
+   "model": "claude-opus-5-5",
+   "history": {
+    "status_on_1970_01_01": {
+     "status": "not_restricted",
+     "claim_ids": [
+      "C002",
+      "C003",
+      "C009",
+      "C007",
+      "C006",
+      "C010",
+      "C004",
+      "C005",
+      "C011",
+      "C012",
+      "C016"
+     ],
+     "explanation": "The only rule giving a husband power over his wife's contracts, Meiji Civil Code Art. 14 (husband's permission for, among other things, contracts binding her person; C001, C015), stopped applying when the Constitution took effect on 1947-05-03 under Art. 2 of the Emergency Measures Act, Law No. 74 of 1947 (C002, C003). It was then deleted from the Code, along with the other references to the husband's permission, by Law No. 222 of 1947, promulgated 1947-12-22 and in force 1948-01-01 (C009, C006, C007). The matching Commercial Code rules on a wife carrying on a trade (Arts. 5-6) lost their reference to the wife under Law No. 223 of 1947, also in force 1948-01-01 (C011, C012). On 1 January 1970 the marital-duties article, Civil Code Art. 752, imposed the same duties on both spouses (C010). The Constitution guaranteed every person freedom of occupation (Art. 22) and equal rights of husband and wife (Art. 24) (C004, C005). A dated statement confirms the 1947 abolition (C016)."
+    },
+    "changes": [],
+    "status_on_2024_12_31": "not_restricted",
+    "notes": "No change from 1970 to 2024. The current consolidated Civil Code (as last amended in 2019, C013, C014) keeps the symmetrical Art. 752 and Art. 2, which requires the Code to be read according to the essential equality of the sexes. No husband's-permission rule was reintroduced. Arts. 14-18 were later reused for adult-guardianship provisions unrelated to marriage. Constitutional Arts. 22 and 24 have never been amended. The Civil Code has no head-of-family or obedience clause (the ie/household-head system was abolished by Art. 3 of Law No. 74 and by Law No. 222 of 1947). Not coded here, but relevant to note: occupation and hours limits specific to women (the Labour Standards Act's protective rules on night work, overtime and underground work, relaxed in 1985 and largely removed in 1997/1999) are outside this rule and were not researched with claims. Housekeeping: C008 duplicates C010 but has a wrong self-referencing date note; use C010. C006's date note points to C008 for entry into force; the correct claim is C007. C003's source_type should be government_publication (House of Representatives website), not official gazette. Religion and community: Japanese civil law is uniform and has no separate personal-status law by religion.",
+    "open_questions": []
+   },
+   "claims": {
+    "C001": {
+     "id": "C001",
+     "agent": "Japan/extractor",
+     "url": "https://law-platform.jp/hist/129089d/129089_131009/AQAOAQEB",
+     "doc_sha256": "9b985bad8eb45dbbd602b1c33d2be3337d27f89e13fa716976d61691510f5f10",
+     "doc_id": "D9b985bad8e",
+     "quote": "妻カ左ニ掲ケタル行為ヲ為スニハ夫ノ許可ヲ受クルコトヲ要ス\n第十二条第一項第一号乃至第六号ニ掲ケタル行為ヲ為スコト\n贈与若クハ遺贈ヲ受諾シ又ハ之ヲ拒絶スルコト\n身体ニ羈絆ヲ受クヘキ契約ヲ為スコト\n前項ノ規定ニ反スル行為ハ之ヲ取消スコトヲ得",
+     "translation": "For a wife to do the following acts she must obtain her husband's permission: 1. the acts listed in Art. 12(1) items 1-6; 2. accepting or refusing a gift or bequest; 3. entering into a contract that binds her person. An act contrary to the preceding paragraph may be rescinded.",
+     "claim_type": "context",
+     "law": "Meiji Civil Code (Law No. 89 of 1896), Art. 14, as promulgated",
+     "effect": "restricts",
+     "rule_clause": "husband_veto",
+     "passage_date": null,
+     "promulgation_date": null,
+     "in_force_date": null,
+     "date_note": "Pre-1970 history only; repealed in 1947 (see the claims on Law No. 74 and Law No. 222 of 1947).",
+     "source_type": "scholarly",
+     "supports": "Before 1947 the Civil Code required a husband's permission for a wife's contracts binding her person (including service contracts) and other acts; this is the restriction later abolished."
+    },
+    "C002": {
+     "id": "C002",
+     "agent": "Japan/extractor",
+     "url": "https://www.nichi-yu.co.jp/IRD/ref/h74.html",
+     "doc_sha256": "af1d6d05b1c9bce6ac73eb0096983295987aaa295f7df0f100b9e167cda82ad4",
+     "doc_id": "Daf1d6d05b1",
+     "quote": "第二条　妻又は母であることに基いて法律上の能力その他を制限する規定は、これを適用しない。",
+     "translation": "Article 2. Provisions that restrict legal capacity or otherwise on the basis of being a wife or mother shall not apply.",
+     "claim_type": "amendment_or_repeal",
+     "law": "Act on Emergency Measures for the Civil Code accompanying the enforcement of the Constitution (Law No. 74 of 1947), Art. 2",
+     "effect": "removes_restriction",
+     "rule_clause": "husband_veto",
+     "passage_date": null,
+     "promulgation_date": null,
+     "in_force_date": null,
+     "date_note": "Its supplementary provision 1 says it takes effect on the day the Constitution takes effect ('日本国憲法施行の日から、これを施行する'); that date (1947-05-03) is shown in the Constitution claim. It lapsed on 1948-01-01, when Law No. 222 of 1947 took over.",
+     "source_type": "statute_text",
+     "supports": "From the Constitution's entry into force in 1947, the wife-incapacity provisions (Civil Code Art. 14, husband's permission) ceased to apply."
+    },
+    "C003": {
+     "id": "C003",
+     "agent": "Japan/extractor",
+     "url": "https://www.shugiin.go.jp/internet/itdb_annai.nsf/html/statics/shiryo/dl-constitution.htm",
+     "doc_sha256": "b7755aa11b183f6a21f158248087c4b7f209ce74820b77ff7567bdea32cc8763",
+     "doc_id": "Db7755aa11b",
+     "quote": "昭和２１年１１月３日公布\n\n昭和２２年５月３日施行",
+     "translation": "Promulgated 3 November 1946; entered into force 3 May 1947.",
+     "claim_type": "dating_evidence",
+     "law": "Constitution of Japan",
+     "effect": "none",
+     "rule_clause": "not_applicable",
+     "passage_date": null,
+     "promulgation_date": "1946-11-03",
+     "in_force_date": "1947-05-03",
+     "date_note": "Also the entry-into-force date of Law No. 74 of 1947 (in force on the Constitution's enforcement date).",
+     "source_type": "official_gazette",
+     "supports": "Dates of the Constitution, and hence of the emergency-measures law that suspended the wife's incapacity."
+    },
+    "C004": {
+     "id": "C004",
+     "agent": "Japan/extractor",
+     "url": "https://www.shugiin.go.jp/internet/itdb_annai.nsf/html/statics/shiryo/dl-constitution.htm",
+     "doc_sha256": "b7755aa11b183f6a21f158248087c4b7f209ce74820b77ff7567bdea32cc8763",
+     "doc_id": "Db7755aa11b",
+     "quote": "第二十二条　何人も、公共の福祉に反しない限り、居住、移転及び職業選択の自由を有する。",
+     "translation": "Article 22. Every person shall have freedom to choose and change his residence and to choose his occupation to the extent that it does not interfere with the public welfare.",
+     "claim_type": "provision_in_force",
+     "law": "Constitution of Japan, Art. 22(1)",
+     "effect": "does_not_restrict",
+     "rule_clause": "same_for_both_spouses",
+     "passage_date": null,
+     "promulgation_date": null,
+     "in_force_date": null,
+     "date_note": "In force since 1947-05-03 (see C003); never amended.",
+     "source_type": "government_publication",
+     "supports": "Freedom of occupational choice guaranteed to every person, without distinction by sex or marital status, throughout 1970-2024."
+    },
+    "C005": {
+     "id": "C005",
+     "agent": "Japan/extractor",
+     "url": "https://www.shugiin.go.jp/internet/itdb_annai.nsf/html/statics/shiryo/dl-constitution.htm",
+     "doc_sha256": "b7755aa11b183f6a21f158248087c4b7f209ce74820b77ff7567bdea32cc8763",
+     "doc_id": "Db7755aa11b",
+     "quote": "第二十四条　婚姻は、両性の合意のみに基いて成立し、夫婦が同等の権利を有することを基本として、相互の協力により、維持されなければならない。",
+     "translation": "Article 24. Marriage shall be based only on the mutual consent of both sexes and shall be maintained through mutual cooperation with the equal rights of husband and wife as a basis.",
+     "claim_type": "provision_in_force",
+     "law": "Constitution of Japan, Art. 24(1)",
+     "effect": "does_not_restrict",
+     "rule_clause": "same_for_both_spouses",
+     "passage_date": null,
+     "promulgation_date": null,
+     "in_force_date": null,
+     "date_note": "In force since 1947-05-03 (see C003); never amended.",
+     "source_type": "government_publication",
+     "supports": "Equal rights of husband and wife in marriage, the constitutional basis for removing the husband's permission requirement; in force throughout 1970-2024."
+    },
+    "C006": {
+     "id": "C006",
+     "agent": "Japan/extractor",
+     "url": "https://www.shugiin.go.jp/internet/itdb_housei.nsf/html/houritsu/00119471222222.htm",
+     "doc_sha256": "ce5f879920cb3cf423006dd19ac4ea93bc0afaabc7d16440160c1f260a43441a",
+     "doc_id": "Dce5f879920",
+     "quote": "法律第二百二十二号（昭二二・一二・二二）",
+     "translation": "Law No. 222 (Showa 22 [1947], 12 [December], 22).",
+     "claim_type": "dating_evidence",
+     "law": "Act Partially Amending the Civil Code (Law No. 222 of 1947)",
+     "effect": "none",
+     "rule_clause": "not_applicable",
+     "passage_date": null,
+     "promulgation_date": "1947-12-22",
+     "in_force_date": null,
+     "date_note": "In force 1948-01-01: see C008.",
+     "source_type": "government_publication",
+     "supports": "Promulgation date of the 1947 Civil Code amendment."
+    },
+    "C007": {
+     "id": "C007",
+     "agent": "Japan/extractor",
+     "url": "https://www.shugiin.go.jp/internet/itdb_housei.nsf/html/houritsu/00119471222222.htm",
+     "doc_sha256": "ce5f879920cb3cf423006dd19ac4ea93bc0afaabc7d16440160c1f260a43441a",
+     "doc_id": "Dce5f879920",
+     "quote": "第一条　この法律は、昭和二十三年一月一日から、これを施行する。",
+     "translation": "Article 1 [of the Supplementary Provisions]. This Act shall enter into force on 1 January 1948.",
+     "claim_type": "dating_evidence",
+     "law": "Act Partially Amending the Civil Code (Law No. 222 of 1947), Supplementary Provisions Art. 1",
+     "effect": "none",
+     "rule_clause": "not_applicable",
+     "passage_date": null,
+     "promulgation_date": null,
+     "in_force_date": "1948-01-01",
+     "date_note": null,
+     "source_type": "government_publication",
+     "supports": "The 1947 Civil Code amendment (deleting Arts. 14-18 and enacting the new family law) entered into force on 1 January 1948."
+    },
+    "C008": {
+     "id": "C008",
+     "agent": "Japan/extractor",
+     "url": "https://www.shugiin.go.jp/internet/itdb_housei.nsf/html/houritsu/00119471222222.htm",
+     "doc_sha256": "ce5f879920cb3cf423006dd19ac4ea93bc0afaabc7d16440160c1f260a43441a",
+     "doc_id": "Dce5f879920",
+     "quote": "第七百五十二条　夫婦は同居し、互に協力し扶助しなければならない。",
+     "translation": "Article 752. Husband and wife shall live together and shall cooperate with and assist each other.",
+     "claim_type": "provision_in_force",
+     "law": "Civil Code Art. 752, as enacted by Law No. 222 of 1947",
+     "effect": "does_not_restrict",
+     "rule_clause": "same_for_both_spouses",
+     "passage_date": null,
+     "promulgation_date": null,
+     "in_force_date": null,
+     "date_note": "In force from 1948-01-01 (C008); the version in force on 1 January 1970.",
+     "source_type": "government_publication",
+     "supports": "The marital-duties article in force in 1970 imposed the same duties of cohabitation, cooperation and assistance on both spouses, with no husband's power over the wife's work."
+    },
+    "C009": {
+     "id": "C009",
+     "agent": "Japan/extractor",
+     "url": "https://www.shugiin.go.jp/internet/itdb_housei.nsf/html/houritsu/00119471222222.htm",
+     "doc_sha256": "ce5f879920cb3cf423006dd19ac4ea93bc0afaabc7d16440160c1f260a43441a",
+     "doc_id": "Dce5f879920",
+     "quote": "第十条及び第十二条第二項中「裁判所」を「家事審判所」に改める。\n\n　第十四条乃至第十八条　削除\n\n　　第十九条第二項中「夫又ハ法定代理人ニ対シ」を「法定代理人ニ対シ其権限内ノ行為ニ付キ」に改め、同項但書を削り、同条第四項中「及ヒ妻」、「又ハ夫ノ許可」、「又ハ妻」及び「又ハ許可」を削る。",
+     "translation": "In Article 10 and Article 12(2), 'court' is changed to 'family court'. Articles 14 to 18: deleted. In Article 19(2), 'to the husband or legal representative' is changed to 'to the legal representative, as to acts within his authority', the proviso of that paragraph is deleted, and in paragraph 4 of that article 'and the wife', 'or the husband's permission', 'or the wife' and 'or permission' are deleted.",
+     "claim_type": "amendment_or_repeal",
+     "law": "Act Partially Amending the Civil Code (Law No. 222 of 1947), deleting Civil Code Arts. 14-18",
+     "effect": "removes_restriction",
+     "rule_clause": "husband_veto",
+     "passage_date": null,
+     "promulgation_date": null,
+     "in_force_date": null,
+     "date_note": "Promulgated 1947-12-22: see C006. In force 1948-01-01: see C007.",
+     "source_type": "government_publication",
+     "supports": "The Civil Code articles on the wife's incapacity, including Art. 14's husband's-permission requirement, and the remaining references to the husband's permission were deleted, with effect from 1 January 1948."
+    },
+    "C010": {
+     "id": "C010",
+     "agent": "Japan/extractor",
+     "url": "https://www.shugiin.go.jp/internet/itdb_housei.nsf/html/houritsu/00119471222222.htm",
+     "doc_sha256": "ce5f879920cb3cf423006dd19ac4ea93bc0afaabc7d16440160c1f260a43441a",
+     "doc_id": "Dce5f879920",
+     "quote": "第七百五十二条　夫婦は同居し、互に協力し扶助しなければならない。",
+     "translation": "Article 752. Husband and wife shall live together and shall cooperate with and assist each other.",
+     "claim_type": "provision_in_force",
+     "law": "Civil Code Art. 752, as enacted by Law No. 222 of 1947",
+     "effect": "does_not_restrict",
+     "rule_clause": "same_for_both_spouses",
+     "passage_date": null,
+     "promulgation_date": null,
+     "in_force_date": null,
+     "date_note": "In force from 1948-01-01: see C007. This was the version in force on 1 January 1970. (Supersedes C008, whose date note wrongly points to itself.)",
+     "source_type": "government_publication",
+     "supports": "The marital-duties article in force in 1970 imposed the same duties of cohabitation, cooperation and assistance on both spouses, with no husband's power over the wife's work."
+    },
+    "C011": {
+     "id": "C011",
+     "agent": "Japan/extractor",
+     "url": "https://jahis.law.nagoya-u.ac.jp/lawdb/l/322a0223/compare/322a0223en",
+     "doc_sha256": "e7b6646cdd2354126dde34ca3f8f968280eeae3d2cdd4722094c9c3bc3d580ab",
+     "doc_id": "De7b6646cdd",
+     "quote": "第十一條　\n商法の一部を次のように改正する。\n\nArticle 11.　\nThe Commercial Code shall partially be amended as follows:\n\n第五條及び第六條中「又ハ妻」を削る。",
+     "translation": "Article 11. The Commercial Code is partially amended as follows: in Articles 5 and 6, 'or wife' is deleted.",
+     "claim_type": "amendment_or_repeal",
+     "law": "Act on the Arrangement of Related Laws accompanying the Civil Code amendment (Law No. 223 of 1947), Art. 11 amending Commercial Code Arts. 5-6",
+     "effect": "removes_restriction",
+     "rule_clause": "husband_veto",
+     "passage_date": null,
+     "promulgation_date": null,
+     "in_force_date": null,
+     "date_note": "Promulgated 1947-12-22 and in force 1948-01-01: see C012.",
+     "source_type": "scholarly",
+     "supports": "The Commercial Code provisions treating a wife like a minor for carrying on a trade (requiring registration and the husband's permission) lost their reference to the wife from 1948."
+    },
+    "C012": {
+     "id": "C012",
+     "agent": "Japan/extractor",
+     "url": "https://jahis.law.nagoya-u.ac.jp/lawdb/l/322a0223/compare/322a0223en",
+     "doc_sha256": "e7b6646cdd2354126dde34ca3f8f968280eeae3d2cdd4722094c9c3bc3d580ab",
+     "doc_id": "De7b6646cdd",
+     "quote": "第二十九條　\nこの法律は、昭和二十三年一月一日から、これを施行する。\n\nArticle 29.　\nThe present Law shall come into force as from January 1, 1948.",
+     "translation": "Article 29. This Law shall come into force on 1 January 1948.",
+     "claim_type": "dating_evidence",
+     "law": "Law No. 223 of 1947 (promulgated 1947-12-22 per the database header '公布年月日: 昭和22年12月22日')",
+     "effect": "none",
+     "rule_clause": "not_applicable",
+     "passage_date": null,
+     "promulgation_date": null,
+     "in_force_date": "1948-01-01",
+     "date_note": "The same database page gives the promulgation date as 昭和22年12月22日 (1947-12-22).",
+     "source_type": "scholarly",
+     "supports": "Law No. 223 of 1947, which removed the wife from the Commercial Code's trade-permission rules, entered into force on 1 January 1948."
+    },
+    "C013": {
+     "id": "C013",
+     "agent": "Japan/extractor",
+     "url": "https://hourei.net/law/129AC0000000089",
+     "doc_sha256": "f94ea9dcf2caaeaf91d26070ef227ed95d883eb2d82ec78b224ebf47aea900b4",
+     "doc_id": "Df94ea9dcf2",
+     "quote": "（同居、協力及び扶助の義務）\n\n第752条\n　夫婦は同居し、互いに協力し扶助しなければならない。",
+     "translation": "(Duties of cohabitation, cooperation and assistance) Article 752. Husband and wife shall live together and shall cooperate with and assist each other.",
+     "claim_type": "provision_in_force",
+     "law": "Civil Code (Law No. 89 of 1896), Art. 752, consolidated text as last amended by Law No. 34 of 14 June 2019",
+     "effect": "does_not_restrict",
+     "rule_clause": "same_for_both_spouses",
+     "passage_date": null,
+     "promulgation_date": null,
+     "in_force_date": null,
+     "date_note": "Consolidated text; the only change from the 1947 wording (C010) is modern orthography (互に -> 互いに).",
+     "source_type": "statute_text",
+     "supports": "The marital-duties article remained symmetrical between spouses in the current Code, so no husband's veto was introduced between 1970 and 2024."
+    },
+    "C014": {
+     "id": "C014",
+     "agent": "Japan/extractor",
+     "url": "https://hourei.net/law/129AC0000000089",
+     "doc_sha256": "f94ea9dcf2caaeaf91d26070ef227ed95d883eb2d82ec78b224ebf47aea900b4",
+     "doc_id": "Df94ea9dcf2",
+     "quote": "第2条\n　この法律は、個人の尊厳と両性の本質的平等を旨として、解釈しなければならない。",
+     "translation": "Article 2. This Code shall be construed with respect for the dignity of individuals and the essential equality of the sexes as its guiding principle.",
+     "claim_type": "provision_in_force",
+     "law": "Civil Code, Art. 2 (consolidated text as last amended 2019)",
+     "effect": "does_not_restrict",
+     "rule_clause": "same_for_both_spouses",
+     "passage_date": null,
+     "promulgation_date": null,
+     "in_force_date": null,
+     "date_note": "Introduced as Art. 1-2 by Law No. 222 of 1947 (in force 1948-01-01, C007); renumbered Art. 2 later.",
+     "source_type": "statute_text",
+     "supports": "The Civil Code must be read according to the essential equality of the sexes, consistent with the absence of any husband's permission rule."
+    },
+    "C015": {
+     "id": "C015",
+     "agent": "Japan/extractor",
+     "url": "https://crd.ndl.go.jp/reference/entry/index.php?id=1000059477&page=ref_view",
+     "doc_sha256": "3498a87397d58d136230c87911ba115b75f7f27081704f5da9194999f2b8493d",
+     "doc_id": "D3498a87397",
+     "quote": "民法第14条（明治29年公布、明治31年施行）のもとでは、妻は「無能力者」としての扱いであり、預金取引の際には夫の同意か許可が必要とされた。",
+     "translation": "Under Civil Code Article 14 (promulgated 1896, in force 1898), a wife was treated as a 'person without capacity', and her husband's consent or permission was required for deposit transactions.",
+     "claim_type": "context",
+     "law": "Meiji Civil Code Art. 14",
+     "effect": "restricts",
+     "rule_clause": "husband_veto",
+     "passage_date": null,
+     "promulgation_date": null,
+     "in_force_date": null,
+     "date_note": "Pre-1970 context; promulgation 1896 and entry into force 1898 shown in quote as Meiji 29 / Meiji 31.",
+     "source_type": "government_publication",
+     "supports": "Confirms the prewar wife-incapacity rule requiring husband's permission."
+    },
+    "C016": {
+     "id": "C016",
+     "agent": "Japan/extractor",
+     "url": "https://crd.ndl.go.jp/reference/entry/index.php?id=1000059477&page=ref_view",
+     "doc_sha256": "3498a87397d58d136230c87911ba115b75f7f27081704f5da9194999f2b8493d",
+     "doc_id": "D3498a87397",
+     "quote": "昭和22年の新憲法施行の際に、この民法第14条は全面的に削除されている。",
+     "translation": "Upon the entry into force of the new Constitution in 1947 (Showa 22), this Civil Code Article 14 was deleted in its entirety.",
+     "claim_type": "comprehensive_statement",
+     "law": "Meiji Civil Code Art. 14 (repeal)",
+     "effect": "removes_restriction",
+     "rule_clause": "husband_veto",
+     "passage_date": null,
+     "promulgation_date": null,
+     "in_force_date": "1947",
+     "date_note": "Year precision; exact dates in C002/C003 (suspension 1947-05-03) and C009/C007 (deletion in force 1948-01-01).",
+     "source_type": "government_publication",
+     "supports": "A National Diet Library reference record (answer by the Japanese Bankers Association library, citing annotated civil-code commentaries) states the wife-incapacity article was abolished in 1947."
+    }
+   },
+   "refusals": [
+    {
+     "tool": "fetch_document",
+     "reason": "The page has almost no extractable text (it may need JavaScript, or be a scanned image)."
+    },
+    {
+     "tool": "fetch_document",
+     "reason": "The page has almost no extractable text (it may need JavaScript, or be a scanned image)."
+    },
+    {
+     "tool": "fetch_document",
+     "reason": "Could not read the PDF (DependencyError)"
+    },
+    {
+     "tool": "fetch_document",
+     "reason": "The page has almost no extractable text (it may need JavaScript, or be a scanned image)."
+    },
+    {
+     "tool": "record_claim",
+     "reason": "The quote is too short to check. Quote the sentence that supports the claim."
+    }
+   ],
+   "check": {
+    "verdicts": {
+     "C001": {
+      "supports": "yes",
+      "effect_correct": true,
+      "dates_supported": "none_recorded",
+      "translation_ok": "yes",
+      "reason": "Imperial Diet text of Art. 14 shows the husband's permission requirement and rescission; 'including service contracts' is a gloss on the contract binding her person, and law number is not shown in context."
+     },
+     "C002": {
+      "supports": "yes",
+      "effect_correct": true,
+      "dates_supported": "yes",
+      "translation_ok": "yes",
+      "reason": "Art. 2 disapplies provisions limiting capacity because of being a wife; supplementary provisions show entry into force with the Constitution and lapse on 1948-01-01."
+     },
+     "C003": {
+      "supports": "yes",
+      "effect_correct": true,
+      "dates_supported": "yes",
+      "translation_ok": "yes",
+      "reason": "Page states promulgated Showa 21-11-03 and enforced Showa 22-05-03."
+     },
+     "C004": {
+      "supports": "yes",
+      "effect_correct": true,
+      "dates_supported": "yes",
+      "translation_ok": "yes",
+      "reason": "Art. 22 text applies to every person; Art. 14 in context bars sex discrimination. 'Never amended' rests on this being the current text with the C003 dates."
+     },
+     "C005": {
+      "supports": "yes",
+      "effect_correct": true,
+      "dates_supported": "yes",
+      "translation_ok": "yes",
+      "reason": "Art. 24 text quoted exactly; in-force date from C003."
+     },
+     "C006": {
+      "supports": "yes",
+      "effect_correct": true,
+      "dates_supported": "yes",
+      "translation_ok": "yes",
+      "reason": "Heading shows Law No. 222 (Showa 22-12-22). Date note points to C008 for in-force date, but that quote (Art. 752) does not show it; C007 does."
+     },
+     "C007": {
+      "supports": "yes",
+      "effect_correct": true,
+      "dates_supported": "yes",
+      "translation_ok": "yes",
+      "reason": "Supplementary Art. 1 says in force from 1 Jan Showa 23. Deletion of Arts. 14-18 is not in this context but is not the point of the claim."
+     },
+     "C008": {
+      "supports": "partly",
+      "effect_correct": true,
+      "dates_supported": "no",
+      "translation_ok": "yes",
+      "reason": "Shows Art. 752 as enacted in 1947 with equal duties, but nothing shows this text was still in force on 1 Jan 1970; 'no husband's power over work' is inferred from absence. Date note cites C008 for the 1948 date, which is a self-reference (should be C007)."
+     },
+     "C009": {
+      "supports": "yes",
+      "effect_correct": true,
+      "dates_supported": "yes",
+      "translation_ok": "yes",
+      "reason": "Quote shows Arts. 14-18 deleted and the husband-permission words removed from Art. 19; promulgation from C006 heading, in force from C007."
+     },
+     "C010": {
+      "supports": "partly",
+      "effect_correct": true,
+      "dates_supported": "no",
+      "translation_ok": "yes",
+      "reason": "Shows Art. 752 as enacted in 1947 with equal duties; nothing shows this was the text in force on 1 Jan 1970, and 'no husband's power over work' is inferred from silence. In-force 1948 date is supported via C007."
+     },
+     "C011": {
+      "supports": "partly",
+      "effect_correct": true,
+      "dates_supported": "no",
+      "translation_ok": "yes",
+      "reason": "Art. 11 deleting 'or wife' from Commercial Code Arts. 5-6 is shown, but what those articles said (wife as minor, registration, husband's permission) and the law number are not in the context. Date note names C012, whose quote shows only the in-force date, not the 1947-12-22 promulgation."
+     },
+     "C012": {
+      "supports": "yes",
+      "effect_correct": true,
+      "dates_supported": "yes",
+      "translation_ok": "yes",
+      "reason": "Supplementary Art. 29 gives in force 1 Jan 1948 for the law whose arrangement provisions follow; the promulgation date is only in the claim's note, not the quote."
+     },
+     "C013": {
+      "supports": "partly",
+      "effect_correct": true,
+      "dates_supported": "none_recorded",
+      "translation_ok": "yes",
+      "reason": "Shows current Art. 752 (2019 text) symmetric between spouses. The claim that no husband's veto arose across 1970-2024 goes beyond one article's current text."
+     },
+     "C014": {
+      "supports": "yes",
+      "effect_correct": true,
+      "dates_supported": "yes",
+      "translation_ok": "yes",
+      "reason": "Art. 2 quoted exactly; interpretive principle of equality of the sexes. Introduction as Art. 1-2 is in C006 context and in force date via C007; renumbering not shown."
+     },
+     "C015": {
+      "supports": "yes",
+      "effect_correct": true,
+      "dates_supported": "yes",
+      "translation_ok": "yes",
+      "reason": "Quote states that under Art. 14 (Meiji 29 promulgated, Meiji 31 in force) a wife was treated as incapacitated and needed her husband's consent or permission for deposits."
+     },
+     "C016": {
+      "supports": "yes",
+      "effect_correct": true,
+      "dates_supported": "yes",
+      "translation_ok": "yes",
+      "reason": "Quote says Art. 14 was entirely deleted at the 1947 new Constitution; year precision matches. Secondary source, and it blurs the 1947 suspension with the 1948 deletion."
+     }
+    }
+   },
+   "totals": {
+    "tokens": 87194,
+    "tool_uses": 33,
+    "seconds": 312,
+    "model": "opus (Claude Code subagent)",
+    "fetches": 14,
+    "claims": 16,
+    "refusals": 5,
+    "stop": "done"
+   }
+  },
+  "verifier": {
+   "model": "claude-sonnet-5-5",
+   "history": {
+    "status_on_1970_01_01": {
+     "status": "not_restricted",
+     "claim_ids": [
+      "C004",
+      "C002",
+      "C003"
+     ],
+     "explanation": "Act No. 222 of 1947 deleted old Civil Code Arts. 14-18 (wife's incapacity, which required the husband's permission) effective 1948-01-01; the remaining Art. 752 is symmetric. No restriction on a married woman's work is found in the Civil Code in force in 1970."
+    },
+    "changes": [],
+    "status_on_2024_12_31": "not_restricted",
+    "notes": "Evidence is the 1947 amending act text. I did not fetch a consolidated post-1970 Civil Code or later amending acts (e.g. 2004 modernization to colloquial text, 2022 changes), so continuity through 2024 rests on absence of later restrictive texts plus the symmetric Art. 752 as enacted; later Art. 752 text unchanged in substance to my knowledge but not cited. The 1947 Interim Measures Act (Act No. 74 of 1947) applied earlier from 1947-05-03 (via secondary search summary, not fetched). Occupation-specific limits (e.g. Labor Standards Act women's protections) not coded.",
+    "open_questions": [
+     "Consolidated current Civil Code Art. 752 text not fetched.",
+     "Any husband-consent rules in other statutes (e.g. 1970s) not checked."
+    ]
+   },
+   "claims": {
+    "C001": {
+     "id": "C001",
+     "agent": "Japan/verifier",
+     "url": "https://www.shugiin.go.jp/internet/itdb_housei.nsf/html/houritsu/00119471222222.htm",
+     "doc_sha256": "ce5f879920cb3cf423006dd19ac4ea93bc0afaabc7d16440160c1f260a43441a",
+     "doc_id": "Dce5f879920",
+     "quote": "第一条　この法律は、昭和二十三年一月一日から、これを施行する。",
+     "translation": "Article 1. This Act shall enter into force on 1 January 1948.",
+     "claim_type": "enactment",
+     "law": "Act No. 222 of 1947, Supplementary Provisions Art. 1",
+     "effect": "removes_restriction",
+     "rule_clause": "husband_veto",
+     "passage_date": null,
+     "promulgation_date": null,
+     "in_force_date": "1948-01-01",
+     "date_note": null,
+     "source_type": "statute_text",
+     "supports": "The deletion of the wife's incapacity articles entered into force 1 January 1948, before the study period."
+    },
+    "C002": {
+     "id": "C002",
+     "agent": "Japan/verifier",
+     "url": "https://www.shugiin.go.jp/internet/itdb_housei.nsf/html/houritsu/00119471222222.htm",
+     "doc_sha256": "ce5f879920cb3cf423006dd19ac4ea93bc0afaabc7d16440160c1f260a43441a",
+     "doc_id": "Dce5f879920",
+     "quote": "第七百五十二条　夫婦は同居し、互に協力し扶助しなければならない。",
+     "translation": "Article 752. Husband and wife must live together and must cooperate with and assist each other.",
+     "claim_type": "provision_in_force",
+     "law": "Civil Code Art. 752 (as amended by Act No. 222 of 1947)",
+     "effect": "does_not_restrict",
+     "rule_clause": "same_for_both_spouses",
+     "passage_date": null,
+     "promulgation_date": null,
+     "in_force_date": "1948-01-01",
+     "date_note": "in force date: see the Supplementary Provisions Art. 1 claim",
+     "source_type": "statute_text",
+     "supports": "The marital-effects article is symmetric and imposes no husband's permission or wife-only condition on employment."
+    },
+    "C003": {
+     "id": "C003",
+     "agent": "Japan/verifier",
+     "url": "https://www.shugiin.go.jp/internet/itdb_housei.nsf/html/houritsu/00119471222222.htm",
+     "doc_sha256": "ce5f879920cb3cf423006dd19ac4ea93bc0afaabc7d16440160c1f260a43441a",
+     "doc_id": "Dce5f879920",
+     "quote": "第一条ノ二　本法ハ個人ノ尊厳ト両性ノ本質的平等トヲ旨トシテ之ヲ解釈スヘシ",
+     "translation": "Article 1-2. This Code shall be interpreted with individual dignity and the essential equality of the sexes as its guiding principle.",
+     "claim_type": "context",
+     "law": "Civil Code Art. 1-2 (Act No. 222 of 1947)",
+     "effect": "none",
+     "rule_clause": "not_applicable",
+     "passage_date": null,
+     "promulgation_date": null,
+     "in_force_date": null,
+     "date_note": "in force date: see the Supplementary Provisions Art. 1 claim",
+     "source_type": "statute_text",
+     "supports": "The reformed Code is framed around sex equality."
+    },
+    "C004": {
+     "id": "C004",
+     "agent": "Japan/verifier",
+     "url": "https://www.shugiin.go.jp/internet/itdb_housei.nsf/html/houritsu/00119471222222.htm",
+     "doc_sha256": "ce5f879920cb3cf423006dd19ac4ea93bc0afaabc7d16440160c1f260a43441a",
+     "doc_id": "Dce5f879920",
+     "quote": "第十条及び第十二条第二項中「裁判所」を「家事審判所」に改める。\n\n　第十四条乃至第十八条　削除",
+     "translation": "In Articles 10 and 12(2), 'court' is changed to 'family affairs tribunal'. Articles 14 through 18 [the wife's incapacity provisions]: deleted.",
+     "claim_type": "amendment_or_repeal",
+     "law": "Act No. 222 of 1947 (amending the Civil Code)",
+     "effect": "removes_restriction",
+     "rule_clause": "husband_veto",
+     "passage_date": null,
+     "promulgation_date": "1947-12-22",
+     "in_force_date": null,
+     "date_note": "in force date: see C002; promulgation from header 法律第二百二十二号（昭二二・一二・二二）",
+     "source_type": "statute_text",
+     "supports": "The old wife's-incapacity articles were deleted before 1970."
+    }
+   },
+   "refusals": [
+    {
+     "tool": "record_claim",
+     "reason": "The quote is too short to check. Quote the sentence that supports the claim."
+    }
+   ],
+   "check": {
+    "verdicts": {
+     "C001": {
+      "supports": "partly",
+      "effect_correct": true,
+      "dates_supported": "yes",
+      "translation_ok": "yes",
+      "reason": "Quote shows Act No. 222 of 1947 entered into force 1948-01-01. The context does not show what the wife's-incapacity articles said or that they covered employment. Supplementary Art. 5 also suggests old Art. 14 had already stopped applying under the Emergency Measures Act (Law No. 74 of 1947), so the restriction may have ended before 1948-01-01."
+     },
+     "C002": {
+      "supports": "yes",
+      "effect_correct": true,
+      "dates_supported": "yes",
+      "translation_ok": "yes",
+      "reason": "Art. 752 puts the same duty to cohabit and cooperate on both spouses, with no husband's permission or wife-only condition. The 1948-01-01 in-force date comes from the Supplementary Provisions Art. 1 claim (C001), whose quote shows it. Note that the pack wrongly listed C002 itself as the dating claim."
+     },
+     "C003": {
+      "supports": "yes",
+      "effect_correct": true,
+      "dates_supported": "none_recorded",
+      "translation_ok": "yes",
+      "reason": "The Act inserts Art. 1-2 into the Civil Code, which says the Code is to be read on the principle of individual dignity and the essential equality of the sexes. It is context only and records no dates."
+     },
+     "C004": {
+      "supports": "partly",
+      "effect_correct": true,
+      "dates_supported": "yes",
+      "translation_ok": "yes",
+      "reason": "The text deletes Arts. 14-18, and the header shows promulgation on 1947-12-22. The context does not say what Arts. 14-18 contained: the label 'wife's incapacity' is the translator's gloss, though the Art. 19 edits removing 'husband's permission' point that way. The context also doesn't show that the deleted articles covered employment. The date note points to C002 for the in-force date, but C002's quote doesn't show it (C001's does); no in-force date is recorded in this claim anyway."
+     }
+    }
+   },
+   "totals": {
+    "tokens": 48240,
+    "tool_uses": 18,
+    "seconds": 90,
+    "model": "sonnet (Claude Code subagent)",
+    "fetches": 2,
+    "claims": 4,
+    "refusals": 1,
+    "stop": "done"
+   }
+  }
+ },
+ "comparison": {
+  "report_years": 55,
+  "agree": 55,
+  "disagreement_spans": [],
+  "matched_changes": [],
+  "changes_only_in_a": [],
+  "changes_only_in_b": []
+ }
+}

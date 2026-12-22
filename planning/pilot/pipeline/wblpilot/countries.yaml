@@ -1,0 +1,32 @@
+# What the agents are told about each country. Neutral facts only: no benchmark
+# values, no expected dates. "set" decides whether a country may be run before
+# the pipeline is frozen (dev) or only after (held_out).
+Spain:        {set: dev, city: Madrid, languages: [Spanish]}
+Germany:      {set: dev, city: Berlin, languages: [German],
+               entity: "From 1970 until 3 October 1990, code the law of the Federal Republic of Germany (West Germany); record the German Democratic Republic only in notes. From 3 October 1990, unified Germany."}
+Senegal:      {set: dev, city: Dakar, languages: [French]}
+France:       {set: dev, city: Paris, languages: [French]}
+Japan:        {set: dev, city: Tokyo, languages: [Japanese]}
+Egypt:        {set: dev, city: Cairo, languages: [Arabic]}
+Switzerland:  {set: held_out, city: Zurich, languages: [German, French, Italian]}
+Belgium:      {set: held_out, city: Brussels, languages: [French, Dutch]}
+Mexico:       {set: held_out, city: Mexico City, languages: [Spanish],
+               entity: "Civil codes are state law in Mexico. Code the law in force in Mexico City (the Federal District); other states only in notes."}
+Brazil:       {set: held_out, city: São Paulo, languages: [Portuguese]}
+Chile:        {set: held_out, city: Santiago, languages: [Spanish]}
+Bolivia:      {set: held_out, city: La Paz, languages: [Spanish]}
+Indonesia:    {set: held_out, city: Jakarta, languages: [Indonesian, Dutch]}
+Türkiye:      {set: held_out, city: Istanbul, languages: [Turkish]}
+Morocco:      {set: held_out, city: Casablanca, languages: [Arabic, French]}
+Botswana:     {set: held_out, city: Gaborone, languages: [English]}
+DR Congo:     {set: held_out, city: Kinshasa, languages: [French]}
+Philippines:  {set: held_out, city: Quezon City, languages: [English, Spanish, Filipino]}
+Afghanistan:  {set: held_out, city: Kabul, languages: [Dari, Pashto]}
+United Kingdom: {set: held_out, city: London, languages: [English],
+               entity: "Code the law of England and Wales; Scotland and Northern Ireland only in notes."}
+India:        {set: held_out, city: Mumbai, languages: [English, Hindi, Marathi]}
+China:        {set: held_out, city: Shanghai, languages: [Chinese],
+               entity: "Code the law of the People's Republic of China; Taiwan only in notes."}
+Russia:       {set: held_out, city: Moscow, languages: [Russian],
+               entity: "Before 1992, code the law in force in Moscow (the RSFSR within the USSR)."}
+Iran:         {set: held_out, city: Tehran, languages: [Persian]}

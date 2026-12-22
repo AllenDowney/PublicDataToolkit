@@ -1,0 +1,36 @@
+{
+ "Spain": {
+  "extractor": {
+   "report_years": 54,
+   "agree": 54,
+   "benchmark_changes": [
+    {
+     "benchmark_report_year": 1976,
+     "to_status": "not_restricted",
+     "agent": "1975-05-25",
+     "gap": 0
+    }
+   ],
+   "found_same_year": 1,
+   "found_within_one": 1,
+   "extra_changes": [],
+   "mismatched_years": []
+  },
+  "verifier": {
+   "report_years": 54,
+   "agree": 54,
+   "benchmark_changes": [
+    {
+     "benchmark_report_year": 1976,
+     "to_status": "not_restricted",
+     "agent": "1975-05-25",
+     "gap": 0
+    }
+   ],
+   "found_same_year": 1,
+   "found_within_one": 1,
+   "extra_changes": [],
+   "mismatched_years": []
+  }
+ }
+}

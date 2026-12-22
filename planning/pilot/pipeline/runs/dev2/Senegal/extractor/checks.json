@@ -1,0 +1,114 @@
+{
+ "C001": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "yes",
+  "reason": "Quote states art. 154 let the wife practice a separate profession unless the husband objected: a veto."
+ },
+ "C002": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "yes",
+  "reason": "Quote states the husband could object and acts despite objection were void."
+ },
+ "C003": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Context shows art. 154 repealed by law 89-01 of 17 Jan 1989; the court override is noted, still a veto under the rule. Law date recorded as promulgation, in force not claimed."
+ },
+ "C004": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Consolidated code text shows art. 154 repealed by law 89-01 of 17 Jan 1989."
+ },
+ "C005": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "yes",
+  "reason": "Art. 152 makes husband head of family with no stated consequence for her work: not a restriction under the rule."
+ },
+ "C006": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "yes",
+  "reason": "Art. 371 gives wife full civil capacity like husband and reserved property from a separate profession."
+ },
+ "C007": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Context states the code came into force before 1 Jan 1973 distinction between custom and civil-code marriages; effective date 1 Jan 1973 is implied by the quote."
+ },
+ "C008": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Quote states 68 customs recognized by 1961 order, Islam dominant, Family Code of 1972."
+ },
+ "C009": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Quote states one status for all Senegalese since 1 Jan 1973 and art. 830 repealed prior customs."
+ },
+ "C010": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "no",
+  "translation_ok": "yes",
+  "reason": "Quote shows the law dated 17 Jan 1989 and published in JO 5276 of 18 Feb 1989. The in-force date of 1989-02-18 is an inference from a default rule not shown in the quote or context."
+ },
+ "C011": {
+  "supports": "partly",
+  "effect_correct": false,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Arts. 829-830 show the code applies from 1 Jan 1973 and repeals the Civil Code and customs in its matters (with an exception for marriage formalities). Nothing in the quote shows art. 154 or any husband's veto, so creates_restriction/husband_veto is not shown by this quote. 'All Senegalese' is also not stated."
+ },
+ "C012": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Quote gives law 72-61 of 12 June 1972, in force 1 Jan 1973, ending French Civil Code application in family matters."
+ },
+ "C013": {
+  "supports": "partly",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "yes",
+  "reason": "Quote shows the French Civil Code applied to citizens of the four communes and others had traditional statuses in four categories. It does not name Dakar or say the Islamized statuses were the main ones."
+ },
+ "C014": {
+  "supports": "partly",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Journalistic quote says the French code governed Christians and Muslim law Muslims, and that 1 Jan 1973 ends both. It does not say Muslims were the majority."
+ },
+ "C015": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Quote gives adoption on 1 June 1972 with about forty amendments and entry into force on 1 Jan 1973."
+ },
+ "C016": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Quote and context state the law was adopted by the National Assembly on 17 Jan 1989; claim records it as passage date."
+ }
+}

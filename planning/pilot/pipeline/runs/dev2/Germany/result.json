@@ -1,0 +1,502 @@
+{
+ "country": "Germany",
+ "prompt_version": "v2",
+ "config": {
+  "extractor": {
+   "model": "claude-opus-5-5",
+   "effort": "high",
+   "prompt": "extractor"
+  },
+  "verifier": {
+   "model": "claude-sonnet-5-5",
+   "effort": "high",
+   "prompt": "verifier"
+  },
+  "max_fetches": 45,
+  "max_searches": 50,
+  "max_turns": 90
+ },
+ "harness": "claude-code-subagents",
+ "agents": {
+  "extractor": {
+   "model": "claude-opus-5-5",
+   "history": {
+    "status_on_1970_01_01": {
+     "status": "restricted",
+     "claim_ids": [
+      "C001",
+      "C002"
+     ],
+     "explanation": "On 1 January 1970 West German BGB § 1356 Abs. 1, in the version of the Gleichberechtigungsgesetz of 18 June 1957, made the wife responsible for the household and entitled her to gainful employment only insofar as compatible with her duties in marriage and family. No such condition applied to the husband: a condition on the wife only (clause 2). The 1973 government bill confirms this was the law then in force, binding absent agreement, with breach able to ground a fault divorce under § 43 EheG."
+    },
+    "changes": [
+     {
+      "in_force_date": "1977-07-01",
+      "passage_date": "1976-04-08",
+      "to_status": "not_restricted",
+      "law": "Erstes Gesetz zur Reform des Ehe- und Familienrechts (1. EheRG) of 14 June 1976, BGBl. I S. 1421, Art. 1 Nr. 3 (new § 1356 BGB)",
+      "claim_ids": [
+       "C003",
+       "C004",
+       "C005",
+       "C006",
+       "C007",
+       "C008"
+      ],
+      "explanation": "The 1. EheRG rewrote § 1356: both spouses are entitled to be gainfully employed, and both must show due consideration for the other spouse and family. This symmetric rule is not a restriction. Under Art. 12 Nr. 13a the Act took effect on 1 July 1977; Art. 1 Nr. 3 is not among the earlier-effective exceptions. Art. 12 Nr. 1 applied it to existing marriages. The wording is unchanged in the current BGB, so the status holds through unification (3 October 1990, when the BGB extended to the former GDR) to 2024.",
+      "confidence": "high"
+     }
+    ],
+    "status_on_2024_12_31": "not_restricted",
+    "notes": "Signed (Ausfertigung) 14 June 1976, published in BGBl. I on 15 June 1976 per secondary sources (dejure.org, which would show this, blocked the fetch). Before 1958 the husband could terminate his wife's employment contract (old § 1358 BGB); that was removed by the 1957 Gleichberechtigungsgesetz, so it is not relevant from 1970. The husband's former final say in marital matters (§ 1354) was also gone by 1958. GDR (notes only): the Familiengesetzbuch of 1965 treated spouses equally in employment, so no restriction is known there. No occupation-specific bans were examined in detail. The pre-1977 restriction's practical reach was debated in doctrine (the 1973 bill notes that some read § 1356(1) as mandatory and others as applying only if the spouses chose a housewife marriage). Either way, its text placed a condition on the wife only.",
+    "open_questions": [
+     "The BGBl. 1976 I S. 1421 gazette page itself was not fetched; dates rest on the consolidated text of Art. 12 on gesetze-im-internet.de and corroborating sources."
+    ]
+   },
+   "claims": {
+    "C001": {
+     "id": "C001",
+     "agent": "Germany/extractor",
+     "url": "https://dserver.bundestag.de/btd/07/006/0700650.pdf",
+     "doc_sha256": "154d7fe0883cfc13d47845269a1fb5e1eb9c4ffde419dca169ab1a984716ceda",
+     "doc_id": "D154d7fe088",
+     "quote": "Nach \n§ 1356 Abs. 1 BGB führt die Ehefrau den Haushalt \nin eigener Verantwortung; sie ist nur insoweit be-\nrechtigt, erwerbstätig zu sein, als dies mit ihren \nPflichten in Ehe und Familie vereinbar ist.",
+     "translation": "Under § 1356(1) BGB the wife runs the household on her own responsibility; she is entitled to be gainfully employed only insofar as this is compatible with her duties in marriage and family.",
+     "claim_type": "provision_in_force",
+     "law": "Bürgerliches Gesetzbuch § 1356 Abs. 1, as amended by the Gleichberechtigungsgesetz of 18 June 1957 (BGBl. I S. 609)",
+     "effect": "restricts",
+     "rule_clause": "condition_on_wife_only",
+     "passage_date": null,
+     "promulgation_date": null,
+     "in_force_date": null,
+     "date_note": "Government bill of 1 June 1973 describing the law then in force (in force since the Gleichberechtigungsgesetz of 1957, unchanged until 1 July 1977; see C003).",
+     "source_type": "government_publication",
+     "supports": "The BGB in force in West Germany before the 1976 reform (hence on 1 January 1970) allowed the wife to work only insofar as compatible with her marital and family duties, a condition not placed on the husband."
+    },
+    "C002": {
+     "id": "C002",
+     "agent": "Germany/extractor",
+     "url": "https://dserver.bundestag.de/btd/07/006/0700650.pdf",
+     "doc_sha256": "154d7fe0883cfc13d47845269a1fb5e1eb9c4ffde419dca169ab1a984716ceda",
+     "doc_id": "D154d7fe088",
+     "quote": "Diese Vorschriften \nsind zwar — mit Ausnahme des § 1353 BGB — durch \ndas Gleichberechtigungsgesetz vom 18. Juni 1957 \nneu gefaßt worden. Ihnen liegt jedoch zum Teil ein \nEheverständnis zugrunde, das dem heutigen Ver-\nständnis von der Gleichberechtigung von Mann und \nFrau in der Ehe nicht mehr entspricht: Dem Mann \nkommen gewisse Vorrechte zu und grundsätzlich \nsoll nur er einer Erwerbstätigkeit nachgehen, wäh-\nrend der Frau die Führung des Haushalts zugewie-\nsen wird. So ist der Ehename der Name des Man-\nnes (§ 1355 BGB); die Frau hat den Haushalt zu \nführen und ist zu einer Erwerbstätigkeit nur berech-\ntigt, soweit dies mit ihren Pflichten gegenüber der \nFamilie vereinbar ist (§ 1356 BGB). Die Eheleute \nkönnen ihr eheliches Leben im gegenseitigen Ein-\nvernehmen zwar anders gestalten. Besteht hierüber \nindessen kein Einvernehmen, so gilt für die Frau \ndie gesetzliche Regelung. Eine Zuwiderhandlung \nstellt die Verletzung einer ehelichen Verpflichtung \ndar, die den Mann gemäß § 43 EheG berechtigen \nkann, auf Scheidung zu klagen.",
+     "translation": "These provisions were indeed — except § 1353 BGB — newly framed by the Equal Rights Act of 18 June 1957. They are, however, partly based on an understanding of marriage that no longer matches today's understanding of equality of man and woman in marriage: the man has certain prerogatives and in principle only he is to be gainfully employed, while running the household is assigned to the woman. Thus ... the wife must run the household and is entitled to gainful employment only so far as this is compatible with her duties toward the family (§ 1356 BGB). The spouses may arrange their married life differently by mutual agreement. If there is no agreement, however, the statutory rule applies to the wife. A contravention constitutes a breach of a marital obligation that can entitle the husband to sue for divorce under § 43 EheG.",
+     "claim_type": "comprehensive_statement",
+     "law": "Bürgerliches Gesetzbuch § 1356 (version of the Gleichberechtigungsgesetz 1957); Ehegesetz § 43",
+     "effect": "restricts",
+     "rule_clause": "condition_on_wife_only",
+     "passage_date": null,
+     "promulgation_date": null,
+     "in_force_date": null,
+     "date_note": "Statement of the law in force as of the government bill of 1 June 1973; the 1957 version stayed in force until 1 July 1977 (see C003).",
+     "source_type": "government_publication",
+     "supports": "The federal government stated that under the law then in force the wife's right to work was conditioned on her family duties, that absent agreement the statutory rule bound her, and that breach could ground a fault divorce by the husband."
+    },
+    "C003": {
+     "id": "C003",
+     "agent": "Germany/extractor",
+     "url": "https://www.gesetze-im-internet.de/eherg_1/BJNR014210976.html",
+     "doc_sha256": "0dfc6cd0a8833f8d869867d7eb899730e4a83630d13c082b5b7f7c651f6cb038",
+     "doc_id": "D0dfc6cd0a8",
+     "quote": "Dieses Gesetz tritt vorbehaltlich der Buchstaben b und c am 1. Juli 1977 in Kraft.",
+     "translation": "Subject to letters b and c, this Act enters into force on 1 July 1977.",
+     "claim_type": "dating_evidence",
+     "law": "Erstes Gesetz zur Reform des Ehe- und Familienrechts (1. EheRG) of 14 June 1976 (BGBl. I S. 1421), Art. 12 Nr. 13",
+     "effect": "removes_restriction",
+     "rule_clause": "same_for_both_spouses",
+     "passage_date": null,
+     "promulgation_date": null,
+     "in_force_date": "1977-07-01",
+     "date_note": "Art. 1 Nr. 3 (new § 1356 BGB) is not among the exceptions listed in letters b (1 July 1976: Art. 1 Nr. 2, 23-25, 35-41 ...) and c, so it entered into force on 1 July 1977. Ausfertigung date 14.06.1976 is shown on the same page.",
+     "source_type": "statute_text",
+     "supports": "The 1. EheRG, including its Art. 1 Nr. 3 rewriting § 1356 BGB, entered into force on 1 July 1977."
+    },
+    "C004": {
+     "id": "C004",
+     "agent": "Germany/extractor",
+     "url": "https://www.gesetze-im-internet.de/eherg_1/BJNR014210976.html",
+     "doc_sha256": "0dfc6cd0a8833f8d869867d7eb899730e4a83630d13c082b5b7f7c651f6cb038",
+     "doc_id": "D0dfc6cd0a8",
+     "quote": "Für die persönlichen Rechtsbeziehungen der Ehegatten zueinander gelten, soweit im folgenden nichts anderes bestimmt ist, die Vorschriften dieses Gesetzes, auch wenn die Ehe vor seinem Inkrafttreten geschlossen worden ist.",
+     "translation": "The personal legal relations between spouses are governed, unless otherwise provided below, by the provisions of this Act, even where the marriage was concluded before its entry into force.",
+     "claim_type": "context",
+     "law": "1. EheRG, Art. 12 Nr. 1",
+     "effect": "none",
+     "rule_clause": "not_applicable",
+     "passage_date": null,
+     "promulgation_date": null,
+     "in_force_date": null,
+     "date_note": "In force 1 July 1977; see C003.",
+     "source_type": "statute_text",
+     "supports": "The new § 1356 applied to existing marriages too, so the change applies to the coded woman regardless of marriage date."
+    },
+    "C005": {
+     "id": "C005",
+     "agent": "Germany/extractor",
+     "url": "https://dserver.bundestag.de/btd/07/006/0700650.pdf",
+     "doc_sha256": "154d7fe0883cfc13d47845269a1fb5e1eb9c4ffde419dca169ab1a984716ceda",
+     "doc_id": "D154d7fe088",
+     "quote": "3. § 1356 erhält folgende Fassung: \n„§ 1356 \n(1) Die Ehegatten regeln die Haushaltsfüh-\nrung im gegenseitigen Einvernehmen. Ist die \nHaushaltsführung einem der Ehegatten über-\nlassen, so leitet dieser den Haushalt in eigener \nVerantwortung. \n(2) Beide Ehegatten sind berechtigt, erwerbs-\ntätig zu sein. Bei der Wahl und Ausübung einer \nErwerbstätigkeit haben sie auf die Belange des \nanderen Ehegatten und der Familie die gebotene \nRücksicht zu nehmen.\"",
+     "translation": "3. § 1356 is reworded as follows: '§ 1356 (1) The spouses arrange the running of the household by mutual agreement. If the running of the household is left to one spouse, that spouse runs it on his or her own responsibility. (2) Both spouses are entitled to be gainfully employed. In choosing and pursuing gainful employment they must show due consideration for the interests of the other spouse and of the family.'",
+     "claim_type": "amendment_or_repeal",
+     "law": "1. EheRG, Art. 1 Nr. 3 (government bill, Drucksache 7/650)",
+     "effect": "removes_restriction",
+     "rule_clause": "same_for_both_spouses",
+     "passage_date": null,
+     "promulgation_date": null,
+     "in_force_date": null,
+     "date_note": "Government bill of 1 June 1973; the enacted text is identical to the current text (C006) and entered into force 1 July 1977 (C003).",
+     "source_type": "government_publication",
+     "supports": "The reform replaced the wife-only condition with a symmetric rule: both spouses may work, each owing the same consideration to the other and the family."
+    },
+    "C006": {
+     "id": "C006",
+     "agent": "Germany/extractor",
+     "url": "https://www.gesetze-im-internet.de/bgb/__1356.html",
+     "doc_sha256": "e03943f7db96926f6b41f719879bae1973907801cd6d49c28e6cf30c0208c86d",
+     "doc_id": "De03943f7db",
+     "quote": "(2) Beide Ehegatten sind berechtigt, erwerbstätig zu sein. Bei der Wahl und Ausübung einer Erwerbstätigkeit haben sie auf die Belange des anderen Ehegatten und der Familie die gebotene Rücksicht zu nehmen.",
+     "translation": "(2) Both spouses are entitled to be gainfully employed. In choosing and pursuing gainful employment they must show due consideration for the interests of the other spouse and of the family.",
+     "claim_type": "provision_in_force",
+     "law": "Bürgerliches Gesetzbuch § 1356 Abs. 2 (current consolidated text)",
+     "effect": "does_not_restrict",
+     "rule_clause": "same_for_both_spouses",
+     "passage_date": null,
+     "promulgation_date": null,
+     "in_force_date": null,
+     "date_note": "Current official consolidated text (gesetze-im-internet.de, fetched 2026); same wording as enacted by 1. EheRG Art. 1 Nr. 3 (C005), in force since 1 July 1977 (C003).",
+     "source_type": "statute_text",
+     "supports": "The symmetric 1977 wording remains the law in force, covering unified Germany through 2024."
+    },
+    "C007": {
+     "id": "C007",
+     "agent": "Germany/extractor",
+     "url": "https://www.freiheit.org/de/deutschland/folge-3-haushaltsfuehrung-und-erwerbstaetigkeit",
+     "doc_sha256": "723598e6100497a1a77be57efe894ff41725ba61b28b322c24fab3211c711321",
+     "doc_id": "D723598e610",
+     "quote": "Bis 1976 wurde diskutiert, dann, am 14. Juni 1976, schließlich das neue Gesetz verkündet. Am 1. Juli 1977 trat es dann endlich in Kraft.",
+     "translation": "Debate continued until 1976; then, on 14 June 1976, the new law was finally promulgated. On 1 July 1977 it finally entered into force.",
+     "claim_type": "dating_evidence",
+     "law": "1. EheRG (new § 1356 BGB)",
+     "effect": "removes_restriction",
+     "rule_clause": "same_for_both_spouses",
+     "passage_date": null,
+     "promulgation_date": "1976-06-14",
+     "in_force_date": "1977-07-01",
+     "date_note": "14 June 1976 is the Ausfertigung date (BGBl. I issue of 15 June 1976 per other sources); this source calls it 'verkündet'.",
+     "source_type": "other",
+     "supports": "Corroborates that the reform of § 1356 BGB was signed 14 June 1976 and in force 1 July 1977."
+    },
+    "C008": {
+     "id": "C008",
+     "agent": "Germany/extractor",
+     "url": "https://www.bundestag.de/dokumente/textarchiv/1976-04-08-reform-ehe-und-familienrecht-832104",
+     "doc_sha256": "3a2c5a75e162d51e515b88b31d4d334b6f8404448e9fd494dde2a511d442f1e2",
+     "doc_id": "D3a2c5a75e1",
+     "quote": "Am\n 8. April 1976\n verabschiedete der Deutsche Bundestag den von Bundestag und Bundesrat gefundenen \nKompromiss zur Reform des Ehe- und Familienrechts",
+     "translation": "On 8 April 1976 the German Bundestag passed the compromise on the reform of marriage and family law reached by Bundestag and Bundesrat.",
+     "claim_type": "enactment",
+     "law": "1. EheRG",
+     "effect": "removes_restriction",
+     "rule_clause": "same_for_both_spouses",
+     "passage_date": "1976-04-08",
+     "promulgation_date": null,
+     "in_force_date": null,
+     "date_note": "Final passage after the mediation compromise; in force 1 July 1977 (C003).",
+     "source_type": "government_publication",
+     "supports": "The Bundestag passed the final version of the 1. EheRG on 8 April 1976."
+    }
+   },
+   "refusals": [
+    {
+     "tool": "fetch_document",
+     "reason": "HTTP 429; the site requires a human check"
+    }
+   ],
+   "check": {
+    "verdicts": {
+     "C001": {
+      "supports": "yes",
+      "effect_correct": true,
+      "dates_supported": "none_recorded",
+      "translation_ok": "yes",
+      "reason": "Bill states the 1957-version § 1356(1) allows the wife to work only so far as compatible with marital and family duties; wife-only condition."
+     },
+     "C002": {
+      "supports": "yes",
+      "effect_correct": true,
+      "dates_supported": "none_recorded",
+      "translation_ok": "yes",
+      "reason": "Quote states the wife-only condition, that the statutory rule applies absent agreement, and the § 43 EheG divorce consequence."
+     },
+     "C003": {
+      "supports": "yes",
+      "effect_correct": true,
+      "dates_supported": "yes",
+      "translation_ok": "yes",
+      "reason": "Art. 12 Nr. 13a gives 1 July 1977; Art. 1 Nr. 3 not in the visible exceptions (list c shown only partly, but nothing contrary)."
+     },
+     "C004": {
+      "supports": "yes",
+      "effect_correct": true,
+      "dates_supported": "none_recorded",
+      "translation_ok": "yes",
+      "reason": "Art. 12 Nr. 1 applies the Act's personal-effects rules to marriages concluded earlier."
+     },
+     "C005": {
+      "supports": "yes",
+      "effect_correct": true,
+      "dates_supported": "none_recorded",
+      "translation_ok": "yes",
+      "reason": "Bill text of new § 1356 gives both spouses the right to work with a mutual-consideration duty; symmetric. It is a bill, but the note ties it to C006 and C003."
+     },
+     "C006": {
+      "supports": "partly",
+      "effect_correct": true,
+      "dates_supported": "none_recorded",
+      "translation_ok": "yes",
+      "reason": "Page shows the current text, but nothing about its history or that it applied unchanged through 2024 or to unified Germany."
+     },
+     "C007": {
+      "supports": "yes",
+      "effect_correct": true,
+      "dates_supported": "yes",
+      "translation_ok": "yes",
+      "reason": "Source says verkuendet 14 June 1976 and in force 1 July 1977; date note explains the promulgation versus signing wording."
+     },
+     "C008": {
+      "supports": "yes",
+      "effect_correct": true,
+      "dates_supported": "yes",
+      "translation_ok": "yes",
+      "reason": "Bundestag page states passage of the compromise on 8 April 1976; context describes the end of the wife-only condition."
+     }
+    }
+   },
+   "totals": {
+    "tokens": 67171,
+    "tool_uses": 19,
+    "seconds": 196,
+    "model": "opus (Claude Code subagent)",
+    "fetches": 6,
+    "claims": 8,
+    "refusals": 1,
+    "stop": "done"
+   }
+  },
+  "verifier": {
+   "model": "claude-sonnet-5-5",
+   "history": {
+    "status_on_1970_01_01": {
+     "status": "restricted",
+     "claim_ids": [
+      "C003",
+      "C004"
+     ],
+     "explanation": "BGB s.1356 as amended by the Gleichberechtigungsgesetz (BGBl. 1957 I 609) entitled the wife to work only insofar as compatible with her duties in marriage and family; no such condition applied to the husband; breach was a divorce ground (s.43 EheG). Clause 2 (condition only on the wife). The husband's veto (old s.1358) was already gone by 1970, per my background knowledge, not sourced here."
+    },
+    "changes": [
+     {
+      "in_force_date": "1977-07-01",
+      "passage_date": null,
+      "to_status": "not_restricted",
+      "law": "Erstes Gesetz zur Reform des Ehe- und Familienrechts (1. EheRG) of 14 June 1976, BGBl. I S. 1421, Art. 1 Nr. 3 (new BGB s.1356)",
+      "claim_ids": [
+       "C001",
+       "C002",
+       "C005"
+      ],
+      "explanation": "New s.1356(2): both spouses are entitled to be employed, each must take due account of the other's and the family's interests (symmetric, so not a restriction). Art. 12 Nr. 13 a) sets entry into force 1 July 1977; Art. 12 Nr. 1 applies it to existing marriages. Wording of enacted text is taken from the government bill VI/2577 (C005), not the gazette text of the enacted statute.",
+      "confidence": "high"
+     }
+    ],
+    "status_on_2024_12_31": "not_restricted",
+    "notes": "C002's date_note wrongly says 'see C004'; the in-force date is shown in C001. Date of Bundestag passage not established. 1958 entry into force of the earlier version not documented by a quote. GDR not coded. I did not check s.1356 text for 1977-2024 amendments beyond the symmetric rule (secondary search snippet says s.1356(2) sentence 2 current wording matches); no later restriction found. Occupation-specific limits not examined.",
+    "open_questions": [
+     "Enacted 1977 text of s.1356(2) confirmed only via the bill, not the BGBl text.",
+     "Consolidated BGB text for 1977-2024 not fetched; no later amendment checked in primary text.",
+     "Passage date of 1. EheRG not recorded."
+    ]
+   },
+   "claims": {
+    "C001": {
+     "id": "C001",
+     "agent": "Germany/verifier",
+     "url": "https://www.gesetze-im-internet.de/eherg_1/1._EheRG.pdf",
+     "doc_sha256": "3a1e001b0789634f50389a4fd53c7f876780a68e8f441260803b28abcebc0450",
+     "doc_id": "D3a1e001b07",
+     "quote": "13.   a)   Dieses Gesetz tritt vorbehaltlich der Buchstaben b und c am 1. Juli 1977 in Kraft.",
+     "translation": "13. a) Subject to letters b and c, this Act enters into force on 1 July 1977.",
+     "claim_type": "dating_evidence",
+     "law": "Erstes Gesetz zur Reform des Ehe- und Familienrechts (1. EheRG) of 14 June 1976, BGBl. I S. 1421, Art. 12 Nr. 13",
+     "effect": "none",
+     "rule_clause": "not_applicable",
+     "passage_date": null,
+     "promulgation_date": "1976-06-14",
+     "in_force_date": "1977-07-01",
+     "date_note": "Ausfertigungsdatum 14.06.1976 shown in the document header; Art. 1 Nr. 3 (new s. 1356) is not within letters b or c, so it enters into force 1 July 1977.",
+     "source_type": "official_gazette",
+     "supports": "The new s. 1356 BGB entered into force on 1 July 1977."
+    },
+    "C002": {
+     "id": "C002",
+     "agent": "Germany/verifier",
+     "url": "https://www.gesetze-im-internet.de/eherg_1/1._EheRG.pdf",
+     "doc_sha256": "3a1e001b0789634f50389a4fd53c7f876780a68e8f441260803b28abcebc0450",
+     "doc_id": "D3a1e001b07",
+     "quote": "Für die persönlichen Rechtsbeziehungen der Ehegatten zueinander gelten, soweit im folgenden nichts anderes bestimmt ist, die Vorschriften dieses Gesetzes, auch wenn die Ehe vor seinem Inkrafttreten geschlossen worden ist.",
+     "translation": "For the personal legal relations of spouses, the provisions of this Act apply even if the marriage was concluded before it entered into force, unless otherwise provided below.",
+     "claim_type": "amendment_or_repeal",
+     "law": "1. EheRG, Art. 12 Nr. 1",
+     "effect": "removes_restriction",
+     "rule_clause": "not_applicable",
+     "passage_date": null,
+     "promulgation_date": null,
+     "in_force_date": null,
+     "date_note": "In force date: see C004.",
+     "source_type": "official_gazette",
+     "supports": "The new rule applied to existing marriages, so the change covers the case-study woman regardless of marriage date."
+    },
+    "C003": {
+     "id": "C003",
+     "agent": "Germany/verifier",
+     "url": "https://dserver.bundestag.de/btd/06/025/0602577.pdf",
+     "doc_sha256": "57ce84afa1f21b2055352d1191698ab4ac8281e6ddb43fedf2f97ec488f5f8c1",
+     "doc_id": "D57ce84afa1",
+     "quote": "§ 1356 Abs. 1 BGB führt die Ehefrau den Haushalt \nin eigener Verantwortung; sie ist nur insoweit be-\nrechtigt, erwerbstätig zu sein, als dies mit ihren \nPflichten in Ehe und Familie vereinbar ist.",
+     "translation": "Under s. 1356(1) BGB the wife runs the household on her own responsibility; she is entitled to be employed only to the extent that this is compatible with her duties in marriage and family.",
+     "claim_type": "provision_in_force",
+     "law": "BGB § 1356 Abs. 1 (version of Gleichberechtigungsgesetz of 18 June 1957, BGBl. I S. 609)",
+     "effect": "restricts",
+     "rule_clause": "condition_on_wife_only",
+     "passage_date": null,
+     "promulgation_date": null,
+     "in_force_date": null,
+     "date_note": "Describes the law in force when the 1971 government bill VI/2577 was drafted; the quote shows no date for it.",
+     "source_type": "government_publication",
+     "supports": "Before 1977 the wife's right to work was conditioned on compatibility with her family duties, a condition not placed on the husband."
+    },
+    "C004": {
+     "id": "C004",
+     "agent": "Germany/verifier",
+     "url": "https://dserver.bundestag.de/btd/06/025/0602577.pdf",
+     "doc_sha256": "57ce84afa1f21b2055352d1191698ab4ac8281e6ddb43fedf2f97ec488f5f8c1",
+     "doc_id": "D57ce84afa1",
+     "quote": "die Frau hat den Haushalt zu \nführen und ist zu einer Erwerbstätigkeit nur berech-\ntigt, soweit dies mit ihren Pflichten gegenüber der \nFamilie vereinbar ist (§ 1356 BGB). Die Eheleute \nkönnen ihr eheliches Leben im gegenseitigen Ein-\nvernehmen zwar anders gestalten. Besteht hierüber \nindessen kein Einvernehmen, so gilt für die Frau die \ngesetzliche Regelung. Eine Zuwiderhandlung stellt \ndie Verletzung einer ehelichen Verpflichtung dar, \ndie den Mann gemäß § 43 EheG berechtigen kann, \nauf Scheidung zu klagen.",
+     "translation": "The wife must run the household and is entitled to work only insofar as compatible with her duties to the family (s. 1356 BGB). Spouses may arrange otherwise by agreement, but absent agreement the statutory rule applies to the wife. Contravention is a breach of marital duty that may entitle the husband to sue for divorce under s. 43 EheG.",
+     "claim_type": "comprehensive_statement",
+     "law": "BGB § 1356; EheG § 43",
+     "effect": "restricts",
+     "rule_clause": "condition_on_wife_only",
+     "passage_date": null,
+     "promulgation_date": null,
+     "in_force_date": null,
+     "date_note": "Statement of the law as of the 1971 bill; no date in the quote.",
+     "source_type": "government_publication",
+     "supports": "The pre-1977 rule imposed a wife-only condition with a legal consequence (divorce ground) for breach."
+    },
+    "C005": {
+     "id": "C005",
+     "agent": "Germany/verifier",
+     "url": "https://dserver.bundestag.de/btd/06/025/0602577.pdf",
+     "doc_sha256": "57ce84afa1f21b2055352d1191698ab4ac8281e6ddb43fedf2f97ec488f5f8c1",
+     "doc_id": "D57ce84afa1",
+     "quote": "(2) Beide Ehegatten sind berechtigt, erwerbs-\ntätig zu sein. Bei der Wahl und Ausübung einer \nErwerbstätigkeit haben sie auf die Belange des \nanderen Ehegatten und der Familie die ge-\nbotene Rücksicht zu nehmen.",
+     "translation": "(2) Both spouses are entitled to be gainfully employed. In choosing and pursuing employment they must take due account of the interests of the other spouse and the family.",
+     "claim_type": "enactment",
+     "law": "BGB § 1356 Abs. 2 as proposed in Bundestag-Drucksache VI/2577 (became 1. EheRG)",
+     "effect": "removes_restriction",
+     "rule_clause": "same_for_both_spouses",
+     "passage_date": null,
+     "promulgation_date": null,
+     "in_force_date": null,
+     "date_note": "Bill text; in force date: see C001.",
+     "source_type": "government_publication",
+     "supports": "The reform replaced the wife-only condition with a symmetric rule for both spouses."
+    }
+   },
+   "refusals": [
+    {
+     "tool": "record_claim",
+     "reason": "The quote is not in the archived text of this document. Copy it exactly (the part not found begins: 'Nach § 1356 Abs. 1 BGB führt die Ehefrau den Haushalt in eigener Verantwortung; ')."
+    },
+    {
+     "tool": "record_claim",
+     "reason": "The quote is not in the archived text of this document. Copy it exactly (the part not found begins: 'die Frau hat den Haushalt zu führen und ist zu einer Erwerbstätigkeit nur berech')."
+    },
+    {
+     "tool": "record_claim",
+     "reason": "The quote is not in the archived text of this document. Copy it exactly (the part not found begins: '(2) Beide Ehegatten sind berechtigt, erwerbs-tätig zu sein. Bei der Wahl und Aus')."
+    },
+    {
+     "tool": "record_claim",
+     "reason": "The quote is not in the archived text of this document. Copy it exactly (the part not found begins: '§ 1356 BGB. Die Eheleute\\ndie Frau hat den Haushalt zu führen')."
+    }
+   ],
+   "check": {
+    "verdicts": {
+     "C001": {
+      "supports": "yes",
+      "effect_correct": true,
+      "dates_supported": "yes",
+      "translation_ok": "yes",
+      "reason": "Art. 12 Nr. 13a sets entry into force on 1 July 1977 subject to b and c; Art. 1 Nr. 3 is not in list b, and list c (visible items) names specific provisions not including Art. 1 Nr. 3, though c is truncated in context. Ausfertigungsdatum 14.06.1976 appears in the same document's header (page 1), not in this excerpt."
+     },
+     "C002": {
+      "supports": "partly",
+      "effect_correct": false,
+      "dates_supported": "no",
+      "translation_ok": "yes",
+      "reason": "Quote does establish that the Act's rules on spouses' personal relations apply to marriages concluded before it took effect. But this transitional clause does not itself remove a restriction (effect should be none / scope), and the date note points to C004, whose quote shows no date; C001 is the claim with the in-force date."
+     },
+     "C003": {
+      "supports": "yes",
+      "effect_correct": true,
+      "dates_supported": "none_recorded",
+      "translation_ok": "yes",
+      "reason": "Government explanatory memorandum states s. 1356(1) BGB in the 1957 Gleichberechtigungsgesetz version: wife entitled to work only insofar as compatible with marital and family duties, a wife-only condition. Shows law in force at drafting (1971); the 'before 1977' end point comes from other claims."
+     },
+     "C004": {
+      "supports": "yes",
+      "effect_correct": true,
+      "dates_supported": "none_recorded",
+      "translation_ok": "yes",
+      "reason": "Bill memorandum describes current law: wife may work only if compatible with family duties, statutory rule applies absent agreement, and breach can ground the husband's divorce suit under s. 43 EheG. Wife-only condition is correctly coded."
+     },
+     "C005": {
+      "supports": "partly",
+      "effect_correct": true,
+      "dates_supported": "yes",
+      "translation_ok": "yes",
+      "reason": "Quote is the proposed text in bill VI/2577 (a draft): both spouses entitled to work with mutual consideration, a symmetric rule. The context does not show that this text was enacted unchanged as the 1. EheRG; C001 gives the Act's 1 July 1977 in-force date but not the enacted wording of s. 1356."
+     }
+    }
+   },
+   "totals": {
+    "tokens": 53383,
+    "tool_uses": 15,
+    "seconds": 126,
+    "model": "sonnet (Claude Code subagent)",
+    "fetches": 3,
+    "claims": 5,
+    "refusals": 4,
+    "stop": "done"
+   }
+  }
+ },
+ "comparison": {
+  "report_years": 55,
+  "agree": 55,
+  "disagreement_spans": [],
+  "matched_changes": [
+   {
+    "a": "1977-07-01",
+    "b": "1977-07-01",
+    "to_status": "not_restricted",
+    "report_year_gap": 0
+   }
+  ],
+  "changes_only_in_a": [],
+  "changes_only_in_b": []
+ }
+}

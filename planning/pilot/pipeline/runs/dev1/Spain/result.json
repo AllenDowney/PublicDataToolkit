@@ -1,0 +1,821 @@
+{
+ "country": "Spain",
+ "prompt_version": "v1",
+ "config": {
+  "extractor": {
+   "model": "claude-opus-5-5",
+   "effort": "high",
+   "prompt": "extractor"
+  },
+  "verifier": {
+   "model": "claude-sonnet-5-5",
+   "effort": "high",
+   "prompt": "verifier"
+  },
+  "max_fetches": 45,
+  "max_searches": 50,
+  "max_turns": 90
+ },
+ "harness": "claude-code-subagents",
+ "agents": {
+  "extractor": {
+   "model": "claude-opus-5-5",
+   "history": {
+    "status_on_1970_01_01": {
+     "status": "restricted",
+     "claim_ids": [
+      "C001",
+      "C002",
+      "C003",
+      "C004",
+      "C005",
+      "C007",
+      "C008"
+     ],
+     "explanation": "On 1 January 1970 a married woman in Madrid (common civil law) needed her husband's authorization to conclude an employment contract (Ley de Contrato de Trabajo 1944, art. 11(d), and art. 12 letting him limit or revoke it), and to engage in commerce (Código de Comercio art. 6, original text); the Civil Code subjected her acts and contracts to marital licence. Ley 56/1961 art. 5 kept the requirement, allowing a court to override only a refusal made in bad faith or with abuse of right; a veto subject to court override still counts as restricted (clause 1). Decreto 2310/1970 (August 1970) restated the same requirement, confirming it was still in force during 1970."
+    },
+    "changes": [
+     {
+      "in_force_date": "1975-05-25",
+      "passage_date": "1975-05-02",
+      "to_status": "not_restricted",
+      "law": "Ley 14/1975, de 2 de mayo, sobre reforma de determinados artículos del Código Civil y del Código de Comercio sobre la situación jurídica de la mujer casada (BOE 5 May 1975)",
+      "claim_ids": [
+       "C008",
+       "C009",
+       "C010",
+       "C011",
+       "C012",
+       "C013",
+       "C006",
+       "C018",
+       "C014",
+       "C015"
+      ],
+      "explanation": "Ley 14/1975 rewrote CC art. 62 ('marriage does not restrict the capacity to act of either spouse'), replaced the wife's duty of obedience with reciprocal duties (art. 57), abolished the marital licence, and rewrote Commercial Code arts. 4-12 so that either spouse may trade, the other spouse's consent concerning only the binding of common property, symmetrically. It was published 5 May 1975 and entered into force 25 May 1975 (BOE analysis). The labour-law authorization (LCT art. 11(d), Decreto 2310/1970 art. 2.3) was not expressly repealed by this law, but labour scholar Montoya Melgar states its suppression was the consequence of the 1975 reform of art. 62 CC. Ley 16/1976 de Relaciones Laborales art. 10.2 (in force 22 April 1976) then expressly allowed a woman of any marital status to conclude any employment contract on equal terms with men.",
+      "confidence": "medium"
+     }
+    ],
+    "status_on_2024_12_31": "not_restricted",
+    "notes": "Madrid applies the common Civil Code (no foral civil law). Before 1975 the Civil Code also imposed the wife's duty of obedience (old art. 57), recorded as an obedience clause; it had no separate stated consequence for work beyond the licence regime. After 1975 the status stays not restricted: Ley 16/1976 art. 10.2 (1976-1980), then the 1978 Constitution arts. 32.1 and 35.1 (full legal equality of spouses; free choice of profession without sex discrimination), unamended through 2024. Occupational bans for women (dangerous or unhealthy work, LRL art. 10.3; earlier exclusions from some public posts and notarial corps) are not coded here. The husband's administration of community property (CC art. 59 as amended 1975) lasted until Ley 11/1981; it concerns property, not employment. Note a minor slip in claim C017's date_note ('See C017' should read 'See C016').",
+    "open_questions": [
+     "Whether the labour-law marital authorization (LCT art. 11(d); Decreto 2310/1970 art. 2.3) was tacitly repealed on 25 May 1975 by the new CC art. 62, as Montoya Melgar states, or survived formally until Ley 16/1976 entered into force on 22 April 1976. If the latter reading is adopted, the change date would be 1976-04-22. No court decision on this point was found."
+    ]
+   },
+   "claims": {
+    "C001": {
+     "id": "C001",
+     "agent": "Spain/extractor",
+     "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-1961-14132",
+     "doc_sha256": "8a2fcd99bca6cbaadadb8ea2a31893205be52e49492c8844fd0c0714599393ac",
+     "doc_id": "D8a2fcd99bc",
+     "quote": "Cuando por ley se exija la autorización marital para el ejercicio de los derechos reconocidos en la presente, deberá constar en forma expresa, y, si fuere denegada, la oposición o negativa del marido no será eficaz cuando se declare judicialmente que ha sido hecha de mala fe o con abuso de derecho.",
+     "translation": "Where the law requires marital authorization for the exercise of the rights recognized in this Law, it must be given expressly, and, if it is refused, the husband's opposition or refusal shall not be effective when it is judicially declared to have been made in bad faith or with abuse of right.",
+     "claim_type": "provision_in_force",
+     "law": "Ley 56/1961, de 22 de julio, sobre derechos políticos, profesionales y de trabajo de la mujer, art. 5",
+     "effect": "restricts",
+     "rule_clause": "husband_veto",
+     "passage_date": "1961-07-22",
+     "promulgation_date": "1961-07-24",
+     "in_force_date": "1962-01-01",
+     "date_note": "Dated 22 July 1961, published BOE 24 July 1961; final provision 1 sets entry into force on 1 January 1962 (BOE analysis: Fecha de entrada en vigor 01/01/1962).",
+     "source_type": "official_gazette",
+     "supports": "From 1962 the 1961 Law kept the requirement of marital authorization for women's work rights where other laws imposed it, allowing only judicial override for bad faith or abuse of right; a husband's veto subject to court override still counts as restricted."
+    },
+    "C002": {
+     "id": "C002",
+     "agent": "Spain/extractor",
+     "url": "https://dialnet.unirioja.es/descarga/articulo/2494555.pdf",
+     "doc_sha256": "61588128b7b305b51cdaf159371aafc577b449786f10a56ba055b9484ae1eaf6",
+     "doc_id": "D61588128b7",
+     "quote": "El art. II, d) de la ley de Contrato de trabajo exige a la mujet casada,\nautorización marital «para contratar la prestación de sus servicios»; el objeto\nde la autorización es, así un contrato de trabajo.",
+     "translation": "Art. 11(d) of the Employment Contract Law requires the married woman to have marital authorization 'to contract the provision of her services'; the object of the authorization is thus an employment contract.",
+     "claim_type": "provision_in_force",
+     "law": "Ley de Contrato de Trabajo (texto refundido, Decreto de 26 de enero de 1944), art. 11(d)",
+     "effect": "restricts",
+     "rule_clause": "husband_veto",
+     "passage_date": null,
+     "promulgation_date": null,
+     "in_force_date": "1944",
+     "date_note": "Scholarly article (Gonzalo Diéguez Cuervo, 'La autorización marital para el trabajo en Derecho español', mid-1960s, cites works up to 1964 and the 1961 Law) describing the law then in force; the OCR renders 'art. 11' as 'art. II'.",
+     "source_type": "scholarly",
+     "supports": "In the 1960s the Employment Contract Law art. 11(d) required a married woman to obtain her husband's authorization to conclude an employment contract."
+    },
+    "C003": {
+     "id": "C003",
+     "agent": "Spain/extractor",
+     "url": "https://dialnet.unirioja.es/descarga/articulo/2494555.pdf",
+     "doc_sha256": "61588128b7b305b51cdaf159371aafc577b449786f10a56ba055b9484ae1eaf6",
+     "doc_id": "D61588128b7",
+     "quote": "(22) El art. 6 del Código de Comercio la exige para «ejercer el comercio».",
+     "translation": "(22) Art. 6 of the Commercial Code requires it [marital authorization] in order 'to engage in commerce'.",
+     "claim_type": "provision_in_force",
+     "law": "Código de Comercio (1885), art. 6 (original text)",
+     "effect": "restricts",
+     "rule_clause": "husband_veto",
+     "passage_date": null,
+     "promulgation_date": null,
+     "in_force_date": null,
+     "date_note": "Original 1885 Commercial Code wording, in force until replaced by Ley 14/1975 (in force 25 May 1975).",
+     "source_type": "scholarly",
+     "supports": "Before 1975 the Commercial Code required a married woman to have her husband's authorization to trade."
+    },
+    "C004": {
+     "id": "C004",
+     "agent": "Spain/extractor",
+     "url": "https://dialnet.unirioja.es/descarga/articulo/2494555.pdf",
+     "doc_sha256": "61588128b7b305b51cdaf159371aafc577b449786f10a56ba055b9484ae1eaf6",
+     "doc_id": "D61588128b7",
+     "quote": "el sentir\ngeneral de nuestras leyes, es el de confiar al marido el control sobre la acti-\nvidad profesional de su mujer. Por eso el art. 11 de la ley de Contrato de\ntrabajo, es una manifestación más de esta directriz general.",
+     "translation": "the general sense of our laws is to entrust the husband with control over his wife's professional activity. That is why art. 11 of the Employment Contract Law is one more manifestation of this general directive.",
+     "claim_type": "comprehensive_statement",
+     "law": "Código Civil art. 61 (pre-1975), Código de Comercio art. 6 (pre-1975), Ley de Contrato de Trabajo art. 11",
+     "effect": "restricts",
+     "rule_clause": "husband_veto",
+     "passage_date": null,
+     "promulgation_date": null,
+     "in_force_date": null,
+     "date_note": "Describes Spanish law in the mid-1960s.",
+     "source_type": "scholarly",
+     "supports": "Spanish law before 1975 gave the husband control over his wife's professional activity, across the civil code, commercial code and labour law."
+    },
+    "C005": {
+     "id": "C005",
+     "agent": "Spain/extractor",
+     "url": "https://revistas.cef.udima.es/index.php/rtss/article/download/24503/24401/66057",
+     "doc_sha256": "272013f6fbb0bf5d7e809303055b9794d566d7b0bd0e4e6330b9becc4cb2edab",
+     "doc_id": "D272013f6fb",
+     "quote": "De hecho, el Decreto de 26 de enero de 1944 por el que se aprueba el texto refundido del \nLibro I de la Ley de Contrato de Trabajo requería la autorización marital para que la mujer \npudiera ser contratada (arts. 11 y 12), y permitía que el esposo gestionara su salario (art. \n58).",
+     "translation": "In fact, the Decree of 26 January 1944 approving the consolidated text of Book I of the Employment Contract Law required marital authorization for a woman to be hired (arts. 11 and 12), and allowed the husband to manage her wages (art. 58).",
+     "claim_type": "provision_in_force",
+     "law": "Ley de Contrato de Trabajo, texto refundido aprobado por Decreto de 26 de enero de 1944, arts. 11, 12 and 58",
+     "effect": "restricts",
+     "rule_clause": "husband_veto",
+     "passage_date": "1944-01-26",
+     "promulgation_date": null,
+     "in_force_date": null,
+     "date_note": "Decree dated 26 January 1944.",
+     "source_type": "scholarly",
+     "supports": "The 1944 Employment Contract Law required the husband's authorization for a married woman to be hired."
+    },
+    "C006": {
+     "id": "C006",
+     "agent": "Spain/extractor",
+     "url": "https://revistas.cef.udima.es/index.php/rtss/article/download/24503/24401/66057",
+     "doc_sha256": "272013f6fbb0bf5d7e809303055b9794d566d7b0bd0e4e6330b9becc4cb2edab",
+     "doc_id": "D272013f6fb",
+     "quote": "Hubo que esperar hasta la agonía del régimen para que, en \n1975, poco antes de la muerte de Franco, se reformase el CC y se aboliese la obediencia \nobligatoria de la esposa y el permiso marital (Alcañiz, 2024, pp. 23-24).",
+     "translation": "It was necessary to wait until the death throes of the regime for the Civil Code to be reformed in 1975, shortly before Franco's death, and for the wife's compulsory obedience and marital permission to be abolished.",
+     "claim_type": "comprehensive_statement",
+     "law": "Ley 14/1975",
+     "effect": "removes_restriction",
+     "rule_clause": "husband_veto",
+     "passage_date": "1975",
+     "promulgation_date": null,
+     "in_force_date": null,
+     "date_note": "Year only in this source.",
+     "source_type": "scholarly",
+     "supports": "A 2025 labour-law history states that the marital permission (including for work) lasted until the 1975 Civil Code reform."
+    },
+    "C007": {
+     "id": "C007",
+     "agent": "Spain/extractor",
+     "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-1970-932",
+     "doc_sha256": "7133e9e9687d48bd75253452bd6a01190074e4dd8e0773c5911e224ec9d747ba",
+     "doc_id": "D7133e9e968",
+     "quote": "Tres. La mujer casada podrá contratar la prestación de sus servicios con la autorización de su marido, que se presumirá concedida si anteriormente viniere desempeñando funciones laborales. la oposición o negativa del marido no será eficaz cuando se declare por la Autoridad judicial que fue precedida de mala fe o con abuso de derechos.",
+     "translation": "Three. A married woman may contract to provide her services with her husband's authorization, which shall be presumed granted if she was previously performing work. The husband's opposition or refusal shall not be effective when the judicial authority declares that it was made in bad faith or with abuse of rights.",
+     "claim_type": "provision_in_force",
+     "law": "Decreto 2310/1970, de 20 de agosto, art. 2.3",
+     "effect": "restricts",
+     "rule_clause": "husband_veto",
+     "passage_date": "1970-08-20",
+     "promulgation_date": "1970-08-24",
+     "in_force_date": null,
+     "date_note": "Published BOE 24 August 1970; BOE analysis of Decreto 258/1962 gives its derogation date (by this decree) as 14/09/1970, implying entry into force 14 September 1970. Restates the existing LCT requirement; not a change of status.",
+     "source_type": "official_gazette",
+     "supports": "Through the 1970s regulations the married woman still needed her husband's authorization to take employment, subject only to judicial override for bad faith or abuse."
+    },
+    "C008": {
+     "id": "C008",
+     "agent": "Spain/extractor",
+     "url": "https://www.boe.es/boe/dias/1975/05/05/pdfs/A09413-09419.pdf",
+     "doc_sha256": "29c3de8d623b1e8c6b99d272550bb55a045981d3dcd4d0fd68a3c1a5c22c75d9",
+     "doc_id": "D29c3de8d62",
+     "quote": "La reforma del régimen jurídico de la capacidad de \nobrar de la mujer casada ha exigido una reordenación de los \nartículos cincuenta y siete a sesenta y cinco, así como el retoque \nde una serie de preceptos diversos del Código, en los que éste \nimponía la necesidad de la licencia marital para los actos y \ncontratos de la mujer.",
+     "translation": "The reform of the legal regime of the married woman's capacity to act has required a reordering of articles 57 to 65, as well as the revision of a series of other provisions of the Code in which it imposed the need for marital licence for the woman's acts and contracts.",
+     "claim_type": "enactment",
+     "law": "Ley 14/1975, de 2 de mayo (preamble, III)",
+     "effect": "removes_restriction",
+     "rule_clause": "husband_veto",
+     "passage_date": "1975-05-02",
+     "promulgation_date": "1975-05-05",
+     "in_force_date": "1975-05-25",
+     "date_note": "Dated 2 May 1975, published BOE 5 May 1975; in force 25 May 1975 per BOE analysis (no own clause; default 20-day vacatio).",
+     "source_type": "official_gazette",
+     "supports": "Until Ley 14/1975 the Civil Code imposed marital licence for the married woman's acts and contracts; the law removed it."
+    },
+    "C009": {
+     "id": "C009",
+     "agent": "Spain/extractor",
+     "url": "https://www.boe.es/boe/dias/1975/05/05/pdfs/A09413-09419.pdf",
+     "doc_sha256": "29c3de8d623b1e8c6b99d272550bb55a045981d3dcd4d0fd68a3c1a5c22c75d9",
+     "doc_id": "D29c3de8d62",
+     "quote": "«Art. 62.. El matrimonio no restringe la capacidad de obrar \n. de ninguno de los cónyuges.",
+     "translation": "Art. 62. Marriage does not restrict the capacity to act of either spouse.",
+     "claim_type": "amendment_or_repeal",
+     "law": "Código Civil art. 62, as amended by Ley 14/1975, art. 1-2",
+     "effect": "removes_restriction",
+     "rule_clause": "same_for_both_spouses",
+     "passage_date": "1975-05-02",
+     "promulgation_date": "1975-05-05",
+     "in_force_date": "1975-05-25",
+     "date_note": "In force 25 May 1975 per BOE analysis.",
+     "source_type": "official_gazette",
+     "supports": "From 25 May 1975 the Civil Code declared that marriage restricts neither spouse's capacity to act, replacing the marital-licence regime."
+    },
+    "C010": {
+     "id": "C010",
+     "agent": "Spain/extractor",
+     "url": "https://www.boe.es/boe/dias/1975/05/05/pdfs/A09413-09419.pdf",
+     "doc_sha256": "29c3de8d623b1e8c6b99d272550bb55a045981d3dcd4d0fd68a3c1a5c22c75d9",
+     "doc_id": "D29c3de8d62",
+     "quote": "«Art. 57. El marido y la mujer se deben respeto y protección \nrecíprocos, y actuarán siempre en interés de la familia.»",
+     "translation": "Art. 57. Husband and wife owe each other mutual respect and protection, and shall always act in the interest of the family.",
+     "claim_type": "amendment_or_repeal",
+     "law": "Código Civil art. 57, as amended by Ley 14/1975",
+     "effect": "removes_restriction",
+     "rule_clause": "same_for_both_spouses",
+     "passage_date": "1975-05-02",
+     "promulgation_date": "1975-05-05",
+     "in_force_date": "1975-05-25",
+     "date_note": null,
+     "source_type": "official_gazette",
+     "supports": "The wife's duty of obedience was replaced by reciprocal duties applying equally to both spouses."
+    },
+    "C011": {
+     "id": "C011",
+     "agent": "Spain/extractor",
+     "url": "https://www.boe.es/boe/dias/1975/05/05/pdfs/A09413-09419.pdf",
+     "doc_sha256": "29c3de8d623b1e8c6b99d272550bb55a045981d3dcd4d0fd68a3c1a5c22c75d9",
+     "doc_id": "D29c3de8d62",
+     "quote": "«Art. 6.° En caso de ejercicio del comercio por persona ca­\nsada, quedarán obligados a las result",
+     "translation": "Art. 6. Where a married person engages in commerce, [the following] shall be bound by the results...",
+     "claim_type": "amendment_or_repeal",
+     "law": "Código de Comercio arts. 4-12, as amended by Ley 14/1975, arts. 4-5",
+     "effect": "removes_restriction",
+     "rule_clause": "same_for_both_spouses",
+     "passage_date": "1975-05-02",
+     "promulgation_date": "1975-05-05",
+     "in_force_date": "1975-05-25",
+     "date_note": null,
+     "source_type": "official_gazette",
+     "supports": "The new Commercial Code rules apply to a 'married person' of either sex; the spouse's consent concerns only binding common property, symmetric for both spouses, replacing the husband's authorization for the wife to trade."
+    },
+    "C012": {
+     "id": "C012",
+     "agent": "Spain/extractor",
+     "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-1975-9245",
+     "doc_sha256": "d3e39b549aba34dff0ade9c796e20dd7b2cf9d3a099118d65c2889a3ddf3dd40",
+     "doc_id": "Dd3e39b549a",
+     "quote": "Fecha de publicación: 05/05/1975\n\nFecha de entrada en vigor: 25/05/1975",
+     "translation": "Date of publication: 05/05/1975. Date of entry into force: 25/05/1975.",
+     "claim_type": "dating_evidence",
+     "law": "Ley 14/1975, de 2 de mayo",
+     "effect": "none",
+     "rule_clause": "not_applicable",
+     "passage_date": "1975-05-02",
+     "promulgation_date": "1975-05-05",
+     "in_force_date": "1975-05-25",
+     "date_note": "BOE's official analysis of the law.",
+     "source_type": "official_gazette",
+     "supports": "Ley 14/1975 was published on 5 May 1975 and entered into force on 25 May 1975."
+    },
+    "C013": {
+     "id": "C013",
+     "agent": "Spain/extractor",
+     "url": "https://revistas.um.es/analesderecho/article/download/83551/80601/342291",
+     "doc_sha256": "7bcca38710294fc89da52146e25a5c6ff8e19233e20267b3c205c98367219f26",
+     "doc_id": "D7bcca38710",
+     "quote": "eliminando la necesidad de autorización marital para la con­\ntratación; en rigor, sin embargo, la supresión de tal autorización había \nsido consecuencia de la reforma del art. 62 CC por la Ley 20/1975, de \n2 de mayo, que impuso la siguiente redacción: «el matrimonio no res­\ntringe la capacidad de obrar de ninguno de los cónyuges».",
+     "translation": "eliminating the need for marital authorization for [employment] contracting; strictly speaking, however, the suppression of that authorization had been a consequence of the reform of art. 62 of the Civil Code by the Law of 2 May 1975, which imposed the wording: 'marriage does not restrict the capacity to act of either spouse'.",
+     "claim_type": "comprehensive_statement",
+     "law": "Ley de Contrato de Trabajo art. 11(d); Código Civil art. 62 as amended 1975; Ley 16/1976 art. 10",
+     "effect": "removes_restriction",
+     "rule_clause": "husband_veto",
+     "passage_date": "1975-05-02",
+     "promulgation_date": null,
+     "in_force_date": null,
+     "date_note": "Alfredo Montoya Melgar, 'La aplicación temporal de la Ley de Relaciones Laborales'. He misnumbers the law as 'Ley 20/1975'; the law of 2 May 1975 reforming art. 62 CC is Ley 14/1975.",
+     "source_type": "scholarly",
+     "supports": "A labour-law scholar states that the labour-law marital authorization was already abolished by the May 1975 reform of art. 62 CC, before the 1976 Labour Relations Law restated equality."
+    },
+    "C014": {
+     "id": "C014",
+     "agent": "Spain/extractor",
+     "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-1976-8373",
+     "doc_sha256": "bf57a15640ba53efb1d0bdde4a4ed4ad79cc12a968441634cda05cbca8747aaa",
+     "doc_id": "Dbf57a15640",
+     "quote": "Dos. La mujer, cualquiera que sea su estado civil, podrá convenir toda clase de contratos de trabajo y ejercitar los derechos correspondientes en iguales condiciones que el varón, inclusive la percepción de su remuneración.",
+     "translation": "Two. A woman, whatever her marital status, may agree all kinds of employment contracts and exercise the corresponding rights on equal terms with men, including receiving her pay.",
+     "claim_type": "provision_in_force",
+     "law": "Ley 16/1976, de 8 de abril, de Relaciones Laborales, art. 10.2",
+     "effect": "does_not_restrict",
+     "rule_clause": "same_for_both_spouses",
+     "passage_date": "1976-04-08",
+     "promulgation_date": "1976-04-21",
+     "in_force_date": "1976-04-22",
+     "date_note": "Published BOE 21 April 1976; in force the following day (final provision 1; BOE analysis 22/04/1976). Repealed by Ley 8/1980 (Estatuto de los Trabajadores) on 15/03/1980.",
+     "source_type": "official_gazette",
+     "supports": "From 22 April 1976 labour law expressly let a married woman conclude any employment contract on the same terms as a man, removing any doubt about the survival of the LCT authorization."
+    },
+    "C015": {
+     "id": "C015",
+     "agent": "Spain/extractor",
+     "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-1976-8373",
+     "doc_sha256": "bf57a15640ba53efb1d0bdde4a4ed4ad79cc12a968441634cda05cbca8747aaa",
+     "doc_id": "Dbf57a15640",
+     "quote": "La capacidad de obrar de la mujer casada, siguiendo la tradición pionera del Derecho del Trabajo, se equipara totalmente a la del varón.",
+     "translation": "The married woman's capacity to act, following the pioneering tradition of labour law, is made fully equal to that of men.",
+     "claim_type": "context",
+     "law": "Ley 16/1976, preamble",
+     "effect": "removes_restriction",
+     "rule_clause": "husband_veto",
+     "passage_date": "1976-04-08",
+     "promulgation_date": "1976-04-21",
+     "in_force_date": "1976-04-22",
+     "date_note": null,
+     "source_type": "official_gazette",
+     "supports": "The 1976 legislator presented the labour-law equalization of the married woman's capacity as done by this law; read with C013, it formalized in labour law what the 1975 Civil Code reform had already done."
+    },
+    "C016": {
+     "id": "C016",
+     "agent": "Spain/extractor",
+     "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1978-31229",
+     "doc_sha256": "be2f579974934ab7b7f8d575c81b70e1a6571aca09be94ce3cd8c4ace57af399",
+     "doc_id": "Dbe2f579974",
+     "quote": "1. Todos los españoles tienen el deber de trabajar y el derecho al trabajo, a la libre elección de profesión u oficio, a la promoción a través del trabajo y a una remuneración suficiente para satisfacer sus necesidades y las de su familia, sin que en ningún caso pueda hacerse discriminación por razón de sexo.",
+     "translation": "1. All Spaniards have the duty to work and the right to work, to free choice of profession or trade, to advancement through work and to sufficient pay to meet their needs and those of their family, and in no case may there be discrimination on grounds of sex.",
+     "claim_type": "provision_in_force",
+     "law": "Constitución Española de 1978, art. 35.1",
+     "effect": "does_not_restrict",
+     "rule_clause": "same_for_both_spouses",
+     "passage_date": "1978-10-31",
+     "promulgation_date": "1978-12-27",
+     "in_force_date": "1978-12-29",
+     "date_note": "Approved by the Cortes 31 Oct 1978, referendum 6 Dec 1978, sanctioned 27 Dec 1978, published and in force 29 Dec 1978 (dates from general knowledge; the consolidated text fetched is current to 2026 and shows art. 35 unamended).",
+     "source_type": "statute_text",
+     "supports": "From 1978 to the present the Constitution guarantees everyone's free choice of profession without sex discrimination; the consolidated text shows no amendment to art. 35."
+    },
+    "C017": {
+     "id": "C017",
+     "agent": "Spain/extractor",
+     "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1978-31229",
+     "doc_sha256": "be2f579974934ab7b7f8d575c81b70e1a6571aca09be94ce3cd8c4ace57af399",
+     "doc_id": "Dbe2f579974",
+     "quote": "1. El hombre y la mujer tienen derecho a contraer matrimonio con plena igualdad jurídica.",
+     "translation": "1. Men and women have the right to marry with full legal equality.",
+     "claim_type": "provision_in_force",
+     "law": "Constitución Española de 1978, art. 32.1",
+     "effect": "does_not_restrict",
+     "rule_clause": "same_for_both_spouses",
+     "passage_date": "1978-10-31",
+     "promulgation_date": "1978-12-27",
+     "in_force_date": "1978-12-29",
+     "date_note": "See C017.",
+     "source_type": "statute_text",
+     "supports": "The Constitution requires full legal equality of spouses in marriage, in force through 2024."
+    },
+    "C018": {
+     "id": "C018",
+     "agent": "Spain/extractor",
+     "url": "https://e-revistas.uc3m.es/index.php/FEMERIS/en/article/download/9168/7039/",
+     "doc_sha256": "08448e0d4164be254bd2469e94f2e457ceb3a1ff64cc9b7d30e56fbb50a12ec7",
+     "doc_id": "D08448e0d41",
+     "quote": "14/1975 de 2 de mayo en la que se devolvió a la mujer su capacidad plena de obrar al eli-\nminar la obediencia al marido, la licencia marital, y todas las discriminaciones por razón \nde sexo excepto dos: la patria potestad conjunta y la administración conjunta de los bienes \ngananciales, que fueron objeto de la ley de 13 mayo de 1981",
+     "translation": "Law 14/1975 of 2 May, which returned to women their full capacity to act by eliminating obedience to the husband, the marital licence, and all discrimination on grounds of sex except two: joint parental authority and joint administration of community property, which were the subject of the law of 13 May 1981.",
+     "claim_type": "comprehensive_statement",
+     "law": "Ley 14/1975; Ley 11/1981",
+     "effect": "removes_restriction",
+     "rule_clause": "husband_veto",
+     "passage_date": "1975-05-02",
+     "promulgation_date": null,
+     "in_force_date": null,
+     "date_note": "Rosario Ruiz Franco, Femeris 10(1), 2025 (historian).",
+     "source_type": "scholarly",
+     "supports": "Historian confirms Ley 14/1975 ended the marital licence and obedience; the remaining inequalities (husband's administration of community property, parental authority) were removed in 1981 and are not employment restrictions."
+    }
+   },
+   "refusals": [
+    {
+     "tool": "fetch_document",
+     "reason": "Network error: ConnectError"
+    },
+    {
+     "tool": "fetch_document",
+     "reason": "Network error: ConnectError"
+    }
+   ],
+   "check": {
+    "verdicts": {
+     "C001": {
+      "supports": "yes",
+      "effect_correct": true,
+      "dates_supported": "yes",
+      "translation_ok": "yes",
+      "reason": "Art. 5 text and final provision 1 (1 Jan 1962) quoted; the provision preserves marital authorization imposed by other laws with judicial override; header gives 22/07/1961 and 24/07/1961."
+     },
+     "C002": {
+      "supports": "yes",
+      "effect_correct": true,
+      "dates_supported": "no",
+      "translation_ok": "yes",
+      "reason": "Article states LCT art. 11(d) requires marital authorization to contract services; OCR 'II' is art. 11. The recorded in_force_date 1944 is not in the context."
+     },
+     "C003": {
+      "supports": "yes",
+      "effect_correct": true,
+      "dates_supported": "none_recorded",
+      "translation_ok": "yes",
+      "reason": "Footnote says art. 6 Commercial Code requires marital authorization to engage in commerce; 1975 end date is not in this source but no date is recorded as evidence."
+     },
+     "C004": {
+      "supports": "yes",
+      "effect_correct": true,
+      "dates_supported": "none_recorded",
+      "translation_ok": "yes",
+      "reason": "Text says the general sense of the laws is to give the husband control of her professional activity, with art. 61 CC, art. 6 CCom and art. 11 LCT cited in context."
+     },
+     "C005": {
+      "supports": "yes",
+      "effect_correct": true,
+      "dates_supported": "yes",
+      "translation_ok": "yes",
+      "reason": "Source states the 26 Jan 1944 Decree required marital authorization for hiring (arts. 11, 12) and let the husband manage her wage (art. 58)."
+     },
+     "C006": {
+      "supports": "yes",
+      "effect_correct": true,
+      "dates_supported": "yes",
+      "translation_ok": "yes",
+      "reason": "States that in 1975 the CC was reformed and obedience and marital permission abolished; law number not given in the source but year matches."
+     },
+     "C007": {
+      "supports": "yes",
+      "effect_correct": true,
+      "dates_supported": "no",
+      "translation_ok": "yes",
+      "reason": "Art. 2.3 requires husband's authorization (presumed if already working) with judicial override for bad faith. The decree date, BOE date and 14/09/1970 are not in this context."
+     },
+     "C008": {
+      "supports": "yes",
+      "effect_correct": true,
+      "dates_supported": "no",
+      "translation_ok": "yes",
+      "reason": "Preamble III says the reform revised provisions imposing marital licence. The recorded dates are not in this context (C012 covers them)."
+     },
+     "C009": {
+      "supports": "yes",
+      "effect_correct": true,
+      "dates_supported": "no",
+      "translation_ok": "yes",
+      "reason": "New art. 62 'El matrimonio no restringe la capacidad de obrar de ninguno de los cónyuges' appears in the law text. Only 5 May 1975 appears (page header); other dates are not in context (C012 covers them)."
+     },
+     "C010": {
+      "supports": "partly",
+      "effect_correct": true,
+      "dates_supported": "no",
+      "translation_ok": "yes",
+      "reason": "New art. 57 is reciprocal respect and protection, but the context does not show the old obedience duty being replaced. Dates are not in this context."
+     },
+     "C011": {
+      "supports": "yes",
+      "effect_correct": true,
+      "dates_supported": "no",
+      "translation_ok": "yes",
+      "reason": "Art. 4 and 6-12 text refers to a married person of either sex, with consent only to bind common property and no husband authorization. Dates are not in this context."
+     },
+     "C012": {
+      "supports": "yes",
+      "effect_correct": true,
+      "dates_supported": "yes",
+      "translation_ok": "yes",
+      "reason": "BOE analysis block gives disposition 02/05/1975, publication 05/05/1975, in force 25/05/1975."
+     },
+     "C013": {
+      "supports": "yes",
+      "effect_correct": true,
+      "dates_supported": "yes",
+      "translation_ok": "yes",
+      "reason": "Montoya Melgar says the marital authorization was removed by the 2 May 1975 reform of art. 62 CC (he misnumbers it Ley 20/1975), before LRL art. 10; the date note flags this."
+     },
+     "C014": {
+      "supports": "yes",
+      "effect_correct": true,
+      "dates_supported": "no",
+      "translation_ok": "yes",
+      "reason": "Art. 10.2 text confirms equal capacity to contract for women whatever their marital status. The dates (8 Apr, 21 Apr, 22 Apr 1976) are not in this context, and the 'removing doubt' remark is gloss."
+     },
+     "C015": {
+      "supports": "yes",
+      "effect_correct": true,
+      "dates_supported": "no",
+      "translation_ok": "yes",
+      "reason": "Preamble says the married woman's capacity is fully equated with the man's; the link to the 1975 reform comes from C013. Dates are not in this context."
+     },
+     "C016": {
+      "supports": "partly",
+      "effect_correct": true,
+      "dates_supported": "no",
+      "translation_ok": "yes",
+      "reason": "Art. 35.1 text confirms free choice of profession without sex discrimination. The 1978 dates are admitted to be from general knowledge, and the 'unamended to the present' claim is not shown in the context."
+     },
+     "C017": {
+      "supports": "yes",
+      "effect_correct": true,
+      "dates_supported": "no",
+      "translation_ok": "yes",
+      "reason": "Art. 32.1 text confirms equality in marriage. Dates and 'in force through 2024' are not in this context."
+     },
+     "C018": {
+      "supports": "yes",
+      "effect_correct": true,
+      "dates_supported": "yes",
+      "translation_ok": "yes",
+      "reason": "Historian states Ley 14/1975 of 2 May eliminated obedience and marital licence, leaving joint parental authority and joint administration of gananciales to the 13 May 1981 law."
+     }
+    }
+   },
+   "totals": {
+    "tokens": 115497,
+    "tool_uses": 50,
+    "seconds": 357,
+    "model": "opus (Claude Code subagent)",
+    "fetches": 15,
+    "claims": 18,
+    "refusals": 2,
+    "stop": "done"
+   }
+  },
+  "verifier": {
+   "model": "claude-sonnet-5-5",
+   "history": {
+    "status_on_1970_01_01": {
+     "status": "restricted",
+     "claim_ids": [
+      "C001",
+      "C002"
+     ],
+     "explanation": "In 1970 the Civil Code (arts. 57-65 before 1975) still imposed the husband's marital license on the wife's acts and contracts, per the legislature's own description in Ley 14/1975 (C002). Ley 56/1961 (in force 1962-01-01) gave women equal work rights and capacity to contract employment but art. 5 expressly kept marital authorization where a law required it, with only a limited judicial override for bad faith or abuse (C001). A court override still counts as a husband's veto under the rule. The pre-1975 text of CC art. 61 and CdC art. 6 was not retrieved from a primary source; reliance is on the 1975 preamble."
+    },
+    "changes": [
+     {
+      "in_force_date": "1975-05-25",
+      "passage_date": "1975-05-02",
+      "to_status": "not_restricted",
+      "law": "Ley 14/1975, de 2 de mayo (BOE 5 May 1975): new Código Civil arts. 57-65 and Código de Comercio arts. 4, 6-12",
+      "claim_ids": [
+       "C003",
+       "C004",
+       "C005",
+       "C006",
+       "C007"
+      ],
+      "explanation": "Abolished the licencia marital and the wife's duty of obedience; art. 62 CC says marriage restricts neither spouse's capacity; CdC art. 4 gives capacity to trade to any adult; art. 6 spousal-consent condition on common property is symmetric. Promulgated 1975-05-02, published 1975-05-05, in force 1975-05-25 per the BOE record.",
+      "confidence": "high"
+     }
+    ],
+    "status_on_2024_12_31": "not_restricted",
+    "notes": "Art. 59 CC (1975) made the husband administrator of the conjugal partnership, not coded as a work restriction; the 1978 Constitution and the Ley 11/1981 later equalized spouses further, but I did not examine them as no restriction remained after 1975. Occupation-specific limits (Ley 56/1961 art. 3-4: armed forces, judiciary until 1966, hazardous work) noted but not coded. The 1961 art. 4 'toda clase de contratos de trabajo' could be read as already removing the veto for employment contracts; I coded restricted because art. 5 preserved marital authorization where laws (CC/CdC) required it and the 1975 preamble confirms licenses persisted. No post-1975 source examined for 1976-2024 beyond the 1975 text.",
+    "open_questions": [
+     "Exact pre-1975 text of CC art. 61 and CdC arts. 4 and 6 not verified from a primary source.",
+     "Whether employment (as opposed to trade/contracts) strictly required licencia marital in 1970 after Ley 56/1961 art. 4 is not settled in the sources read.",
+     "No consolidated post-1975 check for any later restriction through 2024."
+    ]
+   },
+   "claims": {
+    "C001": {
+     "id": "C001",
+     "agent": "Spain/verifier",
+     "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-1961-14132",
+     "doc_sha256": "8a2fcd99bca6cbaadadb8ea2a31893205be52e49492c8844fd0c0714599393ac",
+     "doc_id": "D8a2fcd99bc",
+     "quote": "Cuando por ley se exija la autorización marital para el ejercicio de los derechos reconocidos en la presente, deberá constar en forma expresa, y, si fuere denegada, la oposición o negativa del marido no será eficaz cuando se declare judicialmente que ha sido hecha de mala fe o con abuso de derecho.",
+     "translation": "Where the law requires the husband's authorization for exercising the rights recognized in this Law, it must be expressed, and if denied, the husband's opposition or refusal is not effective when a court declares it made in bad faith or with abuse of right.",
+     "claim_type": "provision_in_force",
+     "law": "Ley 56/1961, art. 5",
+     "effect": "restricts",
+     "rule_clause": "husband_veto",
+     "passage_date": "1961-07-22",
+     "promulgation_date": "1961-07-22",
+     "in_force_date": "1962-01-01",
+     "date_note": "Published BOE 24 July 1961; art. 1 and art. 4 give women equal work rights and capacity to contract work, but art. 5 preserves marital authorization where other laws require it, with court override only for bad faith or abuse.",
+     "source_type": "statute_text",
+     "supports": "After 1962 the law still recognized husband's authorization (with limited judicial override) for a wife's exercise of work and professional rights, so the veto persisted in 1970."
+    },
+    "C002": {
+     "id": "C002",
+     "agent": "Spain/verifier",
+     "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-1975-9245",
+     "doc_sha256": "d3e39b549aba34dff0ade9c796e20dd7b2cf9d3a099118d65c2889a3ddf3dd40",
+     "doc_id": "Dd3e39b549a",
+     "quote": "así como el retoque de una serie de preceptos diversos del Código, en los que éste imponía la necesidad de la licencia marital para los actos y contratos de la mujer.",
+     "translation": "as well as the touching up of various provisions of the Code in which it imposed the need for marital license for the acts and contracts of the woman.",
+     "claim_type": "comprehensive_statement",
+     "law": "Ley 14/1975, preamble III (on Código Civil arts. 57-65 as previously in force)",
+     "effect": "restricts",
+     "rule_clause": "husband_veto",
+     "passage_date": "1975-05-02",
+     "promulgation_date": "1975-05-02",
+     "in_force_date": "1975-05-25",
+     "date_note": "Describes the pre-1975 law; the old text of CC arts 61 and CdC art 4/6 was not retrievable from an official source.",
+     "source_type": "statute_text",
+     "supports": "The legislature itself states that before the 1975 reform the Civil Code required the husband's marital license for the wife's acts and contracts."
+    },
+    "C003": {
+     "id": "C003",
+     "agent": "Spain/verifier",
+     "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-1975-9245",
+     "doc_sha256": "d3e39b549aba34dff0ade9c796e20dd7b2cf9d3a099118d65c2889a3ddf3dd40",
+     "doc_id": "Dd3e39b549a",
+     "quote": "En el artículo cincuenta y siete resulta suprimida la fórmula discriminatoria de la protección como atributo del marido y la obediencia como obligación de la mujer",
+     "translation": "In article 57 the discriminatory formula of protection as an attribute of the husband and obedience as an obligation of the wife is suppressed",
+     "claim_type": "amendment_or_repeal",
+     "law": "Ley 14/1975, preamble; Código Civil art. 57",
+     "effect": "none",
+     "rule_clause": "obedience_clause_no_effect",
+     "passage_date": "1975-05-02",
+     "promulgation_date": "1975-05-02",
+     "in_force_date": "1975-05-25",
+     "date_note": null,
+     "source_type": "statute_text",
+     "supports": "The wife's duty of obedience in art. 57 was removed in 1975; no employment consequence is shown in this text."
+    },
+    "C004": {
+     "id": "C004",
+     "agent": "Spain/verifier",
+     "url": "https://www.boe.es/boe/dias/1975/05/05/pdfs/A09413-09419.pdf",
+     "doc_sha256": "29c3de8d623b1e8c6b99d272550bb55a045981d3dcd4d0fd68a3c1a5c22c75d9",
+     "doc_id": "D29c3de8d62",
+     "quote": "«Art. 4.° Tendrán capacidad legal para el ejercicio habitual del comercio las personas mayores de edad y que tengan la libre disposición de sus bienes.»",
+     "translation": "Persons of full age who have free disposal of their property have legal capacity to engage in trade habitually.",
+     "claim_type": "amendment_or_repeal",
+     "law": "Código de Comercio art. 4 as amended by Ley 14/1975",
+     "effect": "removes_restriction",
+     "rule_clause": "same_for_both_spouses",
+     "passage_date": "1975-05-02",
+     "promulgation_date": "1975-05-02",
+     "in_force_date": "1975-05-25",
+     "date_note": null,
+     "source_type": "official_gazette",
+     "supports": "The new commerce-capacity rule is sex- and marital-status-neutral; no spousal authorization to trade."
+    },
+    "C005": {
+     "id": "C005",
+     "agent": "Spain/verifier",
+     "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-1975-9245",
+     "doc_sha256": "d3e39b549aba34dff0ade9c796e20dd7b2cf9d3a099118d65c2889a3ddf3dd40",
+     "doc_id": "Dd3e39b549a",
+     "quote": "Fecha de disposición: 02/05/1975\n\nFecha de publicación: 05/05/1975\n\nFecha de entrada en vigor: 25/05/1975",
+     "translation": "Date of enactment 2 May 1975; publication 5 May 1975; entry into force 25 May 1975.",
+     "claim_type": "dating_evidence",
+     "law": "Ley 14/1975",
+     "effect": "none",
+     "rule_clause": "not_applicable",
+     "passage_date": "1975-05-02",
+     "promulgation_date": "1975-05-02",
+     "in_force_date": "1975-05-25",
+     "date_note": "Entry into force per BOE's analysis panel; the text has no vacatio clause, so the general 20-day rule after publication applies.",
+     "source_type": "official_gazette",
+     "supports": "Dates the change."
+    },
+    "C006": {
+     "id": "C006",
+     "agent": "Spain/verifier",
+     "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-1975-9245",
+     "doc_sha256": "d3e39b549aba34dff0ade9c796e20dd7b2cf9d3a099118d65c2889a3ddf3dd40",
+     "doc_id": "Dd3e39b549a",
+     "quote": "El matrimonio no restringe la capacidad de obrar de ninguno de los cónyuges.",
+     "translation": "Marriage does not restrict the capacity to act of either spouse.",
+     "claim_type": "amendment_or_repeal",
+     "law": "Código Civil art. 62 as amended by Ley 14/1975",
+     "effect": "removes_restriction",
+     "rule_clause": "same_for_both_spouses",
+     "passage_date": "1975-05-02",
+     "promulgation_date": "1975-05-02",
+     "in_force_date": "1975-05-25",
+     "date_note": "BOE 5 May 1975.",
+     "source_type": "official_gazette",
+     "supports": "From 1975 marriage does not restrict either spouse's capacity, replacing the marital license regime."
+    },
+    "C007": {
+     "id": "C007",
+     "agent": "Spain/verifier",
+     "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-1975-9245",
+     "doc_sha256": "d3e39b549aba34dff0ade9c796e20dd7b2cf9d3a099118d65c2889a3ddf3dd40",
+     "doc_id": "Dd3e39b549a",
+     "quote": "Para que los demás bienes comunes queden obligados será necesario el consentimiento de ambos cónyuges.",
+     "translation": "For other common property to be liable, the consent of both spouses is necessary.",
+     "claim_type": "amendment_or_repeal",
+     "law": "Código de Comercio art. 6 as amended by Ley 14/1975",
+     "effect": "does_not_restrict",
+     "rule_clause": "same_for_both_spouses",
+     "passage_date": "1975-05-02",
+     "promulgation_date": "1975-05-02",
+     "in_force_date": "1975-05-25",
+     "date_note": null,
+     "source_type": "official_gazette",
+     "supports": "Post-1975 rule on married traders applies to either spouse and concerns only liability of common property, a symmetric condition rather than a veto on working."
+    }
+   },
+   "refusals": [
+    {
+     "tool": "record_claim",
+     "reason": "The quote is not in the archived text of this document. Copy it exactly (the part not found begins: '«Art. 62.. El matrimonio no restringe la capacidad de obrar de ninguno de los có')."
+    },
+    {
+     "tool": "record_claim",
+     "reason": "The quote is not in the archived text of this document. Copy it exactly (the part not found begins: '«Art. 6.° En caso de ejercicio del comercio por persona casada, quedarán obligad')."
+    }
+   ],
+   "check": {
+    "verdicts": {
+     "C001": {
+      "supports": "partly",
+      "effect_correct": true,
+      "dates_supported": "yes",
+      "translation_ok": "yes",
+      "reason": "Art. 5 and the dates (22 Jul 1961; in force 1 Jan 1962) are in context, and a refusal that a court can override only for bad faith still counts as a veto under clause 1. But art. 5 is conditional ('when a law requires marital authorization'). It does not show that any law in force required authorization for work, and nothing here shows the veto still existed in 1970."
+     },
+     "C002": {
+      "supports": "partly",
+      "effect_correct": true,
+      "dates_supported": "no",
+      "translation_ok": "yes",
+      "reason": "The preamble confirms that the pre-1975 Code required a marital license for the wife's acts and contracts. It does not name employment or trade specifically, and the recorded 1975 dates are not in the quoted context."
+     },
+     "C003": {
+      "supports": "partly",
+      "effect_correct": true,
+      "dates_supported": "no",
+      "translation_ok": "yes",
+      "reason": "The context confirms that the obedience formula was removed from art. 57, with no work consequence stated. The recorded dates are not in this context, though C005 gives them from the same document."
+     },
+     "C004": {
+      "supports": "partly",
+      "effect_correct": true,
+      "dates_supported": "no",
+      "translation_ok": "yes",
+      "reason": "The new art. 4 of the Commercial Code is neutral as to sex and marital status, so it removes the restriction. The dates are not in this PDF excerpt."
+     },
+     "C005": {
+      "supports": "yes",
+      "effect_correct": true,
+      "dates_supported": "yes",
+      "translation_ok": "yes",
+      "reason": "BOE analysis panel gives disposition 02/05/1975, publication 05/05/1975, entry into force 25/05/1975."
+     },
+     "C006": {
+      "supports": "partly",
+      "effect_correct": true,
+      "dates_supported": "no",
+      "translation_ok": "yes",
+      "reason": "The new art. 62 says marriage restricts neither spouse's capacity, which supports the removal. Neither the recorded dates nor the date note (BOE 5 May 1975) appear in this context; C005 gives them from the same document."
+     },
+     "C007": {
+      "supports": "partly",
+      "effect_correct": true,
+      "dates_supported": "no",
+      "translation_ok": "yes",
+      "reason": "The new arts. 6-10 apply to whichever spouse trades and require both spouses' consent only for making other common property liable, a symmetric rule rather than a veto. The dates are not in context, though C005 gives them from the same document."
+     }
+    }
+   },
+   "totals": {
+    "tokens": 83654,
+    "tool_uses": 35,
+    "seconds": 181,
+    "model": "sonnet (Claude Code subagent)",
+    "fetches": 7,
+    "claims": 7,
+    "refusals": 2,
+    "stop": "done"
+   }
+  }
+ },
+ "comparison": {
+  "report_years": 55,
+  "agree": 55,
+  "disagreement_spans": [],
+  "matched_changes": [
+   {
+    "a": "1975-05-25",
+    "b": "1975-05-25",
+    "to_status": "not_restricted",
+    "report_year_gap": 0
+   }
+  ],
+  "changes_only_in_a": [],
+  "changes_only_in_b": []
+ }
+}

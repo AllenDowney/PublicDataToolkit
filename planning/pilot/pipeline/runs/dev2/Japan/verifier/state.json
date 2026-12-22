@@ -1,0 +1,105 @@
+{
+ "claims": {
+  "C001": {
+   "id": "C001",
+   "agent": "Japan/verifier",
+   "url": "https://www.shugiin.go.jp/internet/itdb_housei.nsf/html/houritsu/00119471222222.htm",
+   "doc_sha256": "ce5f879920cb3cf423006dd19ac4ea93bc0afaabc7d16440160c1f260a43441a",
+   "doc_id": "Dce5f879920",
+   "quote": "第一条　この法律は、昭和二十三年一月一日から、これを施行する。",
+   "translation": "Article 1. This Act shall enter into force on 1 January 1948.",
+   "claim_type": "enactment",
+   "law": "Act No. 222 of 1947, Supplementary Provisions Art. 1",
+   "effect": "removes_restriction",
+   "rule_clause": "husband_veto",
+   "passage_date": null,
+   "promulgation_date": null,
+   "in_force_date": "1948-01-01",
+   "date_note": null,
+   "source_type": "statute_text",
+   "supports": "The deletion of the wife's incapacity articles entered into force 1 January 1948, before the study period."
+  },
+  "C002": {
+   "id": "C002",
+   "agent": "Japan/verifier",
+   "url": "https://www.shugiin.go.jp/internet/itdb_housei.nsf/html/houritsu/00119471222222.htm",
+   "doc_sha256": "ce5f879920cb3cf423006dd19ac4ea93bc0afaabc7d16440160c1f260a43441a",
+   "doc_id": "Dce5f879920",
+   "quote": "第七百五十二条　夫婦は同居し、互に協力し扶助しなければならない。",
+   "translation": "Article 752. Husband and wife must live together and must cooperate with and assist each other.",
+   "claim_type": "provision_in_force",
+   "law": "Civil Code Art. 752 (as amended by Act No. 222 of 1947)",
+   "effect": "does_not_restrict",
+   "rule_clause": "same_for_both_spouses",
+   "passage_date": null,
+   "promulgation_date": null,
+   "in_force_date": "1948-01-01",
+   "date_note": "in force date: see the Supplementary Provisions Art. 1 claim",
+   "source_type": "statute_text",
+   "supports": "The marital-effects article is symmetric and imposes no husband's permission or wife-only condition on employment."
+  },
+  "C003": {
+   "id": "C003",
+   "agent": "Japan/verifier",
+   "url": "https://www.shugiin.go.jp/internet/itdb_housei.nsf/html/houritsu/00119471222222.htm",
+   "doc_sha256": "ce5f879920cb3cf423006dd19ac4ea93bc0afaabc7d16440160c1f260a43441a",
+   "doc_id": "Dce5f879920",
+   "quote": "第一条ノ二　本法ハ個人ノ尊厳ト両性ノ本質的平等トヲ旨トシテ之ヲ解釈スヘシ",
+   "translation": "Article 1-2. This Code shall be interpreted with individual dignity and the essential equality of the sexes as its guiding principle.",
+   "claim_type": "context",
+   "law": "Civil Code Art. 1-2 (Act No. 222 of 1947)",
+   "effect": "none",
+   "rule_clause": "not_applicable",
+   "passage_date": null,
+   "promulgation_date": null,
+   "in_force_date": null,
+   "date_note": "in force date: see the Supplementary Provisions Art. 1 claim",
+   "source_type": "statute_text",
+   "supports": "The reformed Code is framed around sex equality."
+  },
+  "C004": {
+   "id": "C004",
+   "agent": "Japan/verifier",
+   "url": "https://www.shugiin.go.jp/internet/itdb_housei.nsf/html/houritsu/00119471222222.htm",
+   "doc_sha256": "ce5f879920cb3cf423006dd19ac4ea93bc0afaabc7d16440160c1f260a43441a",
+   "doc_id": "Dce5f879920",
+   "quote": "第十条及び第十二条第二項中「裁判所」を「家事審判所」に改める。\n\n　第十四条乃至第十八条　削除",
+   "translation": "In Articles 10 and 12(2), 'court' is changed to 'family affairs tribunal'. Articles 14 through 18 [the wife's incapacity provisions]: deleted.",
+   "claim_type": "amendment_or_repeal",
+   "law": "Act No. 222 of 1947 (amending the Civil Code)",
+   "effect": "removes_restriction",
+   "rule_clause": "husband_veto",
+   "passage_date": null,
+   "promulgation_date": "1947-12-22",
+   "in_force_date": null,
+   "date_note": "in force date: see C002; promulgation from header 法律第二百二十二号（昭二二・一二・二二）",
+   "source_type": "statute_text",
+   "supports": "The old wife's-incapacity articles were deleted before 1970."
+  }
+ },
+ "history": {
+  "status_on_1970_01_01": {
+   "status": "not_restricted",
+   "claim_ids": [
+    "C004",
+    "C002",
+    "C003"
+   ],
+   "explanation": "Act No. 222 of 1947 deleted old Civil Code Arts. 14-18 (wife's incapacity, which required the husband's permission) effective 1948-01-01; the remaining Art. 752 is symmetric. No restriction on a married woman's work is found in the Civil Code in force in 1970."
+  },
+  "changes": [],
+  "status_on_2024_12_31": "not_restricted",
+  "notes": "Evidence is the 1947 amending act text. I did not fetch a consolidated post-1970 Civil Code or later amending acts (e.g. 2004 modernization to colloquial text, 2022 changes), so continuity through 2024 rests on absence of later restrictive texts plus the symmetric Art. 752 as enacted; later Art. 752 text unchanged in substance to my knowledge but not cited. The 1947 Interim Measures Act (Act No. 74 of 1947) applied earlier from 1947-05-03 (via secondary search summary, not fetched). Occupation-specific limits (e.g. Labor Standards Act women's protections) not coded.",
+  "open_questions": [
+   "Consolidated current Civil Code Art. 752 text not fetched.",
+   "Any husband-consent rules in other statutes (e.g. 1970s) not checked."
+  ]
+ },
+ "fetches": 2,
+ "refusals": [
+  {
+   "tool": "record_claim",
+   "reason": "The quote is too short to check. Quote the sentence that supports the claim."
+  }
+ ]
+}

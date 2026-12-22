@@ -1,0 +1,30 @@
+{
+ "C001": {
+  "supports": "partly",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Quote shows Act No. 222 of 1947 entered into force 1948-01-01. The context does not show what the wife's-incapacity articles said or that they covered employment. Supplementary Art. 5 also suggests old Art. 14 had already stopped applying under the Emergency Measures Act (Law No. 74 of 1947), so the restriction may have ended before 1948-01-01."
+ },
+ "C002": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Art. 752 puts the same duty to cohabit and cooperate on both spouses, with no husband's permission or wife-only condition. The 1948-01-01 in-force date comes from the Supplementary Provisions Art. 1 claim (C001), whose quote shows it. Note that the pack wrongly listed C002 itself as the dating claim."
+ },
+ "C003": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "yes",
+  "reason": "The Act inserts Art. 1-2 into the Civil Code, which says the Code is to be read on the principle of individual dignity and the essential equality of the sexes. It is context only and records no dates."
+ },
+ "C004": {
+  "supports": "partly",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "The text deletes Arts. 14-18, and the header shows promulgation on 1947-12-22. The context does not say what Arts. 14-18 contained: the label 'wife's incapacity' is the translator's gloss, though the Art. 19 edits removing 'husband's permission' point that way. The context also doesn't show that the deleted articles covered employment. The date note points to C002 for the in-force date, but C002's quote doesn't show it (C001's does); no in-force date is recorded in this claim anyway."
+ }
+}

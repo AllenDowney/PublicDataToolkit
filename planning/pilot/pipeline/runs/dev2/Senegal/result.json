@@ -1,0 +1,834 @@
+{
+ "country": "Senegal",
+ "prompt_version": "v2",
+ "config": {
+  "extractor": {
+   "model": "claude-opus-5-5",
+   "effort": "high",
+   "prompt": "extractor"
+  },
+  "verifier": {
+   "model": "claude-sonnet-5-5",
+   "effort": "high",
+   "prompt": "verifier"
+  },
+  "max_fetches": 45,
+  "max_searches": 50,
+  "max_turns": 90
+ },
+ "harness": "claude-code-subagents",
+ "agents": {
+  "extractor": {
+   "model": "claude-opus-5-5",
+   "history": {
+    "status_on_1970_01_01": {
+     "status": "unknown",
+     "claim_ids": [
+      "C013",
+      "C014",
+      "C008",
+      "C012"
+     ],
+     "explanation": "Before 1 January 1973 Senegal had several personal statuses. The French Civil Code applied to persons of modern status (C013, C014), and the Muslim majority was governed by Muslim law and recognized customs (C008, C014). Under rule 7 the majority's law governs, and under rule 5 uncodified Muslim and customary law does not count. I found no written rule applying to the majority, and no source showing positively that none existed: I could not get the text of the 1961 Labour Code (Loi 61-34) or a dated legal history covering this point. For the Civil Code minority, the version of art. 223 in force in Senegal (the 1942 text gave the husband a right to object) could not be confirmed with a citable source. The evidence does not settle the status."
+    },
+    "changes": [
+     {
+      "in_force_date": "1973-01-01",
+      "passage_date": "1972-06-01",
+      "to_status": "restricted",
+      "law": "Code de la famille, Loi n° 72-61 du 12 juin 1972, Art. 154 (original)",
+      "claim_ids": [
+       "C011",
+       "C012",
+       "C015",
+       "C009",
+       "C001",
+       "C002",
+       "C003"
+      ],
+      "explanation": "The Family Code applied to all Senegalese from 1 January 1973 (Art. 829), replacing the Civil Code and customs (Art. 830). Original art. 154 let the wife exercise a separate profession only 'unless he objects'. The husband's objection made her professional acts void, and a judge could authorize her to override an unjustified objection. This is a husband's veto under clause 1, which applies even when a court can override him.",
+      "confidence": "high"
+     },
+     {
+      "in_force_date": "1989-02-18",
+      "passage_date": "1989-01-17",
+      "to_status": "not_restricted",
+      "law": "Loi n° 89-01 du 17 janvier 1989 modifiant le Code de la famille (repeal of Art. 154)",
+      "claim_ids": [
+       "C003",
+       "C004",
+       "C010",
+       "C016",
+       "C006",
+       "C005"
+      ],
+      "explanation": "Loi 89-01 repealed art. 154 (C003, C004) and was published in JO no. 5276 of 18 February 1989 (C010). The consolidated code still in force shows art. 154 repealed and art. 371 giving the wife full civil capacity 'comme le mari'. Art. 152 (husband is head of family) states no consequence for her work. No other restriction was found through 2024.",
+      "confidence": "medium"
+     }
+    ],
+    "status_on_2024_12_31": "not_restricted",
+    "notes": "The 1989 in-force date is taken as the publication date, 18 February 1989. The law's date is 17 January 1989; Brossier calls it the Assembly's adoption date. Entry into force may have been a few days after publication, under the general rule on enforceability after the JO reaches the place. Confidence on the exact day is therefore medium; the change took effect between 18 February 1989 and late February 1989. Art. 152 (husband head of the family) and art. 153 (husband chooses the residence) remain in force but state no legal consequence for the wife's work; they are recorded as context. Art. 375 makes household charges fall principally on the husband, which is not a restriction. Under art. 830 the Family Code repealed contrary legislative texts in its subject matter from 1973. Whether the French Code de commerce art. 4 (husband's consent for a married woman trader) survived in Senegal until the OHADA Uniform Act on general commercial law (1998) was not verified. If it did, the 1989-1998 period for trade could be argued restricted.",
+    "open_questions": [
+     "Text of the 1961 Labour Code (Loi 61-34) on married women's employment, needed to settle 1970-1972.",
+     "Which version of Civil Code art. 223 applied in Senegal before 1973 (1942 opposition right vs. earlier text), and whether it reached the Muslim majority in Dakar.",
+     "Exact in-force date of Loi 89-01 (published JO 5276, 18 February 1989).",
+     "Whether French Code de commerce art. 4 (married woman trader) stayed in force in Senegal after 1973 or 1989, before OHADA in 1998."
+    ]
+   },
+   "claims": {
+    "C001": {
+     "id": "C001",
+     "agent": "Senegal/extractor",
+     "url": "http://data.over-blog-kiwi.com/0/54/07/83/201306/ob_ae8864_cm-regimes-matrimoniaux-a-jour.pdf",
+     "doc_sha256": "0e2e71c23b5abc89f4afb9aa375ff797156c317c0aebc1f2f78a7a0d4e481324",
+     "doc_id": "D0e2e71c23b",
+     "quote": "Initialement, le code de la famille limitait la liberté de la femme mariée d’exercer une profession. En \neffet, selon l’article 154 du code de la famille, la femme pouvait exercer une profession séparée de celle de \nson époux à moins que celui-ci ne s’y oppose.",
+     "translation": "Initially, the family code limited the married woman's freedom to exercise a profession. Under article 154 of the family code, the wife could exercise a profession separate from her husband's unless he objected.",
+     "claim_type": "provision_in_force",
+     "law": "Code de la famille (Loi 72-61), Art. 154 (original)",
+     "effect": "restricts",
+     "rule_clause": "husband_veto",
+     "passage_date": null,
+     "promulgation_date": null,
+     "in_force_date": null,
+     "date_note": "Code in force 1 January 1973: see the claim quoting the same course on 'avant le 1er janvier 1973'.",
+     "source_type": "scholarly",
+     "supports": "The original Family Code art. 154 let the husband object to his wife's separate profession."
+    },
+    "C002": {
+     "id": "C002",
+     "agent": "Senegal/extractor",
+     "url": "http://data.over-blog-kiwi.com/0/54/07/83/201306/ob_ae8864_cm-regimes-matrimoniaux-a-jour.pdf",
+     "doc_sha256": "0e2e71c23b5abc89f4afb9aa375ff797156c317c0aebc1f2f78a7a0d4e481324",
+     "doc_id": "D0e2e71c23b",
+     "quote": "Le mari pouvait donc s’opposer à l’exercice par sa femme d’une profession. Il devait porter cette \nopposition à la connaissance des tiers avec lesquels contractait son épouse. Les actes professionnels passés \npar la femme malgré l’opposition de son mari étaient frappés de nullité.",
+     "translation": "The husband could therefore object to his wife's exercise of a profession. He had to bring this objection to the knowledge of third parties contracting with his wife. Professional acts done by the wife despite her husband's objection were void.",
+     "claim_type": "provision_in_force",
+     "law": "Code de la famille (Loi 72-61), Art. 154 (original)",
+     "effect": "restricts",
+     "rule_clause": "husband_veto",
+     "passage_date": null,
+     "promulgation_date": null,
+     "in_force_date": null,
+     "date_note": "Dates: see other claims on the Family Code's entry into force.",
+     "source_type": "scholarly",
+     "supports": "The husband's objection had legal effect: acts by the wife despite it were void."
+    },
+    "C003": {
+     "id": "C003",
+     "agent": "Senegal/extractor",
+     "url": "http://data.over-blog-kiwi.com/0/54/07/83/201306/ob_ae8864_cm-regimes-matrimoniaux-a-jour.pdf",
+     "doc_sha256": "0e2e71c23b5abc89f4afb9aa375ff797156c317c0aebc1f2f78a7a0d4e481324",
+     "doc_id": "D0e2e71c23b",
+     "quote": "s, l’article 154 alinéa 2 atténuait le pouvoir du mari en disposant que si l’opposition de celui-ci \nn’était pas justifiée par l’intérêt de la famille, la femme pouvait être autorisée par le juge à passer outre.   \nMais il fallut attendre la loi n°89-01 du 17 janvier 1989 pour que la femme mariée puisse exercer \nlibrement une profession. L’article 154 du code de la famille a en effet été abrogé par cette loi.",
+     "translation": "Article 154 paragraph 2 softened the husband's power by providing that if his objection was not justified by the family's interest, the wife could be authorized by the judge to override it. But it took law no. 89-01 of 17 January 1989 for the married woman to be able to exercise a profession freely. Article 154 of the family code was repealed by that law.",
+     "claim_type": "amendment_or_repeal",
+     "law": "Loi n° 89-01 du 17 janvier 1989, repealing Code de la famille Art. 154",
+     "effect": "removes_restriction",
+     "rule_clause": "husband_veto",
+     "passage_date": null,
+     "promulgation_date": "1989-01-17",
+     "in_force_date": null,
+     "date_note": "17 January 1989 is the law's date (promulgation). Entry into force not stated here; see later claims.",
+     "source_type": "scholarly",
+     "supports": "Loi 89-01 of 17 January 1989 repealed art. 154, ending the husband's objection; court override existed but the rule still counts as a veto."
+    },
+    "C004": {
+     "id": "C004",
+     "agent": "Senegal/extractor",
+     "url": "https://justice.sec.gouv.sn/wp-content/uploads/2021/01/CODE-DE-LA-FAMILLE.pdf",
+     "doc_sha256": "200c5df13030333080dc3b1728f2872008d6312167b458c00b34b0a0bd563daf",
+     "doc_id": "D200c5df130",
+     "quote": "Article 154\n(Abrogé par la loi n° 89-01 du\n17 janvier 1989)",
+     "translation": "Article 154 (Repealed by law no. 89-01 of 17 January 1989)",
+     "claim_type": "amendment_or_repeal",
+     "law": "Code de la famille, Art. 154, repealed by Loi n° 89-01",
+     "effect": "removes_restriction",
+     "rule_clause": "husband_veto",
+     "passage_date": null,
+     "promulgation_date": "1989-01-17",
+     "in_force_date": null,
+     "date_note": "Law date shown; in-force date see gazette claim.",
+     "source_type": "government_publication",
+     "supports": "The Ministry of Justice consolidated Family Code shows art. 154 repealed by Loi 89-01 of 17 January 1989."
+    },
+    "C005": {
+     "id": "C005",
+     "agent": "Senegal/extractor",
+     "url": "https://justice.sec.gouv.sn/wp-content/uploads/2021/01/CODE-DE-LA-FAMILLE.pdf",
+     "doc_sha256": "200c5df13030333080dc3b1728f2872008d6312167b458c00b34b0a0bd563daf",
+     "doc_id": "D200c5df130",
+     "quote": "Article 152\nPuissance maritale\nLe mari est le chef de la famil-\nle, il exerce ce pouvoir dans l’in-\ntérêt commun du ménage et des\nenfants.",
+     "translation": "Article 152 Marital power. The husband is the head of the family; he exercises this power in the common interest of the household and the children.",
+     "claim_type": "provision_in_force",
+     "law": "Code de la famille, Art. 152",
+     "effect": "none",
+     "rule_clause": "obedience_clause_no_effect",
+     "passage_date": null,
+     "promulgation_date": null,
+     "in_force_date": null,
+     "date_note": "In force through 2024 in the consolidated text; no consequence for the wife's work stated.",
+     "source_type": "government_publication",
+     "supports": "Head-of-family clause remains but states no consequence for the wife's work."
+    },
+    "C006": {
+     "id": "C006",
+     "agent": "Senegal/extractor",
+     "url": "https://justice.sec.gouv.sn/wp-content/uploads/2021/01/CODE-DE-LA-FAMILLE.pdf",
+     "doc_sha256": "200c5df13030333080dc3b1728f2872008d6312167b458c00b34b0a0bd563daf",
+     "doc_id": "D200c5df130",
+     "quote": "La femme, comme le mari, a\nle plein exercice de sa capacité\ncivile. Ses droits et pouvoirs ne\nsont limités que par l’effet des\ndispositions du présent livre.",
+     "translation": "The wife, like the husband, has full exercise of her civil capacity. Her rights and powers are limited only by the effect of the provisions of this book.",
+     "claim_type": "provision_in_force",
+     "law": "Code de la famille, Art. 371",
+     "effect": "does_not_restrict",
+     "rule_clause": "same_for_both_spouses",
+     "passage_date": null,
+     "promulgation_date": null,
+     "in_force_date": null,
+     "date_note": "Consolidated text (post-1989).",
+     "source_type": "government_publication",
+     "supports": "The wife has full civil capacity like the husband, with reserved property from her separate profession."
+    },
+    "C007": {
+     "id": "C007",
+     "agent": "Senegal/extractor",
+     "url": "http://data.over-blog-kiwi.com/0/54/07/83/201306/ob_ae8864_cm-regimes-matrimoniaux-a-jour.pdf",
+     "doc_sha256": "0e2e71c23b5abc89f4afb9aa375ff797156c317c0aebc1f2f78a7a0d4e481324",
+     "doc_id": "D0e2e71c23b",
+     "quote": "Le législateur fait une distinction entre les époux qui, avant l’entrée en vigueur du code de la famille \n(donc avant le 1er janvier 1973) se sont mariés selon une coutume et ceux qui se sont mariés selon le code \ncivil français.",
+     "translation": "The legislature distinguishes between spouses who, before the Family Code came into force (thus before 1 January 1973), married under a custom and those who married under the French civil code.",
+     "claim_type": "dating_evidence",
+     "law": "Code de la famille (Loi 72-61)",
+     "effect": "none",
+     "rule_clause": "not_applicable",
+     "passage_date": null,
+     "promulgation_date": null,
+     "in_force_date": "1973-01-01",
+     "date_note": null,
+     "source_type": "scholarly",
+     "supports": "The Family Code entered into force on 1 January 1973; before it, marriages were under custom or the French civil code."
+    },
+    "C008": {
+     "id": "C008",
+     "agent": "Senegal/extractor",
+     "url": "https://sergeguinchard.blogspot.com/2017/05/belles-pages-39-droit-senegalais.html",
+     "doc_sha256": "05a16fd12fdb8c91e47ef1f8afc2af15ef109f4ed20e248fa4ff7d1119b7faeb",
+     "doc_id": "D05a16fd12f",
+     "quote": "Carrefour de\ncivilisation, mosaïque de coutumes (un arrêté du 28 février 1961 en\nreconnaissait soixante-huit applicables au Sénégal), foyer religieux où domine\nl'Islam mais où l'on rencontre des traditions animistes et chrétiennes, le\nSénégal s'est donné en 1972 un Code de la famille",
+     "translation": "A crossroads of civilization, a mosaic of customs (an order of 28 February 1961 recognized sixty-eight applicable in Senegal), a religious centre where Islam dominates but where animist and Christian traditions are found, Senegal gave itself in 1972 a Family Code",
+     "claim_type": "context",
+     "law": "Arrêté du 28 février 1961 (list of customs); Code de la famille 1972",
+     "effect": "none",
+     "rule_clause": "not_applicable",
+     "passage_date": "1972",
+     "promulgation_date": null,
+     "in_force_date": null,
+     "date_note": null,
+     "source_type": "scholarly",
+     "supports": "Before the Family Code, personal status in Senegal was governed by many recognized customs, with Islam dominant."
+    },
+    "C009": {
+     "id": "C009",
+     "agent": "Senegal/extractor",
+     "url": "https://sergeguinchard.blogspot.com/2017/05/belles-pages-39-droit-senegalais.html",
+     "doc_sha256": "05a16fd12fdb8c91e47ef1f8afc2af15ef109f4ed20e248fa4ff7d1119b7faeb",
+     "doc_id": "D05a16fd12f",
+     "quote": "Depuis le 1\ner\n janvier 1973 il n'y a plus\nau Sénégal, juridiquement parlant, qu'un seul statut pour tous les Sénégalais,\ncelui du Code de la famille ; en effet, l'article 830 a expressément abrogé\nl'ensemble des coutumes antérieures.",
+     "translation": "Since 1 January 1973 there is in Senegal, legally speaking, only one status for all Senegalese, that of the Family Code; indeed, article 830 expressly repealed all prior customs.",
+     "claim_type": "dating_evidence",
+     "law": "Code de la famille, Art. 830",
+     "effect": "none",
+     "rule_clause": "not_applicable",
+     "passage_date": null,
+     "promulgation_date": null,
+     "in_force_date": "1973-01-01",
+     "date_note": null,
+     "source_type": "scholarly",
+     "supports": "From 1 January 1973 the Family Code applied to all Senegalese, replacing the customary personal statuses."
+    },
+    "C010": {
+     "id": "C010",
+     "agent": "Senegal/extractor",
+     "url": "https://www.vie-publique.sn/documents/3477/JO-5293-du-03-juin-1989",
+     "doc_sha256": "68a07c484704ecea3e37a4a1447ca942a9100af001a72bf723e59074e4fe208d",
+     "doc_id": "D68a07c4847",
+     "quote": "Erratum à la loi n° 89-01 du 17 janvier 1989 modifiant la Code de la Famille, publiée dans le Journal officiel n° 5276 du 18 février 1989",
+     "translation": "Erratum to law no. 89-01 of 17 January 1989 amending the Family Code, published in Official Journal no. 5276 of 18 February 1989",
+     "claim_type": "dating_evidence",
+     "law": "Loi n° 89-01 du 17 janvier 1989 modifiant le Code de la famille",
+     "effect": "none",
+     "rule_clause": "not_applicable",
+     "passage_date": null,
+     "promulgation_date": "1989-01-17",
+     "in_force_date": "1989-02-18",
+     "date_note": "The quote shows publication in JO no. 5276 of 18 February 1989. Under the default rule, a law enters into force upon publication in the JO (with a short delay after arrival); 18 February 1989 is taken as the in-force date, possibly a few days later.",
+     "source_type": "official_gazette",
+     "supports": "Loi 89-01 was dated 17 January 1989 and published in the Official Journal on 18 February 1989."
+    },
+    "C011": {
+     "id": "C011",
+     "agent": "Senegal/extractor",
+     "url": "https://justice.sec.gouv.sn/wp-content/uploads/2021/01/CODE-DE-LA-FAMILLE.pdf",
+     "doc_sha256": "200c5df13030333080dc3b1728f2872008d6312167b458c00b34b0a0bd563daf",
+     "doc_id": "D200c5df130",
+     "quote": "Article 829\nMise en vigueur du présent\nCode\nLes dispositions du présent\nCode s’appliquent à compter du\npremier janvier 1973.\nArticle 830\nAbrogation des dispositions\nantérieures\nA cette date, les dispositions\ndu Code civil, les textes législa-\ntifs et réglementaires, les cou-\ntumes générales et locales, à\nl’exception toutefois de celles\nrelatives aux formalités consa-\ncrant traditionnellement le\nmariage, et les statuts particu-\nliers applicables au Sénégal,\ncessent d’avoir force de loi ou\nde coutumes dans les matières\nqui font l’objet du Code de la\nFamille.",
+     "translation": "Article 829 Entry into force of this Code: The provisions of this Code apply from 1 January 1973. Article 830 Repeal of earlier provisions: On that date, the provisions of the Civil Code, legislative and regulatory texts, general and local customs (except those relating to the formalities traditionally consecrating marriage), and particular statuses applicable in Senegal cease to have force of law or custom in the matters covered by the Family Code.",
+     "claim_type": "enactment",
+     "law": "Code de la famille (Loi 72-61 du 12 juin 1972), Arts. 829-830",
+     "effect": "creates_restriction",
+     "rule_clause": "husband_veto",
+     "passage_date": null,
+     "promulgation_date": null,
+     "in_force_date": "1973-01-01",
+     "date_note": "Law date 12 June 1972 is not in this quote; see C012 (thesis).",
+     "source_type": "government_publication",
+     "supports": "The Family Code (with original art. 154, the husband's objection) applied to all Senegalese from 1 January 1973, replacing the Civil Code and customs in family matters."
+    },
+    "C012": {
+     "id": "C012",
+     "agent": "Senegal/extractor",
+     "url": "https://rivieresdusud.uasz.sn/bitstream/handle/123456789/2703/sarr_memoire_2025.pdf?sequence=1&isAllowed=y",
+     "doc_sha256": "206af17c7edb0553cfaf6dafdb593f517b4da6fad8802e33fbc8fe5e9b6eb20c",
+     "doc_id": "D206af17c7e",
+     "quote": "À l’issue d’un long processus, le Code de la famille a finalement été adopté \nen 1972 par la loi n° 72-61 du 12 juin 1972 et est entré en vigueur le 1er janvier 1973. Cette \nadoption a marqué la fin de l’application du Code civil français en matière familiale.",
+     "translation": "After a long process, the Family Code was finally adopted in 1972 by law no. 72-61 of 12 June 1972 and entered into force on 1 January 1973. This adoption marked the end of the application of the French Civil Code in family matters.",
+     "claim_type": "dating_evidence",
+     "law": "Loi n° 72-61 du 12 juin 1972 portant Code de la famille",
+     "effect": "none",
+     "rule_clause": "not_applicable",
+     "passage_date": null,
+     "promulgation_date": "1972-06-12",
+     "in_force_date": "1973-01-01",
+     "date_note": null,
+     "source_type": "scholarly",
+     "supports": "Law 72-61 dated 12 June 1972; in force 1 January 1973; the French Civil Code applied in family matters until then."
+    },
+    "C013": {
+     "id": "C013",
+     "agent": "Senegal/extractor",
+     "url": "https://rivieresdusud.uasz.sn/bitstream/handle/123456789/2703/sarr_memoire_2025.pdf?sequence=1&isAllowed=y",
+     "doc_sha256": "206af17c7edb0553cfaf6dafdb593f517b4da6fad8802e33fbc8fe5e9b6eb20c",
+     "doc_id": "D206af17c7e",
+     "quote": "Durant cette période, le droit colonial était applicable sur le territoire sénégalais, plus \nprécisément dans les quatre communes1. En effet, le Code civil français s’appliquait aux \ncitoyens de ces communes, lesquels bénéficiaient d’un statut juridique distinct de celui des \nautres Sénégalais. Ces derniers relevaient, en revanche, de divers statuts traditionnels pouvant \nêtre regroupés en quatre catégories : les statuts islamisés, les statuts animistes, les statuts \nchrétiens et les statuts fétichistes",
+     "translation": "During that period, colonial law applied in Senegalese territory, more precisely in the four communes. The French Civil Code applied to the citizens of those communes, who had a legal status distinct from other Senegalese. The latter came under various traditional statuses grouped into four categories: Islamized, animist, Christian and fetishist statuses.",
+     "claim_type": "context",
+     "law": "Pre-1973 personal-status pluralism (French Civil Code vs. customary statuses)",
+     "effect": "none",
+     "rule_clause": "not_applicable",
+     "passage_date": null,
+     "promulgation_date": null,
+     "in_force_date": null,
+     "date_note": "Describes the colonial period; the pluralism ended 1 January 1973 (see C012).",
+     "source_type": "scholarly",
+     "supports": "Before the Family Code, the French Civil Code applied to citizens of the four communes (including Dakar) while most Senegalese were under traditional, mainly Islamized, statuses."
+    },
+    "C014": {
+     "id": "C014",
+     "agent": "Senegal/extractor",
+     "url": "https://fasopo.org/sites/default/files/jr/memoire_dea_brossier.pdf",
+     "doc_sha256": "4160c84ca28164820a017d98c3490efae78de7fa5ec41e626c21f1e617794c8a",
+     "doc_id": "D4160c84ca2",
+     "quote": "De code de ce genre, le Sénégal n’en a jamais eu. C’est le Code civil français et le \ndroit musulman qui réglaient nos vies, selon qu’on appartenait à la religion chrétienne ou \nislamique. Le 1er janvier 1973 marquera donc la fin de 142 années de présence du code \nfrançais et 1393 années de présence du code musulman.",
+     "translation": "Senegal never had a code of this kind. It was the French Civil Code and Muslim law that governed our lives, depending on whether one belonged to the Christian or Islamic religion. 1 January 1973 will therefore mark the end of 142 years of the French code and 1393 years of the Muslim code.",
+     "claim_type": "context",
+     "law": "Pre-1973 personal law: French Civil Code and Muslim law",
+     "effect": "none",
+     "rule_clause": "not_applicable",
+     "passage_date": null,
+     "promulgation_date": null,
+     "in_force_date": "1973-01-01",
+     "date_note": "Quoted from Le Soleil (1972) in Brossier's thesis.",
+     "source_type": "scholarly",
+     "supports": "Before 1973 Muslims (the majority) were governed by Muslim law and Christians by the French Civil Code; the Family Code replaced both on 1 January 1973."
+    },
+    "C015": {
+     "id": "C015",
+     "agent": "Senegal/extractor",
+     "url": "https://fasopo.org/sites/default/files/jr/memoire_dea_brossier.pdf",
+     "doc_sha256": "4160c84ca28164820a017d98c3490efae78de7fa5ec41e626c21f1e617794c8a",
+     "doc_id": "D4160c84ca2",
+     "quote": "Le projet de loi du Code de la famille est ainsi adopté le 1er juin 1972, à raison d’une \nquarantaine d’amendements. Cette adoption permet ainsi au Président de la République, M. L.S. \nSenghor, d’en faire une loi de l’Etat qui entre en vigueur le 1er janvier 1973.",
+     "translation": "The Family Code bill was thus adopted on 1 June 1972, with about forty amendments. This adoption allowed the President of the Republic, L.S. Senghor, to make it a law of the State which entered into force on 1 January 1973.",
+     "claim_type": "dating_evidence",
+     "law": "Loi n° 72-61 portant Code de la famille",
+     "effect": "none",
+     "rule_clause": "not_applicable",
+     "passage_date": "1972-06-01",
+     "promulgation_date": null,
+     "in_force_date": "1973-01-01",
+     "date_note": null,
+     "source_type": "scholarly",
+     "supports": "The National Assembly adopted the Family Code on 1 June 1972; in force 1 January 1973."
+    },
+    "C016": {
+     "id": "C016",
+     "agent": "Senegal/extractor",
+     "url": "https://fasopo.org/sites/default/files/jr/memoire_dea_brossier.pdf",
+     "doc_sha256": "4160c84ca28164820a017d98c3490efae78de7fa5ec41e626c21f1e617794c8a",
+     "doc_id": "D4160c84ca2",
+     "quote": "La loi est adoptée à l’assemblée nationale le 17 janvier 1989.",
+     "translation": "The law was adopted by the National Assembly on 17 January 1989.",
+     "claim_type": "dating_evidence",
+     "law": "Loi n° 89-01 du 17 janvier 1989",
+     "effect": "none",
+     "rule_clause": "not_applicable",
+     "passage_date": "1989-01-17",
+     "promulgation_date": null,
+     "in_force_date": null,
+     "date_note": "Publication in JO 18 February 1989: see C010.",
+     "source_type": "scholarly",
+     "supports": "Brossier dates the Assembly's adoption of the 1989 amending law to 17 January 1989 (other sources treat 17 January as the law's date)."
+    }
+   },
+   "refusals": [
+    {
+     "tool": "fetch_document",
+     "reason": "The page has almost no extractable text (it may need JavaScript, or be a scanned image)."
+    }
+   ],
+   "check": {
+    "verdicts": {
+     "C001": {
+      "supports": "yes",
+      "effect_correct": true,
+      "dates_supported": "none_recorded",
+      "translation_ok": "yes",
+      "reason": "Quote states art. 154 let the wife practice a separate profession unless the husband objected: a veto."
+     },
+     "C002": {
+      "supports": "yes",
+      "effect_correct": true,
+      "dates_supported": "none_recorded",
+      "translation_ok": "yes",
+      "reason": "Quote states the husband could object and acts despite objection were void."
+     },
+     "C003": {
+      "supports": "yes",
+      "effect_correct": true,
+      "dates_supported": "yes",
+      "translation_ok": "yes",
+      "reason": "Context shows art. 154 repealed by law 89-01 of 17 Jan 1989; the court override is noted, still a veto under the rule. Law date recorded as promulgation, in force not claimed."
+     },
+     "C004": {
+      "supports": "yes",
+      "effect_correct": true,
+      "dates_supported": "yes",
+      "translation_ok": "yes",
+      "reason": "Consolidated code text shows art. 154 repealed by law 89-01 of 17 Jan 1989."
+     },
+     "C005": {
+      "supports": "yes",
+      "effect_correct": true,
+      "dates_supported": "none_recorded",
+      "translation_ok": "yes",
+      "reason": "Art. 152 makes husband head of family with no stated consequence for her work: not a restriction under the rule."
+     },
+     "C006": {
+      "supports": "yes",
+      "effect_correct": true,
+      "dates_supported": "none_recorded",
+      "translation_ok": "yes",
+      "reason": "Art. 371 gives wife full civil capacity like husband and reserved property from a separate profession."
+     },
+     "C007": {
+      "supports": "yes",
+      "effect_correct": true,
+      "dates_supported": "yes",
+      "translation_ok": "yes",
+      "reason": "Context states the code came into force before 1 Jan 1973 distinction between custom and civil-code marriages; effective date 1 Jan 1973 is implied by the quote."
+     },
+     "C008": {
+      "supports": "yes",
+      "effect_correct": true,
+      "dates_supported": "yes",
+      "translation_ok": "yes",
+      "reason": "Quote states 68 customs recognized by 1961 order, Islam dominant, Family Code of 1972."
+     },
+     "C009": {
+      "supports": "yes",
+      "effect_correct": true,
+      "dates_supported": "yes",
+      "translation_ok": "yes",
+      "reason": "Quote states one status for all Senegalese since 1 Jan 1973 and art. 830 repealed prior customs."
+     },
+     "C010": {
+      "supports": "yes",
+      "effect_correct": true,
+      "dates_supported": "no",
+      "translation_ok": "yes",
+      "reason": "Quote shows the law dated 17 Jan 1989 and published in JO 5276 of 18 Feb 1989. The in-force date of 1989-02-18 is an inference from a default rule not shown in the quote or context."
+     },
+     "C011": {
+      "supports": "partly",
+      "effect_correct": false,
+      "dates_supported": "yes",
+      "translation_ok": "yes",
+      "reason": "Arts. 829-830 show the code applies from 1 Jan 1973 and repeals the Civil Code and customs in its matters (with an exception for marriage formalities). Nothing in the quote shows art. 154 or any husband's veto, so creates_restriction/husband_veto is not shown by this quote. 'All Senegalese' is also not stated."
+     },
+     "C012": {
+      "supports": "yes",
+      "effect_correct": true,
+      "dates_supported": "yes",
+      "translation_ok": "yes",
+      "reason": "Quote gives law 72-61 of 12 June 1972, in force 1 Jan 1973, ending French Civil Code application in family matters."
+     },
+     "C013": {
+      "supports": "partly",
+      "effect_correct": true,
+      "dates_supported": "none_recorded",
+      "translation_ok": "yes",
+      "reason": "Quote shows the French Civil Code applied to citizens of the four communes and others had traditional statuses in four categories. It does not name Dakar or say the Islamized statuses were the main ones."
+     },
+     "C014": {
+      "supports": "partly",
+      "effect_correct": true,
+      "dates_supported": "yes",
+      "translation_ok": "yes",
+      "reason": "Journalistic quote says the French code governed Christians and Muslim law Muslims, and that 1 Jan 1973 ends both. It does not say Muslims were the majority."
+     },
+     "C015": {
+      "supports": "yes",
+      "effect_correct": true,
+      "dates_supported": "yes",
+      "translation_ok": "yes",
+      "reason": "Quote gives adoption on 1 June 1972 with about forty amendments and entry into force on 1 Jan 1973."
+     },
+     "C016": {
+      "supports": "yes",
+      "effect_correct": true,
+      "dates_supported": "yes",
+      "translation_ok": "yes",
+      "reason": "Quote and context state the law was adopted by the National Assembly on 17 Jan 1989; claim records it as passage date."
+     }
+    }
+   },
+   "totals": {
+    "tokens": 118399,
+    "tool_uses": 51,
+    "seconds": 428,
+    "model": "opus (Claude Code subagent)",
+    "fetches": 10,
+    "claims": 16,
+    "refusals": 1,
+    "stop": "done"
+   }
+  },
+  "verifier": {
+   "model": "claude-sonnet-5-5",
+   "history": {
+    "status_on_1970_01_01": {
+     "status": "unknown",
+     "claim_ids": [
+      "C002",
+      "C007"
+     ],
+     "explanation": "Until 31 Dec 1972 family matters were governed by the Civil Code plus customs and particular statuses (Art. 830). A secondary source says the colonial Civil Code required the husband's agreement for the wife's work, but I found no primary text of the Civil Code as applied in Senegal in 1970, and the majority's personal law was largely unwritten custom or Muslim law, which does not count. Not enough evidence to decide."
+    },
+    "changes": [
+     {
+      "in_force_date": "1973-01-01",
+      "passage_date": null,
+      "to_status": "restricted",
+      "law": "Code de la famille (loi n° 72-61 of 12 June 1972), Art. 154",
+      "claim_ids": [
+       "C001",
+       "C005",
+       "C006"
+      ],
+      "explanation": "The Code took effect 1 Jan 1973. Its Art. 154 gave the husband a right to object to his wife's separate profession (per a secondary source; the original text was not found, only its repeal note). 1972 law number and date come from secondary search results, not a fetched text.",
+      "confidence": "medium"
+     },
+     {
+      "in_force_date": "1989-01-17",
+      "passage_date": null,
+      "to_status": "not_restricted",
+      "law": "Loi n° 89-01 du 17 janvier 1989 (repeal of Art. 154; new Art. 371)",
+      "claim_ids": [
+       "C008",
+       "C003",
+       "C004",
+       "C005"
+      ],
+      "explanation": "Art. 154 repealed; Art. 371 gives wife the same full capacity as husband, with professional earnings as reserved property. Entry-into-force date assumed equal to the law's date; the Journal officiel was not found.",
+      "confidence": "medium"
+     }
+    ],
+    "status_on_2024_12_31": "not_restricted",
+    "notes": "Art. 152 (husband head of family) and Art. 153 (husband chooses residence) remain, with no stated consequence for her work (C006). Original 1973 text of Art. 154 not directly seen; its content rests on a secondary source. Publication dates of laws 72-61 and 89-01 in the Journal officiel not verified, so the 1989 in-force date may be later.",
+    "open_questions": [
+     "Exact text of original Art. 154.",
+     "Status in 1970-72: Civil Code as applied, and which law governed the majority.",
+     "Journal officiel publication and entry-into-force date of law 89-01."
+    ]
+   },
+   "claims": {
+    "C001": {
+     "id": "C001",
+     "agent": "Senegal/verifier",
+     "url": "https://justice.sec.gouv.sn/wp-content/uploads/2021/01/CODE-DE-LA-FAMILLE.pdf",
+     "doc_sha256": "200c5df13030333080dc3b1728f2872008d6312167b458c00b34b0a0bd563daf",
+     "doc_id": "D200c5df130",
+     "quote": "Les dispositions du présent\nCode s’appliquent à compter du\npremier janvier 1973.",
+     "translation": "The provisions of this Code apply from 1 January 1973.",
+     "claim_type": "enactment",
+     "law": "Code de la famille (loi n° 72-61), Art. 829",
+     "effect": "none",
+     "rule_clause": "not_applicable",
+     "passage_date": null,
+     "promulgation_date": null,
+     "in_force_date": "1973-01-01",
+     "date_note": null,
+     "source_type": "statute_text",
+     "supports": "The Family Code took effect on 1 January 1973."
+    },
+    "C002": {
+     "id": "C002",
+     "agent": "Senegal/verifier",
+     "url": "https://justice.sec.gouv.sn/wp-content/uploads/2021/01/CODE-DE-LA-FAMILLE.pdf",
+     "doc_sha256": "200c5df13030333080dc3b1728f2872008d6312167b458c00b34b0a0bd563daf",
+     "doc_id": "D200c5df130",
+     "quote": "A cette date, les dispositions\ndu Code civil, les textes législa-\ntifs et réglementaires, les cou-\ntumes générales et locales, à\nl’exception toutefois de celles\nrelatives aux formalités consa-\ncrant traditionnellement le\nmariage, et les statuts particu-\nliers applicables au Sénégal,\ncessent d’avoir force de loi ou\nde coutumes dans les matières\nqui font l’objet du Code de la\nFamille.",
+     "translation": "On that date, the Civil Code provisions, legislative and regulatory texts, general and local customs (except marriage formalities) and particular personal statuses applicable in Senegal cease to have force in matters covered by the Family Code.",
+     "claim_type": "context",
+     "law": "Code de la famille, Art. 830",
+     "effect": "none",
+     "rule_clause": "not_applicable",
+     "passage_date": null,
+     "promulgation_date": null,
+     "in_force_date": null,
+     "date_note": "date is 1 January 1973: see C001",
+     "source_type": "statute_text",
+     "supports": "Before 1973 the Civil Code, customs and particular statuses governed family matters; the Family Code replaced them from 1973."
+    },
+    "C003": {
+     "id": "C003",
+     "agent": "Senegal/verifier",
+     "url": "https://justice.sec.gouv.sn/wp-content/uploads/2021/01/CODE-DE-LA-FAMILLE.pdf",
+     "doc_sha256": "200c5df13030333080dc3b1728f2872008d6312167b458c00b34b0a0bd563daf",
+     "doc_id": "D200c5df130",
+     "quote": "Article 154\n(Abrogé par la loi n° 89-01 du\n17 janvier 1989)",
+     "translation": "Article 154 (Repealed by law no. 89-01 of 17 January 1989)",
+     "claim_type": "amendment_or_repeal",
+     "law": "Code de la famille, Art. 154; loi n° 89-01 du 17 janvier 1989",
+     "effect": "removes_restriction",
+     "rule_clause": "husband_veto",
+     "passage_date": null,
+     "promulgation_date": "1989-01-17",
+     "in_force_date": null,
+     "date_note": "law is dated 17 January 1989; entry into force date not shown in the consolidated text, assumed from the law's date (no Journal officiel found)",
+     "source_type": "government_publication",
+     "supports": "Art. 154, in the husband's rights section, was repealed by law 89-01 of 17 January 1989."
+    },
+    "C004": {
+     "id": "C004",
+     "agent": "Senegal/verifier",
+     "url": "https://www.doc-du-juriste.com/droit-prive-et-contrat/droit-de-la-famille/dissertation/capacite-civile-femme-mariee-effective-droit-senegalais-644994.html",
+     "doc_sha256": "535ba2c50ac9650dc2b51067f2cef4b640701abe260d4e9c47ea8baa07026215",
+     "doc_id": "D535ba2c50a",
+     "quote": "L'article 154 du Code de la famille, qui consacrait un droit d'opposition au profit du mari à l'exercice d'une profession par sa femme, a été abrogé par la Loi n° 89-01 du 17 janvier 1989.",
+     "translation": "Article 154 of the Family Code, which gave the husband a right of objection to his wife's exercise of a profession, was repealed by law 89-01 of 17 January 1989.",
+     "claim_type": "provision_in_force",
+     "law": "Code de la famille, Art. 154 (as of 1973-1989)",
+     "effect": "restricts",
+     "rule_clause": "husband_veto",
+     "passage_date": null,
+     "promulgation_date": "1989-01-17",
+     "in_force_date": null,
+     "date_note": "secondary source for content of Art. 154; original text not found; repeal: see C003",
+     "source_type": "scholarly",
+     "supports": "Original Art. 154 let the husband object to his wife's profession (secondary reading)."
+    },
+    "C005": {
+     "id": "C005",
+     "agent": "Senegal/verifier",
+     "url": "https://justice.sec.gouv.sn/wp-content/uploads/2021/01/CODE-DE-LA-FAMILLE.pdf",
+     "doc_sha256": "200c5df13030333080dc3b1728f2872008d6312167b458c00b34b0a0bd563daf",
+     "doc_id": "D200c5df130",
+     "quote": "La femme, comme le mari, a\nle plein exercice de sa capacité\ncivile.",
+     "translation": "The wife, like the husband, has full exercise of her civil capacity.",
+     "claim_type": "provision_in_force",
+     "law": "Code de la famille, Art. 371",
+     "effect": "does_not_restrict",
+     "rule_clause": "same_for_both_spouses",
+     "passage_date": null,
+     "promulgation_date": null,
+     "in_force_date": null,
+     "date_note": "Art. 371 as modified by law 89-01 of 17 January 1989: see C004",
+     "source_type": "statute_text",
+     "supports": "Current Art. 371 gives wife equal capacity and her own professional earnings as reserved property."
+    },
+    "C006": {
+     "id": "C006",
+     "agent": "Senegal/verifier",
+     "url": "https://justice.sec.gouv.sn/wp-content/uploads/2021/01/CODE-DE-LA-FAMILLE.pdf",
+     "doc_sha256": "200c5df13030333080dc3b1728f2872008d6312167b458c00b34b0a0bd563daf",
+     "doc_id": "D200c5df130",
+     "quote": "Le mari est le chef de la famil-\nle, il exerce ce pouvoir dans l’in-\ntérêt commun du ménage et des\nenfants.",
+     "translation": "The husband is head of the family; he exercises this power in the common interest of the household and the children.",
+     "claim_type": "provision_in_force",
+     "law": "Code de la famille, Art. 152",
+     "effect": "none",
+     "rule_clause": "obedience_clause_no_effect",
+     "passage_date": null,
+     "promulgation_date": null,
+     "in_force_date": null,
+     "date_note": null,
+     "source_type": "statute_text",
+     "supports": "Head-of-family clause remains without stated consequence for her work."
+    },
+    "C007": {
+     "id": "C007",
+     "agent": "Senegal/verifier",
+     "url": "https://fasopo.org/sites/default/files/jr/memoire_dea_brossier.pdf",
+     "doc_sha256": "4160c84ca28164820a017d98c3490efae78de7fa5ec41e626c21f1e617794c8a",
+     "doc_id": "D4160c84ca2",
+     "quote": "Pendant la période coloniale, le code civil français est venu s’ajouter au droit musulman et aux \ncoutumes patriarcales en appliquant l’autorité maritale quasi-absolue. L’incapacité de la femme mariée \nest affirmée. Celle-ci ne peut même pas exercer une profession sans l’accord de son mari.",
+     "translation": "In the colonial period the French civil code was added to Muslim law and patriarchal customs, applying near-absolute marital authority. The married woman's incapacity is affirmed; she cannot even work without her husband's agreement.",
+     "claim_type": "context",
+     "law": "Code civil (colonial period)",
+     "effect": "restricts",
+     "rule_clause": "husband_veto",
+     "passage_date": null,
+     "promulgation_date": null,
+     "in_force_date": null,
+     "date_note": null,
+     "source_type": "scholarly",
+     "supports": "General secondary statement on the pre-code colonial regime; not specific to 1970-72 or to the majority's status."
+    },
+    "C008": {
+     "id": "C008",
+     "agent": "Senegal/verifier",
+     "url": "https://justice.sec.gouv.sn/wp-content/uploads/2021/01/CODE-DE-LA-FAMILLE.pdf",
+     "doc_sha256": "200c5df13030333080dc3b1728f2872008d6312167b458c00b34b0a0bd563daf",
+     "doc_id": "D200c5df130",
+     "quote": "Article 154\n(Abrogé par la loi n° 89-01 du\n17 janvier 1989)",
+     "translation": "Article 154 (Repealed by law no. 89-01 of 17 January 1989)",
+     "claim_type": "amendment_or_repeal",
+     "law": "Code de la famille, Art. 154; loi n° 89-01 du 17 janvier 1989",
+     "effect": "removes_restriction",
+     "rule_clause": "husband_veto",
+     "passage_date": null,
+     "promulgation_date": "1989-01-17",
+     "in_force_date": "1989-01-17",
+     "date_note": "Date of the law as cited; actual entry into force could be later (publication date not found)",
+     "source_type": "government_publication",
+     "supports": "Repeal of Art. 154 by the law of 17 January 1989, taken as the in-force date."
+    }
+   },
+   "refusals": [
+    {
+     "tool": "fetch_document",
+     "reason": "Network error: ConnectError"
+    },
+    {
+     "tool": "fetch_document",
+     "reason": "HTTP 403; the site requires a human check"
+    },
+    {
+     "tool": "fetch_document",
+     "reason": "HTTP 403; the site requires a human check"
+    },
+    {
+     "tool": "fetch_document",
+     "reason": "The page has almost no extractable text (it may need JavaScript, or be a scanned image)."
+    },
+    {
+     "tool": "submit_history",
+     "reason": "Change 2: cite at least one claim whose quote shows the in-force date 1989-01-17 (and records it as in_force_date)."
+    }
+   ],
+   "check": {
+    "verdicts": {
+     "C001": {
+      "supports": "yes",
+      "effect_correct": true,
+      "dates_supported": "yes",
+      "translation_ok": "yes",
+      "reason": "Art. 829 states the Code applies from 1 January 1973."
+     },
+     "C002": {
+      "supports": "yes",
+      "effect_correct": true,
+      "dates_supported": "yes",
+      "translation_ok": "yes",
+      "reason": "Art. 830 says the Civil Code, customs and particular statuses cease to have force in Family Code matters on that date; C001's quote gives 1 January 1973."
+     },
+     "C003": {
+      "supports": "partly",
+      "effect_correct": true,
+      "dates_supported": "yes",
+      "translation_ok": "yes",
+      "reason": "The quote shows Art. 154, in the husband's-rights paragraph, was repealed by law 89-01 of 17 January 1989, but not what Art. 154 said; that it was a husband's veto (removes_restriction/husband_veto) rests on C004. The date shown is the law's date, not its entry into force."
+     },
+     "C004": {
+      "supports": "yes",
+      "effect_correct": true,
+      "dates_supported": "yes",
+      "translation_ok": "yes",
+      "reason": "Secondary source states Art. 154 gave the husband a right to object to his wife's profession (clause 1) and was repealed by law 89-01 of 17 Jan 1989. Note: the 1989 date recorded as promulgation_date is the repealing law's date, not this provision's; the quote does not itself say Art. 154 was in the 1973 original text."
+     },
+     "C005": {
+      "supports": "partly",
+      "effect_correct": true,
+      "dates_supported": "no",
+      "translation_ok": "yes",
+      "reason": "Art. 371 text supports equal civil capacity and reserved property from her separate profession. The date note's assertion that Art. 371 was modified by law 89-01 is not shown by this quote or by C004's quote, which mentions only Art. 154."
+     },
+     "C006": {
+      "supports": "yes",
+      "effect_correct": true,
+      "dates_supported": "none_recorded",
+      "translation_ok": "yes",
+      "reason": "Art. 152 makes the husband head of family with no stated consequence for her work; coded as obedience_clause_no_effect correctly."
+     },
+     "C007": {
+      "supports": "yes",
+      "effect_correct": true,
+      "dates_supported": "none_recorded",
+      "translation_ok": "yes",
+      "reason": "Quote states that in the colonial period the married woman could not exercise a profession without her husband's agreement (husband's veto). As the claim notes, it is undated, does not show courts applied it after independence (rule 6) or to the majority's status (rule 7), so it cannot code 1960-72 by itself."
+     },
+     "C008": {
+      "supports": "partly",
+      "effect_correct": true,
+      "dates_supported": "no",
+      "translation_ok": "yes",
+      "reason": "Same quote as C003: shows repeal by law 89-01 of 17 Jan 1989 but not Art. 154's content (rests on C004). The in_force_date 1989-01-17 is the law's date, not a shown entry into force; the date note admits this. Duplicates C003."
+     }
+    }
+   },
+   "totals": {
+    "tokens": 66441,
+    "tool_uses": 22,
+    "seconds": 199,
+    "model": "sonnet (Claude Code subagent)",
+    "fetches": 12,
+    "claims": 8,
+    "refusals": 5,
+    "stop": "done"
+   }
+  }
+ },
+ "comparison": {
+  "report_years": 55,
+  "agree": 55,
+  "disagreement_spans": [],
+  "matched_changes": [
+   {
+    "a": "1973-01-01",
+    "b": "1973-01-01",
+    "to_status": "restricted",
+    "report_year_gap": 0
+   },
+   {
+    "a": "1989-02-18",
+    "b": "1989-01-17",
+    "to_status": "not_restricted",
+    "report_year_gap": 0
+   }
+  ],
+  "changes_only_in_a": [],
+  "changes_only_in_b": []
+ }
+}

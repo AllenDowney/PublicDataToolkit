@@ -1,0 +1,58 @@
+{
+ "C001": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Art. 829 states the Code applies from 1 January 1973."
+ },
+ "C002": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Art. 830 says the Civil Code, customs and particular statuses cease to have force in Family Code matters on that date; C001's quote gives 1 January 1973."
+ },
+ "C003": {
+  "supports": "partly",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "The quote shows Art. 154, in the husband's-rights paragraph, was repealed by law 89-01 of 17 January 1989, but not what Art. 154 said; that it was a husband's veto (removes_restriction/husband_veto) rests on C004. The date shown is the law's date, not its entry into force."
+ },
+ "C004": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Secondary source states Art. 154 gave the husband a right to object to his wife's profession (clause 1) and was repealed by law 89-01 of 17 Jan 1989. Note: the 1989 date recorded as promulgation_date is the repealing law's date, not this provision's; the quote does not itself say Art. 154 was in the 1973 original text."
+ },
+ "C005": {
+  "supports": "partly",
+  "effect_correct": true,
+  "dates_supported": "no",
+  "translation_ok": "yes",
+  "reason": "Art. 371 text supports equal civil capacity and reserved property from her separate profession. The date note's assertion that Art. 371 was modified by law 89-01 is not shown by this quote or by C004's quote, which mentions only Art. 154."
+ },
+ "C006": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "yes",
+  "reason": "Art. 152 makes the husband head of family with no stated consequence for her work; coded as obedience_clause_no_effect correctly."
+ },
+ "C007": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "yes",
+  "reason": "Quote states that in the colonial period the married woman could not exercise a profession without her husband's agreement (husband's veto). As the claim notes, it is undated, does not show courts applied it after independence (rule 6) or to the majority's status (rule 7), so it cannot code 1960-72 by itself."
+ },
+ "C008": {
+  "supports": "partly",
+  "effect_correct": true,
+  "dates_supported": "no",
+  "translation_ok": "yes",
+  "reason": "Same quote as C003: shows repeal by law 89-01 of 17 Jan 1989 but not Art. 154's content (rests on C004). The in_force_date 1989-01-17 is the law's date, not a shown entry into force; the date note admits this. Duplicates C003."
+ }
+}

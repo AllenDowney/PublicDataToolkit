@@ -1,0 +1,37 @@
+{
+ "C001": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Art. 12 Nr. 13a sets entry into force on 1 July 1977 subject to b and c; Art. 1 Nr. 3 is not in list b, and list c (visible items) names specific provisions not including Art. 1 Nr. 3, though c is truncated in context. Ausfertigungsdatum 14.06.1976 appears in the same document's header (page 1), not in this excerpt."
+ },
+ "C002": {
+  "supports": "partly",
+  "effect_correct": false,
+  "dates_supported": "no",
+  "translation_ok": "yes",
+  "reason": "Quote does establish that the Act's rules on spouses' personal relations apply to marriages concluded before it took effect. But this transitional clause does not itself remove a restriction (effect should be none / scope), and the date note points to C004, whose quote shows no date; C001 is the claim with the in-force date."
+ },
+ "C003": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "yes",
+  "reason": "Government explanatory memorandum states s. 1356(1) BGB in the 1957 Gleichberechtigungsgesetz version: wife entitled to work only insofar as compatible with marital and family duties, a wife-only condition. Shows law in force at drafting (1971); the 'before 1977' end point comes from other claims."
+ },
+ "C004": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "yes",
+  "reason": "Bill memorandum describes current law: wife may work only if compatible with family duties, statutory rule applies absent agreement, and breach can ground the husband's divorce suit under s. 43 EheG. Wife-only condition is correctly coded."
+ },
+ "C005": {
+  "supports": "partly",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Quote is the proposed text in bill VI/2577 (a draft): both spouses entitled to work with mutual consideration, a symmetric rule. The context does not show that this text was enacted unchanged as the 1. EheRG; C001 gives the Act's 1 July 1977 in-force date but not the enacted wording of s. 1356."
+ }
+}

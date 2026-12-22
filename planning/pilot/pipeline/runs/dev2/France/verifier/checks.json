@@ -1,0 +1,30 @@
+{
+ "C001": {
+  "supports": "partly",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "yes",
+  "reason": "Quote and context show Art. 223 as adopted by the Assemblée and sent to the Sénat, with no husband's court application (next line is 'Art. 224 à 226. Conformes'). Under the rule that is not a restriction. But this is a bill text in mid-shuttle. Nothing in the context shows that this wording became Loi 65-570 as promulgated, or that it was in force."
+ },
+ "C002": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "yes",
+  "reason": "The Sénat first-reading text has the second paragraph letting the husband ask a court to forbid her profession. It is recorded correctly as a superseded draft with no effect. C001's quote shows the later text without it."
+ },
+ "C003": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Art. 4 rewrites Art. 223 so that each spouse may freely practise a profession, which is the same for both spouses. The promulgation date, 23 Dec 1985, is in the law's title on the same page, shown in C004's context."
+ },
+ "C004": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "The page header for Loi 85-1372 states 'Entrée en vigueur le 01 Juillet 1986'. The source is a secondary transcription, not the official journal."
+ }
+}

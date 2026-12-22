@@ -1,0 +1,65 @@
+{
+ "C001": {
+  "supports": "partly",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Art. 5 gives effect to a husband's refusal (overridable by a court only for bad faith or abuse), but only where another law requires marital authorization; the quote does not itself impose the requirement or show which laws did. 'In 1970' is not in the context. Dates (22 Jul 1961, in force 1 Jan 1962) shown."
+ },
+ "C002": {
+  "supports": "partly",
+  "effect_correct": false,
+  "dates_supported": "no",
+  "translation_ok": "yes",
+  "reason": "Quote shows women's contracting capacity was without prejudice to the rules on married women's capacity, but not what those rules were, that they meant the Civil Code license, or 'until 1975'. On its own it is a cross-reference, not a restriction under any rule clause ('other'). The context shows neither the 1 Feb 1962 date nor the 1970 repeal."
+ },
+ "C003": {
+  "supports": "partly",
+  "effect_correct": true,
+  "dates_supported": "no",
+  "translation_ok": "yes",
+  "reason": "Art. 2.3 plainly requires the husband's authorization (presumed if she was already working; court override only for bad faith or abuse), so husband_veto is right. But the context does not show the 20 Aug 1970 date, and the date note relies on another BOE box that is not shown. Small point: 'precedida de mala fe' is rendered as 'made in bad faith'."
+ },
+ "C004": {
+  "supports": "partly",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "yes",
+  "reason": "Quote shows marital licenses for acting as executor (art. 893) and for accepting or repudiating inheritances (art. 995), not a general license on all acts and contracts; that general statement appears elsewhere in the preamble (see C005 context), not in this quote."
+ },
+ "C005": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "yes",
+  "reason": "Quote shows old art. 57 made obedience the wife's obligation, and the reform removed it; recorded only as context with no effect, which is correct."
+ },
+ "C006": {
+  "supports": "partly",
+  "effect_correct": true,
+  "dates_supported": "no",
+  "translation_ok": "yes",
+  "reason": "The new art. 62 text supports the claim that marriage no longer restricts either spouse's capacity. But the date note points to C008, whose quote shows no dates (C008 in turn points to C007), and the context does not show 2 May 1975."
+ },
+ "C007": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "BOE analysis box shows disposition 02/05/1975, publication 05/05/1975, in force 25/05/1975."
+ },
+ "C008": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "New Commercial Code art. 4 gives trade capacity to any adult with free disposal of their property; in context, arts. 6-10 require both spouses' consent to bind common property, the same for either spouse. Dates shown via C007."
+ },
+ "C009": {
+  "supports": "partly",
+  "effect_correct": true,
+  "dates_supported": "no",
+  "translation_ok": "yes",
+  "reason": "Art. 10.2 clearly lets a woman of any marital status contract work on equal terms with men. But the context does not show the 8 Apr / 22 Apr 1976 dates or the 1980 repeal, and 'supersedes Decreto 2310/1970 art. 2.3' is an inference the text does not state."
+ }
+}

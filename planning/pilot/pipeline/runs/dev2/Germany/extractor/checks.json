@@ -1,0 +1,58 @@
+{
+ "C001": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "yes",
+  "reason": "Bill states the 1957-version § 1356(1) allows the wife to work only so far as compatible with marital and family duties; wife-only condition."
+ },
+ "C002": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "yes",
+  "reason": "Quote states the wife-only condition, that the statutory rule applies absent agreement, and the § 43 EheG divorce consequence."
+ },
+ "C003": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Art. 12 Nr. 13a gives 1 July 1977; Art. 1 Nr. 3 not in the visible exceptions (list c shown only partly, but nothing contrary)."
+ },
+ "C004": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "yes",
+  "reason": "Art. 12 Nr. 1 applies the Act's personal-effects rules to marriages concluded earlier."
+ },
+ "C005": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "yes",
+  "reason": "Bill text of new § 1356 gives both spouses the right to work with a mutual-consideration duty; symmetric. It is a bill, but the note ties it to C006 and C003."
+ },
+ "C006": {
+  "supports": "partly",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "yes",
+  "reason": "Page shows the current text, but nothing about its history or that it applied unchanged through 2024 or to unified Germany."
+ },
+ "C007": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Source says verkuendet 14 June 1976 and in force 1 July 1977; date note explains the promulgation versus signing wording."
+ },
+ "C008": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Bundestag page states passage of the compromise on 8 April 1976; context describes the end of the wife-only condition."
+ }
+}

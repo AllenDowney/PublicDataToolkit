@@ -1,0 +1,51 @@
+{
+ "C001": {
+  "supports": "partly",
+  "effect_correct": false,
+  "dates_supported": "no",
+  "translation_ok": "yes",
+  "reason": "Quote is para. 4 of new art. 1 as enacted by Law 100/1985 art. 2 (loss of maintenance for going out without permission). But the very next paragraph says going out for lawful work is not a ground for loss of maintenance except under stated conditions, so para. 4 alone does not restrict her work; the restriction for work lies in para. 5 (C002). Promulgation date 3 July 1985 is not in this claim's context (it appears in C003's context on the same page, not in C003's quote)."
+ },
+ "C002": {
+  "supports": "partly",
+  "effect_correct": true,
+  "dates_supported": "no",
+  "translation_ok": "yes",
+  "reason": "Quote and context establish para. 5: lawful work does not forfeit maintenance unless it is abusive or against the family's interest and the husband has asked her to stop. That lets the husband object, with a maintenance consequence and a condition placed only on the wife, so restricted is right. Promulgation date 1985-07-03 is not shown in this context; it appears only in C003's context."
+ },
+ "C003": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Art. 7 says the law takes effect from publication of the SCC judgment striking down Decree-Law 44/1979; the context shows it was issued 3 July 1985. The in-force date is left to C004, as the date note says."
+ },
+ "C004": {
+  "supports": "partly",
+  "effect_correct": true,
+  "dates_supported": "no",
+  "translation_ok": "yes",
+  "reason": "Context shows SCC case 28/2, published 16-05-1985, holding Decree-Law 44/1979 unconstitutional, which supports the in-force date. The judgment date of 4 May 1985 recorded as passage_date does not appear in the context shown."
+ },
+ "C005": {
+  "supports": "partly",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "yes",
+  "reason": "Quote establishes that art. 1 of Law 25/1920 had been amended by art. 2 of Decree-Law 44/1979. The strike-down and the claim that the 1985 text re-enacted the 1979 amendment are not shown here: the context gives only the referral and the court's doubts."
+ },
+ "C006": {
+  "supports": "partly",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "yes",
+  "reason": "The quote states the general principle (disobedience is nushuz and forfeits maintenance). The surrounding passage ties it to work: per the court, she may go out to lawful work only with her husband's permission, and the dispute was over forfeiture for nushuz. So restricted is right. The 1997 date and the court's upholding of para. 5 are not in this context (the upholding appears in C007's context)."
+ },
+ "C007": {
+  "supports": "partly",
+  "effect_correct": false,
+  "dates_supported": "none_recorded",
+  "translation_ok": "yes",
+  "reason": "Quote establishes art. 11 bis (2), added by Law 100/1985: maintenance stops if she refuses to obey without right (failure to return to the marital home after notice). It names no consequence for her work, so under the rule it is an obedience clause to note, not a restriction. effect 'restricts' also contradicts the recorded rule_clause 'obedience_clause_no_effect'."
+ }
+}

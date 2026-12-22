@@ -1,0 +1,604 @@
+{
+ "Egypt": {
+  "extractor": {
+   "report_years": 54,
+   "agree": 45,
+   "unknown_or_disputed": 0,
+   "wrong": 9,
+   "benchmark_changes": [],
+   "found_same_year": 0,
+   "found_within_one": 0,
+   "extra_changes": [
+    {
+     "in_force": "1979-06-21",
+     "report_year": 1980,
+     "to_status": "restricted",
+     "law": "Decree-Law 44 of 1979 ('Jehan's law'), Art. 2, which substituted Art. 1 of Law 25 of 1920; re-enacted by Law 100 of 1985 with retroactive effect"
+    }
+   ],
+   "mismatched_years": [
+    {
+     "report_year": 1971,
+     "agent": "not_restricted",
+     "benchmark": "restricted",
+     "uncertain_date": false
+    },
+    {
+     "report_year": 1972,
+     "agent": "not_restricted",
+     "benchmark": "restricted",
+     "uncertain_date": false
+    },
+    {
+     "report_year": 1973,
+     "agent": "not_restricted",
+     "benchmark": "restricted",
+     "uncertain_date": false
+    },
+    {
+     "report_year": 1974,
+     "agent": "not_restricted",
+     "benchmark": "restricted",
+     "uncertain_date": false
+    },
+    {
+     "report_year": 1975,
+     "agent": "not_restricted",
+     "benchmark": "restricted",
+     "uncertain_date": false
+    },
+    {
+     "report_year": 1976,
+     "agent": "not_restricted",
+     "benchmark": "restricted",
+     "uncertain_date": false
+    },
+    {
+     "report_year": 1977,
+     "agent": "not_restricted",
+     "benchmark": "restricted",
+     "uncertain_date": false
+    },
+    {
+     "report_year": 1978,
+     "agent": "not_restricted",
+     "benchmark": "restricted",
+     "uncertain_date": false
+    },
+    {
+     "report_year": 1979,
+     "agent": "not_restricted",
+     "benchmark": "restricted",
+     "uncertain_date": false
+    }
+   ]
+  },
+  "verifier": {
+   "report_years": 54,
+   "agree": 39,
+   "unknown_or_disputed": 15,
+   "wrong": 0,
+   "benchmark_changes": [],
+   "found_same_year": 0,
+   "found_within_one": 0,
+   "extra_changes": [
+    {
+     "in_force": "1985-05-16",
+     "report_year": 1986,
+     "to_status": "restricted",
+     "law": "Law 100 of 1985, art. 2, replacing art. 1 of Law 25/1920 (and art. 11 bis (2) of Law 25/1929)"
+    }
+   ],
+   "mismatched_years": [
+    {
+     "report_year": 1971,
+     "agent": "unknown",
+     "benchmark": "restricted",
+     "uncertain_date": false
+    },
+    {
+     "report_year": 1972,
+     "agent": "unknown",
+     "benchmark": "restricted",
+     "uncertain_date": false
+    },
+    {
+     "report_year": 1973,
+     "agent": "unknown",
+     "benchmark": "restricted",
+     "uncertain_date": false
+    },
+    {
+     "report_year": 1974,
+     "agent": "unknown",
+     "benchmark": "restricted",
+     "uncertain_date": false
+    },
+    {
+     "report_year": 1975,
+     "agent": "unknown",
+     "benchmark": "restricted",
+     "uncertain_date": false
+    },
+    {
+     "report_year": 1976,
+     "agent": "unknown",
+     "benchmark": "restricted",
+     "uncertain_date": false
+    },
+    {
+     "report_year": 1977,
+     "agent": "unknown",
+     "benchmark": "restricted",
+     "uncertain_date": false
+    },
+    {
+     "report_year": 1978,
+     "agent": "unknown",
+     "benchmark": "restricted",
+     "uncertain_date": false
+    },
+    {
+     "report_year": 1979,
+     "agent": "unknown",
+     "benchmark": "restricted",
+     "uncertain_date": false
+    },
+    {
+     "report_year": 1980,
+     "agent": "unknown",
+     "benchmark": "restricted",
+     "uncertain_date": false
+    },
+    {
+     "report_year": 1981,
+     "agent": "unknown",
+     "benchmark": "restricted",
+     "uncertain_date": false
+    },
+    {
+     "report_year": 1982,
+     "agent": "unknown",
+     "benchmark": "restricted",
+     "uncertain_date": false
+    },
+    {
+     "report_year": 1983,
+     "agent": "unknown",
+     "benchmark": "restricted",
+     "uncertain_date": false
+    },
+    {
+     "report_year": 1984,
+     "agent": "unknown",
+     "benchmark": "restricted",
+     "uncertain_date": false
+    },
+    {
+     "report_year": 1985,
+     "agent": "unknown",
+     "benchmark": "restricted",
+     "uncertain_date": false
+    }
+   ]
+  }
+ },
+ "France": {
+  "extractor": {
+   "report_years": 54,
+   "agree": 54,
+   "unknown_or_disputed": 0,
+   "wrong": 0,
+   "benchmark_changes": [],
+   "found_same_year": 0,
+   "found_within_one": 0,
+   "extra_changes": [],
+   "mismatched_years": []
+  },
+  "verifier": {
+   "report_years": 54,
+   "agree": 54,
+   "unknown_or_disputed": 0,
+   "wrong": 0,
+   "benchmark_changes": [],
+   "found_same_year": 0,
+   "found_within_one": 0,
+   "extra_changes": [],
+   "mismatched_years": []
+  }
+ },
+ "Germany": {
+  "extractor": {
+   "report_years": 54,
+   "agree": 54,
+   "unknown_or_disputed": 0,
+   "wrong": 0,
+   "benchmark_changes": [
+    {
+     "benchmark_report_year": 1978,
+     "to_status": "not_restricted",
+     "agent": "1977-07-01",
+     "gap": 0
+    }
+   ],
+   "found_same_year": 1,
+   "found_within_one": 1,
+   "extra_changes": [],
+   "mismatched_years": []
+  },
+  "verifier": {
+   "report_years": 54,
+   "agree": 54,
+   "unknown_or_disputed": 0,
+   "wrong": 0,
+   "benchmark_changes": [
+    {
+     "benchmark_report_year": 1978,
+     "to_status": "not_restricted",
+     "agent": "1977-07-01",
+     "gap": 0
+    }
+   ],
+   "found_same_year": 1,
+   "found_within_one": 1,
+   "extra_changes": [],
+   "mismatched_years": []
+  }
+ },
+ "Japan": {
+  "extractor": {
+   "report_years": 54,
+   "agree": 54,
+   "unknown_or_disputed": 0,
+   "wrong": 0,
+   "benchmark_changes": [],
+   "found_same_year": 0,
+   "found_within_one": 0,
+   "extra_changes": [],
+   "mismatched_years": []
+  },
+  "verifier": {
+   "report_years": 54,
+   "agree": 54,
+   "unknown_or_disputed": 0,
+   "wrong": 0,
+   "benchmark_changes": [],
+   "found_same_year": 0,
+   "found_within_one": 0,
+   "extra_changes": [],
+   "mismatched_years": []
+  }
+ },
+ "Senegal": {
+  "extractor": {
+   "report_years": 54,
+   "agree": 35,
+   "unknown_or_disputed": 3,
+   "wrong": 16,
+   "benchmark_changes": [
+    {
+     "benchmark_report_year": 1974,
+     "to_status": "not_restricted",
+     "agent": null,
+     "gap": null
+    }
+   ],
+   "found_same_year": 0,
+   "found_within_one": 0,
+   "extra_changes": [
+    {
+     "in_force": "1973-01-01",
+     "report_year": 1974,
+     "to_status": "restricted",
+     "law": "Code de la famille, Loi n° 72-61 du 12 juin 1972, Art. 154 (original)"
+    },
+    {
+     "in_force": "1989-02-18",
+     "report_year": 1990,
+     "to_status": "not_restricted",
+     "law": "Loi n° 89-01 du 17 janvier 1989 modifiant le Code de la famille (repeal of Art. 154)"
+    }
+   ],
+   "mismatched_years": [
+    {
+     "report_year": 1971,
+     "agent": "unknown",
+     "benchmark": "restricted",
+     "uncertain_date": false
+    },
+    {
+     "report_year": 1972,
+     "agent": "unknown",
+     "benchmark": "restricted",
+     "uncertain_date": false
+    },
+    {
+     "report_year": 1973,
+     "agent": "unknown",
+     "benchmark": "restricted",
+     "uncertain_date": false
+    },
+    {
+     "report_year": 1974,
+     "agent": "restricted",
+     "benchmark": "not_restricted",
+     "uncertain_date": false
+    },
+    {
+     "report_year": 1975,
+     "agent": "restricted",
+     "benchmark": "not_restricted",
+     "uncertain_date": false
+    },
+    {
+     "report_year": 1976,
+     "agent": "restricted",
+     "benchmark": "not_restricted",
+     "uncertain_date": false
+    },
+    {
+     "report_year": 1977,
+     "agent": "restricted",
+     "benchmark": "not_restricted",
+     "uncertain_date": false
+    },
+    {
+     "report_year": 1978,
+     "agent": "restricted",
+     "benchmark": "not_restricted",
+     "uncertain_date": false
+    },
+    {
+     "report_year": 1979,
+     "agent": "restricted",
+     "benchmark": "not_restricted",
+     "uncertain_date": false
+    },
+    {
+     "report_year": 1980,
+     "agent": "restricted",
+     "benchmark": "not_restricted",
+     "uncertain_date": false
+    },
+    {
+     "report_year": 1981,
+     "agent": "restricted",
+     "benchmark": "not_restricted",
+     "uncertain_date": false
+    },
+    {
+     "report_year": 1982,
+     "agent": "restricted",
+     "benchmark": "not_restricted",
+     "uncertain_date": false
+    },
+    {
+     "report_year": 1983,
+     "agent": "restricted",
+     "benchmark": "not_restricted",
+     "uncertain_date": false
+    },
+    {
+     "report_year": 1984,
+     "agent": "restricted",
+     "benchmark": "not_restricted",
+     "uncertain_date": false
+    },
+    {
+     "report_year": 1985,
+     "agent": "restricted",
+     "benchmark": "not_restricted",
+     "uncertain_date": false
+    },
+    {
+     "report_year": 1986,
+     "agent": "restricted",
+     "benchmark": "not_restricted",
+     "uncertain_date": false
+    },
+    {
+     "report_year": 1987,
+     "agent": "restricted",
+     "benchmark": "not_restricted",
+     "uncertain_date": false
+    },
+    {
+     "report_year": 1988,
+     "agent": "restricted",
+     "benchmark": "not_restricted",
+     "uncertain_date": false
+    },
+    {
+     "report_year": 1989,
+     "agent": "restricted",
+     "benchmark": "not_restricted",
+     "uncertain_date": false
+    }
+   ]
+  },
+  "verifier": {
+   "report_years": 54,
+   "agree": 35,
+   "unknown_or_disputed": 3,
+   "wrong": 16,
+   "benchmark_changes": [
+    {
+     "benchmark_report_year": 1974,
+     "to_status": "not_restricted",
+     "agent": null,
+     "gap": null
+    }
+   ],
+   "found_same_year": 0,
+   "found_within_one": 0,
+   "extra_changes": [
+    {
+     "in_force": "1973-01-01",
+     "report_year": 1974,
+     "to_status": "restricted",
+     "law": "Code de la famille (loi n° 72-61 of 12 June 1972), Art. 154"
+    },
+    {
+     "in_force": "1989-01-17",
+     "report_year": 1990,
+     "to_status": "not_restricted",
+     "law": "Loi n° 89-01 du 17 janvier 1989 (repeal of Art. 154; new Art. 371)"
+    }
+   ],
+   "mismatched_years": [
+    {
+     "report_year": 1971,
+     "agent": "unknown",
+     "benchmark": "restricted",
+     "uncertain_date": false
+    },
+    {
+     "report_year": 1972,
+     "agent": "unknown",
+     "benchmark": "restricted",
+     "uncertain_date": false
+    },
+    {
+     "report_year": 1973,
+     "agent": "unknown",
+     "benchmark": "restricted",
+     "uncertain_date": false
+    },
+    {
+     "report_year": 1974,
+     "agent": "restricted",
+     "benchmark": "not_restricted",
+     "uncertain_date": false
+    },
+    {
+     "report_year": 1975,
+     "agent": "restricted",
+     "benchmark": "not_restricted",
+     "uncertain_date": false
+    },
+    {
+     "report_year": 1976,
+     "agent": "restricted",
+     "benchmark": "not_restricted",
+     "uncertain_date": false
+    },
+    {
+     "report_year": 1977,
+     "agent": "restricted",
+     "benchmark": "not_restricted",
+     "uncertain_date": false
+    },
+    {
+     "report_year": 1978,
+     "agent": "restricted",
+     "benchmark": "not_restricted",
+     "uncertain_date": false
+    },
+    {
+     "report_year": 1979,
+     "agent": "restricted",
+     "benchmark": "not_restricted",
+     "uncertain_date": false
+    },
+    {
+     "report_year": 1980,
+     "agent": "restricted",
+     "benchmark": "not_restricted",
+     "uncertain_date": false
+    },
+    {
+     "report_year": 1981,
+     "agent": "restricted",
+     "benchmark": "not_restricted",
+     "uncertain_date": false
+    },
+    {
+     "report_year": 1982,
+     "agent": "restricted",
+     "benchmark": "not_restricted",
+     "uncertain_date": false
+    },
+    {
+     "report_year": 1983,
+     "agent": "restricted",
+     "benchmark": "not_restricted",
+     "uncertain_date": false
+    },
+    {
+     "report_year": 1984,
+     "agent": "restricted",
+     "benchmark": "not_restricted",
+     "uncertain_date": false
+    },
+    {
+     "report_year": 1985,
+     "agent": "restricted",
+     "benchmark": "not_restricted",
+     "uncertain_date": false
+    },
+    {
+     "report_year": 1986,
+     "agent": "restricted",
+     "benchmark": "not_restricted",
+     "uncertain_date": false
+    },
+    {
+     "report_year": 1987,
+     "agent": "restricted",
+     "benchmark": "not_restricted",
+     "uncertain_date": false
+    },
+    {
+     "report_year": 1988,
+     "agent": "restricted",
+     "benchmark": "not_restricted",
+     "uncertain_date": false
+    },
+    {
+     "report_year": 1989,
+     "agent": "restricted",
+     "benchmark": "not_restricted",
+     "uncertain_date": false
+    }
+   ]
+  }
+ },
+ "Spain": {
+  "extractor": {
+   "report_years": 54,
+   "agree": 54,
+   "unknown_or_disputed": 0,
+   "wrong": 0,
+   "benchmark_changes": [
+    {
+     "benchmark_report_year": 1976,
+     "to_status": "not_restricted",
+     "agent": "1975-05-25",
+     "gap": 0
+    }
+   ],
+   "found_same_year": 1,
+   "found_within_one": 1,
+   "extra_changes": [],
+   "mismatched_years": []
+  },
+  "verifier": {
+   "report_years": 54,
+   "agree": 54,
+   "unknown_or_disputed": 0,
+   "wrong": 0,
+   "benchmark_changes": [
+    {
+     "benchmark_report_year": 1976,
+     "to_status": "not_restricted",
+     "agent": "1975-05-25",
+     "gap": 0
+    }
+   ],
+   "found_same_year": 1,
+   "found_within_one": 1,
+   "extra_changes": [],
+   "mismatched_years": []
+  }
+ }
+}
