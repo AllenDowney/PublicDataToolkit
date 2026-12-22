@@ -1,0 +1,1622 @@
+{
+ "Afghanistan": {
+  "extractor": {
+   "report_years": 54,
+   "agree": 2,
+   "unknown_or_disputed": 0,
+   "wrong": 52,
+   "benchmark_changes": [
+    {
+     "benchmark_report_year": 2023,
+     "to_status": "restricted",
+     "agent": null,
+     "gap": null
+    }
+   ],
+   "found_same_year": 0,
+   "found_within_one": 0,
+   "extra_changes": [],
+   "mismatched_years": [
+    {
+     "report_year": 1971,
+     "agent": "restricted",
+     "benchmark": "not_restricted",
+     "uncertain_date": false
+    },
+    {
+     "report_year": 1972,
+     "agent": "restricted",
+     "benchmark": "not_restricted",
+     "uncertain_date": false
+    },
+    {
+     "report_year": 1973,
+     "agent": "restricted",
+     "benchmark": "not_restricted",
+     "uncertain_date": false
+    },
+    {
+     "report_year": 1974,
+     "agent": "restricted",
+     "benchmark": "not_restricted",
+     "uncertain_date": false
+    },
+    {
+     "report_year": 1975,
+     "agent": "restricted",
+     "benchmark": "not_restricted",
+     "uncertain_date": false
+    },
+    {
+     "report_year": 1976,
+     "agent": "restricted",
+     "benchmark": "not_restricted",
+     "uncertain_date": false
+    },
+    {
+     "report_year": 1977,
+     "agent": "restricted",
+     "benchmark": "not_restricted",
+     "uncertain_date": false
+    },
+    {
+     "report_year": 1978,
+     "agent": "restricted",
+     "benchmark": "not_restricted",
+     "uncertain_date": false
+    },
+    {
+     "report_year": 1979,
+     "agent": "restricted",
+     "benchmark": "not_restricted",
+     "uncertain_date": false
+    },
+    {
+     "report_year": 1980,
+     "agent": "restricted",
+     "benchmark": "not_restricted",
+     "uncertain_date": false
+    },
+    {
+     "report_year": 1981,
+     "agent": "restricted",
+     "benchmark": "not_restricted",
+     "uncertain_date": false
+    },
+    {
+     "report_year": 1982,
+     "agent": "restricted",
+     "benchmark": "not_restricted",
+     "uncertain_date": false
+    },
+    {
+     "report_year": 1983,
+     "agent": "restricted",
+     "benchmark": "not_restricted",
+     "uncertain_date": false
+    },
+    {
+     "report_year": 1984,
+     "agent": "restricted",
+     "benchmark": "not_restricted",
+     "uncertain_date": false
+    },
+    {
+     "report_year": 1985,
+     "agent": "restricted",
+     "benchmark": "not_restricted",
+     "uncertain_date": false
+    },
+    {
+     "report_year": 1986,
+     "agent": "restricted",
+     "benchmark": "not_restricted",
+     "uncertain_date": false
+    },
+    {
+     "report_year": 1987,
+     "agent": "restricted",
+     "benchmark": "not_restricted",
+     "uncertain_date": false
+    },
+    {
+     "report_year": 1988,
+     "agent": "restricted",
+     "benchmark": "not_restricted",
+     "uncertain_date": false
+    },
+    {
+     "report_year": 1989,
+     "agent": "restricted",
+     "benchmark": "not_restricted",
+     "uncertain_date": false
+    },
+    {
+     "report_year": 1990,
+     "agent": "restricted",
+     "benchmark": "not_restricted",
+     "uncertain_date": false
+    },
+    {
+     "report_year": 1991,
+     "agent": "restricted",
+     "benchmark": "not_restricted",
+     "uncertain_date": false
+    },
+    {
+     "report_year": 1992,
+     "agent": "restricted",
+     "benchmark": "not_restricted",
+     "uncertain_date": false
+    },
+    {
+     "report_year": 1993,
+     "agent": "restricted",
+     "benchmark": "not_restricted",
+     "uncertain_date": false
+    },
+    {
+     "report_year": 1994,
+     "agent": "restricted",
+     "benchmark": "not_restricted",
+     "uncertain_date": false
+    },
+    {
+     "report_year": 1995,
+     "agent": "restricted",
+     "benchmark": "not_restricted",
+     "uncertain_date": false
+    },
+    {
+     "report_year": 1996,
+     "agent": "restricted",
+     "benchmark": "not_restricted",
+     "uncertain_date": false
+    },
+    {
+     "report_year": 1997,
+     "agent": "restricted",
+     "benchmark": "not_restricted",
+     "uncertain_date": false
+    },
+    {
+     "report_year": 1998,
+     "agent": "restricted",
+     "benchmark": "not_restricted",
+     "uncertain_date": false
+    },
+    {
+     "report_year": 1999,
+     "agent": "restricted",
+     "benchmark": "not_restricted",
+     "uncertain_date": false
+    },
+    {
+     "report_year": 2000,
+     "agent": "restricted",
+     "benchmark": "not_restricted",
+     "uncertain_date": false
+    },
+    {
+     "report_year": 2001,
+     "agent": "restricted",
+     "benchmark": "not_restricted",
+     "uncertain_date": false
+    },
+    {
+     "report_year": 2002,
+     "agent": "restricted",
+     "benchmark": "not_restricted",
+     "uncertain_date": false
+    },
+    {
+     "report_year": 2003,
+     "agent": "restricted",
+     "benchmark": "not_restricted",
+     "uncertain_date": false
+    },
+    {
+     "report_year": 2004,
+     "agent": "restricted",
+     "benchmark": "not_restricted",
+     "uncertain_date": false
+    },
+    {
+     "report_year": 2005,
+     "agent": "restricted",
+     "benchmark": "not_restricted",
+     "uncertain_date": false
+    },
+    {
+     "report_year": 2006,
+     "agent": "restricted",
+     "benchmark": "not_restricted",
+     "uncertain_date": false
+    },
+    {
+     "report_year": 2007,
+     "agent": "restricted",
+     "benchmark": "not_restricted",
+     "uncertain_date": false
+    },
+    {
+     "report_year": 2008,
+     "agent": "restricted",
+     "benchmark": "not_restricted",
+     "uncertain_date": false
+    },
+    {
+     "report_year": 2009,
+     "agent": "restricted",
+     "benchmark": "not_restricted",
+     "uncertain_date": false
+    },
+    {
+     "report_year": 2010,
+     "agent": "restricted",
+     "benchmark": "not_restricted",
+     "uncertain_date": false
+    },
+    {
+     "report_year": 2011,
+     "agent": "restricted",
+     "benchmark": "not_restricted",
+     "uncertain_date": false
+    },
+    {
+     "report_year": 2012,
+     "agent": "restricted",
+     "benchmark": "not_restricted",
+     "uncertain_date": false
+    },
+    {
+     "report_year": 2013,
+     "agent": "restricted",
+     "benchmark": "not_restricted",
+     "uncertain_date": false
+    },
+    {
+     "report_year": 2014,
+     "agent": "restricted",
+     "benchmark": "not_restricted",
+     "uncertain_date": false
+    },
+    {
+     "report_year": 2015,
+     "agent": "restricted",
+     "benchmark": "not_restricted",
+     "uncertain_date": false
+    },
+    {
+     "report_year": 2016,
+     "agent": "restricted",
+     "benchmark": "not_restricted",
+     "uncertain_date": false
+    },
+    {
+     "report_year": 2017,
+     "agent": "restricted",
+     "benchmark": "not_restricted",
+     "uncertain_date": false
+    },
+    {
+     "report_year": 2018,
+     "agent": "restricted",
+     "benchmark": "not_restricted",
+     "uncertain_date": false
+    },
+    {
+     "report_year": 2019,
+     "agent": "restricted",
+     "benchmark": "not_restricted",
+     "uncertain_date": false
+    },
+    {
+     "report_year": 2020,
+     "agent": "restricted",
+     "benchmark": "not_restricted",
+     "uncertain_date": false
+    },
+    {
+     "report_year": 2021,
+     "agent": "restricted",
+     "benchmark": "not_restricted",
+     "uncertain_date": false
+    },
+    {
+     "report_year": 2022,
+     "agent": "restricted",
+     "benchmark": "not_restricted",
+     "uncertain_date": false
+    }
+   ]
+  },
+  "verifier": {
+   "report_years": 54,
+   "agree": 2,
+   "unknown_or_disputed": 7,
+   "wrong": 45,
+   "benchmark_changes": [
+    {
+     "benchmark_report_year": 2023,
+     "to_status": "restricted",
+     "agent": null,
+     "gap": null
+    }
+   ],
+   "found_same_year": 0,
+   "found_within_one": 0,
+   "extra_changes": [
+    {
+     "in_force": "1977",
+     "report_year": 1978,
+     "to_status": "restricted",
+     "law": "Civil Code of Afghanistan (1977), Art. 122(1)-(2), with Art. 2416 on entry into force"
+    }
+   ],
+   "mismatched_years": [
+    {
+     "report_year": 1971,
+     "agent": "unknown",
+     "benchmark": "not_restricted",
+     "uncertain_date": false
+    },
+    {
+     "report_year": 1972,
+     "agent": "unknown",
+     "benchmark": "not_restricted",
+     "uncertain_date": false
+    },
+    {
+     "report_year": 1973,
+     "agent": "unknown",
+     "benchmark": "not_restricted",
+     "uncertain_date": false
+    },
+    {
+     "report_year": 1974,
+     "agent": "unknown",
+     "benchmark": "not_restricted",
+     "uncertain_date": false
+    },
+    {
+     "report_year": 1975,
+     "agent": "unknown",
+     "benchmark": "not_restricted",
+     "uncertain_date": false
+    },
+    {
+     "report_year": 1976,
+     "agent": "unknown",
+     "benchmark": "not_restricted",
+     "uncertain_date": false
+    },
+    {
+     "report_year": 1977,
+     "agent": "unknown",
+     "benchmark": "not_restricted",
+     "uncertain_date": false
+    },
+    {
+     "report_year": 1978,
+     "agent": "restricted",
+     "benchmark": "not_restricted",
+     "uncertain_date": true
+    },
+    {
+     "report_year": 1979,
+     "agent": "restricted",
+     "benchmark": "not_restricted",
+     "uncertain_date": false
+    },
+    {
+     "report_year": 1980,
+     "agent": "restricted",
+     "benchmark": "not_restricted",
+     "uncertain_date": false
+    },
+    {
+     "report_year": 1981,
+     "agent": "restricted",
+     "benchmark": "not_restricted",
+     "uncertain_date": false
+    },
+    {
+     "report_year": 1982,
+     "agent": "restricted",
+     "benchmark": "not_restricted",
+     "uncertain_date": false
+    },
+    {
+     "report_year": 1983,
+     "agent": "restricted",
+     "benchmark": "not_restricted",
+     "uncertain_date": false
+    },
+    {
+     "report_year": 1984,
+     "agent": "restricted",
+     "benchmark": "not_restricted",
+     "uncertain_date": false
+    },
+    {
+     "report_year": 1985,
+     "agent": "restricted",
+     "benchmark": "not_restricted",
+     "uncertain_date": false
+    },
+    {
+     "report_year": 1986,
+     "agent": "restricted",
+     "benchmark": "not_restricted",
+     "uncertain_date": false
+    },
+    {
+     "report_year": 1987,
+     "agent": "restricted",
+     "benchmark": "not_restricted",
+     "uncertain_date": false
+    },
+    {
+     "report_year": 1988,
+     "agent": "restricted",
+     "benchmark": "not_restricted",
+     "uncertain_date": false
+    },
+    {
+     "report_year": 1989,
+     "agent": "restricted",
+     "benchmark": "not_restricted",
+     "uncertain_date": false
+    },
+    {
+     "report_year": 1990,
+     "agent": "restricted",
+     "benchmark": "not_restricted",
+     "uncertain_date": false
+    },
+    {
+     "report_year": 1991,
+     "agent": "restricted",
+     "benchmark": "not_restricted",
+     "uncertain_date": false
+    },
+    {
+     "report_year": 1992,
+     "agent": "restricted",
+     "benchmark": "not_restricted",
+     "uncertain_date": false
+    },
+    {
+     "report_year": 1993,
+     "agent": "restricted",
+     "benchmark": "not_restricted",
+     "uncertain_date": false
+    },
+    {
+     "report_year": 1994,
+     "agent": "restricted",
+     "benchmark": "not_restricted",
+     "uncertain_date": false
+    },
+    {
+     "report_year": 1995,
+     "agent": "restricted",
+     "benchmark": "not_restricted",
+     "uncertain_date": false
+    },
+    {
+     "report_year": 1996,
+     "agent": "restricted",
+     "benchmark": "not_restricted",
+     "uncertain_date": false
+    },
+    {
+     "report_year": 1997,
+     "agent": "restricted",
+     "benchmark": "not_restricted",
+     "uncertain_date": false
+    },
+    {
+     "report_year": 1998,
+     "agent": "restricted",
+     "benchmark": "not_restricted",
+     "uncertain_date": false
+    },
+    {
+     "report_year": 1999,
+     "agent": "restricted",
+     "benchmark": "not_restricted",
+     "uncertain_date": false
+    },
+    {
+     "report_year": 2000,
+     "agent": "restricted",
+     "benchmark": "not_restricted",
+     "uncertain_date": false
+    },
+    {
+     "report_year": 2001,
+     "agent": "restricted",
+     "benchmark": "not_restricted",
+     "uncertain_date": false
+    },
+    {
+     "report_year": 2002,
+     "agent": "restricted",
+     "benchmark": "not_restricted",
+     "uncertain_date": false
+    },
+    {
+     "report_year": 2003,
+     "agent": "restricted",
+     "benchmark": "not_restricted",
+     "uncertain_date": false
+    },
+    {
+     "report_year": 2004,
+     "agent": "restricted",
+     "benchmark": "not_restricted",
+     "uncertain_date": false
+    },
+    {
+     "report_year": 2005,
+     "agent": "restricted",
+     "benchmark": "not_restricted",
+     "uncertain_date": false
+    },
+    {
+     "report_year": 2006,
+     "agent": "restricted",
+     "benchmark": "not_restricted",
+     "uncertain_date": false
+    },
+    {
+     "report_year": 2007,
+     "agent": "restricted",
+     "benchmark": "not_restricted",
+     "uncertain_date": false
+    },
+    {
+     "report_year": 2008,
+     "agent": "restricted",
+     "benchmark": "not_restricted",
+     "uncertain_date": false
+    },
+    {
+     "report_year": 2009,
+     "agent": "restricted",
+     "benchmark": "not_restricted",
+     "uncertain_date": false
+    },
+    {
+     "report_year": 2010,
+     "agent": "restricted",
+     "benchmark": "not_restricted",
+     "uncertain_date": false
+    },
+    {
+     "report_year": 2011,
+     "agent": "restricted",
+     "benchmark": "not_restricted",
+     "uncertain_date": false
+    },
+    {
+     "report_year": 2012,
+     "agent": "restricted",
+     "benchmark": "not_restricted",
+     "uncertain_date": false
+    },
+    {
+     "report_year": 2013,
+     "agent": "restricted",
+     "benchmark": "not_restricted",
+     "uncertain_date": false
+    },
+    {
+     "report_year": 2014,
+     "agent": "restricted",
+     "benchmark": "not_restricted",
+     "uncertain_date": false
+    },
+    {
+     "report_year": 2015,
+     "agent": "restricted",
+     "benchmark": "not_restricted",
+     "uncertain_date": false
+    },
+    {
+     "report_year": 2016,
+     "agent": "restricted",
+     "benchmark": "not_restricted",
+     "uncertain_date": false
+    },
+    {
+     "report_year": 2017,
+     "agent": "restricted",
+     "benchmark": "not_restricted",
+     "uncertain_date": false
+    },
+    {
+     "report_year": 2018,
+     "agent": "restricted",
+     "benchmark": "not_restricted",
+     "uncertain_date": false
+    },
+    {
+     "report_year": 2019,
+     "agent": "restricted",
+     "benchmark": "not_restricted",
+     "uncertain_date": false
+    },
+    {
+     "report_year": 2020,
+     "agent": "restricted",
+     "benchmark": "not_restricted",
+     "uncertain_date": false
+    },
+    {
+     "report_year": 2021,
+     "agent": "restricted",
+     "benchmark": "not_restricted",
+     "uncertain_date": false
+    },
+    {
+     "report_year": 2022,
+     "agent": "restricted",
+     "benchmark": "not_restricted",
+     "uncertain_date": false
+    }
+   ]
+  }
+ },
+ "Belgium": {
+  "extractor": {
+   "report_years": 54,
+   "agree": 47,
+   "unknown_or_disputed": 0,
+   "wrong": 7,
+   "benchmark_changes": [
+    {
+     "benchmark_report_year": 1978,
+     "to_status": "not_restricted",
+     "agent": null,
+     "gap": null
+    }
+   ],
+   "found_same_year": 0,
+   "found_within_one": 0,
+   "extra_changes": [],
+   "mismatched_years": [
+    {
+     "report_year": 1971,
+     "agent": "not_restricted",
+     "benchmark": "restricted",
+     "uncertain_date": false
+    },
+    {
+     "report_year": 1972,
+     "agent": "not_restricted",
+     "benchmark": "restricted",
+     "uncertain_date": false
+    },
+    {
+     "report_year": 1973,
+     "agent": "not_restricted",
+     "benchmark": "restricted",
+     "uncertain_date": false
+    },
+    {
+     "report_year": 1974,
+     "agent": "not_restricted",
+     "benchmark": "restricted",
+     "uncertain_date": false
+    },
+    {
+     "report_year": 1975,
+     "agent": "not_restricted",
+     "benchmark": "restricted",
+     "uncertain_date": false
+    },
+    {
+     "report_year": 1976,
+     "agent": "not_restricted",
+     "benchmark": "restricted",
+     "uncertain_date": false
+    },
+    {
+     "report_year": 1977,
+     "agent": "not_restricted",
+     "benchmark": "restricted",
+     "uncertain_date": false
+    }
+   ]
+  },
+  "verifier": {
+   "report_years": 54,
+   "agree": 47,
+   "unknown_or_disputed": 0,
+   "wrong": 7,
+   "benchmark_changes": [
+    {
+     "benchmark_report_year": 1978,
+     "to_status": "not_restricted",
+     "agent": null,
+     "gap": null
+    }
+   ],
+   "found_same_year": 0,
+   "found_within_one": 0,
+   "extra_changes": [],
+   "mismatched_years": [
+    {
+     "report_year": 1971,
+     "agent": "not_restricted",
+     "benchmark": "restricted",
+     "uncertain_date": false
+    },
+    {
+     "report_year": 1972,
+     "agent": "not_restricted",
+     "benchmark": "restricted",
+     "uncertain_date": false
+    },
+    {
+     "report_year": 1973,
+     "agent": "not_restricted",
+     "benchmark": "restricted",
+     "uncertain_date": false
+    },
+    {
+     "report_year": 1974,
+     "agent": "not_restricted",
+     "benchmark": "restricted",
+     "uncertain_date": false
+    },
+    {
+     "report_year": 1975,
+     "agent": "not_restricted",
+     "benchmark": "restricted",
+     "uncertain_date": false
+    },
+    {
+     "report_year": 1976,
+     "agent": "not_restricted",
+     "benchmark": "restricted",
+     "uncertain_date": false
+    },
+    {
+     "report_year": 1977,
+     "agent": "not_restricted",
+     "benchmark": "restricted",
+     "uncertain_date": false
+    }
+   ]
+  }
+ },
+ "Bolivia": {
+  "extractor": {
+   "report_years": 54,
+   "agree": 51,
+   "unknown_or_disputed": 0,
+   "wrong": 3,
+   "benchmark_changes": [
+    {
+     "benchmark_report_year": 1974,
+     "to_status": "restricted",
+     "agent": null,
+     "gap": null
+    },
+    {
+     "benchmark_report_year": 2016,
+     "to_status": "not_restricted",
+     "agent": "2015-08-06",
+     "gap": 0
+    }
+   ],
+   "found_same_year": 1,
+   "found_within_one": 1,
+   "extra_changes": [],
+   "mismatched_years": [
+    {
+     "report_year": 1971,
+     "agent": "restricted",
+     "benchmark": "not_restricted",
+     "uncertain_date": false
+    },
+    {
+     "report_year": 1972,
+     "agent": "restricted",
+     "benchmark": "not_restricted",
+     "uncertain_date": false
+    },
+    {
+     "report_year": 1973,
+     "agent": "restricted",
+     "benchmark": "not_restricted",
+     "uncertain_date": false
+    }
+   ]
+  },
+  "verifier": {
+   "report_years": 54,
+   "agree": 39,
+   "unknown_or_disputed": 3,
+   "wrong": 12,
+   "benchmark_changes": [
+    {
+     "benchmark_report_year": 1974,
+     "to_status": "restricted",
+     "agent": "1973-08-06",
+     "gap": 0
+    },
+    {
+     "benchmark_report_year": 2016,
+     "to_status": "not_restricted",
+     "agent": null,
+     "gap": null
+    }
+   ],
+   "found_same_year": 1,
+   "found_within_one": 1,
+   "extra_changes": [
+    {
+     "in_force": "2003",
+     "report_year": 2004,
+     "to_status": "not_restricted",
+     "law": "Sentencia Constitucional 0058/2003 (Tribunal Constitucional) striking Código de Familia Art. 99 para. 2"
+    }
+   ],
+   "mismatched_years": [
+    {
+     "report_year": 1971,
+     "agent": "disputed",
+     "benchmark": "not_restricted",
+     "uncertain_date": false
+    },
+    {
+     "report_year": 1972,
+     "agent": "disputed",
+     "benchmark": "not_restricted",
+     "uncertain_date": false
+    },
+    {
+     "report_year": 1973,
+     "agent": "disputed",
+     "benchmark": "not_restricted",
+     "uncertain_date": false
+    },
+    {
+     "report_year": 2004,
+     "agent": "not_restricted",
+     "benchmark": "restricted",
+     "uncertain_date": true
+    },
+    {
+     "report_year": 2005,
+     "agent": "not_restricted",
+     "benchmark": "restricted",
+     "uncertain_date": false
+    },
+    {
+     "report_year": 2006,
+     "agent": "not_restricted",
+     "benchmark": "restricted",
+     "uncertain_date": false
+    },
+    {
+     "report_year": 2007,
+     "agent": "not_restricted",
+     "benchmark": "restricted",
+     "uncertain_date": false
+    },
+    {
+     "report_year": 2008,
+     "agent": "not_restricted",
+     "benchmark": "restricted",
+     "uncertain_date": false
+    },
+    {
+     "report_year": 2009,
+     "agent": "not_restricted",
+     "benchmark": "restricted",
+     "uncertain_date": false
+    },
+    {
+     "report_year": 2010,
+     "agent": "not_restricted",
+     "benchmark": "restricted",
+     "uncertain_date": false
+    },
+    {
+     "report_year": 2011,
+     "agent": "not_restricted",
+     "benchmark": "restricted",
+     "uncertain_date": false
+    },
+    {
+     "report_year": 2012,
+     "agent": "not_restricted",
+     "benchmark": "restricted",
+     "uncertain_date": false
+    },
+    {
+     "report_year": 2013,
+     "agent": "not_restricted",
+     "benchmark": "restricted",
+     "uncertain_date": false
+    },
+    {
+     "report_year": 2014,
+     "agent": "not_restricted",
+     "benchmark": "restricted",
+     "uncertain_date": false
+    },
+    {
+     "report_year": 2015,
+     "agent": "not_restricted",
+     "benchmark": "restricted",
+     "uncertain_date": false
+    }
+   ]
+  }
+ },
+ "Botswana": {
+  "extractor": {
+   "report_years": 54,
+   "agree": 54,
+   "unknown_or_disputed": 0,
+   "wrong": 0,
+   "benchmark_changes": [
+    {
+     "benchmark_report_year": 2006,
+     "to_status": "not_restricted",
+     "agent": "2005-05-01",
+     "gap": 0
+    }
+   ],
+   "found_same_year": 1,
+   "found_within_one": 1,
+   "extra_changes": [],
+   "mismatched_years": []
+  },
+  "verifier": {
+   "report_years": 54,
+   "agree": 54,
+   "unknown_or_disputed": 0,
+   "wrong": 0,
+   "benchmark_changes": [
+    {
+     "benchmark_report_year": 2006,
+     "to_status": "not_restricted",
+     "agent": "2005",
+     "gap": 0
+    }
+   ],
+   "found_same_year": 1,
+   "found_within_one": 1,
+   "extra_changes": [],
+   "mismatched_years": []
+  }
+ },
+ "Brazil": {
+  "extractor": {
+   "report_years": 54,
+   "agree": 53,
+   "unknown_or_disputed": 0,
+   "wrong": 1,
+   "benchmark_changes": [
+    {
+     "benchmark_report_year": 1991,
+     "to_status": "not_restricted",
+     "agent": "1988-10-05",
+     "gap": 1
+    }
+   ],
+   "found_same_year": 0,
+   "found_within_one": 1,
+   "extra_changes": [],
+   "mismatched_years": [
+    {
+     "report_year": 1990,
+     "agent": "not_restricted",
+     "benchmark": "restricted",
+     "uncertain_date": false
+    }
+   ]
+  },
+  "verifier": {
+   "report_years": 54,
+   "agree": 53,
+   "unknown_or_disputed": 0,
+   "wrong": 1,
+   "benchmark_changes": [
+    {
+     "benchmark_report_year": 1991,
+     "to_status": "not_restricted",
+     "agent": "1989-09-25",
+     "gap": 1
+    }
+   ],
+   "found_same_year": 0,
+   "found_within_one": 1,
+   "extra_changes": [],
+   "mismatched_years": [
+    {
+     "report_year": 1990,
+     "agent": "not_restricted",
+     "benchmark": "restricted",
+     "uncertain_date": false
+    }
+   ]
+  }
+ },
+ "Chile": {
+  "extractor": {
+   "report_years": 54,
+   "agree": 54,
+   "unknown_or_disputed": 0,
+   "wrong": 0,
+   "benchmark_changes": [
+    {
+     "benchmark_report_year": 1990,
+     "to_status": "not_restricted",
+     "agent": "1989-09-09",
+     "gap": 0
+    }
+   ],
+   "found_same_year": 1,
+   "found_within_one": 1,
+   "extra_changes": [],
+   "mismatched_years": []
+  },
+  "verifier": {
+   "report_years": 54,
+   "agree": 54,
+   "unknown_or_disputed": 0,
+   "wrong": 0,
+   "benchmark_changes": [
+    {
+     "benchmark_report_year": 1990,
+     "to_status": "not_restricted",
+     "agent": "1989-09-08",
+     "gap": 0
+    }
+   ],
+   "found_same_year": 1,
+   "found_within_one": 1,
+   "extra_changes": [],
+   "mismatched_years": []
+  }
+ },
+ "China": {
+  "extractor": {
+   "report_years": 54,
+   "agree": 54,
+   "unknown_or_disputed": 0,
+   "wrong": 0,
+   "benchmark_changes": [],
+   "found_same_year": 0,
+   "found_within_one": 0,
+   "extra_changes": [],
+   "mismatched_years": []
+  },
+  "verifier": {
+   "report_years": 54,
+   "agree": 54,
+   "unknown_or_disputed": 0,
+   "wrong": 0,
+   "benchmark_changes": [],
+   "found_same_year": 0,
+   "found_within_one": 0,
+   "extra_changes": [],
+   "mismatched_years": []
+  }
+ },
+ "DR Congo": {
+  "extractor": {
+   "report_years": 54,
+   "agree": 53,
+   "unknown_or_disputed": 0,
+   "wrong": 1,
+   "benchmark_changes": [
+    {
+     "benchmark_report_year": 2018,
+     "to_status": "not_restricted",
+     "agent": "2016-07-15",
+     "gap": 1
+    }
+   ],
+   "found_same_year": 0,
+   "found_within_one": 1,
+   "extra_changes": [],
+   "mismatched_years": [
+    {
+     "report_year": 2017,
+     "agent": "not_restricted",
+     "benchmark": "restricted",
+     "uncertain_date": false
+    }
+   ]
+  },
+  "verifier": {
+   "report_years": 54,
+   "agree": 53,
+   "unknown_or_disputed": 0,
+   "wrong": 1,
+   "benchmark_changes": [
+    {
+     "benchmark_report_year": 2018,
+     "to_status": "not_restricted",
+     "agent": "2016-07-15",
+     "gap": 1
+    }
+   ],
+   "found_same_year": 0,
+   "found_within_one": 1,
+   "extra_changes": [],
+   "mismatched_years": [
+    {
+     "report_year": 2017,
+     "agent": "not_restricted",
+     "benchmark": "restricted",
+     "uncertain_date": false
+    }
+   ]
+  }
+ },
+ "India": {
+  "extractor": {
+   "report_years": 54,
+   "agree": 54,
+   "unknown_or_disputed": 0,
+   "wrong": 0,
+   "benchmark_changes": [],
+   "found_same_year": 0,
+   "found_within_one": 0,
+   "extra_changes": [],
+   "mismatched_years": []
+  },
+  "verifier": {
+   "report_years": 54,
+   "agree": 54,
+   "unknown_or_disputed": 0,
+   "wrong": 0,
+   "benchmark_changes": [],
+   "found_same_year": 0,
+   "found_within_one": 0,
+   "extra_changes": [],
+   "mismatched_years": []
+  }
+ },
+ "Indonesia": {
+  "extractor": {
+   "report_years": 54,
+   "agree": 50,
+   "unknown_or_disputed": 0,
+   "wrong": 4,
+   "benchmark_changes": [
+    {
+     "benchmark_report_year": 1975,
+     "to_status": "not_restricted",
+     "agent": null,
+     "gap": null
+    }
+   ],
+   "found_same_year": 0,
+   "found_within_one": 0,
+   "extra_changes": [],
+   "mismatched_years": [
+    {
+     "report_year": 1971,
+     "agent": "not_restricted",
+     "benchmark": "restricted",
+     "uncertain_date": false
+    },
+    {
+     "report_year": 1972,
+     "agent": "not_restricted",
+     "benchmark": "restricted",
+     "uncertain_date": false
+    },
+    {
+     "report_year": 1973,
+     "agent": "not_restricted",
+     "benchmark": "restricted",
+     "uncertain_date": false
+    },
+    {
+     "report_year": 1974,
+     "agent": "not_restricted",
+     "benchmark": "restricted",
+     "uncertain_date": false
+    }
+   ]
+  },
+  "verifier": {
+   "report_years": 54,
+   "agree": 50,
+   "unknown_or_disputed": 0,
+   "wrong": 4,
+   "benchmark_changes": [
+    {
+     "benchmark_report_year": 1975,
+     "to_status": "not_restricted",
+     "agent": null,
+     "gap": null
+    }
+   ],
+   "found_same_year": 0,
+   "found_within_one": 0,
+   "extra_changes": [],
+   "mismatched_years": [
+    {
+     "report_year": 1971,
+     "agent": "not_restricted",
+     "benchmark": "restricted",
+     "uncertain_date": false
+    },
+    {
+     "report_year": 1972,
+     "agent": "not_restricted",
+     "benchmark": "restricted",
+     "uncertain_date": false
+    },
+    {
+     "report_year": 1973,
+     "agent": "not_restricted",
+     "benchmark": "restricted",
+     "uncertain_date": false
+    },
+    {
+     "report_year": 1974,
+     "agent": "not_restricted",
+     "benchmark": "restricted",
+     "uncertain_date": false
+    }
+   ]
+  }
+ },
+ "Iran": {
+  "extractor": {
+   "report_years": 54,
+   "agree": 54,
+   "unknown_or_disputed": 0,
+   "wrong": 0,
+   "benchmark_changes": [],
+   "found_same_year": 0,
+   "found_within_one": 0,
+   "extra_changes": [],
+   "mismatched_years": []
+  },
+  "verifier": {
+   "report_years": 54,
+   "agree": 54,
+   "unknown_or_disputed": 0,
+   "wrong": 0,
+   "benchmark_changes": [],
+   "found_same_year": 0,
+   "found_within_one": 0,
+   "extra_changes": [],
+   "mismatched_years": []
+  }
+ },
+ "Mexico": {
+  "extractor": {
+   "report_years": 54,
+   "agree": 54,
+   "unknown_or_disputed": 0,
+   "wrong": 0,
+   "benchmark_changes": [
+    {
+     "benchmark_report_year": 1976,
+     "to_status": "not_restricted",
+     "agent": "1975-03-01",
+     "gap": 0
+    }
+   ],
+   "found_same_year": 1,
+   "found_within_one": 1,
+   "extra_changes": [],
+   "mismatched_years": []
+  },
+  "verifier": {
+   "report_years": 54,
+   "agree": 54,
+   "unknown_or_disputed": 0,
+   "wrong": 0,
+   "benchmark_changes": [
+    {
+     "benchmark_report_year": 1976,
+     "to_status": "not_restricted",
+     "agent": "1975-03-01",
+     "gap": 0
+    }
+   ],
+   "found_same_year": 1,
+   "found_within_one": 1,
+   "extra_changes": [],
+   "mismatched_years": []
+  }
+ },
+ "Morocco": {
+  "extractor": {
+   "report_years": 54,
+   "agree": 53,
+   "unknown_or_disputed": 0,
+   "wrong": 1,
+   "benchmark_changes": [
+    {
+     "benchmark_report_year": 1997,
+     "to_status": "not_restricted",
+     "agent": "1996-10-03",
+     "gap": 1
+    }
+   ],
+   "found_same_year": 0,
+   "found_within_one": 1,
+   "extra_changes": [],
+   "mismatched_years": [
+    {
+     "report_year": 1997,
+     "agent": "restricted",
+     "benchmark": "not_restricted",
+     "uncertain_date": false
+    }
+   ]
+  },
+  "verifier": {
+   "report_years": 54,
+   "agree": 53,
+   "unknown_or_disputed": 0,
+   "wrong": 1,
+   "benchmark_changes": [
+    {
+     "benchmark_report_year": 1997,
+     "to_status": "not_restricted",
+     "agent": "1996-10-03",
+     "gap": 1
+    }
+   ],
+   "found_same_year": 0,
+   "found_within_one": 1,
+   "extra_changes": [],
+   "mismatched_years": [
+    {
+     "report_year": 1997,
+     "agent": "restricted",
+     "benchmark": "not_restricted",
+     "uncertain_date": false
+    }
+   ]
+  }
+ },
+ "Philippines": {
+  "extractor": {
+   "report_years": 54,
+   "agree": 54,
+   "unknown_or_disputed": 0,
+   "wrong": 0,
+   "benchmark_changes": [
+    {
+     "benchmark_report_year": 1989,
+     "to_status": "not_restricted",
+     "agent": "1988-08-03",
+     "gap": 0
+    }
+   ],
+   "found_same_year": 1,
+   "found_within_one": 1,
+   "extra_changes": [],
+   "mismatched_years": []
+  },
+  "verifier": {
+   "report_years": 54,
+   "agree": 54,
+   "unknown_or_disputed": 0,
+   "wrong": 0,
+   "benchmark_changes": [
+    {
+     "benchmark_report_year": 1989,
+     "to_status": "not_restricted",
+     "agent": "1988-08-03",
+     "gap": 0
+    }
+   ],
+   "found_same_year": 1,
+   "found_within_one": 1,
+   "extra_changes": [],
+   "mismatched_years": []
+  }
+ },
+ "Russia": {
+  "extractor": {
+   "report_years": 54,
+   "agree": 54,
+   "unknown_or_disputed": 0,
+   "wrong": 0,
+   "benchmark_changes": [],
+   "found_same_year": 0,
+   "found_within_one": 0,
+   "extra_changes": [],
+   "mismatched_years": []
+  },
+  "verifier": {
+   "report_years": 54,
+   "agree": 54,
+   "unknown_or_disputed": 0,
+   "wrong": 0,
+   "benchmark_changes": [],
+   "found_same_year": 0,
+   "found_within_one": 0,
+   "extra_changes": [],
+   "mismatched_years": []
+  }
+ },
+ "Switzerland": {
+  "extractor": {
+   "report_years": 54,
+   "agree": 51,
+   "unknown_or_disputed": 0,
+   "wrong": 3,
+   "benchmark_changes": [
+    {
+     "benchmark_report_year": 1986,
+     "to_status": "not_restricted",
+     "agent": null,
+     "gap": null
+    }
+   ],
+   "found_same_year": 0,
+   "found_within_one": 0,
+   "extra_changes": [
+    {
+     "in_force": "1988-01-01",
+     "report_year": 1989,
+     "to_status": "not_restricted",
+     "law": "Federal Act of 5 October 1984 amending the Swiss Civil Code (effects of marriage in general, marital property and inheritance), AS 1986 122; approved in the referendum of 22 September 1985"
+    }
+   ],
+   "mismatched_years": [
+    {
+     "report_year": 1986,
+     "agent": "restricted",
+     "benchmark": "not_restricted",
+     "uncertain_date": false
+    },
+    {
+     "report_year": 1987,
+     "agent": "restricted",
+     "benchmark": "not_restricted",
+     "uncertain_date": false
+    },
+    {
+     "report_year": 1988,
+     "agent": "restricted",
+     "benchmark": "not_restricted",
+     "uncertain_date": false
+    }
+   ]
+  },
+  "verifier": {
+   "report_years": 54,
+   "agree": 51,
+   "unknown_or_disputed": 0,
+   "wrong": 3,
+   "benchmark_changes": [
+    {
+     "benchmark_report_year": 1986,
+     "to_status": "not_restricted",
+     "agent": null,
+     "gap": null
+    }
+   ],
+   "found_same_year": 0,
+   "found_within_one": 0,
+   "extra_changes": [
+    {
+     "in_force": "1988-01-01",
+     "report_year": 1989,
+     "to_status": "not_restricted",
+     "law": "Federal Act of 5 October 1984 amending the ZGB (AS 1986 I 122), new Art. 167 ZGB"
+    }
+   ],
+   "mismatched_years": [
+    {
+     "report_year": 1986,
+     "agent": "restricted",
+     "benchmark": "not_restricted",
+     "uncertain_date": false
+    },
+    {
+     "report_year": 1987,
+     "agent": "restricted",
+     "benchmark": "not_restricted",
+     "uncertain_date": false
+    },
+    {
+     "report_year": 1988,
+     "agent": "restricted",
+     "benchmark": "not_restricted",
+     "uncertain_date": false
+    }
+   ]
+  }
+ },
+ "Türkiye": {
+  "extractor": {
+   "report_years": 54,
+   "agree": 53,
+   "unknown_or_disputed": 0,
+   "wrong": 1,
+   "benchmark_changes": [
+    {
+     "benchmark_report_year": 1992,
+     "to_status": "not_restricted",
+     "agent": "1992-07-02",
+     "gap": 1
+    }
+   ],
+   "found_same_year": 0,
+   "found_within_one": 1,
+   "extra_changes": [],
+   "mismatched_years": [
+    {
+     "report_year": 1992,
+     "agent": "restricted",
+     "benchmark": "not_restricted",
+     "uncertain_date": false
+    }
+   ]
+  },
+  "verifier": {
+   "report_years": 54,
+   "agree": 53,
+   "unknown_or_disputed": 0,
+   "wrong": 1,
+   "benchmark_changes": [
+    {
+     "benchmark_report_year": 1992,
+     "to_status": "not_restricted",
+     "agent": "1992-07-02",
+     "gap": 1
+    }
+   ],
+   "found_same_year": 0,
+   "found_within_one": 1,
+   "extra_changes": [],
+   "mismatched_years": [
+    {
+     "report_year": 1992,
+     "agent": "restricted",
+     "benchmark": "not_restricted",
+     "uncertain_date": false
+    }
+   ]
+  }
+ },
+ "United Kingdom": {
+  "extractor": {
+   "report_years": 54,
+   "agree": 54,
+   "unknown_or_disputed": 0,
+   "wrong": 0,
+   "benchmark_changes": [],
+   "found_same_year": 0,
+   "found_within_one": 0,
+   "extra_changes": [],
+   "mismatched_years": []
+  },
+  "verifier": {
+   "report_years": 54,
+   "agree": 54,
+   "unknown_or_disputed": 0,
+   "wrong": 0,
+   "benchmark_changes": [],
+   "found_same_year": 0,
+   "found_within_one": 0,
+   "extra_changes": [],
+   "mismatched_years": []
+  }
+ }
+}

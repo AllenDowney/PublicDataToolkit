@@ -1,0 +1,114 @@
+{
+ "C001": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Art. 99 para 2 lets only the husband obtain restriction or prohibition of her profession or trade; husband veto even though court-mediated. In-force date shown by C002/C008 quotes."
+ },
+ "C002": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Art. 480 states the Code governs from 2 April 1973; the date note's description matches the quote."
+ },
+ "C003": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "yes",
+  "reason": "Quote is the third paragraph of Art. 98 and is correctly recorded as context with no effect; it is the function Art. 99 refers to."
+ },
+ "C004": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Art. 3 allows a married woman to be a merchant only if her husband authorizes by public deed (or she is judicially separated); husband veto. Promulgation date and end of force are shown by C005/C006 quotes."
+ },
+ "C005": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Art. 2 with editorial note gives in force from 1 Jan 1978; Art. 1 and Art. 4 show it replaces and abrogates the 1834 Mercantile Code."
+ },
+ "C006": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Art. 1693 abrogates the 1834 Mercantile Code, which includes its Art. 3; in-force date shown by C005."
+ },
+ "C007": {
+  "supports": "partly",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Art. 17 shows a married woman may trade separately from her husband with no authorization. The statement that Family Code Art. 99 still applied is not shown in this quote or context."
+ },
+ "C008": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Art. 2 sets entry into force of the promulgated codes (including the Family Code) at 2 April 1973; the signing clause gives 23 August 1972 in words."
+ },
+ "C009": {
+  "supports": "partly",
+  "effect_correct": true,
+  "dates_supported": "no",
+  "translation_ok": "yes",
+  "reason": "The quoted Art. 99 text is in the concordant edition (with a 1995 citation next to Art. 98), so it shows the text after 1995. The context does not show the Ley 996 heading, the 1988 date, or that the text was unchanged in 1988."
+ },
+ "C010": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "The 28 Sept 2012 report has the Coordinadora de la Mujer saying Art. 99 establishes that the husband may restrict the wife's profession or trade. It is a secondary account; the inference about the 2009 Constitution not displacing it is reasonable but not stated."
+ },
+ "C011": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Abrogatory provision I abrogates Decreto Ley 10426 (Family Code) elevated to law by Ley 996 of 4 April 1988; dates come from C015 and C012."
+ },
+ "C012": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Transitional provision I sets full entry into force on 6 Aug 2015; provision II advances only procedural matters, not marriage effects."
+ },
+ "C013": {
+  "supports": "partly",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Art. 173 shows equal rights and duties of spouses in managing the marriage. The quote does not show that the Code has no counterpart to old Art. 99, and says nothing directly about employment."
+ },
+ "C014": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Art. 175 lists duty (g) among the duties common to both spouses, so it places no condition only on the wife."
+ },
+ "C015": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "The heading reads Ley Nº 603, Ley de 19 de noviembre de 2014."
+ },
+ "C016": {
+  "supports": "partly",
+  "effect_correct": true,
+  "dates_supported": "no",
+  "translation_ok": "yes",
+  "reason": "The consolidated text shows Art. 173 equal-rights wording, but the context shows no Vigente marking, version history or Ley 1639 date, and does not show Art. 175(g) or that the text was unchanged through 2024. Absence of a husband's power is not shown either."
+ }
+}

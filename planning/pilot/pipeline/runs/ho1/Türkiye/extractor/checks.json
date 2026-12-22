@@ -1,0 +1,79 @@
+{
+ "C001": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Quote gives Art. 159 text with husband's express/tacit permission and judge override; passage, promulgation and in-force dates stated in the quote."
+ },
+ "C002": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Conclusion annuls Art. 159 unanimously on 29.11.1990 with no deferred date; publication 2 July 1992 shown by C005 and lapse on publication by C003."
+ },
+ "C003": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "yes",
+  "reason": "Current Art. 153 text says annulled laws lapse on publication unless the Court sets a later date; the extension to the 1992 text is only asserted in the note, but no dates are recorded here."
+ },
+ "C004": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Gazette No. 21272 judicial section prints decision E.1990/30 K.1990/31 dated 29.11.1990, about Art. 159; publication date via C005."
+ },
+ "C005": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Page header shows 2 July 1992, No. 21272, with the decision; in-force on publication follows from C003 and the decision's lack of a later date."
+ },
+ "C006": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Article says the old rule of work with husband's permission was annulled by decision 1990/30-31 on 29.11.1990; footnote 2 gives the Gazette 2.7.1992 No. 21272."
+ },
+ "C007": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "yes",
+  "reason": "Article quotes Art. 159 and states the woman's work depended on the husband's express or implied permission."
+ },
+ "C008": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "yes",
+  "reason": "Art. 192 text: each spouse needs no permission from the other; the peace and interest of the union condition applies to both; this is a not-restricted symmetric rule."
+ },
+ "C009": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Header shows Law 4721 adopted 22/11/2001, published 8/12/2001 No. 24607. The date note's 'see C009' should read C010, but no in-force date is recorded."
+ },
+ "C010": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Art. 1029 states entry into force 1 January 2002 and Art. 1028 repeals Law 743 in the context; Art. 192 itself is not in this passage but is part of the same Law."
+ },
+ "C011": {
+  "supports": "partly",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "yes",
+  "reason": "Quote shows the Code treated the husband as family head and gave him superior rights, but Art. 152 is not in the quote or context, and nothing there shows that no consequence for the wife's work remained after annulment. Context-only, no-effect coding is right."
+ }
+}

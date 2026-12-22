@@ -1,0 +1,58 @@
+{
+ "C001": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Constitutional Court decision quotes Art. 159 as the provision under review, with passage 17.2.1926, publication 4 April 1926, in force 4 Oct 1926; husband's express or implied permission required, court may authorize: husband veto."
+ },
+ "C002": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Gazette masthead shows 2 July 1992, Thursday, issue 21272."
+ },
+ "C003": {
+  "supports": "partly",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Decision annulling Art. 159 on 29.11.1990 (unanimous) is shown, printed in issue 21272 of 2 July 1992 (C002) with no delayed effective date. The in-force date relies on the current, amended text of Constitution Art. 153 (C008); the 1992 wording is not shown, though the core rule appears unchanged."
+ },
+ "C004": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Art. 1028 repeals Law 743; Art. 1029 sets entry into force on 1 Jan 2002."
+ },
+ "C005": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Header gives Law 4721, adopted 22/11/2001, gazette 8/12/2001 no. 24607; in-force date from C004."
+ },
+ "C006": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Art. 192: neither spouse needs the other's permission; the marital-harmony consideration applies to both, so same for both spouses. In force 1 Jan 2002 via C004; no amendment note on Art. 192 in the consolidated text."
+ },
+ "C007": {
+  "supports": "partly",
+  "effect_correct": false,
+  "dates_supported": "no",
+  "translation_ok": "yes",
+  "reason": "Art. 9 does extend the new Code's general effects of marriage to existing marriages. But the husband veto had already ended with the 1992 annulment (C003), so this is not removal of a restriction; better coded as context. The in-force date rests on Law 4722 Art. 24, which is not quoted, and C004 dates the Civil Code, not Law 4722."
+ },
+ "C008": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "yes",
+  "reason": "Current Art. 153 says annulled provisions cease on gazette publication unless the Court sets a later date. The claim itself notes that it is the current text and that the 1982 wording is unverified."
+ }
+}

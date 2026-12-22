@@ -1,0 +1,93 @@
+{
+ "claims": {
+  "C001": {
+   "id": "C001",
+   "agent": "India/verifier",
+   "url": "https://www.constitutionofindia.net/articles/article-16-equality-of-opportunity-in-matters-of-public-employment/",
+   "doc_sha256": "42966c6d7fe58af18210024fb2e8e8bf26794ae91ae51f7d5bb43ce9fdb7dd52",
+   "doc_id": "D42966c6d7f",
+   "quote": "No citizen shall, on grounds only of religion, race, caste, sex, descent, place of birth, residence or any of them, be ineligible for, or discriminated against in respect of, any employment or office under the State.",
+   "translation": "Same (English original).",
+   "claim_type": "provision_in_force",
+   "law": "Constitution of India, Art. 16(2)",
+   "effect": "does_not_restrict",
+   "rule_clause": "not_applicable",
+   "passage_date": null,
+   "promulgation_date": null,
+   "in_force_date": null,
+   "date_note": null,
+   "source_type": "statute_text",
+   "supports": "Sex-based exclusion from State employment is barred; no marital-status veto in the constitutional text (State employment only, so general-law evidence is indirect)."
+  },
+  "C002": {
+   "id": "C002",
+   "agent": "India/verifier",
+   "url": "https://legislations.in/central/1874/the-married-women-s-property-act-1874",
+   "doc_sha256": "09344dfd6c70b2840ebb1de03803947d983288f5f883e6e5a07dde62b2d7d28f",
+   "doc_id": "D09344dfd6c",
+   "quote": "The wages and earnings of any married woman acquired or gained by her after the passing of this Act, in any employment, occupation or trade carried on by her and not by her husband, and also any money or other property so acquired by her through the exercise of any literary, artistic or scientific skill, and all savings from and investments of such wages, earnings and property, shall be deemed to be her separate property, and her receipts alone shall be good discharges for such wages, earnings and property.",
+   "translation": "Same (English original).",
+   "claim_type": "context",
+   "law": "Married Women's Property Act 1874, s. 4",
+   "effect": "does_not_restrict",
+   "rule_clause": "not_applicable",
+   "passage_date": null,
+   "promulgation_date": null,
+   "in_force_date": null,
+   "date_note": null,
+   "source_type": "statute_text",
+   "supports": "Statute presupposes married women's employment or trade; but s. 2 excludes Hindu, Muslim, Buddhist, Sikh and Jain marriages, so it does not govern the majority."
+  },
+  "C003": {
+   "id": "C003",
+   "agent": "India/verifier",
+   "url": "https://www.thestatesman.com/supplements/law/supreme-court-wife-career-not-cruelty-desertion-husband-sentiments-matrimonial-judgment-1503593262.html",
+   "doc_sha256": "6f1ffc5bc0f33467e8dc630f6069e3057210f8155b5df0e33f78c4c25f3ddf9c",
+   "doc_id": "D6f1ffc5bc0",
+   "quote": "a married woman’s decision to pursue her professional career cannot be treated as an act of cruelty or desertion against her husband",
+   "translation": "Same (English original).",
+   "claim_type": "comprehensive_statement",
+   "law": "Supreme Court of India, 2026 judgment (Vikram Nath and Sandeep Mehta JJ.), as reported",
+   "effect": "does_not_restrict",
+   "rule_clause": "not_applicable",
+   "passage_date": null,
+   "promulgation_date": null,
+   "in_force_date": null,
+   "date_note": null,
+   "source_type": "news",
+   "supports": "Recent source (news report of a Supreme Court judgment) stating that a wife's career is not cruelty or desertion; supports status as it now stands, but a secondary report."
+  }
+ },
+ "history": {
+  "status_on_1970_01_01": {
+   "status": "not_restricted",
+   "claim_ids": [
+    "C001",
+    "C002"
+   ],
+   "explanation": "No written law found requiring a husband's permission, imposing a wife-only condition, or penalising a wife's work for the Hindu majority in Mumbai. Evidence is indirect: Art. 16(2) (State employment) and MWPA s.4 (which excludes Hindus and others). No positive dated source stating the general rule was found, so confidence is moderate."
+  },
+  "changes": [],
+  "status_on_2024_12_31": "not_restricted",
+  "notes": "Evidence is thin for a positive 'not restricted' finding: no statute directly says a married woman may work freely. Continuity to 2024 rests on a 2026 news report of a Supreme Court judgment (C003), not a consolidated text. Related, not coded: a Bombay High Court case, Maya v. State of Maharashtra (WP 1779 of 1985, per a search summary; could not be fetched), struck down a Chandrapur midwifery-course advertisement requiring a husband's written permission for married women; this is a local, occupation-specific recruitment condition, not Mumbai-wide law, and it suggests such conditions existed in public recruitment in the 1980s. Hindu restitution of conjugal rights (HMA s.9) and maintenance rules (HAMA s.18) were not checked for work-related consequences. Muslim personal law is uncodified (not counted).",
+  "open_questions": [
+   "Did any Maharashtra or Bombay public-service rule in 1970 require husband's permission for married women (as in Maya)?",
+   "Obtain Hindu Marriage Act s.9 / HAMA s.18 text and case law on wife's employment and maintenance."
+  ]
+ },
+ "fetches": 7,
+ "refusals": [
+  {
+   "tool": "fetch_document",
+   "reason": "HTTP 403; the site requires a human check"
+  },
+  {
+   "tool": "fetch_document",
+   "reason": "HTTP 403; the site requires a human check"
+  },
+  {
+   "tool": "fetch_document",
+   "reason": "The page has almost no extractable text (it may need JavaScript, or be a scanned image)."
+  }
+ ]
+}

@@ -1,0 +1,159 @@
+{
+ "claims": {
+  "C001": {
+   "id": "C001",
+   "agent": "Belgium/verifier",
+   "url": "https://bib.kuleuven.be/rbib/collectie/archieven/boeken/raucent-regimesmatrimoniaux-1986.pdf",
+   "doc_sha256": "94998d09c01f6a7ee91211dae42ddaf34039dfcbbb0628ea7f2a47afe722a177",
+   "doc_id": "D94998d09c0",
+   "quote": "La loi du 30 avril 1958 établissant la pleine capacité civile de la femme mariée lui reconnait \"Ie droit d'exercer une profession, une industrie ou un commerce sans Ie consentement du conjoint\" (article 215), sauf à celui-ci à recourir au tribunal s'il estime que cette activité est de nature à porter préjudice à",
+   "translation": "The law of 30 April 1958 establishing the full civil capacity of the married woman recognises her 'right to exercise a profession, an industry or a trade without the consent of the spouse' (article 215), subject to the spouse's right to go to court if he considers the activity likely to harm",
+   "claim_type": "comprehensive_statement",
+   "law": "Civil Code, former Art. 215 (law of 30 April 1958)",
+   "effect": "removes_restriction",
+   "rule_clause": "same_for_both_spouses",
+   "passage_date": null,
+   "promulgation_date": "1958-04-30",
+   "in_force_date": null,
+   "date_note": "Secondary source (Raucent 1986); earlier regime (1932 law) required husband's authorization with judicial override; 1958 law ended it, before 1970.",
+   "source_type": "scholarly",
+   "supports": "The 1958 law replaced the earlier husband-authorization rule with a free right to work, subject only to a recourse for serious harm; in force throughout 1970."
+  },
+  "C002": {
+   "id": "C002",
+   "agent": "Belgium/verifier",
+   "url": "https://www.actualitesdroitbelge.be/legislation/code-civil/code-civil---regime-primaire/article-216-du-code-civil",
+   "doc_sha256": "405145f3005e052d013089f9872047ab543f8ca31848eaa8c74e52bd99231061",
+   "doc_id": "D405145f300",
+   "quote": "§ 1. Chaque époux a le droit d'exercer une profession sans l'accord de son conjoint.\n\n  Toutefois, si celui-ci estime que cette activité est de nature à porter un préjudice sérieux à ses intérêts moraux ou matériels ou à ceux des enfants mineurs, il a un droit de recours devant le tribunal de [\n1\n la famille]",
+   "translation": "Para. 1. Each spouse has the right to exercise a profession without the agreement of his or her spouse. However, if the latter considers that the activity is likely to cause serious harm to his or her moral or material interests or those of minor children, he or she has a right of recourse to the family court.",
+   "claim_type": "provision_in_force",
+   "law": "Civil Code (old), Art. 216 para. 1, consolidated",
+   "effect": "does_not_restrict",
+   "rule_clause": "same_for_both_spouses",
+   "passage_date": null,
+   "promulgation_date": null,
+   "in_force_date": null,
+   "date_note": "Consolidated text on a commercial legal-news site, page dated 4 September 2014; the 'family court' wording post-dates 1976.",
+   "source_type": "other",
+   "supports": "Consolidated text of Art. 216 is gender-neutral; still symmetric."
+  },
+  "C003": {
+   "id": "C003",
+   "agent": "Belgium/verifier",
+   "url": "https://bib.kuleuven.be/rbib/collectie/archieven/boeken/jbb-reformedroits-1977.pdf",
+   "doc_sha256": "9496e8770c6668e70bfb2daca7c903663e748540d1b94ac5a585353f429e252b",
+   "doc_id": "D9496e8770c",
+   "quote": "l'ancien article 215 issu de la loi du 30 avril 1958 : chaque époux a le droit d'exercer",
+   "translation": "the former article 215 resulting from the law of 30 April 1958: each spouse has the right to exercise (a profession without the spouse's agreement)",
+   "claim_type": "provision_in_force",
+   "law": "Civil Code, former Art. 215 (law of 30 April 1958)",
+   "effect": "does_not_restrict",
+   "rule_clause": "same_for_both_spouses",
+   "passage_date": null,
+   "promulgation_date": "1958-04-30",
+   "in_force_date": null,
+   "date_note": "Secondary commentary (De Gavre and Lampe, 1977) reading the 1958 text, continuing 'une profession - quelle qu'elle soit - sans l'accord de son conjoint'; the 1958 gazette text was not retrieved.",
+   "source_type": "scholarly",
+   "supports": "In 1970 the Civil Code (1958 law) gave each spouse the right to practise a profession without the other's consent."
+  },
+  "C004": {
+   "id": "C004",
+   "agent": "Belgium/verifier",
+   "url": "https://bib.kuleuven.be/rbib/collectie/archieven/boeken/jbb-reformedroits-1977.pdf",
+   "doc_sha256": "9496e8770c6668e70bfb2daca7c903663e748540d1b94ac5a585353f429e252b",
+   "doc_id": "D9496e8770c",
+   "quote": "LOI DU 14 JUILLET 1976 RELATIVE",
+   "translation": "LAW OF 14 JULY 1976 CONCERNING (the respective rights and duties of spouses and matrimonial regimes)",
+   "claim_type": "enactment",
+   "law": "Law of 14 July 1976 on the respective rights and duties of spouses and matrimonial regimes (Moniteur belge 18 September 1976)",
+   "effect": "none",
+   "rule_clause": "not_applicable",
+   "passage_date": null,
+   "promulgation_date": "1976-07-14",
+   "in_force_date": null,
+   "date_note": "Gazette date 18 September 1976 per the book's heading; entry-into-force date not established; no status change results.",
+   "source_type": "scholarly",
+   "supports": "Identifies the 1976 law replacing arts 212-226 of the 1958 law."
+  },
+  "C005": {
+   "id": "C005",
+   "agent": "Belgium/verifier",
+   "url": "https://bib.kuleuven.be/rbib/collectie/archieven/boeken/jbb-reformedroits-1977.pdf",
+   "doc_sha256": "9496e8770c6668e70bfb2daca7c903663e748540d1b94ac5a585353f429e252b",
+   "doc_id": "D9496e8770c",
+   "quote": "Chaque époux a le droit d'exercer une profession",
+   "translation": "Each spouse has the right to exercise a profession",
+   "claim_type": "enactment",
+   "law": "Law of 14 July 1976, new Civil Code Art. 216 para. 1 (full text: without the spouse's agreement; recourse to court of first instance if serious harm)",
+   "effect": "does_not_restrict",
+   "rule_clause": "same_for_both_spouses",
+   "passage_date": null,
+   "promulgation_date": null,
+   "in_force_date": null,
+   "date_note": "Dates: see C004 (1976 law).",
+   "source_type": "statute_text",
+   "supports": "1976 text keeps a gender-neutral free right to work; recourse for serious harm open to either spouse."
+  },
+  "C006": {
+   "id": "C006",
+   "agent": "Belgium/verifier",
+   "url": "https://www.droitsquotidiens.be/fr/question/dois-je-avoir-laccord-de-mon-conjoint-pour-exercer-une-profession",
+   "doc_sha256": "b6cb8e4ad4d6e80b1b610bf22cc0b518623d8cb7f32a0c8800ddae59e374bf7e",
+   "doc_id": "Db6cb8e4ad4",
+   "quote": "Mise à jour : Mercredi 22 avril 2026",
+   "translation": "Updated: Wednesday 22 April 2026",
+   "claim_type": "comprehensive_statement",
+   "law": "Civil Code Art. 216 para. 1, per public legal-information service (Droits Quotidiens)",
+   "effect": "does_not_restrict",
+   "rule_clause": "same_for_both_spouses",
+   "passage_date": null,
+   "promulgation_date": null,
+   "in_force_date": null,
+   "date_note": "Page body (not in this quote, line-broken): 'Vous pouvez toujours choisir votre profession : sans l'accord de votre conjoint'; recourse to family court if serious harm to children or couple. Dated 2026.",
+   "source_type": "other",
+   "supports": "Recent source stating the law as it stands: no consent needed; symmetric recourse only."
+  }
+ },
+ "history": {
+  "status_on_1970_01_01": {
+   "status": "not_restricted",
+   "claim_ids": [
+    "C001",
+    "C003"
+   ],
+   "explanation": "The law of 30 April 1958 (former Civil Code art. 215) gave each spouse the right to practise a profession, industry or trade without the other's consent, with only a court recourse for the other spouse on serious harm to moral/material interests or minor children. Earlier husband-authorization rules (1932 law, Commercial Code art. 4) predate 1958. Sources are secondary commentaries quoting the 1958 text; the gazette text was not retrieved."
+  },
+  "changes": [],
+  "status_on_2024_12_31": "not_restricted",
+  "notes": "No change of status 1970-2024. The 14 July 1976 law (MB 18 Sept 1976) replaced arts 212-226 and merged old arts 215 and 216 into new art. 216, still symmetric (C005); consolidated text (C002, a legal-news site dated 2014, with 'tribunal de la famille') and a 2026 public information page (C006) show it unchanged. Not verified against the official Justel consolidation for 2024 (Justel page unreadable). Possible remark: a Justel snippet reported Constitutional Court judgment 36/2019 annulling something in art. 216; not verified, likely concerns the name clause or another point. 1958 art. 226quinquies (wife could not bind the community for her profession without husband's express consent, per Raucent) concerned property liability, not taking work; coded as not restricting, abolished 1976. Entry-into-force date of 1976 law not established. Old Civil Code art. 216 remained in 2023 per Femmes de Droit; new Book 2 title 3 (2022 law) concerns property relations.",
+  "open_questions": [
+   "Exact 1958 gazette text of art. 215 and 226quinquies not retrieved.",
+   "Entry-into-force date of the 1976 law not established.",
+   "Constitutional Court 36/2019 reference to art. 216 not checked."
+  ]
+ },
+ "fetches": 11,
+ "refusals": [
+  {
+   "tool": "fetch_document",
+   "reason": "The page has almost no extractable text (it may need JavaScript, or be a scanned image)."
+  },
+  {
+   "tool": "fetch_document",
+   "reason": "The page has almost no extractable text (it may need JavaScript, or be a scanned image)."
+  },
+  {
+   "tool": "record_claim",
+   "reason": "The quote is not in the archived text of this document. Copy it exactly (the part not found begins: \"le législa\\xadteur n'a guère innové par rapport à l'ancien article 215 issu de la l\")."
+  },
+  {
+   "tool": "record_claim",
+   "reason": "promulgation_date 1976-07-14: the year 1976 is not in this quote. Record only dates a quote shows: set it to null, or record a claim whose quote shows the date and name it in date_note (for example 'in force date: see C005')."
+  },
+  {
+   "tool": "record_claim",
+   "reason": "The quote is not in the archived text of this document. Copy it exactly (the part not found begins: 'Vous pouvez toujours choisir votre profession : sans l’accord de votre conjoint ')."
+  }
+ ]
+}

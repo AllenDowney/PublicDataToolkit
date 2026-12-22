@@ -1,0 +1,100 @@
+{
+ "C001": {
+  "supports": "partly",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "yes",
+  "reason": "Quote is the bill text read in the Chamber (and differs slightly: 'de las causas' in the context vs 'en las causas' in the quote); it shows a husband's objection with judge deciding, but not the enacted text. C003 shows Art. 170 reformed 1954 and repealed 1974 but not the 1954 wording or that it was in force on 1 Jan 1970. Effect (husband veto) is right."
+ },
+ "C002": {
+  "supports": "partly",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "yes",
+  "reason": "Bill text of Art. 169 shows the condition on the wife only (compatibility with the mission under Art. 168). Enactment text for 1954-1974 is not shown; C003 only shows 'reformado DOF 09-01-1954'. Effect and clause are right."
+ },
+ "C003": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Consolidated code shows Art. 169 now letting either spouse object, Art. 170 repealed, both annotated as reformed DOF 09-01-1954 and changed DOF 31-12-1974. Mutual objection is not a restriction. Publication date 1974-12-31 shown; the date note wrongly points to C004 for the transitory (it is in C005)."
+ },
+ "C004": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "yes",
+  "reason": "Committee text says the reformed Art. 169 gives men and women the same possibilities and the same right to object, and that Arts. 170 and 171 become unnecessary so repeal is proposed. Supports the stated intent. The date note refers to C004 for itself; the transitory is in C005."
+ },
+ "C005": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Quote shows the DOF 31 Dec 1974 decree entering into force sixty days after publication; 60 days after 31 Dec 1974 is 1 March 1975. That this decree is the one reforming Arts. 168-171 rests on the matching date in C003."
+ },
+ "C006": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Consolidated code updated to 23 Aug 2024 shows Art. 169 as reformed GODF 25 May 2000, letting both spouses perform any lawful activity subject only to Art. 168, which is equal for both. Publication date shown; no in-force date recorded."
+ },
+ "C007": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "yes",
+  "reason": "Art. 168 as consolidated gives both spouses equal authority in the home, so the cross-reference in Art. 169 imposes no wife-only condition. Reform note 25 May 2000 appears in the context."
+ },
+ "C008": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "yes",
+  "reason": "Thesis footnote gives the original 1928 Arts. 168-170 (wife in charge of household, work conditioned on that mission, husband may object) and says the 31 Dec 1974 reforms replaced them. The 1954 intermediate wording is not in this source, but the claim's note handles that."
+ },
+ "C009": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Art. 168 now gives equal authority, annotated 'reformado DOF 31-12-1974'; the prior wording (wife in charge) comes from C008. Publication date shown; in force date is not recorded in this claim."
+ },
+ "C010": {
+  "supports": "partly",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "yes",
+  "reason": "Quote shows Art. 8 repealed DOF 06-01-1954 and Art. 9 applying equally to both spouses. It does not show what Art. 8 said, and the context shows Art. 7 repealed only DOF 27-01-1970 (content unknown), so 'no married-woman provision by 1970' and 'restriction came from the civil code only' are not established."
+ },
+ "C011": {
+  "supports": "partly",
+  "effect_correct": true,
+  "dates_supported": "no",
+  "translation_ok": "yes",
+  "reason": "Quote and context show the amended Art. 4 (equality) and Art. 5 in the 1974 decree. The shown context does not include the decree date (27 Dec), the transitory article (in force next day), or any statement that the civil-code amendments were needed to implement it."
+ },
+ "C012": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "yes",
+  "reason": "Article states Art. 169 allowed work if her mission was not harmed, Art. 170 let the husband object with the judge deciding, and the provisions were repealed after the 1974 reforms. Effect (husband veto) is right."
+ },
+ "C013": {
+  "supports": "partly",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "yes",
+  "reason": "Art. 164 states equal rights and obligations, and the note shows the 1974 decree removed the Chapter on women's work. A text showing no marital-consent rule is not established by one article, and the 2024 currency (last reform date) is not in the shown context."
+ },
+ "C014": {
+  "supports": "partly",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Quote states that on 1 March 1975 several amendments to the Federal District civil code entered into force, consistent with 60 days after 31 Dec 1974. It does not name Arts. 169 and 170, so that those articles were replaced and repealed then rests on other claims."
+ }
+}

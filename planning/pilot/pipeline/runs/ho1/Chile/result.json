@@ -1,0 +1,704 @@
+{
+ "country": "Chile",
+ "prompt_version": "v3.1",
+ "config": {
+  "extractor": {
+   "model": "claude-opus-5-5",
+   "effort": "high",
+   "prompt": "extractor"
+  },
+  "verifier": {
+   "model": "claude-sonnet-5-5",
+   "effort": "high",
+   "prompt": "verifier"
+  },
+  "max_fetches": 45,
+  "max_searches": 50,
+  "max_turns": 90
+ },
+ "harness": "claude-code-subagents",
+ "agents": {
+  "extractor": {
+   "model": "claude-opus-5-5",
+   "history": {
+    "status_on_1970_01_01": {
+     "status": "restricted",
+     "claim_ids": [
+      "C001",
+      "C002",
+      "C003",
+      "C004"
+     ],
+     "explanation": "Civil Code Art. 150 as replaced by Ley 5.521 (published 19 December 1934) let a married woman work freely 'unless the judge, in summary proceedings and at the husband's request, prohibits it'. A husband's veto exercisable through a court counts as restricted under clause 1. Sources state that this power lasted until Ley 18.802 of 1989 (C003, C004, C005). The Commercial Code (Art. 11) refers married women traders to Art. 150 (C010)."
+    },
+    "changes": [
+     {
+      "in_force_date": "1989-09-09",
+      "passage_date": null,
+      "to_status": "not_restricted",
+      "law": "Ley 18.802 (published in the Diario Oficial 9 June 1989), Art. 1 No. 12, replacing Civil Code Art. 150",
+      "claim_ids": [
+       "C008",
+       "C006",
+       "C007",
+       "C003",
+       "C005"
+      ],
+      "explanation": "Ley 18.802 rewrote Art. 150 inciso 1 as 'La mujer casada de cualquiera edad podrá dedicarse libremente al ejercicio de un empleo, oficio, profesión o industria', dropping the husband's request for a judicial prohibition. It also ended the married woman's relative incapacity. The law took effect ninety days after publication (C007); C006 gives 9 September 1989. A literal count from 9 June gives 7 September, and some commentary says 8 September, so the date lies between 7 and 9 September 1989.",
+      "confidence": "high"
+     }
+    ],
+    "status_on_2024_12_31": "not_restricted",
+    "notes": "Continuity: the current Art. 150 text (BuscadorCivil, citing the BCN text in force, read November 2026; C009) and the consolidated DFL 1 of 2000 (SUSESO; C008) keep the 1989 wording. The 2024 Labour Code exempts a married woman from the authorization adolescents need to sign an employment contract, deferring to Art. 150 (C013). Not coded, but noted: (1) Commercial Code Art. 338 still lets a married woman of 17 or more serve as a 'factor' (commercial manager) only if her husband expressly authorizes it. This is occupation-specific and in tension with Art. 150 after 1989 (C011). (2) Commercial Code Art. 349 (Ley 12.588, 1957) requires the husband's authorization for a wife not totally separated in property to form a general partnership. This limits one kind of contract, not employment or trade as such (C012). (3) Until 1989 the husband was head of the conjugal partnership and the wife in community of property was relatively incapable (Art. 137). Art. 150 applied 'notwithstanding Art. 137' for work. I could not fetch the text of Ley 18.802 itself, because BCN LeyChile is behind a script or human check. Its content and dates rest on the consolidated code margin notes and on secondary sources.",
+    "open_questions": [
+     "Exact in-force day of Ley 18.802: 7, 8 or 9 September 1989 (90 days after 9 June 1989 publication).",
+     "Whether Commercial Code Art. 338 (husband's authorization for a married woman to act as factor) should count as a residual husband's veto after 1989, or is superseded by Civil Code Art. 150."
+    ]
+   },
+   "claims": {
+    "C001": {
+     "id": "C001",
+     "agent": "Chile/extractor",
+     "url": "https://www.memoriachilena.gob.cl/archivos2/pdfs/MC0077874.pdf",
+     "doc_sha256": "c262ac411f11206b7f1ba1e9ed7e66af54e6e55378b6921c3038d7897e9dcb3c",
+     "doc_id": "Dc262ac411f",
+     "quote": "\"Artículo 150. No obstante lo dispuesto\nen el artículo 137, la mujer casada de cual\nquiera edad podrá dedicarse libremente al\nejercicio de\" un empleo, oficio, profesión o\nindustria, a menos que el juez, en juicio su\nmario y a petición del marido, se lo prohiba.",
+     "translation": "Article 150. Notwithstanding article 137, a married woman of any age may freely engage in an employment, trade, profession or industry, unless the judge, in summary proceedings and at the husband's request, prohibits her from doing so.",
+     "claim_type": "enactment",
+     "law": "Ley 5.521 (1934), Art. 1, replacing Civil Code Art. 150",
+     "effect": "restricts",
+     "rule_clause": "husband_veto",
+     "passage_date": null,
+     "promulgation_date": null,
+     "in_force_date": null,
+     "date_note": "Published in the Diario Oficial on 19 December 1934 (see C002); its continuation to 1989 is shown by C003, C004 and C005.",
+     "source_type": "official_gazette",
+     "supports": "The Civil Code Art. 150 enacted in 1934 let the husband ask a judge to prohibit his wife's employment, trade, profession or industry: a husband's veto exercisable through a court."
+    },
+    "C002": {
+     "id": "C002",
+     "agent": "Chile/extractor",
+     "url": "https://www.memoriachilena.gob.cl/archivos2/pdfs/MC0077874.pdf",
+     "doc_sha256": "c262ac411f11206b7f1ba1e9ed7e66af54e6e55378b6921c3038d7897e9dcb3c",
+     "doc_id": "Dc262ac411f",
+     "quote": "(Publicada en el Diario Oficial, de 19 de Diciembre de 1934)",
+     "translation": "(Published in the Diario Oficial of 19 December 1934)",
+     "claim_type": "dating_evidence",
+     "law": "Ley 5.521 (1934)",
+     "effect": "none",
+     "rule_clause": "not_applicable",
+     "passage_date": null,
+     "promulgation_date": null,
+     "in_force_date": null,
+     "date_note": "Publication date 1934-12-19 shown in the quote; this official edition of Ley 5.521 is the source of C001.",
+     "source_type": "official_gazette",
+     "supports": "Ley 5.521, which introduced the husband's judicial veto in Art. 150, was published on 19 December 1934, long before 1970."
+    },
+    "C003": {
+     "id": "C003",
+     "agent": "Chile/extractor",
+     "url": "https://fc.aulavirtualpucv.cl/pluginfile.php/108862/mod_resource/content/1/el_patrimonio_reservado_de_la_mujer_casada_en_sociedad_conyugal.html",
+     "doc_sha256": "25cbb0981525fd17b1115a5fd932d50dce77d52d562c7642ec480b0bf192ac03",
+     "promulgation_date": null,
+     "claim_type": "comprehensive_statement",
+     "rule_clause": "husband_veto",
+     "doc_id": "D25cbb09815",
+     "quote": "solo la Ley Nº 18.802 de 1989 suprimió el derecho del marido a oponerse a que al mujer trabaje.",
+     "source_type": "scholarly",
+     "passage_date": "1989",
+     "translation": "only Law No. 18,802 of 1989 abolished the husband's right to object to the woman working.",
+     "effect": "removes_restriction",
+     "law": "Civil Code Art. 150 (Ley 5.521 of 1934 to Ley 18.802 of 1989)",
+     "date_note": "Year 1989 shown in quote; in force date: see C006 and C007.",
+     "supports": "A Pontificia Universidad Católica de Valparaíso course text states the husband's right to object to his wife working, kept after 1934, lasted until Ley 18.802 of 1989 abolished it.",
+     "in_force_date": null,
+     "revisions": [
+      {
+       "date_note": "Year 1989 shown in quote; in force date: see C005 and C006."
+      }
+     ]
+    },
+    "C004": {
+     "id": "C004",
+     "agent": "Chile/extractor",
+     "url": "https://www.bcn.cl/laborparlamentaria/participacion?idParticipacion=1640932",
+     "doc_sha256": "a04f125c1a5cc3ccc00cb108e2a51dd23c4114fd142a292a33487dd61d76787b",
+     "doc_id": "Da04f125c1a",
+     "quote": "se permitió que ésta pudiera ejercer libremente un trabajo, profesión o empleo a menos de prohibición decretada por el Juez a petición del marido",
+     "translation": "she was allowed freely to carry on a job, profession or employment unless prohibited by the judge at the husband's request",
+     "claim_type": "comprehensive_statement",
+     "law": "Civil Code Art. 150 (patrimonio reservado, 1934)",
+     "effect": "restricts",
+     "rule_clause": "husband_veto",
+     "passage_date": null,
+     "promulgation_date": null,
+     "in_force_date": null,
+     "date_note": "Statement in a Chamber of Deputies motion of 4 October 1995 describing the 1934 reform; see C001 for the enacted text.",
+     "source_type": "government_publication",
+     "supports": "A 1995 Chamber of Deputies document describes the pre-1989 Art. 150 rule: the wife could work unless a judge prohibited it at the husband's request."
+    },
+    "C005": {
+     "id": "C005",
+     "agent": "Chile/extractor",
+     "url": "https://www.bcn.cl/laborparlamentaria/participacion?idParticipacion=1640932",
+     "doc_sha256": "a04f125c1a5cc3ccc00cb108e2a51dd23c4114fd142a292a33487dd61d76787b",
+     "passage_date": null,
+     "supports": "A 1995 Chamber of Deputies document states the husband's power to oppose his wife's work was abolished in 1989.",
+     "date_note": "Year only; exact in force date: see C006 and C007.",
+     "quote": "patrimonio que desde 1989, al suprimirse la facultad del marido a oponerse al ejercicio de ciertos trabajos por la mujer, ha ganado aún más importancia.",
+     "effect": "removes_restriction",
+     "translation": "an estate which since 1989, when the husband's power to oppose the woman's exercise of certain work was abolished, has gained even more importance.",
+     "law": "Ley 18.802 (1989), Civil Code Art. 150",
+     "claim_type": "dating_evidence",
+     "rule_clause": "husband_veto",
+     "promulgation_date": null,
+     "source_type": "government_publication",
+     "in_force_date": "1989",
+     "doc_id": "Da04f125c1a",
+     "revisions": [
+      {
+       "date_note": "Year only; exact in force date: see C006 and C007."
+      }
+     ]
+    },
+    "C006": {
+     "id": "C006",
+     "agent": "Chile/extractor",
+     "url": "https://www.bcn.cl/laborparlamentaria/participacion?idParticipacion=1640932",
+     "doc_sha256": "a04f125c1a5cc3ccc00cb108e2a51dd23c4114fd142a292a33487dd61d76787b",
+     "doc_id": "Da04f125c1a",
+     "quote": "La última reforma del Código Civil la introdujo la ley 18.802 publicada en el Diario Oficial de 9 de junio de 1989 vigente desde el 9 de septiembre del mismo año.",
+     "translation": "The latest reform of the Civil Code was introduced by Law 18,802, published in the Diario Oficial of 9 June 1989, in force from 9 September of the same year.",
+     "claim_type": "dating_evidence",
+     "law": "Ley 18.802 (1989)",
+     "effect": "none",
+     "rule_clause": "not_applicable",
+     "passage_date": null,
+     "promulgation_date": null,
+     "in_force_date": "1989-09-09",
+     "date_note": "Published 1989-06-09 (Diario Oficial); in force 1989-09-09 per this quote (a Universidad Gabriela Mistral commission quoted in a 1995 Chamber of Deputies motion). C007 gives the 90-day rule; a literal count from 9 June gives 7 September and other commentary cites 8 September.",
+     "source_type": "government_publication",
+     "supports": "Ley 18.802 was published on 9 June 1989 and entered into force in September 1989 (stated as 9 September)."
+    },
+    "C007": {
+     "id": "C007",
+     "agent": "Chile/extractor",
+     "url": "https://derecho.udd.cl/actualidad-juridica/files/2021/01/AJ-Num-10-P13.pdf",
+     "doc_sha256": "07c4275950f6f4c364c5953a9ba4967ab38d6f91b823ab792de8f87e33d48306",
+     "doc_id": "D07c4275950",
+     "quote": "A partir de la Ley N° 18.802, de 9 de junio de 1989, que entró en vigencia \nnoventa días después de su publicación, salvo algunas disposiciones con­\ntempladas en el artículo 5o de la misma ley",
+     "translation": "Starting with Law No. 18,802 of 9 June 1989, which entered into force ninety days after its publication, except for some provisions listed in article 5 of the same law",
+     "claim_type": "dating_evidence",
+     "law": "Ley 18.802 (1989)",
+     "effect": "none",
+     "rule_clause": "not_applicable",
+     "passage_date": null,
+     "promulgation_date": null,
+     "in_force_date": "1989-09",
+     "date_note": "Ninety days after publication on 1989-06-09 gives early September 1989 (7-9 September depending on the count); see C006.",
+     "source_type": "scholarly",
+     "supports": "Ley 18.802 (9 June 1989) entered into force ninety days after publication, i.e. in September 1989."
+    },
+    "C008": {
+     "id": "C008",
+     "agent": "Chile/extractor",
+     "url": "https://www.suseso.gob.cl/612/w3-propertyvalue-162542.html",
+     "doc_sha256": "f74fc883b4216055190ad3f5065d81c433ef8f8445284b37382a2e6f5e930f91",
+     "doc_id": "Df74fc883b4",
+     "quote": "Art. 150. La mujer casada de cualquiera edad podrá             L. 18.802\ndedicarse libremente al ejercicio de un empleo, oficio,             Art. 1º, Nº 12\nprofesión o industria.",
+     "translation": "Art. 150. A married woman of any age may freely engage in an employment, trade, profession or industry. [margin: Law 18,802, Art. 1, No. 12]",
+     "claim_type": "amendment_or_repeal",
+     "law": "Ley 18.802, Art. 1 No. 12, replacing Civil Code Art. 150 (consolidated in DFL 1 of 2000, Ministry of Justice)",
+     "effect": "removes_restriction",
+     "rule_clause": "husband_veto",
+     "passage_date": null,
+     "promulgation_date": null,
+     "in_force_date": null,
+     "date_note": "in force date: see C006 and C007 (September 1989).",
+     "source_type": "government_publication",
+     "supports": "The consolidated Civil Code (DFL 1 of 2000) shows Art. 150 inciso 1 in the wording given by Ley 18.802 Art. 1 No. 12, which dropped the clause letting a judge prohibit the wife's work at the husband's request."
+    },
+    "C009": {
+     "id": "C009",
+     "agent": "Chile/extractor",
+     "url": "https://buscadorcivil.cl/articulo/codigo-civil/150",
+     "doc_sha256": "ed4e556e31b2da6c2d7ae1d57fef77f3a3c69dfad544b1ec3ffb886194245ba7",
+     "doc_id": "Ded4e556e31",
+     "quote": "Art. 150. La mujer casada de cualquiera edad podrá dedicarse libremente al ejercicio de un empleo, oficio, profesión o industria.",
+     "translation": "Art. 150. A married woman of any age may freely engage in an employment, trade, profession or industry.",
+     "claim_type": "provision_in_force",
+     "law": "Civil Code Art. 150 (current text)",
+     "effect": "does_not_restrict",
+     "rule_clause": "other",
+     "passage_date": null,
+     "promulgation_date": null,
+     "in_force_date": null,
+     "date_note": "The page states the text is the one in force per the Biblioteca del Congreso Nacional, read on 6 November 2026; it covers 31 December 2024. Wording dates from Ley 18.802 (see C008).",
+     "source_type": "other",
+     "supports": "The current Civil Code Art. 150 lets a married woman freely take any employment, trade, profession or industry, with no husband's veto; the 1989 rule remains in force through 2024."
+    },
+    "C010": {
+     "id": "C010",
+     "agent": "Chile/extractor",
+     "url": "https://www.cmfchile.cl/transparencia/documentos/codigo_de_comercio.pdf",
+     "doc_sha256": "a1e6fd03da9280ed2b3ac193b5b3097be6cf10566405d72c4710c20ec9d5a346",
+     "doc_id": "Da1e6fd03da",
+     "quote": "Art. 11. La mujer casada comerciante se regirá por lo\ndispuesto en el artículo 150 del Código Civil.",
+     "translation": "Art. 11. A married woman trader shall be governed by Article 150 of the Civil Code.",
+     "claim_type": "context",
+     "law": "Commercial Code Art. 11 (as amended by Ley 5.521, 1934)",
+     "effect": "none",
+     "rule_clause": "not_applicable",
+     "passage_date": null,
+     "promulgation_date": null,
+     "in_force_date": null,
+     "date_note": "Margin notes in this BCN consolidation (generated 5 Nov 2014) show the wording from Ley 5.521 (D.O. 19.12.1934) and that Ley 18.802 (published 09.06.1989) repealed its second paragraph.",
+     "source_type": "government_publication",
+     "supports": "The Commercial Code defers to Civil Code Art. 150 for married women traders, so Art. 150 governs her pursuit of trade both before and after 1989."
+    },
+    "C011": {
+     "id": "C011",
+     "agent": "Chile/extractor",
+     "url": "https://www.cmfchile.cl/transparencia/documentos/codigo_de_comercio.pdf",
+     "doc_sha256": "a1e6fd03da9280ed2b3ac193b5b3097be6cf10566405d72c4710c20ec9d5a346",
+     "doc_id": "Da1e6fd03da",
+     "quote": "Art. 338. Puede ser factor toda persona que tenga           NOTA\nla libre administración de sus bienes.\n    Sin embargo, pueden serlo el hijo de familia, el \nmenor emancipado y la mujer casada que hubieren cumplido \ndiecisiete años, siendo autorizados expresamente por su \npadre, curador o marido para contratar con el comitente \ny desempeñar la factoría.",
+     "translation": "Art. 338. Any person who has free administration of his property may be a factor (commercial manager). However, a child under parental authority, an emancipated minor and a married woman who have reached seventeen may be factors if expressly authorized by their father, guardian or husband to contract with the principal and act as factor.",
+     "claim_type": "context",
+     "law": "Commercial Code Art. 338",
+     "effect": "none",
+     "rule_clause": "occupation_specific",
+     "passage_date": null,
+     "promulgation_date": null,
+     "in_force_date": null,
+     "date_note": "Text as in a BCN consolidation generated 5 Nov 2014; enactment date of this wording not established.",
+     "source_type": "government_publication",
+     "supports": "The Commercial Code still contains a husband's-authorization rule for one particular position (factor) for a married woman who lacks free administration of her property; this is occupation-specific and in tension with Civil Code Art. 150, so it is noted, not coded."
+    },
+    "C012": {
+     "id": "C012",
+     "agent": "Chile/extractor",
+     "url": "https://www.cmfchile.cl/transparencia/documentos/codigo_de_comercio.pdf",
+     "doc_sha256": "a1e6fd03da9280ed2b3ac193b5b3097be6cf10566405d72c4710c20ec9d5a346",
+     "doc_id": "Da1e6fd03da",
+     "quote": "El menor adulto y la mujer casada que no esté               LEY 12588\ntotalmente separada de bienes necesitan autorización            Art. único\nespecial para celebrar una sociedad colectiva.                  D.O. 21.10.1957\n    La autorización del menor será conferida por la \njusticia ordinaria, y la de la mujer casada por su \nmarido.",
+     "translation": "An adult minor and a married woman who is not totally separated in property need special authorization to enter into a general partnership. The minor's authorization is given by the ordinary courts, and the married woman's by her husband.",
+     "claim_type": "context",
+     "law": "Commercial Code Art. 349 (Ley 12.588, D.O. 21.10.1957)",
+     "effect": "none",
+     "rule_clause": "other",
+     "passage_date": null,
+     "promulgation_date": null,
+     "in_force_date": "1957-10-21",
+     "date_note": "Wording from Ley 12.588, D.O. 21 October 1957, per the margin note; still shown in the 2014 consolidation.",
+     "source_type": "government_publication",
+     "supports": "A married woman in community of property needs her husband's authorization to form a general partnership (sociedad colectiva); this is a limit on one type of contract, not on taking a job or pursuing a trade, and is noted, not coded."
+    },
+    "C013": {
+     "id": "C013",
+     "agent": "Chile/extractor",
+     "url": "https://www.dt.gob.cl/portal/1626/articles-95516_recurso_1.pdf",
+     "doc_sha256": "d5ca6b141b5695ea32750ccbfb90bfccac4c599bc2d1edd6d098a28f43633abe",
+     "doc_id": "Dd5ca6b141b",
+     "quote": "La autorización exigida no se aplicará a la mujer casada en sociedad conyugal, quien se regirá al \nrespecto por lo previsto en el artículo 150 del Código Civil.",
+     "translation": "The required authorization shall not apply to a married woman under community of property, who shall be governed in this respect by Article 150 of the Civil Code.",
+     "claim_type": "context",
+     "law": "Labour Code Art. 14(b) (Dirección del Trabajo edition updated to 26 August 2024)",
+     "effect": "does_not_restrict",
+     "rule_clause": "other",
+     "passage_date": null,
+     "promulgation_date": null,
+     "in_force_date": null,
+     "date_note": "Edition updated to 26 August 2024; the provision concerns adolescents' need for authorization to work.",
+     "source_type": "government_publication",
+     "supports": "The Labour Code in force in 2024 exempts a married woman (even an adolescent) from the authorization otherwise required to sign an employment contract, deferring to Civil Code Art. 150."
+    }
+   },
+   "refusals": [
+    {
+     "tool": "fetch_document",
+     "reason": "HTTP 401; the site requires a human check"
+    },
+    {
+     "tool": "fetch_document",
+     "reason": "Unsupported content type: application/json; charset=utf-8"
+    },
+    {
+     "tool": "fetch_document",
+     "reason": "HTTP 403; the site requires a human check"
+    },
+    {
+     "tool": "fetch_document",
+     "reason": "HTTP 403; browser retry failed (Error)"
+    },
+    {
+     "tool": "fetch_document",
+     "reason": "HTTP 403; the site requires a human check"
+    }
+   ],
+   "check": {
+    "verdicts": {
+     "C001": {
+      "supports": "yes",
+      "effect_correct": true,
+      "dates_supported": "yes",
+      "translation_ok": "yes",
+      "reason": "Art. 150 as replaced by Ley 5.521 Art. 1 lets a judge prohibit the wife's work at the husband's request; husband veto via court. Dates covered by C002-C005."
+     },
+     "C002": {
+      "supports": "yes",
+      "effect_correct": true,
+      "dates_supported": "yes",
+      "translation_ok": "yes",
+      "reason": "Official edition header states publication in the Diario Oficial of 19 Dec 1934."
+     },
+     "C003": {
+      "supports": "yes",
+      "effect_correct": true,
+      "dates_supported": "yes",
+      "translation_ok": "yes",
+      "reason": "Text says only Ley 18.802 of 1989 abolished the husband's right to object to her work; in-force date covered by C006/C007."
+     },
+     "C004": {
+      "supports": "yes",
+      "effect_correct": true,
+      "dates_supported": "none_recorded",
+      "translation_ok": "yes",
+      "reason": "Passage describes the 1934 reform: she may work freely unless the judge prohibits at the husband's request."
+     },
+     "C005": {
+      "supports": "yes",
+      "effect_correct": true,
+      "dates_supported": "yes",
+      "translation_ok": "yes",
+      "reason": "Text says that since 1989 the husband's power to oppose her work was suppressed."
+     },
+     "C006": {
+      "supports": "yes",
+      "effect_correct": true,
+      "dates_supported": "yes",
+      "translation_ok": "yes",
+      "reason": "Quote states publication 9 June 1989 and in force from 9 September 1989."
+     },
+     "C007": {
+      "supports": "yes",
+      "effect_correct": true,
+      "dates_supported": "yes",
+      "translation_ok": "yes",
+      "reason": "Quote says Ley 18.802 of 9 June 1989 entered into force ninety days after publication."
+     },
+     "C008": {
+      "supports": "yes",
+      "effect_correct": true,
+      "dates_supported": "yes",
+      "translation_ok": "yes",
+      "reason": "Consolidated DFL 1 of 2000 text of Art. 150 has no judicial prohibition clause, margin cites L. 18.802 Art. 1 No. 12."
+     },
+     "C009": {
+      "supports": "partly",
+      "effect_correct": true,
+      "dates_supported": "none_recorded",
+      "translation_ok": "yes",
+      "reason": "Text of Art. 150 shows no veto, but the context shown does not establish that it is the text in force through 2024 (the BCN/read-date statement is not in the excerpt)."
+     },
+     "C010": {
+      "supports": "yes",
+      "effect_correct": true,
+      "dates_supported": "none_recorded",
+      "translation_ok": "yes",
+      "reason": "Art. 11 first paragraph defers to Civil Code Art. 150; margin shows Ley 5521 and that Ley 18.802 repealed only the second paragraph."
+     },
+     "C011": {
+      "supports": "yes",
+      "effect_correct": true,
+      "dates_supported": "none_recorded",
+      "translation_ok": "yes",
+      "reason": "Art. 338 lets a married woman be a factor only if expressly authorized by her husband; occupation-specific, so noted not coded. Text is from 2014 consolidation."
+     },
+     "C012": {
+      "supports": "yes",
+      "effect_correct": true,
+      "dates_supported": "yes",
+      "translation_ok": "yes",
+      "reason": "Art. 349 requires husband's authorization for a married woman not totally separated in property to enter a sociedad colectiva; margin shows Ley 12588 D.O. 21.10.1957. A contract limit, not employment."
+     },
+     "C013": {
+      "supports": "partly",
+      "effect_correct": true,
+      "dates_supported": "none_recorded",
+      "translation_ok": "yes",
+      "reason": "Quote exempts the married woman in community of property from the authorization and defers to Art. 150; the context shown does not show the 26 Aug 2024 edition date, so in-force-in-2024 is not shown."
+     }
+    }
+   },
+   "totals": {
+    "tokens": 72356,
+    "tool_uses": 49,
+    "seconds": 524,
+    "model": "opus (Claude Code subagent)",
+    "fetches": 21,
+    "claims": 13,
+    "refusals": 5,
+    "stop": "done"
+   }
+  },
+  "verifier": {
+   "model": "claude-sonnet-5-5",
+   "history": {
+    "status_on_1970_01_01": {
+     "status": "restricted",
+     "claim_ids": [
+      "C001"
+     ],
+     "explanation": "Civil Code Art. 150 as rewritten by Ley 5.521 (1934) let the wife work freely but allowed the husband to ask a judge, in summary proceedings, to forbid it (husband's veto subject to court). It stayed so until Ley 18.802 (1989). Primary text of the pre-1989 article was not retrievable; reliance on a secondary source (BCN legislative review)."
+    },
+    "changes": [
+     {
+      "in_force_date": "1989-09-08",
+      "passage_date": null,
+      "to_status": "not_restricted",
+      "law": "Ley 18.802 (D.O. 9 June 1989), Art. 1 No. 12 replacing Civil Code Art. 150; Art. 4 amending Commercial Code Art. 11",
+      "claim_ids": [
+       "C004",
+       "C002",
+       "C005"
+      ],
+      "explanation": "Ley 18.802 removed the husband's power to have the judge prohibit the wife's work; Art. 150 now says she may freely engage in any job, trade, profession or industry. Published 9 June 1989, in force 90 days after publication (Art. 5); secondary commentary gives 8 September 1989 (a computation could give 7 September).",
+      "confidence": "medium"
+     }
+    ],
+    "status_on_2024_12_31": "not_restricted",
+    "notes": "Commercial Code Art. 11 (1934) refers married women merchants to CC Art. 150; Art. 14 says a married woman is not a merchant unless her trade is separate from her husband's (noted, not coded). Under sociedad conyugal the husband administers marital property and the wife's earnings form a reserved patrimony (Art. 150); not coded. Current text verified only via an unofficial site edited Sept 2024 (C006) and the 2001 consolidated text (C005); BCN LeyChile was not retrievable. Pre-1989 Art. 150 wording comes from secondary sources.",
+    "open_questions": [
+     "Exact entry-into-force day of Ley 18.802 (7 or 8 Sept 1989).",
+     "Primary text of pre-1989 Art. 150 not quoted.",
+     "Whether Commercial Code Art. 14 is a residual restriction."
+    ]
+   },
+   "claims": {
+    "C001": {
+     "id": "C001",
+     "agent": "Chile/verifier",
+     "url": "https://archivos.lyd.org/lyd/biblio/RL-997-7567-07-Sociedad%20Conyugal.pdf",
+     "doc_sha256": "bb3fd22c7b3ae6e7019393f7c4159803ca2eb9ae5a31010b5406078a1c21b648",
+     "doc_id": "Dbb3fd22c7b",
+     "quote": "Fue en 1934 cuando la ley Nº 5.521, de 9 de diciembre de ese año, introdujo \ndiversas modificaciones al Código Civil y dio una nueva redacción al artículo \n150, manteniendo no obstante, la facultad del marido de pedir al juez que le \nprohibiera a la mujer trabajar separadamente.",
+     "translation": "In 1934 Law 5.521 gave Article 150 a new wording, while keeping the husband's power to ask the judge to forbid his wife to work separately.",
+     "claim_type": "provision_in_force",
+     "law": "Código Civil, Art. 150 (as rewritten by Ley 5.521, 1934)",
+     "effect": "restricts",
+     "rule_clause": "husband_veto",
+     "passage_date": null,
+     "promulgation_date": null,
+     "in_force_date": null,
+     "date_note": "Secondary source (BCN-type legislative review, 2011); the 1934 text itself was not retrievable. Year 1934 is the law's date; exact in-force date not shown.",
+     "source_type": "government_publication",
+     "supports": "Art. 150 as in force until 1989 let the husband ask a judge to forbid the wife's separate work (husband's veto, subject to court)."
+    },
+    "C002": {
+     "id": "C002",
+     "agent": "Chile/verifier",
+     "url": "https://archivos.lyd.org/lyd/biblio/RL-997-7567-07-Sociedad%20Conyugal.pdf",
+     "doc_sha256": "bb3fd22c7b3ae6e7019393f7c4159803ca2eb9ae5a31010b5406078a1c21b648",
+     "doc_id": "Dbb3fd22c7b",
+     "quote": "Las leyes Nºs 18.802 y 19.221 completaron la redacción actual del artículo \n150, que consagra el derecho de dedicarse libremente a ejercer un empleo, \noficio, profesión o industria, sin que el marido ni el juez de lo puedan prohibir.",
+     "translation": "Laws 18.802 and 19.221 completed the current wording of Article 150, which enshrines the right to engage freely in a job, trade, profession or industry, without the husband or the judge being able to forbid it.",
+     "claim_type": "amendment_or_repeal",
+     "law": "Ley 18.802 amending Código Civil Art. 150",
+     "effect": "removes_restriction",
+     "rule_clause": "husband_veto",
+     "passage_date": null,
+     "promulgation_date": null,
+     "in_force_date": null,
+     "date_note": "Secondary source; no date shown. Date of Ley 18.802: see Código de Comercio claim.",
+     "source_type": "government_publication",
+     "supports": "Ley 18.802 (with 19.221) removed the husband's/judge's power to prohibit the wife's work."
+    },
+    "C003": {
+     "id": "C003",
+     "agent": "Chile/verifier",
+     "url": "https://www.projurepucv.cl/index.php/rderecho/article/download/310/286/1153",
+     "doc_sha256": "8c1310ce986d5a262984347c843b0dc38e7df384ccf54a2922cb2345ac7c53cb",
+     "doc_id": "D8c1310ce98",
+     "quote": "Desde la vigencia de la Ley 18.802, la mujer es plenamente capaz (art. 2°)",
+     "translation": "Since Law 18.802 came into force, the married woman is fully capable (art. 2).",
+     "claim_type": "comprehensive_statement",
+     "law": "Ley 18.802, Art. 2",
+     "effect": "removes_restriction",
+     "rule_clause": "not_applicable",
+     "passage_date": null,
+     "promulgation_date": null,
+     "in_force_date": null,
+     "date_note": "No date in quote.",
+     "source_type": "scholarly",
+     "supports": "Scholarly reading that Ley 18.802 ended the wife's incapacity (context for the end of marital controls)."
+    },
+    "C004": {
+     "id": "C004",
+     "agent": "Chile/verifier",
+     "url": "https://docs.chile.justia.com/nacionales/codigos/codigo-de-comercio.pdf",
+     "doc_sha256": "0be7214e87df9a309e931abd6a559728075b71992a31a5a663a73a5fb545b0ad",
+     "supports": "Ley 18.802 was published 9 June 1989 and took effect 90 days after publication; commercial code Art. 11 routes married women merchants to CC Art. 150 (since Ley 5.521, 1934).",
+     "law": "Ley 18.802, Arts. 4 and 5; Código de Comercio Art. 11",
+     "promulgation_date": null,
+     "translation": "Art. 11. The married woman merchant is governed by Art. 150 of the Civil Code. [Second paragraph repealed by Law 18.802, Art. 4, D.O. 9.6.1989.] Note: Art. 5 of Law 18.802, published 9.6.1989, provided the modification takes effect ninety days after its publication.",
+     "effect": "removes_restriction",
+     "passage_date": null,
+     "doc_id": "D0be7214e87",
+     "quote": "Art. 11. La mujer casada comerciante se regirá por                   LEY 5521\nlo dispuesto en el artículo 150 del Código Civil.                        Art. 2º\n     INCISO DEROGADO                                                     LEY 18802\n                                                                         Art. cuarto\n                                                                         D.O. 09.06.1989\n                                                                         NOTA\nNOTA:\n    El artículo quinto de la LEY 18802, publicada el \n09.06.1989, dispuso que la modificación introducida \nal presente artículo regirá noventa días después de \nsu publicación.",
+     "in_force_date": "1989-09-08",
+     "date_note": "Quote shows publication 09.06.1989 and entry into force 90 days later; 8 September 1989 is the day given by secondary commentary (computation could give 7 September).",
+     "source_type": "statute_text",
+     "claim_type": "dating_evidence",
+     "rule_clause": "not_applicable",
+     "revisions": [
+      {
+       "in_force_date": null,
+       "promulgation_date": null,
+       "date_note": "Published 1989-06-09; in force 90 days later (about 1989-09-07/08; secondary sources say 8 September). Exact day not stated in quote."
+      }
+     ]
+    },
+    "C005": {
+     "id": "C005",
+     "agent": "Chile/verifier",
+     "url": "https://www.acnur.org/fileadmin/Documentos/BDL/2002/0889.pdf?view=1",
+     "doc_sha256": "5d3bdc4aa5c0d9ceb557bee338881c28c5da80f4e8bd491d019dab092c156cb4",
+     "doc_id": "D5d3bdc4aa5",
+     "quote": "Art. 150. La mujer casada de cualquiera edad          L. 18.802\npodrá dedicarse libremente al ejercicio de un empleo,      Art. 1º, Nº 12\noficio, profesión o industria.",
+     "translation": "Art. 150. A married woman of any age may freely engage in a job, trade, profession or industry. [Source note: Law 18.802, Art. 1, No. 12]",
+     "claim_type": "provision_in_force",
+     "law": "Código Civil, Art. 150, first paragraph (as replaced by Ley 18.802, 1989)",
+     "effect": "does_not_restrict",
+     "rule_clause": "not_applicable",
+     "passage_date": null,
+     "promulgation_date": null,
+     "in_force_date": null,
+     "date_note": "Consolidated text (modified through Ley 19.741 of 2001); in force date of Ley 18.802: see C004.",
+     "source_type": "statute_text",
+     "supports": "After Ley 18.802 Art. 150 gives the wife free exercise of employment with no husband/judge prohibition."
+    },
+    "C006": {
+     "id": "C006",
+     "agent": "Chile/verifier",
+     "url": "https://derechopedia.cl/Art%C3%ADculo_150_del_C%C3%B3digo_Civil",
+     "doc_sha256": "530844f102cf9e3539e92039e4552b9e360037c4616af156b7c709772053a960",
+     "doc_id": "D530844f102",
+     "quote": "La mujer casada de cualquiera edad podrá dedicarse libremente al ejercicio de un empleo, oficio, profesión o industria.",
+     "translation": "A married woman of any age may freely engage in a job, trade, profession or industry.",
+     "claim_type": "provision_in_force",
+     "law": "Código Civil, Art. 150 (current text, page last edited 29 Sep 2024)",
+     "effect": "does_not_restrict",
+     "rule_clause": "not_applicable",
+     "passage_date": null,
+     "promulgation_date": null,
+     "in_force_date": null,
+     "date_note": "Page last edited 29 Sep 2024; unofficial site, secondary reproduction of current article.",
+     "source_type": "other",
+     "supports": "Art. 150 reads without husband veto as of 2024 (continuity to 2024-12-31; official BCN consolidated version not retrievable)."
+    }
+   },
+   "refusals": [
+    {
+     "tool": "fetch_document",
+     "reason": "HTTP 405"
+    },
+    {
+     "tool": "fetch_document",
+     "reason": "HTTP 401; the site requires a human check"
+    },
+    {
+     "tool": "fetch_document",
+     "reason": "HTTP 403; the site requires a human check"
+    },
+    {
+     "tool": "fetch_document",
+     "reason": "Network error: ConnectError"
+    },
+    {
+     "tool": "fetch_document",
+     "reason": "HTTP 403; the site requires a human check"
+    },
+    {
+     "tool": "fetch_document",
+     "reason": "HTTP 503; the site requires a human check"
+    },
+    {
+     "tool": "submit_history",
+     "reason": "Change 1: cite at least one claim whose quote shows the in-force date 1989-09-08 (and records it as in_force_date)."
+    }
+   ],
+   "check": {
+    "verdicts": {
+     "C001": {
+      "supports": "yes",
+      "effect_correct": true,
+      "dates_supported": "none_recorded",
+      "translation_ok": "yes",
+      "reason": "Context states Ley 5.521 (9 Dec 1934) rewrote Art. 150 while keeping the husband's power to ask a judge to forbid the wife's separate work; a husband's veto even when it goes through a court. Context also shows later laws 18.802 and 19.221 removed it, though without dates."
+     },
+     "C002": {
+      "supports": "partly",
+      "effect_correct": true,
+      "dates_supported": "none_recorded",
+      "translation_ok": "yes",
+      "reason": "Quote shows Laws 18.802 and 19.221 together produced the current Art. 150, which bars husband or judge from forbidding her work. It does not show that 18.802 alone removed the veto (19.221 may have completed it), and it gives no dates."
+     },
+     "C003": {
+      "supports": "yes",
+      "effect_correct": true,
+      "dates_supported": "none_recorded",
+      "translation_ok": "yes",
+      "reason": "Scholarly text states that since Ley 18.802 took effect the married woman is fully capable (art. 2), and lists art. 150 among her reserved-property provisions. Fine as context for the end of marital controls."
+     },
+     "C004": {
+      "supports": "partly",
+      "effect_correct": true,
+      "dates_supported": "yes",
+      "translation_ok": "yes",
+      "reason": "Shows Ley 18.802 published in D.O. 09.06.1989, and that its Art. 5 set entry into force 90 days after publication. The note covers only the modification to Commercial Code Art. 11, so applying the 90-day delay to the Civil Code Art. 150 changes is an inference. Publication plus 90 days gives 7 or 8 Sept 1989, and the date note says so."
+     },
+     "C005": {
+      "supports": "yes",
+      "effect_correct": true,
+      "dates_supported": "none_recorded",
+      "translation_ok": "yes",
+      "reason": "Consolidated Civil Code text shows Art. 150 para 1 (source note L. 18.802 Art. 1 No. 12): a married woman of any age may freely engage in employment, trade, profession or industry, with no husband's veto. No dates recorded in this claim."
+     },
+     "C006": {
+      "supports": "partly",
+      "effect_correct": true,
+      "dates_supported": "none_recorded",
+      "translation_ok": "yes",
+      "reason": "Text of Art. 150 matches and is non-restrictive. The context shown has no date (the 29 Sep 2024 edit date is not visible) and the site is unofficial, so continuity to 2024 is not established from the quote."
+     }
+    }
+   },
+   "totals": {
+    "tokens": 71648,
+    "tool_uses": 43,
+    "seconds": 433,
+    "model": "sonnet (Claude Code subagent)",
+    "fetches": 25,
+    "claims": 6,
+    "refusals": 7,
+    "stop": "done"
+   }
+  }
+ },
+ "comparison": {
+  "report_years": 55,
+  "agree": 55,
+  "disagreement_spans": [],
+  "matched_changes": [
+   {
+    "a": "1989-09-09",
+    "b": "1989-09-08",
+    "to_status": "not_restricted",
+    "report_year_gap": 0
+   }
+  ],
+  "changes_only_in_a": [],
+  "changes_only_in_b": []
+ }
+}

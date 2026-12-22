@@ -1,0 +1,529 @@
+{
+ "country": "India",
+ "prompt_version": "v3.1",
+ "config": {
+  "extractor": {
+   "model": "claude-opus-5-5",
+   "effort": "high",
+   "prompt": "extractor"
+  },
+  "verifier": {
+   "model": "claude-sonnet-5-5",
+   "effort": "high",
+   "prompt": "verifier"
+  },
+  "max_fetches": 45,
+  "max_searches": 50,
+  "max_turns": 90
+ },
+ "harness": "claude-code-subagents",
+ "agents": {
+  "extractor": {
+   "model": "claude-opus-5-5",
+   "history": {
+    "status_on_1970_01_01": {
+     "status": "not_restricted",
+     "claim_ids": [
+      "C001",
+      "C002",
+      "C003",
+      "C004",
+      "C005",
+      "C008"
+     ],
+     "explanation": "The woman described is Hindu (the majority community), so her personal law is the codified Hindu law: the Hindu Marriage Act 1955 and the Hindu Adoptions and Maintenance Act 1956 (dated 21-12-1956, C003). Neither contains a husband's veto, a condition on the wife's work, or a loss of maintenance for working. HAMA s. 18 gives the wife maintenance and removes it only for unchastity or conversion (C001, C002), and s. 4 displaced uncodified Hindu texts and custom on matters the Act covers (C004). HMA s. 9 (restitution of conjugal rights) applies identically to either spouse (C005). Article 19(1)(g) of the 1950 Constitution guarantees every citizen the right to practise any profession or carry on any occupation (C008). No written rule restricting a married woman's employment was found."
+    },
+    "changes": [],
+    "status_on_2024_12_31": "not_restricted",
+    "notes": "Coded as not restricted for the whole period 1970-2024, with medium confidence for 1970 to about 1978. Continuity: the current consolidated texts of HAMA s. 18 (after Act 6 of 2019, C009), HMA s. 9 (after Act 68 of 1976, C005) and Art. 19(1)(g) (C008) contain no restriction. The Bombay High Court in 2022 (C012) and the Supreme Court in 2026 (C010) treat a wife's pursuit of work as lawful and not cruelty or desertion. CAVEAT (case law): some High Courts read the gender-neutral HMA s. 9 'reasonable excuse' test, together with Mulla's statement of uncodified Hindu law that 'a wife's first duty ... is to submit herself obediently to his authority', so that a wife who refused to give up a job and live with her husband had withdrawn without reasonable excuse, which exposed her to a restitution decree (and, through non-compliance, divorce under s. 13(1A)). See Tirath Kaur v Kirpal Singh (Punjab HC, 1964) and the Full Bench in Kailash Wati v Ajodhia Parkash (P&H, after 1976) (C007, C011). Delhi HC in Swaraj Garg v K.M. Garg (1978) held the opposite and invoked Article 14 (C006). This is judicial interpretation of a symmetric statute that relies on uncodified religious doctrine, which rule 5 excludes. Those judgments bound Punjab and Haryana, not Mumbai, and I found no Bombay HC decision adopting that line. So it is recorded here rather than coded as a restriction. Other communities (rule 7): Muslims are governed by the Muslim Personal Law (Shariat) Application Act 1937, a statutory referral to Muslim personal law, under which classical nushuz doctrine might affect maintenance. I did not research this because Muslims are a minority. Christians, Parsis and couples married under the Special Marriage Act 1954 also have separate statutes, and I did not research these either. Section 125(4) of the CrPC 1973 denies maintenance to a wife who refuses to live with her husband without sufficient reason. That provision is not about employment and was not separately sourced. Official India Code PDFs redirected to the home page, so the statute texts come from secondary reproductions (plrs.org.in, a copy of the punjabrevenue.nic.in text; lawgist.in consolidated text).",
+    "open_questions": [
+     "Should the Tirath Kaur / Kailash Wati line of High Court decisions (wife's refusal to leave her job to join her husband is withdrawal without reasonable excuse under HMA s. 9) count as a restriction, making 1970 to about 1978 'disputed'? These cases applied a gender-neutral statute through uncodified Hindu doctrine, and no Bombay HC adoption was found.",
+     "Bombay High Court position on s. 9 and a working wife in the 1970s was not located."
+    ]
+   },
+   "claims": {
+    "C001": {
+     "id": "C001",
+     "agent": "India/extractor",
+     "url": "https://plrs.org.in/pdfs/Hindu%20Adoptation%20And%20Maintainence%20Act.pdf",
+     "doc_sha256": "5972e714393a05b7b1a43a21ef677e34c68bf54cc9b68d278e1ead8fc18b09fe",
+     "doc_id": "D5972e71439",
+     "passage_date": null,
+     "quote": "18      Maintenance of wife\n(1)       Subject to the provisions of this section, a Hindu wife, whether  married \nbefore or after the commencement of this Act, shall be entitled to be maintained by \nher husband during her lifetime.",
+     "claim_type": "provision_in_force",
+     "law": "Hindu Adoptions and Maintenance Act, 1956 (Act 78 of 1956), s. 18(1)",
+     "date_note": "Act dated 21-12-1956 per C003.",
+     "effect": "does_not_restrict",
+     "supports": "A Hindu wife's right to maintenance from her husband is stated without any condition relating to her employment.",
+     "translation": null,
+     "in_force_date": null,
+     "promulgation_date": null,
+     "rule_clause": "not_applicable",
+     "source_type": "statute_text",
+     "revisions": [
+      {
+       "date_note": "Act dated 21-12-1956 per header of same document (see C002)."
+      }
+     ]
+    },
+    "C002": {
+     "id": "C002",
+     "agent": "India/extractor",
+     "url": "https://plrs.org.in/pdfs/Hindu%20Adoptation%20And%20Maintainence%20Act.pdf",
+     "doc_sha256": "5972e714393a05b7b1a43a21ef677e34c68bf54cc9b68d278e1ead8fc18b09fe",
+     "doc_id": "D5972e71439",
+     "quote": "(3)       A Hindu wife shall not be entitled to separate residence and maintenance from \nher husband if she is unchaste or ceases to be a Hindu by conversion to another \nreligion.",
+     "translation": null,
+     "claim_type": "provision_in_force",
+     "law": "Hindu Adoptions and Maintenance Act, 1956 (Act 78 of 1956), s. 18(3)",
+     "effect": "does_not_restrict",
+     "rule_clause": "not_applicable",
+     "passage_date": null,
+     "promulgation_date": null,
+     "in_force_date": null,
+     "date_note": "Act dated 21-12-1956 per C003.",
+     "source_type": "statute_text",
+     "supports": "The only grounds on which a Hindu wife loses separate residence and maintenance are unchastity and conversion; working, or working without the husband's consent, is not among them."
+    },
+    "C003": {
+     "id": "C003",
+     "agent": "India/extractor",
+     "url": "https://plrs.org.in/pdfs/Hindu%20Adoptation%20And%20Maintainence%20Act.pdf",
+     "doc_sha256": "5972e714393a05b7b1a43a21ef677e34c68bf54cc9b68d278e1ead8fc18b09fe",
+     "doc_id": "D5972e71439",
+     "quote": "[78 of 1956, dt. 21-12-1956][1]\n \nAn Act to amend and codify the law relating to adoptions  and maintenance among Hindus",
+     "translation": null,
+     "claim_type": "enactment",
+     "law": "Hindu Adoptions and Maintenance Act, 1956 (Act 78 of 1956)",
+     "effect": "none",
+     "rule_clause": "not_applicable",
+     "passage_date": null,
+     "promulgation_date": "1956-12-21",
+     "in_force_date": null,
+     "date_note": "Date shown is the Act's date (assent); the Act was thus in force well before 1970.",
+     "source_type": "statute_text",
+     "supports": "The HAMA, Act 78 of 1956, is dated 21 December 1956 and codified Hindu law on maintenance, so it was in force on 1 January 1970."
+    },
+    "C004": {
+     "id": "C004",
+     "agent": "India/extractor",
+     "url": "https://plrs.org.in/pdfs/Hindu%20Adoptation%20And%20Maintainence%20Act.pdf",
+     "doc_sha256": "5972e714393a05b7b1a43a21ef677e34c68bf54cc9b68d278e1ead8fc18b09fe",
+     "doc_id": "D5972e71439",
+     "quote": "4       Overriding  effect   of Act\nSave as otherwise expressly provided in this Act.-\n(a)       any text, rule of interpretation of Hindu law or any custom or usage as part of \nthat law in force immediately before the commencement of this Act shall cease to \nhave effect with respect to any matter for which provision is made  in this Act;",
+     "translation": null,
+     "claim_type": "provision_in_force",
+     "law": "Hindu Adoptions and Maintenance Act, 1956, s. 4",
+     "effect": "none",
+     "rule_clause": "not_applicable",
+     "passage_date": null,
+     "promulgation_date": null,
+     "in_force_date": null,
+     "date_note": "Act dated 21-12-1956 per C003.",
+     "source_type": "statute_text",
+     "supports": "Uncodified Hindu law texts and custom ceased to have effect on maintenance, so any shastric duty-based loss of maintenance was displaced by s. 18."
+    },
+    "C005": {
+     "id": "C005",
+     "agent": "India/extractor",
+     "url": "https://lawgist.in/hindu-marriage-act/9",
+     "doc_sha256": "c2de7a00c784ce13ae594979ad8e98d79ca6cf1a922bdd3d494ab08633f6ad65",
+     "doc_id": "Dc2de7a00c7",
+     "quote": "When either the husband or the wife has, without reasonable\nexcuse, withdrawn from the society of the other, the aggrieved party may apply, by petition to the district\ncourt, for restitution of conjugal rights",
+     "translation": null,
+     "claim_type": "provision_in_force",
+     "law": "Hindu Marriage Act, 1955, s. 9 (current consolidated text, as amended by Act 68 of 1976)",
+     "effect": "does_not_restrict",
+     "rule_clause": "same_for_both_spouses",
+     "passage_date": null,
+     "promulgation_date": null,
+     "in_force_date": null,
+     "date_note": "Consolidated text; amendments w.e.f. 27-5-1976 per footnotes in the same document. The operative wording applies equally to husband and wife.",
+     "source_type": "statute_text",
+     "supports": "The restitution-of-conjugal-rights remedy, the main statutory route by which a spouse's living apart for work could have consequences, applies identically to husband and wife and says nothing about employment."
+    },
+    "C006": {
+     "id": "C006",
+     "agent": "India/extractor",
+     "url": "https://lawinsider.in/swaraj-garg-vs-k-m-garg/",
+     "doc_sha256": "8a45277f2d5ffcde65b3e99ab0d7a1a9178df4a09da350d8666f712e62080c1d",
+     "doc_id": "D8a45277f2d",
+     "quote": "It is not incumbent upon the wife always to leave her home and resign from the job for the sake of moving to husband’s place no matter how good or better the job is or was than that of the husband.",
+     "translation": null,
+     "claim_type": "context",
+     "law": "Swaraj Garg v. K.M. Garg, Delhi High Court, 7 March 1978 (AIR 1978 Del 296), interpreting Hindu Marriage Act s. 9",
+     "effect": "does_not_restrict",
+     "rule_clause": "same_for_both_spouses",
+     "passage_date": null,
+     "promulgation_date": null,
+     "in_force_date": null,
+     "date_note": "Decision of 1978 (not shown in this quoted sentence; secondary case summary).",
+     "source_type": "other",
+     "supports": "A High Court held that no rule of law obliges a wife to resign her job to live with her husband, and that a wife's refusal to give up her job can be a reasonable excuse under s. 9; this displaced earlier case law (e.g. Tirath Kaur, Punjab 1964) that had treated it as unjustified withdrawal."
+    },
+    "C007": {
+     "id": "C007",
+     "agent": "India/extractor",
+     "url": "https://lawandhistoryreview.org/article/kanika-sharma-restitution-of-conjugal-rights-a-pernicious-legal-transplant/",
+     "doc_sha256": "22830a635f75382bd80713be627c2c37d7a2a11e63546af23ee651a5ec112922",
+     "doc_id": "D22830a635f",
+     "quote": "As middle-class Hindu women became more independent and often had careers before their marriage the courts ordered them to give up their jobs if that is what the husband desired. For instance in \nKailash Wati v Ayodhia Parkash\n (1977) the court held that“[T]he true position in law appears to be that any working woman entering into matrimony by necessary implication consents to the obvious and known marital duty of living with a husband as a necessary incident of marriage.”",
+     "translation": null,
+     "claim_type": "context",
+     "law": "Hindu Marriage Act, 1955, s. 9 as interpreted in Tirath Kaur v Kirpal Singh (Punjab HC, 1964) and Kailash Wati v Ayodhia Parkash (P&H HC, 1977)",
+     "effect": "none",
+     "rule_clause": "other",
+     "passage_date": null,
+     "promulgation_date": null,
+     "in_force_date": null,
+     "date_note": "Case years 1964 and 1977 shown in the source; these are judicial interpretations, not statutory text.",
+     "source_type": "scholarly",
+     "supports": "Some High Courts (Punjab and Haryana) in the 1960s-70s applied the gender-neutral s. 9 so that a wife's refusal to give up a job to live with her husband was withdrawal without reasonable excuse, relying on an uncodified duty of obedience; this is case law, not a written rule, and does not show the Bombay position."
+    },
+    "C008": {
+     "id": "C008",
+     "agent": "India/extractor",
+     "url": "https://www.constitutionofindia.net/articles/article-19-protection-of-certain-rights-regarding-freedom-of-speech-etc/",
+     "doc_sha256": "ada39a90d9cf343cd40f1896254fcd6ebde3436e58796e1476d0b615fdbcac18",
+     "doc_id": "Dada39a90d9",
+     "quote": "Article 19, Constitution of India 1950\n\n(1) All citizens shall have the right—\n\n(a) to freedom of speech and expression;\n\n(b) to assemble peaceably and without arms;\n\n(c) to form associations or unions or co-operative societies;\n\n(d) to move freely throughout the territory of India;\n\n(e) to reside and settle in any part of the territory of India;\n\n(f) to acquire, hold and dispose of property; and\n\n(g) to practise any profession, or to carry on any occupation, trade or business.",
+     "translation": null,
+     "claim_type": "provision_in_force",
+     "law": "Constitution of India, Art. 19(1)(g)",
+     "effect": "does_not_restrict",
+     "rule_clause": "same_for_both_spouses",
+     "passage_date": null,
+     "promulgation_date": null,
+     "in_force_date": "1950",
+     "date_note": "Constitution of India 1950 (entered into force 26 January 1950); clause (g) unchanged in the current text.",
+     "source_type": "statute_text",
+     "supports": "Every citizen, without distinction of sex or marital status, has had a fundamental right since 1950 to practise any profession or carry on any occupation, trade or business; the current text retains clause (g)."
+    },
+    "C009": {
+     "id": "C009",
+     "agent": "India/extractor",
+     "url": "https://lawgist.in/hindu-adoptions-and-maintenance-act/18",
+     "doc_sha256": "c7762f9a54820a22e8de96af92d7f5dfbefa761fcfc3d129c0828a672b32524a",
+     "doc_id": "Dc7762f9a54",
+     "quote": "(3) A Hindu wife shall not be entitled to separate residence and maintenance from her husband if she\nis unchaste or ceases to be a Hindu by conversion to another religion.",
+     "translation": null,
+     "claim_type": "provision_in_force",
+     "law": "Hindu Adoptions and Maintenance Act, 1956, s. 18(3) (current consolidated text, after Act 6 of 2019)",
+     "effect": "does_not_restrict",
+     "rule_clause": "not_applicable",
+     "passage_date": null,
+     "promulgation_date": null,
+     "in_force_date": null,
+     "date_note": "Current consolidated text; the page footnotes the latest amendment, Act 6 of 2019 (w.e.f. 1-3-2019), which omitted clause (2)(c) only.",
+     "source_type": "statute_text",
+     "supports": "The current text of s. 18 still lists only unchastity and conversion as grounds for losing separate residence and maintenance; employment is not a ground, confirming continuity to 2024."
+    },
+    "C010": {
+     "id": "C010",
+     "agent": "India/extractor",
+     "url": "https://www.thestatesman.com/supplements/law/supreme-court-wife-career-not-cruelty-desertion-husband-sentiments-matrimonial-judgment-1503593262.html",
+     "doc_sha256": "2f74ab6d51f946dd602ba743b913670030f0f5ae6f847d09f52b2609c840f47f",
+     "doc_id": "D2f74ab6d51",
+     "quote": "The Court further held that the expectation that a woman must invariably sacrifice her career and conform to traditional notions of an obedient wife meant for cohabitation, irrespective of her own aspirations or the welfare of the child, reflects a line of reasoning that is archaic, ultra-conservative, and cannot be countenanced in the present day scenario",
+     "translation": null,
+     "claim_type": "comprehensive_statement",
+     "law": "Supreme Court of India, Ann Saurabh Dutt v. Saurabh Iqbal Bahadur Dutt (12 May 2026), on Hindu matrimonial law",
+     "effect": "does_not_restrict",
+     "rule_clause": "same_for_both_spouses",
+     "passage_date": null,
+     "promulgation_date": null,
+     "in_force_date": null,
+     "date_note": "News report dated May 13, 2026 on a ruling of 12 May 2026; states the law as it stands after the study period.",
+     "source_type": "news",
+     "supports": "A recent Supreme Court ruling states that a married woman's pursuit of her career cannot be treated as cruelty or desertion and that neither spouse may unilaterally dictate the other's life choices, consistent with no written rule restricting her through 2024; it also shows lower courts had sometimes held otherwise."
+    },
+    "C011": {
+     "id": "C011",
+     "agent": "India/extractor",
+     "url": "https://www.lawweb.in/2012/12/wifes-refusal-to-give-up-job-and-join.html",
+     "doc_sha256": "57a62cb05570a2a939a5afde79801361353b75203caa2768a96d3b56d7784bc4",
+     "doc_id": "D57a62cb055",
+     "quote": "Indeed, to my mind, the true position  in law appears to be that any working \nwoman entering into matrimony, by necessary implication consents to the obvious and known \nmarital duty of living with a husband as a necessary incident of Marriage.",
+     "translation": null,
+     "claim_type": "context",
+     "law": "Kailash Wati v. Ajodhia Parkash, Punjab and Haryana High Court (Full Bench), reported 1971 CLJ 109 (P&H) [decided after the 1976 amendment], interpreting Hindu Marriage Act s. 9",
+     "effect": "none",
+     "rule_clause": "other",
+     "passage_date": null,
+     "promulgation_date": null,
+     "in_force_date": null,
+     "date_note": "Judgment reproduced on a law blog; it refers to the Marriage Laws (Amendment) Act of 1976, so it postdates 1976 despite the 1971 report citation shown.",
+     "source_type": "court_decision",
+     "supports": "A Full Bench of the Punjab and Haryana High Court held that a working wife cannot unilaterally refuse to join her husband, relying on Mulla's statement of uncodified Hindu law (wife's duty of obedience); this is judicial interpretation of a gender-neutral statute, binding in Punjab and Haryana, not a written rule in Mumbai."
+    },
+    "C012": {
+     "id": "C012",
+     "agent": "India/extractor",
+     "url": "https://www.scconline.com/blog/post/2022/10/07/bombay-high-court-wife-being-well-qualified-desiring-to-work-does-not-amount-to-cruelty-inference-of-desertion-not-to-be-drawn-merely-on-grounds-of-living-separately/",
+     "doc_sha256": "95acf55b7949dc4fa884c97f1db1d7cf12d06c4fe92adc6618873788a6214610",
+     "doc_id": "D95acf55b79",
+     "quote": "The Court held that expressing desire by wife who is well qualified to do the job does not amount to cruelty.",
+     "translation": null,
+     "claim_type": "context",
+     "law": "Pundlik Martandrao Yevatkar v. Sau Ujwala, Bombay High Court, 2022 SCC OnLine Bom 3171 (decided 04-10-2022), on Hindu Marriage Act s. 13",
+     "effect": "does_not_restrict",
+     "rule_clause": "same_for_both_spouses",
+     "passage_date": null,
+     "promulgation_date": null,
+     "in_force_date": null,
+     "date_note": "Decided 04-10-2022 per the case citation in the same report.",
+     "source_type": "news",
+     "supports": "The Bombay High Court (the High Court for Mumbai) held in 2022 that a qualified wife's wish to take a job is not matrimonial cruelty, consistent with no restriction on her employment in Mumbai near the end of the period."
+    }
+   },
+   "refusals": [
+    {
+     "tool": "fetch_document",
+     "reason": "HTTP 403; the site requires a human check"
+    },
+    {
+     "tool": "fetch_document",
+     "reason": "HTTP 429; the site requires a human check"
+    },
+    {
+     "tool": "fetch_document",
+     "reason": "The page has almost no extractable text (it may need JavaScript, or be a scanned image)."
+    }
+   ],
+   "check": {
+    "verdicts": {
+     "C001": {
+      "supports": "yes",
+      "effect_correct": true,
+      "dates_supported": "none_recorded",
+      "translation_ok": "n/a",
+      "reason": "s.18(1) entitles a Hindu wife to maintenance with no employment condition."
+     },
+     "C002": {
+      "supports": "yes",
+      "effect_correct": true,
+      "dates_supported": "none_recorded",
+      "translation_ok": "n/a",
+      "reason": "s.18(3) names only unchastity and conversion as grounds for losing maintenance; work is not mentioned."
+     },
+     "C003": {
+      "supports": "partly",
+      "effect_correct": true,
+      "dates_supported": "yes",
+      "translation_ok": "n/a",
+      "reason": "Quote shows Act 78 of 1956 dated 21-12-1956 and its codifying purpose; commencement and continued force on 1 Jan 1970 are not shown."
+     },
+     "C004": {
+      "supports": "yes",
+      "effect_correct": true,
+      "dates_supported": "none_recorded",
+      "translation_ok": "n/a",
+      "reason": "s.4(a) ends uncodified Hindu law and custom on matters the Act provides for; maintenance is provided in s.18."
+     },
+     "C005": {
+      "supports": "yes",
+      "effect_correct": true,
+      "dates_supported": "none_recorded",
+      "translation_ok": "n/a",
+      "reason": "s.9 applies to either husband or wife and does not mention employment; text is the current consolidated version."
+     },
+     "C006": {
+      "supports": "partly",
+      "effect_correct": true,
+      "dates_supported": "none_recorded",
+      "translation_ok": "n/a",
+      "reason": "Quote supports that a wife need not always resign her job to join her husband; the s. 9 reasonable-excuse holding, the displacement of Tirath Kaur and the 1978 date and citation are not shown in the quote or context."
+     },
+     "C007": {
+      "supports": "partly",
+      "effect_correct": true,
+      "dates_supported": "none_recorded",
+      "translation_ok": "n/a",
+      "reason": "Context shows Tirath Kaur (1964, Punjab HC, obedience duty) and Kailash Wati (1977) ordering wives to give up jobs; the Punjab and Haryana court for Kailash Wati is not named; the Bombay point is a limitation, which is fine."
+     },
+     "C008": {
+      "supports": "partly",
+      "effect_correct": true,
+      "dates_supported": "yes",
+      "translation_ok": "n/a",
+      "reason": "Art. 19(1)(g) gives all citizens the right to practise a profession or trade, labelled 1950; that the current text retains it and that the 26 Jan 1950 commencement applies is not clearly shown, and the text is not about marital status."
+     },
+     "C009": {
+      "supports": "partly",
+      "effect_correct": true,
+      "dates_supported": "none_recorded",
+      "translation_ok": "n/a",
+      "reason": "Current consolidated s. 18(3) lists only unchastity and conversion, but a current text does not by itself show continuity through 2024; the 1956 text is covered by C002."
+     },
+     "C010": {
+      "supports": "partly",
+      "effect_correct": true,
+      "dates_supported": "none_recorded",
+      "translation_ok": "n/a",
+      "reason": "News report supports that pursuing a career is not cruelty or desertion and that lower courts reasoned otherwise; the 'no written rule through 2024' inference is not shown, and it is a 2026 secondary report."
+     },
+     "C011": {
+      "supports": "partly",
+      "effect_correct": true,
+      "dates_supported": "none_recorded",
+      "translation_ok": "n/a",
+      "reason": "Quote supports that a working wife is taken to consent to the marital duty of living with her husband; the Full Bench status, reliance on Mulla, the 1976 amendment reference and the decision date are not shown in the quote or context."
+     },
+     "C012": {
+      "supports": "yes",
+      "effect_correct": true,
+      "dates_supported": "none_recorded",
+      "translation_ok": "n/a",
+      "reason": "Report cites 2022 SCC OnLine Bom 3171 decided 04-10-2022 and states that a qualified wife's wish to work is not cruelty under s. 13; consistent with the claim as a contextual case."
+     }
+    }
+   },
+   "totals": {
+    "tokens": 66181,
+    "tool_uses": 46,
+    "seconds": 437,
+    "model": "opus (Claude Code subagent)",
+    "fetches": 15,
+    "claims": 12,
+    "refusals": 3,
+    "stop": "done"
+   }
+  },
+  "verifier": {
+   "model": "claude-sonnet-5-5",
+   "history": {
+    "status_on_1970_01_01": {
+     "status": "not_restricted",
+     "claim_ids": [
+      "C001",
+      "C002"
+     ],
+     "explanation": "No written law found requiring a husband's permission, imposing a wife-only condition, or penalising a wife's work for the Hindu majority in Mumbai. Evidence is indirect: Art. 16(2) (State employment) and MWPA s.4 (which excludes Hindus and others). No positive dated source stating the general rule was found, so confidence is moderate."
+    },
+    "changes": [],
+    "status_on_2024_12_31": "not_restricted",
+    "notes": "Evidence is thin for a positive 'not restricted' finding: no statute directly says a married woman may work freely. Continuity to 2024 rests on a 2026 news report of a Supreme Court judgment (C003), not a consolidated text. Related, not coded: a Bombay High Court case, Maya v. State of Maharashtra (WP 1779 of 1985, per a search summary; could not be fetched), struck down a Chandrapur midwifery-course advertisement requiring a husband's written permission for married women; this is a local, occupation-specific recruitment condition, not Mumbai-wide law, and it suggests such conditions existed in public recruitment in the 1980s. Hindu restitution of conjugal rights (HMA s.9) and maintenance rules (HAMA s.18) were not checked for work-related consequences. Muslim personal law is uncodified (not counted).",
+    "open_questions": [
+     "Did any Maharashtra or Bombay public-service rule in 1970 require husband's permission for married women (as in Maya)?",
+     "Obtain Hindu Marriage Act s.9 / HAMA s.18 text and case law on wife's employment and maintenance."
+    ]
+   },
+   "claims": {
+    "C001": {
+     "id": "C001",
+     "agent": "India/verifier",
+     "url": "https://www.constitutionofindia.net/articles/article-16-equality-of-opportunity-in-matters-of-public-employment/",
+     "doc_sha256": "42966c6d7fe58af18210024fb2e8e8bf26794ae91ae51f7d5bb43ce9fdb7dd52",
+     "doc_id": "D42966c6d7f",
+     "quote": "No citizen shall, on grounds only of religion, race, caste, sex, descent, place of birth, residence or any of them, be ineligible for, or discriminated against in respect of, any employment or office under the State.",
+     "translation": "Same (English original).",
+     "claim_type": "provision_in_force",
+     "law": "Constitution of India, Art. 16(2)",
+     "effect": "does_not_restrict",
+     "rule_clause": "not_applicable",
+     "passage_date": null,
+     "promulgation_date": null,
+     "in_force_date": null,
+     "date_note": null,
+     "source_type": "statute_text",
+     "supports": "Sex-based exclusion from State employment is barred; no marital-status veto in the constitutional text (State employment only, so general-law evidence is indirect)."
+    },
+    "C002": {
+     "id": "C002",
+     "agent": "India/verifier",
+     "url": "https://legislations.in/central/1874/the-married-women-s-property-act-1874",
+     "doc_sha256": "09344dfd6c70b2840ebb1de03803947d983288f5f883e6e5a07dde62b2d7d28f",
+     "doc_id": "D09344dfd6c",
+     "quote": "The wages and earnings of any married woman acquired or gained by her after the passing of this Act, in any employment, occupation or trade carried on by her and not by her husband, and also any money or other property so acquired by her through the exercise of any literary, artistic or scientific skill, and all savings from and investments of such wages, earnings and property, shall be deemed to be her separate property, and her receipts alone shall be good discharges for such wages, earnings and property.",
+     "translation": "Same (English original).",
+     "claim_type": "context",
+     "law": "Married Women's Property Act 1874, s. 4",
+     "effect": "does_not_restrict",
+     "rule_clause": "not_applicable",
+     "passage_date": null,
+     "promulgation_date": null,
+     "in_force_date": null,
+     "date_note": null,
+     "source_type": "statute_text",
+     "supports": "Statute presupposes married women's employment or trade; but s. 2 excludes Hindu, Muslim, Buddhist, Sikh and Jain marriages, so it does not govern the majority."
+    },
+    "C003": {
+     "id": "C003",
+     "agent": "India/verifier",
+     "url": "https://www.thestatesman.com/supplements/law/supreme-court-wife-career-not-cruelty-desertion-husband-sentiments-matrimonial-judgment-1503593262.html",
+     "doc_sha256": "6f1ffc5bc0f33467e8dc630f6069e3057210f8155b5df0e33f78c4c25f3ddf9c",
+     "doc_id": "D6f1ffc5bc0",
+     "quote": "a married woman’s decision to pursue her professional career cannot be treated as an act of cruelty or desertion against her husband",
+     "translation": "Same (English original).",
+     "claim_type": "comprehensive_statement",
+     "law": "Supreme Court of India, 2026 judgment (Vikram Nath and Sandeep Mehta JJ.), as reported",
+     "effect": "does_not_restrict",
+     "rule_clause": "not_applicable",
+     "passage_date": null,
+     "promulgation_date": null,
+     "in_force_date": null,
+     "date_note": null,
+     "source_type": "news",
+     "supports": "Recent source (news report of a Supreme Court judgment) stating that a wife's career is not cruelty or desertion; supports status as it now stands, but a secondary report."
+    }
+   },
+   "refusals": [
+    {
+     "tool": "fetch_document",
+     "reason": "HTTP 403; the site requires a human check"
+    },
+    {
+     "tool": "fetch_document",
+     "reason": "HTTP 403; the site requires a human check"
+    },
+    {
+     "tool": "fetch_document",
+     "reason": "The page has almost no extractable text (it may need JavaScript, or be a scanned image)."
+    }
+   ],
+   "check": {
+    "verdicts": {
+     "C001": {
+      "supports": "yes",
+      "effect_correct": true,
+      "dates_supported": "none_recorded",
+      "translation_ok": "n/a",
+      "reason": "Art. 16(2) text matches the quote: no sex-based ineligibility or discrimination in State employment, and no marital veto. The claim itself says it covers State employment only and is indirect evidence for general law."
+     },
+     "C002": {
+      "supports": "partly",
+      "effect_correct": true,
+      "dates_supported": "none_recorded",
+      "translation_ok": "n/a",
+      "reason": "s. 4 text matches the quote and presupposes married women's own employment or trade. The claim that s. 2 excludes Hindu, Muslim, Buddhist, Sikh and Jain marriages is not shown in the context, which only includes the end of s. 2 (the State Government's power to exempt)."
+     },
+     "C003": {
+      "supports": "partly",
+      "effect_correct": true,
+      "dates_supported": "none_recorded",
+      "translation_ok": "n/a",
+      "reason": "A 13 May 2026 news report confirms the Supreme Court (Nath and Mehta JJ.) held that a wife's career is not cruelty or desertion. That is a secondary report of one matrimonial holding, not a comprehensive statement that no written restriction on her work exists."
+     }
+    }
+   },
+   "totals": {
+    "tokens": 35315,
+    "tool_uses": 17,
+    "seconds": 182,
+    "model": "sonnet (Claude Code subagent)",
+    "fetches": 7,
+    "claims": 3,
+    "refusals": 3,
+    "stop": "done"
+   }
+  }
+ },
+ "comparison": {
+  "report_years": 55,
+  "agree": 55,
+  "disagreement_spans": [],
+  "matched_changes": [],
+  "changes_only_in_a": [],
+  "changes_only_in_b": []
+ }
+}

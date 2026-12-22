@@ -1,0 +1,892 @@
+{
+ "country": "Brazil",
+ "prompt_version": "v3.1",
+ "config": {
+  "extractor": {
+   "model": "claude-opus-5-5",
+   "effort": "high",
+   "prompt": "extractor"
+  },
+  "verifier": {
+   "model": "claude-sonnet-5-5",
+   "effort": "high",
+   "prompt": "verifier"
+  },
+  "max_fetches": 45,
+  "max_searches": 50,
+  "max_turns": 90
+ },
+ "harness": "claude-code-subagents",
+ "agents": {
+  "extractor": {
+   "model": "claude-opus-5-5",
+   "history": {
+    "status_on_1970_01_01": {
+     "status": "restricted",
+     "claim_ids": [
+      "C001",
+      "C002",
+      "C008",
+      "C009",
+      "C010",
+      "C011",
+      "C015"
+     ],
+     "explanation": "On 1 January 1970 the CLT (Decree-Law 5.452/1943) Art. 446 was in the official text: a married woman's work was only 'presumed authorized', the husband could oppose it (the wife could seek judicial override), and the sole paragraph let the husband seek termination of her employment contract when it threatened family ties. That is a husband's veto under clause 1, which counts even with a judicial override. The Civil Code no longer required the husband's authorization for a profession after Lei 4.121/1962 removed Art. 242 VII (C008, C009), and the Commercial Code Art. 1(4) authorization requirement had been declared derogated by a Consultoria-Geral da República opinion approved by the President in 1965 (C010, C011). A doctrinal view (C015, citing Vólia Bomfim Cassar) holds that CLT Art. 446 was also tacitly revoked in 1962, but the official consolidation kept it, and the legislature expressly repealed it in 1989, so I code it as in force."
+    },
+    "changes": [
+     {
+      "in_force_date": "1988-10-05",
+      "passage_date": "1988-10-05",
+      "to_status": "not_restricted",
+      "law": "Constitution of 1988, Art. 226 § 5 (conjugal rights and duties exercised equally by man and woman) and Art. 5 I (men and women equal in rights and obligations); CLT Art. 446 then expressly repealed by MP 89 of 22 Sept 1989 (in force on publication, DOU 25 Sept 1989) and Lei 7.855 of 24 Oct 1989 (DOU 25 Oct 1989)",
+      "claim_ids": [
+       "C005",
+       "C006",
+       "C007",
+       "C016",
+       "C004",
+       "C003",
+       "C017"
+      ],
+      "explanation": "Under rule 12, Art. 226 § 5 of the 1988 Constitution, in force on promulgation on 5 October 1988, is a general provision that makes a husband-only power to oppose or end his wife's employment inapplicable, and doctrine reads the Constitution as revoking the remaining unequal statutes (C016). The express repeal followed: MP 89 (in force 25 September 1989) and its conversion law Lei 7.855/1989 (in force 25 October 1989) revoked CLT Art. 446. If the constitutional reading is not accepted, the change date is 25 September 1989.",
+      "confidence": "medium"
+     }
+    ],
+    "status_on_2024_12_31": "not_restricted",
+    "notes": "Continuity: the current compiled Civil Code of 2002 (in force January 2003) gives husband and wife alike the right to freely carry out their professions (Art. 1.642 I, C012) and makes the direction of the marriage joint, with either spouse able to go to a judge (Art. 1.567, C013). The current compiled Constitution still has Art. 226 § 5 (C005), and the current compiled CLT marks Art. 446 as revoked (C001, C002). The 2002 Civil Code Art. 2.045 formally revoked Part One of the 1850 Commercial Code (C014), including the husband's authorization to trade in Art. 1(4), but that rule had already been treated as derogated since 1962 (C011), so this is not coded as a change. Other notes: the 1916 Civil Code as amended in 1962 kept the husband as head of the conjugal partnership (Art. 233) without a stated consequence for the wife's work; until Lei 7.855/1989 the CLT also had occupation and hours limits for women (night work, Arts. 379-380; underground, mining and construction work, Art. 387), which are not coded here. Lei 4.121/1962 took effect 45 days after publication in 1962. Pre-1962, Civil Code Art. 233 IV and 242 VII required the husband's authorization for a profession.",
+    "open_questions": [
+     "Whether CLT Art. 446 was tacitly revoked by Lei 4.121/1962 (Cassar's view, C015), which would make Brazil not restricted for the whole period 1970-2024; the official consolidation and the 1989 express repeal point the other way.",
+     "Whether the change should be dated to the 1988 Constitution (5 Oct 1988, rule 12) or to the express repeal by MP 89 (25 Sept 1989); I found no court decision applying Art. 226 § 5 specifically to CLT Art. 446."
+    ]
+   },
+   "claims": {
+    "C001": {
+     "id": "C001",
+     "agent": "Brazil/extractor",
+     "url": "https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452.htm",
+     "doc_sha256": "3c3b7dcfb65e274fb3eeaed9e6c08efe8911763813f5231f90b576dbed26985f",
+     "claim_type": "provision_in_force",
+     "quote": "Art. 446 - Presume-se autorizado o trabalho \nda mulher casada e do menor de 21 anos e maior de 18. Em caso de oposição \nconjugal ou paterna, poderá a mulher ou o menor recorrer ao suprimento da \nautoridade judiciária competente.",
+     "date_note": "Decree-law of 1 May 1943 (header of the same compiled text). The caput was in force in 1970 and was revoked in 1989 (see C003, C004).",
+     "translation": "Art. 446 - The work of a married woman and of a minor under 21 and over 18 is presumed authorized. In case of spousal or paternal opposition, the woman or the minor may appeal to the competent judicial authority to supply [the authorization].",
+     "effect": "restricts",
+     "in_force_date": null,
+     "doc_id": "D3c3b7dcfb6",
+     "source_type": "statute_text",
+     "supports": "The CLT treated a married woman's work as presumptively authorized by her husband and let the husband oppose it, with the wife able only to seek judicial override: a husband's veto under clause 1.",
+     "law": "Consolidação das Leis do Trabalho (Decreto-Lei 5.452 of 1 May 1943), Art. 446 caput",
+     "rule_clause": "husband_veto",
+     "passage_date": null,
+     "promulgation_date": null,
+     "revisions": [
+      {
+       "passage_date": "1943-05-01",
+       "date_note": "Decree-law dated 1 May 1943 (header of the same compiled text: 'DECRETO-LEI Nº 5.452, DE 1º DE MAIO DE 1943'). The quote's year is not shown in this passage; the caput was in force in 1970 until revoked in 1989 (see C003, C004)."
+      }
+     ]
+    },
+    "C002": {
+     "id": "C002",
+     "agent": "Brazil/extractor",
+     "url": "https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452.htm",
+     "doc_sha256": "3c3b7dcfb65e274fb3eeaed9e6c08efe8911763813f5231f90b576dbed26985f",
+     "doc_id": "D3c3b7dcfb6",
+     "quote": "Parágrafo único. Ao marido ou pai é \nfacultado pleitear a recisão do contrato de trabalho, quando a sua continuação \nfor suscetível de acarretar ameaça aos vínculos da família, perigo manifesto às \ncondições peculiares da mulher ou prejuízo de ordem física ou moral para o \nmenor.",
+     "translation": "Sole paragraph. The husband or father may seek the termination of the employment contract when its continuation is liable to threaten family ties, pose a manifest danger to the particular conditions of the woman, or cause physical or moral harm to the minor.",
+     "claim_type": "provision_in_force",
+     "law": "Consolidação das Leis do Trabalho (Decreto-Lei 5.452/1943), Art. 446, sole paragraph",
+     "effect": "restricts",
+     "rule_clause": "husband_veto",
+     "passage_date": null,
+     "promulgation_date": null,
+     "in_force_date": null,
+     "date_note": "Part of the original CLT of 1943; revoked by MP 89 of 1989 (see C004) and Lei 7.855 of 1989 (see C003).",
+     "source_type": "statute_text",
+     "supports": "The CLT let a husband seek the termination of his wife's employment contract, a husband's veto under clause 1, in force on 1 January 1970."
+    },
+    "C003": {
+     "id": "C003",
+     "agent": "Brazil/extractor",
+     "url": "https://www.planalto.gov.br/ccivil_03/leis/l7855.htm",
+     "doc_sha256": "58b031a8d5294328d3182f925e6cc2d4c2cacee0025db8871372f06e6a5a21f8",
+     "doc_id": "D58b031a8d5",
+     "quote": "Art. 13. Revogam-se o \nparágrafo\núnico do art. 16\n, os \nartigos 18\n, \n19\n, \n27,\n\n28\n, \n43\n, \n44\n,\n\n324\n, \n374\n, \n375\n, \n378\n, \n379\n,\n 380\n, \n387\n, \n418\n e \n446\n da CLT e demais disposições em\ncontrário.\n\nBrasília, 24 de outubro de 1989; 168º da Independência e 101º da República.",
+     "translation": "Art. 13. The sole paragraph of art. 16, articles 18, 19, 27, 28, 43, 44, 324, 374, 375, 378, 379, 380, 387, 418 and 446 of the CLT and other contrary provisions are revoked. Brasília, 24 October 1989.",
+     "claim_type": "amendment_or_repeal",
+     "law": "Lei 7.855 of 24 October 1989 (conversion of MP 89/1989), Art. 13",
+     "effect": "removes_restriction",
+     "rule_clause": "husband_veto",
+     "passage_date": "1989-10-24",
+     "promulgation_date": "1989-10-24",
+     "in_force_date": "1989-10-25",
+     "date_note": "Art. 12: 'Esta Lei entra em vigor na data de sua publicação'; the page states 'Este texto não substitui o publicado no DOU de 25.10.1989', so in force 25 October 1989.",
+     "source_type": "statute_text",
+     "supports": "Lei 7.855/1989 expressly revoked CLT Art. 446, confirming the repeal first made by MP 89 of 1989."
+    },
+    "C004": {
+     "id": "C004",
+     "agent": "Brazil/extractor",
+     "url": "https://www.planalto.gov.br/ccivil_03/mpv/1988-1989/089.htm",
+     "doc_sha256": "c23d913e9a37d56e4c13a1d026a6c5c7cbf638027b96bd24b444153cdb16613d",
+     "doc_id": "Dc23d913e9a",
+     "quote": "Art. 10. Esta Medida Provisória entra em vigor na \ndata de sua publicação.\n\nArt. 11. Revogam-se o \n\nparágrafo único do art. 16\n, os \n\nartigos 18,\n\n19\n, \n\n27\n, \n\n28\n, \n\n43\n, \n\n44\n, \n\n324\n, \n\n374\n, \n\n375\n, \n\n378\n, \n\n379\n, \n\n 380\n, \n\n387\n, \n\n418\n e \n\n446 da CLT \n e demais disposições em contrário.\n\nBrasília, 22 de setembro de 1989; 168° da \nIndependência e 101° da República.\n\nJOSÉ SARNEY\n\nPaulo César Ximenes Alves Ferreira\n\nDorothea Werneck\n\nJoão Batista de Abreu\n\nEste texto não substitui o publicado no\nD.O.U. de 25.9.1989",
+     "translation": "Art. 10. This Provisional Measure enters into force on the date of its publication. Art. 11. The sole paragraph of art. 16, articles 18, 19, 27, 28, 43, 44, 324, 374, 375, 378, 379, 380, 387, 418 and 446 of the CLT and other contrary provisions are revoked. Brasília, 22 September 1989 ... This text does not replace the one published in the Official Gazette (D.O.U.) of 25.9.1989.",
+     "claim_type": "amendment_or_repeal",
+     "law": "Medida Provisória 89 of 22 September 1989, Arts. 10-11",
+     "effect": "removes_restriction",
+     "rule_clause": "husband_veto",
+     "passage_date": null,
+     "promulgation_date": "1989-09-22",
+     "in_force_date": "1989-09-25",
+     "date_note": "Provisional measure with force of law, in force on publication in the DOU of 25 September 1989; converted into Lei 7.855 of 24 October 1989 (C003).",
+     "source_type": "statute_text",
+     "supports": "CLT Art. 446 (husband's opposition and right to seek termination of the wife's contract) was expressly revoked by a provisional measure in force from 25 September 1989."
+    },
+    "C005": {
+     "id": "C005",
+     "agent": "Brazil/extractor",
+     "url": "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm",
+     "doc_sha256": "0a1af18e919f3520a9729ef96c0d4e2776dd0e5767cc392aec6d6fb759c48bfc",
+     "claim_type": "provision_in_force",
+     "translation": "§ 5. The rights and duties relating to the conjugal partnership are exercised equally by the man and the woman.",
+     "effect": "removes_restriction",
+     "doc_id": "D0a1af18e91",
+     "date_note": "in force date: see C007. Quoted from the current compiled text, so it remains in force through 2024.",
+     "passage_date": null,
+     "in_force_date": "1988-10-05",
+     "law": "Constitution of the Federative Republic of Brazil 1988, Art. 226 § 5",
+     "supports": "From 5 October 1988 the Constitution requires that conjugal rights and duties be exercised equally by husband and wife, a general provision that makes a husband-only power to oppose or end his wife's employment (CLT Art. 446) inapplicable (rule 12).",
+     "rule_clause": "same_for_both_spouses",
+     "source_type": "statute_text",
+     "quote": "§ 5º Os direitos e deveres referentes à sociedade conjugal são exercidos \n\tigualmente pelo homem e pela mulher.",
+     "promulgation_date": null,
+     "revisions": [
+      {
+       "in_force_date": null,
+       "date_note": "Promulgated and in force 5 October 1988: see C006. Quoted from the current compiled text, so it remains in force through 2024."
+      }
+     ]
+    },
+    "C006": {
+     "id": "C006",
+     "agent": "Brazil/extractor",
+     "url": "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm",
+     "doc_sha256": "0a1af18e919f3520a9729ef96c0d4e2776dd0e5767cc392aec6d6fb759c48bfc",
+     "doc_id": "D0a1af18e91",
+     "rule_clause": "same_for_both_spouses",
+     "source_type": "statute_text",
+     "passage_date": null,
+     "claim_type": "provision_in_force",
+     "law": "Constitution of 1988, Art. 5, I; promulgation clause 'Brasília, 5 de outubro de 1988'",
+     "effect": "removes_restriction",
+     "quote": "I - homens e mulheres são iguais em direitos e obrigações, nos termos desta \n\tConstituição;",
+     "in_force_date": "1988-10-05",
+     "supports": "The 1988 Constitution declares men and women equal in rights and obligations, part of the general equality provisions in force from 5 October 1988.",
+     "translation": "I - men and women are equal in rights and obligations, under the terms of this Constitution;",
+     "promulgation_date": null,
+     "date_note": "in force date: see C007. Quoted from the current compiled text.",
+     "revisions": [
+      {
+       "in_force_date": null,
+       "date_note": "The same document closes with 'Brasília, 5 de outubro de 1988.' (offset 691522); the Constitution took effect on its promulgation, 5 October 1988. Date shown in C006b? No: recorded here in the note because this quote does not contain the year; see the promulgation passage in the same document."
+      }
+     ]
+    },
+    "C007": {
+     "id": "C007",
+     "agent": "Brazil/extractor",
+     "url": "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm",
+     "doc_sha256": "0a1af18e919f3520a9729ef96c0d4e2776dd0e5767cc392aec6d6fb759c48bfc",
+     "doc_id": "D0a1af18e91",
+     "quote": "Brasília, 5 de outubro de 1988.\n\n   Ulysses Guimarães\n\n , Presidente -",
+     "translation": "Brasília, 5 October 1988. Ulysses Guimarães, President [of the National Constituent Assembly].",
+     "claim_type": "dating_evidence",
+     "law": "Constitution of the Federative Republic of Brazil 1988 (promulgation)",
+     "effect": "none",
+     "rule_clause": "not_applicable",
+     "passage_date": null,
+     "promulgation_date": "1988-10-05",
+     "in_force_date": "1988-10-05",
+     "date_note": "The Constitution was promulgated by the Constituent Assembly on 5 October 1988 and took effect on that date.",
+     "source_type": "statute_text",
+     "supports": "The 1988 Constitution, including Arts. 5 I and 226 § 5, was promulgated and took effect on 5 October 1988."
+    },
+    "C008": {
+     "id": "C008",
+     "agent": "Brazil/extractor",
+     "url": "https://www.planalto.gov.br/ccivil_03/leis/1950-1969/l4121.htm",
+     "doc_sha256": "91f6f7e75cabdbc15287d8fab80cc65021474e218c91d8792d80de7e5bb917c9",
+     "doc_id": "D91f6f7e75c",
+     "quote": "“Art. 242.\n\n\t\tA \n\t\tmulher não pode, sem autorização do marido (art. 251):\n\nI - praticar \n\t\tos atos que êste não poderia sem consentimento da mulher (art. 235);\n\nII - Alienar \n\t\tou gravar de ônus real, os imóveis de seu domínio particular, qualquer \n\t\tque seja o regime dos bens (arts. 263, ns. II, III e VIII, 269, 275 e \n\t\t310);\n\nIll - Alienar \n\t\tos seus direitos reais sôbre imóveis de outrem;\n\nIV - Contrair \n\t\tobrigações que possam importar em alheação de bens do casal\".",
+     "translation": "Art. 242. The wife may not, without the husband's authorization (art. 251): I - perform the acts that he could not perform without the wife's consent (art. 235); II - alienate or encumber with a real charge the immovables of her own property, whatever the property regime; III - alienate her real rights over the immovables of others; IV - contract obligations that may entail the alienation of the couple's property.",
+     "claim_type": "amendment_or_repeal",
+     "law": "Lei 4.121 of 27 August 1962 (Estatuto da Mulher Casada), Art. 1, new wording of Civil Code 1916 Art. 242",
+     "effect": "removes_restriction",
+     "rule_clause": "husband_veto",
+     "passage_date": null,
+     "promulgation_date": null,
+     "in_force_date": null,
+     "date_note": "Lei 4.121 is dated 27 August 1962 and entered into force 45 days after publication (see C009). Before 1970, so it only shows the Civil Code text in force on 1 January 1970.",
+     "source_type": "statute_text",
+     "supports": "From 1962 the Civil Code list of acts requiring the husband's authorization no longer included exercising a profession (former item VII), so the Civil Code itself imposed no husband's veto on work in 1970; the remaining restriction was in the CLT."
+    },
+    "C009": {
+     "id": "C009",
+     "agent": "Brazil/extractor",
+     "url": "https://www.planalto.gov.br/ccivil_03/leis/1950-1969/l4121.htm",
+     "doc_sha256": "91f6f7e75cabdbc15287d8fab80cc65021474e218c91d8792d80de7e5bb917c9",
+     "doc_id": "D91f6f7e75c",
+     "quote": "Art\n. 4º Esta lei entrará em \nvigor 45 (quarenta e cinco) dias após a sua publicação, revogadas as disposições \nem contrário.\n\nBrasília, 27 de agôsto de 1962; 141º da \nIndependência e 74º da República.",
+     "translation": "Art. 4. This law shall enter into force 45 days after its publication, contrary provisions being revoked. Brasília, 27 August 1962.",
+     "claim_type": "dating_evidence",
+     "law": "Lei 4.121 of 27 August 1962, Art. 4",
+     "effect": "none",
+     "rule_clause": "not_applicable",
+     "passage_date": null,
+     "promulgation_date": "1962-08-27",
+     "in_force_date": "1962",
+     "date_note": "In force 45 days after publication in 1962 (exact publication date not shown here); before the 1970 start of the period.",
+     "source_type": "statute_text",
+     "supports": "Lei 4.121 was sanctioned on 27 August 1962 and took effect in 1962, 45 days after publication, with a general clause revoking contrary provisions."
+    },
+    "C010": {
+     "id": "C010",
+     "agent": "Brazil/extractor",
+     "url": "https://www.planalto.gov.br/ccivil_03/leis/lim/lim556.htm",
+     "doc_sha256": "56f397d5f75b48e856112863d364da39be7f019458e3861f0076a2e1259535c8",
+     "rule_clause": "husband_veto",
+     "effect": "restricts",
+     "source_type": "statute_text",
+     "promulgation_date": null,
+     "claim_type": "provision_in_force",
+     "translation": "4 - Married women over 18 years of age, with the authorization of their husbands to trade in their own name, proved by public deed. Those separated from cohabitation with their husbands by a sentence of perpetual divorce do not need his authorization.",
+     "in_force_date": null,
+     "date_note": "Text of the 1850 Commercial Code as kept in the official compilation; Part One of the Code was formally revoked by Civil Code 2002 Art. 2.045 (see C014), in force January 2003. Treated as derogated since Lei 4.121/1962 by the Consultoria-Geral da República opinion approved in 1965 (see C011).",
+     "quote": "4 - As mulheres casadas maiores de 18 (dezoito) \nanos, com autorização de seus maridos para poderem comerciar em seu próprio \nnome, provada por escritura pública. As que se acharem separadas da coabitação \ndos maridos por sentença de divórcio perpétuo, não precisam da sua autorização.",
+     "law": "Código Comercial (Lei 556 of 25 June 1850), Art. 1, item 4",
+     "passage_date": null,
+     "supports": "The text of the 1850 Commercial Code required a husband's authorization for a married woman to trade in her own name; whether it still applied in 1970 is addressed by C011.",
+     "doc_id": "D56f397d5f7",
+     "revisions": [
+      {
+       "date_note": "Text of the 1850 Commercial Code as kept in the official compilation; Part One of the Code was formally revoked by Civil Code 2002 Art. 2.045 (see C013), in force January 2003. Treated as derogated since Lei 4.121/1962 by the Consultoria-Geral da República opinion approved in 1965 (see C011)."
+      }
+     ]
+    },
+    "C011": {
+     "id": "C011",
+     "agent": "Brazil/extractor",
+     "url": "https://periodicos.fgv.br/rda/article/download/27723/26598/51438",
+     "doc_sha256": "63f3f5dcd64d5da927ecaef9cac83b6d54be5b6d096c9c6e34d123de6783dd4b",
+     "doc_id": "D63f3f5dcd6",
+     "quote": "8. A Lei n\" 4.121. de 27 de agôsto \nde 1962. que \"dispõe sõbre a situação ju­\nridica da mulher casada\". ao dar nova re­\ndação ao artigo 242. conservou os itens \nI. 11. m e VIII. sendo que êste passou a \nser o número IV e suprimiu os itens IV, \nV. VI. VII e IX . \n9. De conseguinte. foi derrogado o item \nVII do artigo 242 do Código e. por via \nde conseqüência. o item 4° do art. l­\ne o artigo 28. ambos do Código Comer­\nciai. no que se referem às mulheres casadas. \n10. A mulher cassda pode, pois, exer­\ncer a profissão de comercianre. sem a au­\n~~ão do nuuido.",
+     "translation": "8. Lei 4.121 of 27 August 1962, which 'provides on the legal situation of the married woman', in giving new wording to article 242, kept items I, II, III and VIII, the latter becoming number IV, and suppressed items IV, V, VI, VII and IX. 9. Consequently, item VII of article 242 of the [Civil] Code was derogated and, as a consequence, item 4 of art. 1 and article 28, both of the Commercial Code, insofar as they refer to married women. 10. The married woman may therefore exercise the profession of merchant without the husband's authorization.",
+     "claim_type": "comprehensive_statement",
+     "law": "Parecer of the Consultoria-Geral da República (Proc. P.R. 31.891-64), approved by the President of the Republic on 9 April 1965",
+     "effect": "removes_restriction",
+     "rule_clause": "husband_veto",
+     "passage_date": null,
+     "promulgation_date": null,
+     "in_force_date": "1962",
+     "date_note": "The opinion (approved 'Em 9 de abril de 1965' per the header of the same document) reads Lei 4.121 of 1962 as having derogated Commercial Code Art. 1(4) and Art. 28; the derogation dates from Lei 4.121's entry into force in 1962 (C009).",
+     "source_type": "government_publication",
+     "supports": "An official federal legal opinion, approved by the President in 1965 and binding on the federal administration (including the commercial registry), held that since Lei 4.121/1962 a married woman may trade without her husband's authorization, so the Commercial Code rule no longer applied in 1970."
+    },
+    "C012": {
+     "id": "C012",
+     "agent": "Brazil/extractor",
+     "url": "https://www.planalto.gov.br/ccivil_03/leis/2002/l10406compilada.htm",
+     "doc_sha256": "dcf60e0d367f9ec4c9338001a38adabd7468e1eab186e7faf2ee929df430669d",
+     "rule_clause": "same_for_both_spouses",
+     "doc_id": "Ddcf60e0d36",
+     "in_force_date": null,
+     "promulgation_date": null,
+     "source_type": "statute_text",
+     "claim_type": "provision_in_force",
+     "law": "Civil Code 2002 (Lei 10.406 of 10 January 2002), Art. 1.642, I (current compiled text)",
+     "date_note": "Civil Code of 10 January 2002, in force one year after publication (see C014); quoted from the current compiled version on planalto.gov.br, so it states the law through 2024.",
+     "supports": "The current Civil Code lets husband and wife alike freely carry out their professions, with no spousal authorization: the law is the same for both spouses through 2024.",
+     "passage_date": null,
+     "quote": "Art. 1.642. Qualquer que seja o regime de bens, tanto o marido quanto a mulher podem\nlivremente:\n\n  I - praticar todos os atos de disposição e de administração necessários ao\ndesempenho de sua profissão, com as limitações estabelecida no inciso I do art. 1.647;",
+     "translation": "Art. 1.642. Whatever the property regime, both the husband and the wife may freely: I - perform all acts of disposition and administration necessary for the exercise of their profession, with the limitations established in item I of art. 1.647;",
+     "effect": "does_not_restrict",
+     "revisions": [
+      {
+       "date_note": "Civil Code of 10 January 2002, in force one year after publication (see C013); quoted from the current compiled version on planalto.gov.br, so it states the law through 2024."
+      }
+     ]
+    },
+    "C013": {
+     "id": "C013",
+     "agent": "Brazil/extractor",
+     "url": "https://www.planalto.gov.br/ccivil_03/leis/2002/l10406compilada.htm",
+     "doc_sha256": "dcf60e0d367f9ec4c9338001a38adabd7468e1eab186e7faf2ee929df430669d",
+     "promulgation_date": null,
+     "claim_type": "provision_in_force",
+     "supports": "The current Civil Code has no husband as head of the family; direction of the marriage is joint and disagreements go to a judge on the same terms for either spouse.",
+     "passage_date": null,
+     "translation": "Art. 1.567. The direction of the conjugal partnership shall be exercised, in collaboration, by the husband and the wife, always in the interest of the couple and the children. Sole paragraph. In case of disagreement, either spouse may appeal to the judge, who shall decide taking those interests into account.",
+     "in_force_date": null,
+     "effect": "does_not_restrict",
+     "date_note": "Civil Code of 10 January 2002, in force one year after publication (see C014). Current compiled text.",
+     "source_type": "statute_text",
+     "quote": "Art. 1.567. A direção da sociedade conjugal será exercida, em colaboração, pelo\nmarido e pela mulher, sempre no interesse do casal e dos filhos.\n\n  Parágrafo único. Havendo divergência, qualquer dos cônjuges poderá recorrer ao\njuiz, que decidirá tendo em consideração aqueles interesses.",
+     "doc_id": "Ddcf60e0d36",
+     "law": "Civil Code 2002, Art. 1.567 (current compiled text)",
+     "rule_clause": "same_for_both_spouses",
+     "revisions": [
+      {
+       "date_note": "in force date: see C013 (one year after publication of the Code of 10 January 2002). Current compiled text."
+      }
+     ]
+    },
+    "C014": {
+     "id": "C014",
+     "agent": "Brazil/extractor",
+     "url": "https://www.planalto.gov.br/ccivil_03/leis/2002/l10406compilada.htm",
+     "doc_sha256": "dcf60e0d367f9ec4c9338001a38adabd7468e1eab186e7faf2ee929df430669d",
+     "doc_id": "Ddcf60e0d36",
+     "quote": "Art. 2.044. Este Código entrará em vigor 1 (um) ano após a sua\npublicação.\n\n  Art. 2.045. Revogam-se a\n\n   Lei n\n\n     o\n\n   3.071, de 1\n\n     o\n\n   de janeiro de 1916 - Código Civil\n\n  e a\n\n   Parte Primeira do Código Comercial, Lei n\n\n     o\n\n   556, de 25 de junho de 1850.\n\n  Art. 2.046. Todas as remissões, em diplomas legislativos, aos Códigos referidos no\nartigo antecedente, consideram-se feitas às disposições correspondentes deste Código.\n\n Brasília, 10 de janeiro de 2002; 181\n\n   o\n\n da\nIndependência e 114\n\n   o\n\n da República.\n\n  FERNANDO\nHENRIQUE CARDOSO\n\n   Aloysio Nunes Ferreira Filho\n\n Este texto não\nsubstitui o publicado no DOU de 11.1.2002",
+     "translation": "Art. 2.044. This Code shall enter into force one year after its publication. Art. 2.045. Lei 3.071 of 1 January 1916 (Civil Code) and Part One of the Commercial Code, Lei 556 of 25 June 1850, are revoked. Art. 2.046. All references in legislation to the Codes named in the preceding article are deemed made to the corresponding provisions of this Code. Brasília, 10 January 2002 ... This text does not replace the one published in the DOU of 11.1.2002.",
+     "claim_type": "amendment_or_repeal",
+     "law": "Civil Code 2002 (Lei 10.406 of 10 January 2002), Arts. 2.044-2.045",
+     "effect": "none",
+     "rule_clause": "not_applicable",
+     "passage_date": "2002-01-10",
+     "promulgation_date": "2002-01-10",
+     "in_force_date": null,
+     "date_note": "Published DOU 11 January 2002 and in force one year after publication, i.e. January 2003 (computed from Art. 2.044, not printed). The revocation of Commercial Code Part One only formalized the end of a rule already treated as derogated since 1962 (C011), so it is not a status change.",
+     "source_type": "statute_text",
+     "supports": "The 2002 Civil Code formally revoked the 1916 Civil Code and Part One of the 1850 Commercial Code (including Art. 1(4)), effective one year after its publication on 11 January 2002."
+    },
+    "C015": {
+     "id": "C015",
+     "agent": "Brazil/extractor",
+     "url": "https://jus.com.br/artigos/46824/o-direito-das-mulheres-no-mercado-de-trabalho",
+     "doc_sha256": "1f4339bbe7e98889ff98c09894c1b1234eaec4840a63ab7687b9612a45832380",
+     "doc_id": "D1f4339bbe7",
+     "quote": "Impende destacar que, após a promulgação da Lei n 4.121/62 (estatuto da mulher), o art. 466 da CLT, foi tacitamente revogado, uma vez que a mulher, a partir de então, passou a ser considerada capaz e, segundo explica Volia Bonfim Cassar, a partir deste momento não havia “\nmais necessidade de consentimento do pai ou do marido para a mulher trabalhar”",
+     "translation": "It should be stressed that, after the promulgation of Lei 4.121/62 (statute of the [married] woman), art. 466 [sic, 446] of the CLT was tacitly revoked, since the woman was from then on considered capable and, as Vólia Bomfim Cassar explains, from that moment there was 'no longer any need for the father's or husband's consent for the woman to work'.",
+     "claim_type": "comprehensive_statement",
+     "law": "CLT Art. 446 and Lei 4.121/1962 (doctrinal reading)",
+     "effect": "removes_restriction",
+     "rule_clause": "husband_veto",
+     "passage_date": null,
+     "promulgation_date": null,
+     "in_force_date": "1962",
+     "date_note": "The author dates the tacit revocation to Lei 4.121/62 (in force 1962, see C009). This is a doctrinal reading contrary to the official consolidation, which kept Art. 446 until its express repeal in 1989 (C001-C004).",
+     "source_type": "scholarly",
+     "supports": "A competing doctrinal reading (citing labour-law author Vólia Bomfim Cassar) holds that CLT Art. 446 was tacitly revoked by Lei 4.121/1962, which would make the status not restricted already in 1970."
+    },
+    "C016": {
+     "id": "C016",
+     "agent": "Brazil/extractor",
+     "url": "https://jus.com.br/artigos/46824/o-direito-das-mulheres-no-mercado-de-trabalho",
+     "doc_sha256": "1f4339bbe7e98889ff98c09894c1b1234eaec4840a63ab7687b9612a45832380",
+     "doc_id": "D1f4339bbe7",
+     "quote": "Mais adiante na história, com o advento da Constituição Federal de 1988, os homens e as mulheres passaram a ser tratados em idêntico patamar em todas as esferas do direito, pois além do tratamento igualitário entre ambos os sexos, o novo texto constitucional também revogou diversos dispositivos legais que, de certo modo, ainda permitiam o tratamento desigual entre homens e mulheres.",
+     "translation": "Later in history, with the advent of the Federal Constitution of 1988, men and women came to be treated on an identical footing in all spheres of law, since besides equal treatment of both sexes, the new constitutional text also revoked various legal provisions that in some way still allowed unequal treatment of men and women.",
+     "claim_type": "comprehensive_statement",
+     "law": "Constitution of 1988 (Arts. 5 I, 226 § 5), effect on prior unequal legislation",
+     "effect": "removes_restriction",
+     "rule_clause": "same_for_both_spouses",
+     "passage_date": null,
+     "promulgation_date": null,
+     "in_force_date": "1988",
+     "date_note": "Constitution in force 5 October 1988 (see C007).",
+     "source_type": "scholarly",
+     "supports": "Doctrine reads the 1988 Constitution as having revoked the remaining statutory provisions that treated men and women unequally, which supports treating the CLT Art. 446 husband's veto as inapplicable from 5 October 1988 under rule 12."
+    },
+    "C017": {
+     "id": "C017",
+     "agent": "Brazil/extractor",
+     "url": "https://www.jusbrasil.com.br/artigos/o-trabalho-da-mulher-e-a-legislacao-brasileira/405061977",
+     "doc_sha256": "fc712764ec9e162176e1db0b7133e0aa7df101950a9c7eefa8369d46edfe74b1",
+     "doc_id": "Dfc712764ec",
+     "quote": "A \nCLT\n, no art. \n446\n, adotava essa orientação ao presumir autorização para o trabalho da mulher casada. Em caso de oposição do cônjuge, poderia a mulher recorrer ao suprimento da autoridade judiciária competente. Isso mudou com o Estatuto da Mulher Casada, em 1962, que modificou o \nCódigo Civil de 1916\n, deixando de considerar a mulher como incapaz. Finalmente, em 1989, esse artigo acabou sendo revogado.",
+     "translation": "The CLT, in art. 446, adopted this orientation by presuming authorization for the work of the married woman. In case of opposition by the spouse, the woman could appeal to the competent judicial authority. This changed with the Statute of the Married Woman, in 1962, which modified the 1916 Civil Code, ceasing to consider the woman incapable. Finally, in 1989, that article was revoked.",
+     "claim_type": "dating_evidence",
+     "law": "CLT Art. 446; Lei 4.121/1962; Lei 7.855/1989",
+     "effect": "removes_restriction",
+     "rule_clause": "husband_veto",
+     "passage_date": null,
+     "promulgation_date": null,
+     "in_force_date": "1989",
+     "date_note": "States the article was revoked in 1989 (exact dates: C004, C003).",
+     "source_type": "scholarly",
+     "supports": "A legal-history article states that CLT Art. 446 (husband's opposition to a married woman's work) remained until it was revoked in 1989, while the 1962 statute changed the Civil Code."
+    }
+   },
+   "refusals": [
+    {
+     "tool": "record_claim",
+     "reason": "passage_date 2002-01-10: the year 2002 is not in this quote or in the quotes of C011. Record only dates a quote shows: set it to null, or record a claim whose quote shows the date and name it in date_note (for example 'in force date: see C005')."
+    },
+    {
+     "tool": "record_claim",
+     "reason": "in_force_date 2003-01: the year 2003 is not in this quote or in the quotes of C011. Record only dates a quote shows: set it to null, or record a claim whose quote shows the date and name it in date_note (for example 'in force date: see C005')."
+    }
+   ],
+   "check": {
+    "verdicts": {
+     "C001": {
+      "supports": "yes",
+      "effect_correct": true,
+      "dates_supported": "none_recorded",
+      "translation_ok": "yes",
+      "reason": "Art. 446 caput text shows presumed authorization with spousal opposition and judicial override only for the wife; husband veto under clause 1 (court override still counts). Context shows it later revoked by Lei 7.855/1989."
+     },
+     "C002": {
+      "supports": "partly",
+      "effect_correct": true,
+      "dates_supported": "none_recorded",
+      "translation_ok": "yes",
+      "reason": "Sole paragraph lets husband seek termination of her contract: husband veto clause 1. But the context does not show it was in force on 1 January 1970 or its 1943 origin, only that it was later revoked by MP 89 and Lei 7.855 of 1989."
+     },
+     "C003": {
+      "supports": "yes",
+      "effect_correct": true,
+      "dates_supported": "yes",
+      "translation_ok": "yes",
+      "reason": "Art. 13 expressly revokes art. 446 CLT; Art. 12 says in force on publication, DOU 25.10.1989; dated 24 Oct 1989."
+     },
+     "C004": {
+      "supports": "yes",
+      "effect_correct": true,
+      "dates_supported": "yes",
+      "translation_ok": "yes",
+      "reason": "Art. 11 revokes art. 446 CLT; Art. 10 in force on publication, DOU 25.9.1989; signed 22 Sept 1989."
+     },
+     "C005": {
+      "supports": "partly",
+      "effect_correct": true,
+      "dates_supported": "no",
+      "translation_ok": "yes",
+      "reason": "Text of Art. 226 par. 5 (equal exercise of conjugal rights and duties) is shown and plausibly a general provision under rule 12, but no source is shown reading it as ending CLT 446's veto, and CLT 446 remained on the books until 1989. The quoted C007 line only shows the 5 Oct 1988 signing date, not entry into force."
+     },
+     "C006": {
+      "supports": "partly",
+      "effect_correct": true,
+      "dates_supported": "no",
+      "translation_ok": "yes",
+      "reason": "Art. 5 I text is shown (men and women equal in rights and obligations), a general equality clause, but nothing in the context ties it to employment or shows a source reading it as ending the CLT husband veto. Entry into force on 5 Oct 1988 is not shown; the C007 quote shows only the signing date."
+     },
+     "C007": {
+      "supports": "partly",
+      "effect_correct": true,
+      "dates_supported": "no",
+      "translation_ok": "yes",
+      "reason": "The quote shows the Constitution signed at Brasilia on 5 Oct 1988 (promulgation). That it took effect on that date is not shown in the quote or context."
+     },
+     "C008": {
+      "supports": "yes",
+      "effect_correct": true,
+      "dates_supported": "none_recorded",
+      "translation_ok": "yes",
+      "reason": "New Art. 242 lists only acts of property and obligation and no longer includes exercising a profession; Art. 246 lets a wife in a lucrative profession do all acts inherent to it. Husband authorization no longer applies to work under the Civil Code. Date note's reference to C009 (45 days after publication) is borne out."
+     },
+     "C009": {
+      "supports": "yes",
+      "effect_correct": true,
+      "dates_supported": "yes",
+      "translation_ok": "yes",
+      "reason": "Art. 4 gives entry into force 45 days after publication and revokes contrary provisions; dated 27 Aug 1962; DOU of 3.9.1962 puts entry into force in 1962."
+     },
+     "C010": {
+      "supports": "yes",
+      "effect_correct": true,
+      "dates_supported": "none_recorded",
+      "translation_ok": "yes",
+      "reason": "Art. 1 item 4 requires husband's authorization by public deed for a married woman to trade in her own name: a husband's veto under clause 1. The claim itself leaves 1970 applicability to C011. Context shows Part One revoked by Lei 10.406 of 2002."
+     },
+     "C011": {
+      "supports": "partly",
+      "effect_correct": true,
+      "dates_supported": "yes",
+      "translation_ok": "yes",
+      "reason": "The quote shows the opinion reading Lei 4.121/1962 as derogating Civil Code 242 VII and Commercial Code art. 1(4) and art. 28, so a married woman may trade without authorization. The context shown does not show the 9 April 1965 approval by the President or that the opinion binds the federal administration and the registry. The 1962 date is shown via C009."
+     },
+     "C012": {
+      "supports": "yes",
+      "effect_correct": true,
+      "dates_supported": "none_recorded",
+      "translation_ok": "yes",
+      "reason": "Art. 1.642 I gives husband and wife alike free power over acts necessary to their profession, whatever the property regime, with no spousal authorization. Compiled text, so current."
+     },
+     "C013": {
+      "supports": "yes",
+      "effect_correct": true,
+      "dates_supported": "none_recorded",
+      "translation_ok": "yes",
+      "reason": "Art. 1.567 gives joint direction of the conjugal partnership, with either spouse able to go to the judge on disagreement; no husband headship."
+     },
+     "C014": {
+      "supports": "yes",
+      "effect_correct": true,
+      "dates_supported": "yes",
+      "translation_ok": "yes",
+      "reason": "Art. 2.044 enters into force one year after publication; Art. 2.045 revokes the 1916 Civil Code and Part One of the Commercial Code; the page shows DOU of 11.1.2002 and the 10 Jan 2002 date, so January 2003 follows."
+     },
+     "C015": {
+      "supports": "yes",
+      "effect_correct": true,
+      "dates_supported": "yes",
+      "translation_ok": "yes",
+      "reason": "The passage says the author, citing Cassar, holds art. 446 CLT was tacitly revoked after Lei 4.121/62; it also records the express revocation in 1989, so it is rightly a competing reading. 1962 date comes from C009. Translation keeps the source's 466 typo with a [sic]."
+     },
+     "C016": {
+      "supports": "partly",
+      "effect_correct": false,
+      "dates_supported": "no",
+      "translation_ok": "yes",
+      "reason": "The quote is a general statement that the 1988 Constitution revoked various unequal legal provisions. It does not name CLT art. 446 or any employment veto, and the same article says art. 446 was expressly revoked in 1989, so it does not read the Constitution as ending the veto on 5 Oct 1988. The 1988 entry-into-force date is not shown by the C007 quote (signing date only)."
+     },
+     "C017": {
+      "supports": "yes",
+      "effect_correct": true,
+      "dates_supported": "yes",
+      "translation_ok": "yes",
+      "reason": "The article says CLT art. 446 presumed authorization with spousal opposition and a judicial remedy, that the 1962 Statute modified the 1916 Civil Code, and that the article was finally revoked in 1989. Exact 1989 dates are shown by C003 and C004."
+     }
+    }
+   },
+   "totals": {
+    "tokens": 74557,
+    "tool_uses": 40,
+    "seconds": 501,
+    "model": "opus (Claude Code subagent)",
+    "fetches": 12,
+    "claims": 17,
+    "refusals": 2,
+    "stop": "done"
+   }
+  },
+  "verifier": {
+   "model": "claude-sonnet-5-5",
+   "history": {
+    "status_on_1970_01_01": {
+     "status": "restricted",
+     "claim_ids": [
+      "C001",
+      "C009"
+     ],
+     "explanation": "CLT Art. 446 sole paragraph let the husband seek rescission of his wife's employment contract (clause 1). The Civil Code's authorization for her profession had been removed in 1962 (C009), leaving the CLT rule."
+    },
+    "changes": [
+     {
+      "in_force_date": "1989-09-25",
+      "passage_date": null,
+      "to_status": "not_restricted",
+      "law": "Medida Provisória 89/1989 (DOU 25.9.1989), converted by Lei 7.855 of 24 Oct 1989, revoking CLT Art. 446",
+      "claim_ids": [
+       "C005",
+       "C002",
+       "C003",
+       "C004",
+       "C006"
+      ],
+      "explanation": "MP 89 Art. 11 revoked CLT Art. 446 with effect from publication on 25 Sept 1989; Lei 7.855 Art. 13 repeated the repeal. From then no rule gave the husband a veto; Constitution Art. 226 5 and Civil Code 2002 Art. 1.511 state equality.",
+      "confidence": "medium"
+     }
+    ],
+    "status_on_2024_12_31": "not_restricted",
+    "notes": "Alternative reading: under rule 12, Constitution Art. 5 I and Art. 226 par. 5 (5 Oct 1988) arguably made CLT Art. 446 inapplicable earlier; I found no source reading it that way and used the express repeal date. Conversion law Lei 7.855 itself took effect on 25 Oct 1989 publication; MP effect dated from 25 Sept 1989. Civil Code 2002 current text verified only for Art. 1.511 equality; no work-authorization rule found. Occupation limits (CLT Arts. 374-380, night work ban) were repealed in 1989 too and not coded.",
+    "open_questions": [
+     "Whether the 1988 Constitution ended the CLT Art. 446 restriction on 1988-10-05 (rule 12)."
+    ]
+   },
+   "claims": {
+    "C001": {
+     "id": "C001",
+     "agent": "Brazil/verifier",
+     "url": "https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452.htm",
+     "doc_sha256": "3c3b7dcfb65e274fb3eeaed9e6c08efe8911763813f5231f90b576dbed26985f",
+     "doc_id": "D3c3b7dcfb6",
+     "quote": "Parágrafo único. Ao marido ou pai é facultado pleitear a recisão do contrato de trabalho, quando a sua continuação for suscetível de acarretar ameaça aos vínculos da família",
+     "translation": "Sole paragraph. The husband or father may seek rescission of the employment contract when its continuation is liable to threaten family bonds.",
+     "claim_type": "provision_in_force",
+     "law": "CLT (Decreto-Lei 5.452/1943), Art. 446, parágrafo único (historical text, later revoked)",
+     "effect": "restricts",
+     "rule_clause": "husband_veto",
+     "passage_date": null,
+     "promulgation_date": null,
+     "in_force_date": null,
+     "date_note": "Text in force at 1970-01-01 as shown by the consolidated version's history; the only amendment shown is revocation by Lei 7.855 (see C004 and C003).",
+     "source_type": "statute_text",
+     "supports": "In 1970 a husband could ask to have his wife's employment contract ended, a husband's veto under clause 1."
+    },
+    "C002": {
+     "id": "C002",
+     "agent": "Brazil/verifier",
+     "url": "https://www.planalto.gov.br/ccivil_03/mpv/1988-1989/089impressao.htm",
+     "doc_sha256": "50951b9693c9fa0b127b441537cae626c14caa35891a0be49546e4edadf9bbd0",
+     "doc_id": "D50951b9693",
+     "quote": "Esta Medida Provisória entra em vigor na data de sua publicação.",
+     "translation": "This Provisional Measure enters into force on the date of its publication.",
+     "claim_type": "dating_evidence",
+     "law": "Medida Provisória 89/1989, Art. 10 and gazette note",
+     "effect": "none",
+     "rule_clause": "not_applicable",
+     "passage_date": null,
+     "promulgation_date": null,
+     "in_force_date": null,
+     "date_note": "Page footer reads 'Este texto não substitui o publicado no D.O.U. de 25.9.1989'; publication date from that footer, claim C005.",
+     "source_type": "statute_text",
+     "supports": "MP 89 took effect on publication."
+    },
+    "C003": {
+     "id": "C003",
+     "agent": "Brazil/verifier",
+     "url": "https://www.planalto.gov.br/ccivil_03/mpv/1988-1989/089impressao.htm",
+     "doc_sha256": "50951b9693c9fa0b127b441537cae626c14caa35891a0be49546e4edadf9bbd0",
+     "doc_id": "D50951b9693",
+     "quote": "Este texto não substitui o publicado no D.O.U. de 25.9.1989",
+     "translation": "This text does not replace the one published in the Official Gazette of 25.9.1989.",
+     "claim_type": "dating_evidence",
+     "law": "Medida Provisória 89/1989",
+     "effect": "none",
+     "rule_clause": "not_applicable",
+     "passage_date": null,
+     "promulgation_date": null,
+     "in_force_date": "1989-09-25",
+     "date_note": null,
+     "source_type": "official_gazette",
+     "supports": "MP 89 was published in the DOU on 25 September 1989, so it entered into force that day."
+    },
+    "C004": {
+     "id": "C004",
+     "agent": "Brazil/verifier",
+     "url": "https://www.planalto.gov.br/ccivil_03/leis/l7855.htm",
+     "doc_sha256": "58b031a8d5294328d3182f925e6cc2d4c2cacee0025db8871372f06e6a5a21f8",
+     "doc_id": "D58b031a8d5",
+     "quote": "Esta Lei entra em vigor na data de sua publicação.",
+     "translation": "This Law enters into force on the date of its publication.",
+     "claim_type": "enactment",
+     "law": "Lei 7.855 of 24 Oct 1989, Arts. 12-13 (conversion of MP 89)",
+     "effect": "removes_restriction",
+     "rule_clause": "husband_veto",
+     "passage_date": null,
+     "promulgation_date": "1989-10-24",
+     "in_force_date": null,
+     "date_note": "Art. 13 of this law again repeals CLT Art. 446; the law converts MP 89, whose effect dates from 1989-09-25, see C003.",
+     "source_type": "statute_text",
+     "supports": "Conversion law confirms repeal of CLT Art. 446 (Art. 13); published DOU 25.10.1989."
+    },
+    "C005": {
+     "id": "C005",
+     "agent": "Brazil/verifier",
+     "url": "https://www.planalto.gov.br/ccivil_03/mpv/1988-1989/089impressao.htm",
+     "doc_sha256": "50951b9693c9fa0b127b441537cae626c14caa35891a0be49546e4edadf9bbd0",
+     "doc_id": "D50951b9693",
+     "quote": "446 da CLT e demais disposições em contrário.",
+     "translation": "... and 446 of the CLT and other contrary provisions [are repealed] (Art. 11 of MP 89: 'Revogam-se ... os artigos ... 418 e 446 da CLT').",
+     "claim_type": "amendment_or_repeal",
+     "law": "Medida Provisória 89 of 22 Sept 1989, Art. 11",
+     "effect": "removes_restriction",
+     "rule_clause": "husband_veto",
+     "passage_date": null,
+     "promulgation_date": null,
+     "in_force_date": null,
+     "date_note": "in force date: see C003 (DOU 25.9.1989) and C002 (in force on publication); MP dated 22 Sept 1989 per the document header.",
+     "source_type": "statute_text",
+     "supports": "MP 89 Art. 11 revoked CLT Art. 446, including the husband's right to seek rescission."
+    },
+    "C006": {
+     "id": "C006",
+     "agent": "Brazil/verifier",
+     "url": "https://periodicos.ufrn.br/constituicaoegarantiadedireitos/article/download/4333/3537/10011",
+     "doc_sha256": "a9fc4b15c67bddc16f5dcd220303c7972f5bebf8e32739518eb2e26e3bf3d17a",
+     "doc_id": "Da9fc4b15c6",
+     "quote": "foram revogados pela Lei n. 7.855/89, pois contrários à igualdade de gênero imposta pela Carta Superior.",
+     "translation": "were repealed by Law 7.855/89, as contrary to the gender equality imposed by the Constitution.",
+     "claim_type": "comprehensive_statement",
+     "law": "CLT Art. 446 repeal, 1989",
+     "effect": "removes_restriction",
+     "rule_clause": "husband_veto",
+     "passage_date": null,
+     "promulgation_date": null,
+     "in_force_date": null,
+     "date_note": "Year 1989 appears only in the law number; corroboration only.",
+     "source_type": "scholarly",
+     "supports": "Secondary source (UFRN journal article) that the marital-authorization rules of CLT Art. 446 were repealed in 1989 and why; corroboration only."
+    },
+    "C007": {
+     "id": "C007",
+     "agent": "Brazil/verifier",
+     "url": "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm",
+     "doc_sha256": "0a1af18e919f3520a9729ef96c0d4e2776dd0e5767cc392aec6d6fb759c48bfc",
+     "doc_id": "D0a1af18e91",
+     "quote": "§ 5º Os direitos e deveres referentes à sociedade conjugal são exercidos igualmente pelo homem e pela mulher.",
+     "translation": "Rights and duties of the conjugal society are exercised equally by the man and the woman.",
+     "claim_type": "provision_in_force",
+     "law": "Constituição Federal 1988, Art. 226 § 5",
+     "effect": "does_not_restrict",
+     "rule_clause": "same_for_both_spouses",
+     "passage_date": null,
+     "promulgation_date": null,
+     "in_force_date": null,
+     "date_note": "Constitution promulgated 5 Oct 1988 (document closing line, not in this quote).",
+     "source_type": "statute_text",
+     "supports": "Current consolidated constitution text: equal spousal rights. Possible earlier end-date of restriction (see notes)."
+    },
+    "C008": {
+     "id": "C008",
+     "agent": "Brazil/verifier",
+     "url": "https://www.planalto.gov.br/ccivil_03/leis/2002/l10406compilada.htm",
+     "doc_sha256": "dcf60e0d367f9ec4c9338001a38adabd7468e1eab186e7faf2ee929df430669d",
+     "doc_id": "Ddcf60e0d36",
+     "quote": "Art. 1.511. O casamento estabelece comunhão plena de vida, com base na igualdade de direitos e deveres dos cônjuges.",
+     "translation": "Marriage establishes a full communion of life, based on equality of rights and duties of the spouses.",
+     "claim_type": "provision_in_force",
+     "law": "Código Civil 2002 (Lei 10.406), Art. 1.511, consolidated",
+     "effect": "does_not_restrict",
+     "rule_clause": "same_for_both_spouses",
+     "passage_date": null,
+     "promulgation_date": null,
+     "in_force_date": null,
+     "date_note": "Current consolidated text; no work-authorization rule found.",
+     "source_type": "statute_text",
+     "supports": "Current consolidated Civil Code: spouses equal; supports continuity to 2024."
+    },
+    "C009": {
+     "id": "C009",
+     "agent": "Brazil/verifier",
+     "url": "https://www.planalto.gov.br/ccivil_03/leis/1950-1969/l4121.htm",
+     "doc_sha256": "91f6f7e75cabdbc15287d8fab80cc65021474e218c91d8792d80de7e5bb917c9",
+     "doc_id": "D91f6f7e75c",
+     "quote": "Esta lei entrará em vigor 45 (quarenta e cinco) dias após a sua publicação, revogadas as disposições em contrário.",
+     "translation": "This law will enter into force 45 days after its publication, contrary provisions being repealed.",
+     "claim_type": "amendment_or_repeal",
+     "law": "Lei 4.121 of 27 Aug 1962 (Estatuto da Mulher Casada), rewriting Código Civil 1916 Arts. 233 and 242",
+     "effect": "removes_restriction",
+     "rule_clause": "husband_veto",
+     "passage_date": null,
+     "promulgation_date": null,
+     "in_force_date": null,
+     "date_note": "Law dated 27 Aug 1962 in header; in force 45 days after publication, i.e. before 1970. Rewritten Art. 242 lists no profession item (former VII) and Art. 233 no longer gives the husband the right to authorize her profession; Art. 246 gives her the right to practise a lucrative profession.",
+     "source_type": "statute_text",
+     "supports": "By 1970 the Civil Code no longer required the husband's authorization for her profession; only the CLT rule remained."
+    }
+   },
+   "refusals": [
+    {
+     "tool": "record_claim",
+     "reason": "The quote is not in the archived text of this document. Copy it exactly (the part not found begins: 'A mulher não pode, sem autorização do marido (art. 251): I - praticar os atos qu')."
+    },
+    {
+     "tool": "record_claim",
+     "reason": "The quote is not in the archived text of this document. Copy it exactly (the part not found begins: 'Art. 11. Revogam-se o parágrafo único do art. 16, os artigos 18, 19, 27, 28, 43,')."
+    },
+    {
+     "tool": "record_claim",
+     "reason": "The quote is too short to check. Quote the sentence that supports the claim."
+    },
+    {
+     "tool": "record_claim",
+     "reason": "in_force_date 1989: the year 1989 is not in this quote. Record only dates a quote shows: set it to null, or record a claim whose quote shows the date and name it in date_note (for example 'in force date: see C005')."
+    },
+    {
+     "tool": "record_claim",
+     "reason": "promulgation_date 1988-10-05: the year 1988 is not in this quote. Record only dates a quote shows: set it to null, or record a claim whose quote shows the date and name it in date_note (for example 'in force date: see C005')."
+    },
+    {
+     "tool": "record_claim",
+     "reason": "promulgation_date 2002-01-10: the year 2002 is not in this quote. Record only dates a quote shows: set it to null, or record a claim whose quote shows the date and name it in date_note (for example 'in force date: see C005')."
+    }
+   ],
+   "check": {
+    "verdicts": {
+     "C001": {
+      "supports": "yes",
+      "effect_correct": true,
+      "dates_supported": "none_recorded",
+      "translation_ok": "yes",
+      "reason": "Consolidated CLT shows Art. 446 sole paragraph letting the husband seek rescission of the wife's employment contract (and the caput allowing conjugal opposition), later revoked by MP 89 and Lei 7.855/1989; only amendment shown is the 1989 revocation, consistent with being in force in 1970. Husband veto under clause 1. No date fields recorded."
+     },
+     "C002": {
+      "supports": "yes",
+      "effect_correct": true,
+      "dates_supported": "none_recorded",
+      "translation_ok": "yes",
+      "reason": "Art. 10 of MP 89 states it enters into force on publication; footer shows DOU of 25.9.1989."
+     },
+     "C003": {
+      "supports": "yes",
+      "effect_correct": true,
+      "dates_supported": "yes",
+      "translation_ok": "yes",
+      "reason": "Footer shows DOU publication 25.9.1989; with Art. 10 (in force on publication) in the same context, in force 1989-09-25 is supported."
+     },
+     "C004": {
+      "supports": "yes",
+      "effect_correct": true,
+      "dates_supported": "yes",
+      "translation_ok": "yes",
+      "reason": "Lei 7.855 signed 24 Oct 1989 (promulgation date shown), Art. 12 in force on publication (DOU 25.10.1989), Art. 13 repeals CLT Art. 446. That it is the conversion of MP 89 is implied by identical text but not stated in context; the effective repeal date relies on C003."
+     },
+     "C005": {
+      "supports": "yes",
+      "effect_correct": true,
+      "dates_supported": "yes",
+      "translation_ok": "yes",
+      "reason": "Art. 11 of MP 89 repeals Art. 446 of the CLT among others; MP dated 22 Sept 1989 in signature line; in-force date via C002/C003 (DOU 25.9.1989, in force on publication)."
+     },
+     "C006": {
+      "supports": "yes",
+      "effect_correct": true,
+      "dates_supported": "none_recorded",
+      "translation_ok": "yes",
+      "reason": "Secondary source states that in 1989 the marital authorization rules in CLT arts. incl. 446 were repealed by Lei 7.855/89 as contrary to constitutional gender equality. Good corroboration."
+     },
+     "C007": {
+      "supports": "yes",
+      "effect_correct": true,
+      "dates_supported": "none_recorded",
+      "translation_ok": "yes",
+      "reason": "Consolidated Constitution Art. 226 para. 5 gives equal conjugal rights and duties to man and woman; same rule for both spouses. 1988 promulgation date not shown in this context but no date fields recorded."
+     },
+     "C008": {
+      "supports": "yes",
+      "effect_correct": true,
+      "dates_supported": "none_recorded",
+      "translation_ok": "yes",
+      "reason": "Current consolidated Civil Code (amendments through 2022 visible) Art. 1.511: marriage based on equality of spouses' rights and duties. Shows equal treatment in the current text; absence of any work-authorization rule is not itself shown by the quote."
+     },
+     "C009": {
+      "supports": "partly",
+      "effect_correct": false,
+      "dates_supported": "none_recorded",
+      "translation_ok": "yes",
+      "reason": "Context shows Lei 4.121 dated 27 Aug 1962, published DOU 3.9.1962, in force 45 days after publication (so before 1970). But it does not show the rewritten Civil Code Arts. 233, 242 or 246, so the removal of the husband's authorization for her profession is not established by this quote; effect cannot be confirmed from it."
+     }
+    }
+   },
+   "totals": {
+    "tokens": 44408,
+    "tool_uses": 22,
+    "seconds": 243,
+    "model": "sonnet (Claude Code subagent)",
+    "fetches": 8,
+    "claims": 9,
+    "refusals": 6,
+    "stop": "done"
+   }
+  }
+ },
+ "comparison": {
+  "report_years": 55,
+  "agree": 55,
+  "disagreement_spans": [],
+  "matched_changes": [
+   {
+    "a": "1988-10-05",
+    "b": "1989-09-25",
+    "to_status": "not_restricted",
+    "report_year_gap": 0
+   }
+  ],
+  "changes_only_in_a": [],
+  "changes_only_in_b": []
+ }
+}

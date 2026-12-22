@@ -1,0 +1,772 @@
+{
+ "country": "Botswana",
+ "prompt_version": "v3.1",
+ "config": {
+  "extractor": {
+   "model": "claude-opus-5-5",
+   "effort": "high",
+   "prompt": "extractor"
+  },
+  "verifier": {
+   "model": "claude-sonnet-5-5",
+   "effort": "high",
+   "prompt": "verifier"
+  },
+  "max_fetches": 45,
+  "max_searches": 50,
+  "max_turns": 90
+ },
+ "harness": "claude-code-subagents",
+ "agents": {
+  "extractor": {
+   "model": "claude-opus-5-5",
+   "history": {
+    "status_on_1970_01_01": {
+     "status": "restricted",
+     "claim_ids": [
+      "C001",
+      "C002",
+      "C003",
+      "C004",
+      "C005",
+      "C007",
+      "C008",
+      "C016"
+     ],
+     "explanation": "Botswana received the Roman-Dutch common law of the Cape by statute (General Law Proclamation 1909, C001), and its courts went on applying it after independence (C002, C016). Under that law a civil marriage gave the husband marital power over his wife's person and property (C003, C008). A wife under marital power could not make binding contracts without her husband's consent, and she could carry on a trade or profession in her own name only with his express or tacit consent, as a public trader (C004, C005, C007). That is a husband's veto (clause 1). In 1970 the default regime was community of property with marital power (C003)."
+    },
+    "changes": [
+     {
+      "in_force_date": "2005-05-01",
+      "passage_date": "2004",
+      "to_status": "not_restricted",
+      "law": "Abolition of Marital Power Act, No. 34 of 2004 (Cap. 29:07), ss. 4-5; commenced by S.I. 30 of 2005",
+      "claim_ids": [
+       "C009",
+       "C010",
+       "C011",
+       "C013",
+       "C014"
+      ],
+      "explanation": "Section 4 abolished the husband's common-law marital power over his wife's person and property, including marital power existing at commencement. Section 5 removed the restrictions it placed on a wife's legal capacity and abolished the husband's position as head of the family. The Act commenced on 1 May 2005 (C009). Current sources from the government (CEDAW/C/BWA/4) and Equality Now (2024) state that married women in civil marriages are full legal persons, and that the remaining spousal-consent rules apply to both spouses equally (C013, C014).",
+      "confidence": "high"
+     }
+    ],
+    "status_on_2024_12_31": "not_restricted",
+    "notes": "The Married Persons Property Act 1970 (Cap. 29:03), in force January 1971, changed the default regime for civil marriages to out of community of property (C006). It did not change the status: marital power still arose in marriages out of community unless the couple expressly excluded it, which was rarely done (C004, C008). The 1996 Deeds Registry amendment removed the husband's assistance requirement for registering deeds only. It did not affect contracting or trading. No sources found in the Employment Act (commenced 1984; consolidated 2010) a husband's-consent rule; s. 23(d) bars dismissal on grounds of marital status or gender (C015). The 1982 Employment Act also had occupation-specific rules for women (underground mining, night work), which this rule does not code. The 2004 Act does not apply to customary or religious marriages (C012). Marital power may persist under unwritten customary law, but that law does not count here unless a statute refers to it; the woman coded is in a registered civil marriage. The restriction before 2005 comes from received common law as stated by secondary sources (HRW 1994 citing Molokomme 1986, Maripe UBLJ 2016, Equality Now 2024, and Hahlo 1973 on the doctrine generally). No Botswana source was found that addresses employment contracts specifically, as distinct from contracts and trade in general. The current Act text came from an archived copy of botswanalaws.com (2026), which showed ss. 1-4 only; s. 5 is quoted from Maripe (2016).",
+    "open_questions": [
+     "No Botswana source was found that says in terms whether a wife's ordinary contract of employment (as distinct from trading as a public trader) needed her husband's consent under marital power. The coding rests on the general incapacity to contract without his consent.",
+     "Customary-law marriages, which are excluded from the 2004 Act, may still carry a husband's marital authority. Whether a statutory referral (such as the Customary Courts Act) makes such a rule count as written law was not examined."
+    ]
+   },
+   "claims": {
+    "C001": {
+     "id": "C001",
+     "agent": "Botswana/extractor",
+     "url": "https://www.nyulawglobal.org/globalex/Botswana.html",
+     "doc_sha256": "f77ec4da7b05d06cf8e25ff5c4421cd5c2ef1019e9c77f4cfedad4736d220149",
+     "doc_id": "Df77ec4da7b",
+     "quote": "Section 2 of the General Law Proclamation 36 of 1909 provided application of both common and statutory law in force at the Cape of Good Hope, on 10 June 1891 and that no Statute of the Cape Colony promulgated after would apply to Bechuanaland unless applied thereto by proclamation.",
+     "translation": null,
+     "claim_type": "context",
+     "law": "General Law Proclamation 1909, s. 2 (reception of Cape common law)",
+     "effect": "none",
+     "rule_clause": "not_applicable",
+     "passage_date": "1909",
+     "promulgation_date": null,
+     "in_force_date": null,
+     "date_note": null,
+     "source_type": "scholarly",
+     "supports": "The common law of the Cape of Good Hope (Roman-Dutch law) was received into Bechuanaland (Botswana) by statute."
+    },
+    "C002": {
+     "id": "C002",
+     "agent": "Botswana/extractor",
+     "url": "https://www.nyulawglobal.org/globalex/Botswana.html",
+     "doc_sha256": "f77ec4da7b05d06cf8e25ff5c4421cd5c2ef1019e9c77f4cfedad4736d220149",
+     "doc_id": "Df77ec4da7b",
+     "quote": "Roman-Dutch law as influenced by English law, or the Cape colony law as influenced by English law, is the common law of Botswana. This common law is subsisting side by side with the legislation, judicial decisions and customary law (only applied to tribesmen) as a source of law.",
+     "translation": null,
+     "claim_type": "context",
+     "law": "Received Roman-Dutch common law",
+     "effect": "none",
+     "rule_clause": "not_applicable",
+     "passage_date": null,
+     "promulgation_date": null,
+     "in_force_date": null,
+     "date_note": null,
+     "source_type": "scholarly",
+     "supports": "Roman-Dutch common law remains the common law of Botswana, applied alongside legislation, after independence."
+    },
+    "C003": {
+     "id": "C003",
+     "agent": "Botswana/extractor",
+     "url": "https://ubrisa.ub.bw/bitstream/handle/10311/2275/Maripe%2C%20B..pdf?sequence=1",
+     "doc_sha256": "62f7252cf177da4b9f0445c352ff03191b61abcbf9a93b363b885c59a4fc84ae",
+     "doc_id": "D62f7252cf1",
+     "quote": "This was enacted against the background of the then prevailing common law in \nterms of which the marital power applied. Prior to the Act, every marriage was \npresumed to be in community of property, as well as proﬁ t and loss, unless the \ncontrary was proved.",
+     "translation": null,
+     "claim_type": "provision_in_force",
+     "law": "Roman-Dutch common law (marital power), as applied in Botswana before the Married Persons Property Act 1970",
+     "effect": "restricts",
+     "rule_clause": "husband_veto",
+     "passage_date": null,
+     "promulgation_date": null,
+     "in_force_date": null,
+     "date_note": "Describes the law before the Married Persons Property Act (Cap. 29:03), enacted 1970 and in force January 1971 (see C006); so it covers 1 January 1970.",
+     "source_type": "scholarly",
+     "supports": "Before the 1970 Act the common-law marital power applied in Botswana and the default regime was community of property; with C004 and C005 this means a wife needed her husband's consent to contract, including to trade."
+    },
+    "C004": {
+     "id": "C004",
+     "agent": "Botswana/extractor",
+     "url": "https://www.hrw.org/reports/pdfs/b/botswana/botswana.pdf",
+     "doc_sha256": "f6656137d2a4d1b0299a990f085f09f7f9a7d592ef31cb0bb6b8c4a5edf51ec4",
+     "doc_id": "Df6656137d2",
+     "quote": "Further, most marriages, whether in or out of community of \nproperty still create a marital power in the husband.63  Marital power makes the male spouse the sole \nadministrator of any joint properties and allows him to sell, burden, donate, destroy or otherwise deal \nwith property without his wife's consent. A woman subject to marital power cannot make legally binding \nagreements or take a case to court without her husband's consent.",
+     "translation": null,
+     "claim_type": "provision_in_force",
+     "law": "Roman-Dutch common law marital power, as applied in Botswana (1994)",
+     "effect": "restricts",
+     "rule_clause": "husband_veto",
+     "passage_date": null,
+     "promulgation_date": null,
+     "in_force_date": null,
+     "date_note": "Report dated September 1994; states the law as of that date.",
+     "source_type": "international_or_ngo_report",
+     "supports": "In 1994 marital power still arose in most civil marriages, in or out of community of property, and a wife subject to it could not make binding agreements (such as an employment or trade contract) without her husband's consent."
+    },
+    "C005": {
+     "id": "C005",
+     "agent": "Botswana/extractor",
+     "url": "https://www.hrw.org/reports/pdfs/b/botswana/botswana.pdf",
+     "doc_sha256": "f6656137d2a4d1b0299a990f085f09f7f9a7d592ef31cb0bb6b8c4a5edf51ec4",
+     "doc_id": "Df6656137d2",
+     "quote": "Limited exceptions are made for the purchase of household necessities, and \nwhere the woman is a public trader, if she holds that position with the consent of \nher husband. Molokomme, His, Mine or Ours.",
+     "translation": null,
+     "claim_type": "provision_in_force",
+     "law": "Roman-Dutch common law marital power (public trader exception), as applied in Botswana",
+     "effect": "restricts",
+     "rule_clause": "husband_veto",
+     "passage_date": null,
+     "promulgation_date": null,
+     "in_force_date": null,
+     "date_note": "Report dated September 1994, citing Molokomme (1986).",
+     "source_type": "international_or_ngo_report",
+     "supports": "A married woman under marital power could trade in her own right only as a public trader with her husband's consent: a husband's veto over her pursuing a trade."
+    },
+    "C006": {
+     "id": "C006",
+     "agent": "Botswana/extractor",
+     "url": "https://www.hrw.org/reports/pdfs/b/botswana/botswana.pdf",
+     "doc_sha256": "f6656137d2a4d1b0299a990f085f09f7f9a7d592ef31cb0bb6b8c4a5edf51ec4",
+     "doc_id": "Df6656137d2",
+     "quote": "Since \nJanuary of 1971, common law marriage is presumed to be out of community of property \nunless otherwise stated by the couple.",
+     "translation": null,
+     "claim_type": "dating_evidence",
+     "law": "Married Persons Property Act 1970 (Cap. 29:03)",
+     "effect": "none",
+     "rule_clause": "not_applicable",
+     "passage_date": null,
+     "promulgation_date": null,
+     "in_force_date": "1971-01",
+     "date_note": "Default regime changed to out of community of property from January 1971; marital power still applied unless expressly excluded (see C004), so no change in status.",
+     "source_type": "international_or_ngo_report",
+     "supports": "From January 1971 the default regime for civil marriages became out of community of property; this did not remove the marital power."
+    },
+    "C007": {
+     "id": "C007",
+     "agent": "Botswana/extractor",
+     "url": "https://digitalcommons.osgoode.yorku.ca/cgi/viewcontent.cgi?article=2249&context=ohlj",
+     "doc_sha256": "fa825e4e10152d6109482353505cab91c8ff662147b7b77c99c117aabd5bf5a9",
+     "doc_id": "Dfa825e4e10",
+     "quote": "There were two exceptional cases in which a wife could, in most legal\nsystems, contract on her own. She could bind her husband's credit by con-\ntracts for household necessaries, and if she carried on a public trade or pro-\nfession in her own name, with her husband's express or tacit consent, she\ncould validly contract in connection with such trade or profession.",
+     "translation": null,
+     "claim_type": "context",
+     "law": "Roman-Dutch common law (marital power) and other community systems: doctrine",
+     "effect": "restricts",
+     "rule_clause": "husband_veto",
+     "passage_date": null,
+     "promulgation_date": null,
+     "in_force_date": null,
+     "date_note": "Hahlo, Osgoode Hall Law Journal, December 1973; describes the doctrine generally, including Roman-Dutch law.",
+     "source_type": "scholarly",
+     "supports": "Under the marital-power doctrine a wife could carry on a trade or profession in her own name only with her husband's express or tacit consent."
+    },
+    "C008": {
+     "id": "C008",
+     "agent": "Botswana/extractor",
+     "url": "https://equalitynow.org/wp-content/uploads/2024/05/EN-Africa-Family-Laws-Botswana.pdf",
+     "doc_sha256": "b6c08e03ceae322f51f59d4b7953e1beaa722f30c41bcf1b44be3576985daa12",
+     "doc_id": "Db6c08e03ce",
+     "quote": "Prior to this Act, the common law \ndictated that concluding a civil marriage (whether in or out \nof community of property)78 vested husbands with marital \npower. Marital power designated men heads of the family \nunit, exclusively charged with decision-making power in the \nfamily. It also stripped married women of their legal capacity.",
+     "translation": null,
+     "claim_type": "comprehensive_statement",
+     "law": "Roman-Dutch common law marital power, before the Abolition of Marital Power Act 2004",
+     "effect": "restricts",
+     "rule_clause": "husband_veto",
+     "passage_date": null,
+     "promulgation_date": null,
+     "in_force_date": null,
+     "date_note": "Covers the period before the Abolition of Marital Power Act (in force 1 May 2005, see C009).",
+     "source_type": "international_or_ngo_report",
+     "supports": "Before the 2004 Act every civil marriage, in or out of community, vested marital power in the husband and stripped the wife of legal capacity."
+    },
+    "C009": {
+     "id": "C009",
+     "agent": "Botswana/extractor",
+     "url": "https://web.archive.org/web/20260721035354/https://botswanalaws.com/consolidated-statutes/principle-legislation/abolition-of-marital-power",
+     "doc_sha256": "625a9643fe7f526caba19b0a390fd6e7cb7dc3c01d5cf2e70eb629eee60bd93f",
+     "doc_id": "D625a9643fe",
+     "quote": "Act 34, 2004,\nS.I. 30, 2005.\n\nAn Act to provide for the abolition of marital power, to amend the matrimonial property law of marriages, to provide for the domicile of married women, to provide for the domicile and guardianship of minor children and to provide for matters incidental thereto.\n\n[\nDate of Commencement: 1st May, 2005\n]",
+     "translation": null,
+     "claim_type": "enactment",
+     "law": "Abolition of Marital Power Act, No. 34 of 2004 (Cap. 29:07)",
+     "effect": "removes_restriction",
+     "rule_clause": "other",
+     "passage_date": "2004",
+     "promulgation_date": null,
+     "in_force_date": "2005-05-01",
+     "date_note": "Commenced by S.I. 30 of 2005 on 1 May 2005.",
+     "source_type": "statute_text",
+     "supports": "The Abolition of Marital Power Act, Act 34 of 2004, commenced on 1 May 2005."
+    },
+    "C010": {
+     "id": "C010",
+     "agent": "Botswana/extractor",
+     "url": "https://web.archive.org/web/20260721035354/https://botswanalaws.com/consolidated-statutes/principle-legislation/abolition-of-marital-power",
+     "doc_sha256": "625a9643fe7f526caba19b0a390fd6e7cb7dc3c01d5cf2e70eb629eee60bd93f",
+     "doc_id": "D625a9643fe",
+     "quote": "the common law rule in terms of which a husband acquires the marital power over the person and property of his wife is hereby abolished; and",
+     "translation": null,
+     "claim_type": "amendment_or_repeal",
+     "law": "Abolition of Marital Power Act (Cap. 29:07), s. 4(1)(a)",
+     "effect": "removes_restriction",
+     "rule_clause": "other",
+     "passage_date": null,
+     "promulgation_date": null,
+     "in_force_date": "2005-05-01",
+     "date_note": "in force date: see C009",
+     "source_type": "statute_text",
+     "supports": "Section 4(1)(a) abolishes the common-law marital power of the husband over the person and property of his wife (current consolidated text)."
+    },
+    "C011": {
+     "id": "C011",
+     "agent": "Botswana/extractor",
+     "url": "https://ubrisa.ub.bw/bitstream/handle/10311/2275/Maripe%2C%20B..pdf?sequence=1",
+     "doc_sha256": "62f7252cf177da4b9f0445c352ff03191b61abcbf9a93b363b885c59a4fc84ae",
+     "doc_id": "D62f7252cf1",
+     "quote": "5 The effect of the abolition of marital power is to remove the restrictions \nwhich the marital power places on the legal capacity of a wife and \nabolishes the common law position of the husband as head of the \nfamily.",
+     "translation": null,
+     "claim_type": "amendment_or_repeal",
+     "law": "Abolition of Marital Power Act (Cap. 29:07), s. 5",
+     "effect": "removes_restriction",
+     "rule_clause": "other",
+     "passage_date": null,
+     "promulgation_date": null,
+     "in_force_date": "2005-05-01",
+     "date_note": "in force date: see C009",
+     "source_type": "scholarly",
+     "supports": "Section 5 (as quoted by Maripe, UBLJ 2016) removes the restrictions on the wife's legal capacity that the marital power imposed, including the need for the husband's consent to contract or trade."
+    },
+    "C012": {
+     "id": "C012",
+     "agent": "Botswana/extractor",
+     "url": "https://web.archive.org/web/20260721035354/https://botswanalaws.com/consolidated-statutes/principle-legislation/abolition-of-marital-power",
+     "doc_sha256": "625a9643fe7f526caba19b0a390fd6e7cb7dc3c01d5cf2e70eb629eee60bd93f",
+     "doc_id": "D625a9643fe",
+     "quote": "This Act shall not apply to customary and religious marriages.",
+     "translation": null,
+     "claim_type": "context",
+     "law": "Abolition of Marital Power Act (Cap. 29:07), s. 3",
+     "effect": "none",
+     "rule_clause": "not_applicable",
+     "passage_date": null,
+     "promulgation_date": null,
+     "in_force_date": null,
+     "date_note": null,
+     "source_type": "statute_text",
+     "supports": "The 2004 Act applies to civil marriages only; customary and religious marriages are excluded."
+    },
+    "C013": {
+     "id": "C013",
+     "agent": "Botswana/extractor",
+     "url": "https://equalitynow.org/wp-content/uploads/2024/05/EN-Africa-Family-Laws-Botswana.pdf",
+     "doc_sha256": "b6c08e03ceae322f51f59d4b7953e1beaa722f30c41bcf1b44be3576985daa12",
+     "doc_id": "Db6c08e03ce",
+     "quote": "The \nAct has abolished the marital power doctrine and established \nmarried women as full legal persons and equal partners in \ntheir marriages. Spousal consent is still required for certain \nlegal transactions, such as the disposal of jointly owned \nproperty where the marriage is in community of property, but \nthis requirement applies equally to husbands and wives.",
+     "translation": null,
+     "claim_type": "comprehensive_statement",
+     "law": "Abolition of Marital Power Act 2004 (current law, 2024)",
+     "effect": "does_not_restrict",
+     "rule_clause": "same_for_both_spouses",
+     "passage_date": null,
+     "promulgation_date": null,
+     "in_force_date": null,
+     "date_note": "Equality Now country profile, sources accessed April 2024; states the law as it stood in 2024.",
+     "source_type": "international_or_ngo_report",
+     "supports": "As of 2024 married women in civil marriages are full legal persons; remaining spousal-consent rules apply equally to both spouses."
+    },
+    "C014": {
+     "id": "C014",
+     "agent": "Botswana/extractor",
+     "url": "https://rodra.co.za/images/countries/botswana/concluding_observations/Fourth%20periodic%20report%20submitted%20by%20Botswana%20under%20article%2018%20of%20CEDAW.pdf",
+     "doc_sha256": "26326da253ed865963511f8d394d58b93eaeae3965e4f774bde4c63887150665",
+     "doc_id": "D26326da253",
+     "quote": "With the Abolition of the Marital Power Act, 2004, \nwomen have the right to act in their independent capacity with regard to their personal life \nand participate in decision making in the case of joint property previously administered by \ntheir spouses prior to 2004.",
+     "translation": null,
+     "claim_type": "comprehensive_statement",
+     "law": "Abolition of Marital Power Act 2004",
+     "effect": "does_not_restrict",
+     "rule_clause": "same_for_both_spouses",
+     "passage_date": "2004",
+     "promulgation_date": null,
+     "in_force_date": null,
+     "date_note": "Government of Botswana, fourth periodic CEDAW report (CEDAW/C/BWA/4, c. 2017); in force date: see C009.",
+     "source_type": "government_publication",
+     "supports": "The Government reports that since the 2004 Act married women act in their independent capacity."
+    },
+    "C015": {
+     "id": "C015",
+     "agent": "Botswana/extractor",
+     "url": "https://natlex.ilo.org/dyn/natlex2/natlex2/files/download/842/BWA842%202010.pdf",
+     "doc_sha256": "5672b1b11b3b985048ed147a914f173759f43d995b01c5f43c651641bb145495",
+     "doc_id": "D5672b1b11b",
+     "quote": "(d)          the employee's race, tribe, place of origin, social origin, marital status, gender, sexual \norientation, colour, creed, health status or disbility; or",
+     "translation": null,
+     "claim_type": "context",
+     "law": "Employment Act (Cap. 47:01), s. 23(d), consolidated 2010",
+     "effect": "does_not_restrict",
+     "rule_clause": "not_applicable",
+     "passage_date": null,
+     "promulgation_date": null,
+     "in_force_date": null,
+     "date_note": "Consolidated text (2010); Act commenced 14 December 1984. No provision requiring a husband's consent was found in a search of the text.",
+     "source_type": "statute_text",
+     "supports": "The Employment Act bars termination on grounds of marital status or gender and contains no husband's-consent rule."
+    },
+    "C016": {
+     "id": "C016",
+     "agent": "Botswana/extractor",
+     "url": "https://ubrisa.ub.bw/bitstream/handle/10311/2275/Maripe%2C%20B..pdf?sequence=1",
+     "doc_sha256": "62f7252cf177da4b9f0445c352ff03191b61abcbf9a93b363b885c59a4fc84ae",
+     "doc_id": "D62f7252cf1",
+     "quote": "Because of the concept of marital power, a woman married in \ncommunity of property with marital power in favour of the husband had no \nlocus standi in judicio and could not conclude valid legal acts or transactions \nwithout the assistance of her husband.70 It was held in Joina and Associates v \nModikwa that:",
+     "translation": null,
+     "claim_type": "dating_evidence",
+     "law": "Roman-Dutch common law marital power, applied by Botswana courts (Joina and Associates v Modikwa [1999] 1 BLR 475)",
+     "effect": "restricts",
+     "rule_clause": "husband_veto",
+     "passage_date": null,
+     "promulgation_date": null,
+     "in_force_date": null,
+     "date_note": "The cited decision is reported at [1999] 1 BLR 475 (see the passage's footnote in the same document); shows Botswana courts applied marital power after independence.",
+     "source_type": "scholarly",
+     "supports": "Botswana courts applied the received marital power after independence: a wife under it could not conclude valid legal acts without her husband's assistance."
+    }
+   },
+   "refusals": [
+    {
+     "tool": "fetch_document",
+     "reason": "Network error: ConnectError"
+    },
+    {
+     "tool": "fetch_document",
+     "reason": "Network error: ConnectError"
+    },
+    {
+     "tool": "fetch_document",
+     "reason": "HTTP 410"
+    },
+    {
+     "tool": "fetch_document",
+     "reason": "Network error: ConnectError"
+    },
+    {
+     "tool": "fetch_document",
+     "reason": "HTTP 403; the site requires a human check"
+    },
+    {
+     "tool": "fetch_document",
+     "reason": "HTTP 403; the site requires a human check"
+    },
+    {
+     "tool": "fetch_document",
+     "reason": "Network error: ConnectError"
+    },
+    {
+     "tool": "fetch_document",
+     "reason": "HTTP 522"
+    },
+    {
+     "tool": "fetch_document",
+     "reason": "HTTP 403; the site requires a human check"
+    },
+    {
+     "tool": "fetch_document",
+     "reason": "HTTP 404"
+    },
+    {
+     "tool": "fetch_document",
+     "reason": "HTTP 404"
+    }
+   ],
+   "check": {
+    "verdicts": {
+     "C001": {
+      "supports": "yes",
+      "effect_correct": true,
+      "dates_supported": "yes",
+      "translation_ok": "n/a",
+      "reason": "Quote states s.2 of the 1909 Proclamation applied Cape common and statutory law as at 1891."
+     },
+     "C002": {
+      "supports": "yes",
+      "effect_correct": true,
+      "dates_supported": "none_recorded",
+      "translation_ok": "n/a",
+      "reason": "Source says Roman-Dutch law is the common law of Botswana alongside legislation, after independence context."
+     },
+     "C003": {
+      "supports": "yes",
+      "effect_correct": true,
+      "dates_supported": "yes",
+      "translation_ok": "n/a",
+      "reason": "Quote shows marital power applied and community was default before the Act; C006 shows January 1971. Consent-to-trade part rests on C004/C005."
+     },
+     "C004": {
+      "supports": "yes",
+      "effect_correct": true,
+      "dates_supported": "yes",
+      "translation_ok": "n/a",
+      "reason": "1994 HRW report: most marriages create marital power; wife cannot make binding agreements without husband's consent. Employment contract is a fair inference."
+     },
+     "C005": {
+      "supports": "yes",
+      "effect_correct": true,
+      "dates_supported": "yes",
+      "translation_ok": "n/a",
+      "reason": "Footnote says public trader exception holds only with husband's consent, i.e. a veto over trade."
+     },
+     "C006": {
+      "supports": "yes",
+      "effect_correct": true,
+      "dates_supported": "yes",
+      "translation_ok": "n/a",
+      "reason": "Quote shows default out of community since January 1971; C004 context shows marital power persisted. The Act's name comes from the footnote."
+     },
+     "C007": {
+      "supports": "partly",
+      "effect_correct": false,
+      "dates_supported": "none_recorded",
+      "translation_ok": "n/a",
+      "reason": "Quote supports consent to trade as an exception, but speaks of most legal systems generally, not Botswana; a context claim should have effect none."
+     },
+     "C008": {
+      "supports": "yes",
+      "effect_correct": true,
+      "dates_supported": "yes",
+      "translation_ok": "n/a",
+      "reason": "Quote states marital power vested in husbands pre-Act and stripped wives of capacity; C009 shows 1 May 2005."
+     },
+     "C009": {
+      "supports": "yes",
+      "effect_correct": true,
+      "dates_supported": "yes",
+      "translation_ok": "n/a",
+      "reason": "Header shows Act 34 of 2004 and commencement 1 May 2005."
+     },
+     "C010": {
+      "supports": "yes",
+      "effect_correct": true,
+      "dates_supported": "yes",
+      "translation_ok": "n/a",
+      "reason": "Section 4(1)(a) text abolishes the marital power; commencement shown in header."
+     },
+     "C011": {
+      "supports": "yes",
+      "effect_correct": true,
+      "dates_supported": "yes",
+      "translation_ok": "n/a",
+      "reason": "Section 5 as quoted removes marital power restrictions on wife's legal capacity; contract/trade is a slight gloss."
+     },
+     "C012": {
+      "supports": "yes",
+      "effect_correct": true,
+      "dates_supported": "none_recorded",
+      "translation_ok": "n/a",
+      "reason": "Section 3 excludes customary and religious marriages."
+     },
+     "C013": {
+      "supports": "yes",
+      "effect_correct": true,
+      "dates_supported": "none_recorded",
+      "translation_ok": "n/a",
+      "reason": "2024 profile says married women are full legal persons and remaining consent rules apply equally."
+     },
+     "C014": {
+      "supports": "yes",
+      "effect_correct": true,
+      "dates_supported": "yes",
+      "translation_ok": "n/a",
+      "reason": "Government report says women act independently since the 2004 Act; commencement in C009."
+     },
+     "C015": {
+      "supports": "partly",
+      "effect_correct": true,
+      "dates_supported": "none_recorded",
+      "translation_ok": "n/a",
+      "reason": "Quote shows s.23(d) bars termination for marital status and gender; the absence of any husband's-consent rule is not shown by the quote."
+     },
+     "C016": {
+      "supports": "yes",
+      "effect_correct": true,
+      "dates_supported": "none_recorded",
+      "translation_ok": "n/a",
+      "reason": "Quote and Joina holding show a wife under marital power lacked standing and capacity; the case date comes from a footnote not in this context, but the earlier footnote cites [1999] 1 BLR 475."
+     }
+    }
+   },
+   "totals": {
+    "tokens": 97717,
+    "tool_uses": 62,
+    "seconds": 562,
+    "model": "opus (Claude Code subagent)",
+    "fetches": 23,
+    "claims": 16,
+    "refusals": 11,
+    "stop": "done"
+   }
+  },
+  "verifier": {
+   "model": "claude-sonnet-5-5",
+   "history": {
+    "status_on_1970_01_01": {
+     "status": "restricted",
+     "claim_ids": [
+      "C001",
+      "C002"
+     ],
+     "explanation": "Received Roman-Dutch marital power applied to civil marriages in Gaborone; wives needed husband's permission for legal acts and could not get a court order against husband's interference with their businesses (Kgari, 1996). No source quoted says expressly that she needed consent to take employment, so this is an inference from marital power."
+    },
+    "changes": [
+     {
+      "in_force_date": "2005",
+      "passage_date": null,
+      "to_status": "not_restricted",
+      "law": "Abolition of Marital Power Act 2004 (Act 34 of 2004), s. 4-5",
+      "claim_ids": [
+       "C003",
+       "C004",
+       "C005"
+      ],
+      "explanation": "Act abolished marital power and removed restrictions on wife's legal capacity; remaining consent rules apply to both spouses equally. Exact day (1 May 2005 per unfetched search summaries) not shown in any fetched quote.",
+      "confidence": "medium"
+     }
+    ],
+    "status_on_2024_12_31": "not_restricted",
+    "notes": "Could not fetch the Act's own text (e-laws, policyvault failed) or the Joina v Modikwa judgment; relied on scholarly quotes of s.4. Joina suggests a wife worked as an accounts clerk, so employment itself may never have been legally barred; the 1970-2005 restricted coding is therefore uncertain. Customary-law marriages excluded from the Act (s.3) but customary law is unwritten and does not count. Continuity to 2024 rests on a 2024 Equality Now report, not a consolidated text.",
+    "open_questions": [
+     "Did marital power in Botswana require husband's consent specifically for employment or trade? Could be unknown/not restricted instead.",
+     "Exact commencement date 1 May 2005 needs a primary quote.",
+     "Text of Joina and Associates v Modikwa [1999] 1 BLR 475."
+    ]
+   },
+   "claims": {
+    "C001": {
+     "id": "C001",
+     "agent": "Botswana/verifier",
+     "url": "https://scielo.org.za/scielo.php?script=sci_arttext&pid=S0018-229X2022000100006",
+     "doc_sha256": "e4f7e250024a68335acc4efb330754e11c105160bfd712ace3ad503324f6c2c3",
+     "doc_id": "De4f7e25002",
+     "quote": "Until the ascendance of the AMPA in 2004, married women in Botswana were considered minors who could not sign legal documents, acquire loans or even apply for their own national identity cards (ID) without their husband's permission.",
+     "translation": "same",
+     "claim_type": "comprehensive_statement",
+     "law": "Roman-Dutch common law marital power (received law), before the Abolition of Marital Power Act 2004",
+     "effect": "restricts",
+     "rule_clause": "husband_veto",
+     "passage_date": null,
+     "promulgation_date": null,
+     "in_force_date": null,
+     "date_note": "Secondary scholarly source; general statement about capacity, does not mention employment or trade specifically.",
+     "source_type": "scholarly",
+     "supports": "Married women under marital power needed husband's permission for legal acts until the 2004 Act; employment not expressly mentioned."
+    },
+    "C002": {
+     "id": "C002",
+     "agent": "Botswana/verifier",
+     "url": "https://ubrisa.ub.bw/bitstream/handle/10311/2275/Maripe%2C%20B..pdf?sequence=1",
+     "doc_sha256": "62f7252cf177da4b9f0445c352ff03191b61abcbf9a93b363b885c59a4fc84ae",
+     "doc_id": "D62f7252cf1",
+     "quote": "The court held that by reason of the marital power in favour of the husband, the order sought was incompetent.",
+     "translation": "same",
+     "claim_type": "provision_in_force",
+     "law": "Kgari v Kgari [1996] BLR 489 (Roman-Dutch marital power), as described by Maripe, UBLJ 2016",
+     "effect": "restricts",
+     "rule_clause": "husband_veto",
+     "passage_date": null,
+     "promulgation_date": null,
+     "in_force_date": null,
+     "date_note": "Case dated 1996 by citation in the article; secondary description of the case.",
+     "source_type": "scholarly",
+     "supports": "A wife running family businesses could not obtain an order stopping her husband interfering with them, because of his marital power: a husband's control over her trade, applied by a court in 1996."
+    },
+    "C003": {
+     "id": "C003",
+     "agent": "Botswana/verifier",
+     "url": "https://ubrisa.ub.bw/bitstream/handle/10311/2275/Maripe%2C%20B..pdf?sequence=1",
+     "doc_sha256": "62f7252cf177da4b9f0445c352ff03191b61abcbf9a93b363b885c59a4fc84ae",
+     "doc_id": "D62f7252cf1",
+     "quote": "“4 (1) Subject to the provisions of this Act-\n(a) the common law rule in terms of which a husband acquires \nthe marital power over the person and property of his wife is \nhereby abolished; and\n(b) the marital power which a husband had over the person and \nproperty of his wife immediately before the commencement of \nthe Act is hereby abolished.",
+     "translation": "same",
+     "claim_type": "amendment_or_repeal",
+     "law": "Abolition of Marital Power Act 2004 (Act 34 of 2004), s. 4",
+     "effect": "removes_restriction",
+     "rule_clause": "not_applicable",
+     "passage_date": null,
+     "promulgation_date": null,
+     "in_force_date": null,
+     "date_note": "Commencement date not in this quote; see the 2005 date in the next claim.",
+     "source_type": "scholarly",
+     "supports": "The Act abolished the husband's marital power, existing and future (quoted in a journal article)."
+    },
+    "C004": {
+     "id": "C004",
+     "agent": "Botswana/verifier",
+     "url": "https://ubrisa.ub.bw/bitstream/handle/10311/2275/Maripe%2C%20B..pdf?sequence=1",
+     "doc_sha256": "62f7252cf177da4b9f0445c352ff03191b61abcbf9a93b363b885c59a4fc84ae",
+     "doc_id": "D62f7252cf1",
+     "quote": "Prior to 2005, the Rules of Court 72 which regulate the conduct of civil \nlitigation in the High Court provided that every writ of summons should contain \nparticulars about the parties’ marital status",
+     "translation": "same",
+     "claim_type": "dating_evidence",
+     "law": "Abolition of Marital Power Act 2004",
+     "effect": "none",
+     "rule_clause": "not_applicable",
+     "passage_date": null,
+     "promulgation_date": null,
+     "in_force_date": "2005",
+     "date_note": "Year only: the article implies the Act operated from 2005; other (unfetched) sources give 1 May 2005.",
+     "source_type": "scholarly",
+     "supports": "Marital power regime ended in 2005."
+    },
+    "C005": {
+     "id": "C005",
+     "agent": "Botswana/verifier",
+     "url": "https://equalitynow.org/wp-content/uploads/2024/05/EN-Africa-Family-Laws-Botswana.pdf",
+     "doc_sha256": "b6c08e03ceae322f51f59d4b7953e1beaa722f30c41bcf1b44be3576985daa12",
+     "doc_id": "Db6c08e03ce",
+     "quote": "The Act has abolished the marital power doctrine and established married women as full legal persons and equal partners in their marriages. Spousal consent is still required for certain legal transactions, such as the disposal of jointly owned property where the marriage is in community of property, but this requirement applies equally to husbands and wives.",
+     "translation": "same",
+     "claim_type": "comprehensive_statement",
+     "law": "Abolition of Marital Power Act 2004",
+     "effect": "does_not_restrict",
+     "rule_clause": "same_for_both_spouses",
+     "passage_date": null,
+     "promulgation_date": null,
+     "in_force_date": null,
+     "date_note": "Recent (2024) NGO report stating current law.",
+     "source_type": "international_or_ngo_report",
+     "supports": "Law as of 2024: marital power abolished; remaining consent rules apply equally to both spouses."
+    }
+   },
+   "refusals": [
+    {
+     "tool": "fetch_document",
+     "reason": "Network error: ConnectError"
+    },
+    {
+     "tool": "fetch_document",
+     "reason": "Network error: ConnectError"
+    },
+    {
+     "tool": "fetch_document",
+     "reason": "Network error: ConnectError"
+    },
+    {
+     "tool": "fetch_document",
+     "reason": "Network error: ConnectError"
+    },
+    {
+     "tool": "fetch_document",
+     "reason": "HTTP 410"
+    },
+    {
+     "tool": "fetch_document",
+     "reason": "HTTP 403; the site requires a human check"
+    },
+    {
+     "tool": "fetch_document",
+     "reason": "HTTP 403; the site requires a human check"
+    },
+    {
+     "tool": "fetch_document",
+     "reason": "HTTP 409"
+    }
+   ],
+   "check": {
+    "verdicts": {
+     "C001": {
+      "supports": "partly",
+      "effect_correct": true,
+      "dates_supported": "none_recorded",
+      "translation_ok": "n/a",
+      "reason": "Quote shows married women could not sign legal documents or take loans without the husband's permission until the 2004 Act; employment or trade is not mentioned, so the veto over work is an inference from general incapacity. It also does not name Roman-Dutch law as the source of the rule."
+     },
+     "C002": {
+      "supports": "partly",
+      "effect_correct": false,
+      "dates_supported": "none_recorded",
+      "translation_ok": "n/a",
+      "reason": "Kgari shows that marital power kept a wife from an order barring her husband from interfering with the family businesses. The context frames this as his administration of the joint estate (property control), not a veto over her taking work or a trade, so husband_veto goes beyond the quote."
+     },
+     "C003": {
+      "supports": "yes",
+      "effect_correct": true,
+      "dates_supported": "none_recorded",
+      "translation_ok": "n/a",
+      "reason": "Quoted s.4 abolishes both existing and future marital power, and the adjacent s.5 says the abolition removes the restrictions on the wife's legal capacity. That supports removes_restriction. No dates are recorded."
+     },
+     "C004": {
+      "supports": "partly",
+      "effect_correct": true,
+      "dates_supported": "no",
+      "translation_ok": "n/a",
+      "reason": "'Prior to 2005' refers to the High Court Rules on writs of summons, not explicitly to the Act's commencement. It only indirectly hints that the marital-power regime ended in 2005 and does not establish the Act's in-force year."
+     },
+     "C005": {
+      "supports": "yes",
+      "effect_correct": true,
+      "dates_supported": "none_recorded",
+      "translation_ok": "n/a",
+      "reason": "The 2024 report states that the Act abolished marital power, made married women full legal persons and equal partners, and that the remaining consent requirements apply equally to both spouses. Employment is not mentioned specifically."
+     }
+    }
+   },
+   "totals": {
+    "tokens": 53460,
+    "tool_uses": 30,
+    "seconds": 317,
+    "model": "sonnet (Claude Code subagent)",
+    "fetches": 16,
+    "claims": 5,
+    "refusals": 8,
+    "stop": "done"
+   }
+  }
+ },
+ "comparison": {
+  "report_years": 55,
+  "agree": 55,
+  "disagreement_spans": [],
+  "matched_changes": [
+   {
+    "a": "2005-05-01",
+    "b": "2005",
+    "to_status": "not_restricted",
+    "report_year_gap": 0
+   }
+  ],
+  "changes_only_in_a": [],
+  "changes_only_in_b": []
+ }
+}

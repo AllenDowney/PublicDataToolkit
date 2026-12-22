@@ -1,0 +1,370 @@
+{
+ "claims": {
+  "C001": {
+   "id": "C001",
+   "agent": "Mexico/extractor",
+   "url": "https://cronica.diputados.gob.mx/Debates/42/2do/Ord/19531230.html",
+   "doc_sha256": "31562a0d028bc12ee58a7d050368deb9f512f1c3d1c16c364bef383cb549656f",
+   "quote": "\"Artículo 170. El marido podrá oponerse a que la mujer se dedique a las actividades a que se refiere el artículo anterior, siempre que funde su oposición en las causas que el mismo señala. En todo caso el juez resolverá lo que sea procedente\".",
+   "claim_type": "provision_in_force",
+   "effect": "restricts",
+   "translation": "Article 170. The husband may object to the wife's engaging in the activities referred to in the preceding article, provided he bases his objection on the grounds that article states. In every case the judge shall decide as appropriate.",
+   "passage_date": null,
+   "promulgation_date": null,
+   "in_force_date": null,
+   "date_note": "Text read in the Chamber of Deputies on 30 Dec 1953 (bill as debated); enactment in DOF 09-01-1954 and repeal DOF 31-12-1974 shown by C003.",
+   "supports": "From 1954 until its repeal in 1974, Art. 170 of the Federal District civil code let the husband object to his wife's employment, profession, trade or commerce, with the judge deciding; this was the text in force on 1 Jan 1970.",
+   "doc_id": "D31562a0d02",
+   "source_type": "government_publication",
+   "rule_clause": "husband_veto",
+   "law": "Código Civil para el Distrito y Territorios Federales (1928), Art. 170 as reformed DOF 09-01-1954",
+   "revisions": [
+    {
+     "source_type": "official_gazette"
+    }
+   ]
+  },
+  "C002": {
+   "id": "C002",
+   "agent": "Mexico/extractor",
+   "url": "https://cronica.diputados.gob.mx/Debates/42/2do/Ord/19531230.html",
+   "doc_sha256": "31562a0d028bc12ee58a7d050368deb9f512f1c3d1c16c364bef383cb549656f",
+   "translation": "Article 169. The wife may hold a job, practise a profession, industry, trade or commerce, when this does not harm the mission imposed on her by the preceding article, nor damage the morals of the family or its structure.",
+   "doc_id": "D31562a0d02",
+   "promulgation_date": null,
+   "in_force_date": null,
+   "supports": "Art. 169 (1954-1974) allowed the wife to work only if it did not harm her household 'mission' under Art. 168, a condition not placed on the husband.",
+   "source_type": "government_publication",
+   "date_note": "Bill text read in the Chamber on 30 Dec 1953; enacted DOF 09-01-1954 and replaced DOF 31-12-1974 per C003.",
+   "quote": "\"Artículo 169. La mujer podrá desempeñar un empleo ejercer una profesión, industria, oficio o comercio, cuando ello no perjudique a la misión que le impone el artículo anterior, ni se dañe la moral de la familia o la estructura de ésta\".",
+   "passage_date": null,
+   "law": "Código Civil para el Distrito y Territorios Federales (1928), Art. 169 as reformed DOF 09-01-1954",
+   "effect": "restricts",
+   "rule_clause": "condition_on_wife_only",
+   "claim_type": "provision_in_force",
+   "revisions": [
+    {
+     "source_type": "official_gazette"
+    }
+   ]
+  },
+  "C003": {
+   "id": "C003",
+   "agent": "Mexico/extractor",
+   "url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/CCF.pdf",
+   "doc_sha256": "be4711781ab984aa8c31ab86f5857a4ce5588fd2b649bd8853319fc101bdc625",
+   "doc_id": "Dbe4711781a",
+   "quote": "Artículo 169.- Los cónyuges podrán desempeñar cualquier actividad excepto las que dañen la moral \nde la familia o la estructura de ésta. Cualquiera de ellos podrá oponerse a que el otro desempeñe la \nactividad de que se trate y el Juez de lo Familiar resolverá sobre la oposición. \nArtículo reformado DOF 09-01-1954, 31-12-1974 \n \nArtículo 170.- (Se deroga). \nArtículo reformado DOF 09-01-1954. Derogado DOF 31-12-1974",
+   "translation": "Article 169.- The spouses may perform any activity except those that damage the morals of the family or its structure. Either of them may object to the other performing the activity in question and the Family Judge shall decide on the objection. Article reformed DOF 09-01-1954, 31-12-1974. Article 170.- (Repealed). Article reformed DOF 09-01-1954. Repealed DOF 31-12-1974.",
+   "claim_type": "amendment_or_repeal",
+   "law": "Código Civil (Federal District, now Código Civil Federal), Arts. 169-170, decree DOF 31-12-1974",
+   "effect": "removes_restriction",
+   "rule_clause": "same_for_both_spouses",
+   "passage_date": null,
+   "promulgation_date": "1974-12-31",
+   "in_force_date": null,
+   "date_note": "Publication date DOF 31-12-1974 shown in the quote. In force date: 60 days after publication per the transitory article in C004.",
+   "source_type": "statute_text",
+   "supports": "The decree published 31 Dec 1974 replaced Art. 169 with a rule letting either spouse object to the other's activity and repealed the husband's veto in Art. 170; both were the 1954 versions before."
+  },
+  "C004": {
+   "id": "C004",
+   "agent": "Mexico/extractor",
+   "url": "https://cronica.diputados.gob.mx/Debates/49/2do/Ord/19741114.html",
+   "doc_sha256": "c046f2579897e594c4b050bca30b978cf149880d8d7a4cd0a7874fc4f10af16d",
+   "doc_id": "Dc046f25798",
+   "quote": "Por lo que hace a las actividades remunerativas, el texto reformado del artículo 169 otorga exactamente las mismas posibilidades al varón y a la mujer, para que desempeñen cualquier actividad, excepto aquellas que dañen la moral o perjudiquen la estructura de la familia. En todo caso, asiste el mismo derecho a la mujer y al varón para oponerse a que una o el otro desempeñen trabajos que puedan afectar la integridad familiar.\n\nDe la anterior reforma que se sugiere a esta Asamblea, resulta que los artículos 170 y 171 son ya innecesarios, por lo que se propone su derogación.",
+   "translation": "As regards remunerated activities, the reformed text of Article 169 gives exactly the same possibilities to men and women to perform any activity, except those that damage morals or harm the structure of the family. In any case, women and men have the same right to object to the other performing work that could affect family integrity. From this reform it follows that Articles 170 and 171 are now unnecessary, so their repeal is proposed.",
+   "claim_type": "context",
+   "law": "Dictamen on the 1974 equality reforms, Código Civil Arts. 169-171",
+   "effect": "removes_restriction",
+   "rule_clause": "same_for_both_spouses",
+   "passage_date": null,
+   "promulgation_date": null,
+   "in_force_date": null,
+   "date_note": "Chamber of Deputies session of 14 Nov 1974; in force date see C004, publication see C003.",
+   "source_type": "government_publication",
+   "supports": "The legislature intended the 1974 reform to make the right to object to work mutual and to repeal the husband-only veto."
+  },
+  "C005": {
+   "id": "C005",
+   "agent": "Mexico/extractor",
+   "url": "https://paot.org.mx/centro/codigos/df/pdf/2021/COD_CIVIL_DF_09_01_2020.pdf",
+   "doc_sha256": "7516bbc4bbdf4d202c2c464d9d1977dcb0f80948e0037cd57f2f389d7e9c00dc",
+   "doc_id": "D7516bbc4bb",
+   "quote": "DIARIO OFICIAL DE LA FEDERACIÓN \n31 DE DICIEMBRE DE 1974 \n \nUNICO.- El presente Decreto entrará en vigor sesenta días después de su \npublicación en el \"Diario Oficial\" de la Federación.",
+   "translation": "DIARIO OFICIAL DE LA FEDERACIÓN, 31 DECEMBER 1974. SOLE ARTICLE.- This Decree shall enter into force sixty days after its publication in the Diario Oficial de la Federación.",
+   "claim_type": "dating_evidence",
+   "law": "Decree reforming the Código Civil para el Distrito Federal (DOF 31-12-1974), transitory article",
+   "effect": "none",
+   "rule_clause": "not_applicable",
+   "passage_date": null,
+   "promulgation_date": "1974-12-31",
+   "in_force_date": null,
+   "date_note": "Transitory article of the DOF 31-12-1974 decree as reproduced in the consolidated Código Civil para el Distrito Federal (PAOT compilation, 2020). Sixty days after 31 Dec 1974 is 1 March 1975 (computed, not stated in the quote). Same transitory as the committee text in C004.",
+   "source_type": "statute_text",
+   "supports": "The enacted 1974 decree that reformed Arts. 168-171 of the Federal District civil code entered into force sixty days after its publication on 31 Dec 1974, i.e. on 1 March 1975."
+  },
+  "C006": {
+   "id": "C006",
+   "agent": "Mexico/extractor",
+   "url": "https://paot.org.mx/centro/codigos/df/pdf/2024/COD_CIVIL_23_08_2024.pdf",
+   "doc_sha256": "d3f203691cd42655478b7792547ee8eb3bb8019307c41b9049218fc86938fce5",
+   "doc_id": "Dd3f203691c",
+   "quote": "(REFORMA PUBLICADA EN LA GODF EL 25 DE MAYO DE 2000) \nARTÍCULO 169.- Los cónyuges podrán desempeñar cualquier actividad siempre \nque sea lícita y sin perjuicio de lo dispuesto en el artículo anterior.",
+   "translation": "(Reform published in the Gaceta Oficial del Distrito Federal on 25 May 2000) ARTICLE 169.- The spouses may perform any activity provided it is lawful and without prejudice to the provisions of the preceding article.",
+   "claim_type": "provision_in_force",
+   "law": "Código Civil para el Distrito Federal (Mexico City), Art. 169 as reformed GODF 25-05-2000; consolidated text to 23-08-2024",
+   "effect": "does_not_restrict",
+   "rule_clause": "same_for_both_spouses",
+   "passage_date": null,
+   "promulgation_date": "2000-05-25",
+   "in_force_date": null,
+   "date_note": "Publication date shown in the quote; text current in the PAOT consolidation of the Mexico City civil code updated to 23 Aug 2024.",
+   "source_type": "statute_text",
+   "supports": "From 2000 to at least August 2024, Mexico City's civil code lets both spouses perform any lawful activity, with no spouse-specific condition or veto."
+  },
+  "C007": {
+   "id": "C007",
+   "agent": "Mexico/extractor",
+   "url": "https://paot.org.mx/centro/codigos/df/pdf/2024/COD_CIVIL_23_08_2024.pdf",
+   "doc_sha256": "d3f203691cd42655478b7792547ee8eb3bb8019307c41b9049218fc86938fce5",
+   "doc_id": "Dd3f203691c",
+   "quote": "ARTÍCULO 168.- Los cónyuges tendrán en el hogar autoridad y consideraciones \niguales, por lo tanto, resolverán de común acuerdo todo lo conducente al manejo \ndel hogar, a la formación y educación, así como a la administración de los bienes \nde los hijos. En caso de desacuerdo, podrán concurrir ante el Juez de lo Familiar.",
+   "translation": "ARTICLE 168.- The spouses shall have equal authority and consideration in the home; therefore they shall decide by mutual agreement everything concerning the management of the home, the upbringing and education, and the administration of the children's property. In case of disagreement, they may go before the Family Judge.",
+   "claim_type": "provision_in_force",
+   "law": "Código Civil para el Distrito Federal, Art. 168 (reformed GODF 25-05-2000), consolidated to 2024",
+   "effect": "does_not_restrict",
+   "rule_clause": "same_for_both_spouses",
+   "passage_date": null,
+   "promulgation_date": null,
+   "in_force_date": null,
+   "date_note": "Reform date 25-05-2000 shown in C006's document heading for Art. 168; text current in the 2024 consolidation.",
+   "source_type": "statute_text",
+   "supports": "The article referred to by current Art. 169 assigns household duties equally to both spouses, so the cross-reference imposes no wife-only condition."
+  },
+  "C008": {
+   "id": "C008",
+   "agent": "Mexico/extractor",
+   "url": "https://scripta.up.edu.mx/server/api/core/bitstreams/c39927fb-538d-4ddf-b95a-aeddfdfff08a/content",
+   "doc_sha256": "0e3c624b3333c881db1b41f3078e520cb395951931a239d4531ba72f6da5968b",
+   "doc_id": "D0e3c624b33",
+   "quote": "El texto original del Código Civil local establecía lo siguiente: ARTICULO 168.- Estará a cargo de la \nmujer la dirección y cuidado de los trabajos del hogar. ARTICULO 169.- La mujer podrá desempeñar un \nempleo, ejercer una profesión, industria, oficio o comercio, cuando ello no perjudique a la misión que le \nimpone el artículo anterior. ARTICULO 170.- El marido podrá oponerse a que la mujer se dedique a las \nactividades a que se refiere el artículo anterior, siempre que subvenga a todas las necesidades del hogar y \nfunde la oposición en causas graves y justificadas.  \nEl 31 de diciembre de 1974 fueron publicadas en el Diario Oficial de la Federación diversas reformas al \nCódigo Civil local",
+   "translation": "The original text of the local Civil Code provided: ART. 168.- The wife shall be in charge of directing and caring for the household work. ART. 169.- The wife may hold a job, practise a profession, industry, trade or commerce, when this does not harm the mission imposed on her by the preceding article. ART. 170.- The husband may object to the wife engaging in the activities referred to in the preceding article, provided he meets all the needs of the household and bases the objection on serious and justified grounds. On 31 December 1974 various reforms to the local Civil Code were published in the Diario Oficial de la Federación",
+   "claim_type": "comprehensive_statement",
+   "law": "Código Civil para el Distrito Federal (1928), Arts. 168-170, original text and 1974 reform",
+   "effect": "restricts",
+   "rule_clause": "husband_veto",
+   "passage_date": null,
+   "promulgation_date": null,
+   "in_force_date": null,
+   "date_note": "Reform publication 31 Dec 1974 shown in quote (see C003); in force see C005. The thesis gives the 1928 original text; the 1954 wording of 169-170 (in force 1970) is in C001-C002, and Art. 168 was unchanged until 1974 (C003 document).",
+   "source_type": "scholarly",
+   "supports": "Scholarly confirmation that the Federal District code placed household direction on the wife, conditioned her work on it, and let the husband object, until the reforms published 31 Dec 1974."
+  },
+  "C009": {
+   "id": "C009",
+   "agent": "Mexico/extractor",
+   "url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/CCF.pdf",
+   "doc_sha256": "be4711781ab984aa8c31ab86f5857a4ce5588fd2b649bd8853319fc101bdc625",
+   "doc_id": "Dbe4711781a",
+   "quote": "Artículo 168.- El marido y la mujer tendrán en el hogar autoridad y consideraciones iguales; por \nlo tanto, resolverán de común acuerdo todo lo conducente al manejo del hogar, a la formación y educación \nde los hijos y a la administración de los bienes que a éstos pertenezcan. En caso de desacuerdo, el Juez \nde lo Familiar resolverá lo conducente. \nArtículo reformado DOF 31-12-1974",
+   "translation": "Article 168.- Husband and wife shall have equal authority and consideration in the home; therefore they shall decide by mutual agreement everything concerning the management of the home, the upbringing and education of the children and the administration of their property. In case of disagreement, the Family Judge shall decide. Article reformed DOF 31-12-1974.",
+   "claim_type": "amendment_or_repeal",
+   "law": "Código Civil (Federal District, now Código Civil Federal), Art. 168, decree DOF 31-12-1974",
+   "effect": "removes_restriction",
+   "rule_clause": "condition_on_wife_only",
+   "passage_date": null,
+   "promulgation_date": "1974-12-31",
+   "in_force_date": null,
+   "date_note": "In force date: 60 days after publication, see C005. Art. 168 has only one reform note (1974), so the 1928 text (wife directs household, C008) was in force until then.",
+   "source_type": "statute_text",
+   "supports": "The 1974 decree replaced the wife's sole charge of the household (the 'mission' that limited her work under Art. 169) with equal authority of both spouses."
+  },
+  "C010": {
+   "id": "C010",
+   "agent": "Mexico/extractor",
+   "url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/CCom.pdf",
+   "doc_sha256": "5bcdbc5283c9f3b84cc043f1d9a5c6ab91b7bfeaa3d2905e68b0ce2aba29ccb7",
+   "doc_id": "D5bcdbc5283",
+   "quote": "Artículo 8o.- (Se deroga). \nArtículo derogado DOF 06-01-1954 \n \nArtículo 9o.- Tanto el hombre como la mujer casados comerciantes, pueden hipotecar sus bienes \nraíces para seguridad de sus obligaciones mercantiles y comparecer en juicio sin necesidad de licencia \ndel otro cónyuge, cuando el matrimonio se rija por el régimen de separación de bienes.",
+   "translation": "Article 8.- (Repealed). Article repealed DOF 06-01-1954. Article 9.- Both married men and married women who are merchants may mortgage their real estate to secure their commercial obligations and appear in court without the other spouse's licence, when the marriage is under the separation of property regime.",
+   "claim_type": "context",
+   "law": "Código de Comercio, Arts. 8-9",
+   "effect": "does_not_restrict",
+   "rule_clause": "same_for_both_spouses",
+   "passage_date": null,
+   "promulgation_date": null,
+   "in_force_date": null,
+   "date_note": "Art. 8 repealed DOF 06-01-1954 (shown in quote); Art. 9 reformed 1954.",
+   "source_type": "statute_text",
+   "supports": "By 1970 the federal Commercial Code no longer had a married-woman provision (Art. 8 repealed 1954) and its rules on married merchants apply equally to both spouses; the restriction in 1970 came from the civil code only."
+  },
+  "C011": {
+   "id": "C011",
+   "agent": "Mexico/extractor",
+   "url": "https://dof.gob.mx/nota_detalle.php?codigo=4737525&fecha=31/12/1974",
+   "doc_sha256": "b475f5ce97371fa4f7cbe3fdfdadb2d747f0316a7128f5814029c8bc785e58df",
+   "doc_id": "Db475f5ce97",
+   "quote": "ARTICULO 4o.- El varón y la mujer son iguales ante la ley. Esta protegerá la organización y el desarrollo de la familia.",
+   "translation": "ARTICLE 4.- Men and women are equal before the law. The law shall protect the organisation and development of the family.",
+   "claim_type": "context",
+   "law": "Constitución Política, Art. 4 (decree DOF 31-12-1974, in force the following day)",
+   "effect": "none",
+   "rule_clause": "not_applicable",
+   "passage_date": null,
+   "promulgation_date": null,
+   "in_force_date": null,
+   "date_note": "Decree dated 27 Dec 1974, published DOF 31/12/1974, in force the day after publication (transitory article in the same document), i.e. 1 Jan 1975.",
+   "source_type": "official_gazette",
+   "supports": "Constitutional equality clause in force from 1 Jan 1975, two months before the civil-code reform took effect; it is context for an alternative earlier end date but the legislature itself treated the civil-code amendments as necessary to implement it."
+  },
+  "C012": {
+   "id": "C012",
+   "agent": "Mexico/extractor",
+   "url": "https://www.redalyc.org/pdf/4296/429640265011.pdf",
+   "doc_sha256": "3a9dd6431e5b9da593e9d86e1cf668599201bcac2c0779a39169fee24e8f9d3b",
+   "doc_id": "D3a9dd6431e",
+   "quote": "en el artículo 169 se dijo que\n“la mujer podía prestar un trabajo siempre que no se perjudicara su mi-\nsión”, en tanto el artículo 170 previno que “el marido podría oponerse al\ntrabajo de la mujer”, y en caso de que los cónyuges no se pusieran de acuer-\ndo, resolvería el juez.",
+   "translation": "Article 169 stated that 'the wife could work provided her mission was not harmed', while Article 170 provided that 'the husband could object to the wife's work', and if the spouses did not agree, the judge would decide.",
+   "claim_type": "comprehensive_statement",
+   "law": "Código Civil para el Distrito Federal (1928), Arts. 168-170",
+   "effect": "restricts",
+   "rule_clause": "husband_veto",
+   "passage_date": null,
+   "promulgation_date": null,
+   "in_force_date": null,
+   "date_note": "The article says these provisions were repealed after the 1974 constitutional reforms; publication of the civil reform DOF 31-12-1974 see C003, in force see C005.",
+   "source_type": "scholarly",
+   "supports": "Legal history (Valenzuela Reyes, Revista Latinoamericana de Derecho Social) confirming the husband's right to object to his wife's work under Art. 170 with judicial resolution, repealed after the 1974 reforms."
+  },
+  "C013": {
+   "id": "C013",
+   "agent": "Mexico/extractor",
+   "url": "https://www.ordenjuridico.gob.mx/Documentos/Federal/html/wo9059.html",
+   "doc_sha256": "c13ed3783858a862b69e8d5fefecf9d3d4b913ba36cb0440c2f74c5f6c0afdc0",
+   "doc_id": "Dc13ed37838",
+   "quote": "mujeres disfrutan de los mismos derechos y tienen las mismas obligaciones que\nlos hombres, garantía que se establece en lo general y específicamente en\nfunción de la protección de las trabajadoras y trabajadores con\nresponsabilidades familiares, asegurando la igualdad de trato y oportunidades.",
+   "translation": "Women enjoy the same rights and have the same obligations as men, a guarantee established generally and specifically for the protection of workers with family responsibilities, ensuring equal treatment and opportunities.",
+   "claim_type": "context",
+   "law": "Ley Federal del Trabajo (1970), Art. 164 (current text, reformed DOF 01-05-2019)",
+   "effect": "does_not_restrict",
+   "rule_clause": "same_for_both_spouses",
+   "passage_date": null,
+   "promulgation_date": null,
+   "in_force_date": null,
+   "date_note": "Current consolidated text (last reform 30 Sep 2024 per the document header); the article was reformed DOF 01-05-2019.",
+   "source_type": "statute_text",
+   "supports": "The federal labour law in force in 2024 contains no marital-consent rule and states equal rights for women workers; the 1974 decree also removed its separate chapter on women's work."
+  },
+  "C014": {
+   "id": "C014",
+   "agent": "Mexico/extractor",
+   "url": "http://historico.juridicas.unam.mx/publica/librev/rev/dernotmx/cont/59/cnt/cnt2.pdf",
+   "doc_sha256": "c0ba651c9d646e21d5048467d2e2ec29b7af291842d2674d3913572f549d2a84",
+   "doc_id": "Dc0ba651c9d",
+   "quote": "El día primero de marzo de 1975 entraron en vigor varias modi- \nficaciones al Código Civil para el Distrito Federal. La finalidad de \nestas reformas era responder al deseo de la Asamblea General de las \nNaciones Unidas de \"adoptar todas las medidas apropiadas, ape- \ncialmente medidas legislativas, para que la mujer, casada o no, tenga \niguales derechos que el hombre en el campo del derecho civil.. .\"",
+   "translation": "On 1 March 1975 several amendments to the Civil Code for the Federal District entered into force. The purpose of these reforms was to respond to the wish of the UN General Assembly to 'adopt all appropriate measures, especially legislative measures, so that women, married or not, have equal rights with men in the field of civil law...'",
+   "claim_type": "dating_evidence",
+   "law": "Decree reforming the Código Civil para el Distrito Federal (DOF 31-12-1974)",
+   "effect": "removes_restriction",
+   "rule_clause": "same_for_both_spouses",
+   "passage_date": null,
+   "promulgation_date": null,
+   "in_force_date": "1975-03-01",
+   "date_note": "Contemporary article (Alberto Pacheco, Revista de Derecho Notarial Mexicano no. 59, 1975). Consistent with the 60-day transitory of the DOF 31-12-1974 decree (C005).",
+   "source_type": "scholarly",
+   "supports": "The 1974 civil-code reforms on equal rights of married women, which replaced Art. 169 and repealed Art. 170, entered into force on 1 March 1975."
+  }
+ },
+ "history": {
+  "status_on_1970_01_01": {
+   "status": "restricted",
+   "claim_ids": [
+    "C001",
+    "C002",
+    "C003",
+    "C008",
+    "C009",
+    "C012"
+   ],
+   "explanation": "On 1 Jan 1970 the Código Civil para el Distrito y Territorios Federales (1928) governed Mexico City. Art. 168 (1928 text, unchanged until 1974) put the wife in charge of directing the household; Art. 169 as reformed in 1954 let the wife take a job, profession, trade or commerce only if it did not harm that household 'mission' (condition on the wife only); and Art. 170 as reformed in 1954 let the husband object to her doing so, with the judge deciding (husband's veto, which counts even with judicial resolution). Art. 171 (1954) gave the wife a narrower right to object to the husband's work only on moral/family-structure grounds, so the regime was not symmetric."
+  },
+  "changes": [
+   {
+    "in_force_date": "1975-03-01",
+    "passage_date": null,
+    "to_status": "not_restricted",
+    "law": "Decree reforming the Ley General de Población, Ley de Nacionalidad y Naturalización, LFT, LFTSE, Código Civil, Código de Procedimientos Civiles and Código de Comercio (DOF 31-12-1974), Civil Code Arts. 168-171",
+    "claim_ids": [
+     "C014",
+     "C005",
+     "C003",
+     "C009",
+     "C004",
+     "C012",
+     "C008"
+    ],
+    "explanation": "The decree published in the DOF on 31 Dec 1974 replaced Art. 168 with equal authority of both spouses in the home, replaced Art. 169 with a symmetric rule (either spouse may perform any activity not damaging family morals or structure, and either may object to the other's activity, the Family Judge deciding), and repealed Arts. 170 and 171. Its sole transitory article put it in force sixty days after publication (C005), and a contemporary 1975 article states the civil-code amendments entered into force on 1 March 1975 (C014). A symmetric right of objection is not a restriction under the rule.",
+    "confidence": "high"
+   }
+  ],
+  "status_on_2024_12_31": "not_restricted",
+  "notes": "Continuity: Art. 169 was reformed again by the Mexico City legislature (GODF 25 May 2000): 'Los cónyuges podrán desempeñar cualquier actividad siempre que sea lícita y sin perjuicio de lo dispuesto en el artículo anterior'; Art. 168 gives both spouses equal household authority. This text is current in the consolidation updated to 23 Aug 2024 (C006, C007). The 2000 reform removed even the mutual right of objection; status unchanged. The Código Civil Federal (which since 2000 applies only in federal matters) still carries the 1974 symmetric text (C003). Other law: the Commercial Code's married-woman article (Art. 8) was repealed in 1954 and Art. 9 applies equally to both spouses (C010); the federal labour law contains no marital-consent rule (C013); the 1974 decree also removed the LFT chapter on women's work (protective occupation/hour limits, not coded). The constitutional amendment making men and women equal before the law (Art. 4) was published the same day and entered into force on 1 Jan 1975 (C011); I did not treat it as ending the restriction two months earlier, because Art. 2 of the 1928 code already declared equal legal capacity alongside Arts. 169-170, and Congress treated the civil-code amendments as necessary to implement Art. 4. The 1954 wording of Arts. 169-170 is quoted from the Chamber of Deputies debate of 30 Dec 1953 (bill text as read); its enactment is shown by the consolidated code's reform notes 'Artículo reformado DOF 09-01-1954' (C003). Other states amended their own civil codes on different dates; not coded.",
+  "open_questions": [
+   "Whether the constitutional Art. 4 equality clause (in force 1 Jan 1975) should be read under rule 12 as ending the restriction on 1 Jan 1975 rather than 1 Mar 1975.",
+   "The exact enacted 1954 wording of Arts. 169-170 was taken from the 1953 parliamentary debate, not from the DOF of 9 Jan 1954 itself."
+  ]
+ },
+ "fetches": 25,
+ "refusals": [
+  {
+   "tool": "fetch_document",
+   "reason": "The page has almost no extractable text (it may need JavaScript, or be a scanned image)."
+  },
+  {
+   "tool": "fetch_document",
+   "reason": "Network error: ConnectError"
+  },
+  {
+   "tool": "fetch_document",
+   "reason": "Network error: ConnectError"
+  },
+  {
+   "tool": "fetch_document",
+   "reason": "Network error: ConnectTimeout"
+  },
+  {
+   "tool": "record_claim",
+   "reason": "The quote is not in the archived text of this document. Copy it exactly (the part not found begins: 'Artículo 28. Si el comerciante omitiere hacer la anotación o inscripción de los ')."
+  },
+  {
+   "tool": "record_claim",
+   "reason": "passage_date 1974-11-14: the year 1974 is not in this quote. Record only dates a quote shows: set it to null, or record a claim whose quote shows the date and name it in date_note (for example 'in force date: see C005')."
+  },
+  {
+   "tool": "record_claim",
+   "reason": "in_force_date 1975-03-01: the year 1975 is not in this quote or in the quotes of C003. Record only dates a quote shows: set it to null, or record a claim whose quote shows the date and name it in date_note (for example 'in force date: see C005')."
+  },
+  {
+   "tool": "fetch_document",
+   "reason": "Could not read the PDF (DependencyError)"
+  },
+  {
+   "tool": "fetch_document",
+   "reason": "Network error: ConnectTimeout"
+  },
+  {
+   "tool": "fetch_document",
+   "reason": "Network error: ConnectError"
+  },
+  {
+   "tool": "fetch_document",
+   "reason": "Network error: ConnectError"
+  },
+  {
+   "tool": "submit_history",
+   "reason": "Change 1: cite at least one claim whose quote shows the in-force date 1975-03-01 (and records it as in_force_date)."
+  }
+ ]
+}

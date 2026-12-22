@@ -1,0 +1,65 @@
+{
+ "C001": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "yes",
+  "reason": "Consolidated CLT shows Art. 446 sole paragraph letting the husband seek rescission of the wife's employment contract (and the caput allowing conjugal opposition), later revoked by MP 89 and Lei 7.855/1989; only amendment shown is the 1989 revocation, consistent with being in force in 1970. Husband veto under clause 1. No date fields recorded."
+ },
+ "C002": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "yes",
+  "reason": "Art. 10 of MP 89 states it enters into force on publication; footer shows DOU of 25.9.1989."
+ },
+ "C003": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Footer shows DOU publication 25.9.1989; with Art. 10 (in force on publication) in the same context, in force 1989-09-25 is supported."
+ },
+ "C004": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Lei 7.855 signed 24 Oct 1989 (promulgation date shown), Art. 12 in force on publication (DOU 25.10.1989), Art. 13 repeals CLT Art. 446. That it is the conversion of MP 89 is implied by identical text but not stated in context; the effective repeal date relies on C003."
+ },
+ "C005": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Art. 11 of MP 89 repeals Art. 446 of the CLT among others; MP dated 22 Sept 1989 in signature line; in-force date via C002/C003 (DOU 25.9.1989, in force on publication)."
+ },
+ "C006": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "yes",
+  "reason": "Secondary source states that in 1989 the marital authorization rules in CLT arts. incl. 446 were repealed by Lei 7.855/89 as contrary to constitutional gender equality. Good corroboration."
+ },
+ "C007": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "yes",
+  "reason": "Consolidated Constitution Art. 226 para. 5 gives equal conjugal rights and duties to man and woman; same rule for both spouses. 1988 promulgation date not shown in this context but no date fields recorded."
+ },
+ "C008": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "yes",
+  "reason": "Current consolidated Civil Code (amendments through 2022 visible) Art. 1.511: marriage based on equality of spouses' rights and duties. Shows equal treatment in the current text; absence of any work-authorization rule is not itself shown by the quote."
+ },
+ "C009": {
+  "supports": "partly",
+  "effect_correct": false,
+  "dates_supported": "none_recorded",
+  "translation_ok": "yes",
+  "reason": "Context shows Lei 4.121 dated 27 Aug 1962, published DOU 3.9.1962, in force 45 days after publication (so before 1970). But it does not show the rewritten Civil Code Arts. 233, 242 or 246, so the removal of the husband's authorization for her profession is not established by this quote; effect cannot be confirmed from it."
+ }
+}

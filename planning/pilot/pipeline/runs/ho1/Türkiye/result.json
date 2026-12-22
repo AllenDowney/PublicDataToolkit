@@ -1,0 +1,692 @@
+{
+ "country": "Türkiye",
+ "prompt_version": "v3.1",
+ "config": {
+  "extractor": {
+   "model": "claude-opus-5-5",
+   "effort": "high",
+   "prompt": "extractor"
+  },
+  "verifier": {
+   "model": "claude-sonnet-5-5",
+   "effort": "high",
+   "prompt": "verifier"
+  },
+  "max_fetches": 45,
+  "max_searches": 50,
+  "max_turns": 90
+ },
+ "harness": "claude-code-subagents",
+ "agents": {
+  "extractor": {
+   "model": "claude-opus-5-5",
+   "history": {
+    "status_on_1970_01_01": {
+     "status": "restricted",
+     "claim_ids": [
+      "C001",
+      "C007"
+     ],
+     "explanation": "Art. 159 of the 1926 Turkish Civil Code (Law 743), in force since 4 Oct 1926, allowed the wife to engage in a job or trade only with the husband's express or tacit permission; if he refused, a judge could authorize her on proof that her work served the union's or family's interest. This is a husband's veto (rule clause 1), even with court override. The article was unchanged until annulled; the 1990 Constitutional Court decision quotes it with its 1926 dates."
+    },
+    "changes": [
+     {
+      "in_force_date": "1992-07-02",
+      "passage_date": "1990-11-29",
+      "to_status": "not_restricted",
+      "law": "Constitutional Court decision E.1990/30, K.1990/31 (29.11.1990), annulling Civil Code No. 743 Art. 159; published Official Gazette 2 July 1992, No. 21272",
+      "claim_ids": [
+       "C002",
+       "C005",
+       "C003",
+       "C006"
+      ],
+      "explanation": "The Constitutional Court unanimously annulled Art. 159 in full on 29 Nov 1990 (Constitution Arts. 10 and 49; CEDAW Art. 16(1)(g)). Under Constitution Art. 153, an annulled provision lapses on publication of the decision in the Official Gazette unless the Court sets a later date; none was set. The decision was published 2 July 1992, so the husband's veto ended that day. No other provision of the 1926 Code gave the husband a veto over or attached a legal consequence to the wife's work (the husband-as-head clause, Art. 152, states none). From 1 Jan 2002 the new Civil Code No. 4721, Art. 192 (adopted 22 Nov 2001, published 8 Dec 2001), confirms the position: neither spouse needs the other's permission to choose a profession or job, and the duty to consider the union's peace and interest applies equally to both. This is not a change of status.",
+      "confidence": "high"
+     }
+    ],
+    "status_on_2024_12_31": "not_restricted",
+    "notes": "Continuity to 2024: current consolidated text of Civil Code 4721 Art. 192 (mevzuat.gov.tr) quoted in C008; Law 4721 in force 1 Jan 2002 (C009, C010). Art. 192's condition (regard for the peace and interest of the marital union) applies to both spouses equally, so it is not a restriction. Context: the 1926 Code made the husband head of the union (Art. 152; C011), with no stated consequence for the wife's work once Art. 159 was gone. While Art. 159 was in force, a wife working against a published prohibition remained legally capable (her contracts were valid), but the Court noted that defiance could create a presumption of fault in divorce (Art. 134). That reinforces the 'restricted' coding before 1992. Commercial law: old Commercial Code 6762 (1956) had no separate husband-consent rule that I could find. Secondary sources say wives' trading depended on Civil Code Art. 159, which lapsed with it. I did not fetch the TTK text, so this is unverified. Dating: some popular sources give 29 Nov 1990 (the decision date) as the end of the restriction. I code the legal effective date, 2 July 1992 (publication), under Constitution Art. 153. The Art. 153 text quoted (C003) is the current consolidated wording; its 1992 wording referred to 'kanun hükmünde kararname' instead of presidential decrees, but the publication rule was the same. Turkey has a single secular civil code nationwide, so the Istanbul and majority-law points do not matter here. No occupation-specific bans were examined.",
+    "open_questions": [
+     "Whether lower courts treated the annulment as effective from the 1990 decision date rather than the 1992 publication date (the Constitution says publication).",
+     "Text of old Commercial Code 6762 not checked directly for any wife-specific provision."
+    ]
+   },
+   "claims": {
+    "C001": {
+     "id": "C001",
+     "agent": "Türkiye/extractor",
+     "url": "https://www.resmigazete.gov.tr/arsiv/21272.pdf",
+     "doc_sha256": "3b95ab8c81f8933478b8fc9652548ec26506bf42a9cb2b05f162a1e5eec7081c",
+     "doc_id": "D3b95ab8c81",
+     "quote": "4 Nisan 1926 günü yayımlanıp 4 Ekim 1926 gününde yürürlüğe giren 17.2.1926 günlü, 743 sayılı Türk Kanunu Medenisı'nin 159. maddesi şöyledir: (c) Karının meslek veya sanatı \"Madde 159.- Karı koca mallarını idare için hangi usulü kabul etmiş olursa olsun karı, kocanın sarahaten veya zımnen müsaadesi ile bir iş veya sanatla iştigal edebilir. Kocanın izinden imtinaı halinde karı, kendisinin bir İş veya bir sanat ile iştigal etmesi birliğin veya bütün ailenin menfaati icabı olduğunu ispat ederse, bu izin, hâkim tarafından verilebilir.",
+     "translation": "Article 159 of Turkish Civil Code No. 743 of 17.2.1926, published on 4 April 1926 and entered into force on 4 October 1926, reads: (c) The wife's profession or trade. 'Art. 159. Whatever regime the spouses have adopted for administering their property, the wife may engage in a job or trade with the express or tacit permission of the husband. If the husband refuses permission, the permission may be given by the judge if the wife proves that her engaging in a job or trade is required by the interest of the union or of the whole family.'",
+     "claim_type": "provision_in_force",
+     "law": "Turkish Civil Code (Law No. 743, Türk Kanunu Medenisi), Art. 159",
+     "effect": "restricts",
+     "rule_clause": "husband_veto",
+     "passage_date": "1926-02-17",
+     "promulgation_date": "1926-04-04",
+     "in_force_date": "1926-10-04",
+     "date_note": null,
+     "source_type": "official_gazette",
+     "supports": "Art. 159 of the 1926 Civil Code, in force from 4 Oct 1926 until annulled, required the husband's express or tacit permission for the wife to engage in a job or trade (court could authorize over his refusal); quoted in the Constitutional Court decision published in the Official Gazette."
+    },
+    "C002": {
+     "id": "C002",
+     "agent": "Türkiye/extractor",
+     "url": "https://www.resmigazete.gov.tr/arsiv/21272.pdf",
+     "doc_sha256": "3b95ab8c81f8933478b8fc9652548ec26506bf42a9cb2b05f162a1e5eec7081c",
+     "rule_clause": "husband_veto",
+     "promulgation_date": null,
+     "date_note": "Decision date 29.11.1990. Published in the Official Gazette of 2 July 1992, No. 21272 (see C005); under Constitution Art. 153 (C003) an annulled law ceases to be in force on the date the decision is published, and the decision sets no later date, so the annulment took effect 1992-07-02.",
+     "doc_id": "D3b95ab8c81",
+     "in_force_date": null,
+     "claim_type": "amendment_or_repeal",
+     "passage_date": "1990-11-29",
+     "supports": "The Constitutional Court annulled Civil Code Art. 159 in full by unanimous decision of 29 Nov 1990, with no deferred effective date stated.",
+     "source_type": "official_gazette",
+     "quote": "VI- SONUÇ : 17.2.1926 günlü, 713 sayılı \"Türk Kanunu Medenisi\"nin 159. maddesinin Anayasa'ya aykırı olduğuna ve İPTALİNE, 29.11.1990 gününde oybirliğiyle karar verildi.",
+     "effect": "removes_restriction",
+     "law": "Constitutional Court decision E.1990/30, K.1990/31 (annulling Civil Code No. 743, Art. 159)",
+     "translation": "VI. CONCLUSION: It was decided unanimously on 29.11.1990 that Article 159 of the 'Turkish Civil Code' No. 713 [OCR for 743] of 17.2.1926 is contrary to the Constitution and is ANNULLED.",
+     "revisions": [
+      {
+       "date_note": "Decision date 29.11.1990. Published in the Official Gazette of 2 July 1992, No. 21272 (see C003); under Constitution Art. 153 (C004) an annulled law ceases to be in force on the date the decision is published, and the decision sets no later date, so the annulment took effect 1992-07-02."
+      }
+     ]
+    },
+    "C003": {
+     "id": "C003",
+     "agent": "Türkiye/extractor",
+     "url": "https://www.mevzuat.gov.tr/mevzuatmetin/1.5.2709.pdf",
+     "doc_sha256": "6ed1098a2a453925bb4d224d9fc22b23df80f816f5a787db74b47ba5e8602431",
+     "doc_id": "D6ed1098a2a",
+     "quote": "Kanun, Cumhurbaşkanlığı kararnamesi veya Türkiye Büyük Millet Meclisi İçtüzüğü ya da bunların hükümleri, iptal kararlarının Resmî Gazetede yayımlandığı tarihte yürürlükten kalkar. Gereken hallerde Anayasa Mahkemesi iptal hükmünün yürürlüğe gireceği tarihi ayrıca kararlaştırabilir.",
+     "translation": "A law, presidential decree or the Rules of Procedure of the Grand National Assembly, or provisions thereof, cease to be in force on the date the annulment decision is published in the Official Gazette. Where necessary, the Constitutional Court may separately decide the date on which the annulment takes effect.",
+     "claim_type": "context",
+     "law": "Constitution of the Republic of Türkiye (1982), Art. 153",
+     "effect": "none",
+     "rule_clause": "not_applicable",
+     "passage_date": null,
+     "promulgation_date": null,
+     "in_force_date": null,
+     "date_note": "Current consolidated text (the reference to 'Cumhurbaşkanlığı kararnamesi' replaced 'kanun hükmünde kararname' in 2017); the rule that annulled laws lapse on publication of the decision is the same as in the 1982 original text in force in 1992.",
+     "source_type": "statute_text",
+     "supports": "An annulment by the Constitutional Court takes effect on the date the decision is published in the Official Gazette unless the Court sets a later date."
+    },
+    "C004": {
+     "id": "C004",
+     "agent": "Türkiye/extractor",
+     "url": "https://www.resmigazete.gov.tr/arsiv/21272.pdf",
+     "doc_sha256": "3b95ab8c81f8933478b8fc9652548ec26506bf42a9cb2b05f162a1e5eec7081c",
+     "date_note": "Publication and in-force date 1992-07-02: see C005 (gazette page header of the same issue); in force on publication per Constitution Art. 153 (C003).",
+     "rule_clause": "husband_veto",
+     "law": "Constitutional Court decision E.1990/30, K.1990/31 (annulling Civil Code No. 743, Art. 159)",
+     "passage_date": "1990-11-29",
+     "in_force_date": null,
+     "quote": "YARGI BÖLÜMÜ Anayasa Mahkemesi Kararı Esas Sayısı : 1990/30 Karar Sayısı : 1990/31 Karar Günü : 29.11.1990",
+     "source_type": "official_gazette",
+     "claim_type": "dating_evidence",
+     "doc_id": "D3b95ab8c81",
+     "effect": "removes_restriction",
+     "supports": "The annulment decision of Art. 159 (E.1990/30, K.1990/31, dated 29.11.1990) is printed in the judicial section of Official Gazette No. 21272.",
+     "promulgation_date": null,
+     "translation": "JUDICIAL SECTION. Constitutional Court Decision. Docket No.: 1990/30. Decision No.: 1990/31. Decision date: 29.11.1990.",
+     "revisions": [
+      {
+       "date_note": "Publication and in-force date 1992-07-02: the decision is printed in the Official Gazette of 2 July 1992, No. 21272 (page header of this archived gazette issue, see C005); in force on publication per Constitution Art. 153 (C003)."
+      }
+     ]
+    },
+    "C005": {
+     "id": "C005",
+     "agent": "Türkiye/extractor",
+     "url": "https://www.resmigazete.gov.tr/arsiv/21272.pdf",
+     "doc_sha256": "3b95ab8c81f8933478b8fc9652548ec26506bf42a9cb2b05f162a1e5eec7081c",
+     "doc_id": "D3b95ab8c81",
+     "quote": "2 Temmuz 1992 — Sayı : 21272 RESMÎ GAZETE Sayfa : 5 YARGI BÖLÜMÜ Anayasa Mahkemesi Kararı Esas Sayısı : 1990/30 Karar Sayısı : 1990/31 Karar Günü : 29.11.1990",
+     "translation": "2 July 1992 — No. 21272, OFFICIAL GAZETTE, page 5. JUDICIAL SECTION. Constitutional Court Decision. Docket No.: 1990/30. Decision No.: 1990/31. Decision date: 29.11.1990.",
+     "claim_type": "dating_evidence",
+     "law": "Constitutional Court decision E.1990/30, K.1990/31 (annulling Civil Code No. 743, Art. 159)",
+     "effect": "removes_restriction",
+     "rule_clause": "husband_veto",
+     "passage_date": "1990-11-29",
+     "promulgation_date": "1992-07-02",
+     "in_force_date": "1992-07-02",
+     "date_note": "In force on publication in the Official Gazette, per Constitution Art. 153 (C003); the decision (C002) sets no deferred date.",
+     "source_type": "official_gazette",
+     "supports": "The decision annulling Civil Code Art. 159 was published in the Official Gazette of 2 July 1992, No. 21272, the date on which the annulment took effect."
+    },
+    "C006": {
+     "id": "C006",
+     "agent": "Türkiye/extractor",
+     "url": "https://dergipark.org.tr/en/download/article-file/1888330",
+     "doc_sha256": "89034d085e585e7b4331790ff42b9d9694c52253ee3033915c4528d7648b167a",
+     "doc_id": "D89034d085e",
+     "quote": "Bu sebeple kadınların kocalarının izni ile meslek ve sanatlarını icra edebileceklerine dair Me­\ndeni Kanunun bu eski hükmü, Anayasa Mahkemesince Anayasaya aykırı görüle­\nrek 29.11.1990 tarihinde, 1990/30-31 sayılı kararla iptal edilmiştir",
+     "translation": "For this reason, this old provision of the Civil Code, under which women could exercise their profession and trade with their husbands' permission, was found unconstitutional by the Constitutional Court and annulled on 29.11.1990 by decision No. 1990/30-31. [footnote 2 of the article: Official Gazette 2.7.1992, No. 21272]",
+     "claim_type": "dating_evidence",
+     "law": "Constitutional Court decision E.1990/30, K.1990/31 (annulling Civil Code No. 743, Art. 159)",
+     "effect": "removes_restriction",
+     "rule_clause": "husband_veto",
+     "passage_date": "1990-11-29",
+     "promulgation_date": null,
+     "in_force_date": null,
+     "date_note": "Footnote 2 of the article gives 'RG. 2.7.1992 T., S. 21272'; publication/in-force date 1992-07-02: see C005.",
+     "source_type": "scholarly",
+     "supports": "A 2002 legal-scholarly article (Uçar, AÜEHFD) confirms that the husband's-permission rule of old Civil Code Art. 159 was annulled by the Constitutional Court decision 1990/30-31."
+    },
+    "C007": {
+     "id": "C007",
+     "agent": "Türkiye/extractor",
+     "url": "https://dergipark.org.tr/en/download/article-file/1888330",
+     "doc_sha256": "89034d085e585e7b4331790ff42b9d9694c52253ee3033915c4528d7648b167a",
+     "doc_id": "D89034d085e",
+     "quote": "Bu düzenleme uyarınca kadmm meslek ve san’atla uğraşması kocanın açık \nveya üstü kapalı iznine bağlıydı.",
+     "translation": "Under this provision, the woman's engaging in a profession or trade depended on the husband's express or implied permission.",
+     "claim_type": "comprehensive_statement",
+     "law": "Turkish Civil Code (Law No. 743), Art. 159",
+     "effect": "restricts",
+     "rule_clause": "husband_veto",
+     "passage_date": null,
+     "promulgation_date": null,
+     "in_force_date": null,
+     "date_note": "Provision in force from 1926-10-04: see C001.",
+     "source_type": "scholarly",
+     "supports": "Scholarly confirmation that old Civil Code Art. 159 made a married woman's work subject to her husband's permission."
+    },
+    "C008": {
+     "id": "C008",
+     "agent": "Türkiye/extractor",
+     "url": "https://www.mevzuat.gov.tr/mevzuatmetin/1.5.4721.pdf",
+     "doc_sha256": "0bb314ea87d0ec4eb0f67ab962571be75d9370936fc1cbdb8273cbbc56b834a1",
+     "effect": "does_not_restrict",
+     "quote": "Madde 192- Eşlerden her biri, meslek veya iş seçiminde diğerinin iznini almak zorunda değildir. Ancak, meslek ve iş seçiminde ve bunların yürütülmesinde evlilik birliğinin huzur ve yararı göz önünde tutulur.",
+     "claim_type": "provision_in_force",
+     "law": "Turkish Civil Code (Law No. 4721), Art. 192",
+     "doc_id": "D0bb314ea87",
+     "date_note": "Current consolidated text (mevzuat.gov.tr). Law adopted 22/11/2001, published 8/12/2001 (C009) and in force 1 January 2002 (C010).",
+     "in_force_date": null,
+     "source_type": "statute_text",
+     "supports": "The current Civil Code provides that neither spouse needs the other's permission to choose a profession or job; the condition of regard for the union's peace and interest applies equally to both spouses.",
+     "translation": "Art. 192. Neither spouse is obliged to obtain the other's permission in choosing a profession or job. However, the peace and interest of the marital union shall be taken into account in choosing a profession or job and in pursuing it.",
+     "promulgation_date": null,
+     "rule_clause": "same_for_both_spouses",
+     "passage_date": null,
+     "revisions": [
+      {
+       "date_note": "Current consolidated text (mevzuat.gov.tr). Law adopted 22/11/2001, published 8/12/2001 and in force 1 January 2002: see C008 and C009."
+      }
+     ]
+    },
+    "C009": {
+     "id": "C009",
+     "agent": "Türkiye/extractor",
+     "url": "https://www.mevzuat.gov.tr/mevzuatmetin/1.5.4721.pdf",
+     "doc_sha256": "0bb314ea87d0ec4eb0f67ab962571be75d9370936fc1cbdb8273cbbc56b834a1",
+     "doc_id": "D0bb314ea87",
+     "quote": "Kanun Numarası : 4721 \nKabul Tarihi : 22/11/2001 \nYayımlandığı Resmî Gazete : Tarihi: 8/12/2001 Sayı: 24607",
+     "translation": "Law No.: 4721. Date of adoption: 22/11/2001. Official Gazette of publication: date 8/12/2001, No. 24607.",
+     "claim_type": "enactment",
+     "law": "Turkish Civil Code (Law No. 4721)",
+     "effect": "does_not_restrict",
+     "rule_clause": "same_for_both_spouses",
+     "passage_date": "2001-11-22",
+     "promulgation_date": "2001-12-08",
+     "in_force_date": null,
+     "date_note": "In force 2002-01-01: see C009.",
+     "source_type": "statute_text",
+     "supports": "The new Civil Code No. 4721 was adopted on 22 Nov 2001 and published in the Official Gazette on 8 Dec 2001."
+    },
+    "C010": {
+     "id": "C010",
+     "agent": "Türkiye/extractor",
+     "url": "https://www.mevzuat.gov.tr/mevzuatmetin/1.5.4721.pdf",
+     "doc_sha256": "0bb314ea87d0ec4eb0f67ab962571be75d9370936fc1cbdb8273cbbc56b834a1",
+     "doc_id": "D0bb314ea87",
+     "quote": "Madde 1029- Bu Kanun 1 Ocak 2002 tarihinde yürürlüğe girer.",
+     "translation": "Art. 1029. This Law enters into force on 1 January 2002.",
+     "claim_type": "enactment",
+     "law": "Turkish Civil Code (Law No. 4721), Art. 1029",
+     "effect": "does_not_restrict",
+     "rule_clause": "same_for_both_spouses",
+     "passage_date": null,
+     "promulgation_date": null,
+     "in_force_date": "2002-01-01",
+     "date_note": null,
+     "source_type": "statute_text",
+     "supports": "The new Civil Code, including the gender-neutral Art. 192, entered into force on 1 January 2002, replacing Civil Code No. 743."
+    },
+    "C011": {
+     "id": "C011",
+     "agent": "Türkiye/extractor",
+     "url": "https://www.resmigazete.gov.tr/arsiv/21272.pdf",
+     "doc_sha256": "3b95ab8c81f8933478b8fc9652548ec26506bf42a9cb2b05f162a1e5eec7081c",
+     "doc_id": "D3b95ab8c81",
+     "quote": "Bu açıklamalardan anlaşıldığı gibi, Medeni Yasa, kocanın aile başkanı olduğunu kabul ederek karı ve kocanın aile hukukundan kaynaklanan hak ve borçlarını bu eksen üzerine oturtmuş; sonuçta kocaya, karınınkinden farklı ve üstün haklar tanımıştır.",
+     "translation": "As these explanations show, the Civil Code, accepting that the husband is head of the family, built the rights and duties of husband and wife arising from family law on this axis; as a result it gave the husband rights different from and superior to the wife's.",
+     "claim_type": "context",
+     "law": "Turkish Civil Code (Law No. 743), Art. 152 (husband head of the union)",
+     "effect": "none",
+     "rule_clause": "obedience_clause_no_effect",
+     "passage_date": null,
+     "promulgation_date": null,
+     "in_force_date": null,
+     "date_note": "Describes the 1926 Code as in force at the 1990 decision; the Code remained in force until 31 Dec 2001 (replaced by Law 4721 from 2002-01-01, see C010).",
+     "source_type": "court_decision",
+     "supports": "The 1926 Civil Code made the husband head of the family (Art. 152); after Art. 159 was annulled, no stated legal consequence for the wife's work remained in it, so this is recorded only as context."
+    }
+   },
+   "refusals": [
+    {
+     "tool": "fetch_document",
+     "reason": "Network error: ConnectError"
+    },
+    {
+     "tool": "fetch_document",
+     "reason": "HTTP 403; the site requires a human check"
+    },
+    {
+     "tool": "record_claim",
+     "reason": "The quote is not in the archived text of this document. Copy it exactly (the part not found begins: '2 Temmuz 1992 — Sayı : 21272 RESMİ GAZETE Sayfa : 5 YARGI BÖLÜMÜ Anayasa Mahkeme')."
+    },
+    {
+     "tool": "record_claim",
+     "reason": "The quote is not in the archived text of this document. Copy it exactly (the part not found begins: 'Bu sebeple kadınların kocalarının izni ile meslek ve sanatlarını icra edebilecek')."
+    },
+    {
+     "tool": "record_claim",
+     "reason": "The quote is not in the archived text of this document. Copy it exactly (the part not found begins: 'Bu düzenleme uyarınca kadmm meslek ve san’atla uğraşması kocanın açık veya üstü ')."
+    }
+   ],
+   "check": {
+    "verdicts": {
+     "C001": {
+      "supports": "yes",
+      "effect_correct": true,
+      "dates_supported": "yes",
+      "translation_ok": "yes",
+      "reason": "Quote gives Art. 159 text with husband's express/tacit permission and judge override; passage, promulgation and in-force dates stated in the quote."
+     },
+     "C002": {
+      "supports": "yes",
+      "effect_correct": true,
+      "dates_supported": "yes",
+      "translation_ok": "yes",
+      "reason": "Conclusion annuls Art. 159 unanimously on 29.11.1990 with no deferred date; publication 2 July 1992 shown by C005 and lapse on publication by C003."
+     },
+     "C003": {
+      "supports": "yes",
+      "effect_correct": true,
+      "dates_supported": "none_recorded",
+      "translation_ok": "yes",
+      "reason": "Current Art. 153 text says annulled laws lapse on publication unless the Court sets a later date; the extension to the 1992 text is only asserted in the note, but no dates are recorded here."
+     },
+     "C004": {
+      "supports": "yes",
+      "effect_correct": true,
+      "dates_supported": "yes",
+      "translation_ok": "yes",
+      "reason": "Gazette No. 21272 judicial section prints decision E.1990/30 K.1990/31 dated 29.11.1990, about Art. 159; publication date via C005."
+     },
+     "C005": {
+      "supports": "yes",
+      "effect_correct": true,
+      "dates_supported": "yes",
+      "translation_ok": "yes",
+      "reason": "Page header shows 2 July 1992, No. 21272, with the decision; in-force on publication follows from C003 and the decision's lack of a later date."
+     },
+     "C006": {
+      "supports": "yes",
+      "effect_correct": true,
+      "dates_supported": "yes",
+      "translation_ok": "yes",
+      "reason": "Article says the old rule of work with husband's permission was annulled by decision 1990/30-31 on 29.11.1990; footnote 2 gives the Gazette 2.7.1992 No. 21272."
+     },
+     "C007": {
+      "supports": "yes",
+      "effect_correct": true,
+      "dates_supported": "none_recorded",
+      "translation_ok": "yes",
+      "reason": "Article quotes Art. 159 and states the woman's work depended on the husband's express or implied permission."
+     },
+     "C008": {
+      "supports": "yes",
+      "effect_correct": true,
+      "dates_supported": "none_recorded",
+      "translation_ok": "yes",
+      "reason": "Art. 192 text: each spouse needs no permission from the other; the peace and interest of the union condition applies to both; this is a not-restricted symmetric rule."
+     },
+     "C009": {
+      "supports": "yes",
+      "effect_correct": true,
+      "dates_supported": "yes",
+      "translation_ok": "yes",
+      "reason": "Header shows Law 4721 adopted 22/11/2001, published 8/12/2001 No. 24607. The date note's 'see C009' should read C010, but no in-force date is recorded."
+     },
+     "C010": {
+      "supports": "yes",
+      "effect_correct": true,
+      "dates_supported": "yes",
+      "translation_ok": "yes",
+      "reason": "Art. 1029 states entry into force 1 January 2002 and Art. 1028 repeals Law 743 in the context; Art. 192 itself is not in this passage but is part of the same Law."
+     },
+     "C011": {
+      "supports": "partly",
+      "effect_correct": true,
+      "dates_supported": "none_recorded",
+      "translation_ok": "yes",
+      "reason": "Quote shows the Code treated the husband as family head and gave him superior rights, but Art. 152 is not in the quote or context, and nothing there shows that no consequence for the wife's work remained after annulment. Context-only, no-effect coding is right."
+     }
+    }
+   },
+   "totals": {
+    "tokens": 72125,
+    "tool_uses": 33,
+    "seconds": 360,
+    "model": "opus (Claude Code subagent)",
+    "fetches": 7,
+    "claims": 11,
+    "refusals": 5,
+    "stop": "done"
+   }
+  },
+  "verifier": {
+   "model": "claude-sonnet-5-5",
+   "history": {
+    "status_on_1970_01_01": {
+     "status": "restricted",
+     "claim_ids": [
+      "C001"
+     ],
+     "explanation": "Civil Code (Law 743) Art. 159, in force since 4 Oct 1926 and unamended until annulled, let the wife work only with the husband's express or implied permission (court could substitute only on proof of family interest). Husband's veto. The text is quoted from the Constitutional Court's 1990 decision, not a 1970 consolidation; no amendment before annulment was found."
+    },
+    "changes": [
+     {
+      "in_force_date": "1992-07-02",
+      "passage_date": "1990-11-29",
+      "to_status": "not_restricted",
+      "law": "Constitutional Court decision E.1990/30, K.1990/31 annulling Civil Code Art. 159",
+      "claim_ids": [
+       "C003",
+       "C002",
+       "C008"
+      ],
+      "explanation": "Art. 159 annulled unanimously 29.11.1990; decision printed in Resmi Gazete 21272 of 2 July 1992 with no delayed effective date, so annulment took effect on publication under Constitution Art. 153. After that the Code had no provision requiring husband's permission (remaining provisions made husband head of the union, with no stated consequence for her work). Date rests on the no-delay reading of the operative part plus Art. 153; 1982 text of Art. 153 not separately checked.",
+      "confidence": "medium"
+     }
+    ],
+    "status_on_2024_12_31": "not_restricted",
+    "notes": "New Civil Code (Law 4721, in force 1 Jan 2002, C004) Art. 192 expressly removes permission requirement for both spouses and applies equally (C006); Law 4722 Art. 9 applies it to earlier marriages (C007). This confirms but does not change status (already not restricted from 1992). Default regime since 2002 is edinilmis mallara katilma (Art. 202); under old Code default was mal ayriligi. Art 192 consolidated text is current to 2025-26. Not checked: Commercial Code or labour-law provisions on married women, occupation-specific limits, and the pre-annulment husband-head-of-union articles beyond the Constitutional Court's description of them. The Court noted that under old Art. 159 a wife could still work despite a veto but this could be a divorce ground.",
+    "open_questions": [
+     "Was any effective-date deferral applied to the 1992 annulment beyond the printed decision? None seen.",
+     "Did any pre-1990 amendment alter Art. 159? None found."
+    ]
+   },
+   "claims": {
+    "C001": {
+     "id": "C001",
+     "agent": "Türkiye/verifier",
+     "url": "https://www.resmigazete.gov.tr/arsiv/21272.pdf",
+     "doc_sha256": "3b95ab8c81f8933478b8fc9652548ec26506bf42a9cb2b05f162a1e5eec7081c",
+     "doc_id": "D3b95ab8c81",
+     "quote": "4 Nisan 1926 günü yayımlanıp 4 Ekim 1926 gününde yürürlüğe giren\n17.2.1926 günlü, 743 sayılı Türk Kanunu Medenisı'nin 159. maddesi şöyledir:\n(c) Karının meslek veya sanatı\n\"Madde 159.- Karı koca mallarını idare için hangi usulü kabul etmiş olursa olsun karı, kocanın sarahaten veya zımnen müsaadesi ile bir iş veya sanatla iştigal edebilir.",
+     "translation": "Art. 159 of the Turkish Civil Code no. 743 of 17.2.1926, published 4 April 1926 and in force 4 October 1926: whichever property regime the spouses adopted, the wife may engage in a job or trade with the husband's express or implied permission.",
+     "claim_type": "provision_in_force",
+     "law": "Turkish Civil Code (Law 743), Art. 159",
+     "effect": "restricts",
+     "rule_clause": "husband_veto",
+     "passage_date": "1926-02-17",
+     "promulgation_date": "1926-04-04",
+     "in_force_date": "1926-10-04",
+     "date_note": null,
+     "source_type": "court_decision",
+     "supports": "Art. 159, in force since 4 Oct 1926 (as quoted by the Constitutional Court in 1990), required husband's permission for the wife to work; a court could substitute only on proof of family interest."
+    },
+    "C002": {
+     "id": "C002",
+     "agent": "Türkiye/verifier",
+     "url": "https://www.resmigazete.gov.tr/arsiv/21272.pdf",
+     "doc_sha256": "3b95ab8c81f8933478b8fc9652548ec26506bf42a9cb2b05f162a1e5eec7081c",
+     "doc_id": "D3b95ab8c81",
+     "quote": "2 Temmuz 1992 PERŞEMBE Sayı : 21272",
+     "translation": "Official Gazette, Thursday 2 July 1992, issue 21272.",
+     "claim_type": "dating_evidence",
+     "law": "Resmi Gazete no. 21272",
+     "effect": "none",
+     "rule_clause": "not_applicable",
+     "passage_date": null,
+     "promulgation_date": "1992-07-02",
+     "in_force_date": null,
+     "date_note": null,
+     "source_type": "official_gazette",
+     "supports": "Issue date of the gazette carrying the Constitutional Court decision on Art. 159."
+    },
+    "C003": {
+     "id": "C003",
+     "agent": "Türkiye/verifier",
+     "url": "https://www.resmigazete.gov.tr/arsiv/21272.pdf",
+     "doc_sha256": "3b95ab8c81f8933478b8fc9652548ec26506bf42a9cb2b05f162a1e5eec7081c",
+     "translation": "Art. 159 of the Turkish Civil Code of 17.2.1926 (text says 713; the Code is 743) is contrary to the Constitution and is ANNULLED; decided unanimously on 29.11.1990.",
+     "source_type": "official_gazette",
+     "promulgation_date": "1992-07-02",
+     "supports": "Annulment of Art. 159 decided 29 Nov 1990, published 2 July 1992 with no delay stated.",
+     "in_force_date": "1992-07-02",
+     "effect": "removes_restriction",
+     "quote": "17.2.1926 günlü, 713 sayılı \"Türk Kanunu Medenisi\"nin 159. maddesinin\nAnayasa'ya aykırı olduğuna ve İPTALİNE,\n29.11.1990 gününde oybirliğiyle karar verildi.",
+     "claim_type": "amendment_or_repeal",
+     "passage_date": "1990-11-29",
+     "date_note": "Gazette issue date 2 July 1992: see C002; effective on publication, no delay stated: see C008 (Constitution Art. 153).",
+     "doc_id": "D3b95ab8c81",
+     "law": "Constitutional Court E.1990/30, K.1990/31, annulling Civil Code Art. 159",
+     "rule_clause": "husband_veto",
+     "revisions": [
+      {
+       "in_force_date": null,
+       "date_note": "Gazette issue date 2 July 1992: see C002. No delayed effect date in operative part; effective on publication (Constitution Art. 153)."
+      }
+     ]
+    },
+    "C004": {
+     "id": "C004",
+     "agent": "Türkiye/verifier",
+     "url": "https://cocukhaklari.barobirlik.org.tr/dokuman/mevzuat_kanun/turkmedenikanunu.pdf",
+     "doc_sha256": "ecce2d01780671529e736ea15ff192d53e6554b55206f874cf9f9b0f85056c28",
+     "doc_id": "Decce2d0178",
+     "quote": "743 sayılı Türk Kanunu Medenisi yürürlükten \nkaldırılmıştır. \n  \n YÜRÜRLÜK   \n  \nMadde 1029 - Bu Kanun 1 Ocak 2002 tarihinde yürürlüğe girer.",
+     "translation": "Law 743, the Turkish Civil Code, is repealed. Entry into force: Art. 1029 - This Law enters into force on 1 January 2002.",
+     "claim_type": "enactment",
+     "law": "Turkish Civil Code (Law 4721), Art. 1028-1029",
+     "effect": "none",
+     "rule_clause": "not_applicable",
+     "passage_date": null,
+     "promulgation_date": null,
+     "in_force_date": "2002-01-01",
+     "date_note": null,
+     "source_type": "statute_text",
+     "supports": "New Civil Code in force 1 Jan 2002, repealing the 1926 Code (adopted 22.11.2001, gazette 8.12.2001 no. 24607 per header of the consolidated text)."
+    },
+    "C005": {
+     "id": "C005",
+     "agent": "Türkiye/verifier",
+     "url": "https://www.mevzuat.gov.tr/mevzuatmetin/1.5.4721.pdf",
+     "doc_sha256": "0bb314ea87d0ec4eb0f67ab962571be75d9370936fc1cbdb8273cbbc56b834a1",
+     "doc_id": "D0bb314ea87",
+     "quote": "TÜRK MEDENİ KANUNU \n \nKanun Numarası : 4721 \nKabul Tarihi : 22/11/2001 \nYayımlandığı Resmî Gazete : Tarihi: 8/12/2001 Sayı: 24607",
+     "translation": "Turkish Civil Code, Law no. 4721, adopted 22/11/2001, published in Official Gazette 8/12/2001 no. 24607.",
+     "claim_type": "enactment",
+     "law": "Turkish Civil Code (Law 4721)",
+     "effect": "none",
+     "rule_clause": "not_applicable",
+     "passage_date": "2001-11-22",
+     "promulgation_date": "2001-12-08",
+     "in_force_date": null,
+     "date_note": "In force date: see C004.",
+     "source_type": "official_gazette",
+     "supports": "Passage and gazette dates of the new Civil Code."
+    },
+    "C006": {
+     "id": "C006",
+     "agent": "Türkiye/verifier",
+     "url": "https://www.mevzuat.gov.tr/mevzuatmetin/1.5.4721.pdf",
+     "doc_sha256": "0bb314ea87d0ec4eb0f67ab962571be75d9370936fc1cbdb8273cbbc56b834a1",
+     "doc_id": "D0bb314ea87",
+     "quote": "Madde 192- Eşlerden her biri, meslek veya iş seçiminde diğerinin iznini almak zorunda \ndeğildir. Ancak, meslek ve iş seçiminde ve bunların yürütülmesinde evlilik birliğinin huzur ve \nyararı göz önünde tutulur.",
+     "translation": "Art. 192 - Each spouse is not obliged to obtain the other's permission in choosing a profession or job. However, the peace and benefit of the marital union is taken into account in choosing and carrying out them.",
+     "claim_type": "provision_in_force",
+     "law": "Turkish Civil Code (Law 4721), Art. 192",
+     "effect": "does_not_restrict",
+     "rule_clause": "same_for_both_spouses",
+     "passage_date": null,
+     "promulgation_date": null,
+     "in_force_date": null,
+     "date_note": "In force 1 Jan 2002: see C004; passage/promulgation: see C005. Quote is from the consolidated text current in 2026, so it shows the provision as it now stands.",
+     "source_type": "statute_text",
+     "supports": "Neither spouse needs the other's permission; the family-harmony consideration applies equally to both, so no wife-only restriction."
+    },
+    "C007": {
+     "id": "C007",
+     "agent": "Türkiye/verifier",
+     "url": "https://www.mevzuat.gov.tr/mevzuatmetin/1.5.4722.pdf",
+     "doc_sha256": "6ccd1f2b9c6d2c0a39ee2df936de49e72bd10c8a088f3f1e49a1f536223bffd0",
+     "doc_id": "D6ccd1f2b9c",
+     "quote": "Türk Medenî Kanununun evliliğin genel hükümlerine ilişkin düzenlemeleri, bu \nKanunun yürürlüğe girmesinden önce kurulmuş olan evlilikler hakkında da geçerlidir.",
+     "translation": "The Turkish Civil Code's provisions on the general effects of marriage also apply to marriages concluded before its entry into force.",
+     "claim_type": "amendment_or_repeal",
+     "law": "Law 4722, Art. 9",
+     "effect": "removes_restriction",
+     "rule_clause": "husband_veto",
+     "passage_date": null,
+     "promulgation_date": null,
+     "in_force_date": null,
+     "date_note": "Law 4722 art. 24 says it enters into force with the Civil Code: 1 Jan 2002, see C004.",
+     "source_type": "statute_text",
+     "supports": "Art. 192 applies to existing marriages from 1 Jan 2002."
+    },
+    "C008": {
+     "id": "C008",
+     "agent": "Türkiye/verifier",
+     "url": "https://www.mevzuat.gov.tr/mevzuatmetin/1.5.2709.pdf",
+     "doc_sha256": "6ed1098a2a453925bb4d224d9fc22b23df80f816f5a787db74b47ba5e8602431",
+     "doc_id": "D6ed1098a2a",
+     "quote": "Kanun, Cumhurbaşkanlığı kararnamesi veya Türkiye Büyük Millet Meclisi İçtüzüğü ya da \nbunların hükümleri, iptal kararlarının Resmî Gazetede yayımlandığı tarihte yürürlükten kalkar. \nGereken hallerde Anayasa Mahkemesi iptal hükmünün yürürlüğe gireceği tarihi ayrıca \nkararlaştırabilir.",
+     "translation": "A statute or its provisions cease to be in force on the date the annulment decision is published in the Official Gazette. Where needed the Constitutional Court may separately set the date the annulment takes effect.",
+     "claim_type": "context",
+     "law": "Constitution of 1982, Art. 153",
+     "effect": "none",
+     "rule_clause": "not_applicable",
+     "passage_date": null,
+     "promulgation_date": null,
+     "in_force_date": null,
+     "date_note": null,
+     "source_type": "statute_text",
+     "supports": "Annulment takes effect on gazette publication unless the Court sets a later date; the Art. 159 decision (C003) sets none, so effective 2 July 1992 (current text of Art. 153; the 1982 text had the same rule, unverified)."
+    }
+   },
+   "refusals": [
+    {
+     "tool": "record_claim",
+     "reason": "passage_date 1926-02-17: the year 1926 is not in this quote. Record only dates a quote shows: set it to null, or record a claim whose quote shows the date and name it in date_note (for example 'in force date: see C005')."
+    },
+    {
+     "tool": "record_claim",
+     "reason": "promulgation_date 1992-07-02: the year 1992 is not in this quote. Record only dates a quote shows: set it to null, or record a claim whose quote shows the date and name it in date_note (for example 'in force date: see C005')."
+    },
+    {
+     "tool": "record_claim",
+     "reason": "passage_date 2001-11-22: the year 2001 is not in this quote or in the quotes of C004. Record only dates a quote shows: set it to null, or record a claim whose quote shows the date and name it in date_note (for example 'in force date: see C005')."
+    },
+    {
+     "tool": "submit_history",
+     "reason": "Change 1: cite at least one claim whose quote shows the in-force date 1992-07-02 (and records it as in_force_date)."
+    }
+   ],
+   "check": {
+    "verdicts": {
+     "C001": {
+      "supports": "yes",
+      "effect_correct": true,
+      "dates_supported": "yes",
+      "translation_ok": "yes",
+      "reason": "Constitutional Court decision quotes Art. 159 as the provision under review, with passage 17.2.1926, publication 4 April 1926, in force 4 Oct 1926; husband's express or implied permission required, court may authorize: husband veto."
+     },
+     "C002": {
+      "supports": "yes",
+      "effect_correct": true,
+      "dates_supported": "yes",
+      "translation_ok": "yes",
+      "reason": "Gazette masthead shows 2 July 1992, Thursday, issue 21272."
+     },
+     "C003": {
+      "supports": "partly",
+      "effect_correct": true,
+      "dates_supported": "yes",
+      "translation_ok": "yes",
+      "reason": "Decision annulling Art. 159 on 29.11.1990 (unanimous) is shown, printed in issue 21272 of 2 July 1992 (C002) with no delayed effective date. The in-force date relies on the current, amended text of Constitution Art. 153 (C008); the 1992 wording is not shown, though the core rule appears unchanged."
+     },
+     "C004": {
+      "supports": "yes",
+      "effect_correct": true,
+      "dates_supported": "yes",
+      "translation_ok": "yes",
+      "reason": "Art. 1028 repeals Law 743; Art. 1029 sets entry into force on 1 Jan 2002."
+     },
+     "C005": {
+      "supports": "yes",
+      "effect_correct": true,
+      "dates_supported": "yes",
+      "translation_ok": "yes",
+      "reason": "Header gives Law 4721, adopted 22/11/2001, gazette 8/12/2001 no. 24607; in-force date from C004."
+     },
+     "C006": {
+      "supports": "yes",
+      "effect_correct": true,
+      "dates_supported": "yes",
+      "translation_ok": "yes",
+      "reason": "Art. 192: neither spouse needs the other's permission; the marital-harmony consideration applies to both, so same for both spouses. In force 1 Jan 2002 via C004; no amendment note on Art. 192 in the consolidated text."
+     },
+     "C007": {
+      "supports": "partly",
+      "effect_correct": false,
+      "dates_supported": "no",
+      "translation_ok": "yes",
+      "reason": "Art. 9 does extend the new Code's general effects of marriage to existing marriages. But the husband veto had already ended with the 1992 annulment (C003), so this is not removal of a restriction; better coded as context. The in-force date rests on Law 4722 Art. 24, which is not quoted, and C004 dates the Civil Code, not Law 4722."
+     },
+     "C008": {
+      "supports": "yes",
+      "effect_correct": true,
+      "dates_supported": "none_recorded",
+      "translation_ok": "yes",
+      "reason": "Current Art. 153 says annulled provisions cease on gazette publication unless the Court sets a later date. The claim itself notes that it is the current text and that the 1982 wording is unverified."
+     }
+    }
+   },
+   "totals": {
+    "tokens": 68430,
+    "tool_uses": 33,
+    "seconds": 301,
+    "model": "sonnet (Claude Code subagent)",
+    "fetches": 5,
+    "claims": 8,
+    "refusals": 4,
+    "stop": "done"
+   }
+  }
+ },
+ "comparison": {
+  "report_years": 55,
+  "agree": 55,
+  "disagreement_spans": [],
+  "matched_changes": [
+   {
+    "a": "1992-07-02",
+    "b": "1992-07-02",
+    "to_status": "not_restricted",
+    "report_year_gap": 0
+   }
+  ],
+  "changes_only_in_a": [],
+  "changes_only_in_b": []
+ }
+}

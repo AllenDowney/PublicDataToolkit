@@ -1,0 +1,23 @@
+{
+ "C001": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "yes",
+  "reason": "Art. 167 (1907 text) makes the wife's profession or trade depend on the husband's express or tacit permission, with court authorization if he refuses; that is a husband's veto. Context labels it 'Fassung ZGB 1907', and C002's quote says this text was revised by the act in force 1 Jan 1988. No dates are recorded in the date fields."
+ },
+ "C002": {
+  "supports": "partly",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "The context shows the Act of 5 Oct 1984 revised the 1907 marital-law provisions listed below (which include old Art. 167) and entered into force 1 Jan 1988. It does not show the new text, so that the restriction was removed rests on C003's current Art. 167, not on this quote."
+ },
+ "C003": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "yes",
+  "reason": "The consolidated ZGB of 1 Jan 2024 Art. 167 puts the same consideration duty on each spouse and requires no permission, so under the rule it does not restrict. It shows the text in 2024 only; it does not show by itself that the same wording has applied since 1988."
+ }
+}

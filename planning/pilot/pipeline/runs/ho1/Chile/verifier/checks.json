@@ -1,0 +1,44 @@
+{
+ "C001": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "yes",
+  "reason": "Context states Ley 5.521 (9 Dec 1934) rewrote Art. 150 while keeping the husband's power to ask a judge to forbid the wife's separate work; a husband's veto even when it goes through a court. Context also shows later laws 18.802 and 19.221 removed it, though without dates."
+ },
+ "C002": {
+  "supports": "partly",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "yes",
+  "reason": "Quote shows Laws 18.802 and 19.221 together produced the current Art. 150, which bars husband or judge from forbidding her work. It does not show that 18.802 alone removed the veto (19.221 may have completed it), and it gives no dates."
+ },
+ "C003": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "yes",
+  "reason": "Scholarly text states that since Ley 18.802 took effect the married woman is fully capable (art. 2), and lists art. 150 among her reserved-property provisions. Fine as context for the end of marital controls."
+ },
+ "C004": {
+  "supports": "partly",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Shows Ley 18.802 published in D.O. 09.06.1989, and that its Art. 5 set entry into force 90 days after publication. The note covers only the modification to Commercial Code Art. 11, so applying the 90-day delay to the Civil Code Art. 150 changes is an inference. Publication plus 90 days gives 7 or 8 Sept 1989, and the date note says so."
+ },
+ "C005": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "yes",
+  "reason": "Consolidated Civil Code text shows Art. 150 para 1 (source note L. 18.802 Art. 1 No. 12): a married woman of any age may freely engage in employment, trade, profession or industry, with no husband's veto. No dates recorded in this claim."
+ },
+ "C006": {
+  "supports": "partly",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "yes",
+  "reason": "Text of Art. 150 matches and is non-restrictive. The context shown has no date (the 29 Sep 2024 edit date is not visible) and the site is unofficial, so continuity to 2024 is not established from the quote."
+ }
+}

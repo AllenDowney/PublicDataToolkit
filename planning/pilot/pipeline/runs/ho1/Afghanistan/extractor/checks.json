@@ -1,0 +1,93 @@
+{
+ "C001": {
+  "supports": "partly",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Art. 122 text shows loss of maintenance for leaving residence without permission or disobeying; quote does not mention work, so the 'includes working' reading is inferred (C004 supplies it). Entry into force is shown by C002/C003; the Council of Ministers approval date 1355/10/7 in the note is not shown."
+ },
+ "C002": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Art. 2416 states entry 30 days after gazette publication and repeal of the Marriage Law of 17 Asad 1350; gazette date is in C003."
+ },
+ "C003": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "n/a",
+  "reason": "Gazette No. 353 published 15 Jadi 1355 (5 Jan 1977); with C002's 30 days gives about 4 Feb 1977."
+ },
+ "C004": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "no",
+  "translation_ok": "n/a",
+  "reason": "Manual explicitly says a wife working against husband's wishes is disobedient and loses maintenance, under its Art. 122 discussion. Context does not show the 2012 2nd edition July date."
+ },
+ "C005": {
+  "supports": "partly",
+  "effect_correct": true,
+  "dates_supported": "no",
+  "translation_ok": "n/a",
+  "reason": "Quote shows Art. 69 Hanafi fallback in the 1964 Constitution, but context does not show it was in force on 1 Jan 1970 (only adoption in 1964, and says the article proved ineffective in practice), nor does it state the Hanafi rule on the wife leaving home or working."
+ },
+ "C006": {
+  "supports": "partly",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "n/a",
+  "reason": "Ibn Abidin is quoted as allowing prevention of work that decreases her right, harms it, or involves going out, but the same passage says harmless work cannot be prevented and she may go out for fard kifaya work; 'any work that requires going out' overstates it. Nothing here shows the Hanafi rule applied as written law via the 1964 referral (C005 only shows adoption)."
+ },
+ "C007": {
+  "supports": "partly",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "n/a",
+  "reason": "Quote shows the September 2021 suspension of the 2004 Constitution and 1977 Civil Code and Hanafi fiqh stated as sole source. That the restriction continued is an inference from C006, which is itself only partly supported, and not shown by this source."
+ },
+ "C008": {
+  "supports": "partly",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "n/a",
+  "reason": "Quote shows the Code, which had been suspended, returned after the Taliban's 2001 defeat. It does not give the 1996-2001 period, say Hanafi fiqh applied, or show that the restriction continued either way."
+ },
+ "C009": {
+  "supports": "partly",
+  "effect_correct": false,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Art. 35 text criminalizes preventing a woman from work, as quoted. It does not name husbands, and nothing shows it ended the Art. 122 maintenance consequence or the husband's veto; coding it as removing the restriction goes beyond the quote. Entry into force on publication (Art. 44) and the 1 Aug 2009 gazette date are shown in context and C011."
+ },
+ "C010": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Art. 43 gives the EVAW law priority over conflicting laws, and the claim only says it arguably displaces Art. 122(1). Art. 44 gives entry into force on publication, and C011 shows the 1 Aug 2009 gazette."
+ },
+ "C011": {
+  "supports": "partly",
+  "effect_correct": true,
+  "dates_supported": "no",
+  "translation_ok": "n/a",
+  "reason": "Gazette No. 989 dated 1 Aug 2009 is shown, and the 20 July 2009 decree. The shown context does not include Art. 44 (entry into force on publication); the decree itself says it is enforceable on signing, so in-force on publication is not shown here (Art. 44 appears in the C010 source)."
+ },
+ "C012": {
+  "supports": "partly",
+  "effect_correct": true,
+  "dates_supported": "no",
+  "translation_ok": "n/a",
+  "reason": "Source says the Civil Code and SPSL 'potentially' restrict married women's rights through maintenance-for-obedience despite the EVAW law and Constitution, and cites Art. 117. Art. 122 and leaving home without permission are not in the shown context, and the 2017 date is not shown."
+ },
+ "C013": {
+  "supports": "partly",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "n/a",
+  "reason": "The 7 April 2024 Supreme Court letter shows the Emirate permitting divorce only on Hanafi fiqh, but it concerns tafriq, not employment. Courts applying Hanafi to family matters generally is an extension, and the Hanafi rule on the wife's work (C006) is not shown to govern."
+ }
+}

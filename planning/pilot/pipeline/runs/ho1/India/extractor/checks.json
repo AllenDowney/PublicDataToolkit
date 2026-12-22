@@ -1,0 +1,86 @@
+{
+ "C001": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "n/a",
+  "reason": "s.18(1) entitles a Hindu wife to maintenance with no employment condition."
+ },
+ "C002": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "n/a",
+  "reason": "s.18(3) names only unchastity and conversion as grounds for losing maintenance; work is not mentioned."
+ },
+ "C003": {
+  "supports": "partly",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "n/a",
+  "reason": "Quote shows Act 78 of 1956 dated 21-12-1956 and its codifying purpose; commencement and continued force on 1 Jan 1970 are not shown."
+ },
+ "C004": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "n/a",
+  "reason": "s.4(a) ends uncodified Hindu law and custom on matters the Act provides for; maintenance is provided in s.18."
+ },
+ "C005": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "n/a",
+  "reason": "s.9 applies to either husband or wife and does not mention employment; text is the current consolidated version."
+ },
+ "C006": {
+  "supports": "partly",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "n/a",
+  "reason": "Quote supports that a wife need not always resign her job to join her husband; the s. 9 reasonable-excuse holding, the displacement of Tirath Kaur and the 1978 date and citation are not shown in the quote or context."
+ },
+ "C007": {
+  "supports": "partly",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "n/a",
+  "reason": "Context shows Tirath Kaur (1964, Punjab HC, obedience duty) and Kailash Wati (1977) ordering wives to give up jobs; the Punjab and Haryana court for Kailash Wati is not named; the Bombay point is a limitation, which is fine."
+ },
+ "C008": {
+  "supports": "partly",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "n/a",
+  "reason": "Art. 19(1)(g) gives all citizens the right to practise a profession or trade, labelled 1950; that the current text retains it and that the 26 Jan 1950 commencement applies is not clearly shown, and the text is not about marital status."
+ },
+ "C009": {
+  "supports": "partly",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "n/a",
+  "reason": "Current consolidated s. 18(3) lists only unchastity and conversion, but a current text does not by itself show continuity through 2024; the 1956 text is covered by C002."
+ },
+ "C010": {
+  "supports": "partly",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "n/a",
+  "reason": "News report supports that pursuing a career is not cruelty or desertion and that lower courts reasoned otherwise; the 'no written rule through 2024' inference is not shown, and it is a 2026 secondary report."
+ },
+ "C011": {
+  "supports": "partly",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "n/a",
+  "reason": "Quote supports that a working wife is taken to consent to the marital duty of living with her husband; the Full Bench status, reliance on Mulla, the 1976 amendment reference and the decision date are not shown in the quote or context."
+ },
+ "C012": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "n/a",
+  "reason": "Report cites 2022 SCC OnLine Bom 3171 decided 04-10-2022 and states that a qualified wife's wish to work is not cruelty under s. 13; consistent with the claim as a contextual case."
+ }
+}

@@ -1,0 +1,215 @@
+{
+ "claims": {
+  "C001": {
+   "id": "C001",
+   "agent": "Indonesia/verifier",
+   "url": "https://peraturan.bpk.go.id/Download/36382/UU%20Nomor%201%20Tahun%201974.pdf",
+   "doc_sha256": "0c102c988556f481f072c6803d20f03312418f8041bcb93089e157cdc2dc0b0f",
+   "doc_id": "D0c102c9885",
+   "quote": "(1) Undang-undang ini mulai berlaku pada tanggal diundangkannya,\nyang pelaksanaannya secara efektif lebih lanjut akan diatur dengan\nPeraturan Pemerintah.",
+   "translation": "(1) This law enters into force on the date of its promulgation, its effective implementation to be further regulated by Government Regulation.",
+   "claim_type": "dating_evidence",
+   "law": "UU 1/1974, Art. 67(1)",
+   "effect": "none",
+   "rule_clause": "not_applicable",
+   "passage_date": null,
+   "promulgation_date": null,
+   "in_force_date": null,
+   "date_note": "promulgation 2 January 1974 shown in the signature block of the same document (Diundangkan di Jakarta pada tanggal 2 Januari 1974)",
+   "source_type": "statute_text",
+   "supports": "The law entered into force on promulgation, 2 January 1974 (effective implementation awaited a Government Regulation, PP 9/1975)."
+  },
+  "C002": {
+   "id": "C002",
+   "agent": "Indonesia/verifier",
+   "url": "https://peraturan.bpk.go.id/Download/36382/UU%20Nomor%201%20Tahun%201974.pdf",
+   "doc_sha256": "0c102c988556f481f072c6803d20f03312418f8041bcb93089e157cdc2dc0b0f",
+   "doc_id": "D0c102c9885",
+   "quote": "dengan\nberlakunya Undang-undang ini ketentuan-ketentuan yang diatur dalam\nKitab Undang-undang Hukum Perdata (Burgerlijk Wetboek), Ordonansi\nPerkawinan Indonesia Kristen (Huwelijks Ordonantie Christen\nIndonesiers S.1933 No. 74), Peraturan Perkawinan Campuran (Regeling\nop de gemengde Huwelijken S. 1898 No. 158), dan peraturan-peraturan\nlain yang mengatur tentang perkawinan sejauh telah diatur dalam\nUndang-undang ini, dinyatakan tidak berlaku.",
+   "translation": "with the entry into force of this Law, the provisions of the Civil Code (BW), the Indonesian Christian Marriage Ordinance (S.1933 No. 74), the Mixed Marriages Regulation (S.1898 No. 158) and other marriage regulations, insofar as regulated in this Law, are declared not in force.",
+   "claim_type": "amendment_or_repeal",
+   "law": "UU 1/1974, Art. 66",
+   "effect": "removes_restriction",
+   "rule_clause": "husband_veto",
+   "passage_date": null,
+   "promulgation_date": null,
+   "in_force_date": null,
+   "date_note": "date: see C002/C001 (promulgated 2 January 1974)",
+   "source_type": "statute_text",
+   "supports": "Repeals the Civil Code marriage rules (including husband's authority over wife, Art. 105/108 BW) where covered by the Law, which regulates spousal rights in Art. 30-34."
+  },
+  "C003": {
+   "id": "C003",
+   "agent": "Indonesia/verifier",
+   "url": "https://peraturan.bpk.go.id/Download/36382/UU%20Nomor%201%20Tahun%201974.pdf",
+   "doc_sha256": "0c102c988556f481f072c6803d20f03312418f8041bcb93089e157cdc2dc0b0f",
+   "doc_id": "D0c102c9885",
+   "quote": "Disahkan di Jakarta\npada tanggal 2 Januari 1974.\nPRESIDEN REPUBLIK INDONESIA,\nttd\nSOEHARTO\nJENDERAL TNI.\nDiundangkan di Jakarta\npada tanggal 2 Januari 1974",
+   "translation": "Enacted in Jakarta on 2 January 1974 ... Promulgated in Jakarta on 2 January 1974.",
+   "claim_type": "enactment",
+   "law": "UU 1/1974 on Marriage",
+   "effect": "none",
+   "rule_clause": "not_applicable",
+   "passage_date": null,
+   "promulgation_date": "1974-01-02",
+   "in_force_date": "1974-01-02",
+   "date_note": "in force on promulgation per Art. 67(1), see C001",
+   "source_type": "official_gazette",
+   "supports": "Signed and promulgated 2 January 1974 (LN 1974 No. 1); in force the same day."
+  },
+  "C004": {
+   "id": "C004",
+   "agent": "Indonesia/verifier",
+   "url": "https://peraturan.bpk.go.id/Download/36382/UU%20Nomor%201%20Tahun%201974.pdf",
+   "doc_sha256": "0c102c988556f481f072c6803d20f03312418f8041bcb93089e157cdc2dc0b0f",
+   "doc_id": "D0c102c9885",
+   "quote": "(1) Hak dan kedudukan isteri adalah seimbang dengan hak dan\nkedudukan suami dalam kehidupan rumah tangga dan pergaulan\nhidup bersama dalam masyarakat.\n(2) Masing-masing pihak berhak untuk melakukan perbuatan hukum.\n(3) Suami adalah kepala keluarga dan isteri ibu rumah tangga.",
+   "translation": "(1) The wife's rights and position are balanced with the husband's in domestic life and in social life. (2) Each party has the right to perform legal acts. (3) The husband is head of the family and the wife is the housewife.",
+   "claim_type": "provision_in_force",
+   "law": "UU 1/1974 on Marriage, Art. 31",
+   "effect": "does_not_restrict",
+   "rule_clause": "obedience_clause_no_effect",
+   "passage_date": null,
+   "promulgation_date": null,
+   "in_force_date": null,
+   "date_note": "in force date: see C003",
+   "source_type": "statute_text",
+   "supports": "Art. 31 gives balanced rights and independent legal capacity; head-of-family/housewife clause states no legal consequence for her working and no husband permission requirement."
+  },
+  "C005": {
+   "id": "C005",
+   "agent": "Indonesia/verifier",
+   "url": "https://docs.paralegal.id/INPRES/1991/INPRES-1-1991.pdf",
+   "doc_sha256": "9a8fc6555f3d8dcd104fb30cc6058a2c5d40933407c2f24f48f2693967d93d8c",
+   "doc_id": "D9a8fc6555f",
+   "quote": "(1)  Suami adalah kepala keluarga dan isteri ibu rumah tangga. \n(2) Hak dan kedudukan isteri adalah seimbang dengan hak dan kedudukan suami dalam kehidupan \nrumah tangga dan pergaulan hidup bersama dalam masyarakat. \n(3) masing-masing pihak berhak untuk melakukan perbuatan hukum.",
+   "translation": "(1) The husband is head of the family and the wife the housewife. (2) The wife's rights and position are balanced with the husband's. (3) Each party has the right to perform legal acts.",
+   "claim_type": "provision_in_force",
+   "law": "Kompilasi Hukum Islam (Inpres 1/1991), Art. 79",
+   "effect": "does_not_restrict",
+   "rule_clause": "obedience_clause_no_effect",
+   "passage_date": null,
+   "promulgation_date": null,
+   "in_force_date": null,
+   "date_note": "KHI issued 10 June 1991: see next claim",
+   "source_type": "statute_text",
+   "supports": "The KHI (applicable to Muslims, the majority) repeats UU 1/1974 Art. 31; no husband permission for work."
+  },
+  "C006": {
+   "id": "C006",
+   "agent": "Indonesia/verifier",
+   "url": "https://docs.paralegal.id/INPRES/1991/INPRES-1-1991.pdf",
+   "doc_sha256": "9a8fc6555f3d8dcd104fb30cc6058a2c5d40933407c2f24f48f2693967d93d8c",
+   "doc_id": "D9a8fc6555f",
+   "quote": "Dikeluarkan di Jakarta \npada tanggal 10 Juni 1991",
+   "translation": "Issued in Jakarta on 10 June 1991.",
+   "claim_type": "enactment",
+   "law": "Inpres 1/1991 (KHI)",
+   "effect": "none",
+   "rule_clause": "not_applicable",
+   "passage_date": null,
+   "promulgation_date": "1991-06-10",
+   "in_force_date": null,
+   "date_note": "BPK listing gives entry into force 10 June 1991 (D6cd849a057)",
+   "source_type": "government_publication",
+   "supports": "KHI issued 10 June 1991."
+  },
+  "C007": {
+   "id": "C007",
+   "agent": "Indonesia/verifier",
+   "url": "https://docs.paralegal.id/INPRES/1991/INPRES-1-1991.pdf",
+   "doc_sha256": "9a8fc6555f3d8dcd104fb30cc6058a2c5d40933407c2f24f48f2693967d93d8c",
+   "doc_id": "D9a8fc6555f",
+   "quote": "Kewajibn utama bagi seoarang isteri ialah berbakti lahir dan batin kepada suami di dalam yang \ndibenarkan oleh hukum islam.",
+   "translation": "The wife's main duty is to devote herself physically and spiritually to her husband within what Islamic law permits.",
+   "claim_type": "provision_in_force",
+   "law": "Kompilasi Hukum Islam (Inpres 1/1991), Art. 83(1)",
+   "effect": "does_not_restrict",
+   "rule_clause": "obedience_clause_no_effect",
+   "passage_date": null,
+   "promulgation_date": null,
+   "in_force_date": null,
+   "date_note": "see C007 for issue date",
+   "source_type": "statute_text",
+   "supports": "General duty of devotion; no mention of employment."
+  },
+  "C008": {
+   "id": "C008",
+   "agent": "Indonesia/verifier",
+   "url": "https://journal.unj.ac.id/unj/index.php/hayula/article/download/9265/6514/20261",
+   "doc_sha256": "47edc608608acf638212990be159945502e672d3285ad740aca051bb017febdd",
+   "doc_id": "D47edc60860",
+   "quote": "SEMA tersebut menyatakan tidak berlaku lagi Pasal 108 dan Pasal 110 Kitab \nUndang-undang Hukum Perdata (Burgerlijk Wetboek) yang mengatur bahwa seorang isteri \ntidak dapat melakukan perjanjian dan tampil di pengadilan sehubungan dengan hartanya \ntanpa bantuan atau izin suaminya.",
+   "translation": "That circular declared Arts. 108 and 110 of the Civil Code no longer in force, which provided that a wife cannot enter agreements or appear in court regarding her property without her husband's assistance or permission.",
+   "claim_type": "dating_evidence",
+   "law": "SEMA (Supreme Court circular) 3/1963; BW Arts. 108, 110",
+   "effect": "removes_restriction",
+   "rule_clause": "husband_veto",
+   "passage_date": null,
+   "promulgation_date": null,
+   "in_force_date": null,
+   "date_note": "year 1963 appears in the quote (SEMA Nomor 3 Tahun 1963 in the surrounding sentence); secondary scholarly source",
+   "source_type": "scholarly",
+   "supports": "Before 1970 the Civil Code husband-authorization rules for a married woman were declared inapplicable by the Supreme Court (1963); secondary source, and BW applied only to Europeans/Chinese groups anyway."
+  },
+  "C009": {
+   "id": "C009",
+   "agent": "Indonesia/verifier",
+   "url": "https://peraturan.bpk.go.id/Download/113523/UU%20Nomor%2016%20Tahun%202019.pdf",
+   "doc_sha256": "e706e8d9fc420fbcba5d96abb1ddd1fb6a4ce5b65eaef86080847d222eb018fe",
+   "doc_id": "De706e8d9fc",
+   "quote": "Beberapa ketentuan dalam Undang-Undang Nomor 1\nTahun 1974 tentang Perkawinan (Lembaran Negara\nRepublik Indonesia Tahun 1974 Nomor 1, Tambahan\nLembaran Negara Republik Indonesia Nomor 3019)\ndiubah sebagai berikut:\nKetentuan Pasal 7 diubah sehingga berbunyi sebagai\nberikut:",
+   "translation": "Several provisions of Law No. 1 of 1974 on Marriage are amended as follows: Article 7 is amended to read as follows:",
+   "claim_type": "context",
+   "law": "UU 16/2019 amending UU 1/1974",
+   "effect": "none",
+   "rule_clause": "not_applicable",
+   "passage_date": null,
+   "promulgation_date": null,
+   "in_force_date": null,
+   "date_note": "promulgated 15 October 2019 (LN 2019 No. 186) per signature block of same document; OCR garbled year",
+   "source_type": "official_gazette",
+   "supports": "The only post-1974 amendment of the Marriage Law (2019) changes Art. 7 (age) and adds Art. 65A; Art. 31 is untouched, so it stands as enacted through 2024 (no consolidated text fetched)."
+  }
+ },
+ "history": {
+  "status_on_1970_01_01": {
+   "status": "not_restricted",
+   "claim_ids": [
+    "C008",
+    "C002"
+   ],
+   "explanation": "No written law found in 1970 requiring husband's permission for a wife's work for the majority (Muslim/adat) population; their marriage law was uncodified religious/adat law, which does not count (Art. 5 of rule). The Civil Code husband-authorization rules (BW 108, 110) applied only to Europeans and Chinese and were declared inapplicable by SEMA 3/1963 (secondary source C008). Evidence for 1970 is thin: no primary text of the 1970 position was fetched, and no 1970 statute was read."
+  },
+  "changes": [],
+  "status_on_2024_12_31": "not_restricted",
+  "notes": "UU 1/1974 Art. 31 (in force 2 Jan 1974, Art. 67(1)) gives wife balanced rights and own legal capacity; Art. 31(3) husband head/wife housewife has no stated consequence for work (obedience_clause_no_effect); Art. 34(2) wife must manage the household, no consequence for work stated. Art. 66 repealed BW marriage provisions. KHI (Inpres 1/1991, 10 June 1991) Arts. 79, 83-84: nusyuz (loss of maintenance) applies if wife fails Art. 83(1) duty of devotion within Islamic law; the text does not mention employment, so I did not code it as criterion 3 (a court or commentary could read working without consent as nusyuz; this is the main risk). KHI is a presidential instruction, not a statute. Continuity to 2024: UU 16/2019 (promulgated 15 Oct 2019) amended only Art. 7 and added Art. 65A; no consolidated current text of Art. 31 was fetched (pasal.id blocked). PP 9/1975 (implementation) not read. Note some C002 claim in-force-date is by Art. 67 promulgation date, shown in C003. Claim C008 date field is null.",
+  "open_questions": [
+   "Whether any 1970-era written regulation restricted married women's work (e.g. civil service marriage rules) was not checked.",
+   "Whether courts read KHI Art. 84 nusyuz to include a wife working without husband's consent."
+  ]
+ },
+ "fetches": 9,
+ "refusals": [
+  {
+   "tool": "record_claim",
+   "reason": "promulgation_date 1974-01-02: the year 1974 is not in this quote. Record only dates a quote shows: set it to null, or record a claim whose quote shows the date and name it in date_note (for example 'in force date: see C005')."
+  },
+  {
+   "tool": "fetch_document",
+   "reason": "HTTP 403; the site requires a human check"
+  },
+  {
+   "tool": "record_claim",
+   "reason": "The quote is not in the archived text of this document. Copy it exactly (the part not found begins: 'Pasal 83 \\n(1) Kewajibn utama bagi seoarang isteri ialah berbakti lahir dan batin')."
+  },
+  {
+   "tool": "record_claim",
+   "reason": "rule_clause disobedience_consequence is a restriction; effect can't be does_not_restrict."
+  },
+  {
+   "tool": "fetch_document",
+   "reason": "HTTP 403; the site requires a human check"
+  }
+ ]
+}

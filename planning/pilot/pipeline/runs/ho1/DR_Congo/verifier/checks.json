@@ -1,0 +1,86 @@
+{
+ "C001": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Art. IV: in force on promulgation; signed at Kinshasa 15 July 2016. Its removal of the restriction is shown by C002, C003 and C012."
+ },
+ "C002": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Amended art. 448 requires both spouses to agree, the same for each; art. 449 lets either injured spouse go to court. Art. 444 keeps the husband as head of household, which is not a restriction with no stated consequence. Dates come from C001."
+ },
+ "C003": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Art. III of Loi 16/008 repeals arts 450, 497 and 501 of the 1987 Code, among others. In force 15 July 2016 per C001."
+ },
+ "C004": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "The original art. 448 requires the husband's authorization for acts in which the wife undertakes a personal performance, which covers employment. A court can authorize instead (art. 449), and that still counts as a veto. The 1 Aug 1988 in-force date is computed from C007's quote."
+ },
+ "C005": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Art. 450: the wife cannot bind herself without the husband's authorization, which he can always revoke, with a court alternative. This is a husband's veto. Dates come from C007."
+ },
+ "C006": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Art. 915 repeals Civil Code Book I except Title II. In force per C007."
+ },
+ "C007": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Art. 935: in force twelve months after promulgation, done 1 Aug 1987, which gives 1 Aug 1988 as the date note computes."
+ },
+ "C008": {
+  "supports": "partly",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "The scholarly article states that art. 3 of the 1967 ordonnance-loi made the married woman's work subject to the husband's opposition, which a court could lift. That is a veto, and the law's date of 9 Aug 1967 is shown. It does not show the entry-into-force date or say that the rule was in force in 1970 specifically."
+ },
+ "C009": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "yes",
+  "reason": "The article quotes art. 3(c): the married woman may engage her services except where the husband expressly opposes, and a court can lift the opposition. A husband-only veto."
+ },
+ "C010": {
+  "supports": "partly",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "yes",
+  "reason": "A student thesis, citing a secondary source, says colonial law required the husband's consent for the married woman's profession. It does not name Civil Code Book I, and it says this law applied to Belgian and registered (immatriculated) women, while custom governed other indigenous women. Background only."
+ },
+ "C011": {
+  "supports": "partly",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "The quote shows that art. 6 of the 2002 labour code is silent on the married woman and marital authorization, and the law's date of 16 Oct 2002 is shown. The claim's conclusion that the restriction continued through art. 448 until 2016 is described in the context as a matter of serious doctrinal controversy, not established."
+ },
+ "C012": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "The exposé des motifs lists, among the main innovations, abolishing marital authorization for the married woman and requiring the spouses to agree. Dates come from C001."
+ }
+}

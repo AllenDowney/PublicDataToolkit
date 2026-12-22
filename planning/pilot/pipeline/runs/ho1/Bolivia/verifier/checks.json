@@ -1,0 +1,100 @@
+{
+ "C001": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Art. 3 lets a married woman be a merchant only with her husband's authorization by public deed: a husband's veto. The 1834 date and the 1977 abrogation are shown in C003's quote. The remark about a conflict with the 1936 rule is interpretation, not shown here."
+ },
+ "C002": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Art. 99 para. 2 lets the husband have the wife's profession restricted or barred, a one-sided veto even with court involvement. C008 shows the 2 April 1973 in-force date and the 23 August 1972 date."
+ },
+ "C003": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Art. 4 expressly abrogates the 1834 Código Mercantil. The context shows the decree date (25 Feb 1977) and the note that it was in force from 1 Jan 1978."
+ },
+ "C004": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Art. 2 with the consolidated note shows the code in force from 1 January 1978."
+ },
+ "C005": {
+  "supports": "partly",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Ley 996 (titled 4 April 1988) raises the Code to statute and rewrites Art. 3 as a general equality clause. The context shows only part of the amendment list, so it doesn't show that Art. 99 was left unamended."
+ },
+ "C006": {
+  "supports": "partly",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "yes",
+  "reason": "Art. 1 gives women in general full civil rights and the right to practise a profession or industry. It doesn't say anything about married women or the husband's permission, and the 1834 Commercial Code's authorization rule and the 1936 decree's Art. 8 (husband as head) remained. The 24 Oct 1936 date isn't in the context shown, and no date fields are recorded."
+ },
+ "C007": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "yes",
+  "reason": "UNFPA says the decree left the exercise of these rights by married women within the family unchanged and that much of its reform stayed rhetorical. That supports the stated doubt."
+ },
+ "C008": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Art. 480 gives 2 April 1973 as the in-force date, and the end of the document is dated La Paz, 23 August 1972. C014 suggests a postponement, but this text says 2 April."
+ },
+ "C009": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "A secondary thesis states that SC 0058/2003 struck down the husband-specific paragraph of Art. 99 as sex discrimination. The year comes from the decision number. The exact date isn't shown, and the source is secondary."
+ },
+ "C010": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Art. 173 gives spouses the same rights and duties in running the marriage, and no authorization rule appears in the surrounding effects chapter. C012 shows the in-force date of 6 Aug 2015."
+ },
+ "C011": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Art. 175 makes reconciling family and working life a duty common to both spouses, not a condition on the wife alone. C012 shows the date."
+ },
+ "C012": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Transitional Art. 1 gives full entry into force on 6 August 2015. The sanction and promulgation dates appear elsewhere in the same document (shown in C013's context)."
+ },
+ "C013": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Abrogating Art. 1 expressly abrogates DL 10426, the Family Code. It isn't listed among the provisions that took effect early, so it took effect with the code on 6 Aug 2015 (C012)."
+ },
+ "C014": {
+  "supports": "partly",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "The page heading shows DS 10772 of 16 March 1973, and its summary line gives 06/08/1973 as the new in-force date. But the article text on the same page says 2 April 1973, so the postponement rests on a conflicting secondary summary and isn't established."
+ }
+}

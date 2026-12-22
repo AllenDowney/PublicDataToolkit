@@ -1,0 +1,65 @@
+{
+ "C001": {
+  "supports": "partly",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "yes",
+  "reason": "Context reproduces DOC Art. 726 requiring husband's authorization and letting him rescind the engagement (husband veto). The page is an undated secondary reproduction; it does not show the text is the original 1913 version or that it was in force in 1970."
+ },
+ "C002": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Consolidated DOC amendment list shows Law 25-95 repealing Art. 726, Dahir of 11 Aug 1995, BO 4323 of 6 Sept 1995. In-force date equals publication by inference, as the date note says."
+ },
+ "C003": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "yes",
+  "reason": "HCP text states the (old) commercial code's art. 6 barred a wife from commerce without her husband's consent and that this was removed in the new code; a husband veto."
+ },
+ "C004": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Reference header shows Dahir 1-96-83 of 1 Aug 1996 promulgating Law 15-95, BO 4418 of 3 Oct 1996; in force on publication per Art. 735 (C005)."
+ },
+ "C005": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Art. 735: in force on publication; exceptions cover only books III, IV and V, so Book I (art. 17) entered into force on publication, 3 Oct 1996 (C004)."
+ },
+ "C006": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Art. 733 repeals and replaces the 1913 commercial code except arts 29-54, so art. 6 (the wife-consent rule, C003) is repealed; in force 3 Oct 1996 per C004/C005."
+ },
+ "C007": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "yes",
+  "reason": "Current Arabic consolidated text of Law 15-95 art. 17 (with footnotes to 2018 amendments): a married woman may trade without her husband's permission; contrary agreements void. Translation faithful."
+ },
+ "C008": {
+  "supports": "partly",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "yes",
+  "reason": "Quote is only the WIPO Lex title of the DOC consolidated to Law 31-18; it shows the consolidation exists but nothing about Art. 726 being abrogated."
+ },
+ "C009": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Art. 17 of Law 15-95: married woman may trade without her husband's authorization, contrary agreements void; in force 3 Oct 1996 per C004/C005."
+ }
+}

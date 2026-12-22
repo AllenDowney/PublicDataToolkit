@@ -1,0 +1,93 @@
+{
+ "C001": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Art. 150 as replaced by Ley 5.521 Art. 1 lets a judge prohibit the wife's work at the husband's request; husband veto via court. Dates covered by C002-C005."
+ },
+ "C002": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Official edition header states publication in the Diario Oficial of 19 Dec 1934."
+ },
+ "C003": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Text says only Ley 18.802 of 1989 abolished the husband's right to object to her work; in-force date covered by C006/C007."
+ },
+ "C004": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "yes",
+  "reason": "Passage describes the 1934 reform: she may work freely unless the judge prohibits at the husband's request."
+ },
+ "C005": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Text says that since 1989 the husband's power to oppose her work was suppressed."
+ },
+ "C006": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Quote states publication 9 June 1989 and in force from 9 September 1989."
+ },
+ "C007": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Quote says Ley 18.802 of 9 June 1989 entered into force ninety days after publication."
+ },
+ "C008": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Consolidated DFL 1 of 2000 text of Art. 150 has no judicial prohibition clause, margin cites L. 18.802 Art. 1 No. 12."
+ },
+ "C009": {
+  "supports": "partly",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "yes",
+  "reason": "Text of Art. 150 shows no veto, but the context shown does not establish that it is the text in force through 2024 (the BCN/read-date statement is not in the excerpt)."
+ },
+ "C010": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "yes",
+  "reason": "Art. 11 first paragraph defers to Civil Code Art. 150; margin shows Ley 5521 and that Ley 18.802 repealed only the second paragraph."
+ },
+ "C011": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "yes",
+  "reason": "Art. 338 lets a married woman be a factor only if expressly authorized by her husband; occupation-specific, so noted not coded. Text is from 2014 consolidation."
+ },
+ "C012": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Art. 349 requires husband's authorization for a married woman not totally separated in property to enter a sociedad colectiva; margin shows Ley 12588 D.O. 21.10.1957. A contract limit, not employment."
+ },
+ "C013": {
+  "supports": "partly",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "yes",
+  "reason": "Quote exempts the married woman in community of property from the authorization and defers to Art. 150; the context shown does not show the 26 Aug 2024 edition date, so in-force-in-2024 is not shown."
+ }
+}

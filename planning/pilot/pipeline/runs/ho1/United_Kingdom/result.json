@@ -1,0 +1,455 @@
+{
+ "country": "United Kingdom",
+ "prompt_version": "v3.1",
+ "config": {
+  "extractor": {
+   "model": "claude-opus-5-5",
+   "effort": "high",
+   "prompt": "extractor"
+  },
+  "verifier": {
+   "model": "claude-sonnet-5-5",
+   "effort": "high",
+   "prompt": "verifier"
+  },
+  "max_fetches": 45,
+  "max_searches": 50,
+  "max_turns": 90
+ },
+ "harness": "claude-code-subagents",
+ "agents": {
+  "extractor": {
+   "model": "claude-opus-5-5",
+   "history": {
+    "status_on_1970_01_01": {
+     "status": "not_restricted",
+     "claim_ids": [
+      "C001",
+      "C002",
+      "C005",
+      "C003",
+      "C004"
+     ],
+     "explanation": "On 1 January 1970 English law (England and Wales) contained no written rule requiring a husband's consent for his wife to take a job or pursue a trade or profession, no condition placed only on the wife, and no disobedience consequence. The Law Reform (Married Women and Tortfeasors) Act 1935, s.1 (enacted 2 August 1935), made a married woman capable of contracting and being liable on contracts 'in all respects as if she were a feme sole', building on the Married Women's Property Act 1882, s.2, which already treated her earnings from any employment, trade or occupation as her own. A 1971 scholarly account (Neville Brown, Ottawa Law Review) describes the statutes as putting the wife 'on an equal footing with her husband'."
+    },
+    "changes": [],
+    "status_on_2024_12_31": "not_restricted",
+    "notes": "No change of status 1970-2024. Continuity: s.1 of the 1935 Act is quoted from the current revised text on legislation.gov.uk (no outstanding effects; only amendment is a 1962 repeal of words), so the provision stands to 2024. Reinforcing but not status-changing: Sex Discrimination Act 1975 s.3 (marital-status discrimination by employers prohibited; employment provisions in force 29 December 1975, date from general knowledge, not quoted) and Equality Act 2010 s.8 (marriage as a protected characteristic, current text). Evidence for 'not restricted' rests on the full-capacity statute plus a dated scholarly statement of equal footing; I found no source that addresses the husband-veto question in exactly those words, but no source suggests any such rule in English statute law after 1882/1935. Occupation-specific limits (e.g., hours and night-work rules for women under the Factories Acts, repealed by the Sex Discrimination Act 1986 and Employment Act 1989) are outside the rule and were not researched in detail. Scotland: married women's capacity was governed separately (Married Women's Property (Scotland) Acts 1881 and 1920; Law Reform (Husband and Wife) (Scotland) Act 1984 abolished remaining husband-related rules such as the husband's curatory); not researched here. Northern Ireland: parallel Married Women's Property legislation; not researched here. The 1935 Act extends only to England and Wales (s.8(2)).",
+    "open_questions": [
+     "No source found that explicitly states, in terms, that a husband could not object to his wife's employment in English law around 1970; the coding rests on the general capacity provision and a scholarly equality statement.",
+     "Exact commencement date of the Sex Discrimination Act 1975 employment provisions not quoted (context only)."
+    ]
+   },
+   "claims": {
+    "C001": {
+     "id": "C001",
+     "agent": "United Kingdom/extractor",
+     "url": "https://www.legislation.gov.uk/ukpga/Geo5/25-26/30/enacted/data.html",
+     "doc_sha256": "422b803c661f5b6f993dbd5ee2c0e5586de65095ad4c81ba67637081cc7c1238",
+     "doc_id": "D422b803c66",
+     "quote": "Law Reform (Married Women and Tortfeasors) Act 1935\n1935 CHAPTER 30\nAn Act to amend the law relating to the capacity, property, and liabilities of married women, and the liabilities 6i husbands; and to amend the law relating to proceedings against, and contribution between, tort-feasors.\n[2nd August 1935]",
+     "translation": "Original is in English.",
+     "claim_type": "enactment",
+     "law": "Law Reform (Married Women and Tortfeasors) Act 1935 (c. 30)",
+     "effect": "does_not_restrict",
+     "rule_clause": "same_for_both_spouses",
+     "passage_date": "1935-08-02",
+     "promulgation_date": null,
+     "in_force_date": null,
+     "date_note": "Royal Assent 2 August 1935 shown in the quote. Part I has no separate commencement clause (only Part II, s.7, is commenced by order), so Part I took effect on Royal Assent; this precedes the 1970 start of the coding period, so the exact date is not load-bearing.",
+     "source_type": "statute_text",
+     "supports": "The 1935 Act, which governs married women's capacity in England and Wales, was enacted on 2 August 1935, well before 1970."
+    },
+    "C002": {
+     "id": "C002",
+     "agent": "United Kingdom/extractor",
+     "url": "https://www.legislation.gov.uk/ukpga/Geo5/25-26/30/section/1",
+     "doc_sha256": "61bd82410abb30574e348211c2e4fa21d771dbf008699214617c81fc0e4bbf4d",
+     "doc_id": "D61bd82410a",
+     "quote": "Capacity of married women.\nE+W\nSubject to the provisions of this Part of this Act, . . . \nF1\n, a married woman shall—\n(a)\nbe capable of acquiring, holding, and disposing of, any property; and\n\n(b)\nbe capable of rendering herself, and being rendered, liable in respect of any tort, contract, debt, or obligation; and\n\n(c)\nbe capable of suing and being sued, either in tort or in contract or otherwise; and\n\n(d)\nbe subject to the law relating to bankruptcy and to the enforcement of judgments and orders,\n\nin all respects as if she were a feme sole.",
+     "translation": "Original is in English. 'Feme sole' means an unmarried woman.",
+     "claim_type": "provision_in_force",
+     "law": "Law Reform (Married Women and Tortfeasors) Act 1935, s. 1 (current revised text, England and Wales)",
+     "effect": "does_not_restrict",
+     "rule_clause": "not_applicable",
+     "passage_date": null,
+     "promulgation_date": null,
+     "in_force_date": null,
+     "date_note": "Enactment date: see C001. The page is the latest revised version on legislation.gov.uk, which states 'There are currently no known outstanding effects' for s.1; the only amendment is a repeal of words by the Law Reform (Husband and Wife) Act 1962. This shows the provision in force throughout 1970-2024.",
+     "source_type": "statute_text",
+     "supports": "Throughout 1970-2024 a married woman in England and Wales has had full contractual capacity, including to bind herself by contract (such as an employment contract), as if unmarried, with no requirement of her husband's consent."
+    },
+    "C003": {
+     "id": "C003",
+     "agent": "United Kingdom/extractor",
+     "url": "https://www.legislation.gov.uk/ukpga/Vict/45-46/75/enacted",
+     "doc_sha256": "dde64a2f558d6d65f0930d974dae9b0e1769126fb3de51bd30c30e820b33ae73",
+     "doc_id": "Ddde64a2f55",
+     "quote": "Married Women’s Property Act 1882\n1882 CHAPTER 75\nAn Act to consolidate and amend the Acts relating to the Property of Married Women.\n[18th August 1882]",
+     "translation": "Original is in English.",
+     "claim_type": "dating_evidence",
+     "law": "Married Women's Property Act 1882 (c. 75)",
+     "effect": "none",
+     "rule_clause": "not_applicable",
+     "passage_date": "1882-08-18",
+     "promulgation_date": null,
+     "in_force_date": null,
+     "date_note": "Commencement 1 January 1883 under s.25 of the Act (same page). Historical background only.",
+     "source_type": "statute_text",
+     "supports": "The Married Women's Property Act 1882 received Royal Assent on 18 August 1882."
+    },
+    "C004": {
+     "id": "C004",
+     "agent": "United Kingdom/extractor",
+     "url": "https://www.legislation.gov.uk/ukpga/Vict/45-46/75/enacted",
+     "doc_sha256": "dde64a2f558d6d65f0930d974dae9b0e1769126fb3de51bd30c30e820b33ae73",
+     "doc_id": "Ddde64a2f55",
+     "quote": "including any wages, earnings, money, and property gained or acquired by her in any employment, trade, or occupation, in which she is engaged, or which she carries on separately from her husband, or by the exercise of any literary, artistic, or scientific skill.",
+     "translation": "Original is in English.",
+     "claim_type": "context",
+     "law": "Married Women's Property Act 1882, s. 2 (as enacted)",
+     "effect": "none",
+     "rule_clause": "not_applicable",
+     "passage_date": null,
+     "promulgation_date": null,
+     "in_force_date": null,
+     "date_note": "passage date: see C003. Historical background only.",
+     "source_type": "statute_text",
+     "supports": "Since 1883 English statute has treated a married woman's earnings from any employment, trade or occupation she carries on as her own separate property, presupposing that she may engage in such work independently of her husband."
+    },
+    "C005": {
+     "id": "C005",
+     "agent": "United Kingdom/extractor",
+     "url": "https://rdo-olr.org/wp-content/uploads/2018/01/olr_4.2_brown.pdf",
+     "doc_sha256": "7760f450166b455fe88dd21fc26c1c630d881268ae77304517137f75d531eaae",
+     "doc_id": "D7760f45016",
+     "quote": "By providing that both her pre-marital and post-marital property was\nto remain the wife's separate property, the statutes put her on an equal\nfooting with her husband.",
+     "translation": "Original is in English.",
+     "claim_type": "comprehensive_statement",
+     "law": "Married Women's Property Acts 1870-1882; Law Reform (Married Women and Tortfeasors) Act 1935",
+     "effect": "does_not_restrict",
+     "rule_clause": "same_for_both_spouses",
+     "passage_date": null,
+     "promulgation_date": null,
+     "in_force_date": null,
+     "date_note": "Scholarly article, L. Neville Brown, 'English Law in Search of a Matrimonial Regime', Ottawa Law Review vol. 4 (Winter 1971), describing English law as it stood around 1970.",
+     "source_type": "scholarly",
+     "supports": "A legal scholar writing in 1971 described English law as placing the married woman on an equal legal footing with her husband under separation of property, with the common-law hegemony of the husband swept away."
+    },
+    "C006": {
+     "id": "C006",
+     "agent": "United Kingdom/extractor",
+     "url": "https://rdo-olr.org/wp-content/uploads/2018/01/olr_4.2_brown.pdf",
+     "doc_sha256": "7760f450166b455fe88dd21fc26c1c630d881268ae77304517137f75d531eaae",
+     "doc_id": "D7760f45016",
+     "quote": "The war-time practice of wives going out to work has\ncontinued in time of peace. Job opportunities for women have multiplied,",
+     "translation": "Original is in English.",
+     "claim_type": "context",
+     "law": "n/a (social context, England c. 1970)",
+     "effect": "none",
+     "rule_clause": "not_applicable",
+     "passage_date": null,
+     "promulgation_date": null,
+     "in_force_date": null,
+     "date_note": "Ottawa Law Review, Winter 1971.",
+     "source_type": "scholarly",
+     "supports": "Around 1970 married women in England commonly went out to work; the article, which surveys the law between spouses, mentions no legal requirement of the husband's consent."
+    },
+    "C007": {
+     "id": "C007",
+     "agent": "United Kingdom/extractor",
+     "url": "https://www.legislation.gov.uk/ukpga/1975/65/section/3/enacted",
+     "doc_sha256": "0c265461c94c6887ca87ec28818849749db79524277dea32def6b8293e4fb6ad",
+     "doc_id": "D0c265461c9",
+     "quote": "Discrimination against married persons in employment field\n(1)\nA person discriminates against a married person of either sex in any circumstances relevant for the purposes of any provision of Part II if—\n\n(a)\non the ground of his or her marital status he treats that person less favourably than he treats or would treat an unmarried person of the same sex",
+     "translation": "Original is in English.",
+     "claim_type": "context",
+     "law": "Sex Discrimination Act 1975, s. 3 (as enacted)",
+     "effect": "none",
+     "rule_clause": "not_applicable",
+     "passage_date": null,
+     "promulgation_date": null,
+     "in_force_date": null,
+     "date_note": "Enacted 1975 (Sex Discrimination Act 1975, c. 65); employment provisions in force 29 December 1975 per general knowledge, not shown in this quote. Not a status change: it bars employers' discrimination against married persons, not a husband's veto.",
+     "source_type": "statute_text",
+     "supports": "From 1975 statute prohibited employers from treating married persons of either sex less favourably in employment because of marital status, reinforcing married women's equal access to work."
+    },
+    "C008": {
+     "id": "C008",
+     "agent": "United Kingdom/extractor",
+     "url": "https://www.legislation.gov.uk/ukpga/2010/15/section/8",
+     "doc_sha256": "8bb54828c7d2106fe9a212211baa551658280412376f3cf2f0eee18558a0d235",
+     "translation": "Original is in English.",
+     "rule_clause": "not_applicable",
+     "supports": "As of 2024 (text current to December 2026), marriage is a protected characteristic under the Equality Act 2010 in England and Wales, so married persons are protected against discrimination including in employment.",
+     "effect": "none",
+     "doc_id": "D8bb54828c7",
+     "in_force_date": null,
+     "quote": "Marriage and civil partnership\nE+W+S\nThis section has no associated Explanatory Notes\n(1)\nA person has the protected characteristic of marriage and civil partnership if the person is married or is a civil partner.",
+     "claim_type": "context",
+     "law": "Equality Act 2010, s. 8 (current revised text)",
+     "passage_date": null,
+     "promulgation_date": null,
+     "source_type": "statute_text",
+     "date_note": "The same page states 'Equality Act 2010, Section 8 is up to date with all changes known to be in force on or before 22 December 2026.' Replaced the 1975 Act's marital-status provisions from October 2010.",
+     "revisions": [
+      {
+       "quote": "Equality Act 2010, Section 8 is up to date with all changes known to be in force on or before 22 December 2026.",
+       "date_note": "Section 8 reads: 'A person has the protected characteristic of marriage and civil partnership if the person is married or is a civil partner.' Replaced the 1975 Act's marital-status provisions from October 2010."
+      }
+     ]
+    }
+   },
+   "refusals": [
+    {
+     "tool": "fetch_document",
+     "reason": "HTTP 404"
+    },
+    {
+     "tool": "fetch_document",
+     "reason": "HTTP 403; the site requires a human check"
+    },
+    {
+     "tool": "record_claim",
+     "reason": "passage_date 1882-08-18: the year 1882 is not in this quote. Record only dates a quote shows: set it to null, or record a claim whose quote shows the date and name it in date_note (for example 'in force date: see C005')."
+    }
+   ],
+   "check": {
+    "verdicts": {
+     "C001": {
+      "supports": "yes",
+      "effect_correct": true,
+      "dates_supported": "yes",
+      "translation_ok": "n/a",
+      "reason": "Quote shows the 1935 Act on married women's capacity and date [2nd August 1935]; s.1 in context makes her capable as a feme sole. Part I commencement point in date note is not shown but no in-force date is recorded."
+     },
+     "C002": {
+      "supports": "yes",
+      "effect_correct": true,
+      "dates_supported": "yes",
+      "translation_ok": "n/a",
+      "reason": "Revised s.1 text gives capacity to contract as if feme sole; page shows no outstanding effects and only a 1962 repeal of words; enactment date per C001. Employment contract and husband's consent are covered by the general capacity wording rather than stated expressly."
+     },
+     "C003": {
+      "supports": "yes",
+      "effect_correct": true,
+      "dates_supported": "yes",
+      "translation_ok": "n/a",
+      "reason": "Quote shows the 1882 Act with date [18th August 1882]; background-only claim."
+     },
+     "C004": {
+      "supports": "partly",
+      "effect_correct": true,
+      "dates_supported": "none_recorded",
+      "translation_ok": "n/a",
+      "reason": "s.2 makes earnings from employment, trade or occupation carried on separately her separate property, for women marrying after commencement. The 1883 start is not shown in this context, and independence to work is inferred rather than stated."
+     },
+     "C005": {
+      "supports": "partly",
+      "effect_correct": true,
+      "dates_supported": "none_recorded",
+      "translation_ok": "n/a",
+      "reason": "Quote supports equal footing between spouses as to property and the end of the husband's common-law hegemony over property. It does not address employment, so the effect on the job question is an inference."
+     },
+     "C006": {
+      "supports": "partly",
+      "effect_correct": true,
+      "dates_supported": "none_recorded",
+      "translation_ok": "n/a",
+      "reason": "Quote shows wives commonly working and both spouses' earned income in 1971 England. The claim that the article mentions no legal requirement of consent is an absence not established by this excerpt."
+     },
+     "C007": {
+      "supports": "partly",
+      "effect_correct": true,
+      "dates_supported": "none_recorded",
+      "translation_ok": "n/a",
+      "reason": "As-enacted s.3 defines discrimination against married persons of either sex for Part II. The prohibition on employers sits in Part II, which is not shown, and the in-force date is not shown. Context only, no status change."
+     },
+     "C008": {
+      "supports": "partly",
+      "effect_correct": true,
+      "dates_supported": "none_recorded",
+      "translation_ok": "n/a",
+      "reason": "s.8 makes marriage a protected characteristic (E+W+S). Protection in employment is not shown in this section. The page shows pending 2025 insertions, and the as-of-2024 and December 2026 currency wording does not appear in the excerpt."
+     }
+    }
+   },
+   "totals": {
+    "tokens": 44611,
+    "tool_uses": 21,
+    "seconds": 246,
+    "model": "opus (Claude Code subagent)",
+    "fetches": 8,
+    "claims": 8,
+    "refusals": 3,
+    "stop": "done"
+   }
+  },
+  "verifier": {
+   "model": "claude-sonnet-5-5",
+   "history": {
+    "status_on_1970_01_01": {
+     "status": "not_restricted",
+     "claim_ids": [
+      "C003",
+      "C001"
+     ],
+     "explanation": "Since the Law Reform (Married Women and Tortfeasors) Act 1935 s.1 a married woman has capacity as a feme sole to hold property and contract, with no requirement of husband's consent; no statute gives a husband a veto over her work."
+    },
+    "changes": [],
+    "status_on_2024_12_31": "not_restricted",
+    "notes": "Evidence for absence of any restriction is the capacity provisions (1935 s.1, still in force in current revised text) plus anti-discrimination law: Sex Discrimination Act 1975 s.3 (married persons in employment) replaced by Equality Act 2010 (marriage and civil partnership protected, s.8; C002, C004). I did not locate a source expressly stating no husband's veto existed in 1970, so the 1970 reading rests on the 1935 capacity text. Historical note: the husband's common-law right to veto/restrain a wife's work was gone by then; I did not research pre-1935 history. Scotland: Married Women's Property (Scotland) Acts and the Law Reform (Husband and Wife) (Scotland) Act 1984 not checked. Northern Ireland not checked. Occupation-specific limits (e.g. hours/mines) not coded. Sex Discrimination Act 1975 employment provisions came into force 29 December 1975 (from memory, not quoted).",
+    "open_questions": [
+     "No explicit source stating that no spousal-consent rule on employment existed in England and Wales in 1970.",
+     "Scotland and Northern Ireland not examined."
+    ]
+   },
+   "claims": {
+    "C001": {
+     "id": "C001",
+     "agent": "United Kingdom/verifier",
+     "url": "https://www.legislation.gov.uk/ukpga/Geo5/25-26/30/section/1",
+     "doc_sha256": "61bd82410abb30574e348211c2e4fa21d771dbf008699214617c81fc0e4bbf4d",
+     "doc_id": "D61bd82410a",
+     "quote": "Subject to the provisions of this Part of this Act, . . . \nF1\n, a married woman shall—\n(a)\nbe capable of acquiring, holding, and disposing of, any property; and",
+     "translation": "n/a (English)",
+     "claim_type": "provision_in_force",
+     "law": "Law Reform (Married Women and Tortfeasors) Act 1935, s.1 (current revised text, E+W)",
+     "effect": "does_not_restrict",
+     "rule_clause": "not_applicable",
+     "passage_date": null,
+     "promulgation_date": null,
+     "in_force_date": null,
+     "date_note": null,
+     "source_type": "statute_text",
+     "supports": "The section remains in force in England and Wales in the current revised text (only words repealed in 1962), so capacity continues."
+    },
+    "C002": {
+     "id": "C002",
+     "agent": "United Kingdom/verifier",
+     "url": "https://www.legislation.gov.uk/ukpga/2010/15/section/8",
+     "doc_sha256": "8bb54828c7d2106fe9a212211baa551658280412376f3cf2f0eee18558a0d235",
+     "doc_id": "D8bb54828c7",
+     "quote": "A person has the protected characteristic of marriage and civil partnership if the person is married or is a civil partner.",
+     "translation": "n/a (English)",
+     "claim_type": "comprehensive_statement",
+     "law": "Equality Act 2010, s.8",
+     "effect": "does_not_restrict",
+     "rule_clause": "not_applicable",
+     "passage_date": null,
+     "promulgation_date": null,
+     "in_force_date": null,
+     "date_note": null,
+     "source_type": "statute_text",
+     "supports": "Current law (Equality Act 2010, up to date) protects married persons against discrimination, replacing the 1975 Act; no spousal-consent rule for employment."
+    },
+    "C003": {
+     "id": "C003",
+     "agent": "United Kingdom/verifier",
+     "url": "https://www.legislation.gov.uk/ukpga/Geo5/25-26/30/enacted",
+     "doc_sha256": "98268d64126caeba3cfc7b277907c6ea386239788a00459c0dc51fb1f9ae38c7",
+     "doc_id": "D98268d6412",
+     "quote": "[2nd August 1935]\nBe it enacted\n by the King's most Excellent Majesty",
+     "translation": "n/a (English)",
+     "claim_type": "enactment",
+     "law": "Law Reform (Married Women and Tortfeasors) Act 1935, s.1",
+     "effect": "does_not_restrict",
+     "rule_clause": "not_applicable",
+     "passage_date": "1935-08-02",
+     "promulgation_date": null,
+     "in_force_date": null,
+     "date_note": null,
+     "source_type": "statute_text",
+     "supports": "Act dated 2 August 1935; s.1 gives married women capacity as feme sole (acquire/dispose property, contract, sue), so no husband's veto from 1935, before 1970."
+    },
+    "C004": {
+     "id": "C004",
+     "agent": "United Kingdom/verifier",
+     "url": "https://www.legislation.gov.uk/ukpga/1975/65/section/3/enacted",
+     "doc_sha256": "0c265461c94c6887ca87ec28818849749db79524277dea32def6b8293e4fb6ad",
+     "doc_id": "D0c265461c9",
+     "quote": "A person discriminates against a married person of either sex in any circumstances relevant for the purposes of any provision of Part II if—\n\n(a)\non the ground of his or her marital status he treats that person less favourably than he treats or would treat an unmarried person of the same sex",
+     "translation": "n/a (English)",
+     "claim_type": "enactment",
+     "law": "Sex Discrimination Act 1975, s.3 (as enacted)",
+     "effect": "does_not_restrict",
+     "rule_clause": "same_for_both_spouses",
+     "passage_date": null,
+     "promulgation_date": null,
+     "in_force_date": null,
+     "date_note": "Enacted 1975 (c. 65); not shown in quote.",
+     "source_type": "statute_text",
+     "supports": "From 1975 employers could not treat married persons less favourably on marital status; reinforces no restriction."
+    }
+   },
+   "refusals": [
+    {
+     "tool": "fetch_document",
+     "reason": "HTTP 404"
+    },
+    {
+     "tool": "fetch_document",
+     "reason": "HTTP 404"
+    },
+    {
+     "tool": "record_claim",
+     "reason": "passage_date 1935-08-02: the year 1935 is not in this quote. Record only dates a quote shows: set it to null, or record a claim whose quote shows the date and name it in date_note (for example 'in force date: see C005')."
+    },
+    {
+     "tool": "record_claim",
+     "reason": "passage_date 1975: the year 1975 is not in this quote. Record only dates a quote shows: set it to null, or record a claim whose quote shows the date and name it in date_note (for example 'in force date: see C005')."
+    }
+   ],
+   "check": {
+    "verdicts": {
+     "C001": {
+      "supports": "yes",
+      "effect_correct": true,
+      "dates_supported": "none_recorded",
+      "translation_ok": "n/a",
+      "reason": "Current revised text of s.1 (E+W, no outstanding effects; only words repealed by the 1962 Act) gives a married woman capacity to contract and be liable as a feme sole. That is a general capacity provision that leaves no room for a husband's veto."
+     },
+     "C002": {
+      "supports": "partly",
+      "effect_correct": true,
+      "dates_supported": "none_recorded",
+      "translation_ok": "n/a",
+      "reason": "s.8 only defines marriage as a protected characteristic in current law. The context does not show that it replaced the 1975 Act or that there is no spousal-consent rule, and a definition alone does not prohibit discrimination."
+     },
+     "C003": {
+      "supports": "yes",
+      "effect_correct": true,
+      "dates_supported": "yes",
+      "translation_ok": "n/a",
+      "reason": "The as-enacted text is dated 2 August 1935, and s.1 gives married women feme sole capacity to hold property, contract and sue. No in-force date is claimed."
+     },
+     "C004": {
+      "supports": "yes",
+      "effect_correct": true,
+      "dates_supported": "none_recorded",
+      "translation_ok": "n/a",
+      "reason": "s.3 as enacted (1975 c. 65, shown on the page) bars less favourable treatment of married persons of either sex in employment. The 'from 1975' wording rests on the enactment year; the in-force date is not shown."
+     }
+    }
+   },
+   "totals": {
+    "tokens": 27304,
+    "tool_uses": 11,
+    "seconds": 151,
+    "model": "sonnet (Claude Code subagent)",
+    "fetches": 8,
+    "claims": 4,
+    "refusals": 4,
+    "stop": "done"
+   }
+  }
+ },
+ "comparison": {
+  "report_years": 55,
+  "agree": 55,
+  "disagreement_spans": [],
+  "matched_changes": [],
+  "changes_only_in_a": [],
+  "changes_only_in_b": []
+ }
+}

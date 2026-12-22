@@ -1,0 +1,107 @@
+{
+ "C001": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Quote shows the amended symmetric text of Arts 448-449; replacement of the wife-only rule is shown by C003 and the original text; C002 shows entry into force on promulgation 15 July 2016."
+ },
+ "C002": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Art III repeals Art 450, Art IV gives entry into force on promulgation, signed at Kinshasa 15 July 2016."
+ },
+ "C003": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "yes",
+  "reason": "Exposé des motifs states abolition of marital authorization and mutual-agreement rule."
+ },
+ "C004": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "yes",
+  "reason": "Amended Art 444 keeps husband as head with mutual protection and no obedience clause or stated consequence; head-of-household clause is not a restriction."
+ },
+ "C005": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Original Arts 448-449 require husband's authorization for acts of personal performance (husband veto, court can only authorize provisionally); C006 and C009 show entry into force 12 months after 1 Aug 1987, i.e. 1 Aug 1988."
+ },
+ "C006": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Art 935 gives entry into force twelve months after promulgation, signed 1 Aug 1987; 1 Aug 1988 follows by computation."
+ },
+ "C007": {
+  "supports": "partly",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Art 915 repeals Civil Code Book I except Title II (the claim omits the exception); that Book I held the earlier marital-authorization rules is not shown in the quote or context. Timing follows C006."
+ },
+ "C008": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Original Art 444 shows husband as head and wife's obedience with no stated consequence for her work, so it is not a restriction by itself; start in 1988 follows from C006, the 2016 change is shown in the amendment claims."
+ },
+ "C009": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Article states the Code applied from 1 Aug 1988 to 15 July 2016."
+ },
+ "C010": {
+  "supports": "partly",
+  "effect_correct": false,
+  "dates_supported": "none_recorded",
+  "translation_ok": "yes",
+  "reason": "Quote shows the 2002 code dropped Art 3c of 1967, but the context says 3c was a special rule that freed the married woman from Art 448's authorization requirement, not a husband's objection right. Dropping it leaves her under Art 448 (effect arguably restricts, not none)."
+ },
+ "C011": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "yes",
+  "reason": "Source reads Labour Code Art 6 with Family Code Art 448 as requiring the married woman's marital authorization before an employment contract; the thesis year is not shown in the excerpt."
+ },
+ "C012": {
+  "supports": "partly",
+  "effect_correct": true,
+  "dates_supported": "no",
+  "translation_ok": "yes",
+  "reason": "Quote shows Art 3 of 1967 ordonnance-loi allowed husband's opposition, liftable by court (a husband's veto). It does not show that the text was in force in 1970 or until 2002; the 1967 date is the ordonnance-loi date, not an entry-into-force date."
+ },
+ "C013": {
+  "supports": "partly",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "yes",
+  "reason": "Quote shows Art 6 as restated in the 2016 amending law, referring capacity to the national law. That this means the Family Code for a Congolese woman, and that the Code has no married-woman rule, is not shown here."
+ },
+ "C014": {
+  "supports": "partly",
+  "effect_correct": true,
+  "dates_supported": "no",
+  "translation_ok": "yes",
+  "reason": "Art 17 text is as quoted, with its 'without prejudice' saving clause. The signing place and date, in force on promulgation (Art 38), and removal of authorization only in 2016 are not shown in the quote or context."
+ },
+ "C015": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "The 2022 article states the 2016 reform replaced marital authorization with a mutual-agreement rule for both spouses; header shows Nov-Dec 2022 date; 2016 entry into force from C002."
+ }
+}

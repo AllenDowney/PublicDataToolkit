@@ -1,0 +1,79 @@
+{
+ "C001": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "yes",
+  "reason": "Header shows Civil Code approved Bahman 1313 to Farvardin 1314 SH; note says articles 956-1206 (incl. 1117) were in the 9th period part. Dating claim only."
+ },
+ "C002": {
+  "supports": "partly",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "yes",
+  "reason": "Text of Art. 1117 is quoted and is a husband veto (clause 1). But the context does not show that it was unamended or continuously in force from 1935 to now; the page does not address the 1967/1975 Family Protection Acts that modified the rule."
+ },
+ "C003": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "yes",
+  "reason": "Art. 1105 makes the husband head of family, with no stated consequence for work; correctly recorded as no effect."
+ },
+ "C004": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "yes",
+  "reason": "Art. 1108 text accurately quoted; general maintenance rule, not itself about work; coded none/other appropriately."
+ },
+ "C005": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Art. 15 gives the husband a court-approved right to bar wife from an occupation, with no reciprocal right: clause 1. Passage dates shown in C006 quote; the act's later repeal (C008) fits being in force in 1970, though entry into force is not itself shown."
+ },
+ "C006": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "yes",
+  "reason": "Closing formula shows Senate approval 15 Khordad 1346 and Assembly approval 25 Khordad 1346; enactment claim only."
+ },
+ "C007": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "yes",
+  "reason": "Art. 18 keeps the court-approved husband ban; the wife may request a similar ban on the husband but only if family livelihood is not disrupted, a condition on the husband's ban only, so still a husband's veto. Reading is arguable but reasonable. Enactment/entry dates not shown by this quote."
+ },
+ "C008": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "yes",
+  "reason": "Art. 28 repeals the 1346 act and contrary provisions from the date of application; the husband's veto continues in Art. 18, so no status change."
+ },
+ "C009": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "yes",
+  "reason": "Art. 8(7) lists non-compliance with a court ban on work as a ground for either spouse to seek a certificate of irreconcilability; context only, no effect coded."
+ },
+ "C010": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "n/a",
+  "reason": "HRW (2017) states Art. 1117 lets a husband bar his wife from occupations, applied via court cases, with an example; husband veto clause 1."
+ },
+ "C011": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "n/a",
+  "reason": "EU statement (June 2025) refers to planned amendments to Art. 1117 (so still in force) and the Government's statement that a wife who continues employment after a court ruling loses spousal support."
+ }
+}

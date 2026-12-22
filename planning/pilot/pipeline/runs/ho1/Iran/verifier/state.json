@@ -1,0 +1,113 @@
+{
+ "claims": {
+  "C001": {
+   "id": "C001",
+   "agent": "Iran/verifier",
+   "url": "https://davoudabadi.ir/page/7456902/%D9%85%D8%A7%D8%AF%D9%87-1117-%D9%82%D8%A7%D9%86%D9%88%D9%86-%D9%85%D8%AF%D9%86%DB%8C",
+   "doc_sha256": "b7f896d0285366826f9efae75f6d5c9ac331255d75a10845643516041d8e4b39",
+   "doc_id": "Db7f896d028",
+   "quote": "شوهر می‌تواند زن خود را از حرفه یا صنعتی که منافی مصالح خانوادگی یا حیثیات خود یا زن باشد منع کند.",
+   "translation": "The husband may prevent his wife from a profession or trade that is contrary to family interests or to the dignity of himself or the wife.",
+   "claim_type": "provision_in_force",
+   "law": "Civil Code, Art. 1117",
+   "effect": "restricts",
+   "rule_clause": "husband_veto",
+   "passage_date": null,
+   "promulgation_date": null,
+   "in_force_date": null,
+   "date_note": "Text as currently published on a legal-database site (undated, unamended); the original enactment date is not shown in this quote.",
+   "source_type": "other",
+   "supports": "Civil Code Art. 1117 gives the husband a power to bar his wife from a profession or trade; text is as consolidated on the site and shows no amendment."
+  },
+  "C002": {
+   "id": "C002",
+   "agent": "Iran/verifier",
+   "url": "https://davoudabadi.ir/page/1379240",
+   "doc_sha256": "f4e0faede046b54a4efd5967f2df200b238a6e9ec9834293c5710274b4ff2db0",
+   "doc_id": "Df4e0faede0",
+   "quote": "در ماده 1117 قانون مدنی فقط صحبت از ممنوعیت اشتغال زوجه به حرفه یا صنعتی است که منافی مصالح خانوادگی یا حیثیت زوجین باشد ولاغیر.",
+   "translation": "Art. 1117 of the Civil Code speaks only of barring the wife from a profession or trade contrary to family interests or the dignity of the spouses, and nothing else.",
+   "claim_type": "dating_evidence",
+   "law": "Civil Code, Art. 1117",
+   "effect": "restricts",
+   "rule_clause": "husband_veto",
+   "passage_date": null,
+   "promulgation_date": null,
+   "in_force_date": null,
+   "date_note": "Judicial-session record held 1388/02/25 (2009), Qom; shows Art. 1117 applied in 2009 under the Islamic Republic.",
+   "source_type": "court_decision",
+   "supports": "Judiciary record from 1388 (2009) treating Art. 1117 as in force; also confirms it works by court-recognized grounds."
+  },
+  "C003": {
+   "id": "C003",
+   "agent": "Iran/verifier",
+   "url": "http://www.hamidjalalian.parsiblog.com/Posts/6/%D8%AA%D8%AD%D9%84%D9%8A%D9%84+%D9%85%D9%88%D8%A7%D8%AF+1117+%D9%82%D8%A7%D9%86%D9%88%D9%86+%D9%85%D8%AF%D9%86%D9%8A+%D9%88+18+%D9%82%D8%A7%D9%86%D9%88%D9%86+%D8%AD%D9%85%D8%A7%D9%8A%D8%AA+%D8%AE%D8%A7%D9%86%D9%88%D8%A7%D8%AF%D9%87+%D9%85%D8%B5%D9%88%D8%A8+1353+)/",
+   "doc_sha256": "8ca53de35486b420d96d0e6cb8432c629bae364631de069bef42eecd0472fece",
+   "doc_id": "D8ca53de354",
+   "quote": "ماده 18 قانون حمایت خانواده مصوب 1353 نیز مقرر می دارد:« شوهر می تواند با تایید دادگاه زن خود را از اشتغال به هر شغلی که منافی مصالح خانوادگی یا حیثیت خود با زن باشد منع کند. زن نیز می تواند از دادگاه چنین تقاضایی را به نماید.",
+   "translation": "Art. 18 of the Family Protection Law of 1353 also provides: the husband may, with court approval, prevent his wife from any occupation contrary to family interests or the dignity of himself or the wife. The wife may likewise request this of the court.",
+   "claim_type": "provision_in_force",
+   "law": "Family Protection Law 1353, Art. 18",
+   "effect": "restricts",
+   "rule_clause": "husband_veto",
+   "passage_date": null,
+   "promulgation_date": null,
+   "in_force_date": null,
+   "date_note": "Law of 1353 (1974/75); exact in-force date not shown. Secondary lawyer blog (2009).",
+   "source_type": "scholarly",
+   "supports": "From 1353 the Family Protection Law kept a husband's court-approved power to bar the wife's work (made reciprocal) alongside Civil Code Art. 1117."
+  },
+  "C004": {
+   "id": "C004",
+   "agent": "Iran/verifier",
+   "url": "https://www.iran-legal.com/%D8%A7%D8%AE%D8%AA%DB%8C%D8%A7%D8%B1%D8%A7%D8%AA-%D8%B4%D9%88%D9%87%D8%B1-%D8%AF%D8%B1-%D9%85%D9%86%D8%B9-%D8%A7%D8%B4%D8%AA%D8%BA%D8%A7%D9%84-%D8%B2%D9%86/%D8%AD%D9%82%D9%88%D9%82-%D8%AE%D8%A7%D9%86%D9%88%D8%A7%D8%AF%D9%87/",
+   "doc_sha256": "19652d4fb47fcd488826497dc7f00c165a22e9282d7dcd73697fcc6a30745e36",
+   "doc_id": "D19652d4fb4",
+   "quote": "نظریه مشورتی شماره 7/97/2125 مورخ 1398/05/22",
+   "translation": "Advisory opinion no. 7/97/2125 dated 1398/05/22 (13 Aug 2019) [of the Judiciary legal department on interpreting Civil Code Art. 1117].",
+   "claim_type": "comprehensive_statement",
+   "law": "Civil Code, Art. 1117",
+   "effect": "restricts",
+   "rule_clause": "husband_veto",
+   "passage_date": null,
+   "promulgation_date": null,
+   "in_force_date": null,
+   "date_note": "Opinion dated 1398/05/22 solar Hijri (2019); not a date of enactment. Secondary legal-advice site.",
+   "source_type": "other",
+   "supports": "A recent legal source treats Art. 1117 as in force and interpreted by the Judiciary in 2019; continuity to 2024 not verified from a consolidated text."
+  }
+ },
+ "history": {
+  "status_on_1970_01_01": {
+   "status": "restricted",
+   "claim_ids": [
+    "C001",
+    "C003"
+   ],
+   "explanation": "Civil Code Art. 1117 lets the husband bar his wife from a profession or trade contrary to family interests or his or her dignity (husband's veto, per criterion 1). Its text is quoted only from a modern database; I could not fetch a 1935-era text, so its presence in 1970 rests on secondary sources (C003 describes Art. 1117 alongside the 1353 law as long-standing). The Family Protection Law (1967, re-enacted 1353/1974-75) Art. 18 kept a court-approved husband veto and made it reciprocal."
+  },
+  "changes": [],
+  "status_on_2024_12_31": "restricted",
+  "notes": "No change of status found in 1970-2024. Art. 1117 stayed in the Civil Code through the 1979 revolution; Art. 18 of the 1353 law was replaced by the 2013 (1391) Family Protection Law, but Art. 1117 continued (C002 in a 2009 judicial record, C004 in a 2019 advisory opinion). Judicial practice requires the husband to go to court and prove incompatibility, and Judiciary opinions say government jobs are not incompatible; those are limits on the power, not removal of it, so the husband-veto remains. Written marital-contract conditions on work can block use of Art. 1117 (2019 opinion). Occupation-specific limits (e.g. judgeship) not coded. Weaknesses: no gazette or Majlis consolidation text fetched; 1970 and 2024 status rests on a legal database, a 2009 court record, and a secondary blog/legal-advice site. Art. 18 of the 1353 law was probably suspended or ceased after 1979 but I did not verify its exact fate. Wikisource and unfetchable official sites could not be cited.",
+  "open_questions": [
+   "Original enactment date of Art. 1117 (believed 1313/1935) not verified from a primary text.",
+   "Exact in-force date of the 1353 Family Protection Law and the fate of its Art. 18 after 1979 and under the 1391 law.",
+   "Current Majlis consolidated text of Art. 1117 for 2024 continuity."
+  ]
+ },
+ "fetches": 8,
+ "refusals": [
+  {
+   "tool": "fetch_document",
+   "reason": "The page has almost no extractable text (it may need JavaScript, or be a scanned image)."
+  },
+  {
+   "tool": "record_claim",
+   "reason": "passage_date 1353: the year 1353 is not in this quote. Record only dates a quote shows: set it to null, or record a claim whose quote shows the date and name it in date_note (for example 'in force date: see C005')."
+  },
+  {
+   "tool": "record_claim",
+   "reason": "passage_date 1398-05-22: the year 1398 is not in this quote. Record only dates a quote shows: set it to null, or record a claim whose quote shows the date and name it in date_note (for example 'in force date: see C005')."
+  }
+ ]
+}

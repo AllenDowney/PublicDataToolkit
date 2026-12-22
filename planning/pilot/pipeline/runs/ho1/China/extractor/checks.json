@@ -1,0 +1,93 @@
+{
+ "C001": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Art. 9 gives both spouses equal freedom to choose occupation and work; C003 shows 1950 law in force 1950-05-01 to 1981-01-01."
+ },
+ "C002": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Header states adoption 1950-04-13 by Central People's Government Council."
+ },
+ "C003": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Art. 37 states in force 1981-01-01 and repeals the 1950 law promulgated 1950-05-01."
+ },
+ "C004": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Art. 11 gives both spouses freedom to work and bars either from restricting the other; dates via C003/C005."
+ },
+ "C005": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Header states adoption on 1980-09-10 at the Third Session of the Fifth NPC."
+ },
+ "C006": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Order No. 51 states adoption 2001-04-28 and effect on promulgation; the decision renumbers articles (Art. 8 to 9 etc.) and the consolidated text shows Art. 15 unchanged."
+ },
+ "C007": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Consolidated text Art. 15 gives both spouses freedom to work, neither may restrict the other; dates via C006/C009."
+ },
+ "C008": {
+  "supports": "partly",
+  "effect_correct": true,
+  "dates_supported": "no",
+  "translation_ok": "yes",
+  "reason": "Art. 1057 text is supported and effective 2021-01-01 via C009, but a 2020 gazette does not show it was still in force at 31 Dec 2024."
+ },
+ "C009": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Presidential Order No. 45 states passage and promulgation 2020-05-28 and effect 2021-01-01."
+ },
+ "C010": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Art. 1260 takes effect 2021-01-01 and repeals the Marriage Law at the same time."
+ },
+ "C011": {
+  "supports": "partly",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "yes",
+  "reason": "Quote lists three major legislative changes (1950, 1980, 2001), implying no major revision between 1950 and 1980, but it does not explicitly say no revision occurred; minor changes not excluded."
+ },
+ "C012": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Art. 7 makes spouses equal in the family; the shown chapter on spouses' rights has no head-of-family or obedience clause; dates via C002/C003."
+ },
+ "C013": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "June 2024 commentary states Art. 1057 as current law with matching text; supports the rule being in force in mid-2024, in force date via C009."
+ }
+}

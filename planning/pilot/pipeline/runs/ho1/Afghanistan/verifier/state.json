@@ -1,0 +1,280 @@
+{
+ "claims": {
+  "C001": {
+   "id": "C001",
+   "agent": "Afghanistan/verifier",
+   "url": "https://nezamat.ir/%D9%82%D8%A7%D9%86%D9%88%D9%86-%D9%85%D8%AF%D9%86%DB%8C-%D8%A7%D9%81%D8%BA%D8%A7%D9%86%D8%B3%D8%AA%D8%A7%D9%86/",
+   "doc_sha256": "65283d909039966dc474a4fe99bd51e917fbefbe1b3b70be3bcb1caa637d3fca",
+   "doc_id": "D65283d9090",
+   "quote": "ماده ۱۲۲ – در حالات ذیل زوجه مستحق نفقه نمی‌گردد:\n\n۱ –زوجه بدون اجازه زوج یا به غیر مقاصد جایز از مسکن خارج گردد.\n\n۲ –زوجه بامور زوجیت اطاعت نداشته باشد.",
+   "translation": "Article 122 - In the following cases the wife is not entitled to maintenance: 1 - the wife leaves the residence without the husband's permission or for non-permitted purposes; 2 - the wife does not obey in matters of marriage.",
+   "claim_type": "provision_in_force",
+   "law": "Civil Code of Afghanistan (1977), Art. 122",
+   "effect": "restricts",
+   "rule_clause": "disobedience_consequence",
+   "passage_date": null,
+   "promulgation_date": null,
+   "in_force_date": null,
+   "date_note": "in force date: see the Art. 2416 claim; text is the 1355 (1977) code",
+   "source_type": "statute_text",
+   "supports": "A wife who leaves the home without the husband's permission loses maintenance; with the Max Planck reading, working against his will is such disobedience."
+  },
+  "C002": {
+   "id": "C002",
+   "agent": "Afghanistan/verifier",
+   "url": "https://nezamat.ir/%D9%82%D8%A7%D9%86%D9%88%D9%86-%D9%85%D8%AF%D9%86%DB%8C-%D8%A7%D9%81%D8%BA%D8%A7%D9%86%D8%B3%D8%AA%D8%A7%D9%86/",
+   "doc_sha256": "65283d909039966dc474a4fe99bd51e917fbefbe1b3b70be3bcb1caa637d3fca",
+   "doc_id": "D65283d9090",
+   "quote": "ماده ۲۴۱۶ – این قانون (سی) روز بعد از نشر در جریده رسمی نافذ می‌گردد، با نفاذ این قانون، قانون ازدواج منتشره تاریخی ۱۷ اسد ۱۳۵۰ ملغی شناخته می‌شود.",
+   "translation": "Article 2416 - This law enters into force thirty days after publication in the Official Gazette; upon its entry into force the Marriage Law published 17 Asad 1350 is repealed.",
+   "claim_type": "enactment",
+   "law": "Civil Code of Afghanistan (1977), Art. 2416",
+   "effect": "none",
+   "rule_clause": "not_applicable",
+   "passage_date": null,
+   "promulgation_date": null,
+   "in_force_date": null,
+   "date_note": "Entry into force is 30 days after gazette publication; the approving decree is dated 1355/10/8 (Dec 1976/Jan 1977) and the gazette date is not in this text; bounded to early 1977",
+   "source_type": "statute_text",
+   "supports": "Civil Code enters into force 30 days after gazette publication and repeals the 1350 (1971) Marriage Law."
+  },
+  "C003": {
+   "id": "C003",
+   "agent": "Afghanistan/verifier",
+   "url": "https://www.mpipriv.de/1187062/max_planck_manual_on_afghan_family_law_english.pdf",
+   "doc_sha256": "913d1923cf8c1360190a318d20037212f5e89e3f31cff49665442300a5b90357",
+   "doc_id": "D913d1923cf",
+   "quote": "If the wife works outside the home and the husband consents to it, providing maintenance to \nhis wife remains his obligation. However, if the husband disapproves of his wife working \noutside the home, the wife is considered a disobedient woman and therefore she will lose her \nright to maintenance.",
+   "translation": "(English original)",
+   "claim_type": "comprehensive_statement",
+   "law": "Civil Code of Afghanistan (1977), Art. 122, as read in the Max Planck Manual on Afghan Family Law (2012)",
+   "effect": "restricts",
+   "rule_clause": "disobedience_consequence",
+   "passage_date": null,
+   "promulgation_date": null,
+   "in_force_date": null,
+   "date_note": "Secondary source (c. 2009-2012) stating the law as then applied",
+   "source_type": "scholarly",
+   "supports": "Secondary reading: working outside against husband's wishes is disobedience costing maintenance; the manual cites no article for this sentence directly (section on Art. 122)."
+  },
+  "C004": {
+   "id": "C004",
+   "agent": "Afghanistan/verifier",
+   "url": "https://www.mpipriv.de/1187062/max_planck_manual_on_afghan_family_law_english.pdf",
+   "doc_sha256": "913d1923cf8c1360190a318d20037212f5e89e3f31cff49665442300a5b90357",
+   "doc_id": "D913d1923cf",
+   "quote": "Therefore, the former statutory laws, including the \nCivil Code of 1977, are valid until the adoption of n",
+   "translation": "(English original)",
+   "claim_type": "context",
+   "law": "Constitution of Afghanistan 2004, Art. 162; Bonn Agreement 2001",
+   "effect": "none",
+   "rule_clause": "not_applicable",
+   "passage_date": null,
+   "promulgation_date": null,
+   "in_force_date": null,
+   "date_note": null,
+   "source_type": "scholarly",
+   "supports": "The 1977 Civil Code continued in force after 2001 and 2004 (as of c. 2012)."
+  },
+  "C005": {
+   "id": "C005",
+   "agent": "Afghanistan/verifier",
+   "url": "https://nezamat.ir/%D9%82%D8%A7%D9%86%D9%88%D9%86-%D9%85%D8%AF%D9%86%DB%8C-%D8%A7%D9%81%D8%BA%D8%A7%D9%86%D8%B3%D8%AA%D8%A7%D9%86/",
+   "doc_sha256": "65283d909039966dc474a4fe99bd51e917fbefbe1b3b70be3bcb1caa637d3fca",
+   "doc_id": "D65283d9090",
+   "quote": "فرمان شماره (۱۴۵۸) مورخ نهم جدی سال ۱۳۵۵ صدارت عظمی",
+   "translation": "Decree no. 1458 dated 9 Jaddi 1355 of the Prime Ministry",
+   "claim_type": "dating_evidence",
+   "law": "Civil Code of Afghanistan (1977)",
+   "effect": "none",
+   "rule_clause": "not_applicable",
+   "passage_date": null,
+   "promulgation_date": null,
+   "in_force_date": null,
+   "date_note": "Decree of 9 Jaddi 1355 (Hijri solar; about 30 Dec 1976); gazette publication date not in the text",
+   "source_type": "statute_text",
+   "supports": "The Civil Code was approved at the end of 1355 (late 1976), then published in the gazette and in force 30 days later."
+  },
+  "C006": {
+   "id": "C006",
+   "agent": "Afghanistan/verifier",
+   "url": "https://www.mpipriv.de/1187062/max_planck_manual_on_afghan_family_law_english.pdf",
+   "doc_sha256": "913d1923cf8c1360190a318d20037212f5e89e3f31cff49665442300a5b90357",
+   "supports": "Civil Code adopted January 1977, so in force about February 1977.",
+   "source_type": "scholarly",
+   "quote": "The first comprehensive legislation on family and inheritance law was embodied in the first \nCivil Code of Afghanistan adopted in January 1977, consisting of 2416 articles.",
+   "translation": "(English original)",
+   "claim_type": "dating_evidence",
+   "passage_date": "1977-01",
+   "law": "Civil Code of Afghanistan (1977)",
+   "promulgation_date": null,
+   "date_note": "Secondary source dates adoption to January 1977; entry into force 30 days after gazette publication (Art. 2416, C002), so about February 1977; year only is certain",
+   "in_force_date": "1977",
+   "doc_id": "D913d1923cf",
+   "effect": "none",
+   "rule_clause": "not_applicable",
+   "revisions": [
+    {
+     "in_force_date": null,
+     "date_note": "Secondary source dates adoption to January 1977; in force 30 days after gazette publication"
+    }
+   ]
+  },
+  "C007": {
+   "id": "C007",
+   "agent": "Afghanistan/verifier",
+   "url": "https://www.constituteproject.org/constitution/Afghanistan_1964.pdf?lang=en",
+   "doc_sha256": "d027e25091a16bde6550f58474d937c671f57c5e5411a792904f17e6685364c4",
+   "doc_id": "Dd027e25091",
+   "quote": "Whenever no provision exists in the Constitution or the laws for a case under consideration, the courts shall, by following the basic principles of the Hana",
+   "translation": "(English original, truncated: Hanafi Jurisprudence of the Shariaat of Islam)",
+   "claim_type": "provision_in_force",
+   "law": "Constitution of Afghanistan 1964, Art. 102",
+   "effect": "none",
+   "rule_clause": "other",
+   "passage_date": null,
+   "promulgation_date": null,
+   "in_force_date": null,
+   "date_note": null,
+   "source_type": "statute_text",
+   "supports": "Hanafi referral applied in 1970-1977 when no statute covered the point; no source found stating the Hanafi rule on wife's work for that period."
+  },
+  "C008": {
+   "id": "C008",
+   "agent": "Afghanistan/verifier",
+   "url": "https://1997-2001.state.gov/global/human_rights/1996_hrp_report/afghanis.html",
+   "doc_sha256": "4f05eec4914eee3cc577ec30e985f07322ac35e81824c0cc24a6f54fb7f7a5cc",
+   "doc_id": "D4f05eec491",
+   "quote": "Female employment outside of the health sector was forbidden\nby\nthe Taliban in Kabul, Herat, and elsewhere.",
+   "translation": "(English original)",
+   "claim_type": "comprehensive_statement",
+   "law": "Taliban edicts, 1996 (Kabul)",
+   "effect": "restricts",
+   "rule_clause": "general_bar",
+   "passage_date": null,
+   "promulgation_date": null,
+   "in_force_date": null,
+   "date_note": "Report covers calendar year 1996",
+   "source_type": "government_publication",
+   "supports": "Confirms the 1996 general bar in Kabul."
+  },
+  "C009": {
+   "id": "C009",
+   "agent": "Afghanistan/verifier",
+   "url": "https://asiapacific.unwomen.org/sites/default/files/2026-07/af-20260492802-gender-alert-decree_no18-f_web.pdf",
+   "doc_sha256": "04b12789cbd61de814664f5f8a90c83fd32597164b599df4ee5a5c2412e738cf",
+   "doc_id": "D04b12789cb",
+   "quote": "The \nnow dissolved 1977 Civil Code had set a standard mini-\nmum age of marriage at 18 for men and 16 for women.",
+   "translation": "(English original)",
+   "claim_type": "context",
+   "law": "Civil Code of Afghanistan (1977); de facto authorities since August 2021",
+   "effect": "none",
+   "rule_clause": "not_applicable",
+   "passage_date": null,
+   "promulgation_date": null,
+   "in_force_date": null,
+   "date_note": "UN Women gender alert published 2026; says Civil Code dissolved after the Taliban takeover of August 2021",
+   "source_type": "international_or_ngo_report",
+   "supports": "The 1977 Civil Code was in place until the de facto authorities' takeover, then dissolved; the Taliban impose mahram and movement limits on women."
+  },
+  "C010": {
+   "id": "C010",
+   "agent": "Afghanistan/verifier",
+   "url": "https://1997-2001.state.gov/global/human_rights/1996_hrp_report/afghanis.html",
+   "doc_sha256": "4f05eec4914eee3cc577ec30e985f07322ac35e81824c0cc24a6f54fb7f7a5cc",
+   "doc_id": "D4f05eec491",
+   "quote": "1996 the trend towards excluding women from public service continued,\nalthough some women retained employment as artisans, weavers,\ndoctors, and nurses in some areas. In northern Afghanistan and\npre-Taliban controlled Kabul, women were allowed to work and girls\nto attend school.\n\nWhen the Taliban took Kabul in late September, they immediately\nissued pronouncements forbidding women to work, including female\ndoctors and nurses in hospitals.",
+   "translation": "(English original)",
+   "claim_type": "comprehensive_statement",
+   "law": "Taliban pronouncements of late September 1996 (Kabul)",
+   "effect": "creates_restriction",
+   "rule_clause": "general_bar",
+   "passage_date": null,
+   "promulgation_date": "1996-09",
+   "in_force_date": "1996-09",
+   "date_note": "Late September 1996 per US State Department 1996 country report (secondary); exact day not in quote",
+   "source_type": "government_publication",
+   "supports": "General bar on women working in Kabul from late September 1996; before that women in Kabul were allowed to work."
+  },
+  "C011": {
+   "id": "C011",
+   "agent": "Afghanistan/verifier",
+   "url": "https://reliefweb.int/report/afghanistan/unama-update-human-rights-situation-afghanistan-october-december-2024-update-endarips",
+   "doc_sha256": "dd8f87fd0ef27d6b538902304e49a81680a8efa46d5f0f26e76f8a21f577c0a4",
+   "doc_id": "Ddd8f87fd0e",
+   "quote": "On 24 December 2022, the de facto Ministry of Economy issued an order prohibiting Afghan female staff from working for domestic and international NGOs.",
+   "translation": "(English original)",
+   "claim_type": "comprehensive_statement",
+   "law": "De facto Ministry of Economy order, 24 December 2022",
+   "effect": "restricts",
+   "rule_clause": "general_bar",
+   "passage_date": null,
+   "promulgation_date": "2022-12-24",
+   "in_force_date": "2022-12-24",
+   "date_note": "UNAMA update for Oct-Dec 2024 reporting on the 2022 order and continuing denial of work permits",
+   "source_type": "international_or_ngo_report",
+   "supports": "By late 2024 de facto authorities still barred women from NGO work and denied work permits; restriction persists to end of 2024 (partial bar, plus mahram rules, not a repeal of earlier restriction)."
+  }
+ },
+ "history": {
+  "status_on_1970_01_01": {
+   "status": "unknown",
+   "claim_ids": [
+    "C007"
+   ],
+   "explanation": "Before the 1977 Civil Code, courts applied statutes and, where silent, Hanafi principles (1964 Constitution Art. 102, C007). I found no text of a statute or a source stating the Hanafi rule on a wife's employment for 1970-1977 (the 1971 Marriage Law text was not available to me), so the status is unknown."
+  },
+  "changes": [
+   {
+    "in_force_date": "1977",
+    "passage_date": null,
+    "to_status": "restricted",
+    "law": "Civil Code of Afghanistan (1977), Art. 122(1)-(2), with Art. 2416 on entry into force",
+    "claim_ids": [
+     "C001",
+     "C002",
+     "C003",
+     "C005",
+     "C006"
+    ],
+    "explanation": "Art. 122 removes maintenance from a wife who leaves the residence without her husband's permission or does not obey in marital matters; the Max Planck manual reads this as making a wife who works against her husband's wishes disobedient and without maintenance (rule 3, secondary reading; the Code has no express article on wife's work in the text I read). Code approved 9 Jaddi 1355 (about 30 Dec 1976), then gazette publication and in force 30 days later; the manual says adopted January 1977. In force about February 1977; only the year is certain from citable quotes.",
+    "confidence": "medium"
+   }
+  ],
+  "status_on_2024_12_31": "restricted",
+  "notes": "Continuity: Civil Code stayed in force after 2001/2004 (C004, as of about 2012; Art. 122 not amended in text I saw). From late September 1996 the Taliban barred women from work in Kabul (C010), a general bar (rule 4) ending with their fall in November 2001, after which the Civil Code rule applied again; status stays restricted throughout. After August 2021 the de facto authorities dissolved the Civil Code (C009) and imposed bars (24 Dec 2022 NGO order, C011, with mahram rules), so restricted at end 2024. Mujahedeen period 1992-96: no evidence whether Civil Code applied; assumed continuing. Not checked: 2009 Shia Personal Status Law (minority), Labour Law 2007, 2004 Constitution Art. 22 equality (not treated as a general provision ending the restriction). Art. 122 Dari text is from a Persian transcription site (nezamat.ir), not the gazette. Reading of Art. 122 as covering work rests on a secondary source. Art. 133(2) of the Civil Code, quoted in some summaries as a work rule, concerns annulment, not employment.",
+  "open_questions": [
+   "Exact gazette date of the Civil Code (reportedly Official Gazette no. 353, 5 Jan 1977) and hence in-force date (about early Feb 1977).",
+   "Whether the 1971 Marriage Law or a Hanafi source made a wife's work subject to husband's permission before 1977.",
+   "Primary text of the 1996 Taliban edict.",
+   "Whether the 2004 Constitution Art. 22 or the 2007 Labour Law ended the Art. 122 restriction in practice."
+  ]
+ },
+ "fetches": 9,
+ "refusals": [
+  {
+   "tool": "fetch_document",
+   "reason": "HTTP 403; the site requires a human check"
+  },
+  {
+   "tool": "record_claim",
+   "reason": "passage_date 1976-12-30: the year 1976 is not in this quote. Record only dates a quote shows: set it to null, or record a claim whose quote shows the date and name it in date_note (for example 'in force date: see C005')."
+  },
+  {
+   "tool": "record_claim",
+   "reason": "The quote is not in the archived text of this document. Copy it exactly (the part not found begins: 'The courts in the cases under their consideration shall apply the provisions of ')."
+  },
+  {
+   "tool": "fetch_document",
+   "reason": "HTTP 404"
+  },
+  {
+   "tool": "record_claim",
+   "reason": "promulgation_date 1996-09: the year 1996 is not in this quote. Record only dates a quote shows: set it to null, or record a claim whose quote shows the date and name it in date_note (for example 'in force date: see C005')."
+  },
+  {
+   "tool": "submit_history",
+   "reason": "Change 1: cite at least one claim whose quote shows the in-force date 1977-02 (and records it as in_force_date)."
+  }
+ ]
+}

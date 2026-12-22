@@ -1,0 +1,529 @@
+{
+ "country": "Switzerland",
+ "prompt_version": "v3.1",
+ "config": {
+  "extractor": {
+   "model": "claude-opus-5-5",
+   "effort": "high",
+   "prompt": "extractor"
+  },
+  "verifier": {
+   "model": "claude-sonnet-5-5",
+   "effort": "high",
+   "prompt": "verifier"
+  },
+  "max_fetches": 45,
+  "max_searches": 50,
+  "max_turns": 90
+ },
+ "harness": "claude-code-subagents",
+ "agents": {
+  "extractor": {
+   "model": "claude-opus-5-5",
+   "history": {
+    "status_on_1970_01_01": {
+     "status": "restricted",
+     "claim_ids": [
+      "C001",
+      "C002"
+     ],
+     "explanation": "Art. 167 of the Swiss Civil Code in its 1907 version (in force from 1912 until 31 December 1987) allowed a wife to pursue a profession or trade only with her husband's express or tacit permission; if he refused, a judge could authorize her on proof that it was in the interest of the marital community or the family, and a published prohibition by the husband bound third parties. This is a husband's veto (clause 1), which counts even though a court could override him. The ZGB is federal law and applies in Zurich."
+    },
+    "changes": [
+     {
+      "in_force_date": "1988-01-01",
+      "passage_date": "1984-10-05",
+      "to_status": "not_restricted",
+      "law": "Federal Act of 5 October 1984 amending the Swiss Civil Code (effects of marriage in general, marital property and inheritance), AS 1986 122; approved in the referendum of 22 September 1985",
+      "claim_ids": [
+       "C002",
+       "C003",
+       "C004",
+       "C005",
+       "C006",
+       "C007",
+       "C008",
+       "C009"
+      ],
+      "explanation": "The revised fifth title of the ZGB entered into force on 1 January 1988. New Art. 167 provides that each spouse, in choosing and pursuing a profession or trade, takes account of the other and the welfare of the marital community: a symmetric rule with no husband's permission. Under transitional Art. 8 SchlT the new general effects of marriage applied to existing marriages from entry into force. The Federal Supreme Court (BGE 121 I 97) reads the law in force from 1 January 1988 as realizing equality of spouses.",
+      "confidence": "high"
+     }
+    ],
+    "status_on_2024_12_31": "not_restricted",
+    "notes": "Dates: parliament adopted the amendment 5 October 1984; optional referendum qualified 13 February 1985; accepted in the popular vote of 22 September 1985 (54.72% yes); in force 1 January 1988 (C007, C008). Continuity: the official consolidation as at 1 January 2024 (C011) and as at 23 January 2023 (C003) contain the same Art. 167; I found no later change up to 31 December 2024, but no consolidation dated after 1 January 2024 was fetched. The 1907 code also made the husband head of the community (Art. 160) and assigned the household to the wife (Art. 161(3)); those are recorded only as context. The 1981 constitutional equality clause (Art. 4 para. 2 BV, adopted 14 June 1981) did not by itself end the restriction, because Art. 113 para. 3 of the old Constitution bound the Federal Supreme Court to federal statutes even where they conflicted with the Constitution (C010, BGE 115 II 193 on the name law); so the change is coded at 1988, not 1981. The original 1907 text was quoted from a Schulthess reprint of the 'old marriage law' (C001), not from the official gazette of 1907. No occupation-specific limits were examined.",
+    "open_questions": [
+     "No primary source fetched shows the 1912 entry into force of the ZGB or confirms that Art. 167 was not amended between 1912 and 1987; the Schulthess reprint states the 1907 version was reprinted unchanged.",
+     "The Federal Council's ordinance setting 1 January 1988 as the in-force date (AS 1986 122 153) was not fetched directly; the date rests on the consolidation footnotes and the Sudd record."
+    ]
+   },
+   "claims": {
+    "C001": {
+     "id": "C001",
+     "agent": "Switzerland/extractor",
+     "url": "https://zgbor.schulthess.info/sites/default/files/inline-files/altes_eherecht_zgb.pdf",
+     "doc_sha256": "d288b95aefeaa0f4632a25f718122b37c5d321b32303a2f14e916ece814a0931",
+     "doc_id": "Dd288b95aef",
+     "quote": "167. 1 Mit ausdrücklicher oder stillschweigender Bewilligung des Ehemannes ist die Ehefrau\nunter jedem ehelichen Güterstande befugt, einen Beruf oder ein Gewerbe auszuüben.\n2 Verweigert der Ehemann die Bewilligung, so kann die Ehefrau vom Richter zur Ausübung\nermächtigt werden, wenn sie beweist, dass dies im Interesse der ehelichen Gemeinschaft oder\nder Familie geboten ist.\n3 Das Verbot des Ehemannes ist gutgläubigen Dritten gegenüber nur dann rechtswirksam, wenn\nes von der zuständigen Behörde veröffentlicht worden ist.",
+     "translation": "167. (1) With the express or tacit permission of the husband, the wife is entitled, under every marital property regime, to pursue a profession or trade. (2) If the husband refuses permission, the wife may be authorized by the judge to pursue it if she proves that this is required in the interest of the marital community or the family. (3) The husband's prohibition is effective against third parties in good faith only if it has been published by the competent authority.",
+     "claim_type": "provision_in_force",
+     "law": "Swiss Civil Code (ZGB) of 1907, Art. 167 (original version)",
+     "effect": "restricts",
+     "rule_clause": "husband_veto",
+     "passage_date": "1907",
+     "promulgation_date": null,
+     "in_force_date": null,
+     "date_note": "Text of the 1907 version, in force until replaced by the Act of 5 October 1984 with effect from 1 January 1988 (see C002). The ZGB entered into force 1 January 1912 (not shown in this quote).",
+     "source_type": "statute_text",
+     "supports": "Under the ZGB 1907 version in force in 1970, a married woman needed her husband's express or tacit permission to pursue a profession or trade; a judge could authorize her over his refusal (still a husband's veto under the rule)."
+    },
+    "C002": {
+     "id": "C002",
+     "agent": "Switzerland/extractor",
+     "url": "https://zgbor.schulthess.info/sites/default/files/inline-files/altes_eherecht_zgb.pdf",
+     "doc_sha256": "d288b95aefeaa0f4632a25f718122b37c5d321b32303a2f14e916ece814a0931",
+     "doc_id": "Dd288b95aef",
+     "quote": "Durch das BG vom 5. Oktober 1984 über die Änderung des ZGB (Wirkungen der Ehe im\nallgemeinen, Ehegüterrecht und Erbrecht, AS 1986 I 122) wurden zahlreiche\nBestimmungen des ZGB von 1907 revidiert. Das Gesetz ist am 1. Januar 1988 in Kraft\ngetreten. Das «alte Eherecht» in der Fassung von 1907, welches nachstehend aufgeführt ist,",
+     "translation": "By the Federal Act of 5 October 1984 amending the Civil Code (effects of marriage in general, marital property law and inheritance law, AS 1986 I 122), numerous provisions of the Civil Code of 1907 were revised. The Act entered into force on 1 January 1988. The 'old marriage law' in the 1907 version, set out below,",
+     "claim_type": "amendment_or_repeal",
+     "law": "Federal Act of 5 October 1984 amending the Swiss Civil Code (effects of marriage, marital property, inheritance), AS 1986 I 122",
+     "effect": "removes_restriction",
+     "rule_clause": "not_applicable",
+     "passage_date": "1984-10-05",
+     "promulgation_date": null,
+     "in_force_date": "1988-01-01",
+     "date_note": null,
+     "source_type": "scholarly",
+     "supports": "The 1907 marriage-law provisions (including old Art. 167) were revised by the Act of 5 October 1984, which entered into force on 1 January 1988; the 1907 text was the law until then."
+    },
+    "C003": {
+     "id": "C003",
+     "agent": "Switzerland/extractor",
+     "url": "https://www.medlaw.uzh.ch/dam/jcr:69e8c6cc-87cb-41dc-bacd-208b88642947/ZGB%20Stand%20Januar%202023.pdf",
+     "doc_sha256": "701f56a432157fa7b0a6c1d7e7a3598587c3554d3c8252c60f0373379cb8987d",
+     "doc_id": "D701f56a432",
+     "quote": "Art. 167 \nBei der Wahl und Ausübung seines Berufes oder Gewerbes nimmt jeder \nEhegatte auf den andern und das Wohl der ehelichen Gemeinschaft \nRücksicht.",
+     "translation": "Art. 167. In choosing and pursuing his or her profession or trade, each spouse shall take account of the other and of the welfare of the marital community.",
+     "claim_type": "provision_in_force",
+     "law": "Swiss Civil Code (ZGB), Art. 167 (version of the Act of 5 October 1984), consolidated text as at 23 January 2023",
+     "effect": "does_not_restrict",
+     "rule_clause": "same_for_both_spouses",
+     "passage_date": "1984-10-05",
+     "promulgation_date": null,
+     "in_force_date": "1988-01-01",
+     "date_note": "Dates: see C004 (footnote 207 to the fifth title) and C002.",
+     "source_type": "statute_text",
+     "supports": "Since 1 January 1988 Art. 167 imposes the same duty of consideration on each spouse and contains no husband's permission; consolidated text as at 23 January 2023 shows it still in force."
+    },
+    "C004": {
+     "id": "C004",
+     "agent": "Switzerland/extractor",
+     "url": "https://www.medlaw.uzh.ch/dam/jcr:69e8c6cc-87cb-41dc-bacd-208b88642947/ZGB%20Stand%20Januar%202023.pdf",
+     "doc_sha256": "701f56a432157fa7b0a6c1d7e7a3598587c3554d3c8252c60f0373379cb8987d",
+     "doc_id": "D701f56a432",
+     "quote": "207 Fassung des fünften Titels gemäss Ziff. I 1 des BG vom 5. Okt. 1984, in Kraft seit  \n1. Jan. 1988 (AS 1986 122 153 Art. 1; BBl 1979 II 1191).",
+     "translation": "207 Wording of the fifth title [effects of marriage in general, Arts. 159-180] according to No. I 1 of the Federal Act of 5 Oct. 1984, in force since 1 Jan. 1988 (AS 1986 122 153 Art. 1; BBl 1979 II 1191).",
+     "claim_type": "dating_evidence",
+     "law": "Federal Act of 5 October 1984 amending the ZGB, No. I 1 (AS 1986 122)",
+     "effect": "removes_restriction",
+     "rule_clause": "not_applicable",
+     "passage_date": "1984-10-05",
+     "promulgation_date": null,
+     "in_force_date": "1988-01-01",
+     "date_note": null,
+     "source_type": "statute_text",
+     "supports": "The official consolidation's footnote states that the whole fifth title of the ZGB (including Art. 167) has its wording from the Act of 5 October 1984, in force since 1 January 1988."
+    },
+    "C005": {
+     "id": "C005",
+     "agent": "Switzerland/extractor",
+     "url": "https://swissvotes.ch/attachments/b66a3c6a21c675c16a0458645b7ee2fa2e9c387fd4900f9f619bdceb8cca1189",
+     "doc_sha256": "38adb29295d618814bddba4b7d4b2bc728292c030a0478dc89f5334d538e442e",
+     "doc_id": "D38adb29295",
+     "quote": "Änderung vom 5. Oktober 1984",
+     "translation": "Amendment of 5 October 1984",
+     "claim_type": "enactment",
+     "law": "Swiss Civil Code (effects of marriage in general, marital property and inheritance), amendment of 5 October 1984, as published in the Federal Gazette (referendum deadline 14 January 1985)",
+     "effect": "removes_restriction",
+     "rule_clause": "not_applicable",
+     "passage_date": "1984-10-05",
+     "promulgation_date": null,
+     "in_force_date": null,
+     "date_note": "in force date: see C004 and C002 (1 January 1988). The published text replaces Art. 167 with: 'Bei der Wahl und Ausübung seines Berufes oder Gewerbes nimmt jeder Ehegatte auf den andern und das Wohl der ehelichen Gemeinschaft Rücksicht.'",
+     "source_type": "official_gazette",
+     "supports": "The Federal Assembly adopted the amendment to the fifth title of the ZGB on 5 October 1984; the published enacted text contains the new gender-neutral Art. 167."
+    },
+    "C006": {
+     "id": "C006",
+     "agent": "Switzerland/extractor",
+     "url": "https://swissvotes.ch/attachments/b66a3c6a21c675c16a0458645b7ee2fa2e9c387fd4900f9f619bdceb8cca1189",
+     "doc_sha256": "38adb29295d618814bddba4b7d4b2bc728292c030a0478dc89f5334d538e442e",
+     "doc_id": "D38adb29295",
+     "quote": "Für die Eheschliessung, die Scheidung und die Wirkungen der\nsun&läeidung Ehe im allgemeinen gilt das neue Recht, sobald das Bundesgesetz\nund Wirkungen vom 5. Oktober 1984 ') in Kraft getreten ist.",
+     "translation": "For the conclusion of marriage, divorce and the effects of marriage in general, the new law applies as soon as the Federal Act of 5 October 1984 has entered into force. [OCR noise in the margin heading]",
+     "claim_type": "context",
+     "law": "ZGB Final Title (SchlT), Art. 8 as amended by the Act of 5 October 1984",
+     "effect": "removes_restriction",
+     "rule_clause": "not_applicable",
+     "passage_date": "1984-10-05",
+     "promulgation_date": null,
+     "in_force_date": null,
+     "date_note": "in force date: see C004",
+     "source_type": "official_gazette",
+     "supports": "The transitional rule applies the new general effects of marriage (including new Art. 167) to existing marriages from the Act's entry into force, so the husband's permission requirement ended for all married women at that date."
+    },
+    "C007": {
+     "id": "C007",
+     "agent": "Switzerland/extractor",
+     "url": "https://www.sudd.ch/event.php?id=ch111985&lang=de",
+     "doc_sha256": "e3fed5e79dc544f5da2628f34536559a7f466b00e092f0f02d0651807194ba84",
+     "doc_id": "De3fed5e79d",
+     "quote": "5. Oktober 1984\n: Beschluss des Parlaments (BBl 1984 III 19)\n\n13. Februar 1985\n: Referendum zustandegekommen (BBl 1985 I 566)\n\n1. Januar 1988\n: Inkrafttreten (AS 1986 122)",
+     "translation": "5 October 1984: decision of Parliament (BBl 1984 III 19). 13 February 1985: referendum qualified (BBl 1985 I 566). 1 January 1988: entry into force (AS 1986 122).",
+     "claim_type": "dating_evidence",
+     "law": "Swiss Civil Code amendment of 5 October 1984 (effects of marriage in general, marital property, inheritance)",
+     "effect": "removes_restriction",
+     "rule_clause": "not_applicable",
+     "passage_date": "1984-10-05",
+     "promulgation_date": null,
+     "in_force_date": "1988-01-01",
+     "date_note": "Referendum held on 22 September 1985 and accepted with 54.72% yes (same document: 'Datum 22. September 1985', 'Ergebnis angenommen').",
+     "source_type": "other",
+     "supports": "Dates of the marriage-law reform: passed by Parliament 5 October 1984, optional referendum qualified 13 February 1985, accepted by popular vote 22 September 1985, in force 1 January 1988 (AS 1986 122)."
+    },
+    "C008": {
+     "id": "C008",
+     "agent": "Switzerland/extractor",
+     "url": "https://www.sudd.ch/event.php?id=ch111985&lang=de",
+     "doc_sha256": "e3fed5e79dc544f5da2628f34536559a7f466b00e092f0f02d0651807194ba84",
+     "doc_id": "De3fed5e79d",
+     "quote": "Datum\n\n22. September 1985",
+     "translation": "Date: 22 September 1985",
+     "claim_type": "dating_evidence",
+     "law": "Federal popular vote (optional referendum) on the ZGB amendment of 5 October 1984",
+     "effect": "none",
+     "rule_clause": "not_applicable",
+     "passage_date": "1985-09-22",
+     "promulgation_date": null,
+     "in_force_date": null,
+     "date_note": "Referendum date (passage_date field used for the referendum approval); result 'angenommen' with 54.72% yes per the same page. In force date: see C007.",
+     "source_type": "other",
+     "supports": "The marriage-law reform was approved in a federal referendum on 22 September 1985."
+    },
+    "C009": {
+     "id": "C009",
+     "agent": "Switzerland/extractor",
+     "url": "https://www.servat.unibe.ch/dfr/bge/c1121097.html",
+     "doc_sha256": "dd455a05a11158c7b194fbb244ed37f5ff0b920dc101b8b3129be7fe4da7e4e9",
+     "doc_id": "Ddd455a05a1",
+     "quote": "Das auf den 1. Januar 1988 in Kraft getretene neue Eherecht hat die Gleichberechtigung der Ehegatten verwirklicht und auf jede gesetzlich bestimmte Aufgabenteilung zwischen Mann und Frau verzichtet.",
+     "translation": "The new marriage law, which entered into force on 1 January 1988, realized the equality of the spouses and dispensed with any legally prescribed division of tasks between man and woman.",
+     "claim_type": "comprehensive_statement",
+     "law": "Revised marriage law (ZGB amendment of 5 October 1984), as read by the Federal Supreme Court in BGE 121 I 97",
+     "effect": "removes_restriction",
+     "rule_clause": "not_applicable",
+     "passage_date": null,
+     "promulgation_date": null,
+     "in_force_date": "1988-01-01",
+     "date_note": null,
+     "source_type": "court_decision",
+     "supports": "The Federal Supreme Court reads the marriage law in force from 1 January 1988 as establishing equality of spouses with no legally fixed gender roles, consistent with the end of the husband's permission requirement on that date."
+    },
+    "C010": {
+     "id": "C010",
+     "agent": "Switzerland/extractor",
+     "url": "https://www.servat.unibe.ch/dfr/c2115193.html",
+     "doc_sha256": "39cb36af9c43c8d4a7ffd0476be32fed55994f14dd72e851cf7032e0f574006b",
+     "doc_id": "D39cb36af9c",
+     "quote": "Zwar liegt auf der Hand, dass die folgerichtige Durchsetzung des Gleichberechtigungsgrundsatzes nach einer anderen Ausgestaltung des Namensrechts verlangt hätte, doch kann sich das Bundesgericht deswegen nicht dazu veranlasst sehen, durch ausdehnende Auslegung eine vom Gesetzgeber klar verworfene Namensregelung einzuführen (Art. 113 Abs. 3 BV).",
+     "translation": "It is admittedly obvious that consistent implementation of the principle of equality would have required a different design of the law on names, but the Federal Supreme Court cannot for that reason see itself called upon to introduce, by extensive interpretation, a naming rule clearly rejected by the legislature (Art. 113 para. 3 of the Federal Constitution).",
+     "claim_type": "context",
+     "law": "Federal Constitution of 1874, Art. 4 para. 2 (equality of men and women, 1981) and Art. 113 para. 3 (federal statutes binding on the Federal Supreme Court); BGE 115 II 193",
+     "effect": "none",
+     "rule_clause": "not_applicable",
+     "passage_date": null,
+     "promulgation_date": null,
+     "in_force_date": null,
+     "date_note": null,
+     "source_type": "court_decision",
+     "supports": "Under Art. 113 para. 3 of the old Constitution, the constitutional equality clause (Art. 4 para. 2 BV) did not allow courts to set aside a sex-differentiating federal statute; hence the 1981 equality amendment did not by itself make old Art. 167 ZGB inapplicable before 1988."
+    },
+    "C011": {
+     "id": "C011",
+     "agent": "Switzerland/extractor",
+     "url": "https://www.lexfind.ch/tolv/247494/de",
+     "doc_sha256": "d2b02dcf57a261cb635556bb5468180d2eda73d0b0e0d40701e79ac74eda15b4",
+     "doc_id": "Dd2b02dcf57",
+     "quote": "Art. 167 \nBei der Wahl und Ausübung seines Berufes oder Gewerbes nimmt jeder \nEhegatte auf den andern und das Wohl der ehelichen Gemeinschaft \nRücksicht.",
+     "translation": "Art. 167. In choosing and pursuing his or her profession or trade, each spouse shall take account of the other and of the welfare of the marital community.",
+     "claim_type": "provision_in_force",
+     "law": "Swiss Civil Code (ZGB), Art. 167, official consolidated text as at 1 January 2024 (SR 210)",
+     "effect": "does_not_restrict",
+     "rule_clause": "same_for_both_spouses",
+     "passage_date": null,
+     "promulgation_date": null,
+     "in_force_date": "1988-01-01",
+     "date_note": "in force date: see C004. Consolidation date 'Stand am 1. Januar 2024' appears on the document's title page.",
+     "source_type": "statute_text",
+     "supports": "The consolidated ZGB as at 1 January 2024 still contains the gender-neutral Art. 167 with no husband's permission, establishing continuity of 'not restricted' into 2024."
+    }
+   },
+   "refusals": [
+    {
+     "tool": "fetch_document",
+     "reason": "The page has almost no extractable text (it may need JavaScript, or be a scanned image)."
+    },
+    {
+     "tool": "fetch_document",
+     "reason": "HTTP 404"
+    },
+    {
+     "tool": "fetch_document",
+     "reason": "HTTP 403; the site requires a human check"
+    },
+    {
+     "tool": "fetch_document",
+     "reason": "HTTP 503; the site requires a human check"
+    }
+   ],
+   "check": {
+    "verdicts": {
+     "C001": {
+      "supports": "yes",
+      "effect_correct": true,
+      "dates_supported": "yes",
+      "translation_ok": "yes",
+      "reason": "Art. 167 (1907 version) text requires husband's permission, with judicial override; husband's veto. End date shown via C002."
+     },
+     "C002": {
+      "supports": "yes",
+      "effect_correct": true,
+      "dates_supported": "yes",
+      "translation_ok": "yes",
+      "reason": "Quote states the 5 Oct 1984 Act revised the 1907 provisions and entered into force 1 Jan 1988."
+     },
+     "C003": {
+      "supports": "yes",
+      "effect_correct": true,
+      "dates_supported": "yes",
+      "translation_ok": "yes",
+      "reason": "Art. 167 text is symmetric (each spouse), no permission. Consolidation date not visible in context beyond filename, minor."
+     },
+     "C004": {
+      "supports": "yes",
+      "effect_correct": true,
+      "dates_supported": "yes",
+      "translation_ok": "yes",
+      "reason": "Footnote 207 attaches the fifth title wording to the 1984 Act, in force 1 Jan 1988."
+     },
+     "C005": {
+      "supports": "partly",
+      "effect_correct": true,
+      "dates_supported": "yes",
+      "translation_ok": "yes",
+      "reason": "Shows 5 Oct 1984 amendment of the fifth title and referendum deadline; the new Art. 167 text is not in the shown context (only in the date note)."
+     },
+     "C006": {
+      "supports": "yes",
+      "effect_correct": true,
+      "dates_supported": "yes",
+      "translation_ok": "yes",
+      "reason": "Art. 8 SchlT applies new law on effects of marriage once the Act is in force; Art. 9a on existing marriages follows in context. Entry date via C004."
+     },
+     "C007": {
+      "supports": "yes",
+      "effect_correct": true,
+      "dates_supported": "yes",
+      "translation_ok": "yes",
+      "reason": "Page lists 5 Oct 1984 parliament decision, referendum qualified 13 Feb 1985, in force 1 Jan 1988; vote 22 Sep 1985 and 54.72% yes shown in context."
+     },
+     "C008": {
+      "supports": "yes",
+      "effect_correct": true,
+      "dates_supported": "yes",
+      "translation_ok": "yes",
+      "reason": "Page shows referendum date 22 Sep 1985, result accepted."
+     },
+     "C009": {
+      "supports": "partly",
+      "effect_correct": true,
+      "dates_supported": "yes",
+      "translation_ok": "yes",
+      "reason": "Court states equality and no gender-fixed roles from 1 Jan 1988, but does not mention occupation or husband's permission; the link to Art. 167 is inference."
+     },
+     "C010": {
+      "supports": "partly",
+      "effect_correct": true,
+      "dates_supported": "none_recorded",
+      "translation_ok": "yes",
+      "reason": "Quote concerns the naming rule and Art. 113(3) BV binding the court to legislature's choice; it does not mention Art. 167 or the 1981 amendment, so the extension to old Art. 167 is inference."
+     },
+     "C011": {
+      "supports": "partly",
+      "effect_correct": true,
+      "dates_supported": "yes",
+      "translation_ok": "yes",
+      "reason": "Art. 167 text is gender-neutral, but the context does not show the 1 January 2024 consolidation date, so continuity into 2024 is not shown by the quote context."
+     }
+    }
+   },
+   "totals": {
+    "tokens": 61760,
+    "tool_uses": 33,
+    "seconds": 378,
+    "model": "opus (Claude Code subagent)",
+    "fetches": 14,
+    "claims": 11,
+    "refusals": 4,
+    "stop": "done"
+   }
+  },
+  "verifier": {
+   "model": "claude-sonnet-5-5",
+   "history": {
+    "status_on_1970_01_01": {
+     "status": "restricted",
+     "claim_ids": [
+      "C001",
+      "C002"
+     ],
+     "explanation": "Art. 167 ZGB (1907 text, unchanged until 1988) required the husband's express or tacit permission for the wife's profession or trade; a court could authorize her over his refusal, which still counts as a husband's veto."
+    },
+    "changes": [
+     {
+      "in_force_date": "1988-01-01",
+      "passage_date": "1984-10-05",
+      "to_status": "not_restricted",
+      "law": "Federal Act of 5 October 1984 amending the ZGB (AS 1986 I 122), new Art. 167 ZGB",
+      "claim_ids": [
+       "C002",
+       "C003"
+      ],
+      "explanation": "New Art. 167 imposes a mutual duty of consideration on each spouse and removes the husband's permission requirement.",
+      "confidence": "high"
+     }
+    ],
+    "status_on_2024_12_31": "not_restricted",
+    "notes": "Federal law applies in Zurich. The 1970-1987 text is taken from the 1907 text as reprinted in a Schulthess ZGB-Anhang document (scholarly/publisher reprint, not an official 1970 consolidation); it states the old text was reprinted unchanged, which I rely on for no amendment in 1970-1987. Current Art. 167 is from the Fedlex consolidation of 1 Jan 2024. Promulgation date and the referendum (I recall a popular vote of 22 September 1985) were not sourced. The old Art. 160 (husband head of the community) and Art. 161 (wife supports husband) were obedience-type clauses without stated consequence for work; not coded. Art. 163 and later obligations are mutual.",
+    "open_questions": [
+     "Official gazette (AS 1986 122) not fetched; passage date from a secondary reprint.",
+     "Referendum date and promulgation date not sourced."
+    ]
+   },
+   "claims": {
+    "C001": {
+     "id": "C001",
+     "agent": "Switzerland/verifier",
+     "url": "https://zgbor.schulthess.info/sites/default/files/inline-files/altes_eherecht_zgb.pdf",
+     "doc_sha256": "d288b95aefeaa0f4632a25f718122b37c5d321b32303a2f14e916ece814a0931",
+     "doc_id": "Dd288b95aef",
+     "quote": "167. 1 Mit ausdrücklicher oder stillschweigender Bewilligung des Ehemannes ist die Ehefrau\nunter jedem ehelichen Güterstande befugt, einen Beruf oder ein Gewerbe auszuüben.\n2 Verweigert der Ehemann die Bewilligung, so kann die Ehefrau vom Richter zur Ausübung\nermächtigt werden, wenn sie beweist, dass dies im Interesse der ehelichen Gemeinschaft oder\nder Familie geboten ist.",
+     "translation": "167. 1 With the express or tacit permission of the husband, the wife is entitled under any marital property regime to practise a profession or trade. 2 If the husband refuses permission, the wife can be authorized by the judge, if she proves that this is required in the interest of the marital union or the family.",
+     "claim_type": "provision_in_force",
+     "law": "ZGB (Swiss Civil Code) 1907, Art. 167 (old marital law)",
+     "effect": "restricts",
+     "rule_clause": "husband_veto",
+     "passage_date": null,
+     "promulgation_date": null,
+     "in_force_date": null,
+     "date_note": "Text as in the 1907 code; per C002 printed unchanged until 1988.",
+     "source_type": "scholarly",
+     "supports": "Before 1988 a wife needed her husband's permission to take up a profession or trade, with court authorization possible over his refusal."
+    },
+    "C002": {
+     "id": "C002",
+     "agent": "Switzerland/verifier",
+     "url": "https://zgbor.schulthess.info/sites/default/files/inline-files/altes_eherecht_zgb.pdf",
+     "doc_sha256": "d288b95aefeaa0f4632a25f718122b37c5d321b32303a2f14e916ece814a0931",
+     "doc_id": "Dd288b95aef",
+     "quote": "Durch das BG vom 5. Oktober 1984 über die Änderung des ZGB (Wirkungen der Ehe im\nallgemeinen, Ehegüterrecht und Erbrecht, AS 1986 I 122) wurden zahlreiche\nBestimmungen des ZGB von 1907 revidiert. Das Gesetz ist am 1. Januar 1988 in Kraft\ngetreten. Das «alte Eherecht» in der Fassung von 1907, welches nachstehend aufgeführt ist,\nwurde auch im ZGB-Anhang der 37.-42. Auflage der Textausgabe unverändert abgedruckt.",
+     "translation": "By the Federal Act of 5 October 1984 amending the ZGB (effects of marriage in general, matrimonial property law and inheritance law, AS 1986 I 122) numerous provisions of the 1907 ZGB were revised. The Act entered into force on 1 January 1988. The 'old marital law' in the 1907 version, listed below, was also reprinted unchanged in the ZGB annex of the 37th-42nd editions of the text edition.",
+     "claim_type": "enactment",
+     "law": "Federal Act of 5 October 1984 amending the ZGB (AS 1986 I 122)",
+     "effect": "removes_restriction",
+     "rule_clause": "husband_veto",
+     "passage_date": "1984-10-05",
+     "promulgation_date": null,
+     "in_force_date": "1988-01-01",
+     "date_note": null,
+     "source_type": "scholarly",
+     "supports": "Old Art. 167 (1907 text) stayed in force until the revision entered into force on 1 January 1988."
+    },
+    "C003": {
+     "id": "C003",
+     "agent": "Switzerland/verifier",
+     "url": "https://www.fedlex.admin.ch/filestore/fedlex.data.admin.ch/eli/cc/24/233_245_233/20240101/de/pdf-a/fedlex-data-admin-ch-eli-cc-24-233_245_233-20240101-de-pdf-a.pdf",
+     "doc_sha256": "745fed1bfc0aa39300d62002abd31481db6e5097a6d56e09b0a2307b9d7efbf0",
+     "doc_id": "D745fed1bfc",
+     "quote": "Art. 167 \nBei der Wahl und Ausübung seines Berufes oder Gewerbes nimmt jeder \nEhegatte auf den andern und das Wohl der ehelichen Gemeinschaft \nRücksicht.",
+     "translation": "Art. 167: In choosing and practising his or her profession or trade, each spouse shall take account of the other and of the welfare of the marital union.",
+     "claim_type": "provision_in_force",
+     "law": "ZGB, Art. 167 (consolidated version of 1 January 2024)",
+     "effect": "does_not_restrict",
+     "rule_clause": "same_for_both_spouses",
+     "passage_date": null,
+     "promulgation_date": null,
+     "in_force_date": null,
+     "date_note": "Consolidated text valid 1 Jan 2024; the 1988 entry into force is shown by C002.",
+     "source_type": "statute_text",
+     "supports": "Current Art. 167 applies the same consideration duty to each spouse and requires no permission, so there is no restriction."
+    }
+   },
+   "refusals": [
+    {
+     "tool": "fetch_document",
+     "reason": "HTTP 503; the site requires a human check"
+    }
+   ],
+   "check": {
+    "verdicts": {
+     "C001": {
+      "supports": "yes",
+      "effect_correct": true,
+      "dates_supported": "none_recorded",
+      "translation_ok": "yes",
+      "reason": "Art. 167 (1907 text) makes the wife's profession or trade depend on the husband's express or tacit permission, with court authorization if he refuses; that is a husband's veto. Context labels it 'Fassung ZGB 1907', and C002's quote says this text was revised by the act in force 1 Jan 1988. No dates are recorded in the date fields."
+     },
+     "C002": {
+      "supports": "partly",
+      "effect_correct": true,
+      "dates_supported": "yes",
+      "translation_ok": "yes",
+      "reason": "The context shows the Act of 5 Oct 1984 revised the 1907 marital-law provisions listed below (which include old Art. 167) and entered into force 1 Jan 1988. It does not show the new text, so that the restriction was removed rests on C003's current Art. 167, not on this quote."
+     },
+     "C003": {
+      "supports": "yes",
+      "effect_correct": true,
+      "dates_supported": "none_recorded",
+      "translation_ok": "yes",
+      "reason": "The consolidated ZGB of 1 Jan 2024 Art. 167 puts the same consideration duty on each spouse and requires no permission, so under the rule it does not restrict. It shows the text in 2024 only; it does not show by itself that the same wording has applied since 1988."
+     }
+    }
+   },
+   "totals": {
+    "tokens": 28464,
+    "tool_uses": 16,
+    "seconds": 170,
+    "model": "sonnet (Claude Code subagent)",
+    "fetches": 6,
+    "claims": 3,
+    "refusals": 1,
+    "stop": "done"
+   }
+  }
+ },
+ "comparison": {
+  "report_years": 55,
+  "agree": 55,
+  "disagreement_spans": [],
+  "matched_changes": [
+   {
+    "a": "1988-01-01",
+    "b": "1988-01-01",
+    "to_status": "not_restricted",
+    "report_year_gap": 0
+   }
+  ],
+  "changes_only_in_a": [],
+  "changes_only_in_b": []
+ }
+}

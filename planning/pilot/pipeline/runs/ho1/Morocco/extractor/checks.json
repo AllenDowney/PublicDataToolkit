@@ -1,0 +1,121 @@
+{
+ "C001": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "yes",
+  "reason": "Quote is Art. 726 text: wife needs husband's authorization to engage her services; he may rescind. Husband veto."
+ },
+ "C002": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "yes",
+  "reason": "HCP text states Art. 726 (authorization, termination right) was removed. No date recorded in the claim."
+ },
+ "C003": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Footnote states Art. 726 repealed by Law 25.95, Dahir 1.95.153 of 11 Aug 1995, JO 4323 of 6 Sept 1995; in-force = publication is an inference explained in the note."
+ },
+ "C004": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "French consolidated DOC lists Dahir 1-95-153 (11 Aug 1995) promulgating Law 25-95 repealing Art. 726, BO 4323 of 6 Sept 1995."
+ },
+ "C005": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Footnote quotes repealed 1913 Commercial Code Art. 6: married woman may not be a merchant without husband's consent regardless of personal status law. Husband veto over trade."
+ },
+ "C006": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "yes",
+  "reason": "HCP text says Art. 6 barred commerce without husband's consent and was removed in the new Commercial Code."
+ },
+ "C007": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Dahir text gives adoption 13 May 1996 and promulgation 1 Aug 1996; the quote itself shows no removal of the restriction (that rests on C008/C009)."
+ },
+ "C008": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Art. 17 text in Book I; Art. 735 (C010) and BO date (C011) support 3 Oct 1996."
+ },
+ "C009": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Art. 733 repeals the 1913 commercial code except Arts 29-54 (Art. 6 not among them). Recorded passage_date 1913-08-12 is the repealed dahir's date, not the repeal law's passage; misleading field though the note explains it."
+ },
+ "C010": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Art. 735 text: in force on BO publication; exceptions listed in context concern Books IV, III, V only, not Book I. Date from C011."
+ },
+ "C011": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Footnote to the promulgating dahir gives BO 4418 of 3 Oct 1996, p. 568."
+ },
+ "C012": {
+  "supports": "partly",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "yes",
+  "reason": "Art. 17 text appears in a consolidated text and the context has no footnote on it, but the 19 Dec 2019 consolidation date is not shown in the context (only in the filename). Rule clause same_for_both_spouses is a loose label for an express removal."
+ },
+ "C013": {
+  "supports": "partly",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "yes",
+  "reason": "Quote says the Ministry circulated Arabized basic texts including the DOC to courts in 1965. It does not say the DOC applied in all courts, to Moroccan citizens, or that Art. 726 applied in Casablanca in 1970."
+ },
+ "C014": {
+  "supports": "partly",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "yes",
+  "reason": "Art. 36 lists obedience per propriety as a husband's right with no stated consequence for work. But the context's observation links the deleted obedience wording to maintenance, and the quote cannot show no other article attaches a consequence."
+ },
+ "C015": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "yes",
+  "reason": "Justification column for Art. 47 as adopted says the sentence was deleted so work is not seen as conditional on a contract stipulation, since working is her right."
+ },
+ "C016": {
+  "supports": "partly",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "yes",
+  "reason": "Art. 4 shows joint direction of the family. The claim that the Code has no husband authority over her work and no obedience duty is a universal negative not shown by this article; the 2016 consolidation date is not in the context."
+ },
+ "C017": {
+  "supports": "partly",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "yes",
+  "reason": "Art. 400 does refer to the Maliki rite and/or ijtihad where the Code is silent. The statement that no source shows a Maliki nushuz rule applied is a search result, not shown by the quote; Code's entry-into-force date not given."
+ }
+}

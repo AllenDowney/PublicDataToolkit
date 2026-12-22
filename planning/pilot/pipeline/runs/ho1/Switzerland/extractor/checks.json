@@ -1,0 +1,79 @@
+{
+ "C001": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Art. 167 (1907 version) text requires husband's permission, with judicial override; husband's veto. End date shown via C002."
+ },
+ "C002": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Quote states the 5 Oct 1984 Act revised the 1907 provisions and entered into force 1 Jan 1988."
+ },
+ "C003": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Art. 167 text is symmetric (each spouse), no permission. Consolidation date not visible in context beyond filename, minor."
+ },
+ "C004": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Footnote 207 attaches the fifth title wording to the 1984 Act, in force 1 Jan 1988."
+ },
+ "C005": {
+  "supports": "partly",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Shows 5 Oct 1984 amendment of the fifth title and referendum deadline; the new Art. 167 text is not in the shown context (only in the date note)."
+ },
+ "C006": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Art. 8 SchlT applies new law on effects of marriage once the Act is in force; Art. 9a on existing marriages follows in context. Entry date via C004."
+ },
+ "C007": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Page lists 5 Oct 1984 parliament decision, referendum qualified 13 Feb 1985, in force 1 Jan 1988; vote 22 Sep 1985 and 54.72% yes shown in context."
+ },
+ "C008": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Page shows referendum date 22 Sep 1985, result accepted."
+ },
+ "C009": {
+  "supports": "partly",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Court states equality and no gender-fixed roles from 1 Jan 1988, but does not mention occupation or husband's permission; the link to Art. 167 is inference."
+ },
+ "C010": {
+  "supports": "partly",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "yes",
+  "reason": "Quote concerns the naming rule and Art. 113(3) BV binding the court to legislature's choice; it does not mention Art. 167 or the 1981 amendment, so the extension to old Art. 167 is inference."
+ },
+ "C011": {
+  "supports": "partly",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Art. 167 text is gender-neutral, but the context does not show the 1 January 2024 consolidation date, so continuity into 2024 is not shown by the quote context."
+ }
+}

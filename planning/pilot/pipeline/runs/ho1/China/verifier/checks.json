@@ -1,0 +1,51 @@
+{
+ "C001": {
+  "supports": "partly",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Presidential order shows adoption on 2001-04-28 and effect from promulgation that day. The context is cut off partway through the list of amendments, so it doesn't show that the work-freedom article was left untouched or renumbered as Art. 15."
+ },
+ "C002": {
+  "supports": "partly",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Art. 1260 (secondary reprint) shows the Civil Code took effect 2021-01-01 and repealed the Marriage Law. The supports text's statement that Art. 1057 keeps the same symmetrical rule isn't shown here; it comes from C007."
+ },
+ "C003": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Art. 37 shows the 1980 law in force 1981-01-01 and repeal of the Marriage Law put into effect (颁行) on 1950-05-01, from that date."
+ },
+ "C004": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Header shows adoption on 1980-09-10 at the 3rd Session of the 5th NPC."
+ },
+ "C005": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Art. 11 of the 1980 law as adopted gives both spouses freedom to work and bars either from restricting the other, so it treats them the same. Dates are covered by C003 and C004."
+ },
+ "C006": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Art. 9 of the 1950 law (database reprint, effective 1950-05-01) gives both spouses freedom to choose an occupation and to work. C003 shows the law was repealed only from 1981-01-01, so it was in force in 1970."
+ },
+ "C007": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Art. 1057 of the Civil Code gives both spouses the same freedom to work, and neither may restrict the other. In force 2021-01-01 per C002."
+ }
+}

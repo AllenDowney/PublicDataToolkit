@@ -1,0 +1,221 @@
+{
+ "claims": {
+  "C001": {
+   "id": "C001",
+   "agent": "China/verifier",
+   "url": "https://www.gov.cn/gongbao/content/2001/content_60891.htm",
+   "doc_sha256": "ad0a2a2cda13a2760d0d8a6758e426f6d80a7e9e1d4b8f1c16fcae10fca5472a",
+   "doc_id": "Dad0a2a2cda",
+   "quote": "《全国人民代表大会常务委员会关于修改<中华人民共和国婚姻法>的决定》已由中华人民共和国第九届全国人民代表大会常务委员会第二十一次会议于2001年4月28日通过，现予公布，自公布之日起施行。",
+   "translation": "The Decision of the NPC Standing Committee on amending the Marriage Law was adopted on 28 April 2001 by the 21st Session of the Standing Committee of the Ninth NPC, is hereby promulgated, and takes effect on the date of promulgation.",
+   "claim_type": "amendment_or_repeal",
+   "law": "NPCSC Decision amending the Marriage Law (2001)",
+   "effect": "none",
+   "rule_clause": "not_applicable",
+   "passage_date": "2001-04-28",
+   "promulgation_date": "2001-04-28",
+   "in_force_date": "2001-04-28",
+   "date_note": null,
+   "source_type": "official_gazette",
+   "supports": "The 2001 amendment (State Council Gazette) took effect 28 April 2001; its listed amendments (as renumbering shows old Art. 15 becoming Art. 21) do not touch the work-freedom article, which remained as Art. 15."
+  },
+  "C002": {
+   "id": "C002",
+   "agent": "China/verifier",
+   "url": "https://henan.china.com/m/falv/2023/0428/2530433109.html",
+   "doc_sha256": "6894ee61276b5a16a94cb946e19a16186528f5e26f99c39af7732324b137662d",
+   "doc_id": "D6894ee6127",
+   "quote": "第一千二百六十条 【施行日期及旧法废止】本法自2021年1月1日起施行。《中华人民共和国婚姻法》、《中华人民共和国继承法》、《中华人民共和国民法通则》、《中华人民共和国收养法》、《中华人民共和国担保法》、《中华人民共和国合同法》、《中华人民共和国物权法》、《中华人民共和国侵权责任法》、《中华人民共和国民法总则》同时废止。",
+   "translation": "Art. 1260: This Code takes effect on 1 January 2021. The Marriage Law, Succession Law, General Principles of Civil Law, Adoption Law, Guarantee Law, Contract Law, Property Law, Tort Liability Law and General Provisions of Civil Law are repealed at the same time.",
+   "claim_type": "enactment",
+   "law": "Civil Code of the PRC, Art. 1260",
+   "effect": "none",
+   "rule_clause": "not_applicable",
+   "passage_date": null,
+   "promulgation_date": null,
+   "in_force_date": "2021-01-01",
+   "date_note": "Secondary reprint (news site) of the article text.",
+   "source_type": "news",
+   "supports": "Civil Code, including Art. 1057, entered into force 1 Jan 2021 replacing the Marriage Law; same symmetrical rule, no change of status."
+  },
+  "C003": {
+   "id": "C003",
+   "agent": "China/verifier",
+   "url": "http://www.reformdata.org/1980/0910/7619.shtml",
+   "doc_sha256": "fba52ea450aade150a3a975ee6493891812863fc6b5a4d4bf0e7548d162704ed",
+   "doc_id": "Dfba52ea450",
+   "quote": "第三十七条 本法自1981年1月1日起施行。\n1950年5月1日颁行的《中华人民共和国婚姻法》，自本法施行之日起废止。",
+   "translation": "Art. 37: This law takes effect on 1 January 1981. The Marriage Law promulgated on 1 May 1950 is repealed from the date this law takes effect.",
+   "claim_type": "enactment",
+   "law": "Marriage Law of the PRC (1980), Art. 37",
+   "effect": "none",
+   "rule_clause": "not_applicable",
+   "passage_date": null,
+   "promulgation_date": "1950-05-01",
+   "in_force_date": "1981-01-01",
+   "date_note": "promulgation_date here refers to the 1950 law (1 May 1950, as the quote says; the quote says 颁行, promulgated/enforced); 1980 law passage date: see next claim.",
+   "source_type": "other",
+   "supports": "The 1950 law stayed in force until 1980 and the 1980 law took effect 1 Jan 1981; no change of status."
+  },
+  "C004": {
+   "id": "C004",
+   "agent": "China/verifier",
+   "url": "http://www.reformdata.org/1980/0910/7619.shtml",
+   "doc_sha256": "fba52ea450aade150a3a975ee6493891812863fc6b5a4d4bf0e7548d162704ed",
+   "doc_id": "Dfba52ea450",
+   "quote": "(1980年9月10日第五届全国人民代表大会第三次会议通过)",
+   "translation": "(Adopted 10 September 1980 at the Third Session of the Fifth National People's Congress)",
+   "claim_type": "dating_evidence",
+   "law": "Marriage Law of the PRC (1980)",
+   "effect": "none",
+   "rule_clause": "not_applicable",
+   "passage_date": "1980-09-10",
+   "promulgation_date": null,
+   "in_force_date": null,
+   "date_note": "in force date: see Art. 37 claim",
+   "source_type": "other",
+   "supports": "Passage date of the 1980 Marriage Law."
+  },
+  "C005": {
+   "id": "C005",
+   "agent": "China/verifier",
+   "url": "http://www.reformdata.org/1980/0910/7619.shtml",
+   "doc_sha256": "fba52ea450aade150a3a975ee6493891812863fc6b5a4d4bf0e7548d162704ed",
+   "doc_id": "Dfba52ea450",
+   "quote": "第十一条 夫妻双方都有参加生产、工作、学习和社会活动的自由，一方不得对他方加以限制或干涉。",
+   "translation": "Art. 11: Both spouses have the freedom to take part in production, work, study and social activities; neither may restrict or interfere with the other.",
+   "claim_type": "provision_in_force",
+   "law": "Marriage Law of the PRC (1980), Art. 11",
+   "effect": "does_not_restrict",
+   "rule_clause": "same_for_both_spouses",
+   "passage_date": null,
+   "promulgation_date": null,
+   "in_force_date": null,
+   "date_note": "Passed 10 Sept 1980, in force 1 Jan 1981: see the Art. 37 and passage claims.",
+   "source_type": "other",
+   "supports": "The 1980 law, which replaced the 1950 law, keeps a symmetrical freedom to work and bars either spouse from restricting the other."
+  },
+  "C006": {
+   "id": "C006",
+   "agent": "China/verifier",
+   "url": "https://www.tingsonglaw.com/legaldeta/d693700787975834a78e95475e9c36ad",
+   "doc_sha256": "96543f6a0c30500fa269217ff18c9b37a98b4fcb811a43003f5cd9fee4c3fefa",
+   "doc_id": "D96543f6a0c",
+   "quote": "夫妻双方均有选择职业、参加工作和参加社会活动的自由。",
+   "translation": "Both spouses have the freedom to choose an occupation, take part in work, and take part in social activities.",
+   "claim_type": "provision_in_force",
+   "law": "Marriage Law of the PRC (1950), Art. 9",
+   "effect": "does_not_restrict",
+   "rule_clause": "same_for_both_spouses",
+   "passage_date": null,
+   "promulgation_date": null,
+   "in_force_date": null,
+   "date_note": "Law in force from 1 May 1950 until 1 Jan 1981: see the Art. 37 claim of the 1980 law (C003). Text is from a legal-database reprint.",
+   "source_type": "other",
+   "supports": "The marriage law in force on 1 Jan 1970 gave both spouses equal freedom to choose work; no husband veto or wife-only condition."
+  },
+  "C007": {
+   "id": "C007",
+   "agent": "China/verifier",
+   "url": "https://www.cac.gov.cn/2020-06/01/c_15925617772683194.htm",
+   "doc_sha256": "d1a555b0d0fac5def8942ac932a3d49cea4492e878ea064defafa353baae4b4f",
+   "doc_id": "Dd1a555b0d0",
+   "quote": "第一千零五十七条　夫妻双方都有参加生产、工作、学习和社会活动的自由，一方不得对另一方加以限制或者干涉。",
+   "translation": "Art. 1057: Both spouses have the freedom to take part in production, work, study and social activities; neither may restrict or interfere with the other.",
+   "claim_type": "provision_in_force",
+   "law": "Civil Code of the PRC, Art. 1057",
+   "effect": "does_not_restrict",
+   "rule_clause": "same_for_both_spouses",
+   "passage_date": null,
+   "promulgation_date": null,
+   "in_force_date": null,
+   "date_note": "In force 1 Jan 2021: see C002.",
+   "source_type": "government_publication",
+   "supports": "Current text (Xinhua text on the CAC site): symmetrical freedom to work; no restriction on wives."
+  }
+ },
+ "history": {
+  "status_on_1970_01_01": {
+   "status": "not_restricted",
+   "claim_ids": [
+    "C006",
+    "C003"
+   ],
+   "explanation": "The 1950 Marriage Law, Art. 9, gave both spouses the freedom to choose an occupation and take part in work. C003 shows it remained in force until 1 January 1981."
+  },
+  "changes": [],
+  "status_on_2024_12_31": "not_restricted",
+  "notes": "No change of status in 1970-2024. Art. 9 of the 1950 law (to 31 Dec 1980) was replaced by Art. 11 of the 1980 law (in force 1 Jan 1981; C005, C003, C004), kept unchanged when the 2001 amendment took effect on 28 Apr 2001 (C001; the amending decision's article list shown does not alter the work-freedom article, renumbered Art. 15, but I did not read the 2001 consolidated Art. 15 text directly), and replaced by Civil Code Art. 1057 from 1 Jan 2021 (C007, C002). All versions are symmetrical and bar either spouse from restricting the other. Caveats: the 1950 text and 1980 text come from secondary reprints (legal-database and a reform-data site), not the gazette; the Civil Code text is the Xinhua text on the CAC site, and Art. 1260 in-force date from a news reprint. I did not research the 1954/1975/1978/1982 constitutions' equality clauses or occupation-specific limits on women (labour protection rules), which are not coded here. The 1950 Art. 8 and 1980 Art. 9 equal-status/duty clauses impose no consequence on a wife's work. Taiwan (Civil Code Art. 1003-1 era rules; former husband-permission rule for wife's occupation, Art. 1003 as pre-2002) is outside the code.",
+  "open_questions": [
+   "Direct quote of 2001 consolidated Art. 15 not recorded.",
+   "Whether any local Shanghai rule or 1970s Cultural Revolution-era measure diverged from the 1950 law was not examined; the 1950 law is the only statute checked for 1970-1980."
+  ]
+ },
+ "fetches": 21,
+ "refusals": [
+  {
+   "tool": "fetch_document",
+   "reason": "HTTP 429; the site requires a human check"
+  },
+  {
+   "tool": "fetch_document",
+   "reason": "Network error: ConnectError"
+  },
+  {
+   "tool": "fetch_document",
+   "reason": "Network error: ConnectError"
+  },
+  {
+   "tool": "fetch_document",
+   "reason": "HTTP 404"
+  },
+  {
+   "tool": "fetch_document",
+   "reason": "Network error: ConnectError"
+  },
+  {
+   "tool": "fetch_document",
+   "reason": "Network error: ConnectTimeout"
+  },
+  {
+   "tool": "fetch_document",
+   "reason": "Network error: ConnectTimeout"
+  },
+  {
+   "tool": "fetch_document",
+   "reason": "HTTP 403; the site requires a human check"
+  },
+  {
+   "tool": "fetch_document",
+   "reason": "Network error: ConnectError"
+  },
+  {
+   "tool": "fetch_document",
+   "reason": "The page has almost no extractable text (it may need JavaScript, or be a scanned image)."
+  },
+  {
+   "tool": "fetch_document",
+   "reason": "Network error: ConnectError"
+  },
+  {
+   "tool": "fetch_document",
+   "reason": "Network error: ConnectError"
+  },
+  {
+   "tool": "record_claim",
+   "reason": "passage_date 1950-04-13: the year 1950 is not in this quote. Record only dates a quote shows: set it to null, or record a claim whose quote shows the date and name it in date_note (for example 'in force date: see C005')."
+  },
+  {
+   "tool": "record_claim",
+   "reason": "passage_date 1980-09-10: the year 1980 is not in this quote. Record only dates a quote shows: set it to null, or record a claim whose quote shows the date and name it in date_note (for example 'in force date: see C005')."
+  },
+  {
+   "tool": "record_claim",
+   "reason": "passage_date 1980-09-10: the year 1980 is not in this quote. Record only dates a quote shows: set it to null, or record a claim whose quote shows the date and name it in date_note (for example 'in force date: see C005')."
+  },
+  {
+   "tool": "record_claim",
+   "reason": "passage_date 2020-05-28: the year 2020 is not in this quote. Record only dates a quote shows: set it to null, or record a claim whose quote shows the date and name it in date_note (for example 'in force date: see C005')."
+  }
+ ]
+}

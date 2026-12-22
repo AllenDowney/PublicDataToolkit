@@ -1,0 +1,308 @@
+{
+ "claims": {
+  "C001": {
+   "id": "C001",
+   "agent": "DR Congo/verifier",
+   "url": "https://faolex.fao.org/docs/pdf/cng208206.pdf",
+   "doc_sha256": "c27b37b09ae46f626c473f69dbd3d4ab0327b20f0f3406dd6766741d95c5c004",
+   "doc_id": "Dc27b37b09a",
+   "quote": "La présente loi entre en vigueur à la date de sa promulgation.\nFait à Kinshasa, le 15 juillet 2016",
+   "translation": "This law enters into force on the date of its promulgation. Done at Kinshasa, 15 July 2016.",
+   "claim_type": "enactment",
+   "law": "Loi 16/008 of 15 July 2016",
+   "effect": "removes_restriction",
+   "rule_clause": "husband_veto",
+   "passage_date": null,
+   "promulgation_date": "2016-07-15",
+   "in_force_date": "2016-07-15",
+   "date_note": null,
+   "source_type": "statute_text",
+   "supports": "Law amending Family Code entered into force on promulgation, 15 July 2016."
+  },
+  "C002": {
+   "id": "C002",
+   "agent": "DR Congo/verifier",
+   "url": "https://faolex.fao.org/docs/pdf/cng208206.pdf",
+   "doc_sha256": "c27b37b09ae46f626c473f69dbd3d4ab0327b20f0f3406dd6766741d95c5c004",
+   "doc_id": "Dc27b37b09a",
+   "quote": "Article 448\nLes époux doivent s’accorder pour tous les actes juridiques dans lesquels ils s’obligent à une prestation qu’ils\ndoivent effectuer.",
+   "translation": "Art. 448: The spouses must agree on all legal acts in which they undertake a performance they must carry out.",
+   "claim_type": "provision_in_force",
+   "law": "Loi 16/008 of 15 July 2016, amending Family Code art. 448",
+   "effect": "does_not_restrict",
+   "rule_clause": "same_for_both_spouses",
+   "passage_date": null,
+   "promulgation_date": null,
+   "in_force_date": null,
+   "date_note": "entry into force 15 July 2016: see C001",
+   "source_type": "statute_text",
+   "supports": "From 2016 the consent requirement is reciprocal, not a husband's authorization."
+  },
+  "C003": {
+   "id": "C003",
+   "agent": "DR Congo/verifier",
+   "url": "https://faolex.fao.org/docs/pdf/cng208206.pdf",
+   "doc_sha256": "c27b37b09ae46f626c473f69dbd3d4ab0327b20f0f3406dd6766741d95c5c004",
+   "doc_id": "Dc27b37b09a",
+   "quote": "Sont abrogés, les articles 288, 358, 359, 360, 418, 419, 421, 450, 497, 501, 515, 531, 537, 835, 915,",
+   "translation": "Repealed are articles 288, 358, 359, 360, 418, 419, 421, 450, 497, 501 ... of the 1987 Family Code.",
+   "claim_type": "amendment_or_repeal",
+   "law": "Loi 16/008 of 15 July 2016, art. III",
+   "effect": "removes_restriction",
+   "rule_clause": "husband_veto",
+   "passage_date": null,
+   "promulgation_date": null,
+   "in_force_date": null,
+   "date_note": "in force on promulgation 15 July 2016: see C001",
+   "source_type": "statute_text",
+   "supports": "Arts 450, 497, 501 repealed in 2016."
+  },
+  "C004": {
+   "id": "C004",
+   "agent": "DR Congo/verifier",
+   "url": "https://data.unicef.org/wp-content/uploads/2017/12/drc_family_1987_fr.pdf",
+   "doc_sha256": "4612f74e4ed3331639c5762432643b136c42a42a8066b63d11b98627b2ab5ade",
+   "doc_id": "D4612f74e4e",
+   "claim_type": "provision_in_force",
+   "in_force_date": null,
+   "rule_clause": "husband_veto",
+   "law": "Family Code 1987, art. 448",
+   "quote": "Article 448 : \n  \nLa femme doit obtenir l'autorisation de son mari pour tous les actes juridiques dans lesquels \nelle s'oblige à une prestation qu'elle doit effectuer en personne.",
+   "effect": "restricts",
+   "passage_date": null,
+   "promulgation_date": null,
+   "date_note": "in force 1 August 1988 (12 months after promulgation): see C007",
+   "source_type": "statute_text",
+   "supports": "Wife needs husband's authorization for personal-service contracts (employment); only wife.",
+   "translation": "Art. 448: The wife must obtain her husband's authorization for all legal acts in which she undertakes a performance she must carry out in person.",
+   "revisions": [
+    {
+     "date_note": "in force 1 Aug 1988: see C004"
+    }
+   ]
+  },
+  "C005": {
+   "id": "C005",
+   "agent": "DR Congo/verifier",
+   "url": "https://data.unicef.org/wp-content/uploads/2017/12/drc_family_1987_fr.pdf",
+   "doc_sha256": "4612f74e4ed3331639c5762432643b136c42a42a8066b63d11b98627b2ab5ade",
+   "claim_type": "provision_in_force",
+   "passage_date": null,
+   "in_force_date": null,
+   "law": "Family Code 1987, art. 450",
+   "promulgation_date": null,
+   "date_note": "in force 1 August 1988 (12 months after promulgation): see C007",
+   "quote": "Sauf les exceptions ci-après et celles prévues par le régime matrimonial, la femme ne peut \nester en justice en matière civile, acquérir, aliéner ou s'obliger sans l'autorisation de son mari. \nSi le mari refuse d'autoriser sa femme, le tribunal de paix peut donner l'autorisation. \nL'autorisation du mari peut être générale, mais il conserve toujours le droit de la révoquer.",
+   "source_type": "statute_text",
+   "effect": "restricts",
+   "supports": "General marital authorization; revocable by husband.",
+   "rule_clause": "husband_veto",
+   "translation": "Art. 450: Save the exceptions below and those of the matrimonial regime, the wife may not sue in civil matters, acquire, alienate or bind herself without her husband's authorization. If the husband refuses, the justice-of-the-peace court may authorize. The authorization may be general but he can always revoke it.",
+   "doc_id": "D4612f74e4e",
+   "revisions": [
+    {
+     "date_note": "in force 1 Aug 1988: see C004"
+    }
+   ]
+  },
+  "C006": {
+   "id": "C006",
+   "agent": "DR Congo/verifier",
+   "url": "https://data.unicef.org/wp-content/uploads/2017/12/drc_family_1987_fr.pdf",
+   "doc_sha256": "4612f74e4ed3331639c5762432643b136c42a42a8066b63d11b98627b2ab5ade",
+   "law": "Family Code 1987, art. 915",
+   "supports": "Prior law was Civil Code Book I (colonial), replaced from 1988.",
+   "in_force_date": null,
+   "translation": "The Civil Code, Book I and its implementing measures are repealed, except Title II.",
+   "quote": "Sont abrogés le code civil, livre I ainsi que ses mesures d'exécution, à l'exception du titre II.",
+   "claim_type": "amendment_or_repeal",
+   "passage_date": null,
+   "promulgation_date": null,
+   "date_note": "in force 1 August 1988 (12 months after promulgation): see C007",
+   "source_type": "statute_text",
+   "rule_clause": "not_applicable",
+   "effect": "none",
+   "doc_id": "D4612f74e4e",
+   "revisions": [
+    {
+     "date_note": "in force 1 Aug 1988: see C004"
+    }
+   ]
+  },
+  "C007": {
+   "id": "C007",
+   "agent": "DR Congo/verifier",
+   "url": "https://data.unicef.org/wp-content/uploads/2017/12/drc_family_1987_fr.pdf",
+   "doc_sha256": "4612f74e4ed3331639c5762432643b136c42a42a8066b63d11b98627b2ab5ade",
+   "doc_id": "D4612f74e4e",
+   "quote": "La présente loi entre en vigueur douze mois à dater de sa promulgation. Fait à Gbado-Lite, \nle 1er Août 1987.",
+   "translation": "This law enters into force twelve months after its promulgation. Done at Gbado-Lite, 1 August 1987.",
+   "claim_type": "enactment",
+   "law": "Loi 87-010 of 1 August 1987 (Family Code), art. 935",
+   "effect": "none",
+   "rule_clause": "not_applicable",
+   "passage_date": null,
+   "promulgation_date": "1987-08-01",
+   "in_force_date": null,
+   "date_note": "in force twelve months after promulgation, i.e. 1 August 1988 (computed from the quote)",
+   "source_type": "statute_text",
+   "supports": "Family Code promulgated 1 Aug 1987, in force 12 months later."
+  },
+  "C008": {
+   "id": "C008",
+   "agent": "DR Congo/verifier",
+   "url": "https://www.crigpug-ucg.org/index.php/pirig/article/download/186/250/292",
+   "doc_sha256": "b01abf760aa6da0c086a085d5b08d8a5592d5951ea4ea54c51deca9f7a7f1095",
+   "doc_id": "Db01abf760a",
+   "quote": "L’article 3 de l’ordonnance- loi n° 67 / 310 du 09/08/1967  avait placé la femme mariée sous le  régime de liberté professionnelle sous réserve de  l’opposition du mari. Toutefois, celle –ci pouvait être levée par le tribunal lorsqu’elle \nétait arbitraire.",
+   "translation": "Article 3 of ordonnance-loi 67/310 of 9 Aug 1967 placed the married woman under a regime of professional freedom subject to the husband's opposition; the court could lift it when arbitrary.",
+   "claim_type": "provision_in_force",
+   "law": "Ordonnance-loi 67/310 of 9 August 1967 (Code du travail), art. 3(c)",
+   "effect": "restricts",
+   "rule_clause": "husband_veto",
+   "passage_date": null,
+   "promulgation_date": "1967-08-09",
+   "in_force_date": null,
+   "date_note": "in force by 1970 (enacted 1967; scholarly article states it governed until the 2002 code); exact in-force date not shown",
+   "source_type": "scholarly",
+   "supports": "In 1970 a husband could expressly oppose his wife's employment; secondary source (scholarly article) quoting art. 3(c)."
+  },
+  "C009": {
+   "id": "C009",
+   "agent": "DR Congo/verifier",
+   "url": "https://www.crigpug-ucg.org/index.php/pirig/article/download/186/250/292",
+   "doc_sha256": "b01abf760aa6da0c086a085d5b08d8a5592d5951ea4ea54c51deca9f7a7f1095",
+   "doc_id": "Db01abf760a",
+   "quote": "Certes, aux termes de l'article 3 alinéa c du texte sous examen : « (...) la \nfemme mariée peut valablement engager ses services, sauf opposition expresse du \nmari », laquelle opposition peut d'ailleurs être levée par le tribunal lorsque les \ncirconstances et l'équité le justifient.",
+   "translation": "Under art. 3(c): the married woman may validly engage her services, except express opposition by the husband, which the court may lift when circumstances and equity justify.",
+   "claim_type": "provision_in_force",
+   "law": "Ordonnance-loi 67/310 of 1967, art. 3(c)",
+   "effect": "restricts",
+   "rule_clause": "husband_veto",
+   "passage_date": null,
+   "promulgation_date": null,
+   "in_force_date": null,
+   "date_note": "1967 text; see C008",
+   "source_type": "scholarly",
+   "supports": "Quoted text of art. 3(c): husband's express opposition (a veto, court-reviewable)."
+  },
+  "C010": {
+   "id": "C010",
+   "agent": "DR Congo/verifier",
+   "url": "https://www.memoireonline.com/02/12/5227/m_De-la-gestion-maritale-face-au-principe-de-legalite-entre-lhomme-et-la-femme23.html",
+   "doc_sha256": "99689ab0672ed1093fcec2ce775426f98979bfc402580f21448ce499c24bd229",
+   "doc_id": "D99689ab067",
+   "quote": "La femme mariée ne pouvait exercée une \nprofession sans le consentement de son mari ou sans le consentement de \nl'employeur de son mari si celui - ci était agent de l'Etat.",
+   "translation": "The married woman could not practise a profession without her husband's consent or that of her husband's employer if he was a state agent.",
+   "claim_type": "context",
+   "law": "colonial legislation (Civil Code Book I)",
+   "effect": "restricts",
+   "rule_clause": "husband_veto",
+   "passage_date": null,
+   "promulgation_date": null,
+   "in_force_date": null,
+   "date_note": "colonial period description in a student thesis; low reliability",
+   "source_type": "scholarly",
+   "supports": "Background: the colonial regime required husband's consent; thesis, secondary."
+  },
+  "C011": {
+   "id": "C011",
+   "agent": "DR Congo/verifier",
+   "url": "https://www.crigpug-ucg.org/index.php/pirig/article/download/186/250/292",
+   "doc_sha256": "b01abf760aa6da0c086a085d5b08d8a5592d5951ea4ea54c51deca9f7a7f1095",
+   "doc_id": "Db01abf760a",
+   "quote": "La loi n°015/2002 du 16 octobre 2002 traite de la capacité des personnes de \ncontracter en matière de travail à son article 6. Cependant, cet article ne fait pas \nallusion à la  capacité de la femme mariée et encore moins à l’autorisation maritale.",
+   "translation": "Law 015/2002 of 16 Oct 2002 treats capacity to contract in labour matters in art. 6, but says nothing about the married woman or marital authorization.",
+   "claim_type": "amendment_or_repeal",
+   "law": "Loi 015/2002 of 16 October 2002 (Code du travail), art. 6",
+   "effect": "none",
+   "rule_clause": "other",
+   "passage_date": null,
+   "promulgation_date": "2002-10-16",
+   "in_force_date": null,
+   "date_note": "2002 code silent; doctrine split whether Family Code art. 448 then governed",
+   "source_type": "scholarly",
+   "supports": "The 2002 labor code dropped the 1967 opposition rule but art. 448 Family Code still governed (disputed in doctrine), so restriction continues until 2016."
+  },
+  "C012": {
+   "id": "C012",
+   "agent": "DR Congo/verifier",
+   "url": "https://faolex.fao.org/docs/pdf/cng208206.pdf",
+   "doc_sha256": "c27b37b09ae46f626c473f69dbd3d4ab0327b20f0f3406dd6766741d95c5c004",
+   "doc_id": "Dc27b37b09a",
+   "quote": "la suppression de l’autorisation maritale pour la femme mariée et en l’obligation  faite  aux  époux de\ns’accorder pour tous les actes juridiques dans lesquels ils s’obligent, individuellement ou collectivement ;",
+   "translation": "the abolition of marital authorization for the married woman and the obligation on spouses to agree on all legal acts by which they bind themselves, individually or collectively.",
+   "claim_type": "comprehensive_statement",
+   "law": "Loi 16/008 of 15 July 2016, exposé des motifs",
+   "effect": "removes_restriction",
+   "rule_clause": "husband_veto",
+   "passage_date": null,
+   "promulgation_date": null,
+   "in_force_date": null,
+   "date_note": "in force 15 July 2016: see C001",
+   "source_type": "statute_text",
+   "supports": "Legislature states the 2016 law abolishes marital authorization."
+  }
+ },
+ "history": {
+  "status_on_1970_01_01": {
+   "status": "restricted",
+   "claim_ids": [
+    "C008",
+    "C009",
+    "C010"
+   ],
+   "explanation": "In 1970 the Labor Code (Ord.-loi 67/310 of 9 Aug 1967), art. 3(c), let a married woman engage her services except on the husband's express opposition (court could lift it): a husband's veto. The colonial Civil Code Book I authorization regime was also still in force (repealed by the Family Code, art. 915). The labour-code text is quoted from a scholarly article, not the primary text."
+  },
+  "changes": [
+   {
+    "in_force_date": "2016-07-15",
+    "passage_date": null,
+    "to_status": "not_restricted",
+    "law": "Loi 16/008 of 15 July 2016 amending Family Code 1987, arts 448 and 450 etc.",
+    "claim_ids": [
+     "C001",
+     "C002",
+     "C003",
+     "C012"
+    ],
+    "explanation": "Art. 448 replaced the wife-only husband authorization with a reciprocal duty of spouses to agree; art. 450 (general marital authorization) repealed; in force on promulgation, 15 July 2016. Before this the 1987 Family Code arts 448 and 450 (in force 1 Aug 1988, 12 months after promulgation 1 Aug 1987) imposed a husband's authorization (C004, C005, C007); the 2002 Labor Code dropped the 1967 opposition rule but its silence left art. 448 applying, so there was no status change in 1988 or 2002.",
+    "confidence": "medium"
+   }
+  ],
+  "status_on_2024_12_31": "not_restricted",
+  "notes": "Restricted throughout 1970 to 14 July 2016 under successive texts (1967 labor code opposition; Civil Code Book I; Family Code 1987 arts 448, 450). Art. 444 (husband head of household) remains with no stated consequence for work. Continuity after 2016: the only text quoted is the 2016 law as printed from Leganet in 2022; no later consolidated version checked, so unverified after that. Uncertainty: commercial law (Code de commerce art. 4/1913 decree requiring marital consent to be a trader) not verified as repealed; OHADA uniform acts do not override under rule 9; secondary sources note art. 448 remains unclear in scope. Date of Family Code entry into force 1 Aug 1988 is computed from art. 935 (12 months after 1 Aug 1987 promulgation). 1970 restricted status rests on a secondary quotation of art. 3(c) and a thesis for the colonial Civil Code; the primary texts were not fetched.",
+  "open_questions": [
+   "Primary text of Ord.-loi 67/310 art. 3(c) and Code civil Livre I authorization articles",
+   "Code de commerce art. 4 status after 2016 and OHADA effect on traders",
+   "Any consolidated post-2016 version of the Family Code"
+  ]
+ },
+ "fetches": 9,
+ "refusals": [
+  {
+   "tool": "fetch_document",
+   "reason": "Network error: ConnectError"
+  },
+  {
+   "tool": "fetch_document",
+   "reason": "Network error: ConnectError"
+  },
+  {
+   "tool": "record_claim",
+   "reason": "promulgation_date 2016-07-15: the year 2016 is not in this quote. Record only dates a quote shows: set it to null, or record a claim whose quote shows the date and name it in date_note (for example 'in force date: see C005')."
+  },
+  {
+   "tool": "record_claim",
+   "reason": "promulgation_date 2016-07-15: the year 2016 is not in this quote. Record only dates a quote shows: set it to null, or record a claim whose quote shows the date and name it in date_note (for example 'in force date: see C005')."
+  },
+  {
+   "tool": "record_claim",
+   "reason": "in_force_date 1988-08-01: the year 1988 is not in this quote. Record only dates a quote shows: set it to null, or record a claim whose quote shows the date and name it in date_note (for example 'in force date: see C005')."
+  },
+  {
+   "tool": "fetch_document",
+   "reason": "Network error: ConnectError"
+  }
+ ]
+}

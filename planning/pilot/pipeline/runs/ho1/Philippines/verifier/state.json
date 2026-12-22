@@ -1,0 +1,146 @@
+{
+ "claims": {
+  "C001": {
+   "id": "C001",
+   "agent": "Philippines/verifier",
+   "url": "https://lawphil.net/statutes/repacts/ra1949/ra_386_1949.html",
+   "doc_sha256": "05b509f66cc6d658f443a941c2f7668c45586a520f54b3941eebfaaf0ba6d806",
+   "doc_id": "D05b509f66c",
+   "quote": "The wife may exercise any profession or occupation or engage in business. However, the husband may object, provided: \n\n(1) His income is sufficient for the family, according to its social standing, and \n\n(2) His opposition is founded on serious and valid grounds.",
+   "translation": "Same (English original).",
+   "claim_type": "provision_in_force",
+   "law": "Civil Code (RA 386), Art. 117",
+   "effect": "restricts",
+   "rule_clause": "husband_veto",
+   "passage_date": null,
+   "promulgation_date": null,
+   "in_force_date": null,
+   "date_note": "Code in force since 1950 (one year after publication, Art. 2); not changed before 1988; date of entry into force before the 1970 window start.",
+   "source_type": "statute_text",
+   "supports": "Under the Civil Code the husband could object to his wife's profession or business, with court decision on disagreement; a husband's veto."
+  },
+  "C002": {
+   "id": "C002",
+   "agent": "Philippines/verifier",
+   "url": "https://lawphil.net/executive/execord/eo1987/eo_209_1987.html",
+   "doc_sha256": "0fec265e7d95cf57fc2c95a7c1127e4efbc786b6b6658d4dde193d6a772dbf39",
+   "rule_clause": "same_for_both_spouses",
+   "promulgation_date": null,
+   "quote": "Either spouse may exercise any legitimate profession, occupation, business or activity without the consent of the other. The latter may object only on valid, serious, and moral grounds.",
+   "translation": "Same (English original).",
+   "law": "Family Code (EO 209), Art. 73",
+   "doc_id": "D0fec265e7d",
+   "passage_date": null,
+   "source_type": "statute_text",
+   "in_force_date": null,
+   "claim_type": "provision_in_force",
+   "date_note": "promulgation: see C005; entry into force: see C004.",
+   "supports": "Family Code Art. 73 gives either spouse equal freedom to work, with symmetrical objection on serious grounds.",
+   "effect": "does_not_restrict",
+   "revisions": [
+    {
+     "promulgation_date": "1987-07-06",
+     "date_note": "Executive Order dated July 6, 1987 (see C004 for the Code's own date); entry into force: see C004."
+    }
+   ]
+  },
+  "C003": {
+   "id": "C003",
+   "agent": "Philippines/verifier",
+   "url": "https://lawphil.net/executive/execord/eo1987/eo_209_1987.html",
+   "doc_sha256": "0fec265e7d95cf57fc2c95a7c1127e4efbc786b6b6658d4dde193d6a772dbf39",
+   "translation": "Same (English original).",
+   "claim_type": "amendment_or_repeal",
+   "source_type": "statute_text",
+   "passage_date": null,
+   "law": "Family Code (EO 209), Art. 253",
+   "date_note": "promulgation: see C005; entry into force: see C004.",
+   "effect": "removes_restriction",
+   "supports": "Family Code repeals Title V of Book 1 of Civil Code (husband and wife rights, incl. Art. 117).",
+   "doc_id": "D0fec265e7d",
+   "promulgation_date": null,
+   "in_force_date": null,
+   "rule_clause": "husband_veto",
+   "quote": "Titles III, IV, V, VI, VIII, IX, XI, and XV of Book 1 of Republic Act No. 386, otherwise known as the Civil Code of the Philippines, as amended, and Articles 17, 18, 19, 27, 28, 29, 30, 31, 39, 40, 41, and 42 of Presidential Decree No. 603, otherwise known as the Child and Youth Welfare Code, as amended, and all laws, decrees, executive orders, proclamations, rules and regulations, or parts thereof, inconsistent herewith are hereby repealed.",
+   "revisions": [
+    {
+     "promulgation_date": "1987-07-06",
+     "date_note": "Entry into force: see C004."
+    }
+   ]
+  },
+  "C004": {
+   "id": "C004",
+   "agent": "Philippines/verifier",
+   "url": "https://chanrobles.com/cralaw/1997augustdecisions.php?id=598",
+   "doc_sha256": "0fb4c90459950467e15c5908c745fd9ebddf6524d788e458a381063df6519acc",
+   "doc_id": "D0fb4c90459",
+   "quote": "It is deemed constituted as a family home upon the effectivity of the Family Code on August 3, 1988 not August 4, one year after its publication in the Manila Chronicle on August 4, 1987 (1988 being a leap year).",
+   "translation": "Same (English original).",
+   "claim_type": "dating_evidence",
+   "law": "Family Code (EO 209), effectivity (Art. 257/265)",
+   "effect": "none",
+   "rule_clause": "not_applicable",
+   "passage_date": null,
+   "promulgation_date": null,
+   "in_force_date": "1988-08-03",
+   "date_note": null,
+   "source_type": "court_decision",
+   "supports": "Supreme Court (Manacop v. CA, 1997) fixes Family Code entry into force at 3 August 1988."
+  },
+  "C005": {
+   "id": "C005",
+   "agent": "Philippines/verifier",
+   "url": "https://lawphil.net/executive/execord/eo1987/eo_209_1987.html",
+   "doc_sha256": "0fec265e7d95cf57fc2c95a7c1127e4efbc786b6b6658d4dde193d6a772dbf39",
+   "doc_id": "D0fec265e7d",
+   "quote": "Done in the City of Manila, this 6th day of July, in the year of Our Lord, nineteen hundred and eighty-seven.",
+   "translation": "Same (English original).",
+   "claim_type": "enactment",
+   "law": "Family Code (EO 209)",
+   "effect": "none",
+   "rule_clause": "not_applicable",
+   "passage_date": null,
+   "promulgation_date": "1987-07-06",
+   "in_force_date": null,
+   "date_note": "Entry into force: see C004.",
+   "source_type": "statute_text",
+   "supports": "EO 209 promulgated 6 July 1987."
+  }
+ },
+ "history": {
+  "status_on_1970_01_01": {
+   "status": "restricted",
+   "claim_ids": [
+    "C001"
+   ],
+   "explanation": "Civil Code Art. 117 lets the husband object to his wife's profession, occupation or business (on conditions), with court resolution; a husband's veto under clause 1. Code in force since 1950; the text is the as-amended consolidated lawphil text and I found no amendment of Art. 117 before 1988."
+  },
+  "changes": [
+   {
+    "in_force_date": "1988-08-03",
+    "passage_date": null,
+    "to_status": "not_restricted",
+    "law": "Family Code (EO 209), Arts. 73 and 253",
+    "claim_ids": [
+     "C002",
+     "C003",
+     "C004",
+     "C005"
+    ],
+    "explanation": "Art. 73 lets either spouse work without the other's consent, with symmetric objection only on valid, serious, moral grounds; Art. 253 repeals Title V of Civil Code Book 1 (incl. Art. 117). Promulgated 6 July 1987; in force 3 August 1988 per Supreme Court.",
+    "confidence": "high"
+   }
+  ],
+  "status_on_2024_12_31": "not_restricted",
+  "notes": "Art. 73 text quoted from lawphil consolidated copy of EO 209 (only noted amendment is to Art. 39 by RA 8533); no later amendment of Art. 73 found, but I did not fetch an independent post-2024 source. Ombudsman copy of EO 209 reportedly says Aug 4, 1988; Supreme Court uses Aug 3. Official Gazette MC 85 s.1988 was blocked (403). Muslim Code (PD 1083) for Muslims is a minority personal law, not coded. Civil Code Art. 2 entry-into-force (1950) not independently dated by a quote.",
+  "open_questions": []
+ },
+ "fetches": 6,
+ "refusals": [
+  {
+   "tool": "fetch_document",
+   "reason": "HTTP 403; the site requires a human check"
+  }
+ ]
+}

@@ -1,0 +1,116 @@
+{
+ "claims": {
+  "C001": {
+   "id": "C001",
+   "agent": "United Kingdom/verifier",
+   "url": "https://www.legislation.gov.uk/ukpga/Geo5/25-26/30/section/1",
+   "doc_sha256": "61bd82410abb30574e348211c2e4fa21d771dbf008699214617c81fc0e4bbf4d",
+   "doc_id": "D61bd82410a",
+   "quote": "Subject to the provisions of this Part of this Act, . . . \nF1\n, a married woman shall—\n(a)\nbe capable of acquiring, holding, and disposing of, any property; and",
+   "translation": "n/a (English)",
+   "claim_type": "provision_in_force",
+   "law": "Law Reform (Married Women and Tortfeasors) Act 1935, s.1 (current revised text, E+W)",
+   "effect": "does_not_restrict",
+   "rule_clause": "not_applicable",
+   "passage_date": null,
+   "promulgation_date": null,
+   "in_force_date": null,
+   "date_note": null,
+   "source_type": "statute_text",
+   "supports": "The section remains in force in England and Wales in the current revised text (only words repealed in 1962), so capacity continues."
+  },
+  "C002": {
+   "id": "C002",
+   "agent": "United Kingdom/verifier",
+   "url": "https://www.legislation.gov.uk/ukpga/2010/15/section/8",
+   "doc_sha256": "8bb54828c7d2106fe9a212211baa551658280412376f3cf2f0eee18558a0d235",
+   "doc_id": "D8bb54828c7",
+   "quote": "A person has the protected characteristic of marriage and civil partnership if the person is married or is a civil partner.",
+   "translation": "n/a (English)",
+   "claim_type": "comprehensive_statement",
+   "law": "Equality Act 2010, s.8",
+   "effect": "does_not_restrict",
+   "rule_clause": "not_applicable",
+   "passage_date": null,
+   "promulgation_date": null,
+   "in_force_date": null,
+   "date_note": null,
+   "source_type": "statute_text",
+   "supports": "Current law (Equality Act 2010, up to date) protects married persons against discrimination, replacing the 1975 Act; no spousal-consent rule for employment."
+  },
+  "C003": {
+   "id": "C003",
+   "agent": "United Kingdom/verifier",
+   "url": "https://www.legislation.gov.uk/ukpga/Geo5/25-26/30/enacted",
+   "doc_sha256": "98268d64126caeba3cfc7b277907c6ea386239788a00459c0dc51fb1f9ae38c7",
+   "doc_id": "D98268d6412",
+   "quote": "[2nd August 1935]\nBe it enacted\n by the King's most Excellent Majesty",
+   "translation": "n/a (English)",
+   "claim_type": "enactment",
+   "law": "Law Reform (Married Women and Tortfeasors) Act 1935, s.1",
+   "effect": "does_not_restrict",
+   "rule_clause": "not_applicable",
+   "passage_date": "1935-08-02",
+   "promulgation_date": null,
+   "in_force_date": null,
+   "date_note": null,
+   "source_type": "statute_text",
+   "supports": "Act dated 2 August 1935; s.1 gives married women capacity as feme sole (acquire/dispose property, contract, sue), so no husband's veto from 1935, before 1970."
+  },
+  "C004": {
+   "id": "C004",
+   "agent": "United Kingdom/verifier",
+   "url": "https://www.legislation.gov.uk/ukpga/1975/65/section/3/enacted",
+   "doc_sha256": "0c265461c94c6887ca87ec28818849749db79524277dea32def6b8293e4fb6ad",
+   "doc_id": "D0c265461c9",
+   "quote": "A person discriminates against a married person of either sex in any circumstances relevant for the purposes of any provision of Part II if—\n\n(a)\non the ground of his or her marital status he treats that person less favourably than he treats or would treat an unmarried person of the same sex",
+   "translation": "n/a (English)",
+   "claim_type": "enactment",
+   "law": "Sex Discrimination Act 1975, s.3 (as enacted)",
+   "effect": "does_not_restrict",
+   "rule_clause": "same_for_both_spouses",
+   "passage_date": null,
+   "promulgation_date": null,
+   "in_force_date": null,
+   "date_note": "Enacted 1975 (c. 65); not shown in quote.",
+   "source_type": "statute_text",
+   "supports": "From 1975 employers could not treat married persons less favourably on marital status; reinforces no restriction."
+  }
+ },
+ "history": {
+  "status_on_1970_01_01": {
+   "status": "not_restricted",
+   "claim_ids": [
+    "C003",
+    "C001"
+   ],
+   "explanation": "Since the Law Reform (Married Women and Tortfeasors) Act 1935 s.1 a married woman has capacity as a feme sole to hold property and contract, with no requirement of husband's consent; no statute gives a husband a veto over her work."
+  },
+  "changes": [],
+  "status_on_2024_12_31": "not_restricted",
+  "notes": "Evidence for absence of any restriction is the capacity provisions (1935 s.1, still in force in current revised text) plus anti-discrimination law: Sex Discrimination Act 1975 s.3 (married persons in employment) replaced by Equality Act 2010 (marriage and civil partnership protected, s.8; C002, C004). I did not locate a source expressly stating no husband's veto existed in 1970, so the 1970 reading rests on the 1935 capacity text. Historical note: the husband's common-law right to veto/restrain a wife's work was gone by then; I did not research pre-1935 history. Scotland: Married Women's Property (Scotland) Acts and the Law Reform (Husband and Wife) (Scotland) Act 1984 not checked. Northern Ireland not checked. Occupation-specific limits (e.g. hours/mines) not coded. Sex Discrimination Act 1975 employment provisions came into force 29 December 1975 (from memory, not quoted).",
+  "open_questions": [
+   "No explicit source stating that no spousal-consent rule on employment existed in England and Wales in 1970.",
+   "Scotland and Northern Ireland not examined."
+  ]
+ },
+ "fetches": 8,
+ "refusals": [
+  {
+   "tool": "fetch_document",
+   "reason": "HTTP 404"
+  },
+  {
+   "tool": "fetch_document",
+   "reason": "HTTP 404"
+  },
+  {
+   "tool": "record_claim",
+   "reason": "passage_date 1935-08-02: the year 1935 is not in this quote. Record only dates a quote shows: set it to null, or record a claim whose quote shows the date and name it in date_note (for example 'in force date: see C005')."
+  },
+  {
+   "tool": "record_claim",
+   "reason": "passage_date 1975: the year 1975 is not in this quote. Record only dates a quote shows: set it to null, or record a claim whose quote shows the date and name it in date_note (for example 'in force date: see C005')."
+  }
+ ]
+}

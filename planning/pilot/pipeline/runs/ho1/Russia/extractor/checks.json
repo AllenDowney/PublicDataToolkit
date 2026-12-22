@@ -1,0 +1,44 @@
+{
+ "C001": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Art. 19 gives each spouse equal freedom of occupation and profession; C002 quote shows in force 1 Nov 1969."
+ },
+ "C002": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Art. 1 of the approving law puts the Code into effect from 1 Nov 1969; title shows 30.07.1969."
+ },
+ "C003": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Art. 168(1) gives 1 March 1996 and 168(2) repeals the 1969 Code from that date, shown in context."
+ },
+ "C004": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Art. 31(1) gives each spouse equal freedom of occupation and profession; date from C003."
+ },
+ "C005": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "A 30.01.2026 court decision quotes Art. 31(1) and (3) in the same wording, showing it in force after 2024."
+ },
+ "C006": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "yes",
+  "reason": "Commentary shows KZoT Art. 160(1) barred women from heavy, harmful and underground work, and TK RF Art. 253 limits it; occupation-specific, not coded."
+ }
+}

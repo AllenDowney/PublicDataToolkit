@@ -1,0 +1,114 @@
+{
+ "C001": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "n/a",
+  "reason": "Quote states s.2 of the 1909 Proclamation applied Cape common and statutory law as at 1891."
+ },
+ "C002": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "n/a",
+  "reason": "Source says Roman-Dutch law is the common law of Botswana alongside legislation, after independence context."
+ },
+ "C003": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "n/a",
+  "reason": "Quote shows marital power applied and community was default before the Act; C006 shows January 1971. Consent-to-trade part rests on C004/C005."
+ },
+ "C004": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "n/a",
+  "reason": "1994 HRW report: most marriages create marital power; wife cannot make binding agreements without husband's consent. Employment contract is a fair inference."
+ },
+ "C005": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "n/a",
+  "reason": "Footnote says public trader exception holds only with husband's consent, i.e. a veto over trade."
+ },
+ "C006": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "n/a",
+  "reason": "Quote shows default out of community since January 1971; C004 context shows marital power persisted. The Act's name comes from the footnote."
+ },
+ "C007": {
+  "supports": "partly",
+  "effect_correct": false,
+  "dates_supported": "none_recorded",
+  "translation_ok": "n/a",
+  "reason": "Quote supports consent to trade as an exception, but speaks of most legal systems generally, not Botswana; a context claim should have effect none."
+ },
+ "C008": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "n/a",
+  "reason": "Quote states marital power vested in husbands pre-Act and stripped wives of capacity; C009 shows 1 May 2005."
+ },
+ "C009": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "n/a",
+  "reason": "Header shows Act 34 of 2004 and commencement 1 May 2005."
+ },
+ "C010": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "n/a",
+  "reason": "Section 4(1)(a) text abolishes the marital power; commencement shown in header."
+ },
+ "C011": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "n/a",
+  "reason": "Section 5 as quoted removes marital power restrictions on wife's legal capacity; contract/trade is a slight gloss."
+ },
+ "C012": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "n/a",
+  "reason": "Section 3 excludes customary and religious marriages."
+ },
+ "C013": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "n/a",
+  "reason": "2024 profile says married women are full legal persons and remaining consent rules apply equally."
+ },
+ "C014": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "n/a",
+  "reason": "Government report says women act independently since the 2004 Act; commencement in C009."
+ },
+ "C015": {
+  "supports": "partly",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "n/a",
+  "reason": "Quote shows s.23(d) bars termination for marital status and gender; the absence of any husband's-consent rule is not shown by the quote."
+ },
+ "C016": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "n/a",
+  "reason": "Quote and Joina holding show a wife under marital power lacked standing and capacity; the case date comes from a footnote not in this context, but the earlier footnote cites [1999] 1 BLR 475."
+ }
+}

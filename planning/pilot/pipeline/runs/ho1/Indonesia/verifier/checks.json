@@ -1,0 +1,65 @@
+{
+ "C001": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Art. 67(1) states entry into force on promulgation with implementation by Government Regulation; the signature block in context shows promulgation on 2 January 1974. PP 9/1975 is not named in the context, but the claim only offers it as an aside."
+ },
+ "C002": {
+  "supports": "partly",
+  "effect_correct": false,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Art. 66 does repeal the BW and other marriage rules insofar as the Law regulates the matter. The context does not show that the BW had a husband veto over work (Arts. 105/108), or that Arts. 30-34 cover it. Under the majority rule the BW was not the coded woman's law anyway, so 'removes_restriction/husband_veto' is not established here. The date comes from C001's Art. 67(1) and the 2 Jan 1974 signature block."
+ },
+ "C003": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "The signature block shows enactment and promulgation in Jakarta on 2 January 1974 (LN 1974 No. 1), and Art. 67(1) in context makes it in force on promulgation."
+ },
+ "C004": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Art. 31 gives balanced rights and capacity for both spouses to perform legal acts. The head-of-family/housewife clause attaches no consequence to her work, and nearby Arts. 30-34 contain no husband permission. The in-force date comes from C003."
+ },
+ "C005": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "KHI Art. 79 repeats UU 1/1974 Art. 31: head of family, balanced rights, and each spouse may perform legal acts. Art. 79 states no consequence for her work. The date comes from the next claim (C006, 10 June 1991). Note that Art. 84 nusyuz (loss of maintenance) attaches to the Art. 83(1) duties, not to Art. 79."
+ },
+ "C006": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "The Inpres signature block shows it was issued in Jakarta on 10 June 1991. The BPK in-force listing named in the date note is not shown, but no in-force date is recorded."
+ },
+ "C007": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "no",
+  "translation_ok": "yes",
+  "reason": "The quote matches Art. 83(1), a general duty of devotion that does not mention employment. But the context shows Art. 84: a wife who will not perform her 83(1) duties may be deemed nusyuz and lose maintenance (Art. 80(4)(a,b)). Because work is not named, does_not_restrict holds under the rule, but this consequence should be in the notes. The date note points to C007 itself rather than C006."
+ },
+ "C008": {
+  "supports": "partly",
+  "effect_correct": false,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "The secondary source says SEMA 3/1963 declared BW Arts. 108 and 110 no longer in force, and the year 1963 appears in the context. But it describes those articles as covering contracts and court appearance about her property, not employment, so removal of a husband veto over work is not shown. A Supreme Court circular's legal force and the BW's narrow personal scope also make the effect on the coded woman doubtful."
+ },
+ "C009": {
+  "supports": "partly",
+  "effect_correct": true,
+  "dates_supported": "no",
+  "translation_ok": "yes",
+  "reason": "The context shows UU 16/2019 amending Art. 7 and inserting Art. 65A. It does not show that these are the only amendments, that Art. 31 is untouched in the rest of the document, or that the law was unchanged through 2024. The 15 Oct 2019 promulgation date in the date note is not in the context shown."
+ }
+}

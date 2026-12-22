@@ -1,0 +1,79 @@
+{
+ "C001": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "n/a",
+  "reason": "Art. 117 text: husband may object, with conditions, court decides; a husband's veto under clause 1. Dates shown by C002 and C003 quotes."
+ },
+ "C002": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "n/a",
+  "reason": "Page of RA 386 ends 'Approved: June 18, 1949.'"
+ },
+ "C003": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "n/a",
+  "reason": "Court says the new Civil Code went into effect Aug 30, 1950; the 1970 continuity is an inference not shown in the quote."
+ },
+ "C004": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "n/a",
+  "reason": "Art. 73 gives both spouses the same right, marked (117a); objection only on valid, serious, moral grounds, applying equally. Dates in C005 and C006 quotes."
+ },
+ "C005": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "n/a",
+  "reason": "Header shows EO 209 dated July 6, 1987, with Aquino ordering and promulgating the Family Code."
+ },
+ "C006": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "n/a",
+  "reason": "Footnote states the Family Code took effect August 3, 1988; case name not shown in context but the date claim holds."
+ },
+ "C007": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "n/a",
+  "reason": "Art. 253 repeals Title V of Book 1 of the Civil Code; the Art. 117 text sits just before the Title VI heading in the Civil Code page (C001 context), so it falls in Title V. Dates in C005/C006."
+ },
+ "C008": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "n/a",
+  "reason": "RA 10572 Sec. 1 re-enacts first paragraph of Art. 73 identically to the 1987 text; only property liability changed. Approval date 24 May 2013 shown in C009; in-force date honestly left open."
+ },
+ "C009": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "n/a",
+  "reason": "Act amends Arts. 73 and 111 and shows 'Approved: MAY 24 2013'."
+ },
+ "C010": {
+  "supports": "partly",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "n/a",
+  "reason": "The Nov 2026 column quotes Art. 73 as amended by RA 10572 as current, supporting the equal rule as of 2026; it does not show the law in force through 2024, so that part is an inference."
+ },
+ "C011": {
+  "supports": "partly",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "n/a",
+  "reason": "Art. 36(3) text shows husband's consent needed for the wife's work, correctly noted as a minority law not coded. The context does not show Art. 3(3) or that the Code applies only to Muslims."
+ }
+}

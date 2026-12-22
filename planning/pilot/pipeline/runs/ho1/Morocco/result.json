@@ -1,0 +1,873 @@
+{
+ "country": "Morocco",
+ "prompt_version": "v3.1",
+ "config": {
+  "extractor": {
+   "model": "claude-opus-5-5",
+   "effort": "high",
+   "prompt": "extractor"
+  },
+  "verifier": {
+   "model": "claude-sonnet-5-5",
+   "effort": "high",
+   "prompt": "verifier"
+  },
+  "max_fetches": 45,
+  "max_searches": 50,
+  "max_turns": 90
+ },
+ "harness": "claude-code-subagents",
+ "agents": {
+  "extractor": {
+   "model": "claude-opus-5-5",
+   "history": {
+    "status_on_1970_01_01": {
+     "status": "restricted",
+     "claim_ids": [
+      "C001",
+      "C002",
+      "C003",
+      "C005",
+      "C006",
+      "C013"
+     ],
+     "explanation": "Two husband's vetoes were in force. Art. 726 of the 1913 Code of Obligations and Contracts said a married woman could not engage her services 'comme nourrice ou autrement' without her husband's authorization, and let him rescind a contract made without his consent (C001, C002). It stayed in force until repealed in 1995 (C003). Art. 6 of the 1913 Commercial Code barred a married woman from being a merchant without her husband's consent, 'whatever her personal status law', so it reached Moroccan Muslim women too (C005, C006). The 1913 codes were applied by all Moroccan courts after the 1965 unification (C013)."
+    },
+    "changes": [
+     {
+      "in_force_date": "1996-10-03",
+      "passage_date": "1996-05-13",
+      "to_status": "not_restricted",
+      "law": "Law No. 15-95 forming the Commercial Code (Dahir No. 1-96-83 of 1 August 1996; BO No. 4418 of 3 October 1996), Arts. 17, 733, 735",
+      "claim_ids": [
+       "C007",
+       "C008",
+       "C009",
+       "C010",
+       "C011",
+       "C006",
+       "C003",
+       "C004",
+       "C014"
+      ],
+      "explanation": "The employment veto (DOC Art. 726) was repealed first, by Law 25-95 (promulgated 11 August 1995, published 6 September 1995; C003, C004). That alone did not change the status, because the husband's veto over commerce (Commercial Code 1913, Art. 6) stayed in force. The new Commercial Code repealed the 1913 code (Art. 733, C009). Its Art. 17 states that a married woman may trade without her husband's authorization and voids contrary agreements (C008). Book I entered into force on publication (Art. 735, C010) in BO 4418 of 3 October 1996 (C011). After that no restricting rule was found. The 1957 Moudawana's obedience clause (Art. 36) states no consequence for her work, so it is not a restriction (C014).",
+      "confidence": "medium"
+     }
+    ],
+    "status_on_2024_12_31": "not_restricted",
+    "notes": "Intermediate step: on 6 September 1995 (publication of Law 25-95) the employment veto ended, but the commerce veto continued, so the status stayed restricted until 3 October 1996. The in-force date of Law 25-95 is taken as its gazette publication date; the law has a single article and no commencement clause was seen. One source (HCP, C002) wrongly attributes the repeal of Art. 726 to the 1993 reforms, and an IEMed article dates it to 1996; the official consolidations (C003, C004) give Law 25-95 of 1995. The text of Art. 6 of the 1913 Commercial Code comes from a Moroccan law-school thesis footnote (C005) and is corroborated by HCP (C006), not from the 1913 Bulletin Officiel. The text of DOC Art. 726 comes from an unofficial online reproduction (C001), corroborated by HCP (C002). Continuity: Art. 17 of the Commercial Code is unchanged in the 19 December 2019 consolidation (C012). The 2004 Family Code (Law 70-03) dropped the wife's duty of obedience, puts the family under the joint direction of both spouses (Art. 4, 2016 consolidation, C016), and Parliament described working as the wife's right (C015). No consolidation dated after 2019 (Commercial Code) or 2016 (Family Code) was checked, so 2020-2024 rests on those texts plus the absence of known amendments. The 1957 Moudawana gave the husband a right to obedience 'conformément aux convenances' (Art. 36), with no consequence for work stated. Both it and the 2004 Family Code (Art. 400, C017) refer residual questions to Maliki doctrine. I found no source showing that Moroccan law or courts treated a wife's work without consent as nushuz with a legal consequence between 1996 and 2004, but I did not search this thoroughly. Occupation-specific limits (for example night work and work underground in the labour law) were not coded. The 2003 Labour Code (Law 65-99) was not examined.",
+    "open_questions": [
+     "Whether, between 3 October 1996 and the 2004 Family Code, the 1957 Moudawana's residual referral to Maliki doctrine imported a rule that a wife working without her husband's consent was disobedient (nushuz) with a loss of maintenance; no source establishing such a rule in Moroccan law was found.",
+     "Exact entry-into-force date of Law 25-95 (assumed to be its publication on 6 September 1995); this does not affect the status history."
+    ]
+   },
+   "claims": {
+    "C001": {
+     "id": "C001",
+     "agent": "Morocco/extractor",
+     "url": "https://e-commerce-houda.over-blog.com/pages/Droit-des-obligations-et-des-contrats-marocain-louage-5244052.html",
+     "doc_sha256": "e7b62b25d47876efe78ed08224f2deedabbaca81302da00e2bc6edb6e1ebb669",
+     "supports": "The DOC's original Art. 726 required a married woman to have her husband's authorization to hire out her services (employment) and let him rescind a contract made without his consent: a husband's veto over employment.",
+     "claim_type": "provision_in_force",
+     "doc_id": "De7b62b25d4",
+     "promulgation_date": null,
+     "passage_date": null,
+     "source_type": "other",
+     "rule_clause": "husband_veto",
+     "quote": "Article 726 :\nLa femme mariée ne peut engager ses services comme nourrice ou autrement qu'avec l'autorisation de son mari. Ce dernier a le droit de résoudre l'engagement qui\n    aurait été conclu sans son aveu.",
+     "in_force_date": null,
+     "effect": "restricts",
+     "translation": "Article 726: A married woman may not engage her services, as a wet nurse or otherwise, except with her husband's authorization. He has the right to rescind an engagement concluded without his consent.",
+     "date_note": "Text of the 1913 DOC as it stood before repeal; in force until repealed by Law 25-95, published 6 September 1995 (see C003, C004). Source is an unofficial online reproduction of the DOC; the wording is corroborated by C002 (HCP).",
+     "law": "Dahir of 12 August 1913 forming the Code of Obligations and Contracts (DOC), Art. 726 (original text)",
+     "revisions": [
+      {
+       "date_note": "Text of the 1913 DOC as it stood before repeal; the DOC dates from 12 August 1913 (see C003) and the article was repealed in 1995 (see C003, C004). Source is an unofficial online reproduction of the DOC; the wording is corroborated by C002 (HCP)."
+      }
+     ]
+    },
+    "C002": {
+     "id": "C002",
+     "agent": "Morocco/extractor",
+     "url": "https://www.hcp.ma/file/231184/",
+     "doc_sha256": "97595bebeab37ecf27c6fbcf42a9181237e97e9728301606bae2179d21442c5e",
+     "doc_id": "D97595bebea",
+     "quote": "Par ailleurs, l’article 726 du code des obligations et des contrats qui interdirait à la femme mariée de travailler sans avoir obtenu l’autorisation de son mari et qui permettait à ce dernier de résilier le contrat de travail conclu par sa femme sans son consentement a été supprimé.",
+     "translation": "Furthermore, Article 726 of the Code of Obligations and Contracts, which prohibited a married woman from working without having obtained her husband's authorization and which allowed him to terminate the employment contract concluded by his wife without her consent, has been removed.",
+     "claim_type": "amendment_or_repeal",
+     "law": "Code of Obligations and Contracts, Art. 726",
+     "effect": "removes_restriction",
+     "rule_clause": "husband_veto",
+     "passage_date": null,
+     "promulgation_date": null,
+     "in_force_date": null,
+     "date_note": "The HCP chapter places this among the 1993 reforms, but the official consolidations (C003, C004) show the repeal was by Law 25-95 of 11 August 1995, published 6 September 1995; date taken from C003.",
+     "source_type": "government_publication",
+     "supports": "A Haut-Commissariat au Plan publication confirms that DOC Art. 726 required the husband's authorization for a married woman to work and let him terminate her employment contract, and that it was removed."
+    },
+    "C003": {
+     "id": "C003",
+     "agent": "Morocco/extractor",
+     "url": "https://www.cour-constitutionnelle.ma/Documents/Lois/%D9%82%D8%A7%D9%86%D9%88%D9%86%20%D8%A7%D9%84%D8%A7%D9%84%D8%AA%D8%B2%D8%A7%D9%85%D8%A7%D8%AA%20%D9%88%D8%A7%D9%84%D8%B9%D9%82%D9%88%D8%AF.pdf",
+     "doc_sha256": "4b19f8b523381cd47c20879cc305c68a1336444e9c6272039dab52c81f506e01",
+     "doc_id": "D4b19f8b523",
+     "quote": "تم إلغاء الفصل726  أعلاه بموجب القانون رقم  25.95   الصادر بتنفيذه ظهير شريف رقم  1.95.153 \n  بتاريخ13    من ربيع الأول1416  (11    أغسطس1995  )، الجريدة الرسمية عدد4323    بتاريخ10    ربيع الآخر\n1416 (6  سبتمبر1995 ) ص2443.",
+     "translation": "Article 726 above was repealed by Law No. 25.95, promulgated by Dahir No. 1.95.153 of 13 Rabi I 1416 (11 August 1995), Official Gazette No. 4323 of 10 Rabi II 1416 (6 September 1995), p. 2443.",
+     "claim_type": "amendment_or_repeal",
+     "law": "Law No. 25-95 repealing Art. 726 of the Code of Obligations and Contracts (Dahir No. 1-95-153)",
+     "effect": "removes_restriction",
+     "rule_clause": "husband_veto",
+     "passage_date": null,
+     "promulgation_date": "1995-08-11",
+     "in_force_date": "1995-09-06",
+     "date_note": "In-force date is the date of publication in the Official Gazette (No. 4323, 6 September 1995); the note does not state a separate commencement date, and Moroccan statutes without a commencement clause take effect on publication. Consolidated text (as of 11 January 2021) published on the Constitutional Court website.",
+     "source_type": "statute_text",
+     "supports": "Art. 726 of the DOC (husband's authorization for a married woman's employment) was repealed by Law 25.95, promulgated 11 August 1995 and published 6 September 1995."
+    },
+    "C004": {
+     "id": "C004",
+     "agent": "Morocco/extractor",
+     "url": "https://www.deryany-avocat.com/wp-content/uploads/2026/08/Dahir-Obligations-Contrats_DOC-Code-civil-Maroc-Deryany-avocat.pdf",
+     "doc_sha256": "5421d271d36d0a956181e2eb4ce230a133dd96ccc7f639f6e844f8c0305663a5",
+     "doc_id": "D5421d271d3",
+     "quote": "Dahir n° 1-95-153 du 13 rabii I 1416 (11 août 1995) portant \npromulgation de la loi n° 25-95 abrogeant l’article 726 du code \ndes obligations et contrats; Bulletin Officiel n° 4323 du 10 rabii II \n1416 (6 septembre 1995), p.602;",
+     "translation": "Dahir No. 1-95-153 of 13 Rabi I 1416 (11 August 1995) promulgating Law No. 25-95 repealing Article 726 of the Code of Obligations and Contracts; Bulletin Officiel No. 4323 of 10 Rabi II 1416 (6 September 1995), p. 602.",
+     "claim_type": "dating_evidence",
+     "law": "Law No. 25-95 repealing Art. 726 of the Code of Obligations and Contracts",
+     "effect": "removes_restriction",
+     "rule_clause": "husband_veto",
+     "passage_date": null,
+     "promulgation_date": "1995-08-11",
+     "in_force_date": "1995-09-06",
+     "date_note": "In-force date taken as the publication date in the Bulletin Officiel (French edition, same issue number as the Arabic edition in C003).",
+     "source_type": "statute_text",
+     "supports": "French consolidated DOC confirms the repeal of Art. 726 by Law 25-95, promulgated 11 August 1995 and published in BO 4323 of 6 September 1995."
+    },
+    "C005": {
+     "id": "C005",
+     "agent": "Morocco/extractor",
+     "url": "https://hazbane.asso-web.com/uploaded/f20b-1-pdf.pdf",
+     "doc_sha256": "1da572f96dcee5d59becd1b8a8f47c03b9b0482fb95177337ce8d72dcbe4ecd1",
+     "doc_id": "D1da572f96d",
+     "quote": "الفصل 6 من القانون التجاري الملغى لسنة 1913  :لا يجوز للمراة المتزوجة ان تكون تاجرة في المغرب بدون رضى زوجها مهما كانت \nمقتضيات قانونها للاحوال الشخصية بهذا الصدد\".",
+     "translation": "Article 6 of the repealed Commercial Code of 1913: 'A married woman may not be a merchant in Morocco without her husband's consent, whatever the provisions of her personal status law on this point.'",
+     "claim_type": "provision_in_force",
+     "law": "Dahir of 12 August 1913 forming the Commercial Code, Art. 6",
+     "effect": "restricts",
+     "rule_clause": "husband_veto",
+     "passage_date": "1913",
+     "promulgation_date": null,
+     "in_force_date": null,
+     "date_note": "Year of the code shown in the quote; in force until replaced by Law 15-95 (see C007, C008, C009). Source is a Moroccan law-school research paper (licence thesis) quoting the text in a footnote.",
+     "source_type": "scholarly",
+     "supports": "Art. 6 of the 1913 Commercial Code barred a married woman from being a merchant without her husband's consent, regardless of her personal status law, so it applied to Moroccan Muslim women too: a husband's veto over trade."
+    },
+    "C006": {
+     "id": "C006",
+     "agent": "Morocco/extractor",
+     "url": "https://www.hcp.ma/file/231184/",
+     "doc_sha256": "97595bebeab37ecf27c6fbcf42a9181237e97e9728301606bae2179d21442c5e",
+     "passage_date": null,
+     "date_note": "Dates of the new code: see C007 (adoption and promulgation), C010 (entry into force on publication) and C011 (publication in BO No. 4418 of 3 October 1996).",
+     "doc_id": "D97595bebea",
+     "claim_type": "comprehensive_statement",
+     "effect": "removes_restriction",
+     "rule_clause": "husband_veto",
+     "supports": "A Haut-Commissariat au Plan publication confirms that Art. 6 of the old Commercial Code required the husband's consent for a married woman to trade and that the new Commercial Code removed it.",
+     "quote": "Le code de commerce interdisait par son article 6 à la femme l’exercice des activités commerciales sans le consentement de son mari. Cette disposition qui a fait l’objet de critiques virulentes de la part des associations féminines a été supprimée dans le nouveau code du commerce.",
+     "translation": "The Commercial Code, by its Article 6, prohibited women from carrying on commercial activities without their husband's consent. This provision, which was strongly criticized by women's associations, was removed in the new Commercial Code.",
+     "law": "Commercial Code of 1913, Art. 6; Commercial Code (Law 15-95)",
+     "promulgation_date": null,
+     "source_type": "government_publication",
+     "in_force_date": null,
+     "revisions": [
+      {
+       "date_note": "Dates of the new code: see C007 (promulgation) and C010 (publication, which is the entry into force of Book I per C009)."
+      }
+     ]
+    },
+    "C007": {
+     "id": "C007",
+     "agent": "Morocco/extractor",
+     "url": "https://www.revisorhouse.ma/wp-content/uploads/2017/01/CODE-DE-COMMERCE.pdf",
+     "doc_sha256": "25d01bea641381272650b1e6bec4c9b12cb1fbff2a7116cef2e51295dd7a6a9b",
+     "translation": "Law No. 15-95 forming the Commercial Code, adopted by the Chamber of Representatives on 24 Hija 1416 (13 May 1996), is promulgated in the Bulletin Officiel following this dahir. Done at Rabat, 15 Rabi I 1417 (1 August 1996).",
+     "law": "Law No. 15-95 forming the Commercial Code (Dahir No. 1-96-83)",
+     "quote": "Est promulguée au bulletin officiel, à la suite du présent dahir, la loi n° 15-95 formant code de \ncommerce adoptée par la Chambre des représentants le 24 hija 1416 (13 mai 1996).  \n  \nFait à Rabat, le 15 rabii I 1417 (1 er  août 1996).",
+     "in_force_date": null,
+     "promulgation_date": "1996-08-01",
+     "date_note": "In force on publication in the Bulletin Officiel (Art. 735, see C010), which was BO No. 4418 of 3 October 1996 (see C011).",
+     "source_type": "official_gazette",
+     "effect": "removes_restriction",
+     "rule_clause": "husband_veto",
+     "doc_id": "D25d01bea64",
+     "passage_date": "1996-05-13",
+     "supports": "Law 15-95 (Commercial Code) was adopted by the Chamber of Representatives on 13 May 1996 and promulgated on 1 August 1996 (official translation edition of the Bulletin Officiel).",
+     "claim_type": "enactment",
+     "revisions": [
+      {
+       "date_note": "In force on publication in the Bulletin Officiel (Art. 735, see C009), which was BO No. 4418 of 3 October 1996 (see C010)."
+      }
+     ]
+    },
+    "C008": {
+     "id": "C008",
+     "agent": "Morocco/extractor",
+     "url": "https://www.revisorhouse.ma/wp-content/uploads/2017/01/CODE-DE-COMMERCE.pdf",
+     "doc_sha256": "25d01bea641381272650b1e6bec4c9b12cb1fbff2a7116cef2e51295dd7a6a9b",
+     "law": "Law No. 15-95 forming the Commercial Code, Art. 17",
+     "promulgation_date": null,
+     "doc_id": "D25d01bea64",
+     "claim_type": "provision_in_force",
+     "effect": "removes_restriction",
+     "in_force_date": "1996-10-03",
+     "translation": "Article 17: A married woman may engage in commerce without her husband's authorization. Any agreement to the contrary is deemed void.",
+     "date_note": "in force date: see C011 (publication in BO No. 4418 of 3 October 1996) and C010 (law in force on publication; Book I not excepted).",
+     "rule_clause": "husband_veto",
+     "supports": "Art. 17 of the 1996 Commercial Code lets a married woman trade without her husband's authorization and voids contrary agreements, ending the husband's veto over commerce.",
+     "quote": "Article 17 : La femme mariée peut exercer le commerce sans autorisation de son mari.  \n  \nToute convention contraire est réputée nulle.",
+     "passage_date": null,
+     "source_type": "official_gazette",
+     "revisions": [
+      {
+       "date_note": "in force date: see C010 (publication in BO No. 4418 of 3 October 1996) and C009 (Book I in force on publication)."
+      }
+     ]
+    },
+    "C009": {
+     "id": "C009",
+     "agent": "Morocco/extractor",
+     "url": "https://www.revisorhouse.ma/wp-content/uploads/2017/01/CODE-DE-COMMERCE.pdf",
+     "doc_sha256": "25d01bea641381272650b1e6bec4c9b12cb1fbff2a7116cef2e51295dd7a6a9b",
+     "passage_date": "1913-08-12",
+     "in_force_date": null,
+     "effect": "removes_restriction",
+     "rule_clause": "husband_veto",
+     "supports": "Law 15-95 repealed the 1913 Commercial Code (except Arts. 29-54, which do not include Art. 6), so Art. 6 ceased to apply.",
+     "date_note": "passage_date here is the date of the repealed 1913 dahir shown in the quote. The repeal took effect with Book I on publication, 3 October 1996 (see C010 for Art. 735 and C011 for the BO date).",
+     "doc_id": "D25d01bea64",
+     "source_type": "official_gazette",
+     "translation": "Article 733: The provisions of this law repeal and replace those relating to the same subjects, as amended or supplemented, subject to Article 735, in particular the provisions of the following texts: the dahir of 9 Ramadan 1331 (12 August 1913) forming the Commercial Code, except Articles 29 to 54 inclusive.",
+     "quote": "Article 733 : Les dispositions de la présente loi abrogent et remplacent celles relatives aux \nmêmes objets telles qu'elles ont été modifiées ou complétées sous réserve des dispositions de \nl'article 735, notamment les dispositions des textes suivants:   \n  \n- le dahir du 9 ramadan 1331 (12 août 1913) formant code de commerce, à l'exception des \narticles 29 à 54 inclus;",
+     "promulgation_date": null,
+     "law": "Law No. 15-95, Art. 733 (repeal of the 1913 Commercial Code, including Art. 6)",
+     "claim_type": "amendment_or_repeal",
+     "revisions": [
+      {
+       "date_note": "passage_date here is the date of the repealed 1913 dahir shown in the quote. The repeal took effect with Book I on publication, 3 October 1996 (see C009 for Art. 735 and C010 for the BO date)."
+      }
+     ]
+    },
+    "C010": {
+     "id": "C010",
+     "agent": "Morocco/extractor",
+     "url": "https://www.revisorhouse.ma/wp-content/uploads/2017/01/CODE-DE-COMMERCE.pdf",
+     "doc_sha256": "25d01bea641381272650b1e6bec4c9b12cb1fbff2a7116cef2e51295dd7a6a9b",
+     "doc_id": "D25d01bea64",
+     "quote": "Article 735 : La présente loi entre en vigueur à la date de sa publication au Bulletin officiel, sous \nréserve des dispositions ci-après:",
+     "translation": "Article 735: This law enters into force on the date of its publication in the Bulletin Officiel, subject to the following provisions [Book IV applies only to contracts concluded afterwards; Books III and V enter into force one year after publication].",
+     "claim_type": "dating_evidence",
+     "law": "Law No. 15-95, Art. 735 (entry into force)",
+     "effect": "none",
+     "rule_clause": "not_applicable",
+     "passage_date": null,
+     "promulgation_date": null,
+     "in_force_date": "1996-10-03",
+     "date_note": "in force date: see C011 (BO No. 4418 of 3 October 1996). The exceptions concern Books III, IV and V only; Book I (the merchant, including Art. 17) entered into force on publication.",
+     "source_type": "official_gazette",
+     "supports": "Law 15-95 entered into force on its publication in the Bulletin Officiel; the exceptions do not affect Book I, which contains Art. 17."
+    },
+    "C011": {
+     "id": "C011",
+     "agent": "Morocco/extractor",
+     "url": "https://oecrsk.ma/docs/Juridique/code%20de%20commerce%20-%20loi%2015-95%20conso%202019.pdf",
+     "doc_sha256": "691146bb8b91bd75d07aa3a2066ba1274ef03bedda6bbe1ab067920c5f7d5c84",
+     "doc_id": "D691146bb8b",
+     "quote": "1 - Bulletin Officiel n° 4418 du 19 joumada I 1417 (3 octobre 1996), p. 568.",
+     "translation": "1 - Bulletin Officiel No. 4418 of 19 Joumada I 1417 (3 October 1996), p. 568.",
+     "claim_type": "dating_evidence",
+     "law": "Law No. 15-95 forming the Commercial Code (publication)",
+     "effect": "none",
+     "rule_clause": "not_applicable",
+     "passage_date": null,
+     "promulgation_date": null,
+     "in_force_date": "1996-10-03",
+     "date_note": "Publication date of Law 15-95 (footnote to the promulgating dahir in the consolidated text); in force on publication per Art. 735 (C010).",
+     "source_type": "statute_text",
+     "supports": "Law 15-95 was published in Bulletin Officiel No. 4418 of 3 October 1996, the date Book I (including Art. 17) entered into force."
+    },
+    "C012": {
+     "id": "C012",
+     "agent": "Morocco/extractor",
+     "url": "https://oecrsk.ma/docs/Juridique/code%20de%20commerce%20-%20loi%2015-95%20conso%202019.pdf",
+     "doc_sha256": "691146bb8b91bd75d07aa3a2066ba1274ef03bedda6bbe1ab067920c5f7d5c84",
+     "doc_id": "D691146bb8b",
+     "quote": "Article 17 \nLa femme mariée peut exercer le commerce sans autorisation de son \nmari. Toute convention contraire est réputée nulle.",
+     "translation": "Article 17: A married woman may engage in commerce without her husband's authorization. Any agreement to the contrary is deemed void.",
+     "claim_type": "provision_in_force",
+     "law": "Law No. 15-95 forming the Commercial Code, Art. 17 (consolidated version of 19 December 2019)",
+     "effect": "does_not_restrict",
+     "rule_clause": "same_for_both_spouses",
+     "passage_date": null,
+     "promulgation_date": null,
+     "in_force_date": null,
+     "date_note": "Consolidated version dated 19 December 2019; shows Art. 17 unchanged and still in force at that date.",
+     "source_type": "statute_text",
+     "supports": "Art. 17 was still in force, unchanged, in the 2019 consolidation of the Commercial Code (continuity of the not-restricted status)."
+    },
+    "C013": {
+     "id": "C013",
+     "agent": "Morocco/extractor",
+     "url": "https://www.cour-constitutionnelle.ma/Documents/Lois/%D9%82%D8%A7%D9%86%D9%88%D9%86%20%D8%A7%D9%84%D8%A7%D9%84%D8%AA%D8%B2%D8%A7%D9%85%D8%A7%D8%AA%20%D9%88%D8%A7%D9%84%D8%B9%D9%82%D9%88%D8%AF.pdf",
+     "doc_sha256": "4b19f8b523381cd47c20879cc305c68a1336444e9c6272039dab52c81f506e01",
+     "doc_id": "D4b19f8b523",
+     "quote": "كان تعريب القوانين الأساسية التي كان معمولا بها في بعض المحاكم المغربية منذ سنة1913 ، يعتبر أولوية\nقصوى في نجاح سياسة التوحيد والمغرب ة والتعريب سنة  1965  ؛ حيث قامت وزارة العدل بتعميم النصوص \nالمعربة وفي مقدمتها قانون الالتزامات والعقود، وتم توزيعها على المحاكم.",
+     "translation": "The Arabization of the basic laws that had been applied in some Moroccan courts since 1913 was a top priority for the success of the policy of unification, Moroccanization and Arabization in 1965; the Ministry of Justice circulated the Arabized texts, foremost among them the Code of Obligations and Contracts, and distributed them to the courts.",
+     "claim_type": "context",
+     "law": "Code of Obligations and Contracts (1913); unification of the courts (1965)",
+     "effect": "none",
+     "rule_clause": "not_applicable",
+     "passage_date": null,
+     "promulgation_date": null,
+     "in_force_date": null,
+     "date_note": "Shows that the 1913 codes, first applied in the protectorate's modern courts, were generalized to all Moroccan courts with the 1965 unification, so they applied to Moroccan citizens in 1970.",
+     "source_type": "statute_text",
+     "supports": "From the 1965 unification, the 1913 Code of Obligations and Contracts was circulated to and applied by all Moroccan courts, so its Art. 726 applied to Moroccan women in Casablanca on 1 January 1970."
+    },
+    "C014": {
+     "id": "C014",
+     "agent": "Morocco/extractor",
+     "url": "https://www.cesnur.org/2004/moudawana_fr.pdf",
+     "doc_sha256": "1163286506e1e6f44b30519b4699065fed27a905d5dcb2b614e50ea7a6041c86",
+     "doc_id": "D1163286506",
+     "quote": "Article 36 :\nLes droits du mari à l'égard de sa femme sont :\n1° la fidélité ;\n2° l'obéissance conformément aux convenances \n;\n3° l'allaitement au sein, si possible, des enfants \nissus du mariage ;\n4° la charge de veiller à la marche du foyer et à \nson organisation ;\n5° la déférence envers les père, mère, et \nproches parents du mari.",
+     "translation": "Article 36: The husband's rights with respect to his wife are: 1) fidelity; 2) obedience in accordance with propriety; 3) breastfeeding, if possible, the children of the marriage; 4) responsibility for running and organizing the household; 5) deference to the husband's father, mother and close relatives.",
+     "claim_type": "provision_in_force",
+     "law": "Code of Personal Status (Moudawana) of 1957-58, Art. 36",
+     "effect": "does_not_restrict",
+     "rule_clause": "obedience_clause_no_effect",
+     "passage_date": null,
+     "promulgation_date": null,
+     "in_force_date": null,
+     "date_note": "Old Moudawana text as reproduced in the 2004 comparative table (old Moudawana / draft / adopted Family Code); in force until replaced by the 2004 Family Code.",
+     "source_type": "government_publication",
+     "supports": "The 1957 Moudawana gave the husband a right to his wife's obedience, without stating any consequence for her working; under the rule this is an obedience clause, not a restriction."
+    },
+    "C015": {
+     "id": "C015",
+     "agent": "Morocco/extractor",
+     "url": "https://www.cesnur.org/2004/moudawana_fr.pdf",
+     "doc_sha256": "1163286506e1e6f44b30519b4699065fed27a905d5dcb2b614e50ea7a6041c86",
+     "doc_id": "D1163286506",
+     "quote": "Pour éviter toute \néquivoque qui donnerait à \npenser que le travail de la \nfemme est subordonné à \nla consignation de cette \ncondition dans l’acte, car \nc’est son droit de travailler.",
+     "translation": "To avoid any ambiguity that would suggest that the woman's work is subject to recording this condition in the marriage contract, because working is her right.",
+     "claim_type": "comprehensive_statement",
+     "law": "Family Code (Law 70-03), Art. 47 (parliamentary justification for deleting the work-stipulation sentence)",
+     "effect": "does_not_restrict",
+     "rule_clause": "same_for_both_spouses",
+     "passage_date": null,
+     "promulgation_date": null,
+     "in_force_date": null,
+     "date_note": "Justification column of the 2004 comparative table for Art. 47 as adopted by Parliament; the Family Code's dates are not needed because it did not change the status.",
+     "source_type": "government_publication",
+     "supports": "In adopting the 2004 Family Code, Parliament deleted a sentence on stipulating the wife's right to work in the marriage contract precisely because working is her right and is not subject to such a stipulation."
+    },
+    "C016": {
+     "id": "C016",
+     "agent": "Morocco/extractor",
+     "url": "https://adala.justice.gov.ma/api/uploads/2024/02/29/Code%20de%20la%20Famille-1709214478462.pdf",
+     "doc_sha256": "0d89734a6e37d679b7cf3c5ec0d5efab1285497cae792a1ba16927ef7722a8e9",
+     "doc_id": "D0d89734a6e",
+     "quote": "Le mariage est un pacte fondé sur le consentement mutuel en vue \nd'établir une union légale et durable, entre un homme et une femme. Il a \npour but la vie dans la fidélité réciproque, la pureté et la fondation d'une \nfamille stable sous la direction des deux époux, conformément aux \ndispositions du présent Code.",
+     "translation": "Marriage is a pact based on mutual consent to establish a lawful and lasting union between a man and a woman. Its purpose is a life of mutual fidelity, purity and the founding of a stable family under the direction of both spouses, in accordance with this Code.",
+     "claim_type": "provision_in_force",
+     "law": "Family Code (Law 70-03), Art. 4 (consolidated version of 4 February 2016, Ministry of Justice)",
+     "effect": "does_not_restrict",
+     "rule_clause": "same_for_both_spouses",
+     "passage_date": null,
+     "promulgation_date": null,
+     "in_force_date": null,
+     "date_note": "Consolidated text dated 4 February 2016 on the Ministry of Justice portal (adala.justice.gov.ma).",
+     "source_type": "statute_text",
+     "supports": "The current Family Code places the family under the joint direction of both spouses; it contains no husband's authority over the wife's work and no obedience duty."
+    },
+    "C017": {
+     "id": "C017",
+     "agent": "Morocco/extractor",
+     "url": "https://adala.justice.gov.ma/api/uploads/2024/02/29/Code%20de%20la%20Famille-1709214478462.pdf",
+     "doc_sha256": "0d89734a6e37d679b7cf3c5ec0d5efab1285497cae792a1ba16927ef7722a8e9",
+     "doc_id": "D0d89734a6e",
+     "quote": "Article 400 \nPour tout ce qui n'a pas été expressément énoncé dans le présent \nCode, il y a lieu de se référer aux prescriptions du Rite Malékite et/ou \naux conclusions de l'effort jurisprudentiel (Ijtihad), aux fins de donner \nleur expression concrète aux valeurs de justice, d'égalité et de coexistence \nharmonieuse dans la vie commune, que prône l'Islam.",
+     "translation": "Article 400: For anything not expressly stated in this Code, reference shall be made to the prescriptions of the Maliki rite and/or the conclusions of ijtihad, in order to give concrete expression to the values of justice, equality and harmonious coexistence in common life advocated by Islam.",
+     "claim_type": "context",
+     "law": "Family Code (Law 70-03), Art. 400 (residual referral to Maliki doctrine)",
+     "effect": "none",
+     "rule_clause": "not_applicable",
+     "passage_date": null,
+     "promulgation_date": null,
+     "in_force_date": null,
+     "date_note": "The 1957 Moudawana had a similar residual referral to Maliki doctrine (the comparative table, D1163286506, shows old Art. 297 referring to 'l'opinion dominante ou à la jurisprudence constante dans le rite Malékite').",
+     "source_type": "statute_text",
+     "supports": "The Family Code refers courts to Maliki doctrine where it is silent; no source found shows Moroccan courts applying a Maliki rule making a wife's work without consent nushuz with a legal consequence."
+    }
+   },
+   "refusals": [],
+   "check": {
+    "verdicts": {
+     "C001": {
+      "supports": "yes",
+      "effect_correct": true,
+      "dates_supported": "none_recorded",
+      "translation_ok": "yes",
+      "reason": "Quote is Art. 726 text: wife needs husband's authorization to engage her services; he may rescind. Husband veto."
+     },
+     "C002": {
+      "supports": "yes",
+      "effect_correct": true,
+      "dates_supported": "none_recorded",
+      "translation_ok": "yes",
+      "reason": "HCP text states Art. 726 (authorization, termination right) was removed. No date recorded in the claim."
+     },
+     "C003": {
+      "supports": "yes",
+      "effect_correct": true,
+      "dates_supported": "yes",
+      "translation_ok": "yes",
+      "reason": "Footnote states Art. 726 repealed by Law 25.95, Dahir 1.95.153 of 11 Aug 1995, JO 4323 of 6 Sept 1995; in-force = publication is an inference explained in the note."
+     },
+     "C004": {
+      "supports": "yes",
+      "effect_correct": true,
+      "dates_supported": "yes",
+      "translation_ok": "yes",
+      "reason": "French consolidated DOC lists Dahir 1-95-153 (11 Aug 1995) promulgating Law 25-95 repealing Art. 726, BO 4323 of 6 Sept 1995."
+     },
+     "C005": {
+      "supports": "yes",
+      "effect_correct": true,
+      "dates_supported": "yes",
+      "translation_ok": "yes",
+      "reason": "Footnote quotes repealed 1913 Commercial Code Art. 6: married woman may not be a merchant without husband's consent regardless of personal status law. Husband veto over trade."
+     },
+     "C006": {
+      "supports": "yes",
+      "effect_correct": true,
+      "dates_supported": "none_recorded",
+      "translation_ok": "yes",
+      "reason": "HCP text says Art. 6 barred commerce without husband's consent and was removed in the new Commercial Code."
+     },
+     "C007": {
+      "supports": "yes",
+      "effect_correct": true,
+      "dates_supported": "yes",
+      "translation_ok": "yes",
+      "reason": "Dahir text gives adoption 13 May 1996 and promulgation 1 Aug 1996; the quote itself shows no removal of the restriction (that rests on C008/C009)."
+     },
+     "C008": {
+      "supports": "yes",
+      "effect_correct": true,
+      "dates_supported": "yes",
+      "translation_ok": "yes",
+      "reason": "Art. 17 text in Book I; Art. 735 (C010) and BO date (C011) support 3 Oct 1996."
+     },
+     "C009": {
+      "supports": "yes",
+      "effect_correct": true,
+      "dates_supported": "yes",
+      "translation_ok": "yes",
+      "reason": "Art. 733 repeals the 1913 commercial code except Arts 29-54 (Art. 6 not among them). Recorded passage_date 1913-08-12 is the repealed dahir's date, not the repeal law's passage; misleading field though the note explains it."
+     },
+     "C010": {
+      "supports": "yes",
+      "effect_correct": true,
+      "dates_supported": "yes",
+      "translation_ok": "yes",
+      "reason": "Art. 735 text: in force on BO publication; exceptions listed in context concern Books IV, III, V only, not Book I. Date from C011."
+     },
+     "C011": {
+      "supports": "yes",
+      "effect_correct": true,
+      "dates_supported": "yes",
+      "translation_ok": "yes",
+      "reason": "Footnote to the promulgating dahir gives BO 4418 of 3 Oct 1996, p. 568."
+     },
+     "C012": {
+      "supports": "partly",
+      "effect_correct": true,
+      "dates_supported": "none_recorded",
+      "translation_ok": "yes",
+      "reason": "Art. 17 text appears in a consolidated text and the context has no footnote on it, but the 19 Dec 2019 consolidation date is not shown in the context (only in the filename). Rule clause same_for_both_spouses is a loose label for an express removal."
+     },
+     "C013": {
+      "supports": "partly",
+      "effect_correct": true,
+      "dates_supported": "none_recorded",
+      "translation_ok": "yes",
+      "reason": "Quote says the Ministry circulated Arabized basic texts including the DOC to courts in 1965. It does not say the DOC applied in all courts, to Moroccan citizens, or that Art. 726 applied in Casablanca in 1970."
+     },
+     "C014": {
+      "supports": "partly",
+      "effect_correct": true,
+      "dates_supported": "none_recorded",
+      "translation_ok": "yes",
+      "reason": "Art. 36 lists obedience per propriety as a husband's right with no stated consequence for work. But the context's observation links the deleted obedience wording to maintenance, and the quote cannot show no other article attaches a consequence."
+     },
+     "C015": {
+      "supports": "yes",
+      "effect_correct": true,
+      "dates_supported": "none_recorded",
+      "translation_ok": "yes",
+      "reason": "Justification column for Art. 47 as adopted says the sentence was deleted so work is not seen as conditional on a contract stipulation, since working is her right."
+     },
+     "C016": {
+      "supports": "partly",
+      "effect_correct": true,
+      "dates_supported": "none_recorded",
+      "translation_ok": "yes",
+      "reason": "Art. 4 shows joint direction of the family. The claim that the Code has no husband authority over her work and no obedience duty is a universal negative not shown by this article; the 2016 consolidation date is not in the context."
+     },
+     "C017": {
+      "supports": "partly",
+      "effect_correct": true,
+      "dates_supported": "none_recorded",
+      "translation_ok": "yes",
+      "reason": "Art. 400 does refer to the Maliki rite and/or ijtihad where the Code is silent. The statement that no source shows a Maliki nushuz rule applied is a search result, not shown by the quote; Code's entry-into-force date not given."
+     }
+    }
+   },
+   "totals": {
+    "tokens": 103401,
+    "tool_uses": 48,
+    "seconds": 603,
+    "model": "opus (Claude Code subagent)",
+    "fetches": 15,
+    "claims": 17,
+    "refusals": 0,
+    "stop": "done"
+   }
+  },
+  "verifier": {
+   "model": "claude-sonnet-5-5",
+   "history": {
+    "status_on_1970_01_01": {
+     "status": "restricted",
+     "claim_ids": [
+      "C001",
+      "C003"
+     ],
+     "explanation": "DOC Art. 726 required a wife to have her husband's authorization to engage her services and let him terminate the engagement; the 1913 commercial code (Art. 6, per HCP) barred her from trade without his consent. Both are husband's vetoes."
+    },
+    "changes": [
+     {
+      "in_force_date": "1996-10-03",
+      "passage_date": null,
+      "to_status": "not_restricted",
+      "law": "Law 15-95 (Code de commerce), Dahir 1-96-83 of 1 Aug 1996, Arts. 17 and 733",
+      "claim_ids": [
+       "C004",
+       "C005",
+       "C006",
+       "C009"
+      ],
+      "explanation": "Law 15-95 repealed the 1913 commercial code and Art. 17 lets a married wife trade without authorization. The employment veto (DOC Art. 726) had already been repealed by Law 25-95 (promulgated 11 Aug 1995, BO 6 Sept 1995), so the last husband's veto fell on 3 Oct 1996.",
+      "confidence": "medium"
+     }
+    ],
+    "status_on_2024_12_31": "not_restricted",
+    "notes": "Law 25-95 (C002, in force about 6 Sept 1995, inferred from BO date) removed the employment veto but the commercial-code veto remained, so status stayed restricted until 3 Oct 1996. Not seen: the primary 1913 Code de commerce text (art. 6 relied on via HCP, a secondary source) and the original text of Law 25-95; C001 is a secondary web reproduction of Art. 726. Old Mudawana Art. 36 (wife's duty of obedience 'conformément aux convenances') was in force until the 2004 Family Code; I found no stated legal consequence for her working, so coded as an obedience clause with no effect, but I did not check the old maintenance provisions (nushuz-type loss of nafaqa) for a work-specific consequence. The 2004 Family Code dropped the obedience duty (per the 2004 reform comparison document) but I did not quote its text. Continuity after 1996: Art. 17 quoted in a 2025 consolidated text (C007); DOC Art. 726 shown as abrogated in consolidated versions. Many sources say 'Article 6' (HCP) for the old rule; one blog gives other numbers.",
+    "open_questions": [
+     "Primary text of 1913 Code de commerce art. 6 and whether it applied in 1970 unchanged.",
+     "Whether any pre-2004 Mudawana provision attached loss of maintenance to a wife's working without consent.",
+     "Exact entry-into-force clause of Law 25-95."
+    ]
+   },
+   "claims": {
+    "C001": {
+     "id": "C001",
+     "agent": "Morocco/verifier",
+     "url": "https://e-commerce-houda.over-blog.com/pages/Droit-des-obligations-et-des-contrats-marocain-louage-5244052.html",
+     "doc_sha256": "e7b62b25d47876efe78ed08224f2deedabbaca81302da00e2bc6edb6e1ebb669",
+     "doc_id": "De7b62b25d4",
+     "quote": "La femme mariée ne peut engager ses services comme nourrice ou autrement qu'avec l'autorisation de son mari. Ce dernier a le droit de résoudre l'engagement qui aurait été conclu sans son aveu.",
+     "translation": "A married woman may not engage her services as a wet nurse or otherwise except with her husband's authorization. He has the right to terminate an engagement concluded without his consent.",
+     "claim_type": "provision_in_force",
+     "law": "Code des obligations et des contrats (Dahir 12 August 1913), Art. 726 (original text)",
+     "effect": "restricts",
+     "rule_clause": "husband_veto",
+     "passage_date": null,
+     "promulgation_date": null,
+     "in_force_date": null,
+     "date_note": "Original 1913 text; unamended until abrogated by Law 25-95 (see C002 for the abrogation). Secondary web reproduction of the pre-1995 text.",
+     "source_type": "other",
+     "supports": "Before 1995 the DOC required husband's authorization for a wife to hire out her services and let him terminate her contract, in force in 1970."
+    },
+    "C002": {
+     "id": "C002",
+     "agent": "Morocco/verifier",
+     "url": "https://aeh.ma/wp-content/uploads/2022/03/Code-des-Obligations-et-des-Contrats-FR.pdf",
+     "doc_sha256": "82b943b2ec39a4c746ae007a2f286eb60416a25ab1310e9b50065acdc79225b3",
+     "doc_id": "D82b943b2ec",
+     "quote": "Dahir n° 1-95-153 du 13 rabii I 1416 (11 août 1995) portant promulgation de la loi n° 25-95 abrogeant l’article 726 du code des obligations et contrats; Bulletin Officiel n° 4323 du 10 rabii II 1416 (6 septembre 1995), p.602;",
+     "translation": "Dahir no. 1-95-153 of 13 Rabii I 1416 (11 August 1995) promulgating law no. 25-95 repealing article 726 of the Code of Obligations and Contracts; Official Bulletin no. 4323 of 10 Rabii II 1416 (6 September 1995), p. 602.",
+     "claim_type": "amendment_or_repeal",
+     "law": "Law 25-95 (Dahir 1-95-153) repealing DOC Art. 726",
+     "effect": "removes_restriction",
+     "rule_clause": "husband_veto",
+     "passage_date": null,
+     "promulgation_date": "1995-08-11",
+     "in_force_date": "1995-09-06",
+     "date_note": "In force date inferred from publication in the Bulletin officiel of 6 September 1995; the repealing law's own entry-into-force clause was not seen.",
+     "source_type": "statute_text",
+     "supports": "DOC Art. 726 was repealed by Law 25-95, promulgated 11 Aug 1995, published 6 Sept 1995."
+    },
+    "C003": {
+     "id": "C003",
+     "agent": "Morocco/verifier",
+     "url": "https://www.hcp.ma/file/231184/",
+     "doc_sha256": "97595bebeab37ecf27c6fbcf42a9181237e97e9728301606bae2179d21442c5e",
+     "doc_id": "D97595bebea",
+     "quote": "Le code de commerce interdisait par son article 6 à la femme\nl’exercice des activités commerciales sans le consentement de son mari.",
+     "translation": "The commercial code, in its article 6, prohibited a woman from engaging in commercial activities without her husband's consent.",
+     "claim_type": "dating_evidence",
+     "law": "Code de commerce (Dahir 12 August 1913), Art. 6",
+     "effect": "restricts",
+     "rule_clause": "husband_veto",
+     "passage_date": null,
+     "promulgation_date": null,
+     "in_force_date": null,
+     "date_note": "Secondary source (Haut-Commissariat au Plan); primary 1913 text not obtained. Applied until replaced by the 1996 code (see C005).",
+     "source_type": "government_publication",
+     "supports": "Under the 1913 commercial code a wife needed her husband's consent to trade."
+    },
+    "C004": {
+     "id": "C004",
+     "agent": "Morocco/verifier",
+     "url": "https://oriental.eregulations.org/media/code%20de%20commerce%20marocain.pdf",
+     "doc_sha256": "14b634db5a9c779103c80b025e8cf0e41df338badd1f0d52b670027bafe0987a",
+     "doc_id": "D14b634db5a",
+     "quote": "Bulletin officiel n° 4418 du 19 joumada I 1417 (3 octobre 1996) \n \nDahir n° 1-96-83 du 15 rabii 1417 (1er août 1996) portant promulgation de la loi n° 15-95 formant code \nde commerce",
+     "translation": "Official Bulletin no. 4418 of 19 Jumada I 1417 (3 October 1996). Dahir no. 1-96-83 of 15 Rabii 1417 (1 August 1996) promulgating law no. 15-95 forming the commercial code.",
+     "claim_type": "enactment",
+     "law": "Law 15-95, Code de commerce (Dahir 1-96-83)",
+     "effect": "none",
+     "rule_clause": "not_applicable",
+     "passage_date": null,
+     "promulgation_date": "1996-08-01",
+     "in_force_date": "1996-10-03",
+     "date_note": "Publication date 3 Oct 1996 is the entry-into-force date per Art. 735 (see C005).",
+     "source_type": "official_gazette",
+     "supports": "Commercial code promulgated 1 Aug 1996, published 3 Oct 1996."
+    },
+    "C005": {
+     "id": "C005",
+     "agent": "Morocco/verifier",
+     "url": "https://oriental.eregulations.org/media/code%20de%20commerce%20marocain.pdf",
+     "doc_sha256": "14b634db5a9c779103c80b025e8cf0e41df338badd1f0d52b670027bafe0987a",
+     "doc_id": "D14b634db5a",
+     "quote": "Article 735 : La présente loi entre en vigueur à la date de sa publication au Bulletin officiel, sous \nréserve des dispositions ci-après:",
+     "translation": "Article 735: This law enters into force on the date of its publication in the Official Bulletin, subject to the following provisions:",
+     "claim_type": "enactment",
+     "law": "Law 15-95, Art. 735",
+     "effect": "none",
+     "rule_clause": "not_applicable",
+     "passage_date": null,
+     "promulgation_date": null,
+     "in_force_date": "1996-10-03",
+     "date_note": "Publication date 3 Oct 1996: see C004. The exceptions concern books III, IV and V, not Book I (art. 17).",
+     "source_type": "statute_text",
+     "supports": "Book I of the code, including Art. 17, entered into force on publication, 3 October 1996."
+    },
+    "C006": {
+     "id": "C006",
+     "agent": "Morocco/verifier",
+     "url": "https://oriental.eregulations.org/media/code%20de%20commerce%20marocain.pdf",
+     "doc_sha256": "14b634db5a9c779103c80b025e8cf0e41df338badd1f0d52b670027bafe0987a",
+     "doc_id": "D14b634db5a",
+     "quote": "le dahir du 9 ramadan 1331 (12 août 1913) formant code de commerce, à l' exception des articles 29 \nà 54 inclus;",
+     "translation": "the dahir of 9 Ramadan 1331 (12 August 1913) forming the commercial code, except articles 29 to 54 inclusive.",
+     "claim_type": "amendment_or_repeal",
+     "law": "Law 15-95, Art. 733",
+     "effect": "removes_restriction",
+     "rule_clause": "husband_veto",
+     "passage_date": null,
+     "promulgation_date": null,
+     "in_force_date": "1996-10-03",
+     "date_note": "In force date: see C005 and C004.",
+     "source_type": "statute_text",
+     "supports": "The 1913 commercial code (incl. its art. 6 wife rule, articles 29-54 aside) was repealed and replaced by Law 15-95."
+    },
+    "C007": {
+     "id": "C007",
+     "agent": "Morocco/verifier",
+     "url": "https://www.pmp.ma/wp-content/uploads/2025/09/1-%D8%A7%D9%84%D9%82%D8%A7%D9%86%D9%88%D9%86-%D8%B1%D9%82%D9%85-15.95-%D8%A7%D9%84%D9%85%D8%AA%D8%B9%D9%84%D9%82-%D8%A8%D9%85%D8%AF%D9%88%D9%86%D8%A9-%D8%A7%D9%84%D8%AA%D8%AC%D8%A7%D8%B1%D8%A9.pdf",
+     "doc_sha256": "93e4d670f186a4ec5ebc7d8de1972e4036de21e3f49af9d5b4cd9185e20164ae",
+     "doc_id": "D93e4d670f1",
+     "quote": "يحق للمرا ة المتزوجة  ا ن  تمارس التجارة دون ا ن يتوقف ذلك على إذن من زوجها. كل اتفاق مخالف يعتبر  لغيا.",
+     "translation": "A married woman has the right to practice trade without this depending on her husband's permission. Any contrary agreement is void.",
+     "claim_type": "comprehensive_statement",
+     "law": "Law 15-95, Art. 17 (Public Prosecution consolidated text, 2025 upload)",
+     "effect": "does_not_restrict",
+     "rule_clause": "same_for_both_spouses",
+     "passage_date": null,
+     "promulgation_date": null,
+     "in_force_date": null,
+     "date_note": null,
+     "source_type": "government_publication",
+     "supports": "Art. 17 stands in the current consolidated commercial code (amended through Law 54-17 per its footnotes)."
+    },
+    "C008": {
+     "id": "C008",
+     "agent": "Morocco/verifier",
+     "url": "https://www.wipo.int/wipolex/en/legislation/details/19845",
+     "doc_sha256": "9ffc1912a4a45cca0e649636b6ecb4ca06c4848a77507e9fecd39324e5779164",
+     "doc_id": "D9ffc1912a4",
+     "quote": "Code of Obligations and Contracts (promulgated by Dahir of 9 Ramadan 1331 (August 12, 1913), and amended up to Law No. 31-18)",
+     "translation": "Same (title of WIPO Lex page for the consolidated DOC amended up to Law 31-18).",
+     "claim_type": "context",
+     "law": "DOC consolidated up to Law 31-18",
+     "effect": "none",
+     "rule_clause": "not_applicable",
+     "passage_date": null,
+     "promulgation_date": null,
+     "in_force_date": null,
+     "date_note": null,
+     "source_type": "other",
+     "supports": "Recent consolidated DOC; Art. 726 appears as abrogated (see aeh.ma version, C002)."
+    },
+    "C009": {
+     "id": "C009",
+     "agent": "Morocco/verifier",
+     "url": "https://oriental.eregulations.org/media/code%20de%20commerce%20marocain.pdf",
+     "doc_sha256": "14b634db5a9c779103c80b025e8cf0e41df338badd1f0d52b670027bafe0987a",
+     "doc_id": "D14b634db5a",
+     "quote": "Article 17 : La femme mariée peut exercer le commerce sans autorisation de son mari. \nToute convention contraire est réputée nulle.",
+     "translation": "Article 17: A married woman may carry on trade without her husband's authorization. Any contrary agreement is deemed void.",
+     "claim_type": "provision_in_force",
+     "law": "Law 15-95, Art. 17",
+     "effect": "does_not_restrict",
+     "rule_clause": "same_for_both_spouses",
+     "passage_date": null,
+     "promulgation_date": null,
+     "in_force_date": "1996-10-03",
+     "date_note": "In force date: see C004 (publication) and C005 (Art. 735, in force on publication).",
+     "source_type": "statute_text",
+     "supports": "From 1996 a wife may trade without husband's authorization."
+    }
+   },
+   "refusals": [
+    {
+     "tool": "fetch_document",
+     "reason": "HTTP 403; the site requires a human check"
+    },
+    {
+     "tool": "fetch_document",
+     "reason": "HTTP 403; the site requires a human check"
+    },
+    {
+     "tool": "fetch_document",
+     "reason": "HTTP 404"
+    },
+    {
+     "tool": "fetch_document",
+     "reason": "HTTP 404"
+    },
+    {
+     "tool": "record_claim",
+     "reason": "in_force_date 1996-10-03: the year 1996 is not in this quote or in the quotes of C005. Record only dates a quote shows: set it to null, or record a claim whose quote shows the date and name it in date_note (for example 'in force date: see C005')."
+    }
+   ],
+   "check": {
+    "verdicts": {
+     "C001": {
+      "supports": "partly",
+      "effect_correct": true,
+      "dates_supported": "none_recorded",
+      "translation_ok": "yes",
+      "reason": "Context reproduces DOC Art. 726 requiring husband's authorization and letting him rescind the engagement (husband veto). The page is an undated secondary reproduction; it does not show the text is the original 1913 version or that it was in force in 1970."
+     },
+     "C002": {
+      "supports": "yes",
+      "effect_correct": true,
+      "dates_supported": "yes",
+      "translation_ok": "yes",
+      "reason": "Consolidated DOC amendment list shows Law 25-95 repealing Art. 726, Dahir of 11 Aug 1995, BO 4323 of 6 Sept 1995. In-force date equals publication by inference, as the date note says."
+     },
+     "C003": {
+      "supports": "yes",
+      "effect_correct": true,
+      "dates_supported": "none_recorded",
+      "translation_ok": "yes",
+      "reason": "HCP text states the (old) commercial code's art. 6 barred a wife from commerce without her husband's consent and that this was removed in the new code; a husband veto."
+     },
+     "C004": {
+      "supports": "yes",
+      "effect_correct": true,
+      "dates_supported": "yes",
+      "translation_ok": "yes",
+      "reason": "Reference header shows Dahir 1-96-83 of 1 Aug 1996 promulgating Law 15-95, BO 4418 of 3 Oct 1996; in force on publication per Art. 735 (C005)."
+     },
+     "C005": {
+      "supports": "yes",
+      "effect_correct": true,
+      "dates_supported": "yes",
+      "translation_ok": "yes",
+      "reason": "Art. 735: in force on publication; exceptions cover only books III, IV and V, so Book I (art. 17) entered into force on publication, 3 Oct 1996 (C004)."
+     },
+     "C006": {
+      "supports": "yes",
+      "effect_correct": true,
+      "dates_supported": "yes",
+      "translation_ok": "yes",
+      "reason": "Art. 733 repeals and replaces the 1913 commercial code except arts 29-54, so art. 6 (the wife-consent rule, C003) is repealed; in force 3 Oct 1996 per C004/C005."
+     },
+     "C007": {
+      "supports": "yes",
+      "effect_correct": true,
+      "dates_supported": "none_recorded",
+      "translation_ok": "yes",
+      "reason": "Current Arabic consolidated text of Law 15-95 art. 17 (with footnotes to 2018 amendments): a married woman may trade without her husband's permission; contrary agreements void. Translation faithful."
+     },
+     "C008": {
+      "supports": "partly",
+      "effect_correct": true,
+      "dates_supported": "none_recorded",
+      "translation_ok": "yes",
+      "reason": "Quote is only the WIPO Lex title of the DOC consolidated to Law 31-18; it shows the consolidation exists but nothing about Art. 726 being abrogated."
+     },
+     "C009": {
+      "supports": "yes",
+      "effect_correct": true,
+      "dates_supported": "yes",
+      "translation_ok": "yes",
+      "reason": "Art. 17 of Law 15-95: married woman may trade without her husband's authorization, contrary agreements void; in force 3 Oct 1996 per C004/C005."
+     }
+    }
+   },
+   "totals": {
+    "tokens": 67534,
+    "tool_uses": 45,
+    "seconds": 453,
+    "model": "sonnet (Claude Code subagent)",
+    "fetches": 20,
+    "claims": 9,
+    "refusals": 5,
+    "stop": "done"
+   }
+  }
+ },
+ "comparison": {
+  "report_years": 55,
+  "agree": 55,
+  "disagreement_spans": [],
+  "matched_changes": [
+   {
+    "a": "1996-10-03",
+    "b": "1996-10-03",
+    "to_status": "not_restricted",
+    "report_year_gap": 0
+   }
+  ],
+  "changes_only_in_a": [],
+  "changes_only_in_b": []
+ }
+}

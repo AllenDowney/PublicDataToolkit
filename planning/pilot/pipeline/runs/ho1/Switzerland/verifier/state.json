@@ -1,0 +1,98 @@
+{
+ "claims": {
+  "C001": {
+   "id": "C001",
+   "agent": "Switzerland/verifier",
+   "url": "https://zgbor.schulthess.info/sites/default/files/inline-files/altes_eherecht_zgb.pdf",
+   "doc_sha256": "d288b95aefeaa0f4632a25f718122b37c5d321b32303a2f14e916ece814a0931",
+   "doc_id": "Dd288b95aef",
+   "quote": "167. 1 Mit ausdrücklicher oder stillschweigender Bewilligung des Ehemannes ist die Ehefrau\nunter jedem ehelichen Güterstande befugt, einen Beruf oder ein Gewerbe auszuüben.\n2 Verweigert der Ehemann die Bewilligung, so kann die Ehefrau vom Richter zur Ausübung\nermächtigt werden, wenn sie beweist, dass dies im Interesse der ehelichen Gemeinschaft oder\nder Familie geboten ist.",
+   "translation": "167. 1 With the express or tacit permission of the husband, the wife is entitled under any marital property regime to practise a profession or trade. 2 If the husband refuses permission, the wife can be authorized by the judge, if she proves that this is required in the interest of the marital union or the family.",
+   "claim_type": "provision_in_force",
+   "law": "ZGB (Swiss Civil Code) 1907, Art. 167 (old marital law)",
+   "effect": "restricts",
+   "rule_clause": "husband_veto",
+   "passage_date": null,
+   "promulgation_date": null,
+   "in_force_date": null,
+   "date_note": "Text as in the 1907 code; per C002 printed unchanged until 1988.",
+   "source_type": "scholarly",
+   "supports": "Before 1988 a wife needed her husband's permission to take up a profession or trade, with court authorization possible over his refusal."
+  },
+  "C002": {
+   "id": "C002",
+   "agent": "Switzerland/verifier",
+   "url": "https://zgbor.schulthess.info/sites/default/files/inline-files/altes_eherecht_zgb.pdf",
+   "doc_sha256": "d288b95aefeaa0f4632a25f718122b37c5d321b32303a2f14e916ece814a0931",
+   "doc_id": "Dd288b95aef",
+   "quote": "Durch das BG vom 5. Oktober 1984 über die Änderung des ZGB (Wirkungen der Ehe im\nallgemeinen, Ehegüterrecht und Erbrecht, AS 1986 I 122) wurden zahlreiche\nBestimmungen des ZGB von 1907 revidiert. Das Gesetz ist am 1. Januar 1988 in Kraft\ngetreten. Das «alte Eherecht» in der Fassung von 1907, welches nachstehend aufgeführt ist,\nwurde auch im ZGB-Anhang der 37.-42. Auflage der Textausgabe unverändert abgedruckt.",
+   "translation": "By the Federal Act of 5 October 1984 amending the ZGB (effects of marriage in general, matrimonial property law and inheritance law, AS 1986 I 122) numerous provisions of the 1907 ZGB were revised. The Act entered into force on 1 January 1988. The 'old marital law' in the 1907 version, listed below, was also reprinted unchanged in the ZGB annex of the 37th-42nd editions of the text edition.",
+   "claim_type": "enactment",
+   "law": "Federal Act of 5 October 1984 amending the ZGB (AS 1986 I 122)",
+   "effect": "removes_restriction",
+   "rule_clause": "husband_veto",
+   "passage_date": "1984-10-05",
+   "promulgation_date": null,
+   "in_force_date": "1988-01-01",
+   "date_note": null,
+   "source_type": "scholarly",
+   "supports": "Old Art. 167 (1907 text) stayed in force until the revision entered into force on 1 January 1988."
+  },
+  "C003": {
+   "id": "C003",
+   "agent": "Switzerland/verifier",
+   "url": "https://www.fedlex.admin.ch/filestore/fedlex.data.admin.ch/eli/cc/24/233_245_233/20240101/de/pdf-a/fedlex-data-admin-ch-eli-cc-24-233_245_233-20240101-de-pdf-a.pdf",
+   "doc_sha256": "745fed1bfc0aa39300d62002abd31481db6e5097a6d56e09b0a2307b9d7efbf0",
+   "doc_id": "D745fed1bfc",
+   "quote": "Art. 167 \nBei der Wahl und Ausübung seines Berufes oder Gewerbes nimmt jeder \nEhegatte auf den andern und das Wohl der ehelichen Gemeinschaft \nRücksicht.",
+   "translation": "Art. 167: In choosing and practising his or her profession or trade, each spouse shall take account of the other and of the welfare of the marital union.",
+   "claim_type": "provision_in_force",
+   "law": "ZGB, Art. 167 (consolidated version of 1 January 2024)",
+   "effect": "does_not_restrict",
+   "rule_clause": "same_for_both_spouses",
+   "passage_date": null,
+   "promulgation_date": null,
+   "in_force_date": null,
+   "date_note": "Consolidated text valid 1 Jan 2024; the 1988 entry into force is shown by C002.",
+   "source_type": "statute_text",
+   "supports": "Current Art. 167 applies the same consideration duty to each spouse and requires no permission, so there is no restriction."
+  }
+ },
+ "history": {
+  "status_on_1970_01_01": {
+   "status": "restricted",
+   "claim_ids": [
+    "C001",
+    "C002"
+   ],
+   "explanation": "Art. 167 ZGB (1907 text, unchanged until 1988) required the husband's express or tacit permission for the wife's profession or trade; a court could authorize her over his refusal, which still counts as a husband's veto."
+  },
+  "changes": [
+   {
+    "in_force_date": "1988-01-01",
+    "passage_date": "1984-10-05",
+    "to_status": "not_restricted",
+    "law": "Federal Act of 5 October 1984 amending the ZGB (AS 1986 I 122), new Art. 167 ZGB",
+    "claim_ids": [
+     "C002",
+     "C003"
+    ],
+    "explanation": "New Art. 167 imposes a mutual duty of consideration on each spouse and removes the husband's permission requirement.",
+    "confidence": "high"
+   }
+  ],
+  "status_on_2024_12_31": "not_restricted",
+  "notes": "Federal law applies in Zurich. The 1970-1987 text is taken from the 1907 text as reprinted in a Schulthess ZGB-Anhang document (scholarly/publisher reprint, not an official 1970 consolidation); it states the old text was reprinted unchanged, which I rely on for no amendment in 1970-1987. Current Art. 167 is from the Fedlex consolidation of 1 Jan 2024. Promulgation date and the referendum (I recall a popular vote of 22 September 1985) were not sourced. The old Art. 160 (husband head of the community) and Art. 161 (wife supports husband) were obedience-type clauses without stated consequence for work; not coded. Art. 163 and later obligations are mutual.",
+  "open_questions": [
+   "Official gazette (AS 1986 122) not fetched; passage date from a secondary reprint.",
+   "Referendum date and promulgation date not sourced."
+  ]
+ },
+ "fetches": 6,
+ "refusals": [
+  {
+   "tool": "fetch_document",
+   "reason": "HTTP 503; the site requires a human check"
+  }
+ ]
+}

@@ -1,0 +1,121 @@
+{
+ "C001": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "yes",
+  "reason": "Art. 446 caput text shows presumed authorization with spousal opposition and judicial override only for the wife; husband veto under clause 1 (court override still counts). Context shows it later revoked by Lei 7.855/1989."
+ },
+ "C002": {
+  "supports": "partly",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "yes",
+  "reason": "Sole paragraph lets husband seek termination of her contract: husband veto clause 1. But the context does not show it was in force on 1 January 1970 or its 1943 origin, only that it was later revoked by MP 89 and Lei 7.855 of 1989."
+ },
+ "C003": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Art. 13 expressly revokes art. 446 CLT; Art. 12 says in force on publication, DOU 25.10.1989; dated 24 Oct 1989."
+ },
+ "C004": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Art. 11 revokes art. 446 CLT; Art. 10 in force on publication, DOU 25.9.1989; signed 22 Sept 1989."
+ },
+ "C005": {
+  "supports": "partly",
+  "effect_correct": true,
+  "dates_supported": "no",
+  "translation_ok": "yes",
+  "reason": "Text of Art. 226 par. 5 (equal exercise of conjugal rights and duties) is shown and plausibly a general provision under rule 12, but no source is shown reading it as ending CLT 446's veto, and CLT 446 remained on the books until 1989. The quoted C007 line only shows the 5 Oct 1988 signing date, not entry into force."
+ },
+ "C006": {
+  "supports": "partly",
+  "effect_correct": true,
+  "dates_supported": "no",
+  "translation_ok": "yes",
+  "reason": "Art. 5 I text is shown (men and women equal in rights and obligations), a general equality clause, but nothing in the context ties it to employment or shows a source reading it as ending the CLT husband veto. Entry into force on 5 Oct 1988 is not shown; the C007 quote shows only the signing date."
+ },
+ "C007": {
+  "supports": "partly",
+  "effect_correct": true,
+  "dates_supported": "no",
+  "translation_ok": "yes",
+  "reason": "The quote shows the Constitution signed at Brasilia on 5 Oct 1988 (promulgation). That it took effect on that date is not shown in the quote or context."
+ },
+ "C008": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "yes",
+  "reason": "New Art. 242 lists only acts of property and obligation and no longer includes exercising a profession; Art. 246 lets a wife in a lucrative profession do all acts inherent to it. Husband authorization no longer applies to work under the Civil Code. Date note's reference to C009 (45 days after publication) is borne out."
+ },
+ "C009": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Art. 4 gives entry into force 45 days after publication and revokes contrary provisions; dated 27 Aug 1962; DOU of 3.9.1962 puts entry into force in 1962."
+ },
+ "C010": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "yes",
+  "reason": "Art. 1 item 4 requires husband's authorization by public deed for a married woman to trade in her own name: a husband's veto under clause 1. The claim itself leaves 1970 applicability to C011. Context shows Part One revoked by Lei 10.406 of 2002."
+ },
+ "C011": {
+  "supports": "partly",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "The quote shows the opinion reading Lei 4.121/1962 as derogating Civil Code 242 VII and Commercial Code art. 1(4) and art. 28, so a married woman may trade without authorization. The context shown does not show the 9 April 1965 approval by the President or that the opinion binds the federal administration and the registry. The 1962 date is shown via C009."
+ },
+ "C012": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "yes",
+  "reason": "Art. 1.642 I gives husband and wife alike free power over acts necessary to their profession, whatever the property regime, with no spousal authorization. Compiled text, so current."
+ },
+ "C013": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "yes",
+  "reason": "Art. 1.567 gives joint direction of the conjugal partnership, with either spouse able to go to the judge on disagreement; no husband headship."
+ },
+ "C014": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Art. 2.044 enters into force one year after publication; Art. 2.045 revokes the 1916 Civil Code and Part One of the Commercial Code; the page shows DOU of 11.1.2002 and the 10 Jan 2002 date, so January 2003 follows."
+ },
+ "C015": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "The passage says the author, citing Cassar, holds art. 446 CLT was tacitly revoked after Lei 4.121/62; it also records the express revocation in 1989, so it is rightly a competing reading. 1962 date comes from C009. Translation keeps the source's 466 typo with a [sic]."
+ },
+ "C016": {
+  "supports": "partly",
+  "effect_correct": false,
+  "dates_supported": "no",
+  "translation_ok": "yes",
+  "reason": "The quote is a general statement that the 1988 Constitution revoked various unequal legal provisions. It does not name CLT art. 446 or any employment veto, and the same article says art. 446 was expressly revoked in 1989, so it does not read the Constitution as ending the veto on 5 Oct 1988. The 1988 entry-into-force date is not shown by the C007 quote (signing date only)."
+ },
+ "C017": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "The article says CLT art. 446 presumed authorization with spousal opposition and a judicial remedy, that the 1962 Statute modified the 1916 Civil Code, and that the article was finally revoked in 1989. Exact 1989 dates are shown by C003 and C004."
+ }
+}

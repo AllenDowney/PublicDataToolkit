@@ -1,0 +1,37 @@
+{
+ "C001": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "n/a",
+  "reason": "Art. 117 lets only the husband object to the wife's profession or business, with court decision on disagreement: a husband's veto even with court override. No dates recorded; the date note's 1950 entry into force is not shown in this context."
+ },
+ "C002": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "n/a",
+  "reason": "Art. 73 gives either spouse the same freedom and the same right to object on serious grounds; symmetrical, so not a restriction. Dates come from C005 (6 July 1987) and C004 (in force 3 Aug 1988)."
+ },
+ "C003": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "n/a",
+  "reason": "Art. 253 repeals Titles III-VI (among others) of Book 1 of the Civil Code; C001's context places Art. 117 just before Title VI, so within the repealed titles, and Art. 73 is marked (117a). Dates via C005 and C004."
+ },
+ "C004": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "n/a",
+  "reason": "Supreme Court decision states the Family Code took effect on 3 August 1988, one year after publication on 4 August 1987."
+ },
+ "C005": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "n/a",
+  "reason": "Signature clause of EO 209 shows it was done in Manila on 6 July 1987."
+ }
+}

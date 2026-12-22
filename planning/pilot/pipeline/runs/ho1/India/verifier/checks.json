@@ -1,0 +1,23 @@
+{
+ "C001": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "n/a",
+  "reason": "Art. 16(2) text matches the quote: no sex-based ineligibility or discrimination in State employment, and no marital veto. The claim itself says it covers State employment only and is indirect evidence for general law."
+ },
+ "C002": {
+  "supports": "partly",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "n/a",
+  "reason": "s. 4 text matches the quote and presupposes married women's own employment or trade. The claim that s. 2 excludes Hindu, Muslim, Buddhist, Sikh and Jain marriages is not shown in the context, which only includes the end of s. 2 (the State Government's power to exempt)."
+ },
+ "C003": {
+  "supports": "partly",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "n/a",
+  "reason": "A 13 May 2026 news report confirms the Supreme Court (Nath and Mehta JJ.) held that a wife's career is not cruelty or desertion. That is a secondary report of one matrimonial holding, not a comprehensive statement that no written restriction on her work exists."
+ }
+}

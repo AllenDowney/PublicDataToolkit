@@ -1,0 +1,37 @@
+{
+ "C001": {
+  "supports": "partly",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "n/a",
+  "reason": "Quote shows married women could not sign legal documents or take loans without the husband's permission until the 2004 Act; employment or trade is not mentioned, so the veto over work is an inference from general incapacity. It also does not name Roman-Dutch law as the source of the rule."
+ },
+ "C002": {
+  "supports": "partly",
+  "effect_correct": false,
+  "dates_supported": "none_recorded",
+  "translation_ok": "n/a",
+  "reason": "Kgari shows that marital power kept a wife from an order barring her husband from interfering with the family businesses. The context frames this as his administration of the joint estate (property control), not a veto over her taking work or a trade, so husband_veto goes beyond the quote."
+ },
+ "C003": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "n/a",
+  "reason": "Quoted s.4 abolishes both existing and future marital power, and the adjacent s.5 says the abolition removes the restrictions on the wife's legal capacity. That supports removes_restriction. No dates are recorded."
+ },
+ "C004": {
+  "supports": "partly",
+  "effect_correct": true,
+  "dates_supported": "no",
+  "translation_ok": "n/a",
+  "reason": "'Prior to 2005' refers to the High Court Rules on writs of summons, not explicitly to the Act's commencement. It only indirectly hints that the marital-power regime ended in 2005 and does not establish the Act's in-force year."
+ },
+ "C005": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "n/a",
+  "reason": "The 2024 report states that the Act abolished marital power, made married women full legal persons and equal partners, and that the remaining consent requirements apply equally to both spouses. Employment is not mentioned specifically."
+ }
+}

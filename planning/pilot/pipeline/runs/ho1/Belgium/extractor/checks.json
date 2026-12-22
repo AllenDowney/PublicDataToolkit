@@ -1,0 +1,72 @@
+{
+ "C001": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Commentary says former art. 215 from the 30 April 1958 law gave each spouse the right to exercise a profession without the other's agreement; law date shown."
+ },
+ "C002": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "yes",
+  "reason": "'Comme auparavant' recourse belongs to the spouse harmed (or children), so it is reciprocal, not a husband's veto."
+ },
+ "C003": {
+  "supports": "partly",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Art. 216 text shows equal right with reciprocal recourse; the claim that the law replaced arts 212-226septies is not shown in the quote or context. Law date 14 July 1976 comes from the law's name; in-force date is in C004."
+ },
+ "C004": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Quote gives publication 18 Sept 1976 and application from 28 Sept 1976; the 14 July 1976 date is the law's name."
+ },
+ "C005": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Context says arts 212-224 apply from 28 Sept 1976 to earlier marriages continuing afterwards."
+ },
+ "C006": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "1932 law required husband's express authorization with court override (husband veto); next paragraph shows 1958 law ended it. Date 20 July 1932 in quote."
+ },
+ "C007": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "1958 law gave married woman the right to exercise a profession without spouse's consent, with court recourse; removes the 1932 requirement. Law date in quote."
+ },
+ "C008": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Husband's express agreement only governed whether her professional debts bound community and husband, not her right to work; noted not coded."
+ },
+ "C009": {
+  "supports": "partly",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "yes",
+  "reason": "Art. 216 text with <L 14-07-1976> tag shown and equal; but the 10 August 2012 consolidation date is not visible in the context, so 'as of 2012' is unshown."
+ },
+ "C010": {
+  "supports": "partly",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "yes",
+  "reason": "Current text (page dated December 2026) shows equal right with reciprocal recourse; coverage through 31 Dec 2024 is an inference, and the date of the family-court amendment is not shown."
+ }
+}

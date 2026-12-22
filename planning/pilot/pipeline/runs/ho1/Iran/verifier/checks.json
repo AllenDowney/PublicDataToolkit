@@ -1,0 +1,30 @@
+{
+ "C001": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "yes",
+  "reason": "The quote is the text of Civil Code Art. 1117 as published on the site: the husband may bar his wife from a profession or trade contrary to family interests or the dignity of either spouse. That is a husband's veto. The page is undated, so it shows the current text but no period of force."
+ },
+ "C002": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "yes",
+  "reason": "The judicial-session record dated 1388/02/25 (Qom) shows Art. 1117 treated as in force and applied in 2009. The commissions read it as limiting the husband's veto to jobs contrary to family interests or dignity. No dates are recorded in the date fields; the date note matches the context."
+ },
+ "C003": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "yes",
+  "reason": "The blog quotes Family Protection Law 1353, Art. 18: the husband may bar the wife's work with court approval, and the wife may make the same request. The context shows the court bars the husband only if family livelihood is not disrupted, so the power is not symmetric and the husband's veto (court-mediated) still counts. The secondary source shows the 1353 law but not its in-force date or its later status. The source text's typo 'با' for 'یا' is rendered correctly."
+ },
+ "C004": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "yes",
+  "reason": "The context shows advisory opinion 7/97/2125 dated 1398/05/22 interpreting Art. 1117 (family interests read by custom; government and common jobs not contrary per se; the right can be waived in the marriage contract), so Art. 1117 was treated as in force in 2019. The context also says a wife who defies a court ban on her work may lose maintenance under Art. 1108. The bracketed gloss in the translation is supported by the context."
+ }
+}

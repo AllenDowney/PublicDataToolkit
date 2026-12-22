@@ -1,0 +1,166 @@
+{
+ "claims": {
+  "C001": {
+   "id": "C001",
+   "agent": "Botswana/verifier",
+   "url": "https://scielo.org.za/scielo.php?script=sci_arttext&pid=S0018-229X2022000100006",
+   "doc_sha256": "e4f7e250024a68335acc4efb330754e11c105160bfd712ace3ad503324f6c2c3",
+   "doc_id": "De4f7e25002",
+   "quote": "Until the ascendance of the AMPA in 2004, married women in Botswana were considered minors who could not sign legal documents, acquire loans or even apply for their own national identity cards (ID) without their husband's permission.",
+   "translation": "same",
+   "claim_type": "comprehensive_statement",
+   "law": "Roman-Dutch common law marital power (received law), before the Abolition of Marital Power Act 2004",
+   "effect": "restricts",
+   "rule_clause": "husband_veto",
+   "passage_date": null,
+   "promulgation_date": null,
+   "in_force_date": null,
+   "date_note": "Secondary scholarly source; general statement about capacity, does not mention employment or trade specifically.",
+   "source_type": "scholarly",
+   "supports": "Married women under marital power needed husband's permission for legal acts until the 2004 Act; employment not expressly mentioned."
+  },
+  "C002": {
+   "id": "C002",
+   "agent": "Botswana/verifier",
+   "url": "https://ubrisa.ub.bw/bitstream/handle/10311/2275/Maripe%2C%20B..pdf?sequence=1",
+   "doc_sha256": "62f7252cf177da4b9f0445c352ff03191b61abcbf9a93b363b885c59a4fc84ae",
+   "doc_id": "D62f7252cf1",
+   "quote": "The court held that by reason of the marital power in favour of the husband, the order sought was incompetent.",
+   "translation": "same",
+   "claim_type": "provision_in_force",
+   "law": "Kgari v Kgari [1996] BLR 489 (Roman-Dutch marital power), as described by Maripe, UBLJ 2016",
+   "effect": "restricts",
+   "rule_clause": "husband_veto",
+   "passage_date": null,
+   "promulgation_date": null,
+   "in_force_date": null,
+   "date_note": "Case dated 1996 by citation in the article; secondary description of the case.",
+   "source_type": "scholarly",
+   "supports": "A wife running family businesses could not obtain an order stopping her husband interfering with them, because of his marital power: a husband's control over her trade, applied by a court in 1996."
+  },
+  "C003": {
+   "id": "C003",
+   "agent": "Botswana/verifier",
+   "url": "https://ubrisa.ub.bw/bitstream/handle/10311/2275/Maripe%2C%20B..pdf?sequence=1",
+   "doc_sha256": "62f7252cf177da4b9f0445c352ff03191b61abcbf9a93b363b885c59a4fc84ae",
+   "doc_id": "D62f7252cf1",
+   "quote": "“4 (1) Subject to the provisions of this Act-\n(a) the common law rule in terms of which a husband acquires \nthe marital power over the person and property of his wife is \nhereby abolished; and\n(b) the marital power which a husband had over the person and \nproperty of his wife immediately before the commencement of \nthe Act is hereby abolished.",
+   "translation": "same",
+   "claim_type": "amendment_or_repeal",
+   "law": "Abolition of Marital Power Act 2004 (Act 34 of 2004), s. 4",
+   "effect": "removes_restriction",
+   "rule_clause": "not_applicable",
+   "passage_date": null,
+   "promulgation_date": null,
+   "in_force_date": null,
+   "date_note": "Commencement date not in this quote; see the 2005 date in the next claim.",
+   "source_type": "scholarly",
+   "supports": "The Act abolished the husband's marital power, existing and future (quoted in a journal article)."
+  },
+  "C004": {
+   "id": "C004",
+   "agent": "Botswana/verifier",
+   "url": "https://ubrisa.ub.bw/bitstream/handle/10311/2275/Maripe%2C%20B..pdf?sequence=1",
+   "doc_sha256": "62f7252cf177da4b9f0445c352ff03191b61abcbf9a93b363b885c59a4fc84ae",
+   "doc_id": "D62f7252cf1",
+   "quote": "Prior to 2005, the Rules of Court 72 which regulate the conduct of civil \nlitigation in the High Court provided that every writ of summons should contain \nparticulars about the parties’ marital status",
+   "translation": "same",
+   "claim_type": "dating_evidence",
+   "law": "Abolition of Marital Power Act 2004",
+   "effect": "none",
+   "rule_clause": "not_applicable",
+   "passage_date": null,
+   "promulgation_date": null,
+   "in_force_date": "2005",
+   "date_note": "Year only: the article implies the Act operated from 2005; other (unfetched) sources give 1 May 2005.",
+   "source_type": "scholarly",
+   "supports": "Marital power regime ended in 2005."
+  },
+  "C005": {
+   "id": "C005",
+   "agent": "Botswana/verifier",
+   "url": "https://equalitynow.org/wp-content/uploads/2024/05/EN-Africa-Family-Laws-Botswana.pdf",
+   "doc_sha256": "b6c08e03ceae322f51f59d4b7953e1beaa722f30c41bcf1b44be3576985daa12",
+   "doc_id": "Db6c08e03ce",
+   "quote": "The Act has abolished the marital power doctrine and established married women as full legal persons and equal partners in their marriages. Spousal consent is still required for certain legal transactions, such as the disposal of jointly owned property where the marriage is in community of property, but this requirement applies equally to husbands and wives.",
+   "translation": "same",
+   "claim_type": "comprehensive_statement",
+   "law": "Abolition of Marital Power Act 2004",
+   "effect": "does_not_restrict",
+   "rule_clause": "same_for_both_spouses",
+   "passage_date": null,
+   "promulgation_date": null,
+   "in_force_date": null,
+   "date_note": "Recent (2024) NGO report stating current law.",
+   "source_type": "international_or_ngo_report",
+   "supports": "Law as of 2024: marital power abolished; remaining consent rules apply equally to both spouses."
+  }
+ },
+ "history": {
+  "status_on_1970_01_01": {
+   "status": "restricted",
+   "claim_ids": [
+    "C001",
+    "C002"
+   ],
+   "explanation": "Received Roman-Dutch marital power applied to civil marriages in Gaborone; wives needed husband's permission for legal acts and could not get a court order against husband's interference with their businesses (Kgari, 1996). No source quoted says expressly that she needed consent to take employment, so this is an inference from marital power."
+  },
+  "changes": [
+   {
+    "in_force_date": "2005",
+    "passage_date": null,
+    "to_status": "not_restricted",
+    "law": "Abolition of Marital Power Act 2004 (Act 34 of 2004), s. 4-5",
+    "claim_ids": [
+     "C003",
+     "C004",
+     "C005"
+    ],
+    "explanation": "Act abolished marital power and removed restrictions on wife's legal capacity; remaining consent rules apply to both spouses equally. Exact day (1 May 2005 per unfetched search summaries) not shown in any fetched quote.",
+    "confidence": "medium"
+   }
+  ],
+  "status_on_2024_12_31": "not_restricted",
+  "notes": "Could not fetch the Act's own text (e-laws, policyvault failed) or the Joina v Modikwa judgment; relied on scholarly quotes of s.4. Joina suggests a wife worked as an accounts clerk, so employment itself may never have been legally barred; the 1970-2005 restricted coding is therefore uncertain. Customary-law marriages excluded from the Act (s.3) but customary law is unwritten and does not count. Continuity to 2024 rests on a 2024 Equality Now report, not a consolidated text.",
+  "open_questions": [
+   "Did marital power in Botswana require husband's consent specifically for employment or trade? Could be unknown/not restricted instead.",
+   "Exact commencement date 1 May 2005 needs a primary quote.",
+   "Text of Joina and Associates v Modikwa [1999] 1 BLR 475."
+  ]
+ },
+ "fetches": 16,
+ "refusals": [
+  {
+   "tool": "fetch_document",
+   "reason": "Network error: ConnectError"
+  },
+  {
+   "tool": "fetch_document",
+   "reason": "Network error: ConnectError"
+  },
+  {
+   "tool": "fetch_document",
+   "reason": "Network error: ConnectError"
+  },
+  {
+   "tool": "fetch_document",
+   "reason": "Network error: ConnectError"
+  },
+  {
+   "tool": "fetch_document",
+   "reason": "HTTP 410"
+  },
+  {
+   "tool": "fetch_document",
+   "reason": "HTTP 403; the site requires a human check"
+  },
+  {
+   "tool": "fetch_document",
+   "reason": "HTTP 403; the site requires a human check"
+  },
+  {
+   "tool": "fetch_document",
+   "reason": "HTTP 409"
+  }
+ ]
+}

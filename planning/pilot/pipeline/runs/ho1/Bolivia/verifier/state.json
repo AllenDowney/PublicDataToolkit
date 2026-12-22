@@ -1,0 +1,409 @@
+{
+ "claims": {
+  "C001": {
+   "id": "C001",
+   "agent": "Bolivia/verifier",
+   "url": "https://www.lexivox.org/norms/BO-COD-18341113.html",
+   "doc_sha256": "cd0b06a5a6e43f20677a90dad93181fe62c941f8dced42c38fbebbfee2d54f32",
+   "law": "Código Mercantil of 13 November 1834, Art. 3",
+   "doc_id": "Dcd0b06a5a6",
+   "source_type": "statute_text",
+   "effect": "restricts",
+   "quote": "La mu*er casada mayor de veinte años podrá ser comerciante, siempre que la autorize [su marido por escritura pública, ó bien cuando se halle separada de él por sentencia ejecutoriada en juicio de divorcio.",
+   "promulgation_date": "1834-11-13",
+   "passage_date": null,
+   "supports": "Under the 1834 Commercial Code, a married woman needed her husband's authorization to be a merchant; this conflicts with the general 1936 rule and was not expressly repealed until the 1977 Commercial Code.",
+   "claim_type": "provision_in_force",
+   "translation": "A married woman over twenty may be a merchant provided her husband authorizes her by public deed, or when she is separated from him by final divorce judgment.",
+   "in_force_date": null,
+   "date_note": "1834 code; abrogated by 1977 Commercial Code, see C003 and C004",
+   "rule_clause": "husband_veto",
+   "revisions": [
+    {
+     "date_note": "1834 code; still in force in 1970 because abrogated only in 1977 (see C004); not repealed by 1936 decree on the face of its text"
+    }
+   ]
+  },
+  "C002": {
+   "id": "C002",
+   "agent": "Bolivia/verifier",
+   "url": "https://www.lexivox.org/norms/BO-COD-DL10426.html",
+   "doc_sha256": "958c295406932cdd337c7ee2a1b76948be1723bc4dbf507e7a928c6c9b7cf989",
+   "passage_date": null,
+   "claim_type": "provision_in_force",
+   "supports": "The Family Code lets the husband obtain a restriction or ban on his wife's profession or trade; a one-sided objection right (with court involvement) counts as a husband's veto.",
+   "promulgation_date": null,
+   "translation": "Art. 99 (Practice of a profession or trade). Each spouse may freely practise the profession or trade he or she chooses or chose before marriage, unless one of them obtains, in the interest of the family community, an express prohibition against the other. In particular the husband may obtain that the wife's practice of a certain profession or trade be restricted or not permitted, for reasons of morality or when the function assigned to her by the preceding article is gravely harmed.",
+   "rule_clause": "husband_veto",
+   "doc_id": "D958c295406",
+   "quote": "Artículo 99°.- (Ejercicio de una profesion u oficio) \nCada cónyuge puede ejercer libremente la profesión u oficio que elija o haya elegido antes del matrimonio, salvo que uno de ellos obtenga, en interés de la comunidad familiar, una prohibición expresa respecto al otro.\n\nEn particular el marido puede obtener que se restrinja o no se permita a la mujer el ejercicio de cierta profesión u oficio, por razones de moralidad o cuando resulte gravemente perjudicada la función que le señala el articulo anterior.",
+   "law": "Código de Familia (DL 10426), Art. 99",
+   "in_force_date": null,
+   "date_note": "in force 2 April 1973 per Art. 480 (see C008, date in words); promulgated 23 August 1972",
+   "effect": "creates_restriction",
+   "source_type": "statute_text",
+   "revisions": [
+    {
+     "in_force_date": "1973-04-02",
+     "promulgation_date": "1972-08-23",
+     "date_note": "promulgation: the code is dated La Paz, 23 August 1972; entry into force 2 April 1973 per Art. 480, see C006"
+    }
+   ]
+  },
+  "C003": {
+   "id": "C003",
+   "agent": "Bolivia/verifier",
+   "url": "https://www.asfi.gob.bo/sites/default/files/2025-08/C%C3%B3digo%20de%20Comercio.pdf",
+   "doc_sha256": "a1e37fa6b715e006010cbc3f1520e712aaf88022db264972bff467475f6a523d",
+   "doc_id": "Da1e37fa6b7",
+   "quote": "Art. 4º.- Abrógase el Código Mercantil de 13 de noviembre de 1834, sus Leyes complementarias y modificatorias, derogándose todas las disposiciones contrarias al presente Código.",
+   "translation": "Art. 4. The Commercial Code of 13 November 1834, its complementary and amending laws, is abrogated, and all provisions contrary to this Code are repealed.",
+   "claim_type": "amendment_or_repeal",
+   "law": "Decreto Ley 14379 (Código de Comercio), Art. 4",
+   "effect": "removes_restriction",
+   "rule_clause": "husband_veto",
+   "passage_date": null,
+   "promulgation_date": null,
+   "in_force_date": null,
+   "date_note": "Decree dated 25 Feb 1977 (see text of same document: 'veinticinco días del mes de febrero de mil novecientos setenta y siete'); Art. 2 note says in force 1 Jan 1978; neither year is in this quote",
+   "source_type": "statute_text",
+   "supports": "The 1834 Commercial Code (Art. 3 marital authorization for merchants) was abrogated by the 1977 Commercial Code."
+  },
+  "C004": {
+   "id": "C004",
+   "agent": "Bolivia/verifier",
+   "url": "https://www.asfi.gob.bo/sites/default/files/2025-08/C%C3%B3digo%20de%20Comercio.pdf",
+   "doc_sha256": "a1e37fa6b715e006010cbc3f1520e712aaf88022db264972bff467475f6a523d",
+   "doc_id": "Da1e37fa6b7",
+   "quote": "Art. 2º El Código de Comercio entrará en vigencia en todo el territorio de la República a partir del 6 de agosto del presente año. (Vigente desde el lo. de enero de 1978).",
+   "translation": "Art. 2. The Commercial Code enters into force throughout the Republic from 6 August of this year. (In force since 1 January 1978).",
+   "claim_type": "enactment",
+   "law": "Decreto Ley 14379 (Código de Comercio), Art. 2",
+   "effect": "none",
+   "rule_clause": "not_applicable",
+   "passage_date": null,
+   "promulgation_date": null,
+   "in_force_date": "1978-01-01",
+   "date_note": "Consolidated note states in force from 1 January 1978; decree itself dated 25 Feb 1977",
+   "source_type": "statute_text",
+   "supports": "Commercial Code replacing the 1834 code took effect 1 Jan 1978 per the consolidated note."
+  },
+  "C005": {
+   "id": "C005",
+   "agent": "Bolivia/verifier",
+   "url": "https://www.lexivox.org/norms/BO-L-996.html",
+   "doc_sha256": "2bd37429b0920b03b5aa58a21aeca1abba83fd9de5a06b7d0bf66f496321dca8",
+   "doc_id": "D2bd37429b0",
+   "quote": "Artículo 3º.- (Trato Jurídico) Los miembros de la familia gozan de un trato jurídico igualitario en la regulación de la relaciones conyugales y de filiación, así como en el ejercicio de la autoridad de los padres y en otras situaciones similares, eliminándose toda mención o criterio discriminatorio que sea incompatible con el valor y dignidad esencial de la persona humana.",
+   "translation": "Art. 3 (Legal treatment). Family members enjoy equal legal treatment in regulating spousal and filiation relations ... eliminating any discriminatory mention or criterion incompatible with the essential value and dignity of the human person.",
+   "claim_type": "context",
+   "law": "Ley 996 (4 April 1988), amending Código de Familia Art. 3",
+   "effect": "none",
+   "rule_clause": "not_applicable",
+   "passage_date": null,
+   "promulgation_date": null,
+   "in_force_date": null,
+   "date_note": "Ley 996 of 4 April 1988 per document title; Art. 99 not among the listed amendments",
+   "source_type": "statute_text",
+   "supports": "In 1988 the Code was raised to statute; a general equality article was added but Art. 99 was not expressly amended."
+  },
+  "C006": {
+   "id": "C006",
+   "agent": "Bolivia/verifier",
+   "url": "https://www.lexivox.org/norms/BO-DS-19361024-1.xhtml",
+   "doc_sha256": "f6c6ac1a55c87ffb8c03fe560af5d39d50804abda004937bcbd9e0bdfba5d7bc",
+   "doc_id": "Df6c6ac1a55",
+   "quote": "La mujer tiene el pleno goce de los derechos civiles, puede ejercer profesión o industria lícita y ocupar las funciones, cargos o empleos para cuyo desempeño la Constitución no exige otro requisito que la idoneidad.",
+   "translation": "A woman has full enjoyment of civil rights, may practise a lawful profession or industry and hold the functions, posts or jobs for which the Constitution requires no other qualification than fitness.",
+   "claim_type": "provision_in_force",
+   "law": "Decreto Ley of 24 October 1936 (derechos civiles de la mujer), Art. 1",
+   "effect": "does_not_restrict",
+   "rule_clause": "not_applicable",
+   "passage_date": null,
+   "promulgation_date": null,
+   "in_force_date": null,
+   "date_note": "Decree dated 24 October 1936 per the document title and heading; year not in quote",
+   "source_type": "statute_text",
+   "supports": "A general 1936 provision lets women practise professions or industry and hold jobs, without husband permission."
+  },
+  "C007": {
+   "id": "C007",
+   "agent": "Bolivia/verifier",
+   "url": "https://bolivia.unfpa.org/sites/default/files/pub-pdf/mujeres_en_la_historia-dmp-2017.pdf",
+   "doc_sha256": "8841040800a6fd041260b859e06b76f5c9bbfe080ed4d7b56c3c61f2e69df65f",
+   "doc_id": "D8841040800",
+   "quote": "Si bien el artículo 1 de la norma indicaba que: “La mujer tiene el pleno goce de los derechos civiles, puede ejercer profesión o industria lícita y ocupar las funciones, cargos o empleos para cuyo desempeño la Constitución no exige otro requisito que la idoneidad”, no se modificaba la situación del ejercicio de estos derechos para las mujeres casadas, dentro de su familia.",
+   "translation": "Although article 1 of the norm stated that 'a woman has full enjoyment of civil rights, may practise a lawful profession or industry...', the exercise of these rights for married women within their family was not modified.",
+   "claim_type": "context",
+   "law": "Decreto of 24 October 1936, as read by UNFPA history",
+   "effect": "none",
+   "rule_clause": "other",
+   "passage_date": null,
+   "promulgation_date": null,
+   "in_force_date": null,
+   "date_note": "Source says decree promulgated 24 Oct 1936 (text elsewhere); also says new civil rights 'se limitaron a un nuevo discurso pero que no se pudo poner en práctica'",
+   "source_type": "scholarly",
+   "supports": "Secondary reading: the 1936 decree's profession right is partly rhetorical for married women, creating doubt over how far it displaced marital authority in 1970."
+  },
+  "C008": {
+   "id": "C008",
+   "agent": "Bolivia/verifier",
+   "url": "https://www.lexivox.org/norms/BO-COD-DL10426.html",
+   "doc_sha256": "958c295406932cdd337c7ee2a1b76948be1723bc4dbf507e7a928c6c9b7cf989",
+   "doc_id": "D958c295406",
+   "quote": "Artículo 480°.- (Vigencia) \nEste Código regirá desde el día dos de abril de mil novecientos setenta y tres.",
+   "translation": "Art. 480 (Entry into force). This Code takes effect from 2 April 1973.",
+   "claim_type": "enactment",
+   "law": "Código de Familia (DL 10426), Art. 480",
+   "effect": "none",
+   "rule_clause": "not_applicable",
+   "passage_date": null,
+   "promulgation_date": null,
+   "in_force_date": null,
+   "date_note": "The quote gives the date in words: 'dos de abril de mil novecientos setenta y tres' = 2 April 1973; promulgation dated La Paz, 23 August 1972 at end of the same document",
+   "source_type": "statute_text",
+   "supports": "The Family Code, including Art. 99, entered into force on 2 April 1973."
+  },
+  "C009": {
+   "id": "C009",
+   "agent": "Bolivia/verifier",
+   "url": "https://repositorio.uasb.edu.bo/server/api/core/bitstreams/2a74e7ae-d3b6-4cc2-a647-eefb0ef5688c/content",
+   "doc_sha256": "b4d764a1a99a27c2ae013cc107affe904f966652a6707795a68b8c7eab26df47",
+   "doc_id": "Db4d764a1a9",
+   "quote": "Este párrafo fue declarado inconstitucional por el Tribunal Constitucional de Bolivia mediante Sentencia Constitucional 0058/2003 con el fundamento de que “hace una distinción injusta en razón del sexo, privilegiando al marido y colocando a la esposa en una situación inferior, sin ninguna justificación razonable”.",
+   "translation": "This paragraph was declared unconstitutional by the Constitutional Tribunal of Bolivia by Sentencia Constitucional 0058/2003, on the ground that it 'makes an unjust distinction on grounds of sex, privileging the husband and placing the wife in an inferior position, without any reasonable justification'.",
+   "claim_type": "amendment_or_repeal",
+   "law": "Sentencia Constitucional 0058/2003 (Tribunal Constitucional), on Código de Familia Art. 99 para. 2",
+   "effect": "removes_restriction",
+   "rule_clause": "husband_veto",
+   "passage_date": "2003",
+   "promulgation_date": null,
+   "in_force_date": "2003",
+   "date_note": "Year only; exact decision/publication date not found. The decision text itself could not be fetched (secondary scholarly source: UASB thesis).",
+   "source_type": "scholarly",
+   "supports": "The second paragraph of Art. 99 (husband's right to obtain a restriction on his wife's profession) was struck down in 2003; the first paragraph, symmetric between spouses, remains."
+  },
+  "C010": {
+   "id": "C010",
+   "agent": "Bolivia/verifier",
+   "url": "https://www.lexivox.org/norms/BO-L-N603.html",
+   "doc_sha256": "99fc46e42be88b76741210448713161cbd087147923d8a75453bb795f871b152",
+   "doc_id": "D99fc46e42b",
+   "source_type": "statute_text",
+   "supports": "The 2014 Families Code gives spouses equal rights and duties; no marital authorization for work.",
+   "quote": "Artículo 173°.- (Igualdad conyugal) \n\nLos cónyuges tienen los mismos derechos y deberes en la dirección y gestión de los asuntos del matrimonio o de la unión libre como el mantenimiento y responsabilidades del hogar y la formación integral de las y los hijos, si los hay.",
+   "promulgation_date": null,
+   "passage_date": null,
+   "in_force_date": null,
+   "law": "Ley 603, Código de las Familias y del Proceso Familiar, Art. 173",
+   "rule_clause": "same_for_both_spouses",
+   "claim_type": "provision_in_force",
+   "effect": "does_not_restrict",
+   "date_note": "in force 6 August 2015: see C012",
+   "translation": "Art. 173 (Spousal equality). Spouses have the same rights and duties in the direction and management of the affairs of the marriage or free union, such as maintenance and household responsibilities and the integral upbringing of children.",
+   "revisions": [
+    {
+     "date_note": "in force 6 August 2015: see C011"
+    }
+   ]
+  },
+  "C011": {
+   "id": "C011",
+   "agent": "Bolivia/verifier",
+   "url": "https://www.lexivox.org/norms/BO-L-N603.html",
+   "doc_sha256": "99fc46e42be88b76741210448713161cbd087147923d8a75453bb795f871b152",
+   "promulgation_date": null,
+   "claim_type": "provision_in_force",
+   "rule_clause": "same_for_both_spouses",
+   "in_force_date": null,
+   "doc_id": "D99fc46e42b",
+   "law": "Ley 603, Art. 175 (Deberes comunes)",
+   "quote": "A armonizar la coexistencia de la vida familiar y la vida laboral en beneficio del proyecto de vida en común.",
+   "supports": "The only work-related spousal clause in the 2014 Code is a duty common to both spouses.",
+   "source_type": "statute_text",
+   "effect": "does_not_restrict",
+   "passage_date": null,
+   "date_note": "in force 6 August 2015: see C012",
+   "translation": "To harmonize the coexistence of family life and working life for the benefit of the shared life project.",
+   "revisions": [
+    {
+     "date_note": "in force 6 August 2015: see C011"
+    }
+   ]
+  },
+  "C012": {
+   "id": "C012",
+   "agent": "Bolivia/verifier",
+   "url": "https://www.lexivox.org/norms/BO-L-N603.html",
+   "doc_sha256": "99fc46e42be88b76741210448713161cbd087147923d8a75453bb795f871b152",
+   "doc_id": "D99fc46e42b",
+   "quote": "El presente Código entrará en vigencia plena el 6 de agosto de 2015, y será aplicable a los procesos presentados a partir de la fecha de referencia, salvo lo previsto en estas disposiciones.",
+   "translation": "This Code enters into full force on 6 August 2015 and applies to proceedings filed from that date, except as provided in these provisions.",
+   "claim_type": "enactment",
+   "law": "Ley 603, Artículo transitorio 1",
+   "effect": "none",
+   "rule_clause": "not_applicable",
+   "passage_date": null,
+   "promulgation_date": null,
+   "in_force_date": "2015-08-06",
+   "date_note": "Sanctioned 23 Oct 2014 and promulgated 19 Nov 2014 per the same document (dates in words)",
+   "source_type": "statute_text",
+   "supports": "Ley 603 took full effect on 6 August 2015."
+  },
+  "C013": {
+   "id": "C013",
+   "agent": "Bolivia/verifier",
+   "url": "https://www.lexivox.org/norms/BO-L-N603.html",
+   "doc_sha256": "99fc46e42be88b76741210448713161cbd087147923d8a75453bb795f871b152",
+   "doc_id": "D99fc46e42b",
+   "quote": "Queda abrogado el \nDecreto Ley Nº 10426\n, de 23 de agosto de 1972, “Código de Familia”",
+   "translation": "Decree Law 10426 of 23 August 1972, the Family Code, is abrogated.",
+   "claim_type": "amendment_or_repeal",
+   "law": "Ley 603, Artículo abrogatorio 1",
+   "effect": "removes_restriction",
+   "rule_clause": "husband_veto",
+   "passage_date": null,
+   "promulgation_date": null,
+   "in_force_date": null,
+   "date_note": "in force 6 August 2015: see C012",
+   "source_type": "statute_text",
+   "supports": "The 1972 Family Code, including Art. 99, was abrogated by Ley 603."
+  },
+  "C014": {
+   "id": "C014",
+   "agent": "Bolivia/verifier",
+   "url": "https://bolivia.infoleyes.com/articulo/22174",
+   "doc_sha256": "ee89d9c5d4c16edadbe83135df142ad9317dc86e3455692810a959bff713829c",
+   "doc_id": "Dee89d9c5d4",
+   "quote": "Deroga el artículo 2 del DS 10426 de 23/08/1972 determinando que el Código de Familia y otros entrarán en vigencia a partir del 06/08/1973",
+   "translation": "Repeals article 2 of DS 10426 of 23/08/1972, determining that the Family Code and others enter into force from 06/08/1973.",
+   "claim_type": "amendment_or_repeal",
+   "law": "Decreto Supremo 10772 of 16 March 1973 (postponing entry into force of the Código de Familia)",
+   "effect": "none",
+   "rule_clause": "not_applicable",
+   "passage_date": "1973-03-16",
+   "promulgation_date": "1973-03-16",
+   "in_force_date": "1973-08-06",
+   "date_note": "Infoleyes summary line (secondary compilation); the page's own heading shows 16 de Marzo, 1973; the transcribed article text on that page is the old '2 de abril de 1973' wording, so the summary and the text conflict; Ley 996 of 1988 and Art. 480 still say 2 April 1973",
+   "source_type": "other",
+   "supports": "A decree of 16 March 1973 postponed the Family Code's entry into force from 2 April to 6 August 1973 according to this summary."
+  }
+ },
+ "history": {
+  "status_on_1970_01_01": {
+   "status": "disputed",
+   "claim_ids": [
+    "C006",
+    "C007",
+    "C001",
+    "C003"
+   ],
+   "explanation": "Pre-Family-Code law was the 1831 Civil Code as amended by the Decree-Law of 24 Oct 1936. Its Art. 1 says a woman may practise a lawful profession or industry and hold employment, and its Art. 15 list of acts needing the husband's authorization omits taking a job. But the 1834 Commercial Code Art. 3 (in force until 1977/78) required the husband's authorization by public deed for a married woman to be a merchant, and a scholarly history says the 1936 rights were largely rhetorical. Evidence conflicts, so disputed."
+  },
+  "changes": [
+   {
+    "in_force_date": "1973-08-06",
+    "passage_date": "1972-08-23",
+    "to_status": "restricted",
+    "law": "Código de Familia (DL 10426 of 23 Aug 1972), Art. 99 para. 2",
+    "claim_ids": [
+     "C002",
+     "C014",
+     "C008"
+    ],
+    "explanation": "Art. 99 para. 2 lets the husband obtain a restriction or ban on his wife's profession or trade; no equivalent for the husband. Counts as a husband's veto though a court is involved. Entry into force: Art. 480 says 2 April 1973 (C008), but an Infoleyes summary of DS 10772 (16 March 1973) says it was postponed to 6 August 1973 (C014); several secondary sources also give 6 August. I use 6 August 1973 with the bound 2 April-6 August 1973.",
+    "confidence": "medium"
+   },
+   {
+    "in_force_date": "2003",
+    "passage_date": null,
+    "to_status": "not_restricted",
+    "law": "Sentencia Constitucional 0058/2003 (Tribunal Constitucional) striking Código de Familia Art. 99 para. 2",
+    "claim_ids": [
+     "C009"
+    ],
+    "explanation": "A university thesis reports that the Constitutional Tribunal declared the paragraph unconstitutional in SC 0058/2003. The remaining para. 1 is symmetric (either spouse may obtain a prohibition against the other). Exact date unknown (2003 only); the judgment could not be fetched.",
+    "confidence": "low"
+   }
+  ],
+  "status_on_2024_12_31": "not_restricted",
+  "notes": "Status after 2003 rests on a secondary source (UASB thesis) quoting SC 0058/2003; judgment text and exact date not retrievable (juristeca blocked, TCP site unreachable). If that ruling were not effective, the status would be restricted until the Family Code was abrogated by Ley 603 (promulgated 19 Nov 2014; full force 6 Aug 2015; C012, C013), whose Art. 173 gives spouses equal rights and Art. 175 imposes a mutual duty to harmonize family and work life, with no husband veto (C010, C011); end state in 2024 is not restricted either way. Ley 996 of 1988 raised the Family Code to statute with a general equality Art. 3 but did not amend Art. 99 (C005). The 1977 Commercial Code (in force 1 Jan 1978) abrogated the 1834 Art. 3 (C003, C004). The 1936 decree Art. 8 (husband head of conjugal society) is an obedience-type clause with no work consequence. The 2009 Constitution was not examined.",
+  "open_questions": [
+   "Exact date of SC 0058/2003 and whether it had general effect.",
+   "Whether the 1936 decree displaced the 1834 Commercial Code Art. 3 before 1977.",
+   "Whether Ley 996 Art. 3 or a Constitution ended Art. 99 para. 2 earlier than 2003.",
+   "Whether entry into force was 2 April or 6 August 1973 (DS 10772 text not seen directly)."
+  ]
+ },
+ "fetches": 20,
+ "refusals": [
+  {
+   "tool": "fetch_document",
+   "reason": "HTTP 404"
+  },
+  {
+   "tool": "fetch_document",
+   "reason": "HTTP 403; the site requires a human check"
+  },
+  {
+   "tool": "fetch_document",
+   "reason": "HTTP 403; the site requires a human check"
+  },
+  {
+   "tool": "fetch_document",
+   "reason": "HTTP 403; the site requires a human check"
+  },
+  {
+   "tool": "fetch_document",
+   "reason": "HTTP 403; the site requires a human check"
+  },
+  {
+   "tool": "fetch_document",
+   "reason": "HTTP 403; the site requires a human check"
+  },
+  {
+   "tool": "fetch_document",
+   "reason": "Network error: ConnectError"
+  },
+  {
+   "tool": "fetch_document",
+   "reason": "Network error: ConnectError"
+  },
+  {
+   "tool": "record_claim",
+   "reason": "promulgation_date 1936-10-24: the year 1936 is not in this quote. Record only dates a quote shows: set it to null, or record a claim whose quote shows the date and name it in date_note (for example 'in force date: see C005')."
+  },
+  {
+   "tool": "record_claim",
+   "reason": "promulgation_date 1936-10-24: the year 1936 is not in this quote. Record only dates a quote shows: set it to null, or record a claim whose quote shows the date and name it in date_note (for example 'in force date: see C005')."
+  },
+  {
+   "tool": "record_claim",
+   "reason": "promulgation_date 1977-02-25: the year 1977 is not in this quote. Record only dates a quote shows: set it to null, or record a claim whose quote shows the date and name it in date_note (for example 'in force date: see C005')."
+  },
+  {
+   "tool": "record_claim",
+   "reason": "in_force_date 1973-04-02: the year 1973 is not in this quote. Record only dates a quote shows: set it to null, or record a claim whose quote shows the date and name it in date_note (for example 'in force date: see C005')."
+  },
+  {
+   "tool": "record_claim",
+   "reason": "promulgation_date 1988-04-04: the year 1988 is not in this quote. Record only dates a quote shows: set it to null, or record a claim whose quote shows the date and name it in date_note (for example 'in force date: see C005')."
+  },
+  {
+   "tool": "record_claim",
+   "reason": "in_force_date 1973-04-02: the year 1973 is not in this quote. Record only dates a quote shows: set it to null, or record a claim whose quote shows the date and name it in date_note (for example 'in force date: see C005')."
+  },
+  {
+   "tool": "record_claim",
+   "reason": "The quote is not in the archived text of this document. Copy it exactly (the part not found begins: 'Queda abrogado el Decreto Ley Nº 10426, de 23 de agosto de 1972, “Código de Fami')."
+  },
+  {
+   "tool": "submit_history",
+   "reason": "Change 1: cite at least one claim whose quote shows the in-force date 1973-04-02 (and records it as in_force_date)."
+  },
+  {
+   "tool": "fetch_document",
+   "reason": "HTTP 404"
+  }
+ ]
+}

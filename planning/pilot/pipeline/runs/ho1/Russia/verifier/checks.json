@@ -1,0 +1,37 @@
+{
+ "C001": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Art. 1 of the 30 July 1969 Law approves the Code and brings it into force from 1 November 1969; the header shows the passage date."
+ },
+ "C002": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Art. 19 of the 1969 Code gives each spouse the same freedom to choose occupation and profession. That is symmetric, with no husband's veto. C001 shows the in-force date."
+ },
+ "C003": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Art. 3 gives women and men equal personal and property rights in the family. The context shows no head-of-family clause, though one quote cannot prove there is none anywhere in the Code. C001 shows the in-force date."
+ },
+ "C004": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Art. 168(1) brings the Family Code into force on 1 March 1996, and para. 2 repeals the RSFSR 1969 Code from the same date."
+ },
+ "C005": {
+  "supports": "partly",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Art. 31(1) gives each spouse the same freedom to choose occupation and profession, so the text supports does_not_restrict. But the context shows no edition date, so it does not show that this is the consolidated version current to 2026, or that the article was unchanged through 2024. C004 shows the in-force date."
+ }
+}

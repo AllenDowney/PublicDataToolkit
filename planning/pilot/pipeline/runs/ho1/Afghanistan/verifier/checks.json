@@ -1,0 +1,79 @@
+{
+ "C001": {
+  "supports": "partly",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "yes",
+  "reason": "Art. 122 text shows loss of maintenance for leaving the home without the husband's permission; the quote does not mention work, so the link to working rests on the Max Planck reading (C003), not on this quote."
+ },
+ "C002": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "yes",
+  "reason": "Art. 2416 states entry into force 30 days after gazette publication and repeal of the 17 Asad 1350 Marriage Law; no dates recorded, bound given only in the note."
+ },
+ "C003": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "n/a",
+  "reason": "Manual, in its discussion of Art. 122, states that a wife working outside against the husband's disapproval is disobedient and loses maintenance: disobedience with a legal consequence."
+ },
+ "C004": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "n/a",
+  "reason": "Context says the Bonn Agreement and Art. 162 of the 2004 Constitution keep earlier laws, including the 1977 Civil Code, valid unless contrary to the constitution; current as of the manual."
+ },
+ "C005": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "yes",
+  "reason": "Decree no. 1458 of 9 Jaddi 1355 approves the Civil Code and orders gazette publication; translation faithful."
+ },
+ "C006": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "n/a",
+  "reason": "Manual says the Civil Code was adopted in January 1977; with C002's 30-day rule, entry into force in 1977 follows; the note correctly says only the year is certain."
+ },
+ "C007": {
+  "supports": "partly",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "n/a",
+  "reason": "Art. 102 text shows the referral to Hanafi jurisprudence when laws are silent; the context does not show the 1970-1977 period over which it applied, and no source gives the Hanafi rule on a wife's work."
+ },
+ "C008": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "n/a",
+  "reason": "1996 report states female employment outside health was forbidden in Kabul and women in Kabul were prohibited from working outside the home: a general bar."
+ },
+ "C009": {
+  "supports": "partly",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "n/a",
+  "reason": "Context says the 1977 Civil Code is now dissolved and describes mahram and movement limits under the de facto authorities, but it does not state when the Code was dissolved (after August 2021 is not shown in the quote)."
+ },
+ "C010": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "n/a",
+  "reason": "Report says women in pre-Taliban Kabul could work and the Taliban, on taking Kabul in late September 1996, immediately issued pronouncements forbidding women to work; dates match at month precision."
+ },
+ "C011": {
+  "supports": "partly",
+  "effect_correct": false,
+  "dates_supported": "yes",
+  "translation_ok": "n/a",
+  "reason": "Quote shows the 24 Dec 2022 order barring women from NGO work and continued denials into late 2024, but that is a ban on particular employers, which the rule does not code; it does not establish a general bar in Kabul."
+ }
+}

@@ -1,0 +1,807 @@
+{
+ "country": "Afghanistan",
+ "prompt_version": "v3.1",
+ "config": {
+  "extractor": {
+   "model": "claude-opus-5-5",
+   "effort": "high",
+   "prompt": "extractor"
+  },
+  "verifier": {
+   "model": "claude-sonnet-5-5",
+   "effort": "high",
+   "prompt": "verifier"
+  },
+  "max_fetches": 45,
+  "max_searches": 50,
+  "max_turns": 90
+ },
+ "harness": "claude-code-subagents",
+ "agents": {
+  "extractor": {
+   "model": "claude-opus-5-5",
+   "history": {
+    "status_on_1970_01_01": {
+     "status": "restricted",
+     "claim_ids": [
+      "C005",
+      "C006"
+     ],
+     "explanation": "On 1 January 1970 no Afghan statute governed spousal duties or maintenance. Art. 69 of the 1964 Constitution made Hanafi jurisprudence the law wherever no statute existed (C005). That brings the Hanafi rule into written law. As Ibn Abidin states it, the husband may prevent his wife from any work that takes her out of his house (C006). That is a husband's veto (clause 1). The 1971 Marriage Law (C002) dealt with consent, registration and divorce. No source found shows that it changed this rule."
+    },
+    "changes": [],
+    "status_on_2024_12_31": "restricted",
+    "notes": "No change of status found for 1970-2024. (1) 1977 to 2021: the Civil Code (Official Gazette No. 353, 5 January 1977, C003; in force 30 days later, about 4 February 1977, Art. 2416, C002) codified the Hanafi rule. Art. 122(1) denies maintenance to a wife who leaves the home without her husband's permission (C001). The Max Planck Manual (2012) reads this as covering work: a wife who works outside the home against her husband's wishes is disobedient and loses maintenance (C004). That is clause 3. The Code was never amended on this point; its 1978, 1986 and 1987 amendments touch other articles. Art. 1(2) of the Code and Art. 130 of the 2004 Constitution also refer gaps to Hanafi jurisprudence. (2) 1996 to 2001 and from September 2021: under Taliban rule the Civil Code was suspended and Hanafi fiqh was declared the sole source of law (C007, C008). The AAN report shows Supreme Court circulars applying Hanafi fiqh in 2024 (C013). The Hanafi rule (C006) therefore still restricted her. (3) EVAW Law, 2009 to 2021: Art. 35 of the Law on Elimination of Violence against Women made it a crime to prevent a woman from working (C009). Art. 43 gives that law priority over conflicting laws (C010). It entered into force on publication in Official Gazette No. 989 on 1 August 2009 (C011). One could argue this displaced the husband's power over his wife's work under rule 12. But Art. 35 does not address maintenance, and Civil Code Art. 122 was not amended. Two later sources still read the maintenance-for-obedience framework as restricting married women after 2009: the Max Planck Manual of 2012 (C004) and the Musawah overview of 2017, which explicitly mentions the EVAW Law (C012). I found no source reading EVAW as ending the restriction, so I kept the status restricted. The Taliban stopped applying EVAW after 2021. (4) Other communities: the 2009 Shia Personal Status Law governs the Shia minority and also lets the husband restrict his wife's work in some cases. It was not fetched or verified here; the Sunni Hanafi majority's law is coded. (5) Occupation- and sector-specific measures are not coded. These include the Taliban's December 2022 ban on women working for NGOs and the 2024 Law on Promotion of Virtue and Prevention of Vice, which requires women to cover when leaving home for need and restricts their transport without a mahram. I found no written general bar on women's employment in that law, from a search only.",
+    "open_questions": [
+     "Was any statute directing courts to apply Hanafi jurisprudence in force between the 17 July 1973 coup, which set the 1964 Constitution aside, and the Civil Code's entry into force in February 1977? The restriction is assumed to continue through this gap, but no referring statute was found.",
+     "Did the EVAW Law's Art. 35 together with Art. 43 (2009-2021) make the loss of maintenance under Civil Code Art. 122(1) inapplicable to a wife who works against her husband's wishes? No court decision or commentary was found either way, beyond the 2012 and 2017 sources that treat the restriction as continuing.",
+     "Under the Taliban (1996-2001 and from 2021), what written instrument directs courts to apply Hanafi fiqh? The Supreme Court circulars are reported by AAN, but their texts were not fetched."
+    ]
+   },
+   "claims": {
+    "C001": {
+     "id": "C001",
+     "agent": "Afghanistan/extractor",
+     "url": "https://nezamat.ir/%D9%82%D8%A7%D9%86%D9%88%D9%86-%D9%85%D8%AF%D9%86%DB%8C-%D8%A7%D9%81%D8%BA%D8%A7%D9%86%D8%B3%D8%AA%D8%A7%D9%86/",
+     "doc_sha256": "65283d909039966dc474a4fe99bd51e917fbefbe1b3b70be3bcb1caa637d3fca",
+     "doc_id": "D65283d9090",
+     "quote": "ماده ۱۲۲ – در حالات ذیل زوجه مستحق نفقه نمی‌گردد:\n\n۱ –زوجه بدون اجازه زوج یا به غیر مقاصد جایز از مسکن خارج گردد.\n\n۲ –زوجه بامور زوجیت اطاعت نداشته باشد.",
+     "translation": "Article 122 - In the following cases the wife is not entitled to maintenance: 1 - the wife leaves the residence without the husband's permission or for non-permissible purposes. 2 - the wife does not obey in matters of marriage.",
+     "claim_type": "provision_in_force",
+     "law": "Civil Code (Qanun-e Madani) 1355/1977, Art. 122",
+     "effect": "restricts",
+     "rule_clause": "disobedience_consequence",
+     "passage_date": null,
+     "promulgation_date": null,
+     "in_force_date": null,
+     "date_note": "Civil Code approved by Council of Ministers 1355/10/7 and in force 30 days after publication in the Official Gazette: see C002 and C003.",
+     "source_type": "statute_text",
+     "supports": "Under the Civil Code a wife who leaves the home without her husband's permission (which includes going out to work against his wishes) loses her right to maintenance."
+    },
+    "C002": {
+     "id": "C002",
+     "agent": "Afghanistan/extractor",
+     "url": "https://nezamat.ir/%D9%82%D8%A7%D9%86%D9%88%D9%86-%D9%85%D8%AF%D9%86%DB%8C-%D8%A7%D9%81%D8%BA%D8%A7%D9%86%D8%B3%D8%AA%D8%A7%D9%86/",
+     "doc_sha256": "65283d909039966dc474a4fe99bd51e917fbefbe1b3b70be3bcb1caa637d3fca",
+     "doc_id": "D65283d9090",
+     "quote": "ماده ۲۴۱۶ –\n این قانون (سی) روز بعد از نشر در جریده رسمی نافذ می‌گردد، با نفاذ این قانون، قانون ازدواج منتشره تاریخی ۱۷ اسد ۱۳۵۰ ملغی شناخته می‌شود.",
+     "translation": "Article 2416 - This law enters into force thirty days after publication in the Official Gazette; with the entry into force of this law, the Marriage Law published on 17 Asad 1350 is repealed.",
+     "claim_type": "enactment",
+     "law": "Civil Code 1355/1977, Art. 2416",
+     "effect": "none",
+     "rule_clause": "not_applicable",
+     "passage_date": null,
+     "promulgation_date": null,
+     "in_force_date": null,
+     "date_note": "Entry into force is 30 days after gazette publication; the gazette date is shown in C003. The Marriage Law repealed was published 17 Asad 1350 (8 August 1971).",
+     "source_type": "statute_text",
+     "supports": "The Civil Code entered into force thirty days after its publication in the Official Gazette and repealed the 1971 Marriage Law."
+    },
+    "C003": {
+     "id": "C003",
+     "agent": "Afghanistan/extractor",
+     "url": "https://www.legal-tools.org/doc/0e5c4e/pdf/",
+     "doc_sha256": "6b8aa6127d1d9fd8b9b8fd43b00a5fb043af8cb99f1a7fd6e9a2e1b83734e231",
+     "doc_id": "D6b8aa6127d",
+     "quote": "Civil Law of the Republic of Afghanistan (Civil Code) - \nOfficial Gazette No. 353, published 1977/01/05 (1355/10/15 \nA.P.)",
+     "translation": null,
+     "claim_type": "dating_evidence",
+     "law": "Civil Code 1355/1977, Official Gazette No. 353",
+     "effect": "none",
+     "rule_clause": "not_applicable",
+     "passage_date": null,
+     "promulgation_date": "1977-01-05",
+     "in_force_date": null,
+     "date_note": "Published in Official Gazette No. 353 on 5 January 1977 (15 Jaddi 1355). Under Art. 2416 (C002) it entered into force 30 days later, about 4 February 1977 (15 Dalw 1355).",
+     "source_type": "official_gazette",
+     "supports": "The Civil Code was published in the Official Gazette No. 353 on 5 January 1977, so it entered into force about 4 February 1977."
+    },
+    "C004": {
+     "id": "C004",
+     "agent": "Afghanistan/extractor",
+     "url": "https://www.mpipriv.de/1187062/max_planck_manual_on_afghan_family_law_english.pdf",
+     "doc_sha256": "913d1923cf8c1360190a318d20037212f5e89e3f31cff49665442300a5b90357",
+     "doc_id": "D913d1923cf",
+     "quote": "If the wife works outside the home and the husband consents to it, providing maintenance to \nhis wife remains his obligation. However, if the husband disapproves of his wife working \noutside the home, the wife is considered a disobedient woman and therefore she will lose her \nright to maintenance.",
+     "translation": null,
+     "claim_type": "comprehensive_statement",
+     "law": "Civil Code 1977, Art. 122 (as read by the Max Planck Manual on Family Law in Afghanistan, 2012)",
+     "effect": "restricts",
+     "rule_clause": "disobedience_consequence",
+     "passage_date": null,
+     "promulgation_date": null,
+     "in_force_date": null,
+     "date_note": "Statement of the law as it stood in 2012 (manual's 2nd edition, July 2012).",
+     "source_type": "scholarly",
+     "supports": "A scholarly manual reads Art. 122 CC as making a wife who works outside the home against her husband's wishes disobedient, with loss of maintenance."
+    },
+    "C005": {
+     "id": "C005",
+     "agent": "Afghanistan/extractor",
+     "url": "https://www.mpipriv.de/1187062/max_planck_manual_on_afghan_family_law_english.pdf",
+     "doc_sha256": "913d1923cf8c1360190a318d20037212f5e89e3f31cff49665442300a5b90357",
+     "doc_id": "D913d1923cf",
+     "quote": "Article 69 of this Constitution states: \n“Excepting the conditions for which specific provisions have been made in this \nConstitution, law is a resolution passed by both Houses, and signed by the King. In the \narea where no such law exists, the provisions of the Hanafi jurisprudence of the \nShari’a of Islam shall be considered as law.”",
+     "translation": null,
+     "claim_type": "provision_in_force",
+     "law": "Constitution of Afghanistan 1964, Art. 69",
+     "effect": "none",
+     "rule_clause": "not_applicable",
+     "passage_date": null,
+     "promulgation_date": null,
+     "in_force_date": null,
+     "date_note": "The 1964 Constitution was in force on 1 January 1970; its adoption year 1964 appears in the surrounding text ('6th Afghan Constitution adopted under King Mohammad Zahir in 1964').",
+     "source_type": "scholarly",
+     "supports": "On 1 January 1970 the 1964 Constitution made Hanafi jurisprudence the law wherever no statute existed, so the Hanafi rule on the wife's leaving home/working counts as written law."
+    },
+    "C006": {
+     "id": "C006",
+     "agent": "Afghanistan/extractor",
+     "url": "https://www.ccsenet.org/journal/index.php/ass/article/download/45058/26815",
+     "doc_sha256": "d33daed9ff628178ad10620557a44f338b926e7829b107616eaa1c7ae6a1d81d",
+     "doc_id": "Dd33daed9ff",
+     "quote": "Ibn Abidin from the Hanafi Jurists says: \n“What is to be relied on is to prevent her (woman) from any work leads to decreasing her right, or harm it, or her \ngoing out from his house.",
+     "translation": null,
+     "claim_type": "context",
+     "law": "Hanafi jurisprudence (Ibn Abidin, Radd al-Muhtar), applicable via 1964 Constitution Art. 69",
+     "effect": "restricts",
+     "rule_clause": "husband_veto",
+     "passage_date": null,
+     "promulgation_date": null,
+     "in_force_date": null,
+     "date_note": "Doctrinal statement of the classical Hanafi rule (Ibn Abidin, 19th century); applies as written law from the referral in the 1964 Constitution (C005).",
+     "source_type": "scholarly",
+     "supports": "Under Hanafi doctrine, as stated by Ibn Abidin, the husband may prevent his wife from any work that requires her to go out of his house."
+    },
+    "C007": {
+     "id": "C007",
+     "agent": "Afghanistan/extractor",
+     "url": "https://reliefweb.int/report/afghanistan/doors-seperation-are-closed-women-women-and-divorce-under-emirate",
+     "doc_sha256": "895f1d567ebd7f1776b35026b3fe404e5ad25510ff68fe997a82d3607cdf2044",
+     "doc_id": "D895f1d567e",
+     "quote": "On the Taliban’s return, they stated that Hanafi fiqh represented the sole source of law applicable in Afghanistan. It was initially unclear how this would be enforced or what its implications would be for the existing laws of the Republic era. In September 2021, the Taliban announced that the 2004 Constitution was suspended pending review of the existing laws, which meant that the 1977 Civil Code was also suspended.",
+     "translation": null,
+     "claim_type": "context",
+     "law": "Islamic Emirate: suspension of 2004 Constitution and 1977 Civil Code; Hanafi fiqh as sole source of law",
+     "effect": "none",
+     "rule_clause": "not_applicable",
+     "passage_date": null,
+     "promulgation_date": null,
+     "in_force_date": "2021-09",
+     "date_note": null,
+     "source_type": "international_or_ngo_report",
+     "supports": "From September 2021 the Civil Code was suspended and Hanafi fiqh (whose rule lets the husband prevent his wife's work outside the home, C006) became the sole applicable law, so the restriction continued."
+    },
+    "C008": {
+     "id": "C008",
+     "agent": "Afghanistan/extractor",
+     "url": "https://reliefweb.int/report/afghanistan/doors-seperation-are-closed-women-women-and-divorce-under-emirate",
+     "doc_sha256": "895f1d567ebd7f1776b35026b3fe404e5ad25510ff68fe997a82d3607cdf2044",
+     "doc_id": "D895f1d567e",
+     "quote": "With the defeat of the Taliban in 2001, the 1977 Civil Code – which had been suspended – returned.",
+     "translation": null,
+     "claim_type": "context",
+     "law": "Civil Code 1977 (suspension under the first Taliban regime and return in 2001)",
+     "effect": "none",
+     "rule_clause": "not_applicable",
+     "passage_date": null,
+     "promulgation_date": null,
+     "in_force_date": "2001",
+     "date_note": null,
+     "source_type": "international_or_ngo_report",
+     "supports": "The Civil Code was suspended under the first Taliban regime (1996-2001), when Hanafi fiqh applied, and returned in 2001; either way the restriction continued."
+    },
+    "C009": {
+     "id": "C009",
+     "agent": "Afghanistan/extractor",
+     "url": "https://kabuleman.com/137-%D8%AF%D8%B3%D8%AA%D9%87-%D8%A8%D9%86%D8%AF%DB%8C-%D9%85%D8%B9%D9%84%D9%88%D9%85%D8%A7%D8%AA/%D9%85%D8%B9%D9%84%D9%88%D9%85%D8%A7%D8%AA-%D9%88%DB%8C%DA%98%D9%87/%D8%AD%D9%82%D9%88%D9%82-%D8%B2%D9%86%D8%A7%D9%86/154-%D9%82%D8%A7%D9%86%D9%88%D9%86-%D9%85%D9%86%D8%B9-%D8%AE%D8%B4%D9%88%D9%86%D8%AA-%D8%B9%D9%84%DB%8C%D9%87-%D8%B2%D9%86%D8%A7%D9%86.html",
+     "doc_sha256": "a007c7c18edbc2f117ae00e87831e9459707217ebf296c5232e4cff8c57d96cc",
+     "doc_id": "Da007c7c18e",
+     "quote": "مادۀ سی و پنجم:\n\nشخصی که زن را از حق تعلیم، تحصیل، کار، دسترسی به خدمات صحی یا استفاده از سایر حقوق مندرج قوانین مانع گردد، احوال به حبس قصیر که از شش ماه بیشتر نباشد، محکوم می گردد.",
+     "translation": "Article 35: A person who prevents a woman from the right to education, study, work, access to health services or the exercise of other rights provided in the laws shall, according to the circumstances, be sentenced to short imprisonment not exceeding six months.",
+     "claim_type": "provision_in_force",
+     "law": "Law on Elimination of Violence against Women (EVAW), Legislative Decree No. 91, 2009, Art. 35",
+     "effect": "removes_restriction",
+     "rule_clause": "husband_veto",
+     "passage_date": null,
+     "promulgation_date": null,
+     "in_force_date": null,
+     "date_note": "In force on publication in Official Gazette No. 989 of 1 August 2009: see C011.",
+     "source_type": "statute_text",
+     "supports": "From 2009 it was a crime for anyone, including a husband, to prevent a woman from working, which conflicts with a husband's power to forbid his wife's work."
+    },
+    "C010": {
+     "id": "C010",
+     "agent": "Afghanistan/extractor",
+     "url": "https://kabuleman.com/137-%D8%AF%D8%B3%D8%AA%D9%87-%D8%A8%D9%86%D8%AF%DB%8C-%D9%85%D8%B9%D9%84%D9%88%D9%85%D8%A7%D8%AA/%D9%85%D8%B9%D9%84%D9%88%D9%85%D8%A7%D8%AA-%D9%88%DB%8C%DA%98%D9%87/%D8%AD%D9%82%D9%88%D9%82-%D8%B2%D9%86%D8%A7%D9%86/154-%D9%82%D8%A7%D9%86%D9%88%D9%86-%D9%85%D9%86%D8%B9-%D8%AE%D8%B4%D9%88%D9%86%D8%AA-%D8%B9%D9%84%DB%8C%D9%87-%D8%B2%D9%86%D8%A7%D9%86.html",
+     "doc_sha256": "a007c7c18edbc2f117ae00e87831e9459707217ebf296c5232e4cff8c57d96cc",
+     "doc_id": "Da007c7c18e",
+     "quote": "مادۀ چهل و سوم:\n\nهرگاه حکم این قانون با حکمی از احکام سایر قوانین نافذه در مغایرت واقع گردد، حکم این قانون مرجح دانسته می شود.",
+     "translation": "Article 43: If a provision of this law conflicts with a provision of other laws in force, the provision of this law shall prevail.",
+     "claim_type": "provision_in_force",
+     "law": "EVAW Law 2009, Art. 43",
+     "effect": "none",
+     "rule_clause": "not_applicable",
+     "passage_date": null,
+     "promulgation_date": null,
+     "in_force_date": null,
+     "date_note": "In force from 1 August 2009: see C011.",
+     "source_type": "statute_text",
+     "supports": "The EVAW Law prevails over conflicting provisions of other laws, which arguably displaces Civil Code Art. 122(1) so far as it penalizes a wife who works against her husband's wishes."
+    },
+    "C011": {
+     "id": "C011",
+     "agent": "Afghanistan/extractor",
+     "url": "https://kakaradvocates.com/uploads/laws/translation-Law%20on%20the%20Elimination%20of%20Violence%20Against%20Women%20-%20En.pdf",
+     "doc_sha256": "4e80daf5ba6266eeb4e0a2e4a583c2fdcca73cc7ab0065627dc2e5f97c097e0b",
+     "doc_id": "D4e80daf5ba",
+     "quote": "Law on Elimination of Violence against \nWomen (EVAW) \n \n \nDate: 1 st  August 2009  \nIssue No: (989)",
+     "translation": null,
+     "claim_type": "dating_evidence",
+     "law": "EVAW Law, Official Gazette No. 989 (extraordinary issue)",
+     "effect": "none",
+     "rule_clause": "not_applicable",
+     "passage_date": null,
+     "promulgation_date": "2009-08-01",
+     "in_force_date": "2009-08-01",
+     "date_note": "Art. 44 of the law (same document): 'This law shall be enforced upon publication in the Official Gazette.' Endorsed by Presidential Decree No. 91 of 20 July 2009.",
+     "source_type": "official_gazette",
+     "supports": "The EVAW Law was published in Official Gazette No. 989 on 1 August 2009 and entered into force on publication."
+    },
+    "C012": {
+     "id": "C012",
+     "agent": "Afghanistan/extractor",
+     "url": "https://www.musawah.org/wp-content/uploads/2019/03/Afghanistan-Overview-Table.pdf",
+     "doc_sha256": "6336a6ad2b9589c8cd6bc185be255cd180b170cb547998c8d87e7ce25d38fd26",
+     "doc_id": "D6336a6ad2b",
+     "quote": "Article 5 of the EVAW law \nprovides that prohibiting women’s \nwork outside the house is an act \nof violence against women.132 \n \nDespite the constitutional \nprovisions and the EVAW law \nstating otherwise, both the Civil \nCode and the SPSL potentially \nrestrict the personal rights of \nSunni and Shia married women, \nrespectively, as a result of the \nmaintenance-for-obedience legal \nframework provided for under \nboth laws.",
+     "translation": null,
+     "claim_type": "comprehensive_statement",
+     "law": "Civil Code 1977, Arts. 117 and 122, read with EVAW Law 2009 and Constitution 2004 Art. 48",
+     "effect": "restricts",
+     "rule_clause": "disobedience_consequence",
+     "passage_date": null,
+     "promulgation_date": null,
+     "in_force_date": null,
+     "date_note": "Statement of the law as it stood in 2017 (document dated 31 May 2017, published 2019).",
+     "source_type": "international_or_ngo_report",
+     "supports": "After the EVAW Law, the Civil Code's maintenance-for-obedience rules (including Art. 122's loss of maintenance for leaving home without permission) were still read as restricting married women, despite the EVAW Law and the Constitution."
+    },
+    "C013": {
+     "id": "C013",
+     "agent": "Afghanistan/extractor",
+     "url": "https://reliefweb.int/report/afghanistan/doors-seperation-are-closed-women-women-and-divorce-under-emirate",
+     "doc_sha256": "895f1d567ebd7f1776b35026b3fe404e5ad25510ff68fe997a82d3607cdf2044",
+     "doc_id": "D895f1d567e",
+     "quote": "In practice, it appears that the Emirate permits divorce based only on Hanafi fiqh. AAN reviewed a letter confirming this, sent from the Supreme Court to the Khost provincial court on 7 April 2024, stating that “tafriq is suspended until further notice based on Circular Number 19.”",
+     "translation": null,
+     "claim_type": "comprehensive_statement",
+     "law": "Islamic Emirate: Hanafi fiqh as the applicable family law (Supreme Court circulars)",
+     "effect": "none",
+     "rule_clause": "not_applicable",
+     "passage_date": null,
+     "promulgation_date": null,
+     "in_force_date": null,
+     "date_note": "Shows the position in 2024 (letter of 7 April 2024); the report was written in 2024.",
+     "source_type": "international_or_ngo_report",
+     "supports": "In 2024 Afghan courts applied Hanafi fiqh to family matters under Supreme Court circulars, so the Hanafi rule letting the husband prevent his wife's work outside the home (C006) still governed."
+    }
+   },
+   "refusals": [
+    {
+     "tool": "find_in_document",
+     "reason": "No document X. Fetch it first."
+    },
+    {
+     "tool": "fetch_document",
+     "reason": "Network error: ConnectTimeout"
+    },
+    {
+     "tool": "fetch_document",
+     "reason": "The page has almost no extractable text (it may need JavaScript, or be a scanned image)."
+    },
+    {
+     "tool": "find_in_document",
+     "reason": "No document PLACEHOLDER. Fetch it first."
+    },
+    {
+     "tool": "fetch_document",
+     "reason": "Network error: ConnectError"
+    }
+   ],
+   "check": {
+    "verdicts": {
+     "C001": {
+      "supports": "partly",
+      "effect_correct": true,
+      "dates_supported": "yes",
+      "translation_ok": "yes",
+      "reason": "Art. 122 text shows loss of maintenance for leaving residence without permission or disobeying; quote does not mention work, so the 'includes working' reading is inferred (C004 supplies it). Entry into force is shown by C002/C003; the Council of Ministers approval date 1355/10/7 in the note is not shown."
+     },
+     "C002": {
+      "supports": "yes",
+      "effect_correct": true,
+      "dates_supported": "yes",
+      "translation_ok": "yes",
+      "reason": "Art. 2416 states entry 30 days after gazette publication and repeal of the Marriage Law of 17 Asad 1350; gazette date is in C003."
+     },
+     "C003": {
+      "supports": "yes",
+      "effect_correct": true,
+      "dates_supported": "yes",
+      "translation_ok": "n/a",
+      "reason": "Gazette No. 353 published 15 Jadi 1355 (5 Jan 1977); with C002's 30 days gives about 4 Feb 1977."
+     },
+     "C004": {
+      "supports": "yes",
+      "effect_correct": true,
+      "dates_supported": "no",
+      "translation_ok": "n/a",
+      "reason": "Manual explicitly says a wife working against husband's wishes is disobedient and loses maintenance, under its Art. 122 discussion. Context does not show the 2012 2nd edition July date."
+     },
+     "C005": {
+      "supports": "partly",
+      "effect_correct": true,
+      "dates_supported": "no",
+      "translation_ok": "n/a",
+      "reason": "Quote shows Art. 69 Hanafi fallback in the 1964 Constitution, but context does not show it was in force on 1 Jan 1970 (only adoption in 1964, and says the article proved ineffective in practice), nor does it state the Hanafi rule on the wife leaving home or working."
+     },
+     "C006": {
+      "supports": "partly",
+      "effect_correct": true,
+      "dates_supported": "none_recorded",
+      "translation_ok": "n/a",
+      "reason": "Ibn Abidin is quoted as allowing prevention of work that decreases her right, harms it, or involves going out, but the same passage says harmless work cannot be prevented and she may go out for fard kifaya work; 'any work that requires going out' overstates it. Nothing here shows the Hanafi rule applied as written law via the 1964 referral (C005 only shows adoption)."
+     },
+     "C007": {
+      "supports": "partly",
+      "effect_correct": true,
+      "dates_supported": "yes",
+      "translation_ok": "n/a",
+      "reason": "Quote shows the September 2021 suspension of the 2004 Constitution and 1977 Civil Code and Hanafi fiqh stated as sole source. That the restriction continued is an inference from C006, which is itself only partly supported, and not shown by this source."
+     },
+     "C008": {
+      "supports": "partly",
+      "effect_correct": true,
+      "dates_supported": "yes",
+      "translation_ok": "n/a",
+      "reason": "Quote shows the Code, which had been suspended, returned after the Taliban's 2001 defeat. It does not give the 1996-2001 period, say Hanafi fiqh applied, or show that the restriction continued either way."
+     },
+     "C009": {
+      "supports": "partly",
+      "effect_correct": false,
+      "dates_supported": "yes",
+      "translation_ok": "yes",
+      "reason": "Art. 35 text criminalizes preventing a woman from work, as quoted. It does not name husbands, and nothing shows it ended the Art. 122 maintenance consequence or the husband's veto; coding it as removing the restriction goes beyond the quote. Entry into force on publication (Art. 44) and the 1 Aug 2009 gazette date are shown in context and C011."
+     },
+     "C010": {
+      "supports": "yes",
+      "effect_correct": true,
+      "dates_supported": "yes",
+      "translation_ok": "yes",
+      "reason": "Art. 43 gives the EVAW law priority over conflicting laws, and the claim only says it arguably displaces Art. 122(1). Art. 44 gives entry into force on publication, and C011 shows the 1 Aug 2009 gazette."
+     },
+     "C011": {
+      "supports": "partly",
+      "effect_correct": true,
+      "dates_supported": "no",
+      "translation_ok": "n/a",
+      "reason": "Gazette No. 989 dated 1 Aug 2009 is shown, and the 20 July 2009 decree. The shown context does not include Art. 44 (entry into force on publication); the decree itself says it is enforceable on signing, so in-force on publication is not shown here (Art. 44 appears in the C010 source)."
+     },
+     "C012": {
+      "supports": "partly",
+      "effect_correct": true,
+      "dates_supported": "no",
+      "translation_ok": "n/a",
+      "reason": "Source says the Civil Code and SPSL 'potentially' restrict married women's rights through maintenance-for-obedience despite the EVAW law and Constitution, and cites Art. 117. Art. 122 and leaving home without permission are not in the shown context, and the 2017 date is not shown."
+     },
+     "C013": {
+      "supports": "partly",
+      "effect_correct": true,
+      "dates_supported": "yes",
+      "translation_ok": "n/a",
+      "reason": "The 7 April 2024 Supreme Court letter shows the Emirate permitting divorce only on Hanafi fiqh, but it concerns tafriq, not employment. Courts applying Hanafi to family matters generally is an extension, and the Hanafi rule on the wife's work (C006) is not shown to govern."
+     }
+    }
+   },
+   "totals": {
+    "tokens": 116912,
+    "tool_uses": 59,
+    "seconds": 647,
+    "model": "opus (Claude Code subagent)",
+    "fetches": 11,
+    "claims": 13,
+    "refusals": 5,
+    "stop": "done"
+   }
+  },
+  "verifier": {
+   "model": "claude-sonnet-5-5",
+   "history": {
+    "status_on_1970_01_01": {
+     "status": "unknown",
+     "claim_ids": [
+      "C007"
+     ],
+     "explanation": "Before the 1977 Civil Code, courts applied statutes and, where silent, Hanafi principles (1964 Constitution Art. 102, C007). I found no text of a statute or a source stating the Hanafi rule on a wife's employment for 1970-1977 (the 1971 Marriage Law text was not available to me), so the status is unknown."
+    },
+    "changes": [
+     {
+      "in_force_date": "1977",
+      "passage_date": null,
+      "to_status": "restricted",
+      "law": "Civil Code of Afghanistan (1977), Art. 122(1)-(2), with Art. 2416 on entry into force",
+      "claim_ids": [
+       "C001",
+       "C002",
+       "C003",
+       "C005",
+       "C006"
+      ],
+      "explanation": "Art. 122 removes maintenance from a wife who leaves the residence without her husband's permission or does not obey in marital matters; the Max Planck manual reads this as making a wife who works against her husband's wishes disobedient and without maintenance (rule 3, secondary reading; the Code has no express article on wife's work in the text I read). Code approved 9 Jaddi 1355 (about 30 Dec 1976), then gazette publication and in force 30 days later; the manual says adopted January 1977. In force about February 1977; only the year is certain from citable quotes.",
+      "confidence": "medium"
+     }
+    ],
+    "status_on_2024_12_31": "restricted",
+    "notes": "Continuity: Civil Code stayed in force after 2001/2004 (C004, as of about 2012; Art. 122 not amended in text I saw). From late September 1996 the Taliban barred women from work in Kabul (C010), a general bar (rule 4) ending with their fall in November 2001, after which the Civil Code rule applied again; status stays restricted throughout. After August 2021 the de facto authorities dissolved the Civil Code (C009) and imposed bars (24 Dec 2022 NGO order, C011, with mahram rules), so restricted at end 2024. Mujahedeen period 1992-96: no evidence whether Civil Code applied; assumed continuing. Not checked: 2009 Shia Personal Status Law (minority), Labour Law 2007, 2004 Constitution Art. 22 equality (not treated as a general provision ending the restriction). Art. 122 Dari text is from a Persian transcription site (nezamat.ir), not the gazette. Reading of Art. 122 as covering work rests on a secondary source. Art. 133(2) of the Civil Code, quoted in some summaries as a work rule, concerns annulment, not employment.",
+    "open_questions": [
+     "Exact gazette date of the Civil Code (reportedly Official Gazette no. 353, 5 Jan 1977) and hence in-force date (about early Feb 1977).",
+     "Whether the 1971 Marriage Law or a Hanafi source made a wife's work subject to husband's permission before 1977.",
+     "Primary text of the 1996 Taliban edict.",
+     "Whether the 2004 Constitution Art. 22 or the 2007 Labour Law ended the Art. 122 restriction in practice."
+    ]
+   },
+   "claims": {
+    "C001": {
+     "id": "C001",
+     "agent": "Afghanistan/verifier",
+     "url": "https://nezamat.ir/%D9%82%D8%A7%D9%86%D9%88%D9%86-%D9%85%D8%AF%D9%86%DB%8C-%D8%A7%D9%81%D8%BA%D8%A7%D9%86%D8%B3%D8%AA%D8%A7%D9%86/",
+     "doc_sha256": "65283d909039966dc474a4fe99bd51e917fbefbe1b3b70be3bcb1caa637d3fca",
+     "doc_id": "D65283d9090",
+     "quote": "ماده ۱۲۲ – در حالات ذیل زوجه مستحق نفقه نمی‌گردد:\n\n۱ –زوجه بدون اجازه زوج یا به غیر مقاصد جایز از مسکن خارج گردد.\n\n۲ –زوجه بامور زوجیت اطاعت نداشته باشد.",
+     "translation": "Article 122 - In the following cases the wife is not entitled to maintenance: 1 - the wife leaves the residence without the husband's permission or for non-permitted purposes; 2 - the wife does not obey in matters of marriage.",
+     "claim_type": "provision_in_force",
+     "law": "Civil Code of Afghanistan (1977), Art. 122",
+     "effect": "restricts",
+     "rule_clause": "disobedience_consequence",
+     "passage_date": null,
+     "promulgation_date": null,
+     "in_force_date": null,
+     "date_note": "in force date: see the Art. 2416 claim; text is the 1355 (1977) code",
+     "source_type": "statute_text",
+     "supports": "A wife who leaves the home without the husband's permission loses maintenance; with the Max Planck reading, working against his will is such disobedience."
+    },
+    "C002": {
+     "id": "C002",
+     "agent": "Afghanistan/verifier",
+     "url": "https://nezamat.ir/%D9%82%D8%A7%D9%86%D9%88%D9%86-%D9%85%D8%AF%D9%86%DB%8C-%D8%A7%D9%81%D8%BA%D8%A7%D9%86%D8%B3%D8%AA%D8%A7%D9%86/",
+     "doc_sha256": "65283d909039966dc474a4fe99bd51e917fbefbe1b3b70be3bcb1caa637d3fca",
+     "doc_id": "D65283d9090",
+     "quote": "ماده ۲۴۱۶ – این قانون (سی) روز بعد از نشر در جریده رسمی نافذ می‌گردد، با نفاذ این قانون، قانون ازدواج منتشره تاریخی ۱۷ اسد ۱۳۵۰ ملغی شناخته می‌شود.",
+     "translation": "Article 2416 - This law enters into force thirty days after publication in the Official Gazette; upon its entry into force the Marriage Law published 17 Asad 1350 is repealed.",
+     "claim_type": "enactment",
+     "law": "Civil Code of Afghanistan (1977), Art. 2416",
+     "effect": "none",
+     "rule_clause": "not_applicable",
+     "passage_date": null,
+     "promulgation_date": null,
+     "in_force_date": null,
+     "date_note": "Entry into force is 30 days after gazette publication; the approving decree is dated 1355/10/8 (Dec 1976/Jan 1977) and the gazette date is not in this text; bounded to early 1977",
+     "source_type": "statute_text",
+     "supports": "Civil Code enters into force 30 days after gazette publication and repeals the 1350 (1971) Marriage Law."
+    },
+    "C003": {
+     "id": "C003",
+     "agent": "Afghanistan/verifier",
+     "url": "https://www.mpipriv.de/1187062/max_planck_manual_on_afghan_family_law_english.pdf",
+     "doc_sha256": "913d1923cf8c1360190a318d20037212f5e89e3f31cff49665442300a5b90357",
+     "doc_id": "D913d1923cf",
+     "quote": "If the wife works outside the home and the husband consents to it, providing maintenance to \nhis wife remains his obligation. However, if the husband disapproves of his wife working \noutside the home, the wife is considered a disobedient woman and therefore she will lose her \nright to maintenance.",
+     "translation": "(English original)",
+     "claim_type": "comprehensive_statement",
+     "law": "Civil Code of Afghanistan (1977), Art. 122, as read in the Max Planck Manual on Afghan Family Law (2012)",
+     "effect": "restricts",
+     "rule_clause": "disobedience_consequence",
+     "passage_date": null,
+     "promulgation_date": null,
+     "in_force_date": null,
+     "date_note": "Secondary source (c. 2009-2012) stating the law as then applied",
+     "source_type": "scholarly",
+     "supports": "Secondary reading: working outside against husband's wishes is disobedience costing maintenance; the manual cites no article for this sentence directly (section on Art. 122)."
+    },
+    "C004": {
+     "id": "C004",
+     "agent": "Afghanistan/verifier",
+     "url": "https://www.mpipriv.de/1187062/max_planck_manual_on_afghan_family_law_english.pdf",
+     "doc_sha256": "913d1923cf8c1360190a318d20037212f5e89e3f31cff49665442300a5b90357",
+     "doc_id": "D913d1923cf",
+     "quote": "Therefore, the former statutory laws, including the \nCivil Code of 1977, are valid until the adoption of n",
+     "translation": "(English original)",
+     "claim_type": "context",
+     "law": "Constitution of Afghanistan 2004, Art. 162; Bonn Agreement 2001",
+     "effect": "none",
+     "rule_clause": "not_applicable",
+     "passage_date": null,
+     "promulgation_date": null,
+     "in_force_date": null,
+     "date_note": null,
+     "source_type": "scholarly",
+     "supports": "The 1977 Civil Code continued in force after 2001 and 2004 (as of c. 2012)."
+    },
+    "C005": {
+     "id": "C005",
+     "agent": "Afghanistan/verifier",
+     "url": "https://nezamat.ir/%D9%82%D8%A7%D9%86%D9%88%D9%86-%D9%85%D8%AF%D9%86%DB%8C-%D8%A7%D9%81%D8%BA%D8%A7%D9%86%D8%B3%D8%AA%D8%A7%D9%86/",
+     "doc_sha256": "65283d909039966dc474a4fe99bd51e917fbefbe1b3b70be3bcb1caa637d3fca",
+     "doc_id": "D65283d9090",
+     "quote": "فرمان شماره (۱۴۵۸) مورخ نهم جدی سال ۱۳۵۵ صدارت عظمی",
+     "translation": "Decree no. 1458 dated 9 Jaddi 1355 of the Prime Ministry",
+     "claim_type": "dating_evidence",
+     "law": "Civil Code of Afghanistan (1977)",
+     "effect": "none",
+     "rule_clause": "not_applicable",
+     "passage_date": null,
+     "promulgation_date": null,
+     "in_force_date": null,
+     "date_note": "Decree of 9 Jaddi 1355 (Hijri solar; about 30 Dec 1976); gazette publication date not in the text",
+     "source_type": "statute_text",
+     "supports": "The Civil Code was approved at the end of 1355 (late 1976), then published in the gazette and in force 30 days later."
+    },
+    "C006": {
+     "id": "C006",
+     "agent": "Afghanistan/verifier",
+     "url": "https://www.mpipriv.de/1187062/max_planck_manual_on_afghan_family_law_english.pdf",
+     "doc_sha256": "913d1923cf8c1360190a318d20037212f5e89e3f31cff49665442300a5b90357",
+     "supports": "Civil Code adopted January 1977, so in force about February 1977.",
+     "source_type": "scholarly",
+     "quote": "The first comprehensive legislation on family and inheritance law was embodied in the first \nCivil Code of Afghanistan adopted in January 1977, consisting of 2416 articles.",
+     "translation": "(English original)",
+     "claim_type": "dating_evidence",
+     "passage_date": "1977-01",
+     "law": "Civil Code of Afghanistan (1977)",
+     "promulgation_date": null,
+     "date_note": "Secondary source dates adoption to January 1977; entry into force 30 days after gazette publication (Art. 2416, C002), so about February 1977; year only is certain",
+     "in_force_date": "1977",
+     "doc_id": "D913d1923cf",
+     "effect": "none",
+     "rule_clause": "not_applicable",
+     "revisions": [
+      {
+       "in_force_date": null,
+       "date_note": "Secondary source dates adoption to January 1977; in force 30 days after gazette publication"
+      }
+     ]
+    },
+    "C007": {
+     "id": "C007",
+     "agent": "Afghanistan/verifier",
+     "url": "https://www.constituteproject.org/constitution/Afghanistan_1964.pdf?lang=en",
+     "doc_sha256": "d027e25091a16bde6550f58474d937c671f57c5e5411a792904f17e6685364c4",
+     "doc_id": "Dd027e25091",
+     "quote": "Whenever no provision exists in the Constitution or the laws for a case under consideration, the courts shall, by following the basic principles of the Hana",
+     "translation": "(English original, truncated: Hanafi Jurisprudence of the Shariaat of Islam)",
+     "claim_type": "provision_in_force",
+     "law": "Constitution of Afghanistan 1964, Art. 102",
+     "effect": "none",
+     "rule_clause": "other",
+     "passage_date": null,
+     "promulgation_date": null,
+     "in_force_date": null,
+     "date_note": null,
+     "source_type": "statute_text",
+     "supports": "Hanafi referral applied in 1970-1977 when no statute covered the point; no source found stating the Hanafi rule on wife's work for that period."
+    },
+    "C008": {
+     "id": "C008",
+     "agent": "Afghanistan/verifier",
+     "url": "https://1997-2001.state.gov/global/human_rights/1996_hrp_report/afghanis.html",
+     "doc_sha256": "4f05eec4914eee3cc577ec30e985f07322ac35e81824c0cc24a6f54fb7f7a5cc",
+     "doc_id": "D4f05eec491",
+     "quote": "Female employment outside of the health sector was forbidden\nby\nthe Taliban in Kabul, Herat, and elsewhere.",
+     "translation": "(English original)",
+     "claim_type": "comprehensive_statement",
+     "law": "Taliban edicts, 1996 (Kabul)",
+     "effect": "restricts",
+     "rule_clause": "general_bar",
+     "passage_date": null,
+     "promulgation_date": null,
+     "in_force_date": null,
+     "date_note": "Report covers calendar year 1996",
+     "source_type": "government_publication",
+     "supports": "Confirms the 1996 general bar in Kabul."
+    },
+    "C009": {
+     "id": "C009",
+     "agent": "Afghanistan/verifier",
+     "url": "https://asiapacific.unwomen.org/sites/default/files/2026-07/af-20260492802-gender-alert-decree_no18-f_web.pdf",
+     "doc_sha256": "04b12789cbd61de814664f5f8a90c83fd32597164b599df4ee5a5c2412e738cf",
+     "doc_id": "D04b12789cb",
+     "quote": "The \nnow dissolved 1977 Civil Code had set a standard mini-\nmum age of marriage at 18 for men and 16 for women.",
+     "translation": "(English original)",
+     "claim_type": "context",
+     "law": "Civil Code of Afghanistan (1977); de facto authorities since August 2021",
+     "effect": "none",
+     "rule_clause": "not_applicable",
+     "passage_date": null,
+     "promulgation_date": null,
+     "in_force_date": null,
+     "date_note": "UN Women gender alert published 2026; says Civil Code dissolved after the Taliban takeover of August 2021",
+     "source_type": "international_or_ngo_report",
+     "supports": "The 1977 Civil Code was in place until the de facto authorities' takeover, then dissolved; the Taliban impose mahram and movement limits on women."
+    },
+    "C010": {
+     "id": "C010",
+     "agent": "Afghanistan/verifier",
+     "url": "https://1997-2001.state.gov/global/human_rights/1996_hrp_report/afghanis.html",
+     "doc_sha256": "4f05eec4914eee3cc577ec30e985f07322ac35e81824c0cc24a6f54fb7f7a5cc",
+     "doc_id": "D4f05eec491",
+     "quote": "1996 the trend towards excluding women from public service continued,\nalthough some women retained employment as artisans, weavers,\ndoctors, and nurses in some areas. In northern Afghanistan and\npre-Taliban controlled Kabul, women were allowed to work and girls\nto attend school.\n\nWhen the Taliban took Kabul in late September, they immediately\nissued pronouncements forbidding women to work, including female\ndoctors and nurses in hospitals.",
+     "translation": "(English original)",
+     "claim_type": "comprehensive_statement",
+     "law": "Taliban pronouncements of late September 1996 (Kabul)",
+     "effect": "creates_restriction",
+     "rule_clause": "general_bar",
+     "passage_date": null,
+     "promulgation_date": "1996-09",
+     "in_force_date": "1996-09",
+     "date_note": "Late September 1996 per US State Department 1996 country report (secondary); exact day not in quote",
+     "source_type": "government_publication",
+     "supports": "General bar on women working in Kabul from late September 1996; before that women in Kabul were allowed to work."
+    },
+    "C011": {
+     "id": "C011",
+     "agent": "Afghanistan/verifier",
+     "url": "https://reliefweb.int/report/afghanistan/unama-update-human-rights-situation-afghanistan-october-december-2024-update-endarips",
+     "doc_sha256": "dd8f87fd0ef27d6b538902304e49a81680a8efa46d5f0f26e76f8a21f577c0a4",
+     "doc_id": "Ddd8f87fd0e",
+     "quote": "On 24 December 2022, the de facto Ministry of Economy issued an order prohibiting Afghan female staff from working for domestic and international NGOs.",
+     "translation": "(English original)",
+     "claim_type": "comprehensive_statement",
+     "law": "De facto Ministry of Economy order, 24 December 2022",
+     "effect": "restricts",
+     "rule_clause": "general_bar",
+     "passage_date": null,
+     "promulgation_date": "2022-12-24",
+     "in_force_date": "2022-12-24",
+     "date_note": "UNAMA update for Oct-Dec 2024 reporting on the 2022 order and continuing denial of work permits",
+     "source_type": "international_or_ngo_report",
+     "supports": "By late 2024 de facto authorities still barred women from NGO work and denied work permits; restriction persists to end of 2024 (partial bar, plus mahram rules, not a repeal of earlier restriction)."
+    }
+   },
+   "refusals": [
+    {
+     "tool": "fetch_document",
+     "reason": "HTTP 403; the site requires a human check"
+    },
+    {
+     "tool": "record_claim",
+     "reason": "passage_date 1976-12-30: the year 1976 is not in this quote. Record only dates a quote shows: set it to null, or record a claim whose quote shows the date and name it in date_note (for example 'in force date: see C005')."
+    },
+    {
+     "tool": "record_claim",
+     "reason": "The quote is not in the archived text of this document. Copy it exactly (the part not found begins: 'The courts in the cases under their consideration shall apply the provisions of ')."
+    },
+    {
+     "tool": "fetch_document",
+     "reason": "HTTP 404"
+    },
+    {
+     "tool": "record_claim",
+     "reason": "promulgation_date 1996-09: the year 1996 is not in this quote. Record only dates a quote shows: set it to null, or record a claim whose quote shows the date and name it in date_note (for example 'in force date: see C005')."
+    },
+    {
+     "tool": "submit_history",
+     "reason": "Change 1: cite at least one claim whose quote shows the in-force date 1977-02 (and records it as in_force_date)."
+    }
+   ],
+   "check": {
+    "verdicts": {
+     "C001": {
+      "supports": "partly",
+      "effect_correct": true,
+      "dates_supported": "none_recorded",
+      "translation_ok": "yes",
+      "reason": "Art. 122 text shows loss of maintenance for leaving the home without the husband's permission; the quote does not mention work, so the link to working rests on the Max Planck reading (C003), not on this quote."
+     },
+     "C002": {
+      "supports": "yes",
+      "effect_correct": true,
+      "dates_supported": "none_recorded",
+      "translation_ok": "yes",
+      "reason": "Art. 2416 states entry into force 30 days after gazette publication and repeal of the 17 Asad 1350 Marriage Law; no dates recorded, bound given only in the note."
+     },
+     "C003": {
+      "supports": "yes",
+      "effect_correct": true,
+      "dates_supported": "none_recorded",
+      "translation_ok": "n/a",
+      "reason": "Manual, in its discussion of Art. 122, states that a wife working outside against the husband's disapproval is disobedient and loses maintenance: disobedience with a legal consequence."
+     },
+     "C004": {
+      "supports": "yes",
+      "effect_correct": true,
+      "dates_supported": "none_recorded",
+      "translation_ok": "n/a",
+      "reason": "Context says the Bonn Agreement and Art. 162 of the 2004 Constitution keep earlier laws, including the 1977 Civil Code, valid unless contrary to the constitution; current as of the manual."
+     },
+     "C005": {
+      "supports": "yes",
+      "effect_correct": true,
+      "dates_supported": "none_recorded",
+      "translation_ok": "yes",
+      "reason": "Decree no. 1458 of 9 Jaddi 1355 approves the Civil Code and orders gazette publication; translation faithful."
+     },
+     "C006": {
+      "supports": "yes",
+      "effect_correct": true,
+      "dates_supported": "yes",
+      "translation_ok": "n/a",
+      "reason": "Manual says the Civil Code was adopted in January 1977; with C002's 30-day rule, entry into force in 1977 follows; the note correctly says only the year is certain."
+     },
+     "C007": {
+      "supports": "partly",
+      "effect_correct": true,
+      "dates_supported": "none_recorded",
+      "translation_ok": "n/a",
+      "reason": "Art. 102 text shows the referral to Hanafi jurisprudence when laws are silent; the context does not show the 1970-1977 period over which it applied, and no source gives the Hanafi rule on a wife's work."
+     },
+     "C008": {
+      "supports": "yes",
+      "effect_correct": true,
+      "dates_supported": "yes",
+      "translation_ok": "n/a",
+      "reason": "1996 report states female employment outside health was forbidden in Kabul and women in Kabul were prohibited from working outside the home: a general bar."
+     },
+     "C009": {
+      "supports": "partly",
+      "effect_correct": true,
+      "dates_supported": "none_recorded",
+      "translation_ok": "n/a",
+      "reason": "Context says the 1977 Civil Code is now dissolved and describes mahram and movement limits under the de facto authorities, but it does not state when the Code was dissolved (after August 2021 is not shown in the quote)."
+     },
+     "C010": {
+      "supports": "yes",
+      "effect_correct": true,
+      "dates_supported": "yes",
+      "translation_ok": "n/a",
+      "reason": "Report says women in pre-Taliban Kabul could work and the Taliban, on taking Kabul in late September 1996, immediately issued pronouncements forbidding women to work; dates match at month precision."
+     },
+     "C011": {
+      "supports": "partly",
+      "effect_correct": false,
+      "dates_supported": "yes",
+      "translation_ok": "n/a",
+      "reason": "Quote shows the 24 Dec 2022 order barring women from NGO work and continued denials into late 2024, but that is a ban on particular employers, which the rule does not code; it does not establish a general bar in Kabul."
+     }
+    }
+   },
+   "totals": {
+    "tokens": 82854,
+    "tool_uses": 44,
+    "seconds": 407,
+    "model": "sonnet (Claude Code subagent)",
+    "fetches": 9,
+    "claims": 11,
+    "refusals": 6,
+    "stop": "done"
+   }
+  }
+ },
+ "comparison": {
+  "report_years": 55,
+  "agree": 48,
+  "disagreement_spans": [
+   {
+    "from": 1971,
+    "to": 1977,
+    "a": "restricted",
+    "b": "unknown"
+   }
+  ],
+  "matched_changes": [],
+  "changes_only_in_a": [],
+  "changes_only_in_b": [
+   "1977 → restricted"
+  ]
+ }
+}

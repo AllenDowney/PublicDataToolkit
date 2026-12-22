@@ -1,0 +1,44 @@
+{
+ "C001": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Context shows the 1932 regime (husband's authorization, judicial override) replaced by the 1958 law giving the right to work without the spouse's consent, with recourse open to the spouse; 1976 law confirmed the evolution, so it covered 1970. Promulgation date 30 April 1958 shown."
+ },
+ "C002": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "yes",
+  "reason": "Consolidated Art. 216 para. 1 text is gender-neutral: each spouse may work without the other's agreement; recourse for serious harm open to either spouse. No dates recorded; context does not show the consolidation date."
+ },
+ "C003": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "1977 commentary states the former Art. 215 from the law of 30 April 1958 gave each spouse the right to practise any profession without the spouse's agreement (equality and independence). Date 30 April 1958 shown."
+ },
+ "C004": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Context shows the title of the law of 14 July 1976 (Moniteur belge 18 September 1976), which replaces arts 212-226septies introduced by the 1958 law. Promulgation date shown; no status change."
+ },
+ "C005": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "yes",
+  "reason": "Context gives the full 1976 Art. 216 para. 1: each spouse may work without the other's agreement; either spouse may seek recourse for serious harm. Symmetric. No dates recorded in the claim itself; C004 shows the 1976 law."
+ },
+ "C006": {
+  "supports": "partly",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "yes",
+  "reason": "Context shows the page (updated 22 April 2026) answering 'Non.' to whether a spouse's agreement is needed to work, which supports no consent required. The symmetric recourse to the family court and the Art. 216 reference cited in the date note are not in the context shown."
+ }
+}

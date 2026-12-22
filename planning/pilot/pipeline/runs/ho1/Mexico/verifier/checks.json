@@ -1,0 +1,58 @@
+{
+ "C001": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "yes",
+  "reason": "Footnote 13 quotes the original 1928 DF Civil Code arts. 168-170: wife's work conditioned on her home mission (art. 169) and husband may object (art. 170); main text says this rule was repealed by the reforms published 31 Dec 1974. Husband veto (and wife-only condition) correctly coded as restricts."
+ },
+ "C002": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Context states the rule (wife's work limited, husband could object) was repealed by reforms to the DF Civil Code published 31 Dec 1974; footnote confirms DOF publication that day and the new reciprocal text with art. 170 repealed."
+ },
+ "C003": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "yes",
+  "reason": "Study describes arts. 168-170 of the 1928 code: wife's work only if her home mission not harmed, husband could object, judge decided on disagreement; says the 1974 reforms required repealing these provisions. Husband objection is a veto even with judicial resolution."
+ },
+ "C004": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Quote shows publication in DOF 31 Dec 1974 and Article Five reforming art. 169 and repealing art. 170. The context excerpt shown for C004 is from an earlier part of the page, but the same source's text in C005's context shows the decree title (reforms incl. Código Civil para el DF) and the full article naming the DF Civil Code."
+ },
+ "C005": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "yes",
+  "reason": "Context shows the transitorio único (in force sixty days after DOF publication) belongs to the 31 Dec 1974 decree whose Article Five reformed art. 169 and repealed art. 170. No date fields recorded; the note's computed ~1 March 1975 is consistent."
+ },
+ "C006": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "yes",
+  "reason": "Consolidated DF Civil Code with last reform 23 Aug 2024 carries art. 169 (reformed 25 May 2000): spouses may engage in any lawful activity. Applies equally to both spouses; no husband veto. Shown context is page 1 (title and last-reform date), not the article page itself, but the quote carries its reform header."
+ },
+ "C007": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "yes",
+  "reason": "Footnote gives the art. 169 text after the 31 Dec 1974 reform: either spouse may object to the other's activity and the Family Judge resolves; art. 170 repealed. Reciprocal objection is same-for-both, not a restriction under the rule."
+ },
+ "C008": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Contemporary 1975 article states amendments to the DF Civil Code entered into force on 1 March 1975, aimed at equal civil rights for married women; consistent with the 60-day transitory after 31 Dec 1974 publication (C004, C005)."
+ }
+}

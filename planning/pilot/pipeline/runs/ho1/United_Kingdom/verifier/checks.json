@@ -1,0 +1,30 @@
+{
+ "C001": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "n/a",
+  "reason": "Current revised text of s.1 (E+W, no outstanding effects; only words repealed by the 1962 Act) gives a married woman capacity to contract and be liable as a feme sole. That is a general capacity provision that leaves no room for a husband's veto."
+ },
+ "C002": {
+  "supports": "partly",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "n/a",
+  "reason": "s.8 only defines marriage as a protected characteristic in current law. The context does not show that it replaced the 1975 Act or that there is no spousal-consent rule, and a definition alone does not prohibit discrimination."
+ },
+ "C003": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "n/a",
+  "reason": "The as-enacted text is dated 2 August 1935, and s.1 gives married women feme sole capacity to hold property, contract and sue. No in-force date is claimed."
+ },
+ "C004": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "n/a",
+  "reason": "s.3 as enacted (1975 c. 65, shown on the page) bars less favourable treatment of married persons of either sex in employment. The 'from 1975' wording rests on the enactment year; the in-force date is not shown."
+ }
+}

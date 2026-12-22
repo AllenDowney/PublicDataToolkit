@@ -1,0 +1,395 @@
+{
+ "country": "Russia",
+ "prompt_version": "v3.1",
+ "config": {
+  "extractor": {
+   "model": "claude-opus-5-5",
+   "effort": "high",
+   "prompt": "extractor"
+  },
+  "verifier": {
+   "model": "claude-sonnet-5-5",
+   "effort": "high",
+   "prompt": "verifier"
+  },
+  "max_fetches": 45,
+  "max_searches": 50,
+  "max_turns": 90
+ },
+ "harness": "claude-code-subagents",
+ "agents": {
+  "extractor": {
+   "model": "claude-opus-5-5",
+   "history": {
+    "status_on_1970_01_01": {
+     "status": "not_restricted",
+     "claim_ids": [
+      "C001",
+      "C002"
+     ],
+     "explanation": "The RSFSR Code on Marriage and the Family, in force from 1 November 1969, Art. 19, made each spouse equally free to choose occupation, profession and place of residence. No husband veto, wife-only condition, disobedience consequence or general bar. The quoted text is from the consolidated version as amended to 07.03.1995, which shows Art. 19 unchanged through the code's life (repealed 1 March 1996)."
+    },
+    "changes": [],
+    "status_on_2024_12_31": "not_restricted",
+    "notes": "No change of status 1970-2024. The 1969 RSFSR Code on Marriage and the Family Art. 19 (in force 1969-11-01) was replaced on 1996-03-01 by the Family Code of the Russian Federation (No. 223-FZ of 29.12.1995), whose Art. 31(1) keeps the same equal rule ('Каждый из супругов свободен в выборе рода занятий, профессии...'); continuity after 1996 is shown by the current text (C004) and a 2026 court decision quoting it (C005). The 1996 replacement is not a status change. Occupation-specific limits on women (KZoT RSFSR Art. 160; TK RF Art. 253, harmful/underground/heavy work) existed throughout and are not coded here (C006). No husband-head-of-family or obedience clause exists in either code.",
+    "open_questions": []
+   },
+   "claims": {
+    "C001": {
+     "id": "C001",
+     "agent": "Russia/extractor",
+     "url": "http://www.kremlin.ru/acts/bank/6/print",
+     "doc_sha256": "4d69a221cee8225cc80db7775f16bbf103fe7ea4ca45c28501193a8e5d985409",
+     "doc_id": "D4d69a221ce",
+     "quote": "Каждый из супругов свободен в выборе занятий, профессии и места\nжительства.",
+     "translation": "Each of the spouses is free in the choice of occupation, profession and place of residence.",
+     "claim_type": "provision_in_force",
+     "law": "Code on Marriage and the Family of the RSFSR (30.07.1969), Art. 19",
+     "effect": "does_not_restrict",
+     "rule_clause": "same_for_both_spouses",
+     "passage_date": null,
+     "promulgation_date": null,
+     "in_force_date": "1969-11-01",
+     "date_note": "in force date: see C002",
+     "source_type": "statute_text",
+     "supports": "From 1 November 1969 the RSFSR marriage and family code gave each spouse, equally, freedom to choose occupation and profession; no husband veto or wife-only condition."
+    },
+    "C002": {
+     "id": "C002",
+     "agent": "Russia/extractor",
+     "url": "http://pravo.levonevsky.org/baza/soviet/sssr5142.htm",
+     "doc_sha256": "24d01ac7eee86cade85f931eab0578ff1326aee0fd382351217b68c7bcf680d3",
+     "doc_id": "D24d01ac7ee",
+     "quote": "Статья 1.  Утвердить Кодекс о браке и семье РСФСР и ввести его\n   в действие с 1 ноября 1969 года.",
+     "translation": "Article 1. To approve the Code on Marriage and the Family of the RSFSR and to put it into effect from 1 November 1969.",
+     "claim_type": "enactment",
+     "law": "Law of the RSFSR of 30.07.1969 approving the Code on Marriage and the Family",
+     "effect": "none",
+     "rule_clause": "not_applicable",
+     "passage_date": "1969-07-30",
+     "promulgation_date": null,
+     "in_force_date": "1969-11-01",
+     "date_note": "passage date 30.07.1969 shown in the document title of the same fetched text",
+     "source_type": "statute_text",
+     "supports": "The RSFSR Code on Marriage and the Family entered into force on 1 November 1969, so it was in force on 1 January 1970."
+    },
+    "C003": {
+     "id": "C003",
+     "agent": "Russia/extractor",
+     "url": "https://www.zakonrf.info/sk/168/",
+     "doc_sha256": "4e932e43fbed514a887a4b5d411ff1d70c9c72931a8d3335e66a0ece0e1af494",
+     "doc_id": "D4e932e43fb",
+     "quote": "Ввести в действие\n настоящий Кодекс с 1 марта 1996 года, за исключением положений, для которых настоящим Кодексом установлены иные сроки введения в действие.",
+     "translation": "To put this Code into effect from 1 March 1996, except for provisions for which this Code sets other dates of entry into force.",
+     "claim_type": "enactment",
+     "law": "Family Code of the Russian Federation (29.12.1995 No. 223-FZ), Art. 168",
+     "effect": "none",
+     "rule_clause": "not_applicable",
+     "passage_date": null,
+     "promulgation_date": null,
+     "in_force_date": "1996-03-01",
+     "date_note": null,
+     "source_type": "statute_text",
+     "supports": "The Family Code of the Russian Federation entered into force on 1 March 1996, replacing the 1969 RSFSR Code on Marriage and the Family (repealed from the same date per Art. 168(2))."
+    },
+    "C004": {
+     "id": "C004",
+     "agent": "Russia/extractor",
+     "url": "https://www.zakonrf.info/sk/31/",
+     "doc_sha256": "9f84c424a1736a48f8811554562cf8d954f2f6632ecb0e00c2793aedc63696d8",
+     "doc_id": "D9f84c424a1",
+     "quote": "1. Каждый из супругов свободен в выборе рода занятий, профессии, \nмест пребывания и жительства",
+     "translation": "1. Each of the spouses is free in the choice of type of occupation, profession, places of stay and residence.",
+     "claim_type": "provision_in_force",
+     "law": "Family Code of the Russian Federation, Art. 31(1) (current text)",
+     "effect": "does_not_restrict",
+     "rule_clause": "same_for_both_spouses",
+     "passage_date": null,
+     "promulgation_date": null,
+     "in_force_date": "1996-03-01",
+     "date_note": "in force date: see C003",
+     "source_type": "statute_text",
+     "supports": "The current Family Code gives each spouse equal freedom to choose occupation and profession; no husband veto or wife-only condition."
+    },
+    "C005": {
+     "id": "C005",
+     "agent": "Russia/extractor",
+     "url": "https://www.zakonrf.info/sk/31/",
+     "doc_sha256": "9f84c424a1736a48f8811554562cf8d954f2f6632ecb0e00c2793aedc63696d8",
+     "doc_id": "D9f84c424a1",
+     "quote": "Решение по делу № 2-1352/2025 от 30.01.2026",
+     "translation": "Decision in case No. 2-1352/2025 of 30.01.2026 (citing Art. 31(1) and (3) Family Code: each spouse is free in the choice of type of occupation, profession, places of stay and residence).",
+     "claim_type": "dating_evidence",
+     "law": "Family Code of the Russian Federation, Art. 31(1)",
+     "effect": "does_not_restrict",
+     "rule_clause": "same_for_both_spouses",
+     "passage_date": null,
+     "promulgation_date": null,
+     "in_force_date": null,
+     "date_note": "Court decision dated 2026 applies Art. 31(1) in the wording quoted in C004, showing the provision still in force after 2024.",
+     "source_type": "court_decision",
+     "supports": "A 2026 district court decision quotes Art. 31(1) unchanged, confirming the equal-freedom provision remained in force through 31 December 2024."
+    },
+    "C006": {
+     "id": "C006",
+     "agent": "Russia/extractor",
+     "url": "https://www.zakonrf.info/tk/253/",
+     "doc_sha256": "ec59dba01fb8a9578562dc1472a08a3365136bff922a691ec6a6a9308cfffab4",
+     "doc_id": "Dec59dba01f",
+     "quote": "В отличие от ч. 1 ст. 160 КЗоТ, запрещавшей применение труда женщин на тяжелых работах, на работах с вредными условиями труда, а также на подземных работах",
+     "translation": "Unlike Part 1 of Art. 160 of the Labour Code (KZoT), which prohibited the use of women's labour in heavy work, work with harmful conditions, and underground work",
+     "claim_type": "context",
+     "law": "Labour Code of the RSFSR (KZoT) Art. 160; Labour Code of the RF Art. 253",
+     "effect": "none",
+     "rule_clause": "occupation_specific",
+     "passage_date": null,
+     "promulgation_date": null,
+     "in_force_date": null,
+     "date_note": null,
+     "source_type": "scholarly",
+     "supports": "Occupation-specific limits on women's work existed (KZoT Art. 160, now TK RF Art. 253); these are not coded under the rule and apply to women regardless of marital status."
+    }
+   },
+   "refusals": [
+    {
+     "tool": "fetch_document",
+     "reason": "HTTP 403; the site requires a human check"
+    }
+   ],
+   "check": {
+    "verdicts": {
+     "C001": {
+      "supports": "yes",
+      "effect_correct": true,
+      "dates_supported": "yes",
+      "translation_ok": "yes",
+      "reason": "Art. 19 gives each spouse equal freedom of occupation and profession; C002 quote shows in force 1 Nov 1969."
+     },
+     "C002": {
+      "supports": "yes",
+      "effect_correct": true,
+      "dates_supported": "yes",
+      "translation_ok": "yes",
+      "reason": "Art. 1 of the approving law puts the Code into effect from 1 Nov 1969; title shows 30.07.1969."
+     },
+     "C003": {
+      "supports": "yes",
+      "effect_correct": true,
+      "dates_supported": "yes",
+      "translation_ok": "yes",
+      "reason": "Art. 168(1) gives 1 March 1996 and 168(2) repeals the 1969 Code from that date, shown in context."
+     },
+     "C004": {
+      "supports": "yes",
+      "effect_correct": true,
+      "dates_supported": "yes",
+      "translation_ok": "yes",
+      "reason": "Art. 31(1) gives each spouse equal freedom of occupation and profession; date from C003."
+     },
+     "C005": {
+      "supports": "yes",
+      "effect_correct": true,
+      "dates_supported": "yes",
+      "translation_ok": "yes",
+      "reason": "A 30.01.2026 court decision quotes Art. 31(1) and (3) in the same wording, showing it in force after 2024."
+     },
+     "C006": {
+      "supports": "yes",
+      "effect_correct": true,
+      "dates_supported": "none_recorded",
+      "translation_ok": "yes",
+      "reason": "Commentary shows KZoT Art. 160(1) barred women from heavy, harmful and underground work, and TK RF Art. 253 limits it; occupation-specific, not coded."
+     }
+    }
+   },
+   "totals": {
+    "tokens": 31306,
+    "tool_uses": 17,
+    "seconds": 212,
+    "model": "opus (Claude Code subagent)",
+    "fetches": 8,
+    "claims": 6,
+    "refusals": 1,
+    "stop": "done"
+   }
+  },
+  "verifier": {
+   "model": "claude-sonnet-5-5",
+   "history": {
+    "status_on_1970_01_01": {
+     "status": "not_restricted",
+     "claim_ids": [
+      "C001",
+      "C002",
+      "C003"
+     ],
+     "explanation": "RSFSR Code on Marriage and the Family (in force 1 Nov 1969) Art. 19: each spouse is free in choice of occupation and profession; Art. 3 equal rights. No husband veto or wife-only condition."
+    },
+    "changes": [],
+    "status_on_2024_12_31": "not_restricted",
+    "notes": "No change of status. The 1969 Code was replaced by the Family Code of the RF on 1 March 1996 (C004), whose Art. 31(1) keeps equal freedom of occupation (C005, consolidated text). The 1969 text quoted is the 1979-amended Art. 3 version on levonevsky site; original Art. 3 identical in substance. I did not separately check the Labor Code (1971 / 2001) or amendments to Art. 19 between 1970 and 1996; the Art. 19 text quoted is a late-Soviet-era consolidation. Occupation-specific bans on women's work (e.g. the list of prohibited heavy/harmful jobs) exist but are not coded here.",
+    "open_questions": []
+   },
+   "claims": {
+    "C001": {
+     "id": "C001",
+     "agent": "Russia/verifier",
+     "url": "http://pravo.levonevsky.org/baza/soviet/sssr5142.htm",
+     "doc_sha256": "24d01ac7eee86cade85f931eab0578ff1326aee0fd382351217b68c7bcf680d3",
+     "doc_id": "D24d01ac7ee",
+     "quote": "Статья 1.  Утвердить Кодекс о браке и семье РСФСР и ввести его\n   в действие с 1 ноября 1969 года.",
+     "translation": "Article 1. Approve the RSFSR Code on Marriage and the Family and bring it into force from 1 November 1969.",
+     "claim_type": "enactment",
+     "law": "Law of the RSFSR of 30 July 1969 approving the RSFSR Code on Marriage and the Family",
+     "effect": "none",
+     "rule_clause": "not_applicable",
+     "passage_date": null,
+     "promulgation_date": null,
+     "in_force_date": "1969-11-01",
+     "date_note": "passage date 30 July 1969 shown by the document title/url, not the quote",
+     "source_type": "statute_text",
+     "supports": "The 1969 Code was in force from 1 Nov 1969, before the study start."
+    },
+    "C002": {
+     "id": "C002",
+     "agent": "Russia/verifier",
+     "url": "http://pravo.levonevsky.org/baza/soviet/sssr5142.htm",
+     "doc_sha256": "24d01ac7eee86cade85f931eab0578ff1326aee0fd382351217b68c7bcf680d3",
+     "doc_id": "D24d01ac7ee",
+     "quote": "Каждый из супругов свободен  в выборе занятий, профессии и\n   места жительства.",
+     "translation": "Each spouse is free in the choice of occupation, profession and place of residence.",
+     "claim_type": "provision_in_force",
+     "law": "RSFSR Code on Marriage and the Family 1969, Art. 19",
+     "effect": "does_not_restrict",
+     "rule_clause": "same_for_both_spouses",
+     "passage_date": null,
+     "promulgation_date": null,
+     "in_force_date": "1969-11-01",
+     "date_note": "in force date: see C001",
+     "source_type": "statute_text",
+     "supports": "From 1970 both spouses equally free to choose occupation; no husband veto or wife-only condition."
+    },
+    "C003": {
+     "id": "C003",
+     "agent": "Russia/verifier",
+     "url": "http://pravo.levonevsky.org/baza/soviet/sssr5142.htm",
+     "doc_sha256": "24d01ac7eee86cade85f931eab0578ff1326aee0fd382351217b68c7bcf680d3",
+     "doc_id": "D24d01ac7ee",
+     "quote": "В семейных  отношениях женщина и мужчина имеют равные личные и\n   имущественные права.",
+     "translation": "In family relations a woman and a man have equal personal and property rights.",
+     "claim_type": "provision_in_force",
+     "law": "RSFSR Code on Marriage and the Family 1969, Art. 3",
+     "effect": "does_not_restrict",
+     "rule_clause": "same_for_both_spouses",
+     "passage_date": null,
+     "promulgation_date": null,
+     "in_force_date": "1969-11-01",
+     "date_note": "in force date: see C001",
+     "source_type": "statute_text",
+     "supports": "Spousal equality, consistent with Art. 19; no obedience or head-of-family clause."
+    },
+    "C004": {
+     "id": "C004",
+     "agent": "Russia/verifier",
+     "url": "https://roszakon.narod.ru/codeks/sk/sk23.htm",
+     "doc_sha256": "47271de47c58bf8b3f4e96dc3d51cb58ac637817009b0fa7942171e4bb3d02a7",
+     "doc_id": "D47271de47c",
+     "quote": "Ввести в действие настоящий Кодекс с 1 марта 1996 года, за исключением \n        положений, для которых настоящим Кодексом установлены иные сроки введения \n        в действие.",
+     "translation": "Bring this Code into force from 1 March 1996, except provisions for which other dates are set by this Code.",
+     "claim_type": "enactment",
+     "law": "Family Code of the Russian Federation No. 223-FZ of 29 Dec 1995, Art. 168",
+     "effect": "none",
+     "rule_clause": "not_applicable",
+     "passage_date": null,
+     "promulgation_date": null,
+     "in_force_date": "1996-03-01",
+     "date_note": null,
+     "source_type": "statute_text",
+     "supports": "The Family Code replaced the 1969 Code on 1 March 1996 (Art. 168 para 2 repeals the RSFSR Code)."
+    },
+    "C005": {
+     "id": "C005",
+     "agent": "Russia/verifier",
+     "url": "https://www.kontur-extern.ru/info/normativ/document/1/505258-semeynyy-kodeks-rossiyskoy-federatsii",
+     "doc_sha256": "c0301348013af2a1d433d92cbc1cdf545177087c8b9ce97e006ce798ebc07136",
+     "doc_id": "Dc030134801",
+     "quote": "Статья 31. Равенство супругов в семье\n1.\n Каждый из супругов свободен в выборе рода занятий, профессии, мест пребывания и жительства.",
+     "translation": "Article 31. Equality of spouses in the family. 1. Each spouse is free in the choice of kind of occupation, profession, places of stay and residence.",
+     "claim_type": "provision_in_force",
+     "law": "Family Code of the Russian Federation, Art. 31(1), consolidated version (to 2026)",
+     "effect": "does_not_restrict",
+     "rule_clause": "same_for_both_spouses",
+     "passage_date": null,
+     "promulgation_date": null,
+     "in_force_date": "1996-03-01",
+     "date_note": "in force date: see C004",
+     "source_type": "statute_text",
+     "supports": "Current consolidated text keeps equal freedom of occupation, so unrestricted through 2024."
+    }
+   },
+   "refusals": [
+    {
+     "tool": "fetch_document",
+     "reason": "HTTP 403; the site requires a human check"
+    }
+   ],
+   "check": {
+    "verdicts": {
+     "C001": {
+      "supports": "yes",
+      "effect_correct": true,
+      "dates_supported": "yes",
+      "translation_ok": "yes",
+      "reason": "Art. 1 of the 30 July 1969 Law approves the Code and brings it into force from 1 November 1969; the header shows the passage date."
+     },
+     "C002": {
+      "supports": "yes",
+      "effect_correct": true,
+      "dates_supported": "yes",
+      "translation_ok": "yes",
+      "reason": "Art. 19 of the 1969 Code gives each spouse the same freedom to choose occupation and profession. That is symmetric, with no husband's veto. C001 shows the in-force date."
+     },
+     "C003": {
+      "supports": "yes",
+      "effect_correct": true,
+      "dates_supported": "yes",
+      "translation_ok": "yes",
+      "reason": "Art. 3 gives women and men equal personal and property rights in the family. The context shows no head-of-family clause, though one quote cannot prove there is none anywhere in the Code. C001 shows the in-force date."
+     },
+     "C004": {
+      "supports": "yes",
+      "effect_correct": true,
+      "dates_supported": "yes",
+      "translation_ok": "yes",
+      "reason": "Art. 168(1) brings the Family Code into force on 1 March 1996, and para. 2 repeals the RSFSR 1969 Code from the same date."
+     },
+     "C005": {
+      "supports": "partly",
+      "effect_correct": true,
+      "dates_supported": "yes",
+      "translation_ok": "yes",
+      "reason": "Art. 31(1) gives each spouse the same freedom to choose occupation and profession, so the text supports does_not_restrict. But the context shows no edition date, so it does not show that this is the consolidated version current to 2026, or that the article was unchanged through 2024. C004 shows the in-force date."
+     }
+    }
+   },
+   "totals": {
+    "tokens": 27598,
+    "tool_uses": 14,
+    "seconds": 153,
+    "model": "sonnet (Claude Code subagent)",
+    "fetches": 6,
+    "claims": 5,
+    "refusals": 1,
+    "stop": "done"
+   }
+  }
+ },
+ "comparison": {
+  "report_years": 55,
+  "agree": 55,
+  "disagreement_spans": [],
+  "matched_changes": [],
+  "changes_only_in_a": [],
+  "changes_only_in_b": []
+ }
+}

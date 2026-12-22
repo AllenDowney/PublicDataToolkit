@@ -1,0 +1,93 @@
+{
+ "C001": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "yes",
+  "reason": "Elucidation 2(a),(d),(f) states Muslim indigenous Indonesians were under religious law received into adat; BW applied to Chinese-descended and Europeans."
+ },
+ "C002": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Quote says SEMA 3/1963 treats BW Arts 108 and 110 as no longer in force, no difference among citizens; year 1963 shown in the circular's title. The '1970' framing is an inference."
+ },
+ "C003": {
+  "supports": "partly",
+  "effect_correct": false,
+  "dates_supported": "none_recorded",
+  "translation_ok": "yes",
+  "reason": "Quote shows Art. 108 text, but it concerns gifts, transfers, pledges and acquisitions needing assistance, not taking or keeping a job; coding it as a job-related husband veto is a stretch. Applicability and 1963 end come from C001/C002."
+ },
+ "C004": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Art. 31 text equal rights, each may perform legal acts; head-of-family clause with no stated consequence for work. In-force date shown by C005/C006."
+ },
+ "C005": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Art. 67(1): law in force on date of promulgation; promulgation date 2 Jan 1974 shown in C006."
+ },
+ "C006": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Signature and promulgation both dated 2 January 1974 in Jakarta; with Art. 67 in force that day."
+ },
+ "C007": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Art. 66 declares BW and other marriage provisions not in force so far as regulated in the Law; date via C005/C006. Reading it as covering the marital-authority articles is a reasonable inference from Art. 31."
+ },
+ "C008": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "KHI Art. 79 text matches and gives equal capacity without permission requirement; issuance date 10 June 1991 shown in C010. Application by religious courts is not itself in the quote but the instruction directs use by agencies and community."
+ },
+ "C009": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Arts 83-84 text shown: nusyuz tied to failing the devotion duty with loss of maintenance, no mention of work; obedience clause without stated consequence for work. Date via C010."
+ },
+ "C010": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "no",
+  "translation_ok": "yes",
+  "reason": "Instruction was issued in Jakarta on 10 June 1991, shown. The recorded in-force date of the same day is not stated in the context."
+ },
+ "C011": {
+  "supports": "partly",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "yes",
+  "reason": "Quote establishes the Shafi'i indicators (leaving house without permission) and loss of maintenance. Not shown: that Indonesian religious courts follow it as such, or that it covers working; leaving house is not the same as employment."
+ },
+ "C012": {
+  "supports": "partly",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Context shows the 18 Feb 1958 circular implementing PP 45/1957 limiting formal books to 13. Not shown: that they are all Shafi'i, or any referral for Jakarta; the law field says B/1/735 while the quote reads 8/1/735."
+ },
+ "C013": {
+  "supports": "partly",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "yes",
+  "reason": "Abstract says the amendment covers the marriage age. The claims that it is the only amendment and that Art. 31 is unchanged and current are not shown by the abstract."
+ }
+}

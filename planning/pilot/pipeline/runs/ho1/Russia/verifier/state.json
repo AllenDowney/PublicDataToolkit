@@ -1,0 +1,121 @@
+{
+ "claims": {
+  "C001": {
+   "id": "C001",
+   "agent": "Russia/verifier",
+   "url": "http://pravo.levonevsky.org/baza/soviet/sssr5142.htm",
+   "doc_sha256": "24d01ac7eee86cade85f931eab0578ff1326aee0fd382351217b68c7bcf680d3",
+   "doc_id": "D24d01ac7ee",
+   "quote": "Статья 1.  Утвердить Кодекс о браке и семье РСФСР и ввести его\n   в действие с 1 ноября 1969 года.",
+   "translation": "Article 1. Approve the RSFSR Code on Marriage and the Family and bring it into force from 1 November 1969.",
+   "claim_type": "enactment",
+   "law": "Law of the RSFSR of 30 July 1969 approving the RSFSR Code on Marriage and the Family",
+   "effect": "none",
+   "rule_clause": "not_applicable",
+   "passage_date": null,
+   "promulgation_date": null,
+   "in_force_date": "1969-11-01",
+   "date_note": "passage date 30 July 1969 shown by the document title/url, not the quote",
+   "source_type": "statute_text",
+   "supports": "The 1969 Code was in force from 1 Nov 1969, before the study start."
+  },
+  "C002": {
+   "id": "C002",
+   "agent": "Russia/verifier",
+   "url": "http://pravo.levonevsky.org/baza/soviet/sssr5142.htm",
+   "doc_sha256": "24d01ac7eee86cade85f931eab0578ff1326aee0fd382351217b68c7bcf680d3",
+   "doc_id": "D24d01ac7ee",
+   "quote": "Каждый из супругов свободен  в выборе занятий, профессии и\n   места жительства.",
+   "translation": "Each spouse is free in the choice of occupation, profession and place of residence.",
+   "claim_type": "provision_in_force",
+   "law": "RSFSR Code on Marriage and the Family 1969, Art. 19",
+   "effect": "does_not_restrict",
+   "rule_clause": "same_for_both_spouses",
+   "passage_date": null,
+   "promulgation_date": null,
+   "in_force_date": "1969-11-01",
+   "date_note": "in force date: see C001",
+   "source_type": "statute_text",
+   "supports": "From 1970 both spouses equally free to choose occupation; no husband veto or wife-only condition."
+  },
+  "C003": {
+   "id": "C003",
+   "agent": "Russia/verifier",
+   "url": "http://pravo.levonevsky.org/baza/soviet/sssr5142.htm",
+   "doc_sha256": "24d01ac7eee86cade85f931eab0578ff1326aee0fd382351217b68c7bcf680d3",
+   "doc_id": "D24d01ac7ee",
+   "quote": "В семейных  отношениях женщина и мужчина имеют равные личные и\n   имущественные права.",
+   "translation": "In family relations a woman and a man have equal personal and property rights.",
+   "claim_type": "provision_in_force",
+   "law": "RSFSR Code on Marriage and the Family 1969, Art. 3",
+   "effect": "does_not_restrict",
+   "rule_clause": "same_for_both_spouses",
+   "passage_date": null,
+   "promulgation_date": null,
+   "in_force_date": "1969-11-01",
+   "date_note": "in force date: see C001",
+   "source_type": "statute_text",
+   "supports": "Spousal equality, consistent with Art. 19; no obedience or head-of-family clause."
+  },
+  "C004": {
+   "id": "C004",
+   "agent": "Russia/verifier",
+   "url": "https://roszakon.narod.ru/codeks/sk/sk23.htm",
+   "doc_sha256": "47271de47c58bf8b3f4e96dc3d51cb58ac637817009b0fa7942171e4bb3d02a7",
+   "doc_id": "D47271de47c",
+   "quote": "Ввести в действие настоящий Кодекс с 1 марта 1996 года, за исключением \n        положений, для которых настоящим Кодексом установлены иные сроки введения \n        в действие.",
+   "translation": "Bring this Code into force from 1 March 1996, except provisions for which other dates are set by this Code.",
+   "claim_type": "enactment",
+   "law": "Family Code of the Russian Federation No. 223-FZ of 29 Dec 1995, Art. 168",
+   "effect": "none",
+   "rule_clause": "not_applicable",
+   "passage_date": null,
+   "promulgation_date": null,
+   "in_force_date": "1996-03-01",
+   "date_note": null,
+   "source_type": "statute_text",
+   "supports": "The Family Code replaced the 1969 Code on 1 March 1996 (Art. 168 para 2 repeals the RSFSR Code)."
+  },
+  "C005": {
+   "id": "C005",
+   "agent": "Russia/verifier",
+   "url": "https://www.kontur-extern.ru/info/normativ/document/1/505258-semeynyy-kodeks-rossiyskoy-federatsii",
+   "doc_sha256": "c0301348013af2a1d433d92cbc1cdf545177087c8b9ce97e006ce798ebc07136",
+   "doc_id": "Dc030134801",
+   "quote": "Статья 31. Равенство супругов в семье\n1.\n Каждый из супругов свободен в выборе рода занятий, профессии, мест пребывания и жительства.",
+   "translation": "Article 31. Equality of spouses in the family. 1. Each spouse is free in the choice of kind of occupation, profession, places of stay and residence.",
+   "claim_type": "provision_in_force",
+   "law": "Family Code of the Russian Federation, Art. 31(1), consolidated version (to 2026)",
+   "effect": "does_not_restrict",
+   "rule_clause": "same_for_both_spouses",
+   "passage_date": null,
+   "promulgation_date": null,
+   "in_force_date": "1996-03-01",
+   "date_note": "in force date: see C004",
+   "source_type": "statute_text",
+   "supports": "Current consolidated text keeps equal freedom of occupation, so unrestricted through 2024."
+  }
+ },
+ "history": {
+  "status_on_1970_01_01": {
+   "status": "not_restricted",
+   "claim_ids": [
+    "C001",
+    "C002",
+    "C003"
+   ],
+   "explanation": "RSFSR Code on Marriage and the Family (in force 1 Nov 1969) Art. 19: each spouse is free in choice of occupation and profession; Art. 3 equal rights. No husband veto or wife-only condition."
+  },
+  "changes": [],
+  "status_on_2024_12_31": "not_restricted",
+  "notes": "No change of status. The 1969 Code was replaced by the Family Code of the RF on 1 March 1996 (C004), whose Art. 31(1) keeps equal freedom of occupation (C005, consolidated text). The 1969 text quoted is the 1979-amended Art. 3 version on levonevsky site; original Art. 3 identical in substance. I did not separately check the Labor Code (1971 / 2001) or amendments to Art. 19 between 1970 and 1996; the Art. 19 text quoted is a late-Soviet-era consolidation. Occupation-specific bans on women's work (e.g. the list of prohibited heavy/harmful jobs) exist but are not coded here.",
+  "open_questions": []
+ },
+ "fetches": 6,
+ "refusals": [
+  {
+   "tool": "fetch_document",
+   "reason": "HTTP 403; the site requires a human check"
+  }
+ ]
+}

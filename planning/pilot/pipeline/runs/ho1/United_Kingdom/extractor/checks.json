@@ -1,0 +1,58 @@
+{
+ "C001": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "n/a",
+  "reason": "Quote shows the 1935 Act on married women's capacity and date [2nd August 1935]; s.1 in context makes her capable as a feme sole. Part I commencement point in date note is not shown but no in-force date is recorded."
+ },
+ "C002": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "n/a",
+  "reason": "Revised s.1 text gives capacity to contract as if feme sole; page shows no outstanding effects and only a 1962 repeal of words; enactment date per C001. Employment contract and husband's consent are covered by the general capacity wording rather than stated expressly."
+ },
+ "C003": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "n/a",
+  "reason": "Quote shows the 1882 Act with date [18th August 1882]; background-only claim."
+ },
+ "C004": {
+  "supports": "partly",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "n/a",
+  "reason": "s.2 makes earnings from employment, trade or occupation carried on separately her separate property, for women marrying after commencement. The 1883 start is not shown in this context, and independence to work is inferred rather than stated."
+ },
+ "C005": {
+  "supports": "partly",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "n/a",
+  "reason": "Quote supports equal footing between spouses as to property and the end of the husband's common-law hegemony over property. It does not address employment, so the effect on the job question is an inference."
+ },
+ "C006": {
+  "supports": "partly",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "n/a",
+  "reason": "Quote shows wives commonly working and both spouses' earned income in 1971 England. The claim that the article mentions no legal requirement of consent is an absence not established by this excerpt."
+ },
+ "C007": {
+  "supports": "partly",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "n/a",
+  "reason": "As-enacted s.3 defines discrimination against married persons of either sex for Part II. The prohibition on employers sits in Part II, which is not shown, and the in-force date is not shown. Context only, no status change."
+ },
+ "C008": {
+  "supports": "partly",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "n/a",
+  "reason": "s.8 makes marriage a protected characteristic (E+W+S). Protection in employment is not shown in this section. The page shows pending 2025 insertions, and the as-of-2024 and December 2026 currency wording does not appear in the excerpt."
+ }
+}
