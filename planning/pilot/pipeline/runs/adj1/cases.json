@@ -1,0 +1,175 @@
+{
+ "A01": {
+  "country": "Afghanistan",
+  "report_years": [
+   1971,
+   1977
+  ],
+  "statuses": [
+   "restricted",
+   "not_restricted"
+  ],
+  "texts": [
+   "Commercial Law, Art. 4",
+   "Constitution of 1964, Art. 69",
+   "Hanafi jurisprudence"
+  ]
+ },
+ "A02": {
+  "country": "Afghanistan",
+  "report_years": [
+   1978,
+   2022
+  ],
+  "statuses": [
+   "restricted",
+   "not_restricted"
+  ],
+  "texts": [
+   "Civil Code (1977), Art. 122",
+   "Commercial Law, Art. 4",
+   "Labor Law, Art. 9"
+  ]
+ },
+ "A03": {
+  "country": "Belgium",
+  "report_years": [
+   1971,
+   1977
+  ],
+  "statuses": [
+   "restricted",
+   "not_restricted"
+  ],
+  "texts": [
+   "Civil Code, Art. 215",
+   "Civil Code, Arts. 215 and 226 quinquies",
+   "Law of 30 April 1958",
+   "Law of 30 April 1958, Arts. 1 and 8"
+  ]
+ },
+ "A04": {
+  "country": "Bolivia",
+  "report_years": [
+   1971,
+   1973
+  ],
+  "statuses": [
+   "restricted",
+   "not_restricted"
+  ],
+  "texts": [
+   "Civil Code (1830)",
+   "Commercial Code (1834), Art. 3"
+  ]
+ },
+ "A05": {
+  "country": "Bolivia",
+  "report_years": [
+   2004,
+   2015
+  ],
+  "statuses": [
+   "restricted",
+   "not_restricted"
+  ],
+  "texts": [
+   "Constitutional Tribunal, Sentencia Constitucional 0058/2003",
+   "Family Code (1972), Art. 99"
+  ]
+ },
+ "A06": {
+  "country": "Brazil",
+  "report_years": [
+   1990,
+   1990
+  ],
+  "statuses": [
+   "restricted",
+   "not_restricted"
+  ],
+  "texts": [
+   "Consolidation of Labor Laws, Art. 446",
+   "Constitution of 1988, Arts. 5(I) and 226 §5",
+   "Provisional Measure 89 of 1989"
+  ]
+ },
+ "A07": {
+  "country": "DR Congo",
+  "report_years": [
+   2017,
+   2017
+  ],
+  "statuses": [
+   "restricted",
+   "not_restricted"
+  ],
+  "texts": [
+   "Family Code, Art. 448",
+   "Family Code, Arts. 448-450",
+   "Law 16/008 of 15 July 2016"
+  ]
+ },
+ "A08": {
+  "country": "Indonesia",
+  "report_years": [
+   1971,
+   1974
+  ],
+  "statuses": [
+   "restricted",
+   "not_restricted"
+  ],
+  "texts": [
+   "Civil Code (1847), Art. 113",
+   "Civil Code (1847), Arts. 108 and 110",
+   "Supreme Court Circular 3/1963"
+  ]
+ },
+ "A09": {
+  "country": "Morocco",
+  "report_years": [
+   1997,
+   1997
+  ],
+  "statuses": [
+   "restricted",
+   "not_restricted"
+  ],
+  "texts": [
+   "Code of Obligations and Contracts (1913), Art. 726",
+   "Commercial Code, Art. 17",
+   "Labour Code, Art. 9"
+  ]
+ },
+ "A10": {
+  "country": "Switzerland",
+  "report_years": [
+   1986,
+   1988
+  ],
+  "statuses": [
+   "restricted",
+   "not_restricted"
+  ],
+  "texts": [
+   "Civil Code, Art. 167",
+   "Federal Law of 16 October 1984, Art. 1"
+  ]
+ },
+ "A11": {
+  "country": "Türkiye",
+  "report_years": [
+   1992,
+   1992
+  ],
+  "statuses": [
+   "restricted",
+   "not_restricted"
+  ],
+  "texts": [
+   "Civil Code (1926), Art. 159",
+   "Constitutional Court, decision E.1990/30, K.1990/31 of 29 November 1990"
+  ]
+ }
+}

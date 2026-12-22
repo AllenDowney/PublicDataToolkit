@@ -16,6 +16,10 @@ Commands (the same tools, and the same checks, as the API pipeline):
     record_checks                 JSON {"verdicts": [...]} on stdin, for the other agent's claims
     finalize                      write <Country>/result.json and compare the two histories
 
+Adjudicators (planning/pilot/adjudication.md) give --case instead of --country:
+    pilot --run adj1 --case A01 --role adjudicator brief
+    record_verdict                JSON on stdin: the verdict for the case (fields as in the brief)
+
 State is kept in runs/<run>/<Country>/<role>/state.json; every command is logged
 in tool_log.jsonl next to it. Held-out countries are refused until wblpilot/FROZEN exists.
 """
@@ -35,20 +39,21 @@ from .fetch import FetchLayer
 from .history import compare
 from .run import CONFIG, PKG, PROMPT_VERSION, PROMPTS, RUNS, context_for, prompt
 from .tools import Session
+from .adjudicate import ADJ_ROLES, MAX_FETCHES, load_cases, validate_verdict
 
 ROLES = ("extractor", "verifier")
 OTHER = {"extractor": "verifier", "verifier": "extractor"}
 
 
 class State:
-    def __init__(self, run: str, country: str, role: str):
+    def __init__(self, run: str, country: str, role: str, max_fetches: int | None = None):
         self.run_dir = RUNS / run
         self.cdir = self.run_dir / country.replace(" ", "_")
         self.dir = self.cdir / role
         self.dir.mkdir(parents=True, exist_ok=True)
         self.path = self.dir / "state.json"
         self.fetch = FetchLayer(self.run_dir)
-        self.session = Session(agent=f"{country}/{role}", fetch=self.fetch, max_fetches=CONFIG["max_fetches"])
+        self.session = Session(agent=f"{country}/{role}", fetch=self.fetch, max_fetches=max_fetches or CONFIG["max_fetches"])
         if self.path.exists():
             s = json.loads(self.path.read_text())
             self.session.claims, self.session.history = s["claims"], s["history"]
@@ -79,11 +84,16 @@ def brief(country: str, info: dict, role: str, cmd: str) -> str:
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--run", required=True)
-    ap.add_argument("--country", required=True)
-    ap.add_argument("--role", choices=ROLES + ("checker",), required=True)
+    ap.add_argument("--country")
+    ap.add_argument("--case")
+    ap.add_argument("--role", choices=ROLES + ("checker",) + ADJ_ROLES, required=True)
     ap.add_argument("command")
     ap.add_argument("args", nargs="*")
     a = ap.parse_args(argv)
+    if a.role in ADJ_ROLES:
+        return adjudicator(a)
+    if not a.country:
+        sys.exit("--country is required.")
     cfg = yaml.safe_load((PKG / "countries.yaml").read_text())
     if a.country not in cfg:
         sys.exit(f"Unknown country: {a.country}")
@@ -100,6 +110,12 @@ def main(argv=None):
         return finalize(a)
 
     st = State(a.run, a.country, a.role)
+    run_tool(st, a)
+
+
+def run_tool(st: State, a, allowed=None):
+    if allowed is not None and a.command not in allowed:
+        sys.exit(f"Unknown command for this role: {a.command}")
     if a.command == "log_search":
         st.log(command="log_search", query=" ".join(a.args))
         print("Logged.")
@@ -141,6 +157,42 @@ def main(argv=None):
     print(text)
     if is_err:
         sys.exit(1)
+
+
+def adjudicator(a):
+    """An adjudicator works on one case, with the same tools and checks as the agents."""
+    if not a.case:
+        sys.exit("--case is required for an adjudicator.")
+    cases = load_cases(a.run)
+    if a.case not in cases:
+        sys.exit(f"Unknown case: {a.case}")
+    cmd = f"{PKG.parent / 'pilot'} --run {a.run} --case {a.case} --role {a.role}"
+    if a.command == "brief":
+        from .adjudicate import brief as adj_brief
+        print(adj_brief(a.run, a.case, a.role, cmd))
+        return
+    st = State(a.run, a.case, a.role, max_fetches=MAX_FETCHES)
+    st.session.agent = f"{a.case}/{a.role}"
+    if a.command == "record_verdict":
+        try:
+            v = json.loads(sys.stdin.read())
+        except json.JSONDecodeError as e:
+            sys.exit(f"Error: the JSON on stdin doesn't parse ({e}).")
+        pending = [c["id"] for c in st.session.claims.values()
+                   if st.session._date_error(c, c["id"])]
+        err = validate_verdict(v, cases[a.case], st.session.claims)
+        if not err and pending:
+            err = f"these claims have dates their quotes don't show; correct them first: {', '.join(pending)}"
+        if err:
+            st.log(command="record_verdict", error=err)
+            print(f"Error: {err}")
+            sys.exit(1)
+        (st.dir / "verdict.json").write_text(json.dumps(v, ensure_ascii=False, indent=1))
+        st.log(command="record_verdict", ok=True)
+        print("Verdict recorded. You can replace it by recording it again.")
+        return
+    run_tool(st, a, allowed={"fetch_document", "read_document", "find_in_document", "record_claim",
+                             "correct_claim", "log_search", "claims"})
 
 
 def validate(command: str, inp: dict) -> str | None:

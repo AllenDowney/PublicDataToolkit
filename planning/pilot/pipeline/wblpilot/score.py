@@ -1,4 +1,4 @@
-"""Score a run against the benchmark. The only code that reads the benchmark.
+"""Score a run against the benchmark. With adjudicate.py classify, the only code that reads the benchmark.
 
     uv run --project planning/pilot/pipeline python -m wblpilot.score --run-id dev1
 
