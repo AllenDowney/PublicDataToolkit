@@ -1,0 +1,4 @@
+Frozen 2026-12-22 for the held-out run (Task 97 pilot), by Allen's decision after development run 3.
+Pipeline at commit 46511c9; prompts v3.1; coding rule as in planning/pilot/coding_rule.md at that commit.
+Models: extractor Opus 5.5, verifier Sonnet 5.5, run as Claude Code subagents; claim checks by the other model.
+The held-out countries are run once. Any change to the code, prompts or rule after this point is a new version and is reported as such.
