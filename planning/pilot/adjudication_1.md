@@ -13,6 +13,7 @@ Task 97, 2026-12-22. These are the results of the blind adjudication set out in 
 6. **Rule 1: a husband's authorization to trade is a husband's veto.** This confirms Bolivia 1971–73 and Morocco to 1996 as coded.
 7. **Rule 12 requires a source** that reads the general provision as ending the restriction. This doesn't change any held-out score: Brazil's extractor's rule-12 date, 5 October 1988, falls in the same report year as the express repeal.
 8. **A referral lapses with its instrument** unless a text keeps the existing law in force. This decides Afghanistan 1974–77 as unknown, since no such text has been found. The years stay outside the measures, now as "unknown by rule" rather than ambiguous.
+9. **No written law is its own status** (decided for phase 4; see [`phase4_design.md`](phase4_design.md)). When neither a named referral (rule 5) nor a received code (rule 6) applies to the woman, the status is "no written law", scored as unknown, not "not restricted". This recodes Indonesia 1971–74. The benchmark's 1975 change stays not real, so the changes found don't move, but Indonesia's 4 years per agent move from "right" to "no written law". The tables below predate this decision and still count them as right.
 
 The sampled human review of claims is deferred (Allen, 2026-12-23).
 
