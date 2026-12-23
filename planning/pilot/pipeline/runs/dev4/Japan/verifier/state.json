@@ -1,0 +1,143 @@
+{
+ "claims": {
+  "C001": {
+   "id": "C001",
+   "agent": "Japan/verifier",
+   "url": "https://laws.e-gov.go.jp/api/1/articles;lawId=129AC0000000089;article=752",
+   "doc_sha256": "6eaa90e873e1a122322c3f55253f89e05fcdc089baf4d733110dfcb7f1362f5e",
+   "doc_id": "D6eaa90e873",
+   "quote": "夫婦は同居し、互いに協力し扶助しなければならない。",
+   "translation": "Spouses must cohabit and cooperate with and support each other.",
+   "claim_type": "provision_in_force",
+   "law": "Civil Code (Act No. 89 of 1896), Art. 752",
+   "effect": "does_not_restrict",
+   "rule_clause": "same_for_both_spouses",
+   "passage_date": null,
+   "promulgation_date": null,
+   "in_force_date": null,
+   "date_note": "Current consolidated text (e-Gov, retrieved 2026); symmetric duty, no employment condition on the wife.",
+   "source_type": "statute_text",
+   "supports": "The current Civil Code marital-effects duty on spouses is symmetric and contains no work-related condition for the wife."
+  },
+  "C002": {
+   "id": "C002",
+   "agent": "Japan/verifier",
+   "url": "https://laws.e-gov.go.jp/api/1/articles;lawId=129AC0000000089;article=762",
+   "doc_sha256": "6290c5c8cde4c6e30ca1a41c120debb2d2c404dc290834c23b5b0cc73549ed93",
+   "doc_id": "D6290c5c8cd",
+   "quote": "夫婦の一方が婚姻前から有する財産及び婚姻中自己の名で得た財産は、その特有財産（夫婦の一方が単独で有する財産をいう。）とする。",
+   "translation": "Property that either spouse held before marriage and property acquired in his or her own name during marriage is that spouse's separate property.",
+   "claim_type": "provision_in_force",
+   "law": "Civil Code, Art. 762(1)",
+   "effect": "does_not_restrict",
+   "rule_clause": "same_for_both_spouses",
+   "passage_date": null,
+   "promulgation_date": null,
+   "in_force_date": null,
+   "date_note": "Current consolidated text.",
+   "source_type": "statute_text",
+   "supports": "Under the default (separate-property) regime, each spouse owns property acquired in own name during marriage, symmetrically."
+  },
+  "C003": {
+   "id": "C003",
+   "agent": "Japan/verifier",
+   "url": "https://laws.e-gov.go.jp/api/1/articles;lawId=321CONSTITUTION;article=24",
+   "doc_sha256": "0b4ccc89679a36411c4d75974ae562c7d3efe6ce5f7b70a72c912846c3d64838",
+   "doc_id": "D0b4ccc8967",
+   "quote": "婚姻は、両性の合意のみに基いて成立し、夫婦が同等の権利を有することを基本として、相互の協力により、維持されなければならない。",
+   "translation": "Marriage shall be based only on the mutual consent of both sexes and it shall be maintained through mutual cooperation with the equal rights of husband and wife as a basis.",
+   "claim_type": "provision_in_force",
+   "law": "Constitution of Japan, Art. 24(1)",
+   "effect": "does_not_restrict",
+   "rule_clause": "same_for_both_spouses",
+   "passage_date": null,
+   "promulgation_date": null,
+   "in_force_date": null,
+   "date_note": "Current text; context only, not relied on to end any restriction.",
+   "source_type": "statute_text",
+   "supports": "The Constitution's Art. 24(1) states spouses have equal rights."
+  },
+  "C004": {
+   "id": "C004",
+   "agent": "Japan/verifier",
+   "url": "https://www.nichi-yu.co.jp/IRD/ref/h74.html",
+   "doc_sha256": "af1d6d05b1c9bce6ac73eb0096983295987aaa295f7df0f100b9e167cda82ad4",
+   "doc_id": "Daf1d6d05b1",
+   "quote": "妻又は母であることに基いて法律上の能力その他を制限する規定は、これを適用しない。",
+   "translation": "Provisions restricting legal capacity or otherwise on the ground of being a wife or mother shall not be applied.",
+   "claim_type": "amendment_or_repeal",
+   "law": "Act No. 74 of 1947 (Emergency Civil Code Measures Act), Art. 2",
+   "effect": "removes_restriction",
+   "rule_clause": "not_applicable",
+   "passage_date": null,
+   "promulgation_date": null,
+   "in_force_date": null,
+   "date_note": "Before the 1970 window; the quote shows no date. Secondary summary says in force from the Constitution's entry into force, 1947-05-03.",
+   "source_type": "statute_text",
+   "supports": "In 1947 the Act ordered that rules limiting legal capacity because one is a wife not be applied (the wife's incapacity rules)."
+  },
+  "C005": {
+   "id": "C005",
+   "agent": "Japan/verifier",
+   "url": "https://nomenclator.la.coocan.jp/ip/msup/sup/s22-222.htm",
+   "doc_sha256": "9979c54acd910e529d3c6a24b0344b43471b65597ff56c96de9ebcdd1d395bfa",
+   "doc_id": "D9979c54acd",
+   "quote": "この法律は、昭和二十三年一月一日から、これを施行する。",
+   "translation": "This Act shall come into force on 1 January 1948.",
+   "claim_type": "enactment",
+   "law": "Act No. 222 of 1947 (Civil Code amendment), Supplementary Provisions Art. 1",
+   "effect": "none",
+   "rule_clause": "not_applicable",
+   "passage_date": null,
+   "promulgation_date": null,
+   "in_force_date": "1948-01-01",
+   "date_note": null,
+   "source_type": "statute_text",
+   "supports": "The 1947 revision of the Civil Code (family and succession parts, replacing the wife-incapacity regime) came into force on 1 January 1948."
+  },
+  "C006": {
+   "id": "C006",
+   "agent": "Japan/verifier",
+   "url": "https://nomenclator.la.coocan.jp/ip/msup/sup/s22-222.htm",
+   "doc_sha256": "9979c54acd910e529d3c6a24b0344b43471b65597ff56c96de9ebcdd1d395bfa",
+   "doc_id": "D9979c54acd",
+   "quote": "応急措置法施行前に妻が旧法第十四条第一項の規定に違反してした行為は、これを取り消すことができない。",
+   "translation": "Acts done by a wife before the entry into force of the Emergency Measures Act in violation of old Art. 14(1) may not be rescinded.",
+   "claim_type": "context",
+   "law": "Act No. 222 of 1947, Supplementary Provisions Art. 5",
+   "effect": "none",
+   "rule_clause": "not_applicable",
+   "passage_date": null,
+   "promulgation_date": null,
+   "in_force_date": null,
+   "date_note": "Context: old Art. 14 was the wife's incapacity rule.",
+   "source_type": "statute_text",
+   "supports": "Old Civil Code Art. 14(1) was the wife-capacity restriction, and violations before the Emergency Act cannot be rescinded."
+  }
+ },
+ "history": {
+  "status_at_start": {
+   "status": "not_restricted",
+   "claim_ids": [
+    "C004",
+    "C005",
+    "C001"
+   ],
+   "explanation": "The wife's incapacity rules (old Civil Code Art. 14) were made inapplicable by Act 74 of 1947 and the revised family law took effect 1 Jan 1948 (C005), before 1970. The Civil Code's marital-effects duty (Art. 752) is symmetric (C001), with separate-property default (C002). I could not retrieve a 1970-dated text of the Civil Code, so the 1970 reading rests on the 1948 enactment plus the current text of unamended provisions."
+  },
+  "changes": [],
+  "status_at_end": "not_restricted",
+  "notes": "Current Art. 752 and 762 quoted from the e-Gov API (C001, C002); Constitution Art. 24 (C003) is context. No amendment to these articles restricting wives in 1970-2024 was found; the e-Gov amendment list shows later amendments on majority age, guardianship, etc. Not checked: Commercial Code merchant-wife provisions and a dated 1970 consolidation, so continuity from 1970 is inferred rather than quoted. Occupation-specific limits (e.g. Labor Standards Act women's work limits) not coded.",
+  "open_questions": [
+   "No 1970-dated Civil Code text retrieved.",
+   "Commercial Code (wife as merchant) not verified."
+  ]
+ },
+ "fetches": 8,
+ "refusals": [
+  {
+   "tool": "fetch_document",
+   "reason": "HTTP 404"
+  }
+ ]
+}

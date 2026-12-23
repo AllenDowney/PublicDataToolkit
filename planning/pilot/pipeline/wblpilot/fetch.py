@@ -53,8 +53,11 @@ def host_matches(host: str, patterns: list[str]) -> bool:
 
 
 def normalize(text: str) -> str:
-    """The form quotes are compared in: NFKC, no soft hyphens, one space, lower case."""
+    """The form quotes are compared in: NFKC, no soft hyphens or line-end hyphens, one space, lower case."""
     text = unicodedata.normalize("NFKC", text).replace("­", "")
+    # Hyphens inside words are dropped on both sides, so a word broken across a line ("re-\nstriction")
+    # matches the joined word and a compound ("re-election") matches either way.
+    text = re.sub(r"(\w)[-‐‑]\s*(\w)", r"\1\2", text)
     text = re.sub(r"[‘’‚‛]", "'", text)
     text = re.sub(r"[“”„‟«»]", '"', text)
     text = re.sub(r"[‐-―]", "-", text)

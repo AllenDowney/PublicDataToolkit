@@ -1,0 +1,65 @@
+{
+ "C001": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Dated version block shows wording and 1958-1977 span; wife-only compatibility condition."
+ },
+ "C002": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Footnote ties 1 July 1958 to Art. 1 Nr. 6 of law of 18 June 1957."
+ },
+ "C003": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Version block 1958-07-01 to 2023-01-01 reads weggefallen."
+ },
+ "C004": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "1977-2002 block gives both spouses the right to work; replaces wife-only wording."
+ },
+ "C005": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Footnote 1 states 1 July 1977, Art. 1 Nr. 3 and Art. 12 Nr. 13a of law of 14 June 1976."
+ },
+ "C006": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Art. 12 Nr. 13a text; Art. 1 Nr. 3 not among exceptions in b and c shown."
+ },
+ "C007": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "bpb text says 1977 reform removed the rule; year only, full date in C005/C006."
+ },
+ "C008": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "yes",
+  "reason": "Current text of 1356(2) is equal for both spouses; matches C004 wording."
+ },
+ "C009": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Footnotes list only 1977 and 2002 amendments; 2002 version shows same wording."
+ }
+}

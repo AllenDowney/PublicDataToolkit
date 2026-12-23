@@ -31,7 +31,7 @@ from .tools import Session
 PKG = Path(__file__).parent
 PROMPTS = PKG / "prompts"
 RUNS = PKG.parent / "runs"
-PROMPT_VERSION = "v3.1"
+PROMPT_VERSION = "v4"
 
 CONFIG = {
     "extractor": {"model": "claude-opus-5-5", "effort": "high", "prompt": "extractor"},
@@ -64,6 +64,24 @@ CHECK_SCHEMA = {
     "required": ["verdicts"],
     "additionalProperties": False,
 }
+
+
+def run_period(run: str, requested: str | None = None) -> tuple[int, int]:
+    """The run's period, kept in runs/<run>/run.json. The first command that names one sets it."""
+    path = RUNS / run / "run.json"
+    meta = json.loads(path.read_text()) if path.exists() else {}
+    if requested:
+        m = re.fullmatch(r"(\d{4})-(\d{4})", requested)
+        if not m or int(m[1]) > int(m[2]):
+            sys.exit("--period must look like 1900-1969.")
+        want = [int(m[1]), int(m[2])]
+        if meta.get("period") and meta["period"] != want:
+            sys.exit(f"Run {run} already has the period {meta['period'][0]}-{meta['period'][1]}.")
+        if not meta.get("period"):
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text(json.dumps({**meta, "period": want, "prompt_version": PROMPT_VERSION}, indent=1))
+            return tuple(want)
+    return tuple(meta.get("period", (1970, 2024)))
 
 
 def prompt(name: str, **kw) -> str:
@@ -118,7 +136,8 @@ def check_claims(client, model: str, rule: str, claims: dict, fetch: FetchLayer,
     return {"verdicts": verdicts, "cost_usd": round(cost, 4), "model": model}
 
 
-def run_country(client, run_dir: Path, country: str, info: dict, roles=("extractor", "verifier")) -> dict:
+def run_country(client, run_dir: Path, country: str, info: dict, roles=("extractor", "verifier"),
+                period=(1970, 2024)) -> dict:
     fetch = FetchLayer(run_dir)
     cdir = run_dir / country.replace(" ", "_")
     cdir.mkdir(parents=True, exist_ok=True)
@@ -128,11 +147,11 @@ def run_country(client, run_dir: Path, country: str, info: dict, roles=("extract
     sessions = {}
     for role in roles:
         cfg = CONFIG[role]
-        session = Session(agent=f"{country}/{role}", fetch=fetch, max_fetches=CONFIG["max_fetches"])
+        session = Session(agent=f"{country}/{role}", fetch=fetch, max_fetches=CONFIG["max_fetches"], period=period)
         system = prompt(cfg["prompt"], rule=rule, country=country, entity=entity,
                         languages=", ".join(info["languages"]), max_fetches=CONFIG["max_fetches"],
-                        max_searches=CONFIG["max_searches"])
-        task = f"Reconstruct the history for {country}, 1970–2024, and submit it with submit_history."
+                        max_searches=CONFIG["max_searches"], start=period[0], end=period[1])
+        task = f"Reconstruct the history for {country}, {period[0]}–{period[1]}, and submit it with submit_history."
         print(f"[{country}] {role} ({cfg['model']}) ...", flush=True)
         totals = run_agent(client=client, model=cfg["model"], effort=cfg["effort"], system=system, task=task,
                            session=session, blocked_hosts=BLOCKED_HOSTS, out_dir=cdir / role,

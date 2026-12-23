@@ -1,0 +1,216 @@
+{
+ "claims": {
+  "C001": {
+   "id": "C001",
+   "agent": "Senegal/verifier",
+   "url": "https://justice.sec.gouv.sn/wp-content/uploads/2021/01/CODE-DE-LA-FAMILLE.pdf",
+   "doc_sha256": "200c5df13030333080dc3b1728f2872008d6312167b458c00b34b0a0bd563daf",
+   "doc_id": "D200c5df130",
+   "quote": "Les dispositions du présent\nCode s’appliquent à compter du\npremier janvier 1973.",
+   "translation": "The provisions of this Code apply from 1 January 1973.",
+   "claim_type": "provision_in_force",
+   "law": "Code de la famille (Loi n° 72-61), Art. 829",
+   "effect": "none",
+   "rule_clause": "not_applicable",
+   "passage_date": null,
+   "promulgation_date": null,
+   "in_force_date": "1973-01-01",
+   "date_note": null,
+   "source_type": "statute_text",
+   "supports": "The Family Code applies from 1 January 1973."
+  },
+  "C002": {
+   "id": "C002",
+   "agent": "Senegal/verifier",
+   "url": "https://justice.sec.gouv.sn/wp-content/uploads/2021/01/CODE-DE-LA-FAMILLE.pdf",
+   "doc_sha256": "200c5df13030333080dc3b1728f2872008d6312167b458c00b34b0a0bd563daf",
+   "doc_id": "D200c5df130",
+   "quote": "Article 154\n(Abrogé par la loi n° 89-01 du\n17 janvier 1989)",
+   "translation": "Article 154 (Repealed by law no. 89-01 of 17 January 1989)",
+   "claim_type": "amendment_or_repeal",
+   "law": "Code de la famille, Art. 154; Loi 89-01",
+   "effect": "removes_restriction",
+   "rule_clause": "husband_veto",
+   "passage_date": null,
+   "promulgation_date": "1989-01-17",
+   "in_force_date": null,
+   "date_note": "Law dated 17 January 1989; entry into force date (publication in JO) not shown in this quote.",
+   "source_type": "statute_text",
+   "supports": "Art. 154 of the Family Code was repealed by law no. 89-01 of 17 January 1989 (consolidated official text)."
+  },
+  "C003": {
+   "id": "C003",
+   "agent": "Senegal/verifier",
+   "url": "https://justice.sec.gouv.sn/wp-content/uploads/2021/01/CODE-DE-LA-FAMILLE.pdf",
+   "doc_sha256": "200c5df13030333080dc3b1728f2872008d6312167b458c00b34b0a0bd563daf",
+   "doc_id": "D200c5df130",
+   "quote": "La femme, comme le mari, a\nle plein exercice de sa capacité\ncivile.",
+   "translation": "The wife, like the husband, has full exercise of her civil capacity.",
+   "claim_type": "provision_in_force",
+   "law": "Code de la famille, Art. 371 al. 1",
+   "effect": "does_not_restrict",
+   "rule_clause": "same_for_both_spouses",
+   "passage_date": null,
+   "promulgation_date": null,
+   "in_force_date": null,
+   "date_note": null,
+   "source_type": "statute_text",
+   "supports": "Art. 371 in the consolidated Code gives wife and husband equal full civil capacity."
+  },
+  "C004": {
+   "id": "C004",
+   "agent": "Senegal/verifier",
+   "url": "https://rivieresdusud.uasz.sn/bitstream/handle/123456789/2703/sarr_memoire_2025.pdf?sequence=1&isAllowed=y",
+   "doc_sha256": "206af17c7edb0553cfaf6dafdb593f517b4da6fad8802e33fbc8fe5e9b6eb20c",
+   "doc_id": "D206af17c7e",
+   "quote": "Le mari avait le droit de s’opposer à \nl’exercice par la femme d’une profession indépendante, surtout lorsque cette activité n’était \npas considérée comme entrant dans l’intérêt du ménage. La réforme du Code de la famille \nvient donc corriger cette inégalité historique en reconnaissant à la femme la pleine autonomie \nprofessionnelle.\nToutefois, ce droit d’opposition a été abrogé par la loi de 1989",
+   "translation": "The husband had the right to oppose his wife's exercise of an independent profession, especially when the activity was not considered to be in the interest of the household. ... However, this right of opposition was repealed by the 1989 law.",
+   "claim_type": "dating_evidence",
+   "law": "Code de la famille, former Art. 154; Loi 89-01",
+   "effect": "none",
+   "rule_clause": "husband_veto",
+   "passage_date": null,
+   "promulgation_date": null,
+   "in_force_date": null,
+   "date_note": null,
+   "source_type": "scholarly",
+   "supports": "A 2025 Senegalese master's thesis states the husband formerly had a right to oppose his wife's independent profession and that this right was repealed by the 1989 law."
+  },
+  "C005": {
+   "id": "C005",
+   "agent": "Senegal/verifier",
+   "url": "https://fasopo.org/sites/default/files/jr/memoire_dea_brossier.pdf",
+   "doc_sha256": "4160c84ca28164820a017d98c3490efae78de7fa5ec41e626c21f1e617794c8a",
+   "doc_id": "D4160c84ca2",
+   "quote": "Pendant la période coloniale, le code civil français est venu s’ajouter au droit musulman et aux \ncoutumes patriarcales en appliquant l’autorité maritale quasi-absolue. L’incapacité de la femme mariée \nest affirmée. Celle-ci ne peut même pas exercer une profession sans l’accord de son mari.",
+   "translation": "During the colonial period, the French civil code was added to Muslim law and patriarchal customs, applying quasi-absolute marital authority. The incapacity of the married woman is affirmed. She cannot even practise a profession without her husband's agreement.",
+   "claim_type": "context",
+   "law": "Code civil (French, as applied in Senegal) before the 1972 Family Code",
+   "effect": "restricts",
+   "rule_clause": "husband_veto",
+   "passage_date": null,
+   "promulgation_date": null,
+   "in_force_date": null,
+   "date_note": "Colonial period generally; no specific date.",
+   "source_type": "scholarly",
+   "supports": "A scholarly thesis (DEA, Brossier) states that under the colonial-era French civil code a married woman could not practise a profession without her husband's agreement."
+  },
+  "C006": {
+   "id": "C006",
+   "agent": "Senegal/verifier",
+   "url": "https://fasopo.org/sites/default/files/jr/memoire_dea_brossier.pdf",
+   "doc_sha256": "4160c84ca28164820a017d98c3490efae78de7fa5ec41e626c21f1e617794c8a",
+   "doc_id": "D4160c84ca2",
+   "quote": "La femme peut exercer librement une activité \nprofessionnelle sans le consentement de son mari.",
+   "translation": "The wife may freely exercise a professional activity without her husband's consent.",
+   "claim_type": "dating_evidence",
+   "law": "Loi n° 89-01 du 17 janvier 1989 (as described by thesis)",
+   "effect": "removes_restriction",
+   "rule_clause": "husband_veto",
+   "passage_date": null,
+   "promulgation_date": null,
+   "in_force_date": null,
+   "date_note": "The thesis ties this to law 89-01 of 17 January 1989 in the preceding sentence; dates: see C002 and the gazette claim.",
+   "source_type": "scholarly",
+   "supports": "A scholarly thesis states that the wife may now freely work without her husband's consent."
+  },
+  "C007": {
+   "id": "C007",
+   "agent": "Senegal/verifier",
+   "url": "https://www.vie-publique.sn/documents/3477/JO-5293-du-03-juin-1989",
+   "doc_sha256": "68a07c484704ecea3e37a4a1447ca942a9100af001a72bf723e59074e4fe208d",
+   "doc_id": "D68a07c4847",
+   "quote": "Erratum à la loi n° 89-01 du 17 janvier 1989 modifiant la Code de la Famille, publiée dans le Journal officiel n° 5276 du 18 février 1989",
+   "translation": "Erratum to law no. 89-01 of 17 January 1989 amending the Family Code, published in Journal officiel no. 5276 of 18 February 1989",
+   "claim_type": "enactment",
+   "law": "Loi n° 89-01 du 17 janvier 1989",
+   "effect": "none",
+   "rule_clause": "not_applicable",
+   "passage_date": null,
+   "promulgation_date": "1989-01-17",
+   "in_force_date": "1989-02-18",
+   "date_note": "Law dated 17 Jan 1989, published in JO 5276 of 18 Feb 1989; entry into force taken as publication date (the exact entry-into-force rule was not verified; bounded between 17 Jan and 18 Feb 1989 at the earliest/latest).",
+   "source_type": "official_gazette",
+   "supports": "Law 89-01 amending the Family Code is dated 17 January 1989 and was published in the Journal officiel no. 5276 of 18 February 1989 (per the table of contents of a later gazette issue)."
+  },
+  "C008": {
+   "id": "C008",
+   "agent": "Senegal/verifier",
+   "url": "https://drh.finances.gouv.sn/wp-content/uploads/2024/12/Code-du-Travail.pdf",
+   "doc_sha256": "72bd64ec97cb1397185ecf09774e277f954f8ddd263fff79285cb33da543ed96",
+   "doc_id": "D72bd64ec97",
+   "quote": "Les femmes mariées exerçant une profession ou un métier peuvent sans \nl’autorisation de leur mari adhérer aux syndicats professionnels",
+   "translation": "Married women exercising a profession or trade may, without their husband's authorization, join trade unions.",
+   "claim_type": "provision_in_force",
+   "law": "Code du travail (Loi n° 97-17), Art. L.10",
+   "effect": "does_not_restrict",
+   "rule_clause": "other",
+   "passage_date": null,
+   "promulgation_date": null,
+   "in_force_date": null,
+   "date_note": null,
+   "source_type": "statute_text",
+   "supports": "The Labour Code (Loi 97-17) art. L.10 lets married women who work join unions without husband's authorization; it shows no husband's-consent requirement but does not itself address taking a job."
+  }
+ },
+ "history": {
+  "status_at_start": {
+   "status": "restricted",
+   "claim_ids": [
+    "C005"
+   ],
+   "explanation": "Before the Family Code took effect on 1 Jan 1973 (C001), the French Civil Code as applied in Senegal governed civil marriages; a thesis states that under it a married woman could not practise a profession without her husband's agreement (C005). Only a secondary source, undated for the colonial/pre-1973 period; I did not verify the exact Civil Code article text or its amendment status in 1970-72, so confidence is lower."
+  },
+  "changes": [
+   {
+    "in_force_date": "1989-02-18",
+    "passage_date": null,
+    "to_status": "not_restricted",
+    "law": "Loi n° 89-01 du 17 janvier 1989 modifiant le Code de la famille (repeal of Art. 154; amended Art. 371)",
+    "claim_ids": [
+     "C002",
+     "C004",
+     "C006",
+     "C007",
+     "C003"
+    ],
+    "explanation": "The Family Code (applicable from 1 Jan 1973, C001) contained Art. 154 giving the husband a right of opposition to his wife's profession (C004; original text not quoted). Art. 154 was repealed by law 89-01 of 17 Jan 1989 (C002), published in JO 5276 of 18 Feb 1989 (C007); Art. 371 now gives wife and husband the same civil capacity (C003) and a thesis states she may work without her husband's consent (C006). Entry-into-force date taken as publication date; bounded 17 Jan - 18 Feb 1989 (not verified).",
+    "confidence": "medium"
+   }
+  ],
+  "status_at_end": "not_restricted",
+  "notes": "From 1 Jan 1973 to 1989 the Family Code Art. 154 husband's opposition right continued (restricted); original 1972 wording of Art. 154 was not obtained, only scholarly descriptions (C004). Art. 152 makes the husband chef de famille 'dans l'intérêt commun' with no stated consequence for her work (not a restriction). After 1989: consolidated Code (ministry PDF, C002/C003) shows Art. 154 abrogated; Labour Code art. L.10 (C008) shows no husband authorization. Pre-1973 law for the majority (Muslim/customary) is uncodified and not coded; civil-code rule used. No occupation-specific bans examined.",
+  "open_questions": [
+   "Exact text of Art. 154 in 1972 and of the Civil Code rule in force 1970-72",
+   "Exact entry-into-force date of Loi 89-01",
+   "Whether pre-1973 customary/Muslim referral under ordonnance 60-56 changes the 1970-72 status"
+  ]
+ },
+ "fetches": 12,
+ "refusals": [
+  {
+   "tool": "fetch_document",
+   "reason": "The page has almost no extractable text (it may need JavaScript, or be a scanned image)."
+  },
+  {
+   "tool": "fetch_document",
+   "reason": "HTTP 403; browser retry failed (Error)"
+  },
+  {
+   "tool": "fetch_document",
+   "reason": "Network error: ConnectError"
+  },
+  {
+   "tool": "fetch_document",
+   "reason": "HTTP 403; the site requires a human check"
+  },
+  {
+   "tool": "record_claim",
+   "reason": "promulgation_date 1989-01-17: the year 1989 is not in this quote. Record only dates a quote shows: set it to null, or record a claim whose quote shows the date and name it in date_note (for example 'in force date: see C005')."
+  },
+  {
+   "tool": "record_claim",
+   "reason": "promulgation_date 1989-01-17: the year 1989 is not in this quote. Record only dates a quote shows: set it to null, or record a claim whose quote shows the date and name it in date_note (for example 'in force date: see C005')."
+  }
+ ]
+}

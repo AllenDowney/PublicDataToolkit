@@ -1,0 +1,322 @@
+{
+ "claims": {
+  "C001": {
+   "id": "C001",
+   "agent": "Senegal/extractor",
+   "url": "https://justice.sec.gouv.sn/wp-content/uploads/2021/01/CODE-DE-LA-FAMILLE.pdf",
+   "doc_sha256": "200c5df13030333080dc3b1728f2872008d6312167b458c00b34b0a0bd563daf",
+   "doc_id": "D200c5df130",
+   "quote": "Article 829\nMise en vigueur du présent\nCode\nLes dispositions du présent\nCode s’appliquent à compter du\npremier janvier 1973.",
+   "translation": "Article 829. Entry into force of this Code. The provisions of this Code apply from the first of January 1973.",
+   "claim_type": "enactment",
+   "law": "Family Code (Code de la famille), Art. 829",
+   "effect": "none",
+   "rule_clause": "not_applicable",
+   "passage_date": null,
+   "promulgation_date": null,
+   "in_force_date": "1973-01-01",
+   "date_note": null,
+   "source_type": "statute_text",
+   "supports": "The Senegalese Family Code entered into force on 1 January 1973."
+  },
+  "C002": {
+   "id": "C002",
+   "agent": "Senegal/extractor",
+   "url": "https://justice.sec.gouv.sn/wp-content/uploads/2021/01/CODE-DE-LA-FAMILLE.pdf",
+   "doc_sha256": "200c5df13030333080dc3b1728f2872008d6312167b458c00b34b0a0bd563daf",
+   "doc_id": "D200c5df130",
+   "quote": "A cette date, les dispositions\ndu Code civil, les textes législa-\ntifs et réglementaires, les cou-\ntumes générales et locales, à\nl’exception toutefois de celles\nrelatives aux formalités consa-\ncrant traditionnellement le\nmariage, et les statuts particu-\nliers applicables au Sénégal,\ncessent d’avoir force de loi ou\nde coutumes dans les matières\nqui font l’objet du Code de la\nFamille.",
+   "translation": "On that date, the provisions of the Civil Code, the legislative and regulatory texts, the general and local customs (except those relating to the formalities traditionally solemnizing marriage), and the special statuses applicable in Senegal cease to have force of law or custom in the matters covered by the Family Code.",
+   "claim_type": "amendment_or_repeal",
+   "law": "Family Code, Art. 830",
+   "effect": "none",
+   "rule_clause": "not_applicable",
+   "passage_date": null,
+   "promulgation_date": null,
+   "in_force_date": "1973-01-01",
+   "date_note": "'A cette date' refers to the entry-into-force date in Art. 829: see C001.",
+   "source_type": "statute_text",
+   "supports": "From the Family Code's entry into force, the Civil Code and customary law ceased to apply in Senegal in the matters the Family Code covers."
+  },
+  "C003": {
+   "id": "C003",
+   "agent": "Senegal/extractor",
+   "url": "https://sergeguinchard.blogspot.com/2017/05/belles-pages-39-droit-senegalais.html",
+   "doc_sha256": "7cb8ae3f057834c6b90c374ae394275d15f225e911513cceb42ab0870efeb468",
+   "doc_id": "D7cb8ae3f05",
+   "quote": "l'ordonnance n° 60-56 du 14 novembre 1960\nfixant l'organisation judiciaire de la République du Sénégal ainsi que les\nprincipes fondamentaux applicables aux litiges de droit privé, faisait du\nstatut coutumier un droit d'exception par rapport au droit commun ; en effet,\nle droit coutumier n'était applicable qu'aux personnes ayant conservé leur\nstatut traditionnel",
+   "translation": "Ordinance No. 60-56 of 14 November 1960, fixing the judicial organization of the Republic of Senegal and the fundamental principles applicable to private-law disputes, made customary status an exceptional law relative to the general law; indeed, customary law applied only to persons who had kept their traditional status.",
+   "claim_type": "context",
+   "law": "Ordinance No. 60-56 of 14 November 1960 (judicial organization)",
+   "effect": "none",
+   "rule_clause": "not_applicable",
+   "passage_date": "1960-11-14",
+   "promulgation_date": null,
+   "in_force_date": null,
+   "date_note": null,
+   "source_type": "scholarly",
+   "supports": "Before the Family Code, Senegalese private law was dual: customary law applied to persons who had kept their traditional status under Ordinance 60-56, and the general (written) law to others."
+  },
+  "C004": {
+   "id": "C004",
+   "agent": "Senegal/extractor",
+   "url": "https://sergeguinchard.blogspot.com/2017/05/belles-pages-39-droit-senegalais.html",
+   "doc_sha256": "7cb8ae3f057834c6b90c374ae394275d15f225e911513cceb42ab0870efeb468",
+   "doc_id": "D7cb8ae3f05",
+   "quote": "Enfin un arrêté du 28 février\n1961, pris en application de l'article 14 de l'ordonnance du 14 novembre 1960,\navait fixé à soixante-huit le nombre de coutumes reconnues officiellement et\napplicables par conséquent au Sénégal.",
+   "translation": "Finally, an order of 28 February 1961, made under Article 14 of the Ordinance of 14 November 1960, had fixed at sixty-eight the number of customs officially recognized and therefore applicable in Senegal.",
+   "claim_type": "context",
+   "law": "Arrêté of 28 February 1961 under Art. 14 of Ordinance 60-56",
+   "effect": "none",
+   "rule_clause": "not_applicable",
+   "passage_date": "1961-02-28",
+   "promulgation_date": null,
+   "in_force_date": null,
+   "date_note": null,
+   "source_type": "scholarly",
+   "supports": "The customs applicable before 1973 were listed in an administrative order (arrêté) of 1961, not named in the ordinance itself."
+  },
+  "C005": {
+   "id": "C005",
+   "agent": "Senegal/extractor",
+   "url": "https://www.doc-du-juriste.com/droit-prive-et-contrat/droit-de-la-famille/dissertation/capacite-civile-femme-mariee-effective-droit-senegalais-644994.html",
+   "doc_sha256": "d3a6a87f6c0913cc9b2d4a4b62776571587f1e93f895f1eaa4e7d7313b703171",
+   "doc_id": "Dd3a6a87f6c",
+   "quote": "L'article 154 du Code de la famille, qui consacrait un droit d'opposition au profit du mari à l'exercice d'une profession par sa femme, a été abrogé par la Loi n° 89-01 du 17 janvier 1989.",
+   "translation": "Article 154 of the Family Code, which established a right of opposition for the husband to his wife's exercise of a profession, was repealed by Law No. 89-01 of 17 January 1989.",
+   "claim_type": "provision_in_force",
+   "law": "Family Code (Law 72-61 of 1972), original Art. 154",
+   "effect": "restricts",
+   "rule_clause": "husband_veto",
+   "passage_date": null,
+   "promulgation_date": null,
+   "in_force_date": "1973-01-01",
+   "date_note": "Art. 154 was part of the original Family Code; in force date: see C001. Repeal date shown in this quote and in C006/C007.",
+   "source_type": "scholarly",
+   "supports": "The original Art. 154 of the Family Code gave the husband a right to oppose his wife's exercise of a profession, until it was repealed by Law 89-01 of 17 January 1989."
+  },
+  "C006": {
+   "id": "C006",
+   "agent": "Senegal/extractor",
+   "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=12344477&rettype=abstract&retmode=text",
+   "doc_sha256": "f925db8a8f5a2a065eac5382140ff4f7277e3319cb36db3d11d7f9aa39e60839",
+   "promulgation_date": null,
+   "doc_id": "Df925db8a8f",
+   "law": "Law No. 89-01 of 17 January 1989 amending the Family Code",
+   "rule_clause": "husband_veto",
+   "supports": "Law 89-01 repealed Art. 154 of the Family Code, which had given the husband the right to prevent his wife from exercising a profession separate from his.",
+   "claim_type": "amendment_or_repeal",
+   "in_force_date": null,
+   "date_note": "Date of the Act (17 January 1989): see C007 and C008; publication/in force: see C008.",
+   "effect": "removes_restriction",
+   "quote": "In addition, the Act repeals provisions that required a \nwife to have the domicile of her husband or the domicile chosen by him (Article \n12) and that gave the husband the right to prevent his wife from exercising a \nprofession separate from his (Article 154).",
+   "translation": null,
+   "source_type": "scholarly",
+   "passage_date": null,
+   "revisions": [
+    {
+     "passage_date": "1989-01-17",
+     "date_note": "Date of the Act (17 January 1989) is in the document title 'Act No. 89-01 of 17 January 1989 amending the Family Code'; publication/in force: see C008."
+    }
+   ]
+  },
+  "C007": {
+   "id": "C007",
+   "agent": "Senegal/extractor",
+   "url": "https://justice.sec.gouv.sn/wp-content/uploads/2021/01/CODE-DE-LA-FAMILLE.pdf",
+   "doc_sha256": "200c5df13030333080dc3b1728f2872008d6312167b458c00b34b0a0bd563daf",
+   "doc_id": "D200c5df130",
+   "quote": "Article 154\n(Abrogé par la loi n° 89-01 du\n17 janvier 1989)",
+   "translation": "Article 154 (Repealed by Law No. 89-01 of 17 January 1989)",
+   "claim_type": "amendment_or_repeal",
+   "law": "Family Code, Art. 154 (official consolidated text, Ministry of Justice)",
+   "effect": "removes_restriction",
+   "rule_clause": "husband_veto",
+   "passage_date": "1989-01-17",
+   "promulgation_date": null,
+   "in_force_date": null,
+   "date_note": "in force date: see C008 (publication in the Journal officiel of 18 February 1989).",
+   "source_type": "statute_text",
+   "supports": "In the official consolidated Family Code, Art. 154 is shown as repealed by Law No. 89-01 of 17 January 1989."
+  },
+  "C008": {
+   "id": "C008",
+   "agent": "Senegal/extractor",
+   "url": "https://www.vie-publique.sn/documents/3477/JO-5293-du-03-juin-1989",
+   "doc_sha256": "68a07c484704ecea3e37a4a1447ca942a9100af001a72bf723e59074e4fe208d",
+   "doc_id": "D68a07c4847",
+   "quote": "Erratum à la loi n° 89-01 du 17 janvier 1989 modifiant la Code de la Famille, publiée dans le Journal officiel n° 5276 du 18 février 1989",
+   "translation": "Erratum to Law No. 89-01 of 17 January 1989 amending the Family Code, published in the Official Journal No. 5276 of 18 February 1989",
+   "claim_type": "dating_evidence",
+   "law": "Law No. 89-01 of 17 January 1989 amending the Family Code",
+   "effect": "none",
+   "rule_clause": "not_applicable",
+   "passage_date": "1989-01-17",
+   "promulgation_date": null,
+   "in_force_date": "1989-02-18",
+   "date_note": "The quote shows publication in the Journal officiel on 18 February 1989. In force date is taken as the publication date; the exact rule on the delay after publication was not verified, so entry into force is bounded: not before 18 February 1989 and, under the usual short delay after publication, within days of it.",
+   "source_type": "official_gazette",
+   "supports": "Law 89-01 of 17 January 1989 amending the Family Code was published in Journal officiel No. 5276 of 18 February 1989."
+  },
+  "C009": {
+   "id": "C009",
+   "agent": "Senegal/extractor",
+   "url": "https://justice.sec.gouv.sn/wp-content/uploads/2021/01/CODE-DE-LA-FAMILLE.pdf",
+   "doc_sha256": "200c5df13030333080dc3b1728f2872008d6312167b458c00b34b0a0bd563daf",
+   "doc_id": "D200c5df130",
+   "quote": "Article 371\nCapacité civile et activité pro-\nfessionnelle de la femme\nmariée\nLa femme, comme le mari, a\nle plein exercice de sa capacité\ncivile. Ses droits et pouvoirs ne\nsont limités que par l’effet des\ndispositions du présent livre.",
+   "translation": "Article 371. Civil capacity and professional activity of the married woman. The wife, like the husband, has full exercise of her civil capacity. Her rights and powers are limited only by the effect of the provisions of this book.",
+   "claim_type": "provision_in_force",
+   "law": "Family Code, Art. 371 (as amended by Law 89-01; official consolidated text)",
+   "effect": "does_not_restrict",
+   "rule_clause": "same_for_both_spouses",
+   "passage_date": null,
+   "promulgation_date": null,
+   "in_force_date": null,
+   "date_note": "Wording introduced by Law 89-01 (see C006, which reports this Art. 371 text as part of the Act); in force date: see C008. The consolidated text is the official Ministry of Justice version posted in 2021.",
+   "source_type": "statute_text",
+   "supports": "The consolidated Family Code's Art. 371 gives the wife, like the husband, full exercise of her civil capacity."
+  },
+  "C010": {
+   "id": "C010",
+   "agent": "Senegal/extractor",
+   "url": "https://justice.sec.gouv.sn/wp-content/uploads/2021/01/CODE-DE-LA-FAMILLE.pdf",
+   "doc_sha256": "200c5df13030333080dc3b1728f2872008d6312167b458c00b34b0a0bd563daf",
+   "doc_id": "D200c5df130",
+   "quote": "Article 152\nPuissance maritale\nLe mari est le chef de la famil-\nle, il exerce ce pouvoir dans l’in-\ntérêt commun du ménage et des\nenfants.",
+   "translation": "Article 152. Marital power. The husband is the head of the family; he exercises this power in the common interest of the household and the children.",
+   "claim_type": "provision_in_force",
+   "law": "Family Code, Art. 152",
+   "effect": "does_not_restrict",
+   "rule_clause": "obedience_clause_no_effect",
+   "passage_date": null,
+   "promulgation_date": null,
+   "in_force_date": null,
+   "date_note": null,
+   "source_type": "statute_text",
+   "supports": "The consolidated Family Code makes the husband head of the family, without stating any consequence for the wife's work."
+  },
+  "C011": {
+   "id": "C011",
+   "agent": "Senegal/extractor",
+   "url": "https://rivieresdusud.uasz.sn/bitstream/handle/123456789/2703/sarr_memoire_2025.pdf?sequence=1&isAllowed=y",
+   "doc_sha256": "206af17c7edb0553cfaf6dafdb593f517b4da6fad8802e33fbc8fe5e9b6eb20c",
+   "doc_id": "D206af17c7e",
+   "quote": "Cependant, il a fallu attendre la loi n° 89-01 \ndu 17 janvier 1989 pour que la femme mariée puisse exercer librement une profession",
+   "translation": "However, it took Law No. 89-01 of 17 January 1989 for the married woman to be able to exercise a profession freely.",
+   "claim_type": "comprehensive_statement",
+   "law": "Law No. 89-01 of 17 January 1989 amending the Family Code",
+   "effect": "removes_restriction",
+   "rule_clause": "husband_veto",
+   "passage_date": "1989-01-17",
+   "promulgation_date": null,
+   "in_force_date": null,
+   "date_note": "in force date: see C008.",
+   "source_type": "scholarly",
+   "supports": "A 2025 legal thesis states that the married woman became free to exercise a profession only with Law 89-01 of 17 January 1989."
+  },
+  "C012": {
+   "id": "C012",
+   "agent": "Senegal/extractor",
+   "url": "https://rivieresdusud.uasz.sn/bitstream/handle/123456789/2703/sarr_memoire_2025.pdf?sequence=1&isAllowed=y",
+   "doc_sha256": "206af17c7edb0553cfaf6dafdb593f517b4da6fad8802e33fbc8fe5e9b6eb20c",
+   "doc_id": "D206af17c7e",
+   "quote": "Pour éviter toute forme de discrimination, le Code de la famille autorise désormais la femme \nmariée à exercer une profession distincte de celle de son mari. En effet, elle peut librement \nmener une activité professionnelle sans demander l’autorisation de son époux.",
+   "translation": "To avoid any form of discrimination, the Family Code now authorizes the married woman to exercise a profession separate from her husband's. Indeed, she may freely carry on a professional activity without asking her husband's authorization.",
+   "claim_type": "comprehensive_statement",
+   "law": "Family Code as in force in 2025",
+   "effect": "does_not_restrict",
+   "rule_clause": "same_for_both_spouses",
+   "passage_date": null,
+   "promulgation_date": null,
+   "in_force_date": null,
+   "date_note": "Source is a 2025 thesis (Université Assane Seck de Ziguinchor) describing the law as it currently stands.",
+   "source_type": "scholarly",
+   "supports": "As stated in a 2025 legal thesis, under the current Family Code a married woman may carry on a professional activity without her husband's authorization."
+  }
+ },
+ "history": {
+  "status_at_start": {
+   "status": "unknown",
+   "claim_ids": [
+    "C003",
+    "C004",
+    "C002"
+   ],
+   "explanation": "On 1 January 1970 Senegalese family law was dual. Under Ordinance 60-56 of 14 November 1960, persons who had kept their traditional status (the large majority, mostly Muslim) were governed by customary law, while others were governed by the written general law, including the French Civil Code as received (both were abrogated in Family Code matters only from 1 January 1973: C002). Under rule 7 the majority's law governs. The applicable customs (including Islamized custom) were listed by an administrative order of 28 February 1961, not named in the ordinance itself (C004), so it is doubtful that the ordinance is a qualifying statutory referral under rule 5; and I found no source establishing what those customs said about a wife's work. The received Civil Code (probably art. 223 in its 1942 wording, which let the husband oppose his wife's separate profession) applied only to the minority of statut moderne, and I did not find a source establishing the version applied in Senegal. Status is therefore unknown for 1970-1972."
+  },
+  "changes": [
+   {
+    "in_force_date": "1973-01-01",
+    "passage_date": "1972",
+    "to_status": "restricted",
+    "law": "Family Code (Law No. 72-61 of 12 June 1972), original Art. 154",
+    "claim_ids": [
+     "C001",
+     "C005",
+     "C002"
+    ],
+    "explanation": "The Family Code entered into force on 1 January 1973 (Art. 829, C001), replacing the Civil Code and customs for all Senegalese (Art. 830, C002). Its original Art. 154 gave the husband a right to oppose his wife's exercise of a profession (C005, corroborated by C006), which is a husband's veto under clause 1.",
+    "confidence": "high"
+   },
+   {
+    "in_force_date": "1989-02-18",
+    "passage_date": "1989-01-17",
+    "to_status": "not_restricted",
+    "law": "Law No. 89-01 of 17 January 1989 amending the Family Code (repeal of Art. 154; new Art. 371)",
+    "claim_ids": [
+     "C006",
+     "C007",
+     "C008",
+     "C011",
+     "C009"
+    ],
+    "explanation": "Law 89-01 of 17 January 1989 repealed Art. 154 (C006, C007, C011) and rewrote Art. 371 so that the wife, like the husband, has full exercise of her civil capacity (C009). The law was published in Journal officiel No. 5276 of 18 February 1989 (C008); entry into force is taken as the publication date. The precise delay rule after publication was not verified, so the date could be a few days later.",
+    "confidence": "medium"
+   }
+  ],
+  "status_at_end": "not_restricted",
+  "notes": "Continuity to 2024: the official consolidated Family Code posted by the Ministry of Justice in 2021 shows Art. 154 repealed and Art. 371 granting full capacity (C007, C009), and a 2025 thesis states that under the current Code a married woman may work without her husband's authorization (C012). Art. 152 makes the husband head of the family (C010) and Art. 153 gives him the choice of residence; neither states a consequence for the wife's work, so they are not restrictions under the rule. Labour code: search results indicated that the 1961 and 1997 Labour Codes let married women join unions without the husband's authorization and contain no marital-consent rule for employment contracts, but I did not fetch those texts. Commercial law: I did not establish whether a separate rule on married women as merchants (for example a received Code de commerce art. 4 with a husband's opposition) survived in Senegal after 1989 until the OHADA Uniform Act on General Commercial Law (1998), whose Art. 7 treats the spouse of a merchant neutrally. The exact original wording of Art. 154 (1972) was not found; its content rests on two secondary descriptions (C005, C006).",
+  "open_questions": [
+   "What did the customary and Islamic law applied under Ordinance 60-56 (1970-1972) say about a wife's work, and does that ordinance count as a statutory referral?",
+   "Exact original wording of Family Code Art. 154 (1972) and whether it allowed court override.",
+   "Exact entry-into-force rule for laws published in the Journal officiel in 1989 (publication 18 February 1989).",
+   "Whether a commercial-code rule requiring a husband's consent or allowing his opposition to his wife being a merchant remained in force in Senegal between 1989 and the OHADA Uniform Act (1998)."
+  ]
+ },
+ "fetches": 17,
+ "refusals": [
+  {
+   "tool": "fetch_document",
+   "reason": "The page has almost no extractable text (it may need JavaScript, or be a scanned image)."
+  },
+  {
+   "tool": "fetch_document",
+   "reason": "Unsupported content type: application/json;charset=utf-8"
+  },
+  {
+   "tool": "fetch_document",
+   "reason": "The page has almost no extractable text (it may need JavaScript, or be a scanned image)."
+  },
+  {
+   "tool": "fetch_document",
+   "reason": "HTTP 403; the site requires a human check"
+  },
+  {
+   "tool": "fetch_document",
+   "reason": "Network error: ConnectTimeout"
+  },
+  {
+   "tool": "fetch_document",
+   "reason": "HTTP 403; the site requires a human check"
+  },
+  {
+   "tool": "find_in_document",
+   "reason": "No document Sénégal. Fetch it first."
+  },
+  {
+   "tool": "fetch_document",
+   "reason": "HTTP 403; the site requires a human check"
+  }
+ ]
+}

@@ -1,0 +1,244 @@
+{
+ "claims": {
+  "C001": {
+   "id": "C001",
+   "agent": "France/verifier",
+   "url": "https://gdroit.fr/droit-de-la-famille/lautonomie-professionnelle-des-epoux-vue-generale-art-223-c-civ/",
+   "doc_sha256": "96b583c653bbf2c1054e2b8d5fac138e129772a582c87659df93017ace4ccd8c",
+   "doc_id": "D96b583c653",
+   "quote": "Du 1er février 1966 au 1er juillet 1986\n\nLa femme a le droit d'exercer une profession sans le consentement de son mari, et elle peut toujours, pour les besoins de cette profession, aliéner et obliger seule ses biens personnels en pleine propriété.",
+   "translation": "From 1 February 1966 to 1 July 1986: The wife has the right to practise a profession without her husband's consent, and she may always, for the needs of that profession, alienate and bind her personal property in full ownership on her own.",
+   "claim_type": "provision_in_force",
+   "law": "Code civil, art. 223 (as rewritten by loi n° 65-570 du 13 juillet 1965)",
+   "effect": "does_not_restrict",
+   "rule_clause": "not_applicable",
+   "passage_date": null,
+   "promulgation_date": null,
+   "in_force_date": "1966-02-01",
+   "date_note": null,
+   "source_type": "scholarly",
+   "supports": "Art. 223 of the Code civil, in force from 1 February 1966 to 1 July 1986, gave the wife the right to practise a profession without her husband's consent (secondary source reproducing the consolidated text)."
+  },
+  "C002": {
+   "id": "C002",
+   "agent": "France/verifier",
+   "url": "https://gdroit.fr/droit-de-la-famille/lautonomie-professionnelle-des-epoux-vue-generale-art-223-c-civ/",
+   "doc_sha256": "96b583c653bbf2c1054e2b8d5fac138e129772a582c87659df93017ace4ccd8c",
+   "doc_id": "D96b583c653",
+   "quote": "Article 223\n\ndu \ncode civil\nen vigueur depuis le 1er juillet 1986\n\nChaque époux peut librement exercer une profession, percevoir ses gains et salaires et en disposer après s'être acquitté des charges du mariage.",
+   "translation": "Article 223 of the Civil Code, in force since 1 July 1986: Each spouse may freely practise a profession, receive his or her earnings and salaries and dispose of them after having met the expenses of the marriage.",
+   "claim_type": "provision_in_force",
+   "law": "Code civil, art. 223",
+   "effect": "does_not_restrict",
+   "rule_clause": "same_for_both_spouses",
+   "passage_date": null,
+   "promulgation_date": null,
+   "in_force_date": "1986-07-01",
+   "date_note": null,
+   "source_type": "scholarly",
+   "supports": "Art. 223 in the version in force since 1 July 1986 is reciprocal and contains no veto (secondary source reproducing the consolidated text; page dated December 2026 so reflecting current law)."
+  },
+  "C003": {
+   "id": "C003",
+   "agent": "France/verifier",
+   "url": "https://femenrev.persee.fr/doc/femdi_0430-3024_1965_num_56_1_1890",
+   "doc_sha256": "3055a6be75cb0b42656d674502f1159978d8745132c62fd15edb9739c5091f10",
+   "doc_id": "D3055a6be75",
+   "quote": "Art. 215. — Le choix de la résidence de la famille appartient au mari; la femme est obligée d’habiter avec lui, et il est tenu de la recevoir.",
+   "translation": "Art. 215. The choice of the family residence belongs to the husband; the wife is bound to live with him, and he is bound to receive her.",
+   "claim_type": "context",
+   "law": "Code civil, art. 215 (1965 text)",
+   "effect": "none",
+   "rule_clause": "obedience_clause_no_effect",
+   "passage_date": null,
+   "promulgation_date": null,
+   "in_force_date": null,
+   "date_note": null,
+   "source_type": "scholarly",
+   "supports": "In the 1965 text the husband chose the family residence; no consequence for her work is stated in this quote (noted, not coded)."
+  },
+  "C004": {
+   "id": "C004",
+   "agent": "France/verifier",
+   "url": "https://femenrev.persee.fr/doc/femdi_0430-3024_1965_num_56_1_1890",
+   "doc_sha256": "3055a6be75cb0b42656d674502f1159978d8745132c62fd15edb9739c5091f10",
+   "doc_id": "D3055a6be75",
+   "quote": "Art. 223. — La femme a le droit d'exercer une profession sans le consentement de son mari...\n\n L'ancien article prévoyait que le mari pouvait s’opposer à cet exercice. Repris par le projet de loi, cette disposition a été heureusement supprimée.",
+   "translation": "Art. 223. The wife has the right to practise a profession without her husband's consent... The former article provided that the husband could object to this exercise. Taken up by the bill, this provision was fortunately deleted.",
+   "claim_type": "amendment_or_repeal",
+   "law": "Loi n° 65-570 du 13 juillet 1965, Code civil art. 223",
+   "effect": "removes_restriction",
+   "rule_clause": "husband_veto",
+   "passage_date": null,
+   "promulgation_date": null,
+   "in_force_date": null,
+   "date_note": "Law of 13 July 1965; entry into force 1 February 1966: see C001. Secondary source (Andrée Lehmann, Femmes Diplômées 1965).",
+   "source_type": "scholarly",
+   "supports": "The 1965 law removed the husband's power to object to his wife's profession from art. 223 (secondary source; this was before 1970)."
+  },
+  "C005": {
+   "id": "C005",
+   "agent": "France/verifier",
+   "url": "http://martin.michel47.free.fr/genealogie/divers/L_1985_12_23_n1372.htm",
+   "doc_sha256": "e8a322f3af80e79cba718bde89b0ae7cc130f4594973bc71c99d3d83e9d93abe",
+   "doc_id": "De8a322f3af",
+   "quote": "Article \n  4\n - L'article 223 \n  du code civil est ainsi rédigé :\n\n\" Art. 223. - Chaque \n  époux peut librement exercer une profession, percevoir ses gains et salaires \n  et en disposer après s'être acquitté des charges du mariage. \n  \"",
+   "translation": "Article 4. Article 223 of the Civil Code is rewritten: Art. 223. Each spouse may freely practise a profession, receive his or her earnings and salaries and dispose of them after having met the expenses of the marriage.",
+   "claim_type": "amendment_or_repeal",
+   "law": "Loi n° 85-1372 du 23 décembre 1985, art. 4",
+   "effect": "does_not_restrict",
+   "rule_clause": "same_for_both_spouses",
+   "passage_date": null,
+   "promulgation_date": null,
+   "in_force_date": null,
+   "date_note": "Law of 23 December 1985; entry into force 1 July 1986: see the claim on the law's entry into force. Copy of the text on a private website.",
+   "source_type": "statute_text",
+   "supports": "The 1985 law rewrote art. 223 so that it applies equally to each spouse and has no husband's veto."
+  },
+  "C006": {
+   "id": "C006",
+   "agent": "France/verifier",
+   "url": "http://martin.michel47.free.fr/genealogie/divers/L_1985_12_23_n1372.htm",
+   "doc_sha256": "e8a322f3af80e79cba718bde89b0ae7cc130f4594973bc71c99d3d83e9d93abe",
+   "doc_id": "De8a322f3af",
+   "quote": "Loi n° 85-1372 du 23 décembre 1985\n\nrelative \n  à l'égalité des époux dans les régimes matrimoniaux\n\n  et des parents dans la gestion des biens des enfants mineurs \n\nEntrée \n  en vigueur le 01 Juillet 1986",
+   "translation": "Law no. 85-1372 of 23 December 1985 on equality of spouses in matrimonial regimes and of parents in managing minors' property. Entry into force 1 July 1986.",
+   "claim_type": "dating_evidence",
+   "law": "Loi n° 85-1372 du 23 décembre 1985",
+   "effect": "none",
+   "rule_clause": "not_applicable",
+   "passage_date": "1985-12-23",
+   "promulgation_date": null,
+   "in_force_date": "1986-07-01",
+   "date_note": "Consistent with art. 56 of the law: first day of the seventh month after promulgation.",
+   "source_type": "statute_text",
+   "supports": "The 1985 law is dated 23 December 1985 and entered into force on 1 July 1986 (as stated on a private website's copy)."
+  },
+  "C007": {
+   "id": "C007",
+   "agent": "France/verifier",
+   "url": "https://gdroit.fr/droit-de-la-famille/lautonomie-professionnelle-des-epoux-vue-generale-art-223-c-civ/",
+   "doc_sha256": "96b583c653bbf2c1054e2b8d5fac138e129772a582c87659df93017ace4ccd8c",
+   "doc_id": "D96b583c653",
+   "quote": "Chaque époux peut librement exercer une profession, percevoir ses gains et salaires et en disposer après s'être acquitté des charges du mariage.",
+   "translation": "Each spouse may freely practise a profession, receive his or her earnings and salaries and dispose of them after having met the expenses of the marriage.",
+   "claim_type": "provision_in_force",
+   "law": "Code civil, art. 223",
+   "effect": "does_not_restrict",
+   "rule_clause": "same_for_both_spouses",
+   "passage_date": null,
+   "promulgation_date": null,
+   "in_force_date": null,
+   "date_note": "Source states this is the version in force since 1 July 1986; see the 1985 law claims. Page updated December 2026, a secondary source reproducing the consolidated text.",
+   "source_type": "scholarly",
+   "supports": "Art. 223 as reproduced from the current consolidated Code civil is reciprocal and has no husband's veto."
+  },
+  "C008": {
+   "id": "C008",
+   "agent": "France/verifier",
+   "url": "https://gdroit.fr/droit-de-la-famille/lautonomie-professionnelle-des-epoux-vue-generale-art-223-c-civ/",
+   "doc_sha256": "96b583c653bbf2c1054e2b8d5fac138e129772a582c87659df93017ace4ccd8c",
+   "doc_id": "D96b583c653",
+   "quote": "Chaque époux a la pleine capacité de droit ; mais ses droits et pouvoirs peuvent être limités par l'effet du régime matrimonial et des dispositions du présent chapitre.",
+   "translation": "Each spouse has full legal capacity; but his or her rights and powers may be limited by the effect of the matrimonial regime and the provisions of this chapter.",
+   "claim_type": "provision_in_force",
+   "law": "Code civil, art. 216",
+   "effect": "does_not_restrict",
+   "rule_clause": "same_for_both_spouses",
+   "passage_date": null,
+   "promulgation_date": null,
+   "in_force_date": null,
+   "date_note": "Source says in force since 1 February 1966; see C001.",
+   "source_type": "scholarly",
+   "supports": "Art. 216 gives each spouse full legal capacity (secondary reproduction)."
+  },
+  "C009": {
+   "id": "C009",
+   "agent": "France/verifier",
+   "url": "https://femenrev.persee.fr/doc/femdi_0430-3024_1965_num_56_1_1890",
+   "doc_sha256": "3055a6be75cb0b42656d674502f1159978d8745132c62fd15edb9739c5091f10",
+   "doc_id": "D3055a6be75",
+   "quote": "Art. 215. — Le choix de la résidence de la famille appartient au mari; la femme est obligée d’habiter avec lui, et il est tenu de la recevoir.",
+   "translation": "Art. 215. The choice of the family residence belongs to the husband; the wife is bound to live with him, and he is bound to receive her.",
+   "claim_type": "context",
+   "law": "Code civil, art. 215 (1965 text)",
+   "effect": "none",
+   "rule_clause": "obedience_clause_no_effect",
+   "passage_date": null,
+   "promulgation_date": null,
+   "in_force_date": null,
+   "date_note": null,
+   "source_type": "scholarly",
+   "supports": "In the 1965 text the husband chose the family residence; no consequence for her work is stated in this quote (noted, not coded)."
+  }
+ },
+ "history": {
+  "status_at_start": {
+   "status": "not_restricted",
+   "claim_ids": [
+    "C001",
+    "C004",
+    "C008"
+   ],
+   "explanation": "On 1 January 1970 Code civil art. 223, as rewritten by the law of 13 July 1965 (in force 1 February 1966), gave the wife the right to practise a profession without her husband's consent; the husband's earlier power to object had been removed. Art. 216 gave each spouse full legal capacity. The husband's headship (art. 213) and choice of residence (art. 215) carry no stated consequence for her work."
+  },
+  "changes": [],
+  "status_at_end": "not_restricted",
+  "notes": "No change of status in 1970-2024. Art. 223 was rewritten in neutral form by loi 85-1372 of 23 Dec 1985 (in force 1 July 1986), same substance (C005, C006, C002, C007). Sources for the 1965-66 text and the current text are secondary reproductions (Gdroit, Femmes Diplomees 1965) because Legifrance returned 403; the 1985 law text is from a private website copy. Not directly verified from the primary 1965 JO text or from the Code de commerce: reports (not recorded as claims) say the former art. 4 Code de commerce let a married woman freely trade from the 1965 law, and art. 5 C. com. was repealed in 1985; I could not quote them, so the trade-authorization point is unverified for 1970. Continuity to 2024 rests on a Dec 2026 secondary reproduction of art. 223 and the 1986 text; no later amendment found. Art. 215 residence clause noted, no work consequence (C003).",
+  "open_questions": [
+   "Art. 4 and 5 of the former Code de commerce for 1970 were not quoted from a primary text (Legifrance blocked).",
+   "Entry into force of the 1965 law on 1 Feb 1966 rests on a secondary source."
+  ]
+ },
+ "fetches": 16,
+ "refusals": [
+  {
+   "tool": "fetch_document",
+   "reason": "HTTP 403; the site requires a human check"
+  },
+  {
+   "tool": "fetch_document",
+   "reason": "HTTP 403; the site requires a human check"
+  },
+  {
+   "tool": "fetch_document",
+   "reason": "HTTP 403; the site requires a human check"
+  },
+  {
+   "tool": "fetch_document",
+   "reason": "HTTP 403; the site requires a human check"
+  },
+  {
+   "tool": "fetch_document",
+   "reason": "HTTP 403; the site requires a human check"
+  },
+  {
+   "tool": "fetch_document",
+   "reason": "HTTP 403; the site requires a human check"
+  },
+  {
+   "tool": "fetch_document",
+   "reason": "HTTP 403; the site requires a human check"
+  },
+  {
+   "tool": "fetch_document",
+   "reason": "HTTP 403; the site requires a human check"
+  },
+  {
+   "tool": "record_claim",
+   "reason": "promulgation_date 1965-07-13: the year 1965 is not in this quote. Record only dates a quote shows: set it to null, or record a claim whose quote shows the date and name it in date_note (for example 'in force date: see C005')."
+  },
+  {
+   "tool": "record_claim",
+   "reason": "promulgation_date 1985-12-23: the year 1985 is not in this quote. Record only dates a quote shows: set it to null, or record a claim whose quote shows the date and name it in date_note (for example 'in force date: see C005')."
+  },
+  {
+   "tool": "record_claim",
+   "reason": "in_force_date 1986-07-01: the year 1986 is not in this quote. Record only dates a quote shows: set it to null, or record a claim whose quote shows the date and name it in date_note (for example 'in force date: see C005')."
+  },
+  {
+   "tool": "record_claim",
+   "reason": "in_force_date 1966-02-01: the year 1966 is not in this quote. Record only dates a quote shows: set it to null, or record a claim whose quote shows the date and name it in date_note (for example 'in force date: see C005')."
+  }
+ ]
+}

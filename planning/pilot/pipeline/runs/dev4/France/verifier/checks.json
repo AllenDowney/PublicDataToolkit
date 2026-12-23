@@ -1,0 +1,65 @@
+{
+ "C001": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Page shows the former art. 223 text with its in-force span 1 Feb 1966 to 1 July 1986; the wife may practise a profession without the husband's consent, so no veto."
+ },
+ "C002": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Page shows art. 223 'en vigueur depuis le 1er juillet 1986': each spouse may freely practise a profession; reciprocal, no veto. Page update date (22 Dec 2026) appears elsewhere on the same page."
+ },
+ "C003": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "yes",
+  "reason": "Lehmann quotes art. 215 as kept by the 1965 law (husband chooses residence); no consequence for her work stated; correctly noted as context only."
+ },
+ "C004": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Lehmann states the former article let the husband object to the wife's profession and the 1965 law deleted it: removal of a husband's veto. Entry into force 1 Feb 1966 shown by C001."
+ },
+ "C005": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Text of the 1985 law, art. 4, rewrites art. 223 so each spouse may freely practise a profession; context shows 'Entrée en vigueur le 01 Juillet 1986'. Reciprocal, no veto."
+ },
+ "C006": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Header of the law's copy shows date 23 Dec 1985 and entry into force 1 July 1986. The art. 56 reasoning in the date note is not shown but is not needed."
+ },
+ "C007": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "yes",
+  "reason": "Page updated 22 Dec 2026 states art. 223 today provides that each spouse may freely practise a profession; reciprocal. The shown context paraphrases the article (the 'charges du mariage' clause appears in the article text further down the page)."
+ },
+ "C008": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "yes",
+  "reason": "Page shows art. 216 in force since 1 Feb 1966: each spouse has full legal capacity, limited only by the regime and the chapter. Same for both spouses."
+ },
+ "C009": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "yes",
+  "reason": "Duplicate of C003: art. 215 residence clause kept in 1965; no work consequence; context only."
+ }
+}

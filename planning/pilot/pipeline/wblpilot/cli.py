@@ -9,6 +9,7 @@ Commands (the same tools, and the same checks, as the API pipeline):
     find_in_document DOC_ID TERM [TERM ...]
     record_claim                  JSON object on stdin (fields as in the brief)
     correct_claim                 JSON on stdin: claim_id and the fields to change
+    check_history                 JSON object on stdin: run every history check without submitting
     submit_history                JSON object on stdin
     log_search QUERY              record a web search the agent ran
     claims                        list the claims recorded so far
@@ -37,7 +38,8 @@ import yaml
 
 from .fetch import FetchLayer
 from .history import compare
-from .run import CONFIG, PKG, PROMPT_VERSION, PROMPTS, RUNS, context_for, prompt
+from .history import load_history, report_years
+from .run import CONFIG, PKG, PROMPT_VERSION, PROMPTS, RUNS, context_for, prompt, run_period
 from .tools import Session
 from .adjudicate import ADJ_ROLES, MAX_FETCHES, load_cases, validate_verdict
 
@@ -47,13 +49,15 @@ OTHER = {"extractor": "verifier", "verifier": "extractor"}
 
 class State:
     def __init__(self, run: str, country: str, role: str, max_fetches: int | None = None):
+        self.period = run_period(run)
         self.run_dir = RUNS / run
         self.cdir = self.run_dir / country.replace(" ", "_")
         self.dir = self.cdir / role
         self.dir.mkdir(parents=True, exist_ok=True)
         self.path = self.dir / "state.json"
         self.fetch = FetchLayer(self.run_dir)
-        self.session = Session(agent=f"{country}/{role}", fetch=self.fetch, max_fetches=max_fetches or CONFIG["max_fetches"])
+        self.session = Session(agent=f"{country}/{role}", fetch=self.fetch, max_fetches=max_fetches or CONFIG["max_fetches"],
+                               period=self.period)
         if self.path.exists():
             s = json.loads(self.path.read_text())
             self.session.claims, self.session.history = s["claims"], s["history"]
@@ -70,11 +74,11 @@ class State:
             f.write(json.dumps(rec, ensure_ascii=False) + "\n")
 
 
-def brief(country: str, info: dict, role: str, cmd: str) -> str:
+def brief(country: str, info: dict, role: str, cmd: str, period=(1970, 2024)) -> str:
     from .fetch import BLOCKED_HOSTS
     rule = prompt("rule", city=info["city"])
     entity = ("\n\n" + info["entity"]) if info.get("entity") else ""
-    text = prompt(CONFIG[role]["prompt"], rule=rule, country=country, entity=entity,
+    text = prompt(CONFIG[role]["prompt"], rule=rule, country=country, entity=entity, start=period[0], end=period[1],
                   languages=", ".join(info["languages"]), max_fetches=CONFIG["max_fetches"],
                   max_searches=CONFIG["max_searches"])
     note = (PROMPTS / f"tools_{PROMPT_VERSION}.md").read_text()
@@ -86,10 +90,12 @@ def main(argv=None):
     ap.add_argument("--run", required=True)
     ap.add_argument("--country")
     ap.add_argument("--case")
+    ap.add_argument("--period", help="for a new run: the years it codes, such as 1900-1969 (default 1970-2024)")
     ap.add_argument("--role", choices=ROLES + ("checker",) + ADJ_ROLES, required=True)
     ap.add_argument("command")
     ap.add_argument("args", nargs="*")
     a = ap.parse_args(argv)
+    period = run_period(a.run, a.period)
     if a.role in ADJ_ROLES:
         return adjudicator(a)
     if not a.country:
@@ -102,7 +108,7 @@ def main(argv=None):
     cmd = f"{PKG.parent / 'pilot'} --run {a.run} --country '{a.country}' --role {a.role}"
 
     if a.command == "brief":
-        print(brief(a.country, cfg[a.country], a.role, cmd))
+        print(brief(a.country, cfg[a.country], a.role, cmd, period))
         return
     if a.command in ("check_pack", "record_checks"):
         return checks(a)
@@ -126,7 +132,7 @@ def run_tool(st: State, a, allowed=None):
         return
     tools = {"fetch_document": ["url"], "read_document": ["doc_id", "offset", "length"],
              "find_in_document": ["doc_id"]}
-    if a.command in ("record_claim", "correct_claim", "submit_history"):
+    if a.command in ("record_claim", "correct_claim", "check_history", "submit_history"):
         try:
             inp = json.loads(sys.stdin.read())
         except json.JSONDecodeError as e:
@@ -152,7 +158,7 @@ def run_tool(st: State, a, allowed=None):
         sys.exit(f"Unknown command: {a.command}")
     text, is_err = st.session.run(a.command, inp)
     st.save()
-    st.log(command=a.command, input=inp if a.command != "submit_history" else "(history)",
+    st.log(command=a.command, input=inp if a.command not in ("check_history", "submit_history") else "(history)",
            ok=not is_err, result=text[:300])
     print(text)
     if is_err:
@@ -305,7 +311,7 @@ def finalize(a):
         }
     h = [result["agents"][r]["history"] for r in ROLES]
     if all(h):
-        result["comparison"] = compare(*h)
+        result["comparison"] = compare(*h, years=report_years(run_period(a.run)))
         c = result["comparison"]
         print(f"{a.country}: extractor and verifier agree on {c['agree']}/{c['report_years']} report years; "
               f"spans of disagreement: {c['disagreement_spans']}")

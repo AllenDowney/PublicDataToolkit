@@ -1,0 +1,86 @@
+{
+ "C001": {
+  "supports": "partly",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "yes",
+  "reason": "Context shows the Government quoting Art. 280 of the Sharia Courts Regulation in a constitutional challenge heard in April-June 1976, with judgment given 'today', so the referral was in force then. The exact date of 3 July 1976 isn't in the context shown, and the passage gives the Government's description of the article, not a holding by the court."
+ },
+ "C002": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "yes",
+  "reason": "The passage reports Qadri Pasha art. 169 and the Hanafi ground (ihtibas): leaving home for her trade or work without the husband's permission counts as nushuz and costs her maintenance. It lists Egyptian authors (Abu Zahra, Khallaf, al-Abyani) and Al-Azhar fatwas as following him. Caveat: the source discusses this inside a section on juristic disagreement."
+ },
+ "C003": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Art. 2 of Law 100/1985 replaces art. 1 of Law 25/1920 with this text: working is not a ground for losing maintenance unless it is abusive or contrary to the family's interest and the husband asked her to stop. That restricts her. It could also be coded as clause 3 (disobedience consequence) instead of clause 2. C004's quote shows the 3 July 1985 promulgation."
+ },
+ "C004": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Art. 7 states that the law takes effect on publication of the SCC judgment against Decree-Law 44/1979, and the closing line shows it was issued 3 July 1985. The gazette date of 4 July in the date note isn't shown, but it isn't a recorded date."
+ },
+ "C005": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "The index entry for SCC case 28 of judicial year 2 (unconstitutionality of Law 44/1979) gives the judgment as 4 May 1985 and publication as 16 May 1985. Combined with C004, this gives entry into force on 16 May 1985. The source is a secondary index."
+ },
+ "C006": {
+  "supports": "partly",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "yes",
+  "reason": "The court states that qawama remains with the husband, who permits her to work or prevents her as he sees necessary for the family, which supports a husband's veto. The context shown doesn't show the 1997 date or that the court was upholding the maintenance provision."
+ },
+ "C007": {
+  "supports": "partly",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "yes",
+  "reason": "The quote shows that ihtibas is the husband's right, that if he waives it he must keep maintaining her, and that she may work with his consent. That working without consent costs her maintenance is an inference: the passage doesn't state it, and it doesn't show the 1997 date."
+ },
+ "C008": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Issuing art. 3 refers matters with no statutory provision to the most preferred Hanafi opinions, and art. 4 repeals the 1931 Regulation, so the referral continues. Gazette date 29 Jan 2000 (C009). In force one month after the day following publication (C010), which gives about 1 March 2000 (computed). The recorded promulgation date is really the gazette date."
+ },
+ "C009": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "The header shows Law 1/2000 in Official Gazette issue 4 bis on 29 January 2000. That is a publication date, recorded as promulgation."
+ },
+ "C010": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "yes",
+  "reason": "Issuing art. 6 states that the law takes effect one month after the day following publication."
+ },
+ "C011": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "yes",
+  "reason": "Issuing art. 4 repeals the Sharia Courts Regulation (Decree-Law 78/1931), Art. 280 included. Art. 3, just above it in the context, re-enacts the Hanafi referral."
+ },
+ "C012": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "yes",
+  "reason": "The news report (URL dated 2019/1/19) quotes the Family Court's reasoning under art. 1 of Law 25/1920: if her work is contrary to the family's interest or abusive, the husband may stop it despite his earlier consent, and her maintenance is dropped. It restricts her. The husband_veto clause would also fit."
+ }
+}

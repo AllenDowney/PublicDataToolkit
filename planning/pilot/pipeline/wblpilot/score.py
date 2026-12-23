@@ -31,8 +31,11 @@ def bench_changes(spans):
             for prev, cur in zip(spans, spans[1:]) if cur["value"] != prev["value"]]
 
 
+BENCH_YEARS = range(1971, 2025)  # the report years the benchmark covers
+
+
 def score_history(history, spans):
-    years = range(1971, 2025)
+    years = BENCH_YEARS
     rows = []
     for y in years:
         s, unc = report_year_status(history, y)

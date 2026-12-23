@@ -118,7 +118,7 @@ CLIENT_TOOLS = [
         "input_schema": {
             "type": "object",
             "properties": {
-                "status_on_1970_01_01": {
+                "status_at_start": {
                     "type": "object",
                     "properties": {
                         "status": {"type": "string", "enum": STATUS},
@@ -146,15 +146,22 @@ CLIENT_TOOLS = [
                         "additionalProperties": False,
                     },
                 },
-                "status_on_2024_12_31": {"type": "string", "enum": STATUS},
+                "status_at_end": {"type": "string", "enum": STATUS},
                 "notes": {"type": "string", "description": "Minority legal systems, other jurisdictions, borderline readings"},
                 "open_questions": {"type": "array", "items": {"type": "string"}},
             },
-            "required": ["status_on_1970_01_01", "changes", "status_on_2024_12_31", "notes", "open_questions"],
+            "required": ["status_at_start", "changes", "status_at_end", "notes", "open_questions"],
             "additionalProperties": False,
         },
     },
 ]
+
+CLIENT_TOOLS.append({
+    "name": "check_history",
+    "description": ("Run every check on a history without submitting it; same input as submit_history. "
+                    "Use it to find problems before you submit."),
+    "input_schema": next(t for t in CLIENT_TOOLS if t["name"] == "submit_history")["input_schema"],
+})
 
 for _t in CLIENT_TOOLS:
     _t["strict"] = _t["name"] != "correct_claim"  # its fields are optional, which strict mode doesn't allow
@@ -184,7 +191,7 @@ def years_shown(text: str) -> set[int]:
     """Years a quote shows: four-digit years in any digit script, Japanese era years and Hijri years.
 
     A Hijri year is mapped to the two Gregorian years it can overlap. A Hijri year counts only when
-    the text marks it (هـ or AH), so a Gregorian year is not read as Hijri.
+    the text marks it (هـ or AH for lunar; ش, ه.ش or SH for solar), so a Gregorian year is not read as Hijri.
     """
     t = "".join(str(unicodedata.digit(ch)) if ch.isdigit() else ch for ch in text)
     t = unicodedata.normalize("NFKC", t)
@@ -195,10 +202,67 @@ def years_shown(text: str) -> set[int]:
             v = 1 if n == "元" else kanji_number(n)
             if v and v <= 64:
                 years.add(base + v)
-    for n in re.findall(r"(?<!\d)(1[23]\d\d)\s*(?:هـ|ه\b|ھ|AH\b|A\.H\.)", t):
+    # Solar Hijri (Iran, Afghanistan): marked ش, ه.ش, هـ.ش or SH. Year n begins in March of n+621.
+    solar = set()
+    for n in re.findall(r"(?<!\d)(1[34]\d\d)(?:[/.-]\d{1,2}[/.-]\d{1,2})?\s*(?:ه\s*\.?\s*ش|هـ\s*\.?\s*ش|ش\b|ش(?=[\s.,،)])|SH\b|S\.H\.)", t):
+        solar.add(int(n))
+        years |= {int(n) + 621, int(n) + 622}
+    for n in re.findall(r"(?<!\d)(1[23]\d\d)(?:[/.-]\d{1,2}[/.-]\d{1,2})?\s*(?:هـ|ه\b|ھ|AH\b|A\.H\.)", t):
+        if int(n) in solar:
+            continue
         g = int(int(n) * 0.970229 + 621.5643)
         years |= {g, g + 1}
     return years
+
+
+MONTHS = {}
+for _i, _names in enumerate([
+        "january enero janvier janeiro januar gennaio januari ocak января ianuarie",
+        "february febrero février fevereiro februar febbraio februari şubat subat февраля februarie",
+        "march marzo mars março märz marz maret maart mart марта martie",
+        "april abril avril aprile nisan апреля aprilie",
+        "may mayo mai maio maggio mei mayıs mayis мая",
+        "june junio juin junho juni giugno haziran июня iunie",
+        "july julio juillet julho juli luglio temmuz июля iulie",
+        "august agosto août aout agustus augustus ağustos agustos августа",
+        "september septiembre setiembre septembre setembro settembre eylül eylul сентября septembrie",
+        "october octubre octobre outubro oktober ottobre oktober ekim октября octombrie",
+        "november noviembre novembre novembro november kasım kasim ноября noiembrie",
+        "december diciembre décembre decembre dezembro dezember dicembre desember aralık aralik декабря decembrie"], 1):
+    for _n in _names.split():
+        MONTHS[_n] = _i
+_MON = "|".join(sorted(map(re.escape, MONTHS), key=len, reverse=True))
+
+
+def _explains(note: str | None) -> bool:
+    """Whether a date note explains a date, rather than only pointing to another claim ("see C005")."""
+    rest = re.sub(r"c\d{3}|\bsee\b|\bdates?\b|in[ _]force|promulgation|passage|[:;,.()\s-]", "", (note or "").lower())
+    return len(rest) >= 12
+
+
+def full_dates_shown(text: str) -> set[str]:
+    """Full Gregorian dates a quote shows, as YYYY-MM-DD. Numeric dates are read both day-first and
+    month-first; month names are read in the pilot's languages. Solar Hijri and era dates are not read."""
+    t = "".join(str(unicodedata.digit(ch)) if ch.isdigit() else ch for ch in text)
+    t = unicodedata.normalize("NFKC", t).lower()
+    out = set()
+
+    def add(y, m, d):
+        y, m, d = int(y), int(m), int(d)
+        if 1600 <= y <= 2099 and 1 <= m <= 12 and 1 <= d <= 31:
+            out.add(f"{y:04d}-{m:02d}-{d:02d}")
+    for y, m, d in re.findall(r"(?<!\d)(\d{4})[-/.](\d{1,2})[-/.](\d{1,2})(?!\d)", t):
+        add(y, m, d)
+    for a, b, y in re.findall(r"(?<!\d)(\d{1,2})[-/.]\s?(\d{1,2})[-/.]\s?(\d{4})(?!\d)", t):
+        add(y, b, a)
+        add(y, a, b)
+    for y, m, d in re.findall(r"(\d{4})\s*年\s*(\d{1,2})\s*月\s*(\d{1,2})\s*日", t):
+        add(y, m, d)
+    for d, mon, y in re.findall(rf"(?<!\d)(\d{{1,2}})(?:er|º|°|\.)?\s*(?:de\s+)?({_MON})\.?\s*(?:de\s+|del\s+)?(\d{{4}})", t):
+        add(y, MONTHS[mon], d)
+    for mon, d, y in re.findall(rf"({_MON})\.?\s+(\d{{1,2}}),?\s+(\d{{4}})", t):
+        add(y, MONTHS[mon], d)
+    return out
 
 
 def date_key(s: str) -> str:
@@ -220,6 +284,7 @@ class Session:
     history: dict | None = None
     fetches: int = 0
     refusals: list = field(default_factory=list)
+    period: tuple = (1970, 2024)
 
     def run(self, name: str, inp: dict) -> tuple[str, bool]:
         """Run a tool. Returns (result text, is_error)."""
@@ -332,6 +397,20 @@ class Session:
                         (f" or in the quotes of {', '.join(refs)}" if refs else "") +
                         ". Record only dates a quote shows: set it to null, or record a claim whose quote "
                         "shows the date and name it in date_note (for example 'in force date: see C005').")
+        # Day and month: a full date must match a full date shown in that year, unless the date note
+        # explains how it follows (for example, "in force 30 days after publication on 5 Jan 1977").
+        shown_full = full_dates_shown(c["quote"])
+        for r in refs:
+            if r in self.claims:
+                shown_full |= full_dates_shown(self.claims[r]["quote"])
+        for k in ("in_force_date", "promulgation_date"):
+            v = c[k]
+            if v and len(v) == 10 and not _explains(c["date_note"]):
+                same_year = {d for d in shown_full if d[:4] == v[:4]}
+                if same_year and v not in same_year:
+                    return (f"{k} {v}: the quote shows {', '.join(sorted(same_year))} in that year, not {v}. "
+                            "Record the date shown, or explain in date_note how the recorded date follows "
+                            "(for example, a set number of days after publication).")
         return None
 
     def _check_claim(self, c, own_id=None):
@@ -368,19 +447,33 @@ class Session:
             raise ToolError(f"rule_clause {c['rule_clause']} is a restriction; effect can't be does_not_restrict.")
         return d
 
+    def t_check_history(self, **h):
+        errors = self._history_errors(h)
+        if errors:
+            raise ToolError(" ".join(errors))
+        return "The history passes every check. Nothing was submitted; call submit_history to submit it."
+
     def t_submit_history(self, **h):
+        errors = self._history_errors(h)
+        if errors:
+            raise ToolError(" ".join(errors))
+        self.history = h
+        return "History accepted. You are done; reply with a one-line summary."
+
+    def _history_errors(self, h) -> list[str]:
         errors = []
-        cited = list(h["status_on_1970_01_01"]["claim_ids"])
-        prev, status = "", h["status_on_1970_01_01"]["status"]
-        if status in ("restricted", "not_restricted") and not h["status_on_1970_01_01"]["claim_ids"]:
-            errors.append("The status on 1 January 1970 needs at least one claim, or the status 'unknown'.")
+        y0, y1 = self.period
+        cited = list(h["status_at_start"]["claim_ids"])
+        prev, status = "", h["status_at_start"]["status"]
+        if status in ("restricted", "not_restricted") and not h["status_at_start"]["claim_ids"]:
+            errors.append(f"The status on 1 January {y0} needs at least one claim, or the status 'unknown'.")
         for i, ch in enumerate(h["changes"]):
             if not DATE_RE.match(ch["in_force_date"]):
                 errors.append(f"Change {i + 1}: in_force_date must be YYYY, YYYY-MM or YYYY-MM-DD.")
                 continue
             k = date_key(ch["in_force_date"])
-            if not ("1970-01-01" <= k <= "2024-12-31"):
-                errors.append(f"Change {i + 1}: in force outside 1970–2024; fold earlier law into the 1970 status.")
+            if not (f"{y0}-01-01" <= k <= f"{y1}-12-31"):
+                errors.append(f"Change {i + 1}: in force outside {y0}–{y1}; fold earlier law into the {y0} status.")
             if k < prev:
                 errors.append(f"Change {i + 1}: changes must be in date order.")
             if ch["to_status"] == status:
@@ -393,8 +486,8 @@ class Session:
                               f"{ch['in_force_date']} (and records it as in_force_date).")
             prev, status = k, ch["to_status"]
             cited += ch["claim_ids"]
-        if h["status_on_2024_12_31"] != status:
-            errors.append(f"status_on_2024_12_31 is {h['status_on_2024_12_31']} but the changes end in {status}.")
+        if h["status_at_end"] != status:
+            errors.append(f"status_at_end is {h['status_at_end']} but the changes end in {status}.")
         for cid, c in self.claims.items():
             err = self._date_error(c, cid)
             if err:
@@ -403,10 +496,7 @@ class Session:
         missing = sorted({c for c in cited if c not in self.claims})
         if missing:
             errors.append(f"Unknown claim ids: {', '.join(missing)}.")
-        if errors:
-            raise ToolError(" ".join(errors))
-        self.history = h
-        return "History accepted. You are done; reply with a one-line summary."
+        return errors
 
     # -- helpers ---------------------------------------------------------------
     def _doc(self, doc_id):

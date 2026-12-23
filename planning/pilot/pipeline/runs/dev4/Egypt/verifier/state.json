@@ -1,0 +1,282 @@
+{
+ "claims": {
+  "C001": {
+   "id": "C001",
+   "agent": "Egypt/verifier",
+   "url": "https://hrlibrary.umn.edu/arabic/Egypt-SCC-SC/Egypt-SC5-Y10.html",
+   "doc_sha256": "a45bd4280beaf8ab102df894810d5c24e65f86b5c12ab22be7fd72e02cb4d0b7",
+   "doc_id": "Da45bd4280b",
+   "quote": "المادة المذكورة تنص على أن \"تصدر الأحكام طبقاً للمدون في هذه اللائحة ولأرجح الأقوال في مذهب أبي حنيفة، ما عدا الأحوال التي ينص فيها قانون المحاكم الشرعية على قواعد خاصة فيجب أن تصدر الأحكام فيها طبقاً لتلك القواعد\"",
+   "translation": "The said article provides that 'judgments are issued according to what is recorded in this Regulation and the most preferred opinions of the school of Abu Hanifa, except where the Sharia courts law sets special rules, in which case judgments are issued according to those rules'.",
+   "claim_type": "provision_in_force",
+   "law": "Art. 280, Regulation of Sharia Courts (Decree-Law 78/1931), as discussed by the Supreme Court (Egypt) 3 July 1976, case 10/5",
+   "effect": "none",
+   "rule_clause": "not_applicable",
+   "passage_date": null,
+   "promulgation_date": null,
+   "in_force_date": null,
+   "date_note": "Decision dated 3 July 1976 (header of same document) shows the article in force then; it was repealed by Law 1/2000 art. 4 (see later claims).",
+   "source_type": "court_decision",
+   "supports": "A statute-level referral directing courts to the most preferred Hanafi opinions where the personal status laws are silent (Art. 280) was in force and applied in Egypt, as the Supreme Court held on 3 July 1976 when it considered its constitutionality."
+  },
+  "C002": {
+   "id": "C002",
+   "agent": "Egypt/verifier",
+   "url": "https://shamela.ws/book/14298/24",
+   "doc_sha256": "01e85baa6bc9a2edc8557bb635a2e3ec0854ee7c9c8daa93501d8e2e66c438a8",
+   "doc_id": "D01e85baa6b",
+   "quote": "وهذا الرأي مبنيٌّ على أنّ الناشز تسقط نفقتُها, وأن خروج المرأة مِن بيتها لحِرفتها وعملها بدون إذن الزوج يُعدّ نشوزًا, ويمنع من الاحتباس, والعلّة عند فقهاء الحنفيّة هي الاحتباس.",
+   "translation": "This opinion is built on the premise that the nashiz loses her maintenance, and that a woman's leaving her home for her trade and work without the husband's permission counts as nushuz and prevents confinement (ihtibas); the ground for Hanafi jurists is ihtibas.",
+   "claim_type": "comprehensive_statement",
+   "law": "Hanafi doctrine on wife's work and maintenance (Qadri Pasha, al-Ahkam al-Shar'iyya art. 169, as reported)",
+   "effect": "restricts",
+   "rule_clause": "disobedience_consequence",
+   "passage_date": null,
+   "promulgation_date": null,
+   "in_force_date": null,
+   "date_note": "Doctrine, not dated; applies via Art. 280 referral (see earlier claim). Secondary scholarly source (Saudi author); it lists Egyptian authors and an Al-Azhar fatwa committee 1971 as following Qadri Pasha.",
+   "source_type": "scholarly",
+   "supports": "The Hanafi rule, which Egyptian authors followed, treats a wife's leaving home for her trade or work without her husband's permission as nushuz that costs her maintenance."
+  },
+  "C003": {
+   "id": "C003",
+   "agent": "Egypt/verifier",
+   "url": "https://www.aldhshan.com/2026/02/100-1985.html",
+   "doc_sha256": "c58fb17e0f05b2c30c13b46534ae8ed496d83c79d735c9818ce531ad6e31a4b9",
+   "doc_id": "Dc58fb17e0f",
+   "quote": "ولا يعتبر سببا لسقوط نفقة الزوجة خروجها من مسكن الزوجية - دون إذن زوجها فى الأحوال التى يباح فيها ذلك بحكم الشرع مما ورد به نص أو جرى به عرف أو قضت به ضرورة، ولا خروجها للعمل المشروع ما لم يظهر أن استعمالها لهذا الحق المشروط مشوب (1) بإساءة استعمال الحق، أو مناف لمصلحة الأسرة وطلب منها الزوج الامتناع عنه.",
+   "translation": "Her leaving the marital home without her husband's permission in cases the sharia permits... is not a ground for losing maintenance, nor is her going out to lawful work, unless it appears that her use of this right is tainted by abuse of right or is contrary to the interest of the family and the husband asked her to refrain from it.",
+   "claim_type": "provision_in_force",
+   "law": "Law 25/1920 art. 1 as substituted by Law 100/1985 art. 2",
+   "effect": "restricts",
+   "rule_clause": "condition_on_wife_only",
+   "passage_date": null,
+   "promulgation_date": "1985-07-03",
+   "in_force_date": null,
+   "date_note": "Issued 3 July 1985 (see C004); in force date: see C004 and C005.",
+   "source_type": "statute_text",
+   "supports": "Maintenance is lost if a wife's work is contrary to family interest (or abusive) and her husband has asked her to stop; no equivalent condition applies to the husband."
+  },
+  "C004": {
+   "id": "C004",
+   "agent": "Egypt/verifier",
+   "url": "https://www.aldhshan.com/2026/02/100-1985.html",
+   "doc_sha256": "c58fb17e0f05b2c30c13b46534ae8ed496d83c79d735c9818ce531ad6e31a4b9",
+   "doc_id": "Dc58fb17e0f",
+   "quote": "ينشر هذا القانون فى الجريدة الرسمية، ويعمل به من تاريخ نشر الحكم الصادر من المحكمة الدستورية العليا بعدم دستورية القرار بقانون رقم 44 لسنة 1979، وذلك عدا حكم المادة (23 مكررا) فيسرى حكمها من اليوم التالى لتاريخ نشره. يبصم هذا القانون بخاتم الدولة، وينفذ كقانون من قوانينها. صدر برئاسة الجمهورية فى 16 شوال سنة 1405 (3 يوليه سنة 1985).",
+   "translation": "This law is published in the Official Gazette and takes effect from the date of publication of the Supreme Constitutional Court's judgment declaring Decree-Law 44 of 1979 unconstitutional, except art. 23 bis which takes effect the day after publication. Issued at the Presidency on 16 Shawwal 1405 (3 July 1985).",
+   "claim_type": "enactment",
+   "law": "Law 100/1985, art. 7",
+   "effect": "none",
+   "rule_clause": "not_applicable",
+   "passage_date": null,
+   "promulgation_date": "1985-07-03",
+   "in_force_date": null,
+   "date_note": "Gazette publication 4 July 1985 (issue 27 tabi', per header of same document). Entry into force = publication date of the SCC judgment: see C005.",
+   "source_type": "statute_text",
+   "supports": "Law 100/1985 was issued 3 July 1985 and took effect from the publication date of the Supreme Constitutional Court judgment against Decree-Law 44/1979."
+  },
+  "C005": {
+   "id": "C005",
+   "agent": "Egypt/verifier",
+   "url": "https://manshurat.org/node/21750",
+   "doc_sha256": "40a661206645adce5fffe2e360828823a6c8a0c7fb241b157c9cb7010e2a051e",
+   "doc_id": "D40a6612066",
+   "quote": "تاريخ إصدار الوثيقة / الحكم: 4 مايو 1985 تاريخ النشر: 16 مايو 1985",
+   "translation": "Date of judgment: 4 May 1985. Date of publication: 16 May 1985.",
+   "claim_type": "dating_evidence",
+   "law": "SCC judgment case 28/2 declaring Decree-Law 44/1979 unconstitutional",
+   "effect": "none",
+   "rule_clause": "not_applicable",
+   "passage_date": null,
+   "promulgation_date": null,
+   "in_force_date": "1985-05-16",
+   "date_note": "Law 100/1985 art. 7 (C004) makes the law effective from this publication date. Secondary index (manshurat.org) gives the publication date; not verified in the gazette.",
+   "source_type": "other",
+   "supports": "The Supreme Constitutional Court judgment against Decree-Law 44/1979 was published on 16 May 1985."
+  },
+  "C006": {
+   "id": "C006",
+   "agent": "Egypt/verifier",
+   "url": "https://hrlibrary.umn.edu/arabic/Egypt-SCC-SC/Egypt-SCC-18-Y14.html",
+   "doc_sha256": "a01252c335ebd2c58a090a221ef79a04947e59439e387fcb1aa674eabcc33cf1",
+   "doc_id": "Da01252c335",
+   "quote": "فلا تزال القوامة لرجلها يأذن لها - ابتداء - بالعمل، أو يمنعها منه، وفق ما يراه ضروريا لمصلحة أسرتها",
+   "translation": "Guardianship (qawama) remains with her husband, who permits her, in the first place, to work or prevents her from it, as he sees necessary for the interest of his family.",
+   "claim_type": "comprehensive_statement",
+   "law": "Law 25/1920 art. 1 (as amended 1985), Supreme Constitutional Court, case 18/14, 3 May 1997",
+   "effect": "restricts",
+   "rule_clause": "husband_veto",
+   "passage_date": null,
+   "promulgation_date": null,
+   "in_force_date": null,
+   "date_note": "Judgment dated 3 May 1997 (header of the document).",
+   "source_type": "court_decision",
+   "supports": "In 1997 the Supreme Constitutional Court, upholding the maintenance provision, read the law as leaving the husband the power to permit or prevent his wife's work in the interest of the family."
+  },
+  "C007": {
+   "id": "C007",
+   "agent": "Egypt/verifier",
+   "url": "https://hrlibrary.umn.edu/arabic/Egypt-SCC-SC/Egypt-SCC-18-Y14.html",
+   "doc_sha256": "a01252c335ebd2c58a090a221ef79a04947e59439e387fcb1aa674eabcc33cf1",
+   "doc_id": "Da01252c335",
+   "quote": "وحيث إن من المقرر أن الاحتباس حق للزوج، فإذا نزل عنه صراحة أو ضمنا، ظل ملزما بالإنفاق على زوجته باعتبار أن تفويت الاحتباس كان من جهته ويجوز بالتالي للزوجة أن تعمل خارج بيتها نهارا أو ليلا برضاء زوجها",
+   "translation": "It is settled that confinement (ihtibas) is a right of the husband; if he waives it expressly or impliedly he remains bound to maintain his wife, since the loss of confinement came from him, and the wife may therefore work outside her home by day or night with her husband's consent.",
+   "claim_type": "comprehensive_statement",
+   "law": "Hanafi doctrine of ihtibas applied to maintenance; SCC case 18/14, 3 May 1997",
+   "effect": "restricts",
+   "rule_clause": "disobedience_consequence",
+   "passage_date": null,
+   "promulgation_date": null,
+   "in_force_date": null,
+   "date_note": "Judgment dated 3 May 1997 (header of the document).",
+   "source_type": "court_decision",
+   "supports": "As of 1997 the Supreme Constitutional Court treated ihtibas as the husband's right, with maintenance continuing only if he waives it, so working without his consent can cost her maintenance."
+  },
+  "C008": {
+   "id": "C008",
+   "agent": "Egypt/verifier",
+   "url": "https://www.aldhshan.com/2026/03/1-2000.html",
+   "doc_sha256": "6b600b755e175de648d5ccfa0a1bd60a887a5c1ebe562be3b857a2d3849fc955",
+   "law": "Law 1/2000, issuing art. 3",
+   "passage_date": null,
+   "source_type": "statute_text",
+   "promulgation_date": "2000-01-29",
+   "in_force_date": "2000-03-01",
+   "doc_id": "D6b600b755e",
+   "date_note": "Promulgation date: see C009 (gazette 29 Jan 2000). In force date computed from issuing art. 6 (C010): one month after the day following publication = 1 March 2000.",
+   "supports": "From Law 1/2000, courts apply the most preferred Hanafi opinions where the personal status laws are silent, replacing Art. 280 (continuity of the referral).",
+   "rule_clause": "not_applicable",
+   "claim_type": "provision_in_force",
+   "effect": "none",
+   "quote": "مادة رقم 3 إصدار مواد الإصدار تصدر الأحكام طبقا لقوانين الأحوال الشخصية والوقف المعمول بها، ويعمل فيما لم يرد بشأنه نص في تلك القوانين بأرجح الأقوال من مذهب الإمام أبي حنيفة.",
+   "translation": "Art. 3 of the issuing articles: judgments are issued according to the personal status and waqf laws in force, and where those laws contain no provision, the most preferred opinions of the school of Imam Abu Hanifa are applied.",
+   "revisions": [
+    {
+     "date_note": "Promulgation 29 Jan 2000 and gazette issue 4 bis of 29 Jan 2000 per header text of the document (see C009 for the effect clause). In force one month after the day following publication per issuing art. 6, i.e. 1 March 2000 (computed)."
+    }
+   ]
+  },
+  "C009": {
+   "id": "C009",
+   "agent": "Egypt/verifier",
+   "url": "https://www.aldhshan.com/2026/03/1-2000.html",
+   "doc_sha256": "6b600b755e175de648d5ccfa0a1bd60a887a5c1ebe562be3b857a2d3849fc955",
+   "doc_id": "D6b600b755e",
+   "quote": "الجريدة الرسمية - العدد 4 مكرر - في 29 يناير سنة 2000بشأن إصدار قانون تنظيم بعض أوضاع وإجراءات التقاضي في مسائل الأحوال الشخصية.",
+   "translation": "Official Gazette, issue 4 bis, 29 January 2000, on the issuance of the law regulating certain rules and procedures of litigation in personal status matters.",
+   "claim_type": "dating_evidence",
+   "law": "Law 1/2000",
+   "effect": "none",
+   "rule_clause": "not_applicable",
+   "passage_date": null,
+   "promulgation_date": "2000-01-29",
+   "in_force_date": null,
+   "date_note": "Gazette date 29 Jan 2000; entry into force computed from art. 6 (see next claim).",
+   "source_type": "statute_text",
+   "supports": "Law 1/2000 was published in the Official Gazette (issue 4 bis) on 29 January 2000."
+  },
+  "C010": {
+   "id": "C010",
+   "agent": "Egypt/verifier",
+   "url": "https://www.aldhshan.com/2026/03/1-2000.html",
+   "doc_sha256": "6b600b755e175de648d5ccfa0a1bd60a887a5c1ebe562be3b857a2d3849fc955",
+   "doc_id": "D6b600b755e",
+   "quote": "مادة رقم 6 إصدار مواد الإصدار ينشر هذا القانون في الجريدة الرسمية، ويعمل به بعد شهر من اليوم التالي لتاريخ نشره.",
+   "translation": "Issuing art. 6: this law is published in the Official Gazette and takes effect one month after the day following the date of its publication.",
+   "claim_type": "enactment",
+   "law": "Law 1/2000, issuing art. 6",
+   "effect": "none",
+   "rule_clause": "not_applicable",
+   "passage_date": null,
+   "promulgation_date": null,
+   "in_force_date": null,
+   "date_note": "Gazette date 29 Jan 2000 is in the preceding claim; one month after the day following publication = 1 March 2000.",
+   "source_type": "statute_text",
+   "supports": "Law 1/2000 takes effect one month after the day following its publication."
+  },
+  "C011": {
+   "id": "C011",
+   "agent": "Egypt/verifier",
+   "url": "https://www.aldhshan.com/2026/03/1-2000.html",
+   "doc_sha256": "6b600b755e175de648d5ccfa0a1bd60a887a5c1ebe562be3b857a2d3849fc955",
+   "doc_id": "D6b600b755e",
+   "quote": "مادة رقم 4 إصدار مواد الإصدار تلغى لائحة ترتيب المحاكم الشرعية الصادرة بالمرسوم بقانون رقم 78 لسنة 1931",
+   "translation": "Issuing art. 4: the Regulation of the Sharia Courts issued by Decree-Law 78 of 1931 is repealed.",
+   "claim_type": "amendment_or_repeal",
+   "law": "Law 1/2000, issuing art. 4",
+   "effect": "none",
+   "rule_clause": "not_applicable",
+   "passage_date": null,
+   "promulgation_date": null,
+   "in_force_date": null,
+   "date_note": "In force 1 March 2000, see preceding claims.",
+   "source_type": "statute_text",
+   "supports": "Art. 280 of the 1931 Regulation was repealed by Law 1/2000, with the referral to Hanafi doctrine re-enacted in issuing art. 3."
+  },
+  "C012": {
+   "id": "C012",
+   "agent": "Egypt/verifier",
+   "url": "https://www.youm7.com/story/2019/1/19/%D9%85%D8%AD%D9%83%D9%85%D8%A9-%D8%A7%D9%84%D8%A3%D8%B3%D8%B1%D8%A9-%D8%AA%D8%B1%D9%81%D8%B6-%D8%AF%D8%B9%D9%88%D9%89-%D9%86%D8%B4%D9%88%D8%B2-%D9%88%D8%AA%D8%A4%D9%83%D8%AF-%D9%84%D8%A7-%D9%8A%D8%AD%D9%82-%D9%84%D9%84%D8%B2%D9%88%D8%AC-%D9%85%D9%86%D8%B9/4109971",
+   "doc_sha256": "632ba14566510a8eeb319072e5e49ecee219aa3465faf74c0385579c2befe171",
+   "doc_id": "D632ba14566",
+   "quote": "وتابعت \"أقر القانون أنه يشترط ألا يكون خروج الزوجة مناف لمصلحة الأسرة ورعاية صغارها، أو تسىء الزوجة استعمال حقها فى العمل، حيث يعود للزوج فى تلك الحالة منع الزوجة من الخروج للعمل رغم سبق رضائه، وإسقاط نفقتها",
+   "translation": "It continued: 'The law provides that the wife's going out must not be contrary to the interest of the family and the care of her children, or an abuse of her right to work; in that case the husband may prevent the wife from going out to work despite his earlier consent, and her maintenance is dropped.'",
+   "claim_type": "provision_in_force",
+   "law": "Law 25/1920 art. 1 as amended, as applied by a Family Court (reported 19 January 2019)",
+   "effect": "restricts",
+   "rule_clause": "condition_on_wife_only",
+   "passage_date": null,
+   "promulgation_date": null,
+   "in_force_date": null,
+   "date_note": "News report of 19 January 2019 (URL date and page header); it reports the court's reasoning.",
+   "source_type": "news",
+   "supports": "A news report of a 2019 Family Court judgment states that, under art. 1 of Law 25/1920, a husband may stop his wife's work when it is contrary to family interest and her maintenance is lost."
+  }
+ },
+ "history": {
+  "status_at_start": {
+   "status": "restricted",
+   "claim_ids": [
+    "C001",
+    "C002"
+   ],
+   "explanation": "On 1 Jan 1970 no codified statute dealt with a wife's work. Art. 280 of the Sharia Courts Regulation (78/1931), kept alive after 1955 and applied by the Supreme Court in 1976 (C001), sent courts to the most preferred Hanafi opinions. Under Hanafi doctrine as followed by Egyptian authors, a wife who leaves home for work without her husband's permission is nashiz and loses maintenance (C002). This is clause 3 (disobedience with legal consequence) via the referral rule."
+  },
+  "changes": [],
+  "status_at_end": "restricted",
+  "notes": "No change of status in 1970-2024. Law 100/1985 (issued 3 July 1985, effective from the publication of the SCC judgment against Decree-Law 44/1979, 16 May 1985 per C004/C005) substituted art. 1 of Law 25/1920: a wife's lawful work no longer costs maintenance unless abusive or contrary to family interest AND the husband asked her to refrain (C003). That is narrower than the Hanafi rule but is still a condition placed only on the wife with a maintenance consequence, and a husband's power to object (clauses 2 and 3), so the status stays restricted. The Supreme Constitutional Court on 3 May 1997 read the law as leaving the husband the power to permit or prevent her work in the family's interest and ihtibas as his right (C006, C007). Law 1/2000 issuing art. 3 (in force 1 March 2000) re-enacted the Hanafi referral and art. 4 repealed art. 280 (C008-C011). A 2019 news report of a Family Court judgment applying art. 1 shows the 1985 text still applied then (C012, news, low weight). Continuity to 31 Dec 2024: I found no consolidated version or court decision from 2024 itself, so the status after 2019 is unverified; I found no amendment. Not coded: Egypt's 1971 Constitution art. 11 (reconciling women's family duties and work) and the labour laws were not checked as primary texts; the old Commercial Code rule on married women merchants was not checked. Caveat: the 1985 version is a close call between restricted and not restricted, since consent is presumed where the husband knew of her work at marriage or did not object (explanatory report), but the husband's objection plus the family-interest condition applies to her only. Pre-1985 Hanafi claim rests on a secondary scholarly source (C002).",
+  "open_questions": [
+   "Is there a post-2019 court decision or consolidated text confirming art. 1 para. 5 of Law 25/1920 unchanged to 2024?",
+   "Did the old or 1999 Commercial Code require a husband's authorization for a married woman to trade?",
+   "Was Decree-Law 44/1979 (in force 1979-85) different on wife's work?"
+  ]
+ },
+ "fetches": 15,
+ "refusals": [
+  {
+   "tool": "fetch_document",
+   "reason": "Unsupported content type: application/msword"
+  },
+  {
+   "tool": "fetch_document",
+   "reason": "HTTP 523"
+  },
+  {
+   "tool": "fetch_document",
+   "reason": "HTTP 404"
+  },
+  {
+   "tool": "fetch_document",
+   "reason": "HTTP 404"
+  },
+  {
+   "tool": "fetch_document",
+   "reason": "The page has almost no extractable text (it may need JavaScript, or be a scanned image)."
+  },
+  {
+   "tool": "record_claim",
+   "reason": "promulgation_date 2000-01-29: the year 2000 is not in this quote. Record only dates a quote shows: set it to null, or record a claim whose quote shows the date and name it in date_note (for example 'in force date: see C005')."
+  }
+ ]
+}

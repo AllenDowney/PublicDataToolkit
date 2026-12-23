@@ -1,0 +1,121 @@
+{
+ "C001": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Quote states Art. 280 of Decree-Law 78/1931 requires judgments, where the Regulation and personal status laws are silent, per the most preponderant Hanafi opinions; year 1931 shown."
+ },
+ "C002": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "yes",
+  "reason": "Court (3 July 1976) says the legislator kept Art. 280 and did not repeal it in the 1955 law abolishing Sharia courts. Quote gives law number 452, claim labels it 462 with a sic note; minor."
+ },
+ "C003": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Context shows a 1971 Bab Sharq case applying the preponderant Hanafi opinion under Art. 280, in a 3 July 1976 Supreme Court judgment."
+ },
+ "C004": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "yes",
+  "reason": "Quote gives Qadri Pasha (Art. 169) saying a working wife forbidden to go out who disobeys has no maintenance while out; this is a disobedience consequence. Application via Art. 280 is in other claims."
+ },
+ "C005": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "yes",
+  "reason": "Quote says the Hanafi view rests on a wife's going out for her trade without permission counting as nushuz, which causes loss of maintenance."
+ },
+ "C006": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "yes",
+  "reason": "Quote says most who wrote on the subject followed Qadri Pasha and did not depart from his statement."
+ },
+ "C007": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Judgment header in case 28 of year 2 gives the public session of 4 May 1985."
+ },
+ "C008": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Operative text holds Decree-Law 44/1979 unconstitutional in its entirety (برمته); date is shown in C007."
+ },
+ "C009": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Text of replaced Art. 1 removes maintenance for a wife who goes out without permission, and lawful work does not forfeit it unless abusive or against family interest and the husband asked her to stop. Conditional loss of maintenance is a legal consequence tied to her work; the quote is reasonably coded as restricts. Promulgation date is in C010."
+ },
+ "C010": {
+  "supports": "partly",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Art. 7 shows issuance on 3 July 1985 and entry into force from publication of the SCC ruling. 'Retroactively' is not shown, since the ruling's publication date is not in the quote or context. The 4 July Gazette date in the date note is not shown either."
+ },
+ "C011": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "no",
+  "translation_ok": "yes",
+  "reason": "SCC describes the paragraph as letting a woman work with her husband's express or implied permission, withdrawable only for abuse or contrary to family interest; this is a husband's permission rule. The 3 May 1997 session date in the date note is not in the context shown."
+ },
+ "C012": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "yes",
+  "reason": "Quote says qiwama remains with the husband, who permits her at the outset to work or forbids it according to the family's interest."
+ },
+ "C013": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "no",
+  "translation_ok": "yes",
+  "reason": "Court finds para. 5 of Art. 1 not contrary to the Constitution and rejects the challenge, so the provision stands. The 3 May 1997 date is not shown in the context."
+ },
+ "C014": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Art. 3 directs judgments per the personal status laws in force and, where they are silent, the preponderant Hanafi opinions. Context shows issuance on 29 January 2000 and entry into force one month after the day following publication."
+ },
+ "C015": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Art. 4 repeals the 1931 Regulation of the Sharia Courts, which contained Art. 280 as shown elsewhere, and Art. 3 re-states the referral. Dates are in the context."
+ },
+ "C016": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Art. 6 gives issuance on 22 Shawwal 1420 (29 January 2000) and entry into force one month after the day following publication; the date note correctly says publication is not shown."
+ },
+ "C017": {
+  "supports": "partly",
+  "effect_correct": true,
+  "dates_supported": "no",
+  "translation_ok": "yes",
+  "reason": "The article quotes para. 5 of Art. 1 of Law 100/1985 as stating the rule, but the context does not show the 5 May 2024 date, so 'in May 2024 ... reported as in force' is not established. The quoted text matches the recorded provision."
+ }
+}

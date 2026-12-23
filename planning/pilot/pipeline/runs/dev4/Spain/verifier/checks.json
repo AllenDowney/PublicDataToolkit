@@ -1,0 +1,93 @@
+{
+ "C001": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "BOE analysis block shows disposition 2 May 1975, publication 5 May, entry into force 25 May 1975; signing 'a dos de mayo' supports promulgation date."
+ },
+ "C002": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "yes",
+  "reason": "Preamble states art. 57's protection/obedience formula was suppressed in favor of reciprocal duties."
+ },
+ "C003": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "New art. 62 text in Ley 14/1975 says marriage restricts neither spouse's capacity; C001 shows in force 25 May 1975. Preamble also states marital licence requirements were removed."
+ },
+ "C004": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Art. 5 of Ley 14/1975 gives new sex-neutral text of Código de Comercio art. 4 with no authorization requirement; dates via C001."
+ },
+ "C005": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "New art. 6 applies to any married person; consent (arts. 6-10) concerns binding common property, not the right to trade. Dates via C001."
+ },
+ "C006": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "yes",
+  "reason": "Law-review article states the 1829 and 1885 Commercial Codes let a married woman trade with marital authorization until the 1975 law changed arts. 6-12; claim correctly flags it as secondary."
+ },
+ "C007": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "yes",
+  "reason": "Preamble says arts. 4-11 aim to facilitate trade by either spouse, eliminating the old rule of marital authority."
+ },
+ "C008": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "yes",
+  "reason": "Art. 5 presupposes marital authorization where law requires it, with judicial override only for bad faith/abuse; a veto with court override counts as restricted. Context also shows in force 1 Jan 1962."
+ },
+ "C009": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "yes",
+  "reason": "Art. 4.1 text says a woman may enter any kind of employment contract; the date note correctly points to art. 5 for the authorization qualification."
+ },
+ "C010": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "BOE analysis shows 22 Jul 1961, publication 24 Jul 1961, entry into force 1 Jan 1962; final provision confirms."
+ },
+ "C011": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Consolidated text shows arts. 6-12 as Derogado by Ley 16/2022 of 5 September; passage date matches the law's date."
+ },
+ "C012": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "yes",
+  "reason": "Consolidated Civil Code art. 66 reads that spouses are equal in rights and duties (last amended by Ley 13/2005). Fetch date is not in the context, but the claim records no dates."
+ },
+ "C013": {
+  "supports": "partly",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "yes",
+  "reason": "Art. 70 shows joint fixing of the marital home with the judge deciding disputes; that it 'imposes no condition on the wife's work' is an absence not shown by this quote."
+ }
+}

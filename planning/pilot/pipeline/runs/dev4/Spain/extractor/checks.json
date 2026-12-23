@@ -1,0 +1,156 @@
+{
+ "C001": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Quote states Art. 11(d) requires husband's authorization, deemed granted on separation; 1944 and 1975 end shown in C002/C004 contexts."
+ },
+ "C002": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Quote states Book I published by Decree of 26 Jan 1944."
+ },
+ "C003": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "yes",
+  "reason": "Footnote states a married woman needs husband's authorization under Art. 11.d, the licencia marital."
+ },
+ "C004": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "no",
+  "translation_ok": "yes",
+  "reason": "Historian says the limitation was repealed in 1975 by new CC Art. 62 (Law of 2 May 1975); passage date shown, but the in-force date 1975-05-25 is not shown by the cited C008 quote, which is about a different provision."
+ },
+ "C005": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Art. 2.3 requires husband's authorization (presumed if already working), court override only for bad faith or abuse; still a husband's veto. Dates shown in C006/C007."
+ },
+ "C006": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "BOE analysis block gives disposition date 20/08/1970 and publication 24/08/1970."
+ },
+ "C007": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Quote shows Decreto 258/1962 repealed 14/09/1970 by Decreto 2310/1970; entry into force that day is a reasonable inference."
+ },
+ "C008": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "yes",
+  "reason": "Art. 1 grants contract capacity but saves provisions on the married woman's capacity; no restriction created itself. Period 1962 to 14/09/1970 shown by C007 context."
+ },
+ "C009": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "yes",
+  "reason": "Law's text gives new Art. 62: marriage does not restrict either spouse's capacity to act."
+ },
+ "C010": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "BOE analysis block shows disposition 02/05/1975, publication 05/05/1975, entry into force 25/05/1975."
+ },
+ "C011": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "yes",
+  "reason": "Preamble says the default regime in Arts. 4-11 aims to facilitate trade by either spouse, eliminating the old marital authority rule."
+ },
+ "C012": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "yes",
+  "reason": "Art. quinto text of new Commercial Code Art. 4 gives capacity to adults with free disposal of property, no marital authorization."
+ },
+ "C013": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "yes",
+  "reason": "Preamble says the formula of protection as husband's attribute and obedience as wife's duty is suppressed in Art. 57; obedience clause, no work consequence stated."
+ },
+ "C014": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "yes",
+  "reason": "Art. 11 text gives equal full capacity to contract employment at 18 for both sexes."
+ },
+ "C015": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "yes",
+  "reason": "Preamble states married woman's capacity to act is fully equated to the man's."
+ },
+ "C016": {
+  "supports": "yes",
+  "effect_correct": false,
+  "dates_supported": "none_recorded",
+  "translation_ok": "yes",
+  "reason": "Quote shows the general derogation and entry into force the day after publication; but a bare contrary-provisions clause does not by itself end the husband_veto under rule 12 without a general provision and source; other claims (C014/C015) carry that."
+ },
+ "C017": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "BOE analysis block shows 08/04/1976, 21/04/1976 and entry into force 22/04/1976."
+ },
+ "C018": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "yes",
+  "reason": "Consolidated text shows Art. 66 as current in the update of 03/01/2025: spouses equal in rights and duties."
+ },
+ "C019": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "yes",
+  "reason": "Consolidated text shows Art. 71 as quoted, current in the 03/01/2025 update; it concerns representation, not employment, but is symmetrical."
+ },
+ "C020": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "yes",
+  "reason": "Page header shows latest update published 03/01/2025."
+ },
+ "C021": {
+  "supports": "partly",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "yes",
+  "reason": "Art. 7(a) shown as quoted, but the quote does not show that there is no marital-authorization requirement (depends on Civil Code, not shown here); currency in 2024 only via date note."
+ },
+ "C022": {
+  "supports": "partly",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "yes",
+  "reason": "Art. 4 text shown, last modified 3 Sept 2021; the context does not show the consolidation date (09/05/2023) or that it is the text in force at end of 2024."
+ }
+}

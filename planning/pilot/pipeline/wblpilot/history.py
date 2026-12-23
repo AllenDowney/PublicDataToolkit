@@ -5,13 +5,29 @@ from __future__ import annotations
 from .tools import date_key
 
 
+OLD_NAMES = {"status_on_1970_01_01": "status_at_start", "status_on_2024_12_31": "status_at_end"}
+
+
+def load_history(h: dict | None) -> dict | None:
+    """A history with the v4 field names; histories from v3.1 and earlier runs use the old names."""
+    if h is None:
+        return None
+    return {OLD_NAMES.get(k, k): v for k, v in h.items()}
+
+
+def report_years(period: tuple[int, int]) -> range:
+    """The report years that show the law in a period: Y shows 1 October of Y-1."""
+    return range(period[0] + 1, period[1] + 2)
+
+
 def precision(s: str) -> str:
     return {1: "year", 2: "month", 3: "day"}[len(s.split("-"))]
 
 
 def status_on(history: dict, day: str) -> tuple[str, bool]:
     """Status on an ISO day. The flag is True when an imprecise change date makes it uncertain."""
-    status = history["status_on_1970_01_01"]["status"]
+    history = load_history(history)
+    status = history["status_at_start"]["status"]
     uncertain = False
     for ch in history["changes"]:
         d = ch["in_force_date"]
@@ -36,8 +52,9 @@ def report_year_of_change(in_force: str) -> int:
     return year + 1 if k[5:] <= "10-01" else year + 2
 
 
-def compare(a: dict, b: dict, years=range(1971, 2026)) -> dict:
+def compare(a: dict, b: dict, years=report_years((1970, 2024))) -> dict:
     """Compare two histories by report year and by change."""
+    a, b = load_history(a), load_history(b)
     rows = []
     for y in years:
         sa, ua = report_year_status(a, y)

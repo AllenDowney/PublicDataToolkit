@@ -1,0 +1,44 @@
+{
+ "C001": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "yes",
+  "reason": "Current e-Gov text of Art. 752 imposes a mutual duty on both spouses with no work condition on the wife."
+ },
+ "C002": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "yes",
+  "reason": "Current Art. 762(1) makes property each spouse acquires in own name that spouse's separate property, symmetrically."
+ },
+ "C003": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "yes",
+  "reason": "Current Art. 24(1) states marriage is maintained on the basis of equal rights of husband and wife; recorded as context only."
+ },
+ "C004": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "yes",
+  "reason": "Act No. 74 of Showa 22 (1947), Art. 2 disapplies provisions restricting legal capacity on the ground of being a wife or mother. Supplementary provisions show it took effect on the Constitution's entry into force (no calendar date shown) and lapsed 1948-01-01; no date fields recorded."
+ },
+ "C005": {
+  "supports": "partly",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Supp. Art. 1 shows Act No. 222 of 1947 (promulgated 1947-12-22) in force 1948-01-01. The parenthetical that it revised the family and succession parts and replaced the wife-incapacity regime is not shown by the quote or context, beyond references to old Art. 14 in Supp. Art. 5."
+ },
+ "C006": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "yes",
+  "reason": "Supp. Art. 5 shows old Art. 14(1) bound wives' acts (violations otherwise rescindable) and that acts before the Emergency Act may not be rescinded; content of old Art. 14 itself not quoted, but the characterization is a fair reading."
+ }
+}

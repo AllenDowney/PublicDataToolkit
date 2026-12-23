@@ -1,0 +1,44 @@
+{
+ "C001": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "yes",
+  "reason": "The 1957-version compilation shows § 1356 letting the wife work only insofar as compatible with her marital and family duties; no such condition on the husband. That is a condition on the wife only."
+ },
+ "C002": {
+  "supports": "partly",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "no",
+  "reason": "The annotation shows § 1358 repealed by GleichberG, published 21.06.1957, in force 01.07.1958. The context does not show what § 1358 said, so 'husband's-veto provision' is not established. The bracketed content in the translation is not in the source."
+ },
+ "C003": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "The 1982 compilation gives both spouses the same right to work and the same duty of regard. The in-force date is shown by C005 (Art. 12 Nr. 13a, 1 July 1977)."
+ },
+ "C004": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "The version table shows the periods 1900-1958, 1958-1977, 1977-2002, and the note credits the 1 July 1977 change to Art. 1 Nr. 3 and Art. 12 Nr. 13a of the Act of 14 June 1976, with a further change on 1 January 2002."
+ },
+ "C005": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Art. 12 Nr. 13a sets general entry into force on 1 July 1977. Art. 1 Nr. 3 is not among the exceptions in letter b (the visible part of letter c lists other provisions). The passage date comes from C004."
+ },
+ "C006": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "yes",
+  "reason": "The official current text of § 1356(2) gives both spouses the same right to work and the same duty of regard."
+ }
+}

@@ -1,0 +1,100 @@
+{
+ "C001": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Supplementary Art. 1 states entry into force on 1 Jan 1948 (Showa 23)."
+ },
+ "C002": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Header shows Act No. 222 dated Showa 22-12-22 on the enacted-laws database."
+ },
+ "C003": {
+  "supports": "yes",
+  "effect_correct": false,
+  "dates_supported": "none_recorded",
+  "translation_ok": "yes",
+  "reason": "Text of original Art. 14 is shown accurately. But the listed acts (Art. 12(1)(i)-(vi) acts, accepting gifts, contracts binding the person) are not shown to cover taking a job or trading, so coding it a husband's veto on work is not established by this quote. The date note 'before 1970 only' is odd but no dates are recorded."
+ },
+ "C004": {
+  "supports": "partly",
+  "effect_correct": false,
+  "dates_supported": "none_recorded",
+  "translation_ok": "yes",
+  "reason": "Item 3 is shown, but the claim that it covered service/employment contracts is not in the quote or context; the commentary speaks of contracts binding the person and cohabitation duties. Effect as a husband's veto on employment is therefore unestablished."
+ },
+ "C005": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Act deletes Arts. 14-18 and amends Art. 19 as stated; promulgation 1947-12-22 and in force 1948-01-01 are shown by C002 and C001."
+ },
+ "C006": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "yes",
+  "reason": "Committee chair's report states Arts. 14-18 on the wife's incapacity were wholly deleted and dependent wording removed from Arts. 19, 120, 124. It is a report on the bill, but is consistent with C005."
+ },
+ "C007": {
+  "supports": "partly",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Art. 752 text shows mutual duties of cohabitation, cooperation and support on both spouses, same for both. 'No husband's permission for the wife's work' is an absence not shown by this one article; the quote says nothing on work. Dates shown via C001 and C002."
+ },
+ "C008": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "The Act adds Art. 1-2 with the stated text; dates shown via C001 and C002. Effect none is right for an interpretive principle."
+ },
+ "C009": {
+  "supports": "partly",
+  "effect_correct": false,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Art. 11 of Act 223 does delete 'or wife' from Commercial Code Arts. 5 and 6. But the context does not show what those articles said (the claim's parenthetical about minors or wives carrying on trade is not in the source). Effect is coded none/other although, if those articles required the husband's authorization for a wife to trade, this removes a husband's veto under the rule; effect not established. In-force date shown via C010."
+ },
+ "C010": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Supplementary Art. 29 of Act 223 states entry into force on 1 Jan 1948; context shows the Act also amends the Commercial Code (Art. 11 context seen in C009)."
+ },
+ "C011": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "yes",
+  "reason": "Art. 752 in the as-of 2024-12-31 text imposes cohabitation, cooperation and support on both spouses alike; no work condition appears."
+ },
+ "C012": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "yes",
+  "reason": "Art. 2 in the consolidated text states the interpretive principle as quoted."
+ },
+ "C013": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "yes",
+  "reason": "Art. 6 in the 2024 text gives business permission to minors only, with no reference to wives."
+ },
+ "C014": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Revision metadata shows the version in force from 2024-05-24 under Act No. 33 of Reiwa 6, returned for the as-of 2024-12-31 request."
+ }
+}

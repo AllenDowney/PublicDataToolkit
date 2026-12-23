@@ -12,6 +12,7 @@ Task 97, 2026-12-22. These are the results of the blind adjudication set out in 
 5. **Rule 5: the statute must name the doctrine.** A statute giving religious courts jurisdiction, plus a ministry circular naming texts, is not a referral. This decides Indonesia 1971–74 as not restricted for the majority, whose customary law was unwritten. Civil Code Art. 113 bound only a minority (rule 7). The agents were right, and the benchmark's 1975 change was not real. This is a rule decision, so it is reported as such.
 6. **Rule 1: a husband's authorization to trade is a husband's veto.** This confirms Bolivia 1971–73 and Morocco to 1996 as coded.
 7. **Rule 12 requires a source** that reads the general provision as ending the restriction. This doesn't change any held-out score: Brazil's extractor's rule-12 date, 5 October 1988, falls in the same report year as the express repeal.
+8. **A referral lapses with its instrument** unless a text keeps the existing law in force. This decides Afghanistan 1974–77 as unknown, since no such text has been found. The years stay outside the measures, now as "unknown by rule" rather than ambiguous.
 
 The sampled human review of claims is deferred (Allen, 2026-12-23).
 
@@ -126,7 +127,7 @@ The definitional years are the seven report years of the five date cases. Counti
 
 ## Still open
 
-- **Afghanistan 1974–77** stays ambiguous: did a referral to Hanafi law survive the 1973 coup?
+- **Afghanistan 1974–77** is unknown by rule (decision 8) unless a decree keeping existing law in force after the July 1973 coup turns up.
 - **The rules decided after the run** (decisions 1, 5, 6, 7) go into the prompts of any later version. The frozen v3.1 pipeline is unchanged.
 - **The sampled human review of claims.** This is for the accuracy threshold, and it is the only check on years where the agents and the benchmark agree.
 
