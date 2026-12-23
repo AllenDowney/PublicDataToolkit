@@ -8,7 +8,12 @@ Task 97, 2026-12-22. These are the results of the blind adjudication set out in 
 1. **Dates.** Entry into force stays the rule, because it is the date that matters in practice. But when checking against another source, a source that uses a different date (passage, promulgation, a court's decision) has a different definition, not an error. So the five date cases (Switzerland, Türkiye, Morocco, Brazil, DR Congo) are classed as **definitional**, not as benchmark errors. The agents' dates count as finding the change.
 2. **Afghanistan 1978–2022: restricted, as adjudicated.** The 45 years count as benchmark errors. They are rule-dependent, so they are also reported without Afghanistan.
 3. **Every agreed verdict is accepted as confirmed:** Belgium 1971–77, Bolivia 1971–73, Bolivia 2004–15, Afghanistan 1978–2022 and 1971–73.
-4. **The two ambiguous cases stay ambiguous:** Indonesia 1971–74 and Afghanistan 1974–77.
+4. **The two ambiguous cases stay ambiguous:** Indonesia 1971–74 and Afghanistan 1974–77. This was then overtaken for Indonesia by decision 5.
+5. **Rule 5: the statute must name the doctrine.** A statute giving religious courts jurisdiction, plus a ministry circular naming texts, is not a referral. This decides Indonesia 1971–74 as not restricted for the majority, whose customary law was unwritten. Civil Code Art. 113 bound only a minority (rule 7). The agents were right, and the benchmark's 1975 change was not real. This is a rule decision, so it is reported as such.
+6. **Rule 1: a husband's authorization to trade is a husband's veto.** This confirms Bolivia 1971–73 and Morocco to 1996 as coded.
+7. **Rule 12 requires a source** that reads the general provision as ending the restriction. This doesn't change any held-out score: Brazil's extractor's rule-12 date, 5 October 1988, falls in the same report year as the express repeal.
+
+The sampled human review of claims is deferred (Allen, 2026-12-23).
 
 The classification and measures below apply these decisions.
 
@@ -68,7 +73,8 @@ Each disagreeing country-year is classified per agent, by who the adjudicated st
 | Agent wrong | 0 | 0 |
 | Both wrong | 0 | 0 |
 | Agent coded unknown or disputed | 0 | 6 |
-| Ambiguous | 8 | 8 |
+| Decided by rule 5 (Indonesia 1971–74; decision 5), for the agents | 4 | 4 |
+| Ambiguous (Afghanistan 1974–77) | 4 | 4 |
 | Total disagreeing years (raw) | 73 | 85 |
 
 **Disagreeing years the adjudicators decided for the agents, by reason type** (the Opus adjudicator's). The "date" row is the definitional class above:
@@ -84,22 +90,28 @@ The verifier has 12 more, Bolivia 2004–15. The Opus adjudicator gave the reaso
 ## The headline measures, three ways
 
 The benchmark had 14 changes in the held-out countries.
-- **Not real (3):** Belgium 1978, where there was no restriction to remove; Bolivia 1974, where the status was already restricted (one of the two reversals); and Afghanistan 2023, where the status was already restricted (the other reversal, rule-dependent). Under the plan these leave the denominator, which becomes 11.
+- **Not real (4):**
+  - Belgium 1978: there was no restriction to remove.
+  - Bolivia 1974: the status was already restricted. This was one of the two reversals.
+  - Afghanistan 2023: the status was already restricted. This was the other reversal, and it is rule-dependent.
+  - Indonesia 1975: there was no restriction for the majority to remove. This is decided by rule 5 (decision 5).
+
+  Under the plan these leave the denominator, which becomes 10.
 - **Real, but dated differently (5):** Brazil, DR Congo, Morocco, Switzerland and Türkiye. The difference is definitional (decision 1), so the agents' dates count as finding the change.
 - **Real, but dated wrongly by the benchmark (1):** Bolivia's end of restriction was in 2004, not 2016. The benchmark missed the 2003 ruling.
-- **Ambiguous (1):** Indonesia 1975.
 
 | Measure | Raw | After adjudication | Text-decided cases only |
 |---|---|---|---|
-| Changes found within one year, extractor | 9 of 14 | 9 of 11 (82%); 9 of 10 without Indonesia | the same: the one Afghan change was removed above |
-| Changes found within one year, verifier | 9 of 14 | 10 of 11 (91%); 10 of 10 without Indonesia | the same |
-| Country-years, extractor | 899 of 972 right (92.5%) | 957 right, 7 definitional, 8 ambiguous, 0 wrong | without Afghanistan: 907 right, 7 definitional, 4 ambiguous, 0 wrong, of 918 |
-| Country-years, verifier | 887 of 972 right (91.3%) | 951 right, 7 definitional, 6 unknown, 8 ambiguous, 0 wrong | without Afghanistan: 904 right, 7 definitional, 3 unknown, 4 ambiguous, 0 wrong, of 918 |
+| Changes found within one year, extractor | 9 of 14 | 9 of 10 (90%) | 9 of 10, without the Afghan and Indonesian changes (both already removed) |
+| Changes found within one year, verifier | 9 of 14 | 10 of 10 (100%) | 10 of 10 |
+| Country-years, extractor | 899 of 972 right (92.5%) | 961 right, 7 definitional, 4 ambiguous, 0 wrong | without Afghanistan and Indonesia: 857 right, 7 definitional, 0 wrong, of 864 |
+| Country-years, verifier | 887 of 972 right (91.3%) | 955 right, 7 definitional, 6 unknown, 4 ambiguous, 0 wrong | without Afghanistan and Indonesia: 854 right, 7 definitional, 3 unknown, 0 wrong, of 864 |
 
-The definitional years are the seven report years of the five date cases. Counting them as agreement gives 964 of 972 (99.2%) for the extractor and 958 of 972 (98.6%) for the verifier.
+The definitional years are the seven report years of the five date cases. Counting them as agreement gives 968 of 972 (99.6%) for the extractor and 962 of 972 (99.0%) for the verifier.
 
-- **The recall threshold.** It was 12 of 14, both reversals included. Both reversals turn out to be benchmark errors, so the threshold has to be read as a proportion, 86%. The extractor is at 82% (9 of 11) and the verifier at 91% (10 of 11). Indonesia, the one change both miss, is ambiguous. Without it the figures are 90% and 100%. With 11 changes, one change moves the result by 9 points.
+- **The recall threshold.** It was 12 of 14, both reversals included. Both reversals turn out to be benchmark errors, so the threshold has to be read as a proportion, 86%. The extractor's 90% (9 of 10) and the verifier's 100% (10 of 10) both pass, if narrowly for the extractor. Its one miss is Bolivia's 2003 ruling, which the verifier found. With 10 changes, one change moves the result by 10 points.
 - **The country-year threshold** is 95%. Both agents pass it after adjudication. This measure is generous: years where the agents agreed with the benchmark weren't adjudicated, so an error the agents and the benchmark share is invisible here.
+- **Rule decisions.** Two of the four removed changes, Afghanistan and Indonesia, rest on rules Allen decided after seeing the disagreements. So do 59 of the extractor's 69 recovered years: Afghanistan 48, Indonesia 4 and the date convention 7. Bolivia 1974 rests on rule 1 as written ("pursue a trade"), which decision 6 confirmed. The decisions follow WBL's stated methodology as the pilot reads it, but they were not fixed before the run.
 
 ## How much weight this can bear
 
@@ -114,7 +126,8 @@ The definitional years are the seven report years of the five date cases. Counti
 
 ## Still open
 
-- **Rule questions** from [`held_out_run_1.md`](held_out_run_1.md): rule 12's source, commercial codes, and the majority's law with a colonial code. Dates and Afghanistan are decided above.
+- **Afghanistan 1974–77** stays ambiguous: did a referral to Hanafi law survive the 1973 coup?
+- **The rules decided after the run** (decisions 1, 5, 6, 7) go into the prompts of any later version. The frozen v3.1 pipeline is unchanged.
 - **The sampled human review of claims.** This is for the accuracy threshold, and it is the only check on years where the agents and the benchmark agree.
 
 ## Effort
