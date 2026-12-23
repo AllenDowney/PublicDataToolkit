@@ -4,7 +4,13 @@ Task 97, 2026-12-22. These are the results of the blind adjudication set out in 
 - **Adjudicators.** Two per case, Opus 5.5 and Sonnet 5.5, blind to each other. Neither saw who held which position, or that one came from a benchmark.
 - **Files.** Verdicts, claims and the classification are in `pipeline/runs/adj1/`.
 
-**Nothing here is final until Allen confirms it.** Under the procedure, a benchmark error leaves the recall denominator only after Allen has checked it against the claims. Every benchmark error below is pending that check.
+**Allen's decisions (2026-12-23).**
+1. **Dates.** Entry into force stays the rule, because it is the date that matters in practice. But when checking against another source, a source that uses a different date (passage, promulgation, a court's decision) has a different definition, not an error. So the five date cases (Switzerland, Türkiye, Morocco, Brazil, DR Congo) are classed as **definitional**, not as benchmark errors. The agents' dates count as finding the change.
+2. **Afghanistan 1978–2022: restricted, as adjudicated.** The 45 years count as benchmark errors. They are rule-dependent, so they are also reported without Afghanistan.
+3. **Every agreed verdict is accepted as confirmed:** Belgium 1971–77, Bolivia 1971–73, Bolivia 2004–15, Afghanistan 1978–2022 and 1971–73.
+4. **The two ambiguous cases stay ambiguous:** Indonesia 1971–74 and Afghanistan 1974–77.
+
+The classification and measures below apply these decisions.
 
 ## Verdicts
 
@@ -57,14 +63,15 @@ Each disagreeing country-year is classified per agent, by who the adjudicated st
 
 | Class | Extractor | Verifier |
 |---|---|---|
-| Benchmark wrong | 65 | 71 |
+| Benchmark wrong | 58 | 64 |
+| Definitional: a different date convention (decision 1) | 7 | 7 |
 | Agent wrong | 0 | 0 |
 | Both wrong | 0 | 0 |
 | Agent coded unknown or disputed | 0 | 6 |
 | Ambiguous | 8 | 8 |
 | Total disagreeing years (raw) | 73 | 85 |
 
-**Benchmark-wrong years by reason type** (the Opus adjudicator's):
+**Disagreeing years the adjudicators decided for the agents, by reason type** (the Opus adjudicator's). The "date" row is the definitional class above:
 
 | Reason type | Years for the extractor | Of which |
 |---|---|---|
@@ -72,29 +79,26 @@ Each disagreeing country-year is classified per agent, by who the adjudicated st
 | reading | 38 | Afghanistan 28, Belgium 7, Bolivia 3 |
 | unsupported | 20 | Afghanistan, from the citing of the Labour Law |
 
-The verifier has 12 more, Bolivia 2004–15 (reason: date). The rule-dependent cases, A01 and A02, account for 48 of the extractor's 65.
+The verifier has 12 more, Bolivia 2004–15. The Opus adjudicator gave the reason as "date" and the Sonnet adjudicator as "missing text". It is a benchmark error, not a convention: the benchmark missed the 2003 ruling. The rule-dependent cases, A01 and A02, account for 48 of the extractor's 58 benchmark-wrong years.
 
 ## The headline measures, three ways
 
-The benchmark had 14 changes in the held-out countries. Adjudication finds these were not real:
-- **Belgium 1978.** There was no restriction to remove.
-- **Bolivia 1974.** The status was already restricted, so the Family Code didn't introduce a restriction. This was one of the two reversals.
-- **Afghanistan 2023.** The status was already restricted. This was the other reversal, and it is rule-dependent.
-
-Two further changes were real but are dated wrongly by the benchmark:
-- **Bolivia's end of restriction** was in report year 2004, not 2016.
-- **Five others** are a year off: Brazil, DR Congo, Morocco, Switzerland and Türkiye.
-
-Indonesia's 1975 change is ambiguous.
+The benchmark had 14 changes in the held-out countries.
+- **Not real (3):** Belgium 1978, where there was no restriction to remove; Bolivia 1974, where the status was already restricted (one of the two reversals); and Afghanistan 2023, where the status was already restricted (the other reversal, rule-dependent). Under the plan these leave the denominator, which becomes 11.
+- **Real, but dated differently (5):** Brazil, DR Congo, Morocco, Switzerland and Türkiye. The difference is definitional (decision 1), so the agents' dates count as finding the change.
+- **Real, but dated wrongly by the benchmark (1):** Bolivia's end of restriction was in 2004, not 2016. The benchmark missed the 2003 ruling.
+- **Ambiguous (1):** Indonesia 1975.
 
 | Measure | Raw | After adjudication | Text-decided cases only |
 |---|---|---|---|
 | Changes found within one year, extractor | 9 of 14 | 9 of 11 (82%); 9 of 10 without Indonesia | the same: the one Afghan change was removed above |
 | Changes found within one year, verifier | 9 of 14 | 10 of 11 (91%); 10 of 10 without Indonesia | the same |
-| Country-years right, extractor | 899 of 972 (92.5%) | 964 of 972 (99.2%); 8 ambiguous, 0 wrong | 914 of 918 (99.6%), without Afghanistan |
-| Country-years right, verifier | 887 of 972 (91.3%) | 958 of 972 (98.6%); 6 unknown, 8 ambiguous, 0 wrong | 911 of 918 (99.2%), without Afghanistan |
+| Country-years, extractor | 899 of 972 right (92.5%) | 957 right, 7 definitional, 8 ambiguous, 0 wrong | without Afghanistan: 907 right, 7 definitional, 4 ambiguous, 0 wrong, of 918 |
+| Country-years, verifier | 887 of 972 right (91.3%) | 951 right, 7 definitional, 6 unknown, 8 ambiguous, 0 wrong | without Afghanistan: 904 right, 7 definitional, 3 unknown, 4 ambiguous, 0 wrong, of 918 |
 
-- **The recall threshold.** It was 12 of 14, both reversals included. Both reversals turn out to be benchmark errors, so the threshold has to be read as a proportion, 86%. The extractor is at 82–90% and the verifier at 91–100%, depending on Indonesia.
+The definitional years are the seven report years of the five date cases. Counting them as agreement gives 964 of 972 (99.2%) for the extractor and 958 of 972 (98.6%) for the verifier.
+
+- **The recall threshold.** It was 12 of 14, both reversals included. Both reversals turn out to be benchmark errors, so the threshold has to be read as a proportion, 86%. The extractor is at 82% (9 of 11) and the verifier at 91% (10 of 11). Indonesia, the one change both miss, is ambiguous. Without it the figures are 90% and 100%. With 11 changes, one change moves the result by 9 points.
 - **The country-year threshold** is 95%. Both agents pass it after adjudication. This measure is generous: years where the agents agreed with the benchmark weren't adjudicated, so an error the agents and the benchmark share is invisible here.
 
 ## How much weight this can bear
@@ -108,22 +112,10 @@ Indonesia's 1975 change is ambiguous.
 - **The agents had the wrong basis but the right status in Morocco.** The checks don't catch this: the claim check looks at each quote, not at whether the article was in force.
 - **The Taliban edicts of 1996** came up in both Afghan adjudications. Neither agent coded them. They don't change any status, because the years were already restricted, but they would matter for a country without a standing restriction.
 
-## For Allen
+## Still open
 
-1. **Benchmark errors to confirm, from the claims in `runs/adj1/`.** In order of strength:
-   - the five date cases;
-   - Bolivia 1971–73;
-   - Belgium;
-   - Bolivia 2004–15;
-   - Afghanistan 1978–2022.
-   Until each is confirmed it stays in the recall denominator.
-2. **The rule questions** from [`held_out_run_1.md`](held_out_run_1.md). Afghanistan and the date convention now have adjudicated evidence behind them.
-   - **The date convention.** In all five date cases the text says entry into force, and the adjudicators found the benchmark used another date.
-   - **The statutory referral.** In Afghanistan, whether to keep it turns on whether Art. 122 reaches work. Both adjudicators accept the secondary reading that it does.
-3. **Two ambiguous cases.**
-   - **Indonesia 1971–74.** The question is whether Islamic law, as applied by the religious courts, was the majority's written law (rules 5 and 7).
-   - **Afghanistan 1974–77.** The question is whether a referral to Hanafi law survived the 1973 coup.
-   Each needs a primary text that the adjudicators couldn't reach. Otherwise they stay ambiguous.
+- **Rule questions** from [`held_out_run_1.md`](held_out_run_1.md): rule 12's source, commercial codes, and the majority's law with a colonial code. Dates and Afghanistan are decided above.
+- **The sampled human review of claims.** This is for the accuracy threshold, and it is the only check on years where the agents and the benchmark agree.
 
 ## Effort
 

@@ -56,6 +56,7 @@ The woman is the one described in the assumptions above. For each date, her stat
     | Senegal | 1 January 1973 | 1974 | 1974 |
 
     The dates in this table are from memory, for the dev run to confirm. Agreement is reported for the exact report year after conversion and within one report year.
+    **Checking against another source (Allen, 2026-12-23).** Entry into force is the date this rule codes, because it is the date that matters in practice. When a benchmark or other source dates a change by passage, promulgation, publication or a court's decision instead, that is a different definition, not an error by either side. In a comparison it is classed as definitional, and the change counts as found.
 12. **Implied repeal (Allen, 2026-12-22).** A restriction ends when a general provision in force makes it inapplicable, even if no text expressly repeals it. Example: Spain's Law 14/1975 (in force 25 May 1975) declared that marriage restricts neither spouse's capacity to act; that ended the labour-law requirement of the husband's authorization, though Law 16/1976 repealed it expressly only in April 1976. The claim cites the general provision, and preferably a source that reads it as ending the restriction.
 
 **Status:** each country-date is present (restricted), absent (not restricted), unknown or disputed, as in the Status and absence gate. An `absent` status needs a source that covers the period, such as a dated legal history or a code's full text, not merely the failure to find a restriction.
