@@ -139,13 +139,14 @@ From [`round3_outside_subject.ipynb`](../experiments/embeddings/round3_outside_s
 - Embeddings handle items whose labels say little: the `*_next` follow-on items (`relig_next`, `fund_next`, `jew_next`) rank in the top 80.
 - The misses are items whose religious meaning comes from context: `relitena`, `relitenv` and `relitennv` ("Strength of affiliation") rank 273 to 580, because nothing in their text says religion except "Jew" in one of them; `mditate1` (meditation) ranks 509.
 - BM25 is weak here partly because of how we tokenized: no stemming, so "religious" in the query doesn't match "religion" in `religimp` and `relidimp`, which rank about 6,150th. It also matches common words: "practices" pulls in safe-sex and doctor items; "the" and "and" in the second query pull in unrelated batteries. Where it does well, it's on exact words: the Bible items, and the `acq*` items about church attendees.
+- BM25 with stemming (Snowball) and a stopword list (scikit-learn's) does a little better: 8 and 9 of the 37 in the top 100, 12 and 13 in the top 500. It's still far behind, for two reasons that show up in the lists. The stemmer doesn't merge "religious" with "religion" ("religi" and "religion"), or "believe" with "belief", so `religimp` still ranks about 5,900th. And many hits share no word with the query at all: "Is R atheist or agnostic", "Is R Evangelical Christian", "What sort of Jew R is", the `*_next` items. BM25 gives those a score of zero, so past the 30 or so items that contain a query word, its ranking is just file order (for the second query, `year`, `id`, `wrkstat`...).
+- The two methods' top 100s overlap by 43 and 26 items. In the items only embeddings found there are 19 and 13 hits; in the items only stemmed BM25 found there are none. For these queries, embeddings find what BM25 finds and more. BM25 would do better with a longer query that names the words the variables use (atheist, evangelical, Jewish, denomination), but writing that query takes knowing the vocabulary in advance, which is the thing a searcher lacks.
 - Two unmarked items in the lists look religious by name but aren't: `fekids5` ("How important it is god's will") is a gender-roles item about why women care for children, and `godparts` is contact with god-parents.
 
 ## What we'd look at next
 
-1. BM25 with stemming and a stopword list, to see how much of its gap is the tokenizer. Until then, round 3 doesn't show that embeddings beat ranked keyword search, only that they beat this BM25.
-2. Misses and false hits. Read the religion hits that embeddings rank low, and the non-hits they rank high. What kind of information is the model missing, and are some of these really errors in the key?
-3. Related variables. The nearest neighbours of a dozen variables, read as a possible feature for the site's variable pages. It needs no answer key.
+1. Misses and false hits. Read the religion hits that embeddings rank low, and the non-hits they rank high. What kind of information is the model missing, and are some of these really errors in the key?
+2. Related variables. The nearest neighbours of a dozen variables, read as a possible feature for the site's variable pages. It needs no answer key.
 
 After these, we'll decide what to try next, and whether a question has come up that needs a more careful evaluation, such as agents searching with and without embeddings in the eval's harness.
 

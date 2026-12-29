@@ -47,3 +47,6 @@ Add a `similar` filter to `pdt search` that ranks variables by embedding similar
 - 2026-12-29 (pdt-gss thread): round 3, [`../../experiments/embeddings/round3_outside_subject.ipynb`](../../experiments/embeddings/round3_outside_subject.ipynb): ranked only the variables outside the Religion subject. Embeddings put 22 to 27 of the 37 out-of-subject hits in the top 100 and 27 to 33 in the top 200, and the rest of their top 100 is mostly the key's religion neutrals. BM25 has 5 to 7, but our BM25 has no stemming ("religious" doesn't match "religion"), so that comparison isn't fair yet. Misses depend on context ("Strength of affiliation"). Findings in the design's "Findings, round 3".
 
   Next: BM25 with stemming and stopwords; then misses and false hits; related variables.
+- 2026-12-29 (pdt-gss thread): BM25 with Snowball stemming and stopwords, in the same notebook: 8 to 9 of the 37 in the top 100 (embeddings 22 to 27). The stemmer leaves "religious" and "religion" apart, and many hits share no word with the query, so BM25 scores them zero. In each top 100, the items only embeddings found include 13 to 19 hits; the items only BM25 found include none.
+
+  Next: misses and false hits; related variables.

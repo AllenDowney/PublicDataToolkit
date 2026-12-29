@@ -158,6 +158,78 @@ for title, s in [("embeddings only", e - b), ("BM25 only", b - e)]:
         print(f"  {mark[st]} {n}: {lab}")
 """)
 
+md("""
+## BM25 with stemming and stopwords
+
+The BM25 above has no stemming, so "religious" doesn't match "religion", and common words like "the" count. Here the same BM25 with the Snowball English stemmer and scikit-learn's English stopword list, applied to both the texts and the queries.
+""")
+
+code("""
+import snowballstemmer
+from sklearn.feature_extraction.text import ENGLISH_STOP_WORDS
+
+stem = snowballstemmer.stemmer("english").stemWord
+
+
+def stemmed_tokens(t):
+    return [stem(w) for w in re.findall(r"[a-z0-9]+", t.lower()) if w not in ENGLISH_STOP_WORDS]
+
+
+print(stemmed_tokens(QUERIES[0]), stemmed_tokens(QUERIES[1]))
+bm25s = BM25Okapi([stemmed_tokens(t) for t in texts])
+for q in QUERIES:
+    rankings[q]["BM25 stemmed"] = rank_outside(bm25s.get_scores(stemmed_tokens(q)))
+
+rows = []
+for q in QUERIES:
+    for method, order in rankings[q].items():
+        rows.append({"query": q, "method": method,
+                     **{f"top {k}": len(hitset & set(order[:k])) for k in KS}})
+pd.DataFrame(rows).set_index(["query", "method"])
+""")
+
+code("""
+def side_by_side2(q, k=100):
+    e, b = rankings[q]["embeddings"][:k], rankings[q]["BM25 stemmed"][:k]
+    def col(i):
+        return f"{mark.get(status.get(names[i].lower()), ' ')} {names[i]}: {labels[i]}"
+    return pd.DataFrame({"embeddings": [col(i) for i in e], "BM25 stemmed": [col(i) for i in b]},
+                        index=range(1, k + 1))
+
+
+side_by_side2(QUERIES[0])
+""")
+
+code("""
+side_by_side2(QUERIES[1])
+""")
+
+code("""
+rows = []
+for i in out_hits:
+    row = {"name": names[i], "label": labels[i][:50]}
+    for q in QUERIES:
+        for method in ["embeddings", "BM25 stemmed"]:
+            pos = {j: r for r, j in enumerate(rankings[q][method], 1)}
+            row[f"{method}, q{QUERIES.index(q) + 1}"] = pos[i]
+    rows.append(row)
+pd.DataFrame(rows).set_index("name").sort_values("embeddings, q1")
+""")
+
+code("""
+for q in QUERIES:
+    e = set(rankings[q]["embeddings"][:100])
+    b = set(rankings[q]["BM25 stemmed"][:100])
+    print(f"\\n=== {q!r}: top-100 overlap {len(e & b)}")
+    for title, s in [("embeddings only", e - b), ("BM25 stemmed only", b - e)]:
+        marked = sorted((status.get(names[i].lower()), names[i], labels[i]) for i in s if names[i].lower() in status)
+        print(f"{title}: {len(s)} items, {sum(m[0] == 'hit' for m in marked)} hits, "
+              f"{sum(m[0] == 'neutral' for m in marked)} neutral")
+        for st, n, lab in marked:
+            if st == "hit":
+                print(f"   H {n}: {lab}")
+""")
+
 nb = nbf.v4.new_notebook()
 nb["cells"] = cells
 nb["metadata"]["kernelspec"] = {"name": "python3", "display_name": "Python 3", "language": "python"}

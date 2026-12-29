@@ -18,6 +18,7 @@ dependencies:
   - pytorch=*=cpu*
   - sentence-transformers
   - einops
+  - snowballstemmer
   - pip
   - pip:
       - rank-bm25
