@@ -1,0 +1,72 @@
+{
+ "C001": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Art. 829 states the Code applies from 1 January 1973."
+ },
+ "C002": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Art. 830 ends the force of the Civil Code, customs and particular statuses on the Code's start date, showing they were in force in family matters before; date via C001."
+ },
+ "C003": {
+  "supports": "partly",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "The quote shows Book I Title V (marriage) of the Civil Code was repealed by the Family Code, so it was in force until then; that Title V held the spouses' mutual rights and duties is not shown in the quote, nor to whom it applied."
+ },
+ "C004": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "yes",
+  "reason": "Art. 4 of the Code de commerce in the 1868 edition requires the husband's consent for a wife to be a public merchant; a husband's veto under the French rule, correctly not applied to local women."
+ },
+ "C005": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "The commentary states the law of 13 July 1965 abolished the last restriction on the married woman's professional independence in France; recorded as context only."
+ },
+ "C006": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "yes",
+  "reason": "The thesis says the French Civil Code applied to citizens of the four communes and other Senegalese were under traditional statuses during colonization."
+ },
+ "C007": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "The context quotes art. 75 para. 1 of the decree of 10 November 1903 directing native courts in AOF to apply local customs in all (civil, commercial, penal) matters; the decree date is shown, and the claim correctly notes the custom's content is not given."
+ },
+ "C008": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "yes",
+  "reason": "The commentary quotes art. 216 after the 1938 law: the husband may oppose his wife's separate profession, with court override if not justified; a husband's veto under French law, noted as not shown to apply to local women. No dates recorded on the claim itself."
+ },
+ "C009": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "yes",
+  "reason": "The blog quotes art. 6 of the decree of 20 November 1932: Muslim tribunals judge their reserved matters per Quranic law except where local customs prevail; the claim correctly says nothing on wives' work is shown."
+ },
+ "C010": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "yes",
+  "reason": "Guinchard describes ordinance 60-56 of 14 November 1960 (arts. 15, 18) making customary status an exception for those who kept it, with written law the common law, i.e. a dual regime after independence."
+ }
+}

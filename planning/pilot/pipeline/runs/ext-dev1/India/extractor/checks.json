@@ -1,0 +1,107 @@
+{
+ "C001": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "n/a",
+  "reason": "Quote shows Act No. 9 of 1872 dated 25 April 1872."
+ },
+ "C002": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "n/a",
+  "reason": "Section 1 states extent to whole of India and commencement 1 September 1872."
+ },
+ "C003": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "n/a",
+  "reason": "Text of s. 11 names only majority, sound mind and legal disqualification; no marriage or husband condition."
+ },
+ "C004": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "n/a",
+  "reason": "Commentary states marriage imposes no contractual disability and Hindu married women have independent capacity; it concerns contract capacity, not employment directly, and is undated, as the note says."
+ },
+ "C005": {
+  "supports": "partly",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "n/a",
+  "reason": "Quote shows s. 112 directing the Bombay High Court (original side, suits against Bombay inhabitants) to apply common personal law in inheritance and contract; the specific referral to Hindu law for Hindu parties is inferred, not shown, and the passage is a Mahomedan-law note quoting a treatise."
+ },
+ "C006": {
+  "supports": "partly",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "n/a",
+  "reason": "Quote shows a 1797 s. 13 provision for Bombay's Recorder's Court carried on by the 1861, 1865 and 1911 Acts and re-enacted in 1915, but as 'provisions like s. 112' per a treatise; it does not state the rule was in force on 1 January 1900, and Hindu law is not mentioned."
+ },
+ "C007": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "n/a",
+  "reason": "Quote states the personal law applied only if not altered by legislation, under 1915 s. 131, and that s. 223 of the 1935 Act repeated it (stated for Mahomedan law)."
+ },
+ "C008": {
+  "supports": "partly",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "n/a",
+  "reason": "Source says the Mahomedan law of contract was superseded by the 1872 Act; it does not show that Hindu law of contract (the majority's law) was displaced."
+ },
+ "C009": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "n/a",
+  "reason": "s. 18(3) continues the law of British India as the law of each Dominion until other provision is made; the Contract Act is covered by that general wording."
+ },
+ "C010": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "n/a",
+  "reason": "Art. 372(1) continues all law in force before commencement until altered, repealed or amended by a competent legislature or authority."
+ },
+ "C011": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "n/a",
+  "reason": "s. 9(1) as published in 1955 gives 'either the husband or the wife' the same restitution remedy and does not mention employment."
+ },
+ "C012": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "n/a",
+  "reason": "Gazette extraordinary of 18 May 1955 records presidential assent and publication that day. The date note's statement that it took effect on assent is not shown, but the claim does not record an in-force date."
+ },
+ "C013": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "n/a",
+  "reason": "Report para 4.93(a) records the Punjab High Court upholding the husband's demand that the teacher wife resign and join him; the case name Tirath Kaur v. Kirpal Singh is not in the quote, but the supports sentence does not rely on it."
+ },
+ "C014": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "n/a",
+  "reason": "Para 4.93(b) records the Allahabad High Court treating protection and society as flexible and conceding the wife's right to work in genuine economic need."
+ },
+ "C015": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "n/a",
+  "reason": "Para 4.94 recommends that a difference in place of work not be a ground for desertion or restitution; the preceding paragraph shows the treatment turned on court rulings. The report date (December 1974) is not shown in this context."
+ }
+}

@@ -1,0 +1,93 @@
+{
+ "C001": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Art. 1 states the Code is law in the Peninsula and adjacent islands from 1 Jan 1886."
+ },
+ "C002": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "yes",
+  "reason": "Quote says the 1829 and 1885 Codes allowed the married woman to trade with marital authorization until the 1975 law."
+ },
+ "C003": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "yes",
+  "reason": "Preamble says the Commercial Code reflected the same limited conception of the married woman's capacity and is amended."
+ },
+ "C004": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Secondary source states the married woman needed marital authorization for labour contracts under the November 1931 law."
+ },
+ "C005": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Footnote gives the original wording of art. 57 and its period in force; obedience clause with no stated work consequence."
+ },
+ "C006": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "yes",
+  "reason": "Quote gives the original wording of art. 61 barring the wife from binding herself without licence."
+ },
+ "C007": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "yes",
+  "reason": "Quote states the married woman over 21 may trade only with husband's authorization (art. 6), or where presumed known (art. 7)."
+ },
+ "C008": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Art. 5 text matches; the context shows entry into force on 1 Jan 1962."
+ },
+ "C009": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "BOE analysis block gives all three dates; context also states entry into force 1 Jan 1962."
+ },
+ "C010": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "yes",
+  "reason": "Commentary on the 1961 law says art. 11(d) of the Labour Contract Law gives the married woman capacity with her husband's authorization."
+ },
+ "C011": {
+  "supports": "partly",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "yes",
+  "reason": "Quote shows the author favors the reading that the Labour Contract Law provisions remain in force, but the context does not name Alonso Olea as the author."
+ },
+ "C012": {
+  "supports": "partly",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "yes",
+  "reason": "Art. 2.3 text supports the husband's authorization with court override; the context shown does not show the August 1970 date or that it replaced Decree 258/1962."
+ },
+ "C013": {
+  "supports": "partly",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "yes",
+  "reason": "Art. 1 shows the decree is without prejudice to provisions on the married woman's capacity; the 'in force until September 1970' part is not shown in the context."
+ }
+}

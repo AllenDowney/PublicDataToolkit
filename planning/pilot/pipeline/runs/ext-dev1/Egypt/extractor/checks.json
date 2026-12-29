@@ -1,0 +1,114 @@
+{
+ "C001": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Quote states the High Order of 27 May 1897 and Art. 280 requiring judgments, where the Regulation is silent, per the most authoritative Hanafi opinions."
+ },
+ "C002": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Quote says the legislator replaced the earlier Regulation with the new one issued by Decree-Law 78 of 1931."
+ },
+ "C003": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Court quotes Art. 280 verbatim as in force (1976 decision) directing courts to the most authoritative Hanafi opinions, except where the Sharia courts law has special rules."
+ },
+ "C004": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Quote says the legislator left Art. 280 unrepealed by the 1955 law abolishing the Sharia courts; the number printed is 452, and the claim flags this."
+ },
+ "C005": {
+  "supports": "partly",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "yes",
+  "reason": "The quote and context show Art. 169 text (a working wife who goes out against his prohibition loses maintenance), a clause-3 restriction. The context does not show that the text is Qadri Pasha's codification, and a blog is not an official source."
+ },
+ "C006": {
+  "supports": "partly",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "yes",
+  "reason": "Art. 212 text requires the wife to keep to the house and not leave without his permission. The context does not show that this is Qadri Pasha's codification or that it states the Hanafi rule."
+ },
+ "C007": {
+  "supports": "partly",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "yes",
+  "reason": "Quote shows the book is Qadri Pasha's effort to codify the Hanafi school. It does not show that it is the source of C005 and C006."
+ },
+ "C008": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "The explanatory memorandum quotes Art. 280 of the Regulation (Law 31 of 1910) with the Hanafi direction."
+ },
+ "C009": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "yes",
+  "reason": "The author states the Hanafi view that leaving home for work without his permission is nushuz and forfeits maintenance, citing Qadri Pasha Art. 169. This is clause 3."
+ },
+ "C010": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "yes",
+  "reason": "Quote says that with the 1955 abolition the cases passed to the civil courts while the substantive rules stayed the same."
+ },
+ "C011": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Quote and context say the last Nasser-era amendment was Law 103 of 1958, amending Arts. 21 and 22 of Decree-Law 25 of 1929 on the missing person."
+ },
+ "C012": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Quote says no amendment was made under Sadat until Law 44 of 1979; the article also gives the 1979 issue date."
+ },
+ "C013": {
+  "supports": "partly",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Quote shows the 1979 text that going out for lawful work does not forfeit maintenance, with a husband-objection exception. It does not show that this was the first statutory provision. The context also says the Supreme Constitutional Court struck the law down in 1985."
+ },
+ "C014": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Art. 6 directs judgments in former Sharia-court disputes to Art. 280 of the Regulation, with non-Muslims in para. 2 treated separately. The 1 January 1956 date comes from Arts. 1 and 3 of the same law."
+ },
+ "C015": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Art. 1 abolishes the Sharia and communal courts from 1 January 1956 and transfers pending cases to the national courts."
+ },
+ "C016": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "yes",
+  "reason": "Art. 13 lists the repealed articles (1-4, 11-19, ..., 182-279, 328-342, ...) and 280 falls in none of the ranges. The context numbers the 1931 Regulation Decree-Law 18, whereas C002 says 78; this is a source discrepancy."
+ }
+}

@@ -1,0 +1,364 @@
+{
+ "claims": {
+  "C001": {
+   "id": "C001",
+   "agent": "China/verifier",
+   "url": "https://tile.loc.gov/storage-services/service/ll/llglrdppub/2019668559/2019668559.pdf",
+   "doc_sha256": "ba809dafa9d06b239b342a34f91eb29311ddecd29f7fef985ec25530ca7f7242",
+   "promulgation_date": "1930-12-26",
+   "claim_type": "enactment",
+   "rule_clause": "not_applicable",
+   "date_note": null,
+   "in_force_date": "1931-05-05",
+   "passage_date": null,
+   "source_type": "government_publication",
+   "effect": "none",
+   "translation": "Book IV (Family) of the Civil Code, promulgated 26 December 1930, came into force on 5 May 1931. This law was in force on the mainland until the Communist regime came to power in 1949.",
+   "supports": "Book IV (Family) was promulgated 26 Dec 1930 and came into force 5 May 1931, and (per this Library of Congress note) stayed in force on the mainland until 1949.",
+   "quote": "Book IV (Family) of the Civil Code of the Republic of China, which \nwas promulgated on December 26, 1930, and came into force on \nMay 5, 1931* This law was in force on the mainland until the \nCommunist regime came into power in L9U9.",
+   "law": "Civil Code of the Republic of China, Book IV (Family)",
+   "doc_id": "Dba809dafa9",
+   "revisions": [
+    {
+     "quote": "Book IV (Family) of the Civil Code of the Republic of China, which \nwas promulgated on December 26, 1930, and came into force on \nMay",
+     "translation": "same (English original; the quote is cut at the line end - date continues 'May 5, 1931' per the document)",
+     "in_force_date": null,
+     "date_note": "in force date cut off in quote; see next claim",
+     "supports": "Book IV (Family) was promulgated on 26 December 1930."
+    }
+   ]
+  },
+  "C002": {
+   "id": "C002",
+   "agent": "China/verifier",
+   "url": "https://laws.gov.taipei/Law/LawSearch/LawArticleContent/FL001351?date=19301226",
+   "doc_sha256": "69a0a1e64f9e19124b3fd3b0bdf1a2849822a59c9daf45e6db856ce9794f386c",
+   "doc_id": "D69a0a1e64f",
+   "quote": "夫妻互負同居之義務。但有不能同居之正當理由者，不在此限。\n\n第 1002 條\n\n妻以夫之住所為住所，贅夫以妻之住所為住所。\n\n第 1003 條\n\n夫妻於日常家務，互為代理人。",
+   "translation": "Spouses owe each other the duty to cohabit unless there is proper reason. The wife takes the husband's domicile. Spouses are each other's agents in daily household matters.",
+   "claim_type": "provision_in_force",
+   "law": "Civil Code (Family Book), Arts. 1001-1003, 1930 text",
+   "effect": "does_not_restrict",
+   "rule_clause": "obedience_clause_no_effect",
+   "passage_date": null,
+   "promulgation_date": null,
+   "in_force_date": null,
+   "date_note": "in force date: see C001",
+   "source_type": "statute_text",
+   "supports": "The 1930 Family Book's general effects of marriage contain cohabitation and domicile duties but no rule on a wife's employment or trade."
+  },
+  "C003": {
+   "id": "C003",
+   "agent": "China/verifier",
+   "url": "https://laws.gov.taipei/Law/LawSearch/LawArticleContent/FL001351?date=19301226",
+   "doc_sha256": "69a0a1e64f9e19124b3fd3b0bdf1a2849822a59c9daf45e6db856ce9794f386c",
+   "doc_id": "D69a0a1e64f",
+   "quote": "左列財產為特有財產：\n一、專供夫或妻個人使用之物。\n二、夫或妻職業上必需之物。\n三、夫或妻所受之贈物，經贈與人聲明為其特有財產者。\n四、妻因勞力所得之報酬。",
+   "translation": "Special property: (1) items for personal use of husband or wife; (2) items necessary for the occupation of husband or wife; (3) gifts declared special; (4) the wife's remuneration from her labour.",
+   "claim_type": "provision_in_force",
+   "law": "Civil Code (Family Book), Art. 1013, 1930 text",
+   "effect": "does_not_restrict",
+   "rule_clause": "not_applicable",
+   "passage_date": null,
+   "promulgation_date": null,
+   "in_force_date": null,
+   "date_note": "in force date: see C001",
+   "source_type": "statute_text",
+   "supports": "The 1930 text treats a wife's earnings from her labour as her own special property, with no permission requirement."
+  },
+  "C004": {
+   "id": "C004",
+   "agent": "China/verifier",
+   "url": "https://laws.gov.taipei/Law/LawSearch/LawArticleContent/FL001351?date=19301226",
+   "doc_sha256": "69a0a1e64f9e19124b3fd3b0bdf1a2849822a59c9daf45e6db856ce9794f386c",
+   "doc_id": "D69a0a1e64f",
+   "quote": "左列債務由妻就其財產之全部負清償之責：\n一、妻於結婚前所負之債務。\n二、妻因職務或業務所生之債務。",
+   "translation": "The wife is liable with all her property for: (1) pre-marital debts; (2) debts arising from her post or business.",
+   "claim_type": "provision_in_force",
+   "law": "Civil Code (Family Book), Art. 1024, 1930 text",
+   "effect": "does_not_restrict",
+   "rule_clause": "not_applicable",
+   "passage_date": null,
+   "promulgation_date": null,
+   "in_force_date": null,
+   "date_note": "in force date: see C001",
+   "source_type": "statute_text",
+   "supports": "Under the default regime a wife is liable on debts from her own post or business, without any requirement of husband's authorization."
+  },
+  "C005": {
+   "id": "C005",
+   "agent": "China/verifier",
+   "url": "https://m.news.cctv.com/2021/04/29/ARTIRwk09TjwKvXvEhNpZIWb210429.shtml",
+   "doc_sha256": "682b98c5010bcf5d2cb2b0ed218aa61dc8e2c8af13aa382dfab0bccc6c3e7235",
+   "doc_id": "D682b98c501",
+   "quote": "同年4月13日，中央人民政府委员会第七次会议通过了《中华人民共和国婚姻法》，并确定从当年5月1日起施行。",
+   "translation": "On 13 April of the same year the 7th session of the Central People's Government Council adopted the PRC Marriage Law and fixed 1 May of that year for it to take effect.",
+   "claim_type": "dating_evidence",
+   "law": "Marriage Law of the PRC (1950)",
+   "effect": "none",
+   "rule_clause": "not_applicable",
+   "passage_date": null,
+   "promulgation_date": null,
+   "in_force_date": null,
+   "date_note": "Secondary source (CCTV); year 1950 is in the preceding sentence of the article: '1950年1月21日，《婚姻法》草案呈送党中央'. Adoption 13 April 1950, effective 1 May 1950. Text itself (Art. 27) says in force from the date of promulgation.",
+   "source_type": "news",
+   "supports": "The Marriage Law was adopted on 13 April and fixed to take effect on 1 May of the same year."
+  },
+  "C006": {
+   "id": "C006",
+   "agent": "China/verifier",
+   "url": "http://www.npc.gov.cn/zgrdw/npc/lfzt/rlys/2014-10/24/content_1882723.htm",
+   "doc_sha256": "2545ba4f41e595c28f3ac5b1da7cc1c3ebc126295e216b31c8520a8e5ce14e04",
+   "doc_id": "D2545ba4f41",
+   "quote": "（1950年3月3日政务院第二十二次政务会议通过 1950年4月13日中央人民政府委员会第七次会议通过）",
+   "translation": "(Adopted at the 22nd session of the Government Administration Council on 3 March 1950; adopted at the 7th session of the Central People's Government Council on 13 April 1950)",
+   "claim_type": "enactment",
+   "law": "Marriage Law of the PRC (1950)",
+   "effect": "none",
+   "rule_clause": "not_applicable",
+   "passage_date": "1950-04-13",
+   "promulgation_date": null,
+   "in_force_date": null,
+   "date_note": "in force date 1950-05-01: see the CCTV claim (C005); Art. 27 says it takes effect on promulgation (30 April 1950 per secondary sources)",
+   "source_type": "government_publication",
+   "supports": "The Marriage Law was adopted on 13 April 1950 by the Central People's Government Council."
+  },
+  "C007": {
+   "id": "C007",
+   "agent": "China/verifier",
+   "url": "http://www.npc.gov.cn/zgrdw/npc/lfzt/rlys/2014-10/24/content_1882723.htm",
+   "doc_sha256": "2545ba4f41e595c28f3ac5b1da7cc1c3ebc126295e216b31c8520a8e5ce14e04",
+   "passage_date": null,
+   "effect": "does_not_restrict",
+   "promulgation_date": null,
+   "date_note": "adoption 1950-04-13: see C006; in force 1950-05-01: see C005",
+   "source_type": "statute_text",
+   "doc_id": "D2545ba4f41",
+   "quote": "第七条 夫妻为共同生活的伴侣，在家庭中地位平等。 \n\n第八条 夫妻有互爱互敬、互相帮助、互相扶养、和睦团结、劳动生产、抚育子女，为家庭幸福和新社会建设而共同奋斗的义务。 \n\n第九条 夫妻双方均有选择职业、参加工作和参加社会活动的自由。",
+   "law": "Marriage Law of the PRC (1950), Arts. 7-9",
+   "in_force_date": null,
+   "supports": "The 1950 Marriage Law gives both spouses equal freedom to choose an occupation and work.",
+   "translation": "Art. 7: Husband and wife are companions in a shared life and have equal status in the family. Art. 8: duties of mutual love, respect, help, ... labour and production... Art. 9: Both husband and wife have the freedom to choose an occupation, to take part in work and in social activities.",
+   "rule_clause": "same_for_both_spouses",
+   "claim_type": "provision_in_force",
+   "revisions": [
+    {
+     "effect": "removes_restriction"
+    }
+   ]
+  },
+  "C008": {
+   "id": "C008",
+   "agent": "China/verifier",
+   "url": "https://newsxmwb.xinmin.cn/xmyan/2019/05/27/31535109.html",
+   "doc_sha256": "f325768343b507bba48317d35b4da5071250812aca834f1971d46305c8097a20",
+   "doc_id": "Df325768343",
+   "quote": "1949年，新华社上海5月27日18时电，宣布上海已于今日完全解放。战斗已全部结束。",
+   "translation": "1949: a Xinhua dispatch from Shanghai, 27 May 18:00, announced that Shanghai was today completely liberated and that fighting had all ended.",
+   "claim_type": "dating_evidence",
+   "law": "Change of authority in Shanghai",
+   "effect": "none",
+   "rule_clause": "not_applicable",
+   "passage_date": null,
+   "promulgation_date": null,
+   "in_force_date": "1949-05-27",
+   "date_note": "Date of the change of authority (secondary/news source). Same article says the PLA Shanghai Military Control Commission was set up that afternoon and proclaimed military control.",
+   "source_type": "news",
+   "supports": "Shanghai passed to Communist control on 27 May 1949."
+  },
+  "C009": {
+   "id": "C009",
+   "agent": "China/verifier",
+   "url": "http://iolaw.cssn.cn/flsjys_1/200406/t20040603_4590869.shtml",
+   "doc_sha256": "b959d091ae137a83bd9f05e18f8f094829e45c2f18e91c993dbc4445de98fb0d",
+   "law": "CCP Central Committee Directive of February 1949 abolishing the Six Codes (which included the Civil Code)",
+   "rule_clause": "not_applicable",
+   "in_force_date": null,
+   "date_note": "Party directive for liberated areas; Shanghai came under CCP control only on 27 May 1949 (see C008).",
+   "supports": "In February 1949 the CCP Central Committee directed that the KMT Six Codes be abolished; a North China order followed on 1 April 1949.",
+   "effect": "none",
+   "promulgation_date": "1949-02",
+   "source_type": "scholarly",
+   "passage_date": null,
+   "doc_id": "Db959d091ae",
+   "translation": "In February 1949 the CCP Central Committee issued the Directive on abolishing the Kuomintang Six Codes and fixing the judicial principles of the liberated areas. Under it, the North China People's Government on 1 April of the same year issued an order abolishing the KMT government's Six Codes and all its laws.",
+   "quote": "1949年2月，中共中央发出《关于废除国民党六法全书与确定解放区司法原则的指示》。根据这一指示，华北人民政府在同年4月1日发出废除国民党政府的六法全书及其一切法律的训令",
+   "claim_type": "amendment_or_repeal",
+   "revisions": [
+    {
+     "date_note": "Party directive for liberated areas; the Civil Code (a 'Six Codes' component) was voided in areas under CCP control; Shanghai came under CCP control only on 27 May 1949 (see C009)."
+    }
+   ]
+  },
+  "C010": {
+   "id": "C010",
+   "agent": "China/verifier",
+   "url": "http://www.cppcc.gov.cn/2011/12/16/ARTI1513309181327976.shtml",
+   "doc_sha256": "2eb3d28579eb00e1247141819bcffae4ba24f9b71fa3626d1c7d60bcba898cba",
+   "doc_id": "D2eb3d28579",
+   "quote": "第十七条 废除国民党反动政府一切压迫人民的法律、法令和司法制度，制定保护人民的法律、法令，建立人民司法制度。",
+   "translation": "Art. 17: Abolish all laws, decrees and judicial systems of the reactionary Kuomintang government that oppress the people; enact laws and decrees that protect the people; establish a people's judicial system.",
+   "claim_type": "amendment_or_repeal",
+   "law": "Common Program, Art. 17",
+   "effect": "none",
+   "rule_clause": "not_applicable",
+   "passage_date": null,
+   "promulgation_date": null,
+   "in_force_date": null,
+   "date_note": "adoption 1949-09-29: see C010",
+   "source_type": "government_publication",
+   "supports": "The Common Program (Art. 17) abolished the KMT government's laws that oppress the people and called for new people's laws."
+  },
+  "C011": {
+   "id": "C011",
+   "agent": "China/verifier",
+   "url": "http://www.cppcc.gov.cn/2011/12/16/ARTI1513309181327976.shtml",
+   "doc_sha256": "2eb3d28579eb00e1247141819bcffae4ba24f9b71fa3626d1c7d60bcba898cba",
+   "doc_id": "D2eb3d28579",
+   "quote": "(一九四九年九月二十九日中国人民政治协商会议第一届全体会议通过)",
+   "translation": "(Adopted by the first plenary session of the CPPCC, 29 September 1949)",
+   "claim_type": "enactment",
+   "law": "Common Program of the CPPCC (1949)",
+   "effect": "none",
+   "rule_clause": "not_applicable",
+   "passage_date": null,
+   "promulgation_date": null,
+   "in_force_date": null,
+   "date_note": "Quote reads 一九四九年九月二十九日 = 29 September 1949 (Chinese numerals; checker only recognizes digits).",
+   "source_type": "government_publication",
+   "supports": "The Common Program was adopted 29 September 1949."
+  },
+  "C012": {
+   "id": "C012",
+   "agent": "China/verifier",
+   "url": "http://www.reformdata.org/1980/0910/7619.shtml",
+   "doc_sha256": "fba52ea450aade150a3a975ee6493891812863fc6b5a4d4bf0e7548d162704ed",
+   "doc_id": "Dfba52ea450",
+   "quote": "第三十七条 本法自1981年1月1日起施行。\n1950年5月1日颁行的《中华人民共和国婚姻法》，自本法施行之日起废止。",
+   "translation": "Art. 37: This Law takes effect on 1 January 1981. The Marriage Law of the PRC promulgated and put into effect on 1 May 1950 is repealed from the date this Law takes effect.",
+   "claim_type": "amendment_or_repeal",
+   "law": "Marriage Law of the PRC (1980), Art. 37",
+   "effect": "none",
+   "rule_clause": "not_applicable",
+   "passage_date": null,
+   "promulgation_date": null,
+   "in_force_date": "1950-05-01",
+   "date_note": "The 1950 Marriage Law took effect 1 May 1950 and remained in force until 1 Jan 1981, i.e. through 31 Dec 1969 (no earlier repeal found).",
+   "source_type": "statute_text",
+   "supports": "The 1950 Marriage Law (in force from 1 May 1950) was repealed only on 1 January 1981, so it was in force at 31 December 1969."
+  }
+ },
+ "history": {
+  "status_at_start": {
+   "status": "unknown",
+   "claim_ids": [],
+   "explanation": "Qing law (Great Qing Code, later continued in part by the early Republic) applied in Shanghai to Chinese residents until the Civil Code Family Book took effect on 5 May 1931. I found no primary text showing either a husband's-veto rule or an affirmative statement that wives could work freely, so the period 1900 to 4 May 1931 is unknown."
+  },
+  "changes": [
+   {
+    "in_force_date": "1931-05-05",
+    "passage_date": null,
+    "to_status": "not_restricted",
+    "law": "Civil Code of the Republic of China, Book IV (Family)",
+    "claim_ids": [
+     "C001",
+     "C002",
+     "C003",
+     "C004"
+    ],
+    "explanation": "The Family Book (promulgated 26 Dec 1930, in force 5 May 1931) has no rule requiring husband's permission for a wife's work or trade; Art. 1013(4) and Art. 1024(2) treat a wife's earnings and business debts as her own under the default regime. Cohabitation/domicile duties carry no consequence for work.",
+    "confidence": "medium"
+   },
+   {
+    "in_force_date": "1949-05-27",
+    "passage_date": null,
+    "to_status": "unknown",
+    "law": "CCP Central Committee directive of Feb 1949 abolishing the Six Codes; Common Program Art. 17",
+    "claim_ids": [
+     "C008",
+     "C009",
+     "C010",
+     "C011"
+    ],
+    "explanation": "The PLA took Shanghai on 27 May 1949 under military control. The CCP directive of Feb 1949 declared the Six Codes (including the Civil Code) abolished in areas under its control, and Common Program Art. 17 (29 Sept 1949) abolished KMT laws oppressing the people. I found no Shanghai text saying what law governed wives' employment between 27 May 1949 and 1 May 1950. The status for that gap is unknown (the Civil Code's lack of restriction may have continued in practice, but its voiding is the stated policy).",
+    "confidence": "low"
+   },
+   {
+    "in_force_date": "1950-05-01",
+    "passage_date": "1950-04-13",
+    "to_status": "not_restricted",
+    "law": "Marriage Law of the PRC (1950), Art. 9",
+    "claim_ids": [
+     "C005",
+     "C006",
+     "C007",
+     "C012"
+    ],
+    "explanation": "Art. 9: both spouses have freedom to choose an occupation and take part in work and social activities. Adopted 13 April 1950, effective 1 May 1950; repealed only effective 1 Jan 1981 (C012), so in force at the end of 1969.",
+    "confidence": "high"
+   }
+  ],
+  "status_at_end": "not_restricted",
+  "notes": "Shanghai 1937-1945 (Chinese districts under Japanese occupation) and the foreign concessions (International Settlement, French Concession, to 1943) are not separately coded; Civil Code continued for Chinese residents but I did not find the transitional texts. 1900-1931: pre-1931 law not established. Taiwan from 1949 not coded; the Family Book there was amended later (not checked). The 1950 Marriage Law text was quoted from a 2014 NPC web reproduction, and its in-force date from a CCTV secondary source and the 1980 law's Art. 37. Art. 8 of the 1950 law lists labour/production as a duty of both spouses.",
+  "open_questions": [
+   "What law (Qing Code, Dali Yuan precedents) governed a Chinese wife's right to trade before 1931?",
+   "What law did Shanghai courts apply between 27 May 1949 and 1 May 1950?",
+   "Any amendments to Civil Code Arts. 1001-1003, 1013, 1024 between 1931 and 1949?"
+  ]
+ },
+ "fetches": 18,
+ "refusals": [
+  {
+   "tool": "fetch_document",
+   "reason": "The page has almost no extractable text (it may need JavaScript, or be a scanned image)."
+  },
+  {
+   "tool": "record_claim",
+   "reason": "promulgation_date 1930-12-26: the year 1930 is not in this quote. Record only dates a quote shows: set it to null, or record a claim whose quote shows the date and name it in date_note (for example 'in force date: see C005')."
+  },
+  {
+   "tool": "record_claim",
+   "reason": "promulgation_date 1930-12-26: the year 1930 is not in this quote. Record only dates a quote shows: set it to null, or record a claim whose quote shows the date and name it in date_note (for example 'in force date: see C005')."
+  },
+  {
+   "tool": "record_claim",
+   "reason": "promulgation_date 1930-12-26: the year 1930 is not in this quote. Record only dates a quote shows: set it to null, or record a claim whose quote shows the date and name it in date_note (for example 'in force date: see C005')."
+  },
+  {
+   "tool": "record_claim",
+   "reason": "promulgation_date 1930-12-26: the year 1930 is not in this quote. Record only dates a quote shows: set it to null, or record a claim whose quote shows the date and name it in date_note (for example 'in force date: see C005')."
+  },
+  {
+   "tool": "fetch_document",
+   "reason": "HTTP 404"
+  },
+  {
+   "tool": "record_claim",
+   "reason": "passage_date 1950-04-13: the year 1950 is not in this quote or in the quotes of C005. Record only dates a quote shows: set it to null, or record a claim whose quote shows the date and name it in date_note (for example 'in force date: see C005')."
+  },
+  {
+   "tool": "fetch_document",
+   "reason": "HTTP 404"
+  },
+  {
+   "tool": "fetch_document",
+   "reason": "HTTP 404"
+  },
+  {
+   "tool": "fetch_document",
+   "reason": "Network error: ConnectError"
+  },
+  {
+   "tool": "fetch_document",
+   "reason": "Network error: ConnectError"
+  },
+  {
+   "tool": "record_claim",
+   "reason": "passage_date 1949-09-29: the year 1949 is not in this quote. Record only dates a quote shows: set it to null, or record a claim whose quote shows the date and name it in date_note (for example 'in force date: see C005')."
+  },
+  {
+   "tool": "record_claim",
+   "reason": "passage_date 1949-09-29: the year 1949 is not in this quote. Record only dates a quote shows: set it to null, or record a claim whose quote shows the date and name it in date_note (for example 'in force date: see C005')."
+  }
+ ]
+}

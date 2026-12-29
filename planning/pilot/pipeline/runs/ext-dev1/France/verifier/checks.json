@@ -1,0 +1,58 @@
+{
+ "C001": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "yes",
+  "reason": "Art. 4 as printed in the annotated Code de commerce: a wife may not be a public merchant without her husband's consent. That is a husband's veto on trade. No dates are recorded, and the date note correctly limits the quote to the 1868 edition."
+ },
+ "C002": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "yes",
+  "reason": "The Senate report says that under the 1804 Code the wife had to seek her husband's authorization to be a merchant or to pursue any occupation, with no recourse. That is a husband's veto."
+ },
+ "C003": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "The context shows that the law of 22 September 1942 removed the authorization requirement for a separate trade but kept the husband's right of opposition as head of the family. Removal of that opposition could be sought in court, which still counts as a veto. The law's date matches the recorded promulgation date; no entry into force is claimed."
+ },
+ "C004": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "The consolidated-version page shows art. 223 in force from 1 February 1966 to 1 July 1986: the wife may practise a profession without her husband's consent. That removes the veto."
+ },
+ "C005": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "The page shows art. 216, in force since 1 February 1966, giving each spouse full legal capacity. It treats both spouses the same."
+ },
+ "C006": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "yes",
+  "reason": "In the context, the sentence that names the 13 July 1907 law goes on to say that the husband's authorization was still needed to exercise a profession and that he could withdraw it at any time. That is a husband's veto. No dates are recorded."
+ },
+ "C007": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "yes",
+  "reason": "The context says the 1938 law removed the wife's legal incapacity, so she could, for example, sign an employment contract without authorization, but left the husband a veto over her professional activity. That is a husband's veto. No dates are recorded."
+ },
+ "C008": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "The context says the law of 13 July 1965, by abolishing the husband's right of opposition, gave the married woman freedom to carry on the commercial activity of her choice. The law's date matches the recorded promulgation date. Entry into force on 1 February 1966 is referred to C004 and C005."
+ }
+}

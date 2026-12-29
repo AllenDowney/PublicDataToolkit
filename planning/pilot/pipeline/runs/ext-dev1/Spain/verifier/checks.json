@@ -1,0 +1,79 @@
+{
+ "C001": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "The article states the 1829 and 1885 Commercial Codes let the married woman trade with marital authorization; 1885 is named in context."
+ },
+ "C002": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Footnote 4 states the 1885 Code admitted presumed marital authorization and set up a system based on the husband's opposition, which is a husband's veto."
+ },
+ "C003": {
+  "supports": "partly",
+  "effect_correct": true,
+  "dates_supported": "no",
+  "translation_ok": "yes",
+  "reason": "The context shows the author reading art. 6 of the Commercial Code as allowing a married woman to trade with her husband's authorization. The 1947 date comes from a document header that the context does not show."
+ },
+ "C004": {
+  "supports": "partly",
+  "effect_correct": true,
+  "dates_supported": "no",
+  "translation_ok": "yes",
+  "reason": "Art. 61 bars the wife from binding herself without her husband's licence. The claim that this covers employment contracts is an inference the text does not state, and the 1889 date is not shown in the context."
+ },
+ "C005": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "yes",
+  "reason": "Art. 57 is a plain obedience clause and states no consequence for her work."
+ },
+ "C006": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Art. 5 keeps marital authorization where a law requires it, with a court override only for bad faith or abuse. That is still a veto under rule 1. The context shows the dates 22/07/1961, 24/07/1961 and 01/01/1962."
+ },
+ "C007": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "yes",
+  "reason": "The preamble calls the Fuero del Trabajo aim a programmatic norm and says it should not be pursued by prohibitive rules. It is context, not a restriction."
+ },
+ "C008": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "The first final provision sets entry into force on 1 January 1962, and the analysis block confirms 01/01/1962."
+ },
+ "C009": {
+  "supports": "yes",
+  "effect_correct": false,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Art. 4 says what the claim quotes. But art. 5, next to it, keeps marital authorization where other laws require it. Under rule 1 a veto with a court override is still a restriction, so recording this law as removes_restriction for the husband's veto is wrong. The claim's own text admits that art. 5 preserves the veto."
+ },
+ "C010": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "no",
+  "translation_ok": "yes",
+  "reason": "Preamble VII says the Commercial Code's married-woman rules rested on the same limited view of her capacity and had to be changed. The dates of 2 May and 5 May 1975 are not shown in the context."
+ },
+ "C011": {
+  "supports": "partly",
+  "effect_correct": true,
+  "dates_supported": "no",
+  "translation_ok": "yes",
+  "reason": "The preamble says arts. 4-11 set a default regime to make trade easier for either spouse, 'eliminating the rigor' of marital authority. That is preamble wording about softening, not the enacted article text, so a full replacement by a common rule is not shown. The 1975 dates are not in the context."
+ }
+}

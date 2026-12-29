@@ -1,9 +1,12 @@
 # What the agents are told about each country. Neutral facts only: no benchmark
 # values, no expected dates. "set" decides whether a country may be run before
-# the pipeline is frozen (dev) or only after (held_out).
+# the pipeline is frozen (dev) or only after (held_out). For periods ending before 1970
+# (phase 4), "set_early" overrides "set" and "entity_early" replaces "entity"; phase 4
+# freezes with its own file, FROZEN_EARLY.
 Spain:        {set: dev, city: Madrid, languages: [Spanish]}
 Germany:      {set: dev, city: Berlin, languages: [German],
-               entity: "From 1970 until 3 October 1990, code the law of the Federal Republic of Germany (West Germany); record the German Democratic Republic only in notes. From 3 October 1990, unified Germany."}
+               entity: "From 1970 until 3 October 1990, code the law of the Federal Republic of Germany (West Germany); record the German Democratic Republic only in notes. From 3 October 1990, unified Germany.",
+               entity_early: "Code the law in force in Berlin on each date. From 1949 to 1969, code the law of the Federal Republic of Germany as applied in West Berlin; record East Berlin and the German Democratic Republic only in notes."}
 Senegal:      {set: dev, city: Dakar, languages: [French]}
 France:       {set: dev, city: Paris, languages: [French]}
 Japan:        {set: dev, city: Tokyo, languages: [Japanese]}
@@ -11,22 +14,31 @@ Egypt:        {set: dev, city: Cairo, languages: [Arabic]}
 Switzerland:  {set: held_out, city: Zurich, languages: [German, French, Italian]}
 Belgium:      {set: held_out, city: Brussels, languages: [French, Dutch]}
 Mexico:       {set: held_out, city: Mexico City, languages: [Spanish],
-               entity: "Civil codes are state law in Mexico. Code the law in force in Mexico City (the Federal District); other states only in notes."}
+               entity: "Civil codes are state law in Mexico. Code the law in force in Mexico City (the Federal District); other states only in notes.",
+               entity_early: "Civil codes are state law in Mexico. Code the law in force in Mexico City (the Federal District); other states only in notes."}
 Brazil:       {set: held_out, city: São Paulo, languages: [Portuguese]}
 Chile:        {set: held_out, city: Santiago, languages: [Spanish]}
 Bolivia:      {set: held_out, city: La Paz, languages: [Spanish]}
-Indonesia:    {set: held_out, city: Jakarta, languages: [Indonesian, Dutch]}
-Türkiye:      {set: held_out, city: Istanbul, languages: [Turkish]}
+Indonesia:    {set: held_out, city: Jakarta, languages: [Indonesian, Dutch],
+               entity_early: "Jakarta was earlier called Batavia."}
+Türkiye:      {set: held_out, city: Istanbul, languages: [Turkish],
+               entity_early: "Istanbul was earlier also called Constantinople."}
 Morocco:      {set: held_out, city: Casablanca, languages: [Arabic, French]}
-Botswana:     {set: held_out, city: Gaborone, languages: [English]}
-DR Congo:     {set: held_out, city: Kinshasa, languages: [French]}
+Botswana:     {set: held_out, city: Gaborone, languages: [English],
+               entity_early: "Gaborone was founded in the 1960s. Before it existed, code the law of the territory that now contains it."}
+DR Congo:     {set: held_out, set_early: dev, city: Kinshasa, languages: [French],
+               entity_early: "Kinshasa was earlier called Léopoldville."}
 Philippines:  {set: held_out, city: Quezon City, languages: [English, Spanish, Filipino]}
 Afghanistan:  {set: held_out, city: Kabul, languages: [Dari, Pashto]}
 United Kingdom: {set: held_out, city: London, languages: [English],
-               entity: "Code the law of England and Wales; Scotland and Northern Ireland only in notes."}
-India:        {set: held_out, city: Mumbai, languages: [English, Hindi, Marathi]}
-China:        {set: held_out, city: Shanghai, languages: [Chinese],
-               entity: "Code the law of the People's Republic of China; Taiwan only in notes."}
+               entity: "Code the law of England and Wales; Scotland and Northern Ireland only in notes.",
+               entity_early: "Code the law of England and Wales; Scotland and Ireland only in notes."}
+India:        {set: held_out, set_early: dev, city: Mumbai, languages: [English, Hindi, Marathi],
+               entity_early: "Mumbai was earlier called Bombay."}
+China:        {set: held_out, set_early: dev, city: Shanghai, languages: [Chinese],
+               entity: "Code the law of the People's Republic of China; Taiwan only in notes.",
+               entity_early: "Code the law applied to Chinese residents of Shanghai by the authority with effective control of the city on each date. Law applied only in the foreign concessions or by consular courts goes in notes; from 1949, Taiwan only in notes."}
 Russia:       {set: held_out, city: Moscow, languages: [Russian],
-               entity: "Before 1992, code the law in force in Moscow (the RSFSR within the USSR)."}
+               entity: "Before 1992, code the law in force in Moscow (the RSFSR within the USSR).",
+               entity_early: "Code the law in force in Moscow on each date."}
 Iran:         {set: held_out, city: Tehran, languages: [Persian]}

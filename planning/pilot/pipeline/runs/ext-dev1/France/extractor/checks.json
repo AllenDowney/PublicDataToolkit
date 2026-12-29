@@ -1,0 +1,100 @@
+{
+ "C001": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "yes",
+  "reason": "Source says it was accepted that she could not exercise a profession without her husband's agreement under the 1804 wording; a husband's veto. Note it is a doctrinal acceptance, but the source states it as the regime."
+ },
+ "C002": {
+  "supports": "partly",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Quote shows art. 213's 1938 wording in force 20 Feb 1938 to 4 Nov 1942; it does not show that art. 216 (or other articles) took effect the same date."
+ },
+ "C003": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Context states the husband kept the right to thwart after 1938 and the 13 July 1965 law abolished the last restriction; passage date and in-force date (via C005) shown."
+ },
+ "C004": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "yes",
+  "reason": "Quote gives the 1938 law and art. 216 husband's opposition right (court can override, still a veto). No in-force date recorded; C002's quote covers only art. 213."
+ },
+ "C005": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Dated version list shows art. 223 wording 1 Feb 1966 to 1 July 1986 giving the wife the right to practice a profession without consent."
+ },
+ "C006": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "yes",
+  "reason": "Report states that under the 1804 Code the wife needed her husband's authorization to be a public trader or exercise any professional activity, with no recourse against refusal."
+ },
+ "C007": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Context states the 1938 law proclaimed capacity and the 22 Sept 1942 law allowed separate trade without authorization but kept the husband's opposition right as head of family (court could lift it). Passage date shown; quote is cut mid-word but the context completes it."
+ },
+ "C008": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Report says the 13 July 1965 law suppressed the husband's right of opposition, giving the wife freedom to carry on commerce; passage date shown, in-force date via C005 (1 Feb 1966)."
+ },
+ "C009": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Dated version list shows art. 213 wording making the husband head of family from 4 Nov 1942 to 1 Jan 1971; a head-of-family clause with no stated consequence for her work is not a restriction. The quote does not itself name the 1942 law as source, a minor point."
+ },
+ "C010": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "yes",
+  "reason": "Senate report (1981-82) says art. 4 al. 1 of the Code de commerce provides the married woman may freely carry on a commercial activity, resulting from the 1965 law."
+ },
+ "C011": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "yes",
+  "reason": "Quote is art. 223 as printed in the 1958 French Civil Code edition: wife may practice a separate profession unless husband objects, court override only if objection unjustified. Chapter header attributes it to the 1942 law. A husband's veto; no date fields recorded."
+ },
+ "C012": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Chapter heading states the 22 Sept 1942 law validated by the ordonnance of 9 Oct 1945, and the chapter is printed in the later code text, so it remained. Passage date shown. The 'Vichy' label is not in the quote."
+ },
+ "C013": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "yes",
+  "reason": "Wikisource 1807 text of art. 4: a woman may not be a public trader without her husband's consent; husband's veto on trade. Duration is left to C006/C007, not claimed here."
+ },
+ "C014": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Source states the 13 July 1907 law gave the wife the right to collect and administer her earnings and wages; context, not a restriction under the rule."
+ }
+}

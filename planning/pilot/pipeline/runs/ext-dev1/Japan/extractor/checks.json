@@ -1,0 +1,156 @@
+{
+ "C001": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Quote shows the ordinance putting Books I-III of Law 89 of 1896 into force on 16 July 1898. Source is a PR page transcription, not the gazette itself."
+ },
+ "C002": {
+  "supports": "yes",
+  "effect_correct": false,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Art. 14 text is shown. But the acts it lists (Art. 12(1)(i)-(vi) acts, gifts, bodily-binding contracts) are not taking a job or trading, so husband_veto on employment is not shown by Art. 14 alone; Art. 15 is the trade provision."
+ },
+ "C003": {
+  "supports": "yes",
+  "effect_correct": false,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Quote is Art. 14(1)(iii) verbatim. A contract binding the person is not clearly employment or trade, so the restricts/husband_veto effect is doubtful for this item."
+ },
+ "C004": {
+  "supports": "partly",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Art. 15 gives a permitted wife independent capacity for the business. The quote does not say who permits or that she lacks capacity otherwise; the husband link is inferred from Arts. 14 and 16."
+ },
+ "C005": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Art. 16 lets the husband revoke or limit the permission he gave, next to Art. 15 on business permission; a husband's veto under clause 1."
+ },
+ "C006": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Ume's commentary on Art. 16 gives the drapery-trade examples of later forbidding or limiting a permitted business; husband's veto over her trade."
+ },
+ "C007": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Quote (also in the C006 page text) says no evidence of unfitness is needed and the husband may revoke or limit entirely at will."
+ },
+ "C008": {
+  "supports": "partly",
+  "effect_correct": false,
+  "dates_supported": "none_recorded",
+  "translation_ok": "yes",
+  "reason": "Quote shows Art. 6 deeming a permitted minor or wife capable for the company's business. It does not say the husband permits, nor that this is the only route; it concerns unlimited partnership, not a general trade bar, so husband_veto is not shown. No date fields recorded."
+ },
+ "C009": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "yes",
+  "reason": "Quote states that a minor or wife carrying on trade must register; a registration duty, effect none is fine."
+ },
+ "C010": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Quote says the Constitution was enacted 3 Nov 1946 and valid as of 3 May 1947. 'Enacted' is taken as promulgation."
+ },
+ "C011": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Art. 2 of Law 74 of 1947 makes provisions restricting capacity as wife or mother inapplicable; in force with the Constitution per supplementary provision (C012, C010). The context shows promulgation text dated 18 April 1947, not the 19 April in the note; the header is not shown. The in-force date is supported."
+ },
+ "C012": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Supplementary provision says the Act is in force from the day the Constitution is enforced; 3 May 1947 follows from C010."
+ },
+ "C013": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Supplementary provision: the Act loses effect from 1 January Showa 23 (1948). The note's link to Law 222 taking effect that day is shown by C015, which the note does not name."
+ },
+ "C014": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "n/a",
+  "reason": "Footnote 26, attached to Art. 2, says it aimed at revising Arts. 14-16 of the old Code, which made married women quasi-incompetent. Dates follow from C010-C012."
+ },
+ "C015": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Supplementary Art. 1 of the Civil Code amendment text says it takes effect 1 January Showa 23 (1948)."
+ },
+ "C016": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Text of Law 222 shows 'Articles 14 to 18: deleted' and the Art. 19 amendments; the promulgation text is dated 22 Dec 1947; in force 1 Jan 1948 per C015."
+ },
+ "C017": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Supplementary Art. 5 of Law 222, with Art. 3 defining the old law and the Temporary Measures Act. It bars annulment of acts done in breach of old Art. 14(1); transitional, effect none."
+ },
+ "C018": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Context shows new Art. 752 in Law 222's rewritten Book IV, binding both spouses equally to cohabit, cooperate and assist; no restriction on work. In force 1 Jan 1948 per C015."
+ },
+ "C019": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Art. 11 of Law 223 deletes 'or a wife' from Commercial Code Arts. 5 and 6; in force 1 Jan 1948 per Art. 29 (C020)."
+ },
+ "C020": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Supplementary Art. 29 of Law 223 says it is in force from 1 January Showa 23 (1948)."
+ },
+ "C021": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "yes",
+  "reason": "A modern lawyer, paraphrasing Ume, says an employment contract would presumably breach the wife's duty to cohabit, so it needs her husband's permission under Art. 14(1)(iii). The claim keeps the hedge; it is secondary commentary, not primary text."
+ },
+ "C022": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "NDL reference answer says Art. 14 was deleted entirely when the new Constitution took effect in Showa 22. The year 1947 is shown; the note reconciles it with the 1948 formal deletion via other claims."
+ }
+}

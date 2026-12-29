@@ -1,0 +1,44 @@
+{
+ "C001": {
+  "supports": "partly",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "yes",
+  "reason": "Art. 5 shown referring women's capacity to trade to their personal status law (later repealed 17-05-1999). That the whole code imposed no husband-authorization rule is broader than the excerpt shows (only Arts. 2-10 visible); the 1883 date is not in the context."
+ },
+ "C002": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "yes",
+  "reason": "Supreme Court judgment of 3 July 1976 states the Hanafi school's most preferred opinions are applied by virtue of Art. 280 of Decree-Law 78 of 1931, in a personal status (custody) case."
+ },
+ "C003": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "yes",
+  "reason": "Judgment states the legislator kept Art. 280 and did not repeal it by the 1955 law abolishing sharia courts (numbered 452 in the text), and the 1976 court treats it as the applicable text."
+ },
+ "C004": {
+  "supports": "partly",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "n/a",
+  "reason": "Shows the Hanafi presumption that a working wife leaving without permission is disobedient, reversed by 'new laws'; context links obedience to maintenance. The 1985 date of the reform and that this applied in Egypt in a given period are not shown in the context."
+ },
+ "C005": {
+  "supports": "partly",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "n/a",
+  "reason": "Quote states a wife leaving the house without permission or good reason is disobedient and loses maintenance, but it is an undated general description: no period is shown, work is not mentioned (work could be a 'good reason'), and it is not tied to a written provision."
+ },
+ "C006": {
+  "supports": "partly",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Quote shows the High Order of 27 May 1897 containing the first sharia courts regulation, whose Art. 280 required judgments to follow the most preferred Hanafi opinions where it was silent. Entry into force before 1900 is not shown, only the order's date."
+ }
+}

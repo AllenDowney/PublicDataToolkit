@@ -1,0 +1,176 @@
+{
+ "claims": {
+  "C001": {
+   "id": "C001",
+   "agent": "Germany/verifier",
+   "url": "https://www.koeblergerhard.de/Fontes/BGBDR18961900.htm",
+   "doc_sha256": "b72655acdec5171c734ca7d427218acd1fdfdb946eaea51a9db9948e9e730a2c",
+   "doc_id": "Db72655acde",
+   "quote": "(Reichsgesetzblatt 1896, S. 195, Nr. 21, ausgegeben am 24.\n08. 1896, in Kraft seit 01. 01. 1900)",
+   "translation": "(Reich Law Gazette 1896, p. 195, no. 21, issued 24 August 1896, in force since 1 January 1900)",
+   "claim_type": "enactment",
+   "law": "Bürgerliches Gesetzbuch of 18 August 1896",
+   "effect": "none",
+   "rule_clause": "not_applicable",
+   "passage_date": null,
+   "promulgation_date": "1896-08",
+   "in_force_date": "1900-01-01",
+   "date_note": "Gazette issued 24 Aug 1896 (month recorded only).",
+   "source_type": "statute_text",
+   "supports": "The BGB was published in the Reichsgesetzblatt in August 1896 and entered into force on 1 January 1900."
+  },
+  "C002": {
+   "id": "C002",
+   "agent": "Germany/verifier",
+   "url": "https://www.koeblergerhard.de/Fontes/BGBDR18961900.htm",
+   "doc_sha256": "b72655acdec5171c734ca7d427218acd1fdfdb946eaea51a9db9948e9e730a2c",
+   "doc_id": "Db72655acde",
+   "quote": "§. 1358. Hat sich die Frau einem Dritten gegenüber zu einer von ihr in\nPerson zu bewirkenden Leistung verpflichtet, so kann der Mann das\nRechtsverhältniß ohne Einhaltung einer Kündigungsfrist kündigen, wenn er auf\nseinen Antrag von dem Vormundschaftsgerichte dazu ermächtigt worden ist. Das\nVormundschaftsgericht hat die Ermächtigung zu ertheilen, wenn sich ergiebt, daß\ndie Thätigkeit der Frau die ehelichen Interessen beeinträchtigt.",
+   "translation": "If the wife has bound herself to a third party to perform a service in person, the husband may terminate the relationship without notice if the guardianship court has authorized him on his application. The court must grant authorization if it appears that the wife's activity impairs the marital interests.",
+   "claim_type": "provision_in_force",
+   "law": "BGB (1896), § 1358",
+   "effect": "restricts",
+   "rule_clause": "husband_veto",
+   "passage_date": null,
+   "promulgation_date": null,
+   "in_force_date": null,
+   "date_note": "in force date: see C001",
+   "source_type": "statute_text",
+   "supports": "The BGB text lets the husband, with court authorization, terminate the wife's personal-service contract without notice."
+  },
+  "C003": {
+   "id": "C003",
+   "agent": "Germany/verifier",
+   "url": "https://www.gesetze-im-internet.de/gleichberg/BJNR006099957.html",
+   "doc_sha256": "48210b19a10ffd33c29fe78c8cab6fde8f7bdf51529e9b3ac547fdf1f0f81a5d",
+   "doc_id": "D48210b19a1",
+   "quote": "Dieses Gesetz tritt am 1. Juli 1958 in Kraft; Artikel 8 I. Nr. 3 Abs. 2 sowie Artikel 8 I. Nr. 4 und 5, soweit hierin auf Nr. 3 Abs. 2 verwiesen ist, treten jedoch am Tage nach der Verkündung in Kraft.",
+   "translation": "This law enters into force on 1 July 1958; Article 8 I no. 3 para. 2 and Article 8 I nos. 4 and 5, so far as they refer to no. 3 para. 2, enter into force the day after promulgation.",
+   "claim_type": "enactment",
+   "law": "Gleichberechtigungsgesetz of 18 June 1957 (BGBl. I S. 609), Art. 8 II no. 4",
+   "effect": "none",
+   "rule_clause": "not_applicable",
+   "passage_date": null,
+   "promulgation_date": null,
+   "in_force_date": "1958-07-01",
+   "date_note": "Law dated 18.06.1957 per document header (Ausfertigungsdatum); main part in force 1 July 1958.",
+   "source_type": "statute_text",
+   "supports": "The Gleichberechtigungsgesetz's main provisions entered into force on 1 July 1958."
+  },
+  "C004": {
+   "id": "C004",
+   "agent": "Germany/verifier",
+   "url": "https://www.bpb.de/system/files/pdf/RYBFES.pdf",
+   "doc_sha256": "08c063be13de39f5b94a7502d13edc3049cb89ec0c806e6fcbadeb9364304e23",
+   "doc_id": "D08c063be13",
+   "quote": "§ 1356 BGB (Haushaltsführung) \nFassung von 1958\nDie Frau führt den Haushalt in eigener Verant-\nwortung. Sie ist berechtigt, erwerbstätig zu sein, soweit\ndies mit ihren Pflichten in Ehe und Familie vereinbar ist.",
+   "translation": "§ 1356 BGB, version of 1958: The wife runs the household on her own responsibility. She is entitled to be gainfully employed so far as this is compatible with her duties in marriage and family.",
+   "claim_type": "provision_in_force",
+   "law": "BGB § 1356 as amended by Gleichberechtigungsgesetz 1957",
+   "effect": "creates_restriction",
+   "rule_clause": "condition_on_wife_only",
+   "passage_date": null,
+   "promulgation_date": null,
+   "in_force_date": "1958",
+   "date_note": "Secondary (Federal Agency for Civic Education teaching sheet), not the gazette text; exact day 1 July 1958 from C003. Quote shows 'Fassung von 1958'.",
+   "source_type": "government_publication",
+   "supports": "The 1958 version of BGB 1356 gave the wife (only) a right to be employed so far as compatible with her duties in marriage and family."
+  },
+  "C005": {
+   "id": "C005",
+   "agent": "Germany/verifier",
+   "url": "https://www.bpb.de/system/files/pdf/RYBFES.pdf",
+   "doc_sha256": "08c063be13de39f5b94a7502d13edc3049cb89ec0c806e6fcbadeb9364304e23",
+   "supports": "The 1977 version of BGB 1356 states that both spouses are entitled to be employed.",
+   "passage_date": null,
+   "claim_type": "context",
+   "in_force_date": null,
+   "rule_clause": "not_applicable",
+   "effect": "none",
+   "date_note": null,
+   "doc_id": "D08c063be13",
+   "source_type": "government_publication",
+   "translation": "§ 1356 BGB, version of 1977: The spouses regulate housekeeping by mutual agreement ... Both spouses are entitled to be gainfully employed.",
+   "promulgation_date": null,
+   "law": "BGB § 1356 as amended 1977",
+   "quote": "§ 1356 BGB \nFassung von 1977\nDie Ehegatten regeln die Haushaltsführung im eige-\nnen Einvernehmen. Ist die Haushaltsführung einem der\nEhegatten überlassen, so leitet dieser den Haushalt in\neigener Verantwortung. Beide Ehegatten sind berechtigt,\nerwerbstätig zu sein.",
+   "revisions": [
+    {
+     "supports": "The wife-only condition was replaced by a gender-neutral text in the 1977 version, after the period studied (so the 1958 text was the text through 1969 per this source)."
+    }
+   ]
+  },
+  "C009": {
+   "id": "C009",
+   "agent": "Germany/verifier",
+   "url": "http://servat.unibe.ch/dfr/bv003225.html",
+   "doc_sha256": "5ec62d2a51ef6685c89fa3b060085949bf7597a5fde2d36a9910ac7b57ffd724",
+   "doc_id": "D5ec62d2a51",
+   "quote": "Artikel 117 Absatz 1 GG ist insoweit wirksam, als er das dem Artikel 3 Absatz 2 GG entgegenstehende bürgerliche Recht auf dem Gebiete von Ehe und Familie mit Ablauf des 31. März 1953 außer Kraft setzt.",
+   "translation": "Article 117(1) GG is effective insofar as it repeals, at the end of 31 March 1953, civil law in the field of marriage and family that conflicts with Article 3(2) GG.",
+   "claim_type": "context",
+   "law": "Art. 117(1) GG; BVerfGE 3, 225 (18 Dec 1953)",
+   "effect": "none",
+   "rule_clause": "not_applicable",
+   "passage_date": null,
+   "promulgation_date": null,
+   "in_force_date": null,
+   "date_note": null,
+   "source_type": "court_decision",
+   "supports": "The Federal Constitutional Court held that civil law on marriage and family conflicting with Art. 3(2) GG lapsed at the end of 31 March 1953; it does not name BGB 1358 or say whether it conflicted."
+  }
+ },
+ "history": {
+  "status_at_start": {
+   "status": "restricted",
+   "claim_ids": [
+    "C001",
+    "C002"
+   ],
+   "explanation": "BGB in force 1 Jan 1900 (C001); section 1358 let the husband terminate the wife's personal-service contract without notice once authorized by the guardianship court, which had to authorize if her work impaired marital interests (C002). Husband's veto in the rule's sense even though court-mediated."
+  },
+  "changes": [],
+  "status_at_end": "restricted",
+  "notes": "Status is restricted throughout, but the ground changes on 1 July 1958. 1900 to 30 June 1958: husband's veto (BGB 1358; Plett, C006). 1 July 1958 to 1969: BGB 1356 as amended by the Gleichberechtigungsgesetz (in force 1 July 1958, C003): wife entitled to be employed only so far as compatible with her duties in marriage and family, a condition on the wife only (C004; source is a government teaching sheet quoting the 1958 version, not the gazette; I did not obtain the gazette text). Section 1358 was deleted from 1 July 1958 (C007). Version of 1977 is gender-neutral (C005); Plett says the housewife model underlay the BGB to 1 July 1977 (C008). Art. 117(1) GG: conflicting law lapsed at end of 31 March 1953 (BVerfGE 3, 225, C009). I found no source reading this as ending BGB 1358, and Plett treats 1358 as applying until 30 June 1958, so under rule 12 the restriction is coded as continuing to 1958; if a source showed 1358 lapsed in 1953, the status for 1 April 1953 to 30 June 1958 could be not restricted or disputed (old 1356(2) imposes only a duty to help in household and husband's business). Not checked: Berlin-specific adoption of the GleichberG in West Berlin (Allied reservations), transitional texts of 1918/1933/1945 (BGB continued, no source fetched), restrictions on married women civil servants (Beamtinnen celibacy rules), and occupation-specific bans. Husband's decision right (BGB 1354, 1896) noted as headship; its effect on work not coded separately. East Berlin/GDR (Family Code 1966) not examined. [Operator, 2026-12-28: claims C006–C008 were withdrawn because their source's terms forbid use with AI systems; the explanation's references to them no longer have support.]",
+  "open_questions": [
+   "Did BGB 1358 and the husband's decision right lapse on 1 April 1953 under Art. 117 GG? No source naming 1358 found.",
+   "How and when did the GleichberG apply in West Berlin (Allied reservation, adoption by Berlin law)?",
+   "Gazette text of BGB 1356 as amended in 1958 (only secondary quote)."
+  ]
+ },
+ "fetches": 10,
+ "refusals": [
+  {
+   "tool": "record_claim",
+   "reason": "promulgation_date 1896-08-18: the year 1896 is not in this quote. Record only dates a quote shows: set it to null, or record a claim whose quote shows the date and name it in date_note (for example 'in force date: see C005')."
+  },
+  {
+   "tool": "fetch_document",
+   "reason": "Network error: ConnectTimeout"
+  },
+  {
+   "tool": "fetch_document",
+   "reason": "HTTP 403; the site requires a human check"
+  },
+  {
+   "tool": "fetch_document",
+   "reason": "HTTP 404"
+  },
+  {
+   "tool": "record_claim",
+   "reason": "promulgation_date 1957-06-18: the year 1957 is not in this quote. Record only dates a quote shows: set it to null, or record a claim whose quote shows the date and name it in date_note (for example 'in force date: see C005')."
+  }
+ ],
+ "withdrawn": [
+  {
+   "claim_ids": [
+    "C006",
+    "C007",
+    "C008"
+   ],
+   "doc_id": "D860287d11f",
+   "reason": "source terms forbid use with AI systems",
+   "time": "2026-12-28T20:43:30+00:00"
+  }
+ ]
+}

@@ -1,0 +1,279 @@
+{
+ "claims": {
+  "C001": {
+   "id": "C001",
+   "agent": "Spain/verifier",
+   "url": "https://www.nreg.es/ojs/index.php/RDC/article/download/908/675/0",
+   "doc_sha256": "25a44c93b44e5dbcb00acc4374e307c047b180ce5a095af5ee86e43f77d48d88",
+   "doc_id": "D25a44c93b4",
+   "quote": "los Códigos de \nComercio de 1829 y de 1885 habían contemplado un régimen especial para la mujer \ncasada comerciante, que le permitía ejercer el comercio con autorización marital",
+   "translation": "The Commercial Codes of 1829 and 1885 had provided a special regime for the married woman merchant, which allowed her to trade with marital authorization.",
+   "claim_type": "provision_in_force",
+   "law": "Código de Comercio 1885, arts. 4-12 (original text)",
+   "effect": "restricts",
+   "rule_clause": "husband_veto",
+   "passage_date": null,
+   "promulgation_date": null,
+   "in_force_date": null,
+   "date_note": "Code of 1885 in force from 1885 (before 1900); this scholarly source states the 1885 rule; original article text not obtainable.",
+   "source_type": "scholarly",
+   "supports": "A scholarly article (Revista de Derecho Civil) states that the 1885 Commercial Code let a married woman trade only with marital authorization."
+  },
+  "C002": {
+   "id": "C002",
+   "agent": "Spain/verifier",
+   "url": "https://www.nreg.es/ojs/index.php/RDC/article/download/908/675/0",
+   "doc_sha256": "25a44c93b44e5dbcb00acc4374e307c047b180ce5a095af5ee86e43f77d48d88",
+   "doc_id": "D25a44c93b4",
+   "quote": "el Código de Comercio \nde 1885 convirtió en potestativa la inscripción de todo comerciante individual y admitió la autorización \nmarital presunta, por lo que instauró un sistema basado en la oposición del marido.",
+   "translation": "the Commercial Code of 1885 made registration of every individual merchant optional and admitted presumed marital authorization, thereby establishing a system based on the husband's opposition.",
+   "claim_type": "provision_in_force",
+   "law": "Código de Comercio 1885",
+   "effect": "restricts",
+   "rule_clause": "husband_veto",
+   "passage_date": null,
+   "promulgation_date": null,
+   "in_force_date": null,
+   "date_note": "1885 code; in force before the period.",
+   "source_type": "scholarly",
+   "supports": "The 1885 Code's system for the married woman merchant rested on presumed marital authorization and the husband's opposition."
+  },
+  "C003": {
+   "id": "C003",
+   "agent": "Spain/verifier",
+   "url": "https://vlex.es/vid/13-edad-repercusiones-4-codigo-comercio-346445",
+   "doc_sha256": "aa01c1473239e612b4b64b52fc4577198f56efcbc6a0e853f0adf8a086fda7cb",
+   "doc_id": "Daa01c14732",
+   "quote": "la mujer casada, mayor de veintiún años, puede ejercer el comercio con autorización de su marido (art. 6.° del C. de C). Se tratará de una capacidad condicionada",
+   "translation": "the married woman over twenty-one may trade with her husband's authorization (art. 6 of the Commercial Code). It is a conditioned capacity.",
+   "claim_type": "provision_in_force",
+   "law": "Código de Comercio 1885, art. 6 (as read in 1947)",
+   "effect": "restricts",
+   "rule_clause": "husband_veto",
+   "passage_date": null,
+   "promulgation_date": null,
+   "in_force_date": null,
+   "date_note": "Article in Revista Crítica de Derecho Inmobiliario no. 224, January 1947 (per document header); shows the rule still applied in 1947.",
+   "source_type": "scholarly",
+   "supports": "A 1947 legal article states the Commercial Code art. 6 allowed a married woman to trade only with her husband's authorization."
+  },
+  "C004": {
+   "id": "C004",
+   "agent": "Spain/verifier",
+   "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-1889-4763",
+   "doc_sha256": "f5f6fda80b4855932eba15a5cd5626ab853a393fe53e193ff4355a0733886259",
+   "doc_id": "Df5f6fda80b",
+   "quote": "Art. 61.\n\nTampoco puede la mujer, sin licencia o poder de su marido, adquirir por título oneroso ni lucrativo, enajenar sus bienes, ni obligarse, sino en los casos y con las limitaciones establecidas por la Ley.",
+   "translation": "Nor may the wife, without her husband's licence or power of attorney, acquire by onerous or lucrative title, dispose of her property, or bind herself, except in the cases and with the limits established by law.",
+   "claim_type": "provision_in_force",
+   "law": "Código Civil 1889, art. 61 (text as published, before the 1958 and 1975 reforms)",
+   "effect": "restricts",
+   "rule_clause": "husband_veto",
+   "passage_date": null,
+   "promulgation_date": null,
+   "in_force_date": null,
+   "date_note": "Código Civil published 1889; this BOE page presents the original text (e.g. 'sin licencia del Rey').",
+   "source_type": "statute_text",
+   "supports": "The original Civil Code barred the wife from acquiring, disposing or binding herself without her husband's licence (general capacity rule, which covers employment contracts)."
+  },
+  "C005": {
+   "id": "C005",
+   "agent": "Spain/verifier",
+   "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-1889-4763",
+   "doc_sha256": "f5f6fda80b4855932eba15a5cd5626ab853a393fe53e193ff4355a0733886259",
+   "doc_id": "Df5f6fda80b",
+   "quote": "Art. 57.\n\nEl marido debe proteger a la mujer, y ésta obedecer al marido.",
+   "translation": "The husband must protect the wife, and she must obey the husband.",
+   "claim_type": "provision_in_force",
+   "law": "Código Civil 1889, art. 57",
+   "effect": "none",
+   "rule_clause": "obedience_clause_no_effect",
+   "passage_date": null,
+   "promulgation_date": null,
+   "in_force_date": null,
+   "date_note": null,
+   "source_type": "statute_text",
+   "supports": "The Civil Code contained a general obedience clause; no legal consequence for her work is stated in this article."
+  },
+  "C006": {
+   "id": "C006",
+   "agent": "Spain/verifier",
+   "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-1961-14132",
+   "doc_sha256": "8a2fcd99bca6cbaadadb8ea2a31893205be52e49492c8844fd0c0714599393ac",
+   "rule_clause": "husband_veto",
+   "supports": "Ley 56/1961 kept marital authorization where a law required it, with only a court override for bad faith or abuse, so the veto continued in a softened form.",
+   "effect": "restricts",
+   "law": "Ley 56/1961, art. 5",
+   "doc_id": "D8a2fcd99bc",
+   "source_type": "statute_text",
+   "promulgation_date": null,
+   "passage_date": null,
+   "quote": "Cuando por ley se exija la autorización marital para el ejercicio de los derechos reconocidos en la presente, deberá constar en forma expresa, y, si fuere denegada, la oposición o negativa del marido no será eficaz cuando se declare judicialmente que ha sido hecha de mala fe o con abuso de derecho.",
+   "in_force_date": null,
+   "claim_type": "amendment_or_repeal",
+   "date_note": "Law of 22 July 1961, published BOE 24 July 1961; in force 1 January 1962 per final provision (see next claim).",
+   "translation": "When a law requires marital authorization for the exercise of the rights recognized in this law, it must be expressly given, and if denied, the husband's opposition or refusal is ineffective when it is judicially declared to have been made in bad faith or with abuse of right.",
+   "revisions": [
+    {
+     "passage_date": "1961-07-22",
+     "promulgation_date": "1961-07-22",
+     "in_force_date": "1962-01-01",
+     "date_note": "Law dated 22 July 1961 (title); in force 1 Jan 1962 per Disposición final primera, see C007."
+    }
+   ]
+  },
+  "C007": {
+   "id": "C007",
+   "agent": "Spain/verifier",
+   "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-1961-14132",
+   "doc_sha256": "8a2fcd99bca6cbaadadb8ea2a31893205be52e49492c8844fd0c0714599393ac",
+   "doc_id": "D8a2fcd99bc",
+   "quote": "Sigue siendo norma programática del Estado español, anunciada por la Declaración segunda del Fuero del Trabajo, la de «libertar a la mujer casada del taller y de la fábrica»",
+   "translation": "It remains a programmatic norm of the Spanish State, announced by the second Declaration of the Fuero del Trabajo, to 'free the married woman from the workshop and the factory'.",
+   "claim_type": "context",
+   "law": "Ley 56/1961 preamble; Fuero del Trabajo",
+   "effect": "none",
+   "rule_clause": "occupation_specific",
+   "passage_date": null,
+   "promulgation_date": null,
+   "in_force_date": null,
+   "date_note": null,
+   "source_type": "statute_text",
+   "supports": "The 1961 law's preamble describes the Fuero del Trabajo's aim of freeing married women from workshop and factory as a programmatic norm, not a prohibition."
+  },
+  "C008": {
+   "id": "C008",
+   "agent": "Spain/verifier",
+   "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-1961-14132",
+   "doc_sha256": "8a2fcd99bca6cbaadadb8ea2a31893205be52e49492c8844fd0c0714599393ac",
+   "doc_id": "D8a2fcd99bc",
+   "quote": "La presente Ley entrará en vigor el día uno de enero de mil novecientos sesenta y dos.",
+   "translation": "This Law will enter into force on 1 January 1962.",
+   "claim_type": "enactment",
+   "law": "Ley 56/1961, disposición final primera",
+   "effect": "none",
+   "rule_clause": "not_applicable",
+   "passage_date": null,
+   "promulgation_date": null,
+   "in_force_date": null,
+   "date_note": "Year written in words (mil novecientos sesenta y dos = 1962), day 'uno de enero' = 1 January.",
+   "source_type": "statute_text",
+   "supports": "Ley 56/1961 entered into force on 1 January 1962."
+  },
+  "C009": {
+   "id": "C009",
+   "agent": "Spain/verifier",
+   "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-1961-14132",
+   "doc_sha256": "8a2fcd99bca6cbaadadb8ea2a31893205be52e49492c8844fd0c0714599393ac",
+   "doc_id": "D8a2fcd99bc",
+   "quote": "La mujer podrá celebrar toda clase de contratos de trabajo.",
+   "translation": "The woman may enter into all kinds of labour contracts.",
+   "claim_type": "amendment_or_repeal",
+   "law": "Ley 56/1961, art. 4",
+   "effect": "removes_restriction",
+   "rule_clause": "husband_veto",
+   "passage_date": null,
+   "promulgation_date": null,
+   "in_force_date": null,
+   "date_note": "In force 1 Jan 1962 by the final provision (see claim on disposición final primera).",
+   "source_type": "statute_text",
+   "supports": "From 1962 a woman may make any labour contract, but art. 5 still preserves marital authorization where other laws require it."
+  },
+  "C010": {
+   "id": "C010",
+   "agent": "Spain/verifier",
+   "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-1975-9245",
+   "doc_sha256": "d3e39b549aba34dff0ade9c796e20dd7b2cf9d3a099118d65c2889a3ddf3dd40",
+   "doc_id": "Dd3e39b549a",
+   "quote": "Hay otra importante vertiente —la de la posible actuación de la mujer casada en la esfera mercantil— que tiene su regulación en el Código de Comercio inspirado en la misma limitada concepción general de la capacidad jurídica de la mujer casada que había recogido el Código Civil. Al reformarse hoy este último cuerpo legal, procede también modificar las normas del Código de Comercio",
+   "translation": "There is another important aspect, the possible action of the married woman in commercial matters, regulated in the Commercial Code, inspired by the same limited general conception of the married woman's legal capacity that the Civil Code had adopted. As the latter is reformed today, the rules of the Commercial Code must also be modified.",
+   "claim_type": "comprehensive_statement",
+   "law": "Ley 14/1975, preamble (VII)",
+   "effect": "restricts",
+   "rule_clause": "husband_veto",
+   "passage_date": null,
+   "promulgation_date": null,
+   "in_force_date": null,
+   "date_note": "Law of 2 May 1975, published BOE 5 May 1975 (document header); reform is after the period.",
+   "source_type": "statute_text",
+   "supports": "In 1975 the legislature described the Commercial Code regime for the married woman as still limited and in need of reform, so it was still in place before that law."
+  },
+  "C011": {
+   "id": "C011",
+   "agent": "Spain/verifier",
+   "url": "https://www.boe.es/buscar/doc.php?id=BOE-A-1975-9245",
+   "doc_sha256": "d3e39b549aba34dff0ade9c796e20dd7b2cf9d3a099118d65c2889a3ddf3dd40",
+   "doc_id": "Dd3e39b549a",
+   "quote": "eliminando también aquí el rigor de la vieja regla de la autoridad marital.",
+   "translation": "eliminating here too the rigor of the old rule of marital authority.",
+   "claim_type": "amendment_or_repeal",
+   "law": "Ley 14/1975, arts. 4-6 (Código de Comercio arts. 4, 6-12)",
+   "effect": "removes_restriction",
+   "rule_clause": "husband_veto",
+   "passage_date": null,
+   "promulgation_date": null,
+   "in_force_date": null,
+   "date_note": "Law of 2 May 1975, published BOE 5 May 1975 (document header); entry into force after the period.",
+   "source_type": "statute_text",
+   "supports": "Ley 14/1975 replaced the Commercial Code's marital-authority regime with a common rule for either spouse."
+  }
+ },
+ "history": {
+  "status_at_start": {
+   "status": "restricted",
+   "claim_ids": [
+    "C001",
+    "C002",
+    "C004"
+   ],
+   "explanation": "In 1900 the 1885 Commercial Code let a married woman trade only with her husband's authorization (presumed if he did not oppose, revocable by him), and the Civil Code art. 61 required his licence for her to acquire, dispose or bind herself. Husband's veto (rule 1). Original article text of the Commercial Code could not be fetched; relied on scholarly sources (C001, C002) for 1885."
+  },
+  "changes": [],
+  "status_at_end": "restricted",
+  "notes": "No change of status 1900-1969. Ley 56/1961 (in force 1 Jan 1962, C006-C008) gave women equal rights to work and to make labour contracts (art. 4), but art. 5 expressly kept marital authorization where a law requires it (with a court override for bad faith or abuse), and the Commercial Code authorization requirement continued (C003 for 1947; C010 and C011 for the situation until the 1975 reform). Under rule 1 a trade-only-with-husband's-authorization rule is a veto even if she is otherwise free to take a job, so the status stays restricted. Possible reading: from 1962 employment alone was unrestricted, but trade/commerce was not. Ley 14/1975 (2 May 1975, BOE 5 May 1975) ended it, after the period. Civil Code art. 57 obedience clause has no stated consequence for work (C005). Fuero del Trabajo aim to free married women from workshop and factory (C007) is programmatic; occupation limits not coded. Unverified: exact text of the Commercial Code arts. 4-12 in 1900 and in 1969 (no dated consolidated version fetched); the 1958 Civil Code reform (Ley 24 April 1958) was not read directly.",
+  "open_questions": [
+   "Original 1885 Commercial Code text of arts. 4-12 not quoted directly.",
+   "Whether Ley de Contrato de Trabajo 1944 art. 9 marital authorization applied until 1962 not checked.",
+   "Text of Civil Code arts. 61-62 after the 1958 reform not read."
+  ]
+ },
+ "fetches": 16,
+ "refusals": [
+  {
+   "tool": "fetch_document",
+   "reason": "HTTP 403; the site requires a human check"
+  },
+  {
+   "tool": "fetch_document",
+   "reason": "HTTP 403; the site requires a human check"
+  },
+  {
+   "tool": "fetch_document",
+   "reason": "HTTP 403; the site requires a human check"
+  },
+  {
+   "tool": "fetch_document",
+   "reason": "HTTP 404"
+  },
+  {
+   "tool": "fetch_document",
+   "reason": "HTTP 404"
+  },
+  {
+   "tool": "record_claim",
+   "reason": "in_force_date 1962-01-01: the year 1962 is not in this quote. Record only dates a quote shows: set it to null, or record a claim whose quote shows the date and name it in date_note (for example 'in force date: see C005')."
+  },
+  {
+   "tool": "record_claim",
+   "reason": "in_force_date 1962-01-01: the year 1962 is not in this quote. Record only dates a quote shows: set it to null, or record a claim whose quote shows the date and name it in date_note (for example 'in force date: see C005')."
+  },
+  {
+   "tool": "record_claim",
+   "reason": "passage_date 1975-05-02: the year 1975 is not in this quote. Record only dates a quote shows: set it to null, or record a claim whose quote shows the date and name it in date_note (for example 'in force date: see C005')."
+  },
+  {
+   "tool": "record_claim",
+   "reason": "passage_date 1975-05-02: the year 1975 is not in this quote. Record only dates a quote shows: set it to null, or record a claim whose quote shows the date and name it in date_note (for example 'in force date: see C005')."
+  }
+ ]
+}

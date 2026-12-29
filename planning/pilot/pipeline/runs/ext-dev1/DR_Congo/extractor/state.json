@@ -1,0 +1,470 @@
+{
+ "claims": {
+  "C001": {
+   "id": "C001",
+   "agent": "DR Congo/extractor",
+   "url": "https://www.memoireonline.com/10/09/2765/La-capacite-de-la-femme-mariee-en-matiere-du-travail-en-droit-franais-et-en-droit-congolais.html",
+   "doc_sha256": "129d5ec0e21859e4b6970bee4696acd1e9ae8fa81f905069af2fb6b8dcb1bf25",
+   "doc_id": "D129d5ec0e2",
+   "quote": "Ce régime fut organisé successivement par le décret de 1910, le décret du 16 mars 1922 et l'arrêté royal du 19 juillet 1954. Dans tous les cas, la femme mariée ne pouvait valablement conclure un contrat de travail qu'avec l'accord préalable de son mari ; cette autorisation pouvant être expresse ou tacite.",
+   "translation": "This regime [the labour contract of natives] was organised successively by the decree of 1910, the decree of 16 March 1922 and the royal order of 19 July 1954. In every case, the married woman could validly conclude a labour contract only with the prior agreement of her husband; this authorization could be express or tacit.",
+   "claim_type": "comprehensive_statement",
+   "law": "Colonial regime of the native labour contract: decree of 1910, decree of 16 March 1922, royal order of 19 July 1954",
+   "effect": "restricts",
+   "rule_clause": "husband_veto",
+   "passage_date": null,
+   "promulgation_date": null,
+   "in_force_date": null,
+   "date_note": "Dates of the three texts are given only as 1910, 16 March 1922 and 19 July 1954; entry-into-force dates not shown.",
+   "source_type": "scholarly",
+   "supports": "Under the 1910 decree, the 16 March 1922 decree and the 19 July 1954 royal order governing native labour contracts, a married native woman could validly conclude a labour contract only with her husband's prior (express or tacit) authorization."
+  },
+  "C002": {
+   "id": "C002",
+   "agent": "DR Congo/extractor",
+   "url": "https://www.memoireonline.com/10/09/2765/La-capacite-de-la-femme-mariee-en-matiere-du-travail-en-droit-franais-et-en-droit-congolais.html",
+   "doc_sha256": "129d5ec0e21859e4b6970bee4696acd1e9ae8fa81f905069af2fb6b8dcb1bf25",
+   "doc_id": "D129d5ec0e2",
+   "quote": "Aussi le rapport dudit Conseil pour le décret du 16 mars 1922 note-t-il que la commission a été unanime à supprimer la disposition du décret de 1910 qui permettait à l'autorité judiciaire de se substituer au mari et d'autoriser, contre le gré de celui-ci, la femme mariée à engager ses services à un maître européen.",
+   "translation": "Thus the report of the said [Colonial] Council on the decree of 16 March 1922 notes that the committee was unanimous in deleting the provision of the 1910 decree that allowed the judicial authority to take the husband's place and to authorize, against his will, the married woman to hire out her services to a European master.",
+   "claim_type": "amendment_or_repeal",
+   "law": "Decree of 16 March 1922 on the labour contract of natives (replacing the 1910 decree)",
+   "effect": "restricts",
+   "rule_clause": "husband_veto",
+   "passage_date": "1922-03-16",
+   "promulgation_date": null,
+   "in_force_date": null,
+   "date_note": "16 March 1922 is the decree's date as given in the quote; entry into force not shown.",
+   "source_type": "scholarly",
+   "supports": "The 16 March 1922 decree dropped the 1910 decree's provision letting a court authorize a married woman to work against her husband's will, so from 1922 the husband's authorization could not be overridden by a court."
+  },
+  "C003": {
+   "id": "C003",
+   "agent": "DR Congo/extractor",
+   "url": "https://www.memoireonline.com/10/09/2765/La-capacite-de-la-femme-mariee-en-matiere-du-travail-en-droit-franais-et-en-droit-congolais.html",
+   "doc_sha256": "129d5ec0e21859e4b6970bee4696acd1e9ae8fa81f905069af2fb6b8dcb1bf25",
+   "doc_id": "D129d5ec0e2",
+   "quote": "Aux termes de l'article 4 de cet arrêté royal : « la femme mariée, civilement ou religieusement ou suivant la coutume indigène, ne peut valablement engager ses services sans l'autorisation expresse ou tacite de son mari »",
+   "translation": "Under Article 4 of this royal order [of 1954]: 'a married woman, married civilly or religiously or according to native custom, may not validly hire out her services without the express or tacit authorization of her husband'.",
+   "claim_type": "provision_in_force",
+   "law": "Royal order (arrêté royal) of 19 July 1954 on the labour contract, Art. 4",
+   "effect": "restricts",
+   "rule_clause": "husband_veto",
+   "passage_date": null,
+   "promulgation_date": null,
+   "in_force_date": null,
+   "date_note": "Date of the royal order (19 July 1954): see C001.",
+   "source_type": "scholarly",
+   "supports": "Article 4 of the 1954 royal order provided that a married woman, however married, could not validly hire out her services without her husband's express or tacit authorization."
+  },
+  "C004": {
+   "id": "C004",
+   "agent": "DR Congo/extractor",
+   "url": "https://www.memoireonline.com/10/09/2765/La-capacite-de-la-femme-mariee-en-matiere-du-travail-en-droit-franais-et-en-droit-congolais.html",
+   "doc_sha256": "129d5ec0e21859e4b6970bee4696acd1e9ae8fa81f905069af2fb6b8dcb1bf25",
+   "doc_id": "D129d5ec0e2",
+   "quote": "Certes, aux termes de l'article 3 alinéa c du texte sous examen : « (...) la femme mariée peut valablement engager ses services, sauf opposition expresse du mari », laquelle opposition peut d'ailleurs être levée par le tribunal lorsque les circonstances et l'équité le justifient.",
+   "translation": "Indeed, under Article 3(c) of the text under examination [Ordinance-law 67/310 of 9 August 1967, Labour Code]: '(...) a married woman may validly hire out her services, unless her husband expressly objects', which objection may moreover be lifted by the court when circumstances and equity justify it.",
+   "claim_type": "provision_in_force",
+   "law": "Ordinance-law No. 67/310 of 9 August 1967 (Labour Code), Art. 3(c)",
+   "effect": "restricts",
+   "rule_clause": "husband_veto",
+   "passage_date": null,
+   "promulgation_date": null,
+   "in_force_date": null,
+   "date_note": "Date of the ordinance-law (9 August 1967): see C005.",
+   "source_type": "scholarly",
+   "supports": "Article 3(c) of the 1967 Labour Code let a married woman hire out her services unless her husband expressly objected, with the court able to lift the objection."
+  },
+  "C005": {
+   "id": "C005",
+   "agent": "DR Congo/extractor",
+   "url": "https://www.memoireonline.com/10/09/2765/La-capacite-de-la-femme-mariee-en-matiere-du-travail-en-droit-franais-et-en-droit-congolais.html",
+   "doc_sha256": "129d5ec0e21859e4b6970bee4696acd1e9ae8fa81f905069af2fb6b8dcb1bf25",
+   "doc_id": "D129d5ec0e2",
+   "quote": "C'est juste après l'indépendance que la RDC a connu une législation dense en matière du travail avec comme point de mire la promulgation du Code du travail en 1967 par l'ordonnance loi n° 67/310 du 9 août 1967. Cette législation est restée en vigueur jusqu'à la promulgation de la loi n° 015/2002 du 16 octobre 2002 portant nouveau code du travail.",
+   "translation": "Just after independence the DRC enacted dense labour legislation, centred on the promulgation of the Labour Code in 1967 by ordinance-law No. 67/310 of 9 August 1967. This legislation remained in force until the promulgation of law No. 015/2002 of 16 October 2002 on the new labour code.",
+   "claim_type": "dating_evidence",
+   "law": "Ordinance-law No. 67/310 of 9 August 1967 (Labour Code)",
+   "effect": "none",
+   "rule_clause": "not_applicable",
+   "passage_date": null,
+   "promulgation_date": "1967-08-09",
+   "in_force_date": null,
+   "date_note": "9 August 1967 is the date of the ordinance-law, described as its promulgation; separate entry-into-force date not shown.",
+   "source_type": "scholarly",
+   "supports": "The Labour Code was promulgated by ordinance-law 67/310 of 9 August 1967 and remained in force until the 2002 Labour Code."
+  },
+  "C006": {
+   "id": "C006",
+   "agent": "DR Congo/extractor",
+   "url": "https://www.droitcongolais.info/files/1.02.1.-Charte-coloniale-modifications---Resolutions-_Table-ronde-politique-du-20-fevrier-1960.pdf",
+   "doc_sha256": "b4f1b2a68b6e3b114c1693e725e987cf5843000c25a745390e4a65ed83bcebd9",
+   "doc_id": "Db4f1b2a68b",
+   "quote": "Les indigènes non immatriculés du Congo belge jouissent des droits civils qui leur sont reconnus par la législation de la colonie et par leurs coutumes en tant que celles-ci ne sont contraires ni à la législation ni à l'ordre public.",
+   "translation": "Non-registered natives of the Belgian Congo enjoy the civil rights recognised to them by the legislation of the colony and by their customs, insofar as these are contrary neither to legislation nor to public order.",
+   "claim_type": "context",
+   "law": "Colonial Charter (Loi sur le gouvernement du Congo belge) of 18 October 1908, Art. 4",
+   "effect": "none",
+   "rule_clause": "not_applicable",
+   "passage_date": null,
+   "promulgation_date": null,
+   "in_force_date": null,
+   "date_note": "Charter dated 18 October 1908 per the heading of the same document; not shown in this quote.",
+   "source_type": "statute_text",
+   "supports": "Under the Colonial Charter, non-registered natives (the default regime for a local woman) held civil rights under colonial legislation and their customs, while Belgians and registered Congolese had their personal status under their national law."
+  },
+  "C007": {
+   "id": "C007",
+   "agent": "DR Congo/extractor",
+   "url": "https://www.droitcongolais.info/files/1.02.1.-Charte-coloniale-modifications---Resolutions-_Table-ronde-politique-du-20-fevrier-1960.pdf",
+   "doc_sha256": "b4f1b2a68b6e3b114c1693e725e987cf5843000c25a745390e4a65ed83bcebd9",
+   "doc_id": "Db4f1b2a68b",
+   "quote": "36. Les décrets, règlements et autres actes en vigueur dans la colonie conservent leur force obligatoire, sauf les dispositions qui sont contraires à la présente loi et qui sont abrogées.",
+   "translation": "36. The decrees, regulations and other acts in force in the colony keep their binding force, except provisions contrary to this law, which are repealed.",
+   "claim_type": "context",
+   "law": "Colonial Charter of 18 October 1908, Art. 36",
+   "effect": "none",
+   "rule_clause": "not_applicable",
+   "passage_date": null,
+   "promulgation_date": null,
+   "in_force_date": null,
+   "date_note": null,
+   "source_type": "statute_text",
+   "supports": "At the 1908 annexation by Belgium, the decrees of the Congo Free State (including the 1888 decree on service contracts) kept their binding force."
+  },
+  "C008": {
+   "id": "C008",
+   "agent": "DR Congo/extractor",
+   "url": "https://www.kaowarsom.be/documents/BOC/BOEIC1888.pdf",
+   "doc_sha256": "d548b2f6cb51c7425f639e01617406ffe675dca5020896362642cbaaa981ac05",
+   "law": "Decree of 8 November 1888 on service contracts between blacks and non-natives, Art. 9",
+   "claim_type": "provision_in_force",
+   "passage_date": null,
+   "translation": "All points not stipulated in the contracts are governed by local customs, insofar as they are not contrary to public order, to the principles of liberty enshrined in the General Act of the Berlin Conference, or to the provisions of this decree.",
+   "promulgation_date": null,
+   "supports": "Article 9 of the 1888 decree referred points not settled in a service contract to local customs, within the limits of public order and the decree.",
+   "rule_clause": "not_applicable",
+   "in_force_date": null,
+   "doc_id": "Dd548b2f6cb",
+   "quote": "Tous les points qui ne seraient pas stipulés dans les contrats sont réglés par les coutumes locales, en tant qu'elles n'ont rien de contraire à l'ordre public, aux principes de liberté consacrés par l'Acte Général de la Conférence de Berlin, ni aux dispositions du présent décret",
+   "date_note": "Decree date: see C009.",
+   "effect": "none",
+   "source_type": "official_gazette",
+   "revisions": [
+    {
+     "date_note": "Decree date: see C008."
+    }
+   ]
+  },
+  "C009": {
+   "id": "C009",
+   "agent": "DR Congo/extractor",
+   "url": "https://www.kaowarsom.be/documents/BOC/BOEIC1888.pdf",
+   "doc_sha256": "d548b2f6cb51c7425f639e01617406ffe675dca5020896362642cbaaa981ac05",
+   "doc_id": "Dd548b2f6cb",
+   "quote": "est chargé de l’exécution du présent décret qui entrera en vigueur ce jour. Donné à Bruxelles, le 8 novembre 1888.",
+   "translation": "[...] is charged with executing this decree, which enters into force this day. Given at Brussels, 8 November 1888.",
+   "claim_type": "enactment",
+   "law": "Decree of 8 November 1888 on the hire or service contract between blacks and non-natives (B.O. 1888, p. 270)",
+   "effect": "none",
+   "rule_clause": "not_applicable",
+   "passage_date": "1888-11-08",
+   "promulgation_date": null,
+   "in_force_date": "1888-11-08",
+   "date_note": null,
+   "source_type": "official_gazette",
+   "supports": "The Congo Free State decree on service contracts between blacks and non-natives was given on 8 November 1888 and entered into force that day."
+  },
+  "C010": {
+   "id": "C010",
+   "agent": "DR Congo/extractor",
+   "url": "https://bib.kuleuven.be/rbib/collectie/archieven/boeken/sohier-traitecoutumiercongo-1954.pdf",
+   "doc_sha256": "8b133d9d9ccf8972d59e5a26352ccc87ab4813be73c24462ca55b05f803ef3aa",
+   "doc_id": "D8b133d9d9c",
+   "quote": "En réalité coutume indigène signifie droit indigène. On peut l'ap­ peler droit coutumier, mais dans le sens de droit non écrit.",
+   "translation": "In reality 'native custom' means native law. It can be called customary law, but in the sense of unwritten law.",
+   "claim_type": "context",
+   "law": "Native customary law of the Belgian Congo (Sohier, Traité élémentaire de droit coutumier du Congo belge, 1954)",
+   "effect": "none",
+   "rule_clause": "not_applicable",
+   "passage_date": null,
+   "promulgation_date": null,
+   "in_force_date": null,
+   "date_note": null,
+   "source_type": "scholarly",
+   "supports": "The customary law that governed non-registered natives of the Congo was unwritten law."
+  },
+  "C011": {
+   "id": "C011",
+   "agent": "DR Congo/extractor",
+   "url": "https://www.memoireonline.com/03/23/13985/De-la-rupture-du-contrat-de-travail-pour-motif-conomique-en-droit-congolais.html",
+   "doc_sha256": "8887d5f561bfcd94eca9ffb5ec6bc8358b8506b3267888f56576f86c45e36c44",
+   "effect": "none",
+   "doc_id": "D8887d5f561",
+   "passage_date": "1910-08-17",
+   "in_force_date": "1910",
+   "source_type": "scholarly",
+   "translation": "The rules on recruitment and hire of services of natives were laid down in the Decree of 17 August 1910.",
+   "law": "Decree of 17 August 1910 on the hire of services and recruitment of native workers",
+   "supports": "The decree on the hire of services and recruitment of native workers is dated 17 August 1910.",
+   "quote": "Le statut du recrutement et du louage de service des autochtones fut élaboré dans le Décret du 17 aout 1910.",
+   "rule_clause": "not_applicable",
+   "claim_type": "dating_evidence",
+   "promulgation_date": null,
+   "date_note": "The quote gives only the decree's date, 17 August 1910. The in-force date is recorded to the year as a bound (on or after 17 August 1910); the exact entry into force is not shown and could fall later.",
+   "revisions": [
+    {
+     "in_force_date": null,
+     "date_note": "17 August 1910 is the decree's date; entry-into-force date not shown."
+    }
+   ]
+  },
+  "C012": {
+   "id": "C012",
+   "agent": "DR Congo/extractor",
+   "url": "https://www.memoireonline.com/03/23/13985/De-la-rupture-du-contrat-de-travail-pour-motif-conomique-en-droit-congolais.html",
+   "doc_sha256": "8887d5f561bfcd94eca9ffb5ec6bc8358b8506b3267888f56576f86c45e36c44",
+   "doc_id": "D8887d5f561",
+   "quote": "mais le premier code du travail était promulgué le 1 février 1961 qui marque la présence de droit dualiste ou la femme mariée ne recherche pas l'autorisation maritale à moins que ce dernier s'y oppose",
+   "translation": "but the first labour code was promulgated on 1 February 1961, which marks [...] the married woman does not seek marital authorization unless the husband objects",
+   "claim_type": "provision_in_force",
+   "law": "Labour legislation promulgated 1 February 1961 (first post-independence labour code)",
+   "effect": "restricts",
+   "rule_clause": "husband_veto",
+   "passage_date": null,
+   "promulgation_date": "1961-02-01",
+   "in_force_date": null,
+   "date_note": "1 February 1961 is given as the promulgation date; entry into force not shown.",
+   "source_type": "scholarly",
+   "supports": "Under the labour legislation promulgated on 1 February 1961, a married woman did not need marital authorization to work unless her husband objected."
+  },
+  "C013": {
+   "id": "C013",
+   "agent": "DR Congo/extractor",
+   "url": "https://www.crigpug-ucg.org/index.php/pirig/article/download/186/250/292",
+   "doc_sha256": "b01abf760aa6da0c086a085d5b08d8a5592d5951ea4ea54c51deca9f7a7f1095",
+   "doc_id": "Db01abf760a",
+   "quote": "En ce qui concerne le code de commerce, il y a lieu de citer l’article 4 du décret du 02/08/1913 portant code de commerce qui soumet la femme mariée qui veut être commerçante à une autorisation préalable de son mari.",
+   "translation": "As regards the commercial code, one should cite Article 4 of the decree of 2 August 1913 on the commercial code, which subjects a married woman who wishes to be a trader to the prior authorization of her husband.",
+   "claim_type": "provision_in_force",
+   "law": "Decree of 2 August 1913 (Commercial Code), Art. 4",
+   "effect": "restricts",
+   "rule_clause": "husband_veto",
+   "passage_date": "1913-08-02",
+   "promulgation_date": null,
+   "in_force_date": null,
+   "date_note": "2 August 1913 is the date of the decree; entry into force not shown.",
+   "source_type": "scholarly",
+   "supports": "Article 4 of the Commercial Code decree of 2 August 1913 required a married woman who wished to be a trader to have her husband's prior authorization."
+  },
+  "C014": {
+   "id": "C014",
+   "agent": "DR Congo/extractor",
+   "url": "https://www.crigpug-ucg.org/index.php/pirig/article/download/186/250/292",
+   "doc_sha256": "b01abf760aa6da0c086a085d5b08d8a5592d5951ea4ea54c51deca9f7a7f1095",
+   "doc_id": "Db01abf760a",
+   "quote": "Le code du travail de 1967 a consacré la capacité de la femme mariée de conclure le contrat de travail  sans l’autorisation maritale .Cette liberté ou cette capacité était limitée   car le mari pouvait à tout moment s’opposer au travail de l’épouse.",
+   "translation": "The 1967 Labour Code established the married woman's capacity to conclude a labour contract without marital authorization. This freedom or capacity was limited, because the husband could at any time object to his wife's work.",
+   "claim_type": "comprehensive_statement",
+   "law": "Ordinance-law No. 67/310 of 9 August 1967 (Labour Code), Art. 3(c)",
+   "effect": "restricts",
+   "rule_clause": "husband_veto",
+   "passage_date": null,
+   "promulgation_date": null,
+   "in_force_date": null,
+   "date_note": "Date of the ordinance-law: see C005.",
+   "source_type": "scholarly",
+   "supports": "Under the 1967 Labour Code the husband could at any time object to his wife's work, so her capacity to contract for employment was limited by his objection."
+  },
+  "C015": {
+   "id": "C015",
+   "agent": "DR Congo/extractor",
+   "url": "http://www.droitcongolais.info/files/151.05.86A-Ordonnance-du-14-mai-1886_Principe-a-suivre-dans-les-decisions-judiciaires.pdf",
+   "doc_sha256": "a5cebab6d6b59b6f7886b1beab8bb5aa9656bb5583c8ee273b23768a8df2a403",
+   "doc_id": "Da5cebab6d6",
+   "quote": "14 mai 1886. - ORDONNANCE DE L'ADMINISTRATEUR GÉNÉRAL AU CONGO - Principes à suivre dans les décisions judiciaires. (B.A., 1886, pp. 188 et 189) Art. 1 er. - Quand la matière n'est pas prévue par un décret, un arrêté ou une ordonnance déjà promulgués, les contestations qui sont de la compétence des tribunaux du Congo seront jugées d'après les coutumes locales, les principes généraux du droit et l'équité.",
+   "translation": "14 May 1886. Ordinance of the Administrator General in the Congo: principles to follow in judicial decisions (B.A. 1886, pp. 188-189). Art. 1. When the matter is not provided for by a decree, order or ordinance already promulgated, disputes within the jurisdiction of the courts of the Congo shall be judged according to local customs, the general principles of law and equity.",
+   "claim_type": "provision_in_force",
+   "law": "Ordinance of the Administrator General of 14 May 1886 on principles to follow in judicial decisions, Art. 1",
+   "effect": "none",
+   "rule_clause": "not_applicable",
+   "passage_date": "1886-05-14",
+   "promulgation_date": null,
+   "in_force_date": null,
+   "date_note": "14 May 1886 is the ordinance's date; entry into force not shown.",
+   "source_type": "statute_text",
+   "supports": "The 14 May 1886 ordinance directed Congo courts, where no decree, order or ordinance applied, to decide by local customs, general principles of law and equity."
+  },
+  "C016": {
+   "id": "C016",
+   "agent": "DR Congo/extractor",
+   "url": "https://webapps.ilo.org/public/libdoc/ilo/P/09602/09602(1922-6-4)591-618.pdf",
+   "doc_sha256": "53830c6c8a15de0e2dd6192132c941801f245b2d08da2957f141bc8aaccce257",
+   "doc_id": "D53830c6c8a",
+   "quote": "The Belgian Decree issued on 16 March 1922 (41) is interesting in its application to emigration inasmuch as its terms apply not only to contracts which natives of the Congo, but also to those which natives of neighbouring colonies, may conclude with any employer in the Congo, whether native or not, who pays personal taxes other than the native tax (\"civilised \" employers). The general terms of the Decree prohibit natives who are under the guardianship of official or private organisations, also married native women, from hiring out their services except with the author­ isation of their guardianship authority or husband, ás the case may be.",
+   "translation": null,
+   "claim_type": "provision_in_force",
+   "law": "Decree of 16 March 1922 on the employment contract between natives and 'civilised' employers (Belgian Congo)",
+   "effect": "restricts",
+   "rule_clause": "husband_veto",
+   "passage_date": "1922-03-16",
+   "promulgation_date": null,
+   "in_force_date": null,
+   "date_note": "16 March 1922 is the date the decree was issued; entry into force not shown.",
+   "source_type": "international_or_ngo_report",
+   "supports": "The Belgian Congo decree issued on 16 March 1922 prohibited married native women from hiring out their services to 'civilised' employers without their husband's authorization."
+  },
+  "C017": {
+   "id": "C017",
+   "agent": "DR Congo/extractor",
+   "url": "https://presidence.cd/uploads/files/3358f681f26f509e659ac7ea60d5105f.pdf",
+   "doc_sha256": "a2bdb3a22c84454b2f286227b453943f45468d47f9d8be882527814640f158a6",
+   "doc_id": "Da2bdb3a22c",
+   "quote": "2.— Les lois, décrets et ordonnances législatives, leurs mesures d’exécution ainsi que toutes dispositions règlementaires, existant au 30 juin 1960 restent en vigueur tant qu’ils n’auront pas été expressément abrogés.",
+   "translation": "2. Laws, decrees and legislative ordinances, their implementing measures and all regulatory provisions existing on 30 June 1960 remain in force until they are expressly repealed.",
+   "claim_type": "context",
+   "law": "Loi fondamentale of 19 May 1960 on the structures of the Congo, Art. 2",
+   "effect": "none",
+   "rule_clause": "not_applicable",
+   "passage_date": null,
+   "promulgation_date": null,
+   "in_force_date": null,
+   "date_note": "The Loi fondamentale is dated 19 May 1960 (heading of the same document); the quote shows the continuity date 30 June 1960 (independence).",
+   "source_type": "statute_text",
+   "supports": "At independence the colonial decrees and regulations existing on 30 June 1960, including the native labour-contract rules, remained in force until expressly repealed."
+  },
+  "C018": {
+   "id": "C018",
+   "agent": "DR Congo/extractor",
+   "url": "https://www.memoireonline.com/10/09/2765/La-capacite-de-la-femme-mariee-en-matiere-du-travail-en-droit-franais-et-en-droit-congolais.html",
+   "doc_sha256": "129d5ec0e21859e4b6970bee4696acd1e9ae8fa81f905069af2fb6b8dcb1bf25",
+   "doc_id": "D129d5ec0e2",
+   "quote": "Cet article se conformait ainsi à l'esprit des dispositions du code civil congolais livre 1 er , notamment à l'article 122 qui stipulait que « la femme [mariée] doit obtenir l'autorisation de son mari pour tous les actes juridiques dans lesquels elle s'oblige à une prestation qu'elle doit effectuer en personne »",
+   "translation": "This article thus conformed to the spirit of the Congolese Civil Code, Book I, in particular Article 122, which provided that 'the [married] woman must obtain her husband's authorization for all legal acts in which she binds herself to a performance she must carry out in person'.",
+   "claim_type": "provision_in_force",
+   "law": "Congolese Civil Code, Book I (decree of 4 May 1895), Art. 122",
+   "effect": "restricts",
+   "rule_clause": "husband_veto",
+   "passage_date": null,
+   "promulgation_date": null,
+   "in_force_date": null,
+   "date_note": "Undated in the quote; Book I was enacted by decree of 4 May 1895.",
+   "source_type": "scholarly",
+   "supports": "Article 122 of Book I of the Congolese Civil Code required a married woman to obtain her husband's authorization for every legal act binding her to a personal performance, which covers a labour contract."
+  },
+  "C019": {
+   "id": "C019",
+   "agent": "DR Congo/extractor",
+   "url": "https://www.memoireonline.com/10/09/2765/La-capacite-de-la-femme-mariee-en-matiere-du-travail-en-droit-franais-et-en-droit-congolais.html",
+   "doc_sha256": "129d5ec0e21859e4b6970bee4696acd1e9ae8fa81f905069af2fb6b8dcb1bf25",
+   "doc_id": "D129d5ec0e2",
+   "quote": "Ce décret régissait le contrat d'emploi et ne concernait que les européens, les seuls capables de conclure un tel contrat. Dans l'esprit de ce texte, la femme mariée de nationalité belge n'avait pas besoin de l'autorisation maritale pour prester, ni pour intenter les actions nées du contrat d'emploi.",
+   "translation": "This decree [of 25 June 1949] governed the employment contract and concerned only Europeans, the only ones capable of concluding such a contract. In the spirit of this text, a married woman of Belgian nationality did not need marital authorization to work, nor to bring actions arising from the employment contract.",
+   "claim_type": "context",
+   "law": "Decree of 25 June 1949 on the employment contract (Europeans only)",
+   "effect": "none",
+   "rule_clause": "not_applicable",
+   "passage_date": null,
+   "promulgation_date": null,
+   "in_force_date": null,
+   "date_note": null,
+   "source_type": "scholarly",
+   "supports": "The 1949 decree on the employment contract applied only to Europeans and did not require a married Belgian woman to have marital authorization to work."
+  }
+ },
+ "history": {
+  "status_at_start": {
+   "status": "unknown",
+   "claim_ids": [
+    "C009",
+    "C008",
+    "C015",
+    "C010"
+   ],
+   "explanation": "On 1 January 1900 Kinshasa (Léopoldville) was governed by the Congo Free State. A local woman was a native, not under the Civil Code regime for non-natives. The written law governing her hire of services to a non-native employer was the decree of 8 November 1888 (in force that day, C009). Its text contains no rule on married women or on a husband's authorization, but its Art. 9 sends every point not stipulated in the contract to local customs (C008). The ordinance of 14 May 1886 likewise directed courts to decide matters not covered by decree according to local customs, general principles of law and equity (C015). These are statutory referrals to customary law (rule 6, question a), but customary law was unwritten (C010), and I found no source establishing what the customs' rule was on a married woman hiring out her services without her husband. So the status before the 1910 decree cannot be settled: the written decree did not restrict her, but the referred customary law may have. Coded unknown rather than not restricted."
+  },
+  "changes": [
+   {
+    "in_force_date": "1910",
+    "passage_date": "1910-08-17",
+    "to_status": "restricted",
+    "law": "Decree of 17 August 1910 on the hire of services and recruitment of native workers",
+    "claim_ids": [
+     "C011",
+     "C001",
+     "C002"
+    ],
+    "explanation": "The decree of 17 August 1910 (C011) set the regime of the native labour contract. Under it, and under the decrees that replaced it, a married native woman could validly conclude a labour contract only with her husband's prior express or tacit authorization (C001). The 1910 decree let a court authorize her against the husband's will (C002), which still counts as a husband's veto under rule 1. Entry-into-force date not found: the decree is dated 17 August 1910, and the change falls between that date and the end of 1910 at the earliest; I could not read the Bulletin officiel 1910 (pp. 688-706), so the exact date is unverified and could fall later.",
+    "confidence": "medium"
+   }
+  ],
+  "status_at_end": "restricted",
+  "notes": "Restriction stays in force through every later text to 31 December 1969. (1) The decree of 16 March 1922 replaced the 1910 decree. It barred married native women from hiring out their services without their husband's authorization (C016, ILO 1922), and it dropped the 1910 option of a court overriding the husband (C002). (2) The royal order of 19 July 1954, Art. 4: a married woman, whether married civilly, religiously or by native custom, could not validly hire out her services without her husband's express or tacit authorization (C003, C001). (3) Independence, 30 June 1960: Art. 2 of the Loi fondamentale of 19 May 1960 kept all laws, decrees and regulations existing on 30 June 1960 in force until expressly repealed (C017). Earlier, Art. 36 of the 1908 Colonial Charter had kept Free State decrees in force at annexation (C007). (4) A student thesis reports a labour code promulgated on 1 February 1961, under which a married woman needed no authorization unless her husband objected (C012). That is still a husband's veto. The source is weak and I did not verify the 1961 text; it doesn't change the status either way. (5) Ordinance-law 67/310 of 9 August 1967 (Labour Code), Art. 3(c): 'la femme mariée peut valablement engager ses services, sauf opposition expresse du mari', and a court could lift the objection (C004, C014). This is a husband's veto under rule 1. The code stayed in force until 2002 (C005), so the status at 31 December 1969 is restricted. Regime notes: from 1908, non-registered natives held civil rights under colonial legislation and their customs (C006, Colonial Charter Art. 4). Belgians, registered Congolese and foreigners had their personal status under their national law. For Europeans and registered Congolese, Civil Code Book I Art. 122 required a married woman to have her husband's authorization for any legal act binding her to a personal performance (C018). However, the decree of 25 June 1949 on the employment contract, which applied only to Europeans, did not require a married Belgian woman to have marital authorization (C019). The Commercial Code decree of 2 August 1913, Art. 4, required a married woman trader to have her husband's prior authorization (C013); I did not establish whether it applied to non-registered native women. The Congo Free State Civil Code Book I (decree of 4 May 1895) was not shown to apply to natives in 1900. Several colonial texts (1910 and 1922 decrees, 1954 royal order) are known here only through secondary sources (a 2006 UNIKIN licence thesis and the ILO's International Labour Review, 1922), not their gazette text.",
+  "open_questions": [
+   "What was the customary-law rule, under the 1886 ordinance and Art. 9 of the 1888 decree, on a married native woman hiring out her services without her husband (status 1900-1910)?",
+   "Exact entry-into-force date of the decree of 17 August 1910 (B.O. 1910, pp. 688-706).",
+   "Did the 1913 Commercial Code's marital-authorization rule apply to non-registered native women?",
+   "Text and date of the 1 February 1961 labour legislation reported by a secondary source."
+  ]
+ },
+ "fetches": 21,
+ "refusals": [
+  {
+   "tool": "record_claim",
+   "reason": "The quote is not in the archived text of this document. Copy it exactly (the part not found begins: 'Notre Administrateur Général du Département des Affaires Étrangères, ayant la Ju')."
+  },
+  {
+   "tool": "fetch_document",
+   "reason": "Document too large."
+  },
+  {
+   "tool": "record_claim",
+   "reason": "The quote is not in the archived text of this document. Copy it exactly (the part not found begins: \"En réalité coutume indigène signifie droit indigène. On peut l'appeler droit cou\")."
+  },
+  {
+   "tool": "record_claim",
+   "reason": "The quote is not in the archived text of this document. Copy it exactly (the part not found begins: 'En réalité coutume indigène signifie droit indigène. On peut l’appeler droit cou')."
+  },
+  {
+   "tool": "fetch_document",
+   "reason": "HTTP 404"
+  },
+  {
+   "tool": "find_in_document",
+   "reason": "No document HTTP. Fetch it first."
+  },
+  {
+   "tool": "fetch_document",
+   "reason": "Network error: ConnectError"
+  },
+  {
+   "tool": "find_in_document",
+   "reason": "No document Network. Fetch it first."
+  },
+  {
+   "tool": "fetch_document",
+   "reason": "HTTP 403; the site requires a human check"
+  },
+  {
+   "tool": "fetch_document",
+   "reason": "Document too large."
+  },
+  {
+   "tool": "fetch_document",
+   "reason": "HTTP 404"
+  },
+  {
+   "tool": "fetch_document",
+   "reason": "Network error: ConnectError"
+  },
+  {
+   "tool": "record_claim",
+   "reason": "passage_date 1886-05-14: the year 1886 is not in this quote. Record only dates a quote shows: set it to null, or record a claim whose quote shows the date and name it in date_note (for example 'in force date: see C005')."
+  },
+  {
+   "tool": "check_history",
+   "reason": "Change 1: cite at least one claim whose quote shows the in-force date 1910 (and records it as in_force_date)."
+  }
+ ]
+}

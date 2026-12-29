@@ -1,0 +1,135 @@
+{
+ "C001": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "yes",
+  "reason": "Quote states native married woman needed husband's prior express or tacit agreement under all three texts."
+ },
+ "C002": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Council report notes the committee deleted the 1910 court-substitution provision; decree date 16 March 1922 shown."
+ },
+ "C003": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "yes",
+  "reason": "Art. 4 text quoted, covering civil, religious and customary marriage."
+ },
+ "C004": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "yes",
+  "reason": "Art. 3(c) quoted with express husband objection and court lifting; a veto even if court can lift."
+ },
+ "C005": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Quote gives promulgation by ordinance-law of 9 Aug 1967 and force until the 2002 code."
+ },
+ "C006": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "yes",
+  "reason": "Art. 4 context shows both limbs: Belgians/registered under national law, non-registered natives under colonial legislation and custom."
+ },
+ "C007": {
+  "supports": "partly",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "yes",
+  "reason": "Art. 36 shows existing acts kept force, but the quote does not name the 1888 decree on service contracts."
+ },
+ "C008": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "yes",
+  "reason": "Art. 9 text quoted; customs apply to unstipulated points within stated limits."
+ },
+ "C009": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Quote says decree enters into force this day, given 8 November 1888."
+ },
+ "C010": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "yes",
+  "reason": "Sohier says native custom is native law, unwritten (oral) law."
+ },
+ "C011": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Decree of 17 August 1910 on native recruitment and hire of services; in-force recorded only as a year bound."
+ },
+ "C012": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Quote: code promulgated 1 Feb 1961, wife needs no authorization unless husband objects (veto remains)."
+ },
+ "C013": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Quote names Art. 4 of decree of 02/08/1913 requiring husband's prior authorization for a wife to trade."
+ },
+ "C014": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "yes",
+  "reason": "Quote says 1967 code gave capacity without authorization but husband could object at any time."
+ },
+ "C015": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Ordinance of 14 May 1886 Art. 1 quoted; local customs, general principles, equity where no enactment applies."
+ },
+ "C016": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "n/a",
+  "reason": "ILO text says the 16 March 1922 decree prohibits married native women hiring out services without husband's authorization."
+ },
+ "C017": {
+  "supports": "partly",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "yes",
+  "reason": "Art. 2 keeps existing laws, decrees and regulations in force from 30 June 1960; native labour-contract rules are not named in the quote."
+ },
+ "C018": {
+  "supports": "partly",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "yes",
+  "reason": "Art. 122 text is quoted, but the context does not show that Book I applied to local native women, nor its 1895 enactment."
+ },
+ "C019": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "yes",
+  "reason": "Quote says 1949 decree concerned only Europeans and Belgian wife needed no marital authorization; effect none correct for local women."
+ }
+}

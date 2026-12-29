@@ -1,0 +1,138 @@
+{
+ "claims": {
+  "C001": {
+   "id": "C001",
+   "agent": "DR Congo/verifier",
+   "url": "https://www.memoireonline.com/10/09/2765/La-capacite-de-la-femme-mariee-en-matiere-du-travail-en-droit-franais-et-en-droit-congolais.html",
+   "doc_sha256": "129d5ec0e21859e4b6970bee4696acd1e9ae8fa81f905069af2fb6b8dcb1bf25",
+   "doc_id": "D129d5ec0e2",
+   "quote": "Ce régime fut organisé successivement par le\ndécret de 1910, le décret du 16 mars 1922 et\nl'arrêté royal du 19 juillet 1954.\n\nDans tous les cas, la femme mariée ne pouvait\nvalablement conclure un contrat de travail qu'avec l'accord préalable de\nson mari ; cette autorisation pouvant être expresse ou tacite.",
+   "translation": "This regime was organized successively by the 1910 decree, the decree of 16 March 1922 and the royal order of 19 July 1954. In all cases, the married woman could validly conclude an employment contract only with her husband's prior agreement, express or tacit.",
+   "claim_type": "provision_in_force",
+   "law": "Decree of 1910; Decree of 16 March 1922 (native employment contracts, Belgian Congo)",
+   "effect": "restricts",
+   "rule_clause": "husband_veto",
+   "passage_date": null,
+   "promulgation_date": "1922-03-16",
+   "in_force_date": "1910",
+   "date_note": "Secondary source (thesis); 1910 year only, exact 1910 date and 1922 entry-into-force not shown. 1922 decree dated 16 March 1922 per quote.",
+   "source_type": "scholarly",
+   "supports": "A scholarly source states that the 1910 decree, the decree of 16 March 1922 and the 1954 royal order on native employment contracts required the married woman to have her husband's prior express or tacit agreement."
+  },
+  "C002": {
+   "id": "C002",
+   "agent": "DR Congo/verifier",
+   "url": "https://www.memoireonline.com/10/09/2765/La-capacite-de-la-femme-mariee-en-matiere-du-travail-en-droit-franais-et-en-droit-congolais.html",
+   "doc_sha256": "129d5ec0e21859e4b6970bee4696acd1e9ae8fa81f905069af2fb6b8dcb1bf25",
+   "doc_id": "D129d5ec0e2",
+   "quote": "C'est juste après l'indépendance que la RDC a\nconnu une législation dense en matière du travail avec comme\npoint de mire la promulgation du Code du travail en 1967 par l'ordonnance loi\nn° 67/310 du 9 août 1967. Cette législation est restée\nen vigueur jusqu'à la promulgation de la loi n° 015/2002 du 16\noctobre 2002",
+   "translation": "The 1967 Labour Code, ordonnance-loi 67/310 of 9 August 1967, remained in force until law 015/2002 of 16 October 2002.",
+   "claim_type": "dating_evidence",
+   "law": "Ordonnance-loi 67/310 of 9 Aug 1967",
+   "effect": "none",
+   "rule_clause": "not_applicable",
+   "passage_date": null,
+   "promulgation_date": "1967-08-09",
+   "in_force_date": null,
+   "date_note": "Source: scholarly thesis.",
+   "source_type": "scholarly",
+   "supports": "The 1967 Labour Code stayed in force until the 2002 labour code, so it covered 1967 to 1969."
+  },
+  "C003": {
+   "id": "C003",
+   "agent": "DR Congo/verifier",
+   "url": "https://www.memoireonline.com/10/09/2765/La-capacite-de-la-femme-mariee-en-matiere-du-travail-en-droit-franais-et-en-droit-congolais.html",
+   "doc_sha256": "129d5ec0e21859e4b6970bee4696acd1e9ae8fa81f905069af2fb6b8dcb1bf25",
+   "doc_id": "D129d5ec0e2",
+   "quote": "Cet article se conformait ainsi à l'esprit des\ndispositions du code civil congolais livre 1\ner\n, notamment à\nl'article 122 qui stipulait que « \nla femme [mariée] doit\nobtenir l'autorisation de son mari pour tous les actes juridiques dans lesquels\nelle s'oblige à une prestation qu'elle doit effectuer en\npersonne\n »",
+   "translation": "Art. 122 of Book I of the Congolese civil code: the married woman must obtain her husband's authorization for all legal acts obliging her to a personal performance.",
+   "claim_type": "provision_in_force",
+   "law": "Code civil congolais, Livre I, art. 122",
+   "effect": "restricts",
+   "rule_clause": "husband_veto",
+   "passage_date": null,
+   "promulgation_date": null,
+   "in_force_date": null,
+   "date_note": "No date shown; secondary source; applicability to local women not established.",
+   "source_type": "scholarly",
+   "supports": "A scholarly source quotes art. 122 of civil code Book I requiring marital authorization for acts obliging the wife to personal performance."
+  },
+  "C004": {
+   "id": "C004",
+   "agent": "DR Congo/verifier",
+   "url": "https://www.memoireonline.com/10/09/2765/La-capacite-de-la-femme-mariee-en-matiere-du-travail-en-droit-franais-et-en-droit-congolais.html",
+   "doc_sha256": "129d5ec0e21859e4b6970bee4696acd1e9ae8fa81f905069af2fb6b8dcb1bf25",
+   "doc_id": "D129d5ec0e2",
+   "quote": "Aux termes de l'article 4 de cet arrêté\nroyal : « \nla femme mariée, civilement ou\nreligieusement ou suivant la coutume indigène, ne peut valablement\nengager ses services sans l'autorisation expresse ou tacite de son\nmari\n »",
+   "translation": "Under article 4 of this royal order: 'the married woman, civilly or religiously or according to native custom, cannot validly engage her services without the express or tacit authorization of her husband.'",
+   "claim_type": "provision_in_force",
+   "law": "Arrêté royal du 19 juillet 1954, art. 4",
+   "effect": "restricts",
+   "rule_clause": "husband_veto",
+   "passage_date": null,
+   "promulgation_date": "1954-07-19",
+   "in_force_date": null,
+   "date_note": "promulgation date: see C001 (quote names the royal order of 19 July 1954); entry into force not shown.",
+   "source_type": "scholarly",
+   "supports": "A scholarly source quotes article 4 of the royal order requiring a married native woman's husband's authorization to engage her services."
+  },
+  "C005": {
+   "id": "C005",
+   "agent": "DR Congo/verifier",
+   "url": "https://www.memoireonline.com/10/09/2765/La-capacite-de-la-femme-mariee-en-matiere-du-travail-en-droit-franais-et-en-droit-congolais.html",
+   "doc_sha256": "129d5ec0e21859e4b6970bee4696acd1e9ae8fa81f905069af2fb6b8dcb1bf25",
+   "doc_id": "D129d5ec0e2",
+   "quote": "Certes, aux termes de l'article 3 alinéa c du texte\nsous examen : « \n(...) la femme mariée peut\nvalablement engager ses services, sauf opposition expresse du\nmari\n », laquelle opposition peut d'ailleurs être\nlevée par le tribunal lorsque les circonstances et\nl'équité le justifient.",
+   "translation": "Under article 3(c): '(...) the married woman may validly engage her services, unless her husband expressly objects', which objection may be lifted by the court when circumstances and equity justify it.",
+   "claim_type": "provision_in_force",
+   "law": "Ordonnance-loi n° 67/310 du 9 août 1967 (Code du travail), art. 3(c)",
+   "effect": "restricts",
+   "rule_clause": "husband_veto",
+   "passage_date": null,
+   "promulgation_date": "1967-08-09",
+   "in_force_date": null,
+   "date_note": "promulgation date: see C002; entry into force not shown.",
+   "source_type": "scholarly",
+   "supports": "A scholarly source quotes art. 3(c) of the 1967 Labour Code letting a husband expressly object to his wife's engagement, lifted only by a court."
+  }
+ },
+ "history": {
+  "status_at_start": {
+   "status": "unknown",
+   "claim_ids": [],
+   "explanation": "On 1 January 1900 the Etat Independant du Congo governed Leopoldville. I found no written text on a married local woman's employment capacity for 1900-1909; customary law (an 1886 ordinance referring courts to local custom) probably governed her, but I did not establish what that custom said, so the status is unknown."
+  },
+  "changes": [
+   {
+    "in_force_date": "1910",
+    "passage_date": null,
+    "to_status": "restricted",
+    "law": "Decree of 1910 on native employment contracts (B.O. Congo belge, 17 Aug 1910 per search lead only)",
+    "claim_ids": [
+     "C001"
+    ],
+    "explanation": "A thesis states that the 1910 decree, then the 16 March 1922 decree and the 19 July 1954 royal order, required a married native woman to have her husband's prior express or tacit agreement to a labour contract. Only a secondary source was available, and the exact 1910 in-force date is not shown.",
+    "confidence": "low"
+   }
+  ],
+  "status_at_end": "restricted",
+  "notes": "Restriction continues: 1922 decree and 1954 royal order art. 4 (C001, C004), then 1967 Code du travail art. 3(c) (C005): wife may engage services unless husband expressly objects, court may lift (husband's veto, so restricted). C002 shows the 1967 code stayed in force past 1969. Civil code Book I art. 122 (C003 recorded: marital authorization for personal-performance acts) applied to the wider regime. European women: decree of 25 June 1949 on the contrat d'emploi reportedly needed no marital authorization (secondary, not recorded). Independence 1960 transition (Loi fondamentale continuity) not verified. All sources secondary; no primary gazette text fetched.",
+  "open_questions": [
+   "Primary text of the 1910 decree (B.O. 1910 pp. 688-706) and exact in-force date.",
+   "What status applied 1900-1909 under the Etat Independant du Congo.",
+   "Transitional text at 30 June 1960 keeping colonial law in force.",
+   "Exact in-force date of the 1967 Code du travail (Moniteur congolais 15 Aug 1967)."
+  ]
+ },
+ "fetches": 3,
+ "refusals": [
+  {
+   "tool": "record_claim",
+   "reason": "promulgation_date 1954-07-19: the year 1954 is not in this quote. Record only dates a quote shows: set it to null, or record a claim whose quote shows the date and name it in date_note (for example 'in force date: see C005')."
+  },
+  {
+   "tool": "record_claim",
+   "reason": "promulgation_date 1967-08-09: the year 1967 is not in this quote. Record only dates a quote shows: set it to null, or record a claim whose quote shows the date and name it in date_note (for example 'in force date: see C005')."
+  }
+ ]
+}

@@ -1,0 +1,37 @@
+{
+ "C001": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Context places these texts under the native labour-contract regime (indigenes), distinct from the European contrat d'emploi; in all cases the married woman needed her husband's prior express or tacit agreement. A husband's veto even where the 1910 decree allowed a court override. The 1922 decree date is shown; 1910 is shown only as the decree's year, not an exact entry-into-force date, as the date note says."
+ },
+ "C002": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Context states the 1967 Code (ord.-loi 67/310 of 9 Aug 1967) remained in force until law 015/2002 of 16 Oct 2002, so it covers 1967-1969. The promulgation date is shown."
+ },
+ "C003": {
+  "supports": "partly",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "yes",
+  "reason": "The source quotes art. 122 (in the past tense, 'stipulait') requiring marital authorization for acts of personal performance, which reaches employment contracts. The context doesn't show when the provision was in force, or that Civil Code Book I applied to native women by default rather than only to Europeans/non-natives."
+ },
+ "C004": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Art. 4 of the royal order of 19 July 1954 is quoted: a married woman (civil, religious or customary marriage) can't validly engage her services without her husband's authorization. It applies to native women, so a husband's veto. The 19 July 1954 date is shown in C001's quote; entry into force isn't shown."
+ },
+ "C005": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Art. 3(c) of the 1967 Labour Code is quoted: a married woman may engage her services unless her husband expressly objects, and a court may lift the objection. This is a husband's veto under rule 1 even with a court override. The 9 Aug 1967 promulgation is shown in C002's quote."
+ }
+}

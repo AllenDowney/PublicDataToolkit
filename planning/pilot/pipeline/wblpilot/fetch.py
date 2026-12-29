@@ -29,6 +29,16 @@ BLOCKED_HOSTS = [
     "tradingeconomics.com",
     "theglobaleconomy.com",
     "knoema.com",
+    # Terms forbid any use with AI systems (Nomos eLibrary footer, found 2026-12-28).
+    "inlibra.com",
+    "nomos-elibrary.de",
+]
+
+# A document whose text forbids use with AI systems is refused and not archived.
+AI_PROHIBITION = [
+    r"(KI-Systemen|KI-Modellen|Generativen\s+Sprachmodellen).{0,80}untersagt|untersagt.{0,200}(KI-Systemen|KI-Modellen)",
+    r"(prohibit|forbid|not\s+permitted|may\s+not\s+be\s+used).{0,120}(artificial\s+intelligence|AI\s+systems?|machine\s+learning|language\s+models?)",
+    r"(artificial\s+intelligence|AI\s+systems?|language\s+models?).{0,80}(is|are)\s+(strictly\s+)?(prohibited|forbidden|not\s+permitted)",
 ]
 
 # Tertiary sources: leads, never evidence. A claim citing one is refused.
@@ -130,6 +140,10 @@ class FetchLayer:
         if len(text.strip()) < 200:
             self._log(agent=agent, url=url, final_url=final_url, outcome="empty", content_type=ctype)
             raise FetchError("The page has almost no extractable text (it may need JavaScript, or be a scanned image).")
+        if any(re.search(pat, text, re.I | re.S) for pat in AI_PROHIBITION):
+            self._log(agent=agent, url=url, final_url=final_url, outcome="refused_terms")
+            raise FetchError("This document's terms forbid its use with AI systems, so it can't be used. "
+                             "Don't rely on what you read in it; find another source.")
         sha = hashlib.sha256(text.encode()).hexdigest()
         doc_id = "D" + sha[:10]
         snap = self.snap_dir / f"{sha}.txt"

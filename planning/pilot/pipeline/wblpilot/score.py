@@ -41,7 +41,7 @@ def score_history(history, spans):
         s, unc = report_year_status(history, y)
         rows.append((y, s, bench_status(spans, y), unc))
     agree = sum(s == b for _, s, b, _ in rows)
-    unknown = sum(s in ("unknown", "disputed") for _, s, b, _ in rows)
+    unknown = sum(s in ("unknown", "disputed", "no_written_law") for _, s, b, _ in rows)
     found = []
     agent_changes = [(report_year_of_change(c["in_force_date"]), c["to_status"], c["in_force_date"], c["law"])
                      for c in history["changes"]]

@@ -1,0 +1,281 @@
+{
+ "claims": {
+  "C001": {
+   "id": "C001",
+   "agent": "France/verifier",
+   "url": "https://jahis.law.nagoya-u.ac.jp/lawdb/l/fr_18070910com_1868",
+   "doc_sha256": "5a0dd6ff922ebc28b84b9a3ab4e0e276e8f38d9935df874f046b2f044cc3d83c",
+   "doc_id": "D5a0dd6ff92",
+   "quote": "La femme ne peut être marchande publique, sans le consentement de son mari.",
+   "translation": "A wife may not be a public merchant without her husband's consent.",
+   "claim_type": "provision_in_force",
+   "law": "Code de commerce (1807), art. 4 (1868 annotated edition)",
+   "effect": "restricts",
+   "rule_clause": "husband_veto",
+   "passage_date": null,
+   "promulgation_date": null,
+   "in_force_date": null,
+   "date_note": "Text from an 1868 annotated edition of the Code de commerce; it shows the law in 1868, not 1900. See C002 on the history of art. 4 to 1965.",
+   "source_type": "statute_text",
+   "supports": "Art. 4 of the Code de commerce, as printed in an 1868 edition, required the husband's consent for a wife to be a merchant."
+  },
+  "C002": {
+   "id": "C002",
+   "agent": "France/verifier",
+   "url": "https://www.senat.fr/rap/1981-1982/i1981_1982_0316.pdf",
+   "doc_sha256": "13011558123a1b20a1c9e12eb971a44c91e6401c25ee7efb6574cfc5cdefb4e0",
+   "doc_id": "D1301155812",
+   "quote": "Dans le Code civil de 1804, la femme mariée, incapable\njuridiquement, devait solliciter l'autorisation de son mari pour être\n« marchande publique » ou pour exercer une quelconque activité\nprofessionnelle ; aucun recours n'était ouvert à la femme en cas\nde refus de son mari.",
+   "translation": "Under the Civil Code of 1804 the married woman, legally incapable, had to seek her husband's authorization to be a 'public merchant' or to pursue any occupation; she had no recourse if he refused.",
+   "claim_type": "comprehensive_statement",
+   "law": "Code civil (1804) and Code de commerce art. 4, as described in Senate report no. 316 (1981-1982)",
+   "effect": "restricts",
+   "rule_clause": "husband_veto",
+   "passage_date": null,
+   "promulgation_date": null,
+   "in_force_date": null,
+   "date_note": "Describes the 1804 regime; the report does not say that nothing changed before 1938 (see C003 on 1907).",
+   "source_type": "government_publication",
+   "supports": "A French Senate report states that under the 1804 Civil Code a wife needed her husband's authorization to be a merchant or to pursue any occupation, with no recourse."
+  },
+  "C003": {
+   "id": "C003",
+   "agent": "France/verifier",
+   "url": "https://www.senat.fr/rap/1981-1982/i1981_1982_0316.pdf",
+   "doc_sha256": "13011558123a1b20a1c9e12eb971a44c91e6401c25ee7efb6574cfc5cdefb4e0",
+   "doc_id": "D1301155812",
+   "quote": "la loi du 22 septembre 1942 a\ndécidé, en raison des circonstances exceptionnelles de l'époque ,\nque la femme pourrait exercer un commerce séparé sans avoir à\ndemander l'autorisation de son mari ; celui-ci avait néanmoins la\nfaculté d'exercer, en sa qualité de chef de famille, un droit d'oppo­\nsition",
+   "translation": "The law of 22 September 1942 decided, because of the exceptional circumstances of the time, that the wife could carry on a separate trade without asking her husband's authorization; he nevertheless had the power, as head of the family, to exercise a right of opposition.",
+   "claim_type": "amendment_or_repeal",
+   "law": "Loi du 22 septembre 1942, amending Code de commerce art. 4",
+   "effect": "restricts",
+   "rule_clause": "husband_veto",
+   "passage_date": null,
+   "promulgation_date": "1942-09-22",
+   "in_force_date": null,
+   "date_note": "22 September 1942 is the law's date as shown in the quote; entry into force (3-4 November 1942 per consolidated-version dating on a secondary site) not shown here.",
+   "source_type": "government_publication",
+   "supports": "The law of 22 September 1942 replaced authorization with a husband's right of opposition to his wife's separate trade."
+  },
+  "C004": {
+   "id": "C004",
+   "agent": "France/verifier",
+   "url": "https://gdroit.fr/droit-de-la-famille/lautonomie-professionnelle-des-epoux-regime-juridique-art-223-c-civ/",
+   "doc_sha256": "99a05be4e736430ef3f9b0ee9603e1654983476fa7afa188aa2e022ab821e15c",
+   "doc_id": "D99a05be4e7",
+   "quote": "Du 1er février 1966 au 1er juillet 1986\n\nLa femme a le droit d'exercer une profession sans le consentement de son mari, et elle peut toujours, pour les besoins de cette profession, aliéner et obliger seule ses biens personnels en pleine propriété.",
+   "translation": "From 1 February 1966 to 1 July 1986: The wife has the right to practise a profession without her husband's consent, and may always, for the needs of that profession, dispose of and bind her personal property alone.",
+   "claim_type": "provision_in_force",
+   "law": "Code civil, art. 223 (version from the law of 13 July 1965)",
+   "effect": "removes_restriction",
+   "rule_clause": "not_applicable",
+   "passage_date": null,
+   "promulgation_date": null,
+   "in_force_date": "1966-02-01",
+   "date_note": null,
+   "source_type": "scholarly",
+   "supports": "Art. 223 of the Civil Code, in the version in force from 1 February 1966 to 1 July 1986 (a secondary site reproducing the consolidated versions), gave the wife the right to practise a profession without her husband's consent."
+  },
+  "C005": {
+   "id": "C005",
+   "agent": "France/verifier",
+   "url": "https://gdroit.fr/droit-de-la-famille/lautonomie-professionnelle-des-epoux-vue-generale-art-223-c-civ/",
+   "doc_sha256": "96b583c653bbf2c1054e2b8d5fac138e129772a582c87659df93017ace4ccd8c",
+   "doc_id": "D96b583c653",
+   "quote": "Article 216\n\ndu \ncode civil\nen vigueur depuis le 1er février 1966\n\nChaque époux a la pleine capacité de droit ; mais ses droits et pouvoirs peuvent être limités par l'effet du régime matrimonial et des dispositions du présent chapitre.",
+   "translation": "Article 216 of the Civil Code, in force since 1 February 1966: Each spouse has full legal capacity; but their rights and powers may be limited by the effect of the matrimonial regime and the provisions of this chapter.",
+   "claim_type": "provision_in_force",
+   "law": "Code civil, art. 216 (law of 13 July 1965)",
+   "effect": "does_not_restrict",
+   "rule_clause": "same_for_both_spouses",
+   "passage_date": null,
+   "promulgation_date": null,
+   "in_force_date": "1966-02-01",
+   "date_note": null,
+   "source_type": "scholarly",
+   "supports": "From 1 February 1966 art. 216 gave each spouse full legal capacity, limited only by the matrimonial regime and the chapter's provisions."
+  },
+  "C006": {
+   "id": "C006",
+   "agent": "France/verifier",
+   "url": "https://officedelaportedemars-reims.notaires.fr/article-le-statut-de-la-femme-dans-le-code-civil-de-1804-a-nos-jours-6.html",
+   "doc_sha256": "c0ec1cfe1361bc0fb7b83ee46a0917af3ebcc0d7f65b2b4bd71723ed4e7c7ca0",
+   "doc_id": "Dc0ec1cfe13",
+   "quote": "Mais l’autorisation du mari est nécessaire pour l’exercice d’une profession, le chef de famille peut retirer cette autorisation à tout moment",
+   "translation": "But the husband's authorization is necessary for the exercise of a profession, and the head of the family can withdraw it at any time.",
+   "claim_type": "comprehensive_statement",
+   "law": "Loi du 13 juillet 1907 (earnings of the married woman); Code civil",
+   "effect": "restricts",
+   "rule_clause": "husband_veto",
+   "passage_date": null,
+   "promulgation_date": null,
+   "in_force_date": null,
+   "date_note": "Secondary source (notaries' history page) describing the position after the law of 13 July 1907; the page's sentence names the 1907 law but the quote chosen does not show a date.",
+   "source_type": "scholarly",
+   "supports": "A notaries' history of the Civil Code says that after the 1907 law the husband's authorization was still needed for a wife to exercise a profession and could be withdrawn at any time."
+  },
+  "C007": {
+   "id": "C007",
+   "agent": "France/verifier",
+   "url": "http://paternet.fr/1938/02/18/loi-portant-modifications-des-textes-du-code-civil-relatifs-a-la-capacite-de-la-femme-mariee/",
+   "doc_sha256": "0c9adac82a4670947352298452ba5e45660a8a42db51ffae67a82d5eb3d7c305",
+   "doc_id": "D0c9adac82a",
+   "quote": "Grâce aux catholiques sociaux, il détient un droit de veto sur l’exercice professionnel de son épouse et il est désigné comme « chef de la famille ».",
+   "translation": "Thanks to the social Catholics, he holds a right of veto over his wife's professional activity and is designated 'head of the family'.",
+   "claim_type": "amendment_or_repeal",
+   "law": "Loi du 18 février 1938 portant modification des textes du code civil relatifs à la capacité de la femme mariée",
+   "effect": "restricts",
+   "rule_clause": "husband_veto",
+   "passage_date": null,
+   "promulgation_date": null,
+   "in_force_date": null,
+   "date_note": "Secondary source (p@ternet), a post dated 18 February 1938 about the law's promulgation; the Gdroit pages (C004 context) give 20 February 1938 as the start of the post-1938 art. 213 text.",
+   "source_type": "other",
+   "supports": "The 1938 law, which removed the wife's need for authorization, left the husband a veto over her professional activity."
+  },
+  "C008": {
+   "id": "C008",
+   "agent": "France/verifier",
+   "url": "https://www.senat.fr/rap/1981-1982/i1981_1982_0316.pdf",
+   "doc_sha256": "13011558123a1b20a1c9e12eb971a44c91e6401c25ee7efb6574cfc5cdefb4e0",
+   "passage_date": null,
+   "translation": "...the law of 13 July 1965 reforming matrimonial regimes gave the married woman the freedom to carry on the commercial activity of her choice.",
+   "promulgation_date": "1965-07-13",
+   "source_type": "government_publication",
+   "rule_clause": "husband_veto",
+   "supports": "The law of 13 July 1965 gave the married woman freedom to carry on the commercial activity of her choice.",
+   "date_note": "The report says the law abolished the husband's right of opposition (preceding sentence). Entry into force 1 February 1966: see C004 and C005.",
+   "doc_id": "D1301155812",
+   "claim_type": "amendment_or_repeal",
+   "quote": "13 juillet 1965 portant réforme des régimes matrimoniaux a accordé\nà la femme mariée la liberté d'exercer l'activité commerciale de\nson choix.",
+   "effect": "removes_restriction",
+   "law": "Loi n° 65-570 du 13 juillet 1965 portant réforme des régimes matrimoniaux",
+   "in_force_date": null,
+   "revisions": [
+    {
+     "supports": "The law of 13 July 1965 gave the married woman freedom to carry on the commercial activity of her choice, ending the husband's opposition."
+    }
+   ]
+  }
+ },
+ "history": {
+  "status_at_start": {
+   "status": "restricted",
+   "claim_ids": [
+    "C001",
+    "C002",
+    "C006"
+   ],
+   "explanation": "On 1 January 1900 a married woman needed her husband's consent to be a merchant (Code de commerce art. 4) and, per a Senate report and a notaries' history, his authorization to exercise a profession, which he could withdraw (husband's veto). The 1907 law gave her control of her earnings but left the authorization requirement. Sources for the 1900 position are secondary or a later edition of the commercial code; the 1900 text itself was not retrieved."
+  },
+  "changes": [
+   {
+    "in_force_date": "1966-02-01",
+    "passage_date": "1965-07-13",
+    "to_status": "not_restricted",
+    "law": "Loi n° 65-570 du 13 juillet 1965 portant réforme des régimes matrimoniaux (Code civil art. 216, 223; Code de commerce art. 4)",
+    "claim_ids": [
+     "C004",
+     "C005",
+     "C008"
+    ],
+    "explanation": "The 1965 law removed the husband's right of opposition. Art. 223 from 1 February 1966: the wife may practise a profession without her husband's consent; art. 216 gives each spouse full capacity. The 1938 and 1942 laws replaced authorization with a right of opposition (C007, C003), which is still a husband's veto, so the status did not change in 1938 or 1942.",
+    "confidence": "medium"
+   }
+  ],
+  "status_at_end": "not_restricted",
+  "notes": "Intermediate steps: law of 18 Feb 1938 (art. 216 husband may oppose separate profession; court may override; opposition makes her professional engagements voidable), law of 22 Sept 1942 (art. 223 opposition extended to commerce; in force from 3-4 Nov 1942 per secondary sites). Both are still a husband's veto under rule 1 even though a court may authorize her. Paris was under occupation and Vichy 1940-44; no source found that the 1944-45 liberation ordinances voided the 1942 law, and later versions show the 1942 text in force to 1965. Art. 213 (1938-1970) made the husband head of the family: an obedience/headship clause, recorded only. After 1 Feb 1966 art. 223 (to 1 July 1986) confirms no restriction through 1969; the continuity quote is from a secondary site reproducing consolidated texts, not Legifrance, which was blocked. I could not retrieve primary texts of the 1938, 1942 or 1965 laws or the 1900 code text; the 1900 and 1938-65 readings rest on secondary or government-report sources. Gdroit gives the 1938 law as 13 Feb (error; other sources give 18 Feb 1938).",
+  "open_questions": [
+   "Primary text of arts. 216 (1938) and 223 (1942) not quoted from the gazette.",
+   "Exact wording of Code de commerce art. 4 in 1900 (only an 1868 edition seen).",
+   "Whether commercial wives were free of a veto between 1938 and 22 Sept 1942 (does not change status)."
+  ]
+ },
+ "fetches": 33,
+ "refusals": [
+  {
+   "tool": "fetch_document",
+   "reason": "HTTP 403; the site requires a human check"
+  },
+  {
+   "tool": "fetch_document",
+   "reason": "Network error: ConnectError"
+  },
+  {
+   "tool": "fetch_document",
+   "reason": "HTTP 502"
+  },
+  {
+   "tool": "fetch_document",
+   "reason": "Network error: ConnectError"
+  },
+  {
+   "tool": "fetch_document",
+   "reason": "HTTP 403; the site requires a human check"
+  },
+  {
+   "tool": "fetch_document",
+   "reason": "HTTP 429; the site requires a human check"
+  },
+  {
+   "tool": "fetch_document",
+   "reason": "HTTP 502"
+  },
+  {
+   "tool": "fetch_document",
+   "reason": "HTTP 429; the site requires a human check"
+  },
+  {
+   "tool": "fetch_document",
+   "reason": "HTTP 502"
+  },
+  {
+   "tool": "fetch_document",
+   "reason": "HTTP 502"
+  },
+  {
+   "tool": "fetch_document",
+   "reason": "HTTP 502"
+  },
+  {
+   "tool": "fetch_document",
+   "reason": "HTTP 403; the site requires a human check"
+  },
+  {
+   "tool": "fetch_document",
+   "reason": "HTTP 403; the site requires a human check"
+  },
+  {
+   "tool": "fetch_document",
+   "reason": "HTTP 503; the site requires a human check"
+  },
+  {
+   "tool": "fetch_document",
+   "reason": "HTTP 429; the site requires a human check"
+  },
+  {
+   "tool": "fetch_document",
+   "reason": "HTTP 429; the site requires a human check"
+  },
+  {
+   "tool": "fetch_document",
+   "reason": "HTTP 403; the site requires a human check"
+  },
+  {
+   "tool": "fetch_document",
+   "reason": "HTTP 522"
+  },
+  {
+   "tool": "record_claim",
+   "reason": "promulgation_date 1907-07-13: the year 1907 is not in this quote. Record only dates a quote shows: set it to null, or record a claim whose quote shows the date and name it in date_note (for example 'in force date: see C005')."
+  },
+  {
+   "tool": "record_claim",
+   "reason": "promulgation_date 1938-02-18: the year 1938 is not in this quote. Record only dates a quote shows: set it to null, or record a claim whose quote shows the date and name it in date_note (for example 'in force date: see C005')."
+  },
+  {
+   "tool": "record_claim",
+   "reason": "The quote is not in the archived text of this document. Copy it exactly (the part not found begins: \"En supprimant le droit d'oppo\\xad\\nsition du mari, la loi du\\n13 juillet 1965 portant\")."
+  }
+ ]
+}

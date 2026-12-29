@@ -1,0 +1,86 @@
+{
+ "C001": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "yes",
+  "reason": "Page shows the enacted (制定) Art. 14: wife needs husband's permission for listed acts including contracts binding her person; contrary acts rescindable. Ume's commentary ties the personal-bond contract to the husband's authority. No date fields recorded; the 'in force by 1900' note is not shown here."
+ },
+ "C002": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Database page gives Law No. 89, promulgated Meiji 29-04-27 (1896)."
+ },
+ "C003": {
+  "supports": "partly",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "yes",
+  "reason": "Text of Arts. 15-16 shown: a wife permitted a business has full capacity for it; husband may revoke or limit the permission. A husband's veto on trade. The context does not show which version of the text this is or that it stayed unchanged until 1947, so 'pre-1947' coverage is not shown."
+ },
+ "C004": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "yes",
+  "reason": "Ume's commentary on Art. 15 says the husband may permit acts individually or comprehensively at his discretion, and may permit the wife to carry on a given occupation; supports the context claim."
+ },
+ "C005": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "NDL index shows Law No. 74 of Showa 22, promulgated 1947-04-19 (passed 1947-03-31)."
+ },
+ "C006": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Art. 2 directs that provisions restricting legal capacity on the ground of being a wife are not applied; this squarely covers Arts. 14-18 though they are not named. Supplementary provision in context: in force from the Constitution's day; C005 gives promulgation and C007 gives 1947-05-03. Law lapsed 1948-01-01 (replaced by Law 222 same day)."
+ },
+ "C007": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Secondary source states in force 1947-05-03 to 1947-12-31, lapsing 1948-01-01, and quotes the supplementary provisions. (Source misprints the era as Meiji 22 in its title line.)"
+ },
+ "C008": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Amending law text: '第十四条乃至第十八条 削除' and the Art. 19 amendment. Dates shown in C009 (1947-12-22) and C010 (in force 1948-01-01)."
+ },
+ "C009": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Header shows Law No. 222 (Showa 22-12-22)."
+ },
+ "C010": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Supplementary Art. 1 of Law 222: in force from Showa 23-01-01 (1948)."
+ },
+ "C011": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "yes",
+  "reason": "Supp. Art. 5 makes wife's acts done before the emergency law's enforcement in violation of old Art. 14(1) non-rescindable, consistent with the emergency law having ended Art. 14's effect; Supp. Art. 3 defines 応急措置法 as Law 74 of 1947."
+ },
+ "C012": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "yes",
+  "reason": "Law 222 adds Art. 1-2: the Code is to be interpreted on the basis of individual dignity and essential equality of the sexes."
+ }
+}

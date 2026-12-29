@@ -1,0 +1,110 @@
+{
+ "claims": {
+  "C001": {
+   "id": "C001",
+   "agent": "India/verifier",
+   "url": "https://archive.org/stream/bombayactsandre00setagoog/bombayactsandre00setagoog_djvu.txt",
+   "doc_sha256": "82e8d0211e29f1256afa905cf4fb89840121bb28b7629a557f3e01ae9815218d",
+   "doc_id": "D82e8d0211e",
+   "quote": "the law of the defendant, and in the absence of specific law and",
+   "translation": "Same (English).",
+   "claim_type": "provision_in_force",
+   "law": "Bombay Regulation IV of 1827, s. 26",
+   "effect": "none",
+   "rule_clause": "not_applicable",
+   "passage_date": null,
+   "promulgation_date": null,
+   "in_force_date": null,
+   "date_note": null,
+   "source_type": "statute_text",
+   "supports": "Bombay courts, absent statutes and local usage, applied the law of the defendant (a referral under rule 5)."
+  },
+  "C002": {
+   "id": "C002",
+   "agent": "India/verifier",
+   "url": "http://nasirlawsite.com/laws/mwpa.htm",
+   "doc_sha256": "3a8f5fdcf8c985e96fad31b7a6fe205fababee9b5a5d47861913ec9494bbe715",
+   "doc_id": "D3a8f5fdcf8",
+   "quote": "But nothing herein contained applies to any married woman",
+   "translation": "Same (English).",
+   "claim_type": "provision_in_force",
+   "law": "Married Women's Property Act 1874, s. 2",
+   "effect": "none",
+   "rule_clause": "not_applicable",
+   "passage_date": null,
+   "promulgation_date": null,
+   "in_force_date": null,
+   "date_note": "Text is the Pakistani adaptation; use only for the exclusion of Hindu women.",
+   "source_type": "statute_text",
+   "supports": "The Act has an exclusion clause for married women of certain religions (next lines name Hindu)."
+  },
+  "C003": {
+   "id": "C003",
+   "agent": "India/verifier",
+   "url": "https://ibclaw.in/section-11-of-indian-contract-act-1872-who-are-competent-to-contrac/",
+   "doc_sha256": "ca41877f31bd8bcb900022e1717cbc7cc7afd1701aab656132c7b9dadd3c6686",
+   "doc_id": "Dca41877f31",
+   "quote": "and is not disqualified from contracting by any law to which he is subject.",
+   "translation": "Same (English).",
+   "claim_type": "provision_in_force",
+   "law": "Indian Contract Act 1872, s. 11",
+   "effect": "does_not_restrict",
+   "rule_clause": "not_applicable",
+   "passage_date": null,
+   "promulgation_date": null,
+   "in_force_date": null,
+   "date_note": "Undated commentary-site reproduction of the section.",
+   "source_type": "statute_text",
+   "supports": "Contract capacity depends on age, mind and legal disqualification; the section itself names no marriage-based disqualification."
+  }
+ },
+ "history": {
+  "status_at_start": {
+   "status": "unknown",
+   "claim_ids": [
+    "C001",
+    "C002",
+    "C003"
+   ],
+   "explanation": "No text found that restricts a Hindu wife's work; but no source found stating the Hindu-law rule or covering the period. Bombay Regulation IV of 1827 s.26 refers courts to the law of the defendant (Hindu law); the 1874 Married Women's Property Act did not apply to Hindus; Contract Act s.11 has no marriage disqualification."
+  },
+  "changes": [],
+  "status_at_end": "unknown",
+  "notes": "Likely not restricted, but unverified: could not fetch Nathubhai Bhailal v Javher Raiji (1876) ILR 1 Bom 121 (indiankanoon blocked), which reportedly held a Hindu wife's contract valid without husband's consent. No post-1900 amending or independence-era text (Constitution 1950, Hindu Marriage Act 1955) was fetched. Government service marriage rules (occupation-specific) not examined.",
+  "open_questions": [
+   "What did Hindu law (as applied in Bombay under s.26) say on a wife's employment?",
+   "Any dated source stating the law as of 1969?"
+  ]
+ },
+ "fetches": 10,
+ "refusals": [
+  {
+   "tool": "fetch_document",
+   "reason": "HTTP 403; the site requires a human check"
+  },
+  {
+   "tool": "fetch_document",
+   "reason": "Network error: ConnectTimeout"
+  },
+  {
+   "tool": "fetch_document",
+   "reason": "HTTP 404"
+  },
+  {
+   "tool": "fetch_document",
+   "reason": "HTTP 403; the site requires a human check"
+  },
+  {
+   "tool": "record_claim",
+   "reason": "The quote is not in the archived text of this document. Copy it exactly (the part not found begins: 'The law to be observed in the trial of suits shall be Acts of Parliament and Reg')."
+  },
+  {
+   "tool": "record_claim",
+   "reason": "The quote is not in the archived text of this document. Copy it exactly (the part not found begins: 'But nothing herein contained applies to any married woman who at the time of her')."
+  },
+  {
+   "tool": "record_claim",
+   "reason": "The quote is not in the archived text of this document. Copy it exactly (the part not found begins: 'Every person is competent to contract who is of the age of majority according to')."
+  }
+ ]
+}

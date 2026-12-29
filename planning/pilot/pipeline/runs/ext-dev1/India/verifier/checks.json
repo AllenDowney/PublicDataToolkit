@@ -1,0 +1,23 @@
+{
+ "C001": {
+  "supports": "partly",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "n/a",
+  "reason": "Quote in context shows s. 26 orders Acts/Regulations, then usage of the country, then the law of the defendant, then equity, and that s. 26 remained in force in the Bombay territories as of Act XV of 1874. But the note says English law governed within the Supreme Court charters, not the Mofussil, so the context does not show this regulation governed the city of Bombay itself; and 'law of the defendant' is not a named body of law, so calling it a rule-5 referral goes beyond the text."
+ },
+ "C002": {
+  "supports": "partly",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "n/a",
+  "reason": "The quote shows an exclusion clause naming Hindu (unbracketed, so apparently original text) married women, but the text is the Pakistani adaptation (extent 'Pakistan', Muslim inserted by amendment); it does not show the Indian version in force in Bombay or at any date."
+ },
+ "C003": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "n/a",
+  "reason": "The full s. 11 text shown makes capacity depend on age of majority, sound mind and disqualification by the law to which the person is subject; it names no marriage-based disqualification. Note that 'any law to which he is subject' could import personal-law disabilities, so the section alone does not settle the employment question."
+ }
+}

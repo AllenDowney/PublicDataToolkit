@@ -31,7 +31,7 @@ from .tools import Session
 PKG = Path(__file__).parent
 PROMPTS = PKG / "prompts"
 RUNS = PKG.parent / "runs"
-PROMPT_VERSION = "v4"
+PROMPT_VERSION = "v4.1"
 
 CONFIG = {
     "extractor": {"model": "claude-opus-5-5", "effort": "high", "prompt": "extractor"},
@@ -84,8 +84,29 @@ def run_period(run: str, requested: str | None = None) -> tuple[int, int]:
     return tuple(meta.get("period", (1970, 2024)))
 
 
-def prompt(name: str, **kw) -> str:
-    text = (PROMPTS / f"{name}_{PROMPT_VERSION}.md").read_text()
+def run_version(run: str) -> str:
+    """The prompt version a run uses: the one recorded in runs/<run>/run.json, else the current one."""
+    path = RUNS / run / "run.json"
+    return json.loads(path.read_text()).get("prompt_version", PROMPT_VERSION) if path.exists() else PROMPT_VERSION
+
+
+def entity_for(info: dict, period) -> str:
+    """The country's entity note for a period: `entity_early` for periods ending before 1970, else `entity`."""
+    text = info.get("entity_early" if period[1] < 1970 else "entity") or ""
+    return ("\n\n" + text) if text else ""
+
+
+def held_out(info: dict, period) -> bool:
+    """Whether a country is held out for this period. Phase 4 (before 1970) has its own dev set."""
+    return info.get("set_early" if period[1] < 1970 else "set", info["set"]) == "held_out"
+
+
+def frozen(period) -> bool:
+    return (PKG / ("FROZEN_EARLY" if period[1] < 1970 else "FROZEN")).exists()
+
+
+def prompt(name: str, version: str | None = None, **kw) -> str:
+    text = (PROMPTS / f"{name}_{version or PROMPT_VERSION}.md").read_text()
     for k, v in kw.items():
         text = text.replace("{" + k + "}", str(v))
     return text
@@ -142,7 +163,7 @@ def run_country(client, run_dir: Path, country: str, info: dict, roles=("extract
     cdir = run_dir / country.replace(" ", "_")
     cdir.mkdir(parents=True, exist_ok=True)
     rule = prompt("rule", city=info["city"])
-    entity = ("\n\n" + info["entity"]) if info.get("entity") else ""
+    entity = entity_for(info, period)
     result = {"country": country, "prompt_version": PROMPT_VERSION, "config": CONFIG, "agents": {}}
     sessions = {}
     for role in roles:
@@ -183,11 +204,10 @@ def main(argv=None):
     ap.add_argument("--roles", default="extractor,verifier")
     args = ap.parse_args(argv)
     cfg = countries()
-    frozen = (PKG / "FROZEN").exists()
     for c in args.countries:
         if c not in cfg:
             sys.exit(f"Unknown country: {c}")
-        if cfg[c]["set"] == "held_out" and not frozen:
+        if held_out(cfg[c], (1970, 2024)) and not frozen((1970, 2024)):
             sys.exit(f"{c} is held out: freeze the pipeline first (write wblpilot/FROZEN with the commit).")
     run_dir = RUNS / args.run_id
     run_dir.mkdir(parents=True, exist_ok=True)

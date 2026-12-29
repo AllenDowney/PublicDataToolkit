@@ -1,6 +1,6 @@
 # Phase 4 design: the same question, 1900–1969
 
-Task 97, 2026-12-23. Allen's decisions of 2026-12-23 are in place: a separate "no written law" status, phase 4 declared descriptive until the human review is scheduled, and DR Congo, India and China in the dev set. The run itself is not started; the next step is the v4.1 prompts and the schema change, when Allen asks.
+Task 97, 2026-12-23. Allen's decisions of 2026-12-23 are in place: a separate "no written law" status, phase 4 declared descriptive until the human review is scheduled, and DR Congo, India and China in the dev set. The v4.1 prompts and the schema change are built (2026-12-28): `prompts/*_v4.1.md`, the `no_written_law` status, `set_early` and `entity_early` in `countries.yaml`, the prompt version kept per run in `run.json`, and a separate freeze file (`FROZEN_EARLY`) for the phase 4 held-out run. The dev run is `ext-dev1`.
 
 Phase 4 of the pilot plan ([`../progress_datasets.md`](../progress_datasets.md), "Phases") runs the pipeline on 1900–1969 for all 24 countries. [`v4_plan.md`](v4_plan.md) lists what this design must settle: the seam with 1970, colonies and changes of sovereignty, and lapsed referrals. The pipeline is v4, as tested in [`dev_run_4.md`](dev_run_4.md). This version was revised after a cold review (see "Review").
 

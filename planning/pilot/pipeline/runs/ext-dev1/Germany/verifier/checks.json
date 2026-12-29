@@ -1,0 +1,44 @@
+{
+ "C001": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Header shows BGB of 18 August 1896, RGBl. issued 24.08.1896, in force 01.01.1900."
+ },
+ "C002": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "1896 text of § 1358 lets the husband, with guardianship-court authorization, terminate the wife's personal-service contract; a husband's veto even with court involvement. In-force date from C001."
+ },
+ "C003": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Final provisions II no. 4 state the law enters into force on 1 July 1958, with stated exceptions."
+ },
+ "C004": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Secondary teaching sheet quotes the 1958 version of § 1356: wife may be employed so far as compatible with her duties in marriage and family; no such condition on the husband. Exact day from C003."
+ },
+ "C005": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "yes",
+  "reason": "1977 version quoted: both spouses entitled to be employed; the consideration duty applies to both."
+ },
+ "C009": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "yes",
+  "reason": "Operative holding of BVerfGE 3, 225: law conflicting with Art. 3(2) on marriage and family lapsed at end of 31 March 1953; it does not name § 1358, as the claim says."
+ }
+}

@@ -1,0 +1,860 @@
+{
+ "country": "Senegal",
+ "prompt_version": "v4.1",
+ "config": {
+  "extractor": {
+   "model": "claude-opus-5-5",
+   "effort": "high",
+   "prompt": "extractor"
+  },
+  "verifier": {
+   "model": "claude-sonnet-5-5",
+   "effort": "high",
+   "prompt": "verifier"
+  },
+  "max_fetches": 45,
+  "max_searches": 50,
+  "max_turns": 90
+ },
+ "harness": "claude-code-subagents",
+ "agents": {
+  "extractor": {
+   "model": "claude-opus-5-5",
+   "history": {
+    "status_at_start": {
+     "status": "not_restricted",
+     "claim_ids": [
+      "C001",
+      "C002",
+      "C003",
+      "C006",
+      "C008",
+      "C009",
+      "C012"
+     ],
+     "explanation": "On 1 January 1900 the coded woman (a local Muslim woman of Dakar, the majority population; C012) was governed in personal-status matters not by the French Civil Code but by Muslim law, applied by the Muslim tribunals. The 1857 decree creating the first Muslim tribunal directed it to judge marriage disputes between Muslim natives 'according to the law ... in usage among Muslims' (C001, C002), a statutory referral to a named body of law, and a Muslim tribunal was operating in Dakar before 1903 (C003). The Muslim law applied was Maliki doctrine, chiefly Khalil's Mukhtasar (C006). As summarized from Khalil, a married woman has full legal capacity, limited only in disposing of more than one third of her property at once without her husband's consent (C008), and the wife loses maintenance only for refusing intercourse or for deserting the conjugal home without permission and refusing to return (C009). Neither text requires the husband's consent for her to work or trade or makes her working a ground of disobedience, so none of the four restricting clauses is shown. Confidence is low: the instrument that set up the Dakar tribunal before 1905 is not quoted (the 1857 decree named Saint-Louis), and the doctrine source is a 1916 English summary, not a Senegalese judgment on a working wife."
+    },
+    "changes": [],
+    "status_at_end": "not_restricted",
+    "notes": "Continuity: The November 1903 AOF justice decree would have folded the Muslim tribunals into native courts two years later (C004), but a corrective decree of May 1905 reinstated them, including Dakar's, before that took effect (C007). A 1932 decree kept them, limited to Muslim originaires of the four communes, and set up a Muslim chamber in the Dakar Court of Appeal ruling on principles of Islamic law (C005). After independence (20 August 1960), ordinance 60-56 of 14 November 1960 kept customary law for Senegalese who had kept their traditional status (C010), and an arrêté of 28 February 1961 listed 68 recognized customs (C011); Senegalese could choose customary or modern law until the 1972 Family Code (C013), which entered into force on 1 January 1973, after the period. The Family Code (art. 154) then gave the husband a right to object to his wife's profession until the 1989 reform (C014): that restriction starts in 1973, outside this history. Whether Maliki/Islamized custom is among the 68 customs of the 1961 arrêté is not quoted, so the period 1960-1969 rests on C010-C013 plus the undated doctrine; status after 1960 is unverified by a text stating the rule as it stood in 1969. Non-Muslim and non-originaire women: local women who were 'sujets' outside the communes' Muslim tribunals were under native courts applying local custom (1903 decree art. 75 and successors; not quoted here). Europeans and those of French civil status: the French Civil Code (marital authority; arts. 215-217 in 1900) and Code de commerce art. 4 (a married woman could not be a public trader without her husband's consent) applied to them; the 1938 and 1942 French reforms replaced authorization with a husband's right to object, and whether the 1965 French reform reached Senegal (independent from 1960) was not checked. None of this applied to the coded woman by default. Labour law: the 1952 Overseas Labour Code (loi 52-1322) and the 1961 Senegalese Labour Code were not read (Légifrance blocked); I found no report of a married-woman clause in them. Conflicting evidence not citable: search snippets of an unfetchable Senegalese study (Lecames archive) report that Saint-Louis cadis ordered wives not to leave the home without the husband's authorization and tied maintenance to obedience; if Dakar cadis treated going out to work as disobedience with loss of maintenance, the status would be restricted under rule 3.",
+    "open_questions": [
+     "Which instrument established the Dakar Muslim tribunal before 1905, and did it contain the 1857 decree's direction to apply Muslim law?",
+     "Did the Dakar cadis treat a wife's working outside the home without her husband's consent as nushuz with loss of maintenance (1900-1972)? A Senegalese study of Saint-Louis cadi jurisprudence (not fetchable) suggests husbands' control of wives' outings was enforced.",
+     "Is Muslim (Maliki) law or Islamized Wolof custom among the 68 customs recognized by the arrêté of 28 February 1961, and did the cadis attached to the justices de paix after 1960 apply it unchanged?",
+     "Did the 1952 Overseas Labour Code or the 1961 Senegalese Labour Code contain any clause on married women's employment contracts?"
+    ]
+   },
+   "claims": {
+    "C001": {
+     "id": "C001",
+     "agent": "Senegal/extractor",
+     "url": "https://www.ascleiden.nl/pdf/paper-lydon.pdf",
+     "doc_sha256": "e511731b11d7cc1f39a87633c52622010bef64286a4db0b7ec372b2ec0ec769e",
+     "doc_id": "De511731b11",
+     "quote": "The court was to rule exclusively the affairs between Muslim natives and related to questions of civil matters, marriage, inheritances, donations and wills. The causes are instructed and judged according to the law and following the procedures in usage among Muslims.",
+     "translation": null,
+     "claim_type": "provision_in_force",
+     "law": "Imperial decree of 20 May 1857 creating the Tribunal musulman de Saint-Louis",
+     "effect": "none",
+     "rule_clause": "not_applicable",
+     "passage_date": null,
+     "promulgation_date": null,
+     "in_force_date": null,
+     "date_note": "decree date 20 May 1857: see C002",
+     "source_type": "scholarly",
+     "supports": "The 1857 decree creating the Muslim tribunal directed it to judge disputes between Muslim natives on marriage and related matters according to the law in use among Muslims (a statutory referral to Muslim law)."
+    },
+    "C002": {
+     "id": "C002",
+     "agent": "Senegal/extractor",
+     "url": "https://www.ascleiden.nl/pdf/paper-lydon.pdf",
+     "doc_sha256": "e511731b11d7cc1f39a87633c52622010bef64286a4db0b7ec372b2ec0ec769e",
+     "doc_id": "De511731b11",
+     "quote": "The imperial decree of 20 May 1857 establishing once and for all “a Tribunal Musulman de Saint Louis” was finally enacted one month later.",
+     "translation": null,
+     "claim_type": "dating_evidence",
+     "law": "Imperial decree of 20 May 1857 creating the Tribunal musulman de Saint-Louis",
+     "effect": "none",
+     "rule_clause": "not_applicable",
+     "passage_date": "1857-05-20",
+     "promulgation_date": "1857",
+     "in_force_date": null,
+     "date_note": "Promulgated in the colony one month after the decree (the source's footnote dates the promulgating arrêté 25 June 1857); in force before 1900.",
+     "source_type": "scholarly",
+     "supports": "The decree creating the Saint-Louis Muslim tribunal is dated 20 May 1857 and was enacted in the colony one month later."
+    },
+    "C003": {
+     "id": "C003",
+     "agent": "Senegal/extractor",
+     "url": "https://www.ascleiden.nl/pdf/paper-lydon.pdf",
+     "doc_sha256": "e511731b11d7cc1f39a87633c52622010bef64286a4db0b7ec372b2ec0ec769e",
+     "doc_id": "De511731b11",
+     "quote": "By that time, there were three such tribunals in Senegal, including one in Dakar, the new municipality which replaced St. Louis as the locus of French power",
+     "translation": null,
+     "claim_type": "context",
+     "law": "Muslim tribunals of Senegal (Saint-Louis, Dakar, Kayes)",
+     "effect": "none",
+     "rule_clause": "not_applicable",
+     "passage_date": null,
+     "promulgation_date": null,
+     "in_force_date": null,
+     "date_note": "'By that time' refers to the 1903 reform (see C004).",
+     "source_type": "scholarly",
+     "supports": "Before the 1903 justice reform a Muslim tribunal was operating in Dakar."
+    },
+    "C004": {
+     "id": "C004",
+     "agent": "Senegal/extractor",
+     "url": "https://www.ascleiden.nl/pdf/paper-lydon.pdf",
+     "doc_sha256": "e511731b11d7cc1f39a87633c52622010bef64286a4db0b7ec372b2ec0ec769e",
+     "promulgation_date": null,
+     "doc_id": "De511731b11",
+     "passage_date": "1903-11",
+     "in_force_date": null,
+     "supports": "The November 1903 decree, due to take effect two years later, abolished the separate Muslim courts.",
+     "rule_clause": "not_applicable",
+     "effect": "none",
+     "quote": "The November 1903 decree, which was to go into effect two years later, eliminated the special status of Muslim courts now to be subsumed by a hierarchy of “Native Courts.”",
+     "date_note": "Was to take effect two years later; reversed for the Muslim tribunals by the May 1905 corrective decree (C007) before it took effect.",
+     "translation": null,
+     "claim_type": "amendment_or_repeal",
+     "source_type": "scholarly",
+     "law": "Decree of 10 November 1903 reorganizing justice in French West Africa",
+     "revisions": [
+      {
+       "date_note": "Was to take effect two years later; superseded for the Muslim tribunals by the May 1905 corrective decree (C005)."
+      }
+     ]
+    },
+    "C005": {
+     "id": "C005",
+     "agent": "Senegal/extractor",
+     "url": "https://www.ascleiden.nl/pdf/paper-lydon.pdf",
+     "doc_sha256": "e511731b11d7cc1f39a87633c52622010bef64286a4db0b7ec372b2ec0ec769e",
+     "doc_id": "De511731b11",
+     "quote": "The decree concerning Muslim justice was enacted in 1932 and called for the creation of a Muslim Council (Chambre Musulmane) in the Appeals Court of Dakar. It was to be headed by the “cadi-tamsir” of Dakar who would legislate based on principles of Islamic law.",
+     "translation": null,
+     "claim_type": "enactment",
+     "law": "Decree of 1932 on Muslim justice in Senegal",
+     "effect": "none",
+     "rule_clause": "not_applicable",
+     "passage_date": "1932",
+     "promulgation_date": null,
+     "in_force_date": null,
+     "date_note": null,
+     "source_type": "scholarly",
+     "supports": "A 1932 decree on Muslim justice kept the Muslim tribunals and created a Muslim chamber in the Dakar Court of Appeal ruling on principles of Islamic law."
+    },
+    "C006": {
+     "id": "C006",
+     "agent": "Senegal/extractor",
+     "url": "https://www.ascleiden.nl/pdf/paper-lydon.pdf",
+     "doc_sha256": "e511731b11d7cc1f39a87633c52622010bef64286a4db0b7ec372b2ec0ec769e",
+     "doc_id": "De511731b11",
+     "quote": "West African Muslims follow the Maliki doctrine, the second of the four Islamic schools of jurisprudence.",
+     "translation": null,
+     "claim_type": "context",
+     "law": "Maliki doctrine as applied by the Muslim tribunals",
+     "effect": "none",
+     "rule_clause": "not_applicable",
+     "passage_date": null,
+     "promulgation_date": null,
+     "in_force_date": null,
+     "date_note": null,
+     "source_type": "scholarly",
+     "supports": "The Muslim law applied in Senegal was Maliki doctrine."
+    },
+    "C007": {
+     "id": "C007",
+     "agent": "Senegal/extractor",
+     "url": "https://www.ascleiden.nl/pdf/paper-lydon.pdf",
+     "doc_sha256": "e511731b11d7cc1f39a87633c52622010bef64286a4db0b7ec372b2ec0ec769e",
+     "doc_id": "De511731b11",
+     "quote": "Roume was forced to reinstate the Muslim tribunals by issuing a corrective decree less than a month after the protest in May 1905.",
+     "translation": null,
+     "claim_type": "enactment",
+     "law": "Corrective decree of May 1905 on Muslim justice in Senegal",
+     "effect": "none",
+     "rule_clause": "not_applicable",
+     "passage_date": "1905-05",
+     "promulgation_date": null,
+     "in_force_date": null,
+     "date_note": "C003 shows a Dakar tribunal existed by 1903; the same passage of the source names the Dakar tribunal among those kept.",
+     "source_type": "scholarly",
+     "supports": "A corrective decree of May 1905 reinstated the Muslim tribunals abolished by the 1903 reform."
+    },
+    "C008": {
+     "id": "C008",
+     "agent": "Senegal/extractor",
+     "url": "https://archive.org/stream/ruxton1916maliki-law-khalil/Ruxton,F.H.%5BTrans.%5D(1916)Maliki%20Law-Khalil_djvu.txt",
+     "doc_sha256": "a30a2ffe35209f8b15886a6381f8ead4a5f6b7d0480f57efa26da22dff745bf5",
+     "law": "Maliki law (Mukhtasar of Sidi Khalil), legal incapacity",
+     "in_force_date": null,
+     "effect": "does_not_restrict",
+     "supports": "Under Maliki doctrine as summarized from Khalil's Mukhtasar, the only limit on a married woman's full legal capacity is that she cannot dispose of more than one third of her property at once without her husband's consent.",
+     "claim_type": "comprehensive_statement",
+     "passage_date": null,
+     "promulgation_date": null,
+     "doc_id": "Da30a2ffe35",
+     "date_note": "Ruxton's 1916 summary of the Mukhtasar of Khalil; states the classical doctrine, not a dated enactment.",
+     "rule_clause": "other",
+     "translation": null,
+     "source_type": "scholarly",
+     "quote": "The sole modification in the full legal capacity of a married woman lies in the fact that she cannot dispose at one time of more than one third of her property without her husband’s consent",
+     "revisions": [
+      {
+       "supports": "Under Maliki doctrine as summarized from Khalil's Mukhtasar, a married woman has full legal capacity, limited only in disposing of more than one third of her property at once without her husband's consent; no consent is required for her to work or trade."
+      }
+     ]
+    },
+    "C009": {
+     "id": "C009",
+     "agent": "Senegal/extractor",
+     "url": "https://archive.org/stream/ruxton1916maliki-law-khalil/Ruxton,F.H.%5BTrans.%5D(1916)Maliki%20Law-Khalil_djvu.txt",
+     "doc_sha256": "a30a2ffe35209f8b15886a6381f8ead4a5f6b7d0480f57efa26da22dff745bf5",
+     "doc_id": "Da30a2ffe35",
+     "quote": "The food allowance ceases to be obligatory so long as the wife, without good cause, refuses to have sexual connection with her husband, or if the wife leaves the conjugal roof without permission, and the husband or Kadi are unable to prevail upon her to return.",
+     "translation": null,
+     "claim_type": "provision_in_force",
+     "law": "Maliki law (Mukhtasar of Sidi Khalil), wife's maintenance (nafaqa)",
+     "effect": "none",
+     "rule_clause": "other",
+     "passage_date": null,
+     "promulgation_date": null,
+     "in_force_date": null,
+     "date_note": "Ruxton's 1916 summary of the Mukhtasar of Khalil; classical doctrine, undated.",
+     "source_type": "scholarly",
+     "supports": "Under Maliki doctrine the wife loses maintenance when she refuses intercourse or deserts the conjugal home without permission and will not return; the grounds stated do not include working."
+    },
+    "C010": {
+     "id": "C010",
+     "agent": "Senegal/extractor",
+     "url": "https://sergeguinchard.blogspot.com/2017/05/belles-pages-39-droit-senegalais.html",
+     "doc_sha256": "07c204993c353a6e8be27c013e49120d71517f9fe525a9fbbb2aa205d6c109a8",
+     "doc_id": "D07c204993c",
+     "quote": "l'ordonnance n° 60-56 du 14 novembre 1960 fixant l'organisation judiciaire de la République du Sénégal ainsi que les principes fondamentaux applicables aux litiges de droit privé, faisait du statut coutumier un droit d'exception par rapport au droit commun ; en effet, le droit coutumier n'était applicable qu'aux personnes ayant conservé leur statut traditionnel",
+     "translation": "Ordinance no. 60-56 of 14 November 1960, fixing the judicial organization of the Republic of Senegal and the fundamental principles applicable to private-law disputes, made customary status an exception to the general law; customary law applied only to persons who had kept their traditional status.",
+     "claim_type": "enactment",
+     "law": "Ordonnance n° 60-56 du 14 novembre 1960 (judicial organization)",
+     "effect": "none",
+     "rule_clause": "not_applicable",
+     "passage_date": "1960-11-14",
+     "promulgation_date": null,
+     "in_force_date": null,
+     "date_note": "Exact entry into force not shown; dated 14 November 1960.",
+     "source_type": "scholarly",
+     "supports": "After independence, ordinance 60-56 of 14 November 1960 continued to apply customary law to Senegalese who had kept their traditional (customary) personal status."
+    },
+    "C011": {
+     "id": "C011",
+     "agent": "Senegal/extractor",
+     "url": "https://sergeguinchard.blogspot.com/2017/05/belles-pages-39-droit-senegalais.html",
+     "doc_sha256": "07c204993c353a6e8be27c013e49120d71517f9fe525a9fbbb2aa205d6c109a8",
+     "doc_id": "D07c204993c",
+     "quote": "Enfin un arrêté du 28 février 1961, pris en application de l'article 14 de l'ordonnance du 14 novembre 1960, avait fixé à soixante-huit le nombre de coutumes reconnues officiellement et applicables par conséquent au Sénégal.",
+     "translation": "Finally, an order of 28 February 1961, made under article 14 of the ordinance of 14 November 1960, had set at sixty-eight the number of customs officially recognized and therefore applicable in Senegal.",
+     "claim_type": "enactment",
+     "law": "Arrêté du 28 février 1961 (list of recognized customs)",
+     "effect": "none",
+     "rule_clause": "not_applicable",
+     "passage_date": "1961-02-28",
+     "promulgation_date": null,
+     "in_force_date": null,
+     "date_note": null,
+     "source_type": "scholarly",
+     "supports": "An order of 28 February 1961 under the 1960 ordinance named 68 officially recognized customs applicable in Senegal."
+    },
+    "C012": {
+     "id": "C012",
+     "agent": "Senegal/extractor",
+     "url": "https://sergeguinchard.blogspot.com/2017/05/belles-pages-39-droit-senegalais.html",
+     "doc_sha256": "07c204993c353a6e8be27c013e49120d71517f9fe525a9fbbb2aa205d6c109a8",
+     "doc_id": "D07c204993c",
+     "quote": "foyer religieux où domine l'Islam mais où l'on rencontre des traditions animistes et chrétiennes, le Sénégal s'est donné en 1972 un Code de la famille",
+     "translation": "a religious centre where Islam dominates but where animist and Christian traditions are also found, Senegal gave itself a Family Code in 1972",
+     "claim_type": "context",
+     "law": "Majority religion; Code de la famille 1972",
+     "effect": "none",
+     "rule_clause": "not_applicable",
+     "passage_date": "1972",
+     "promulgation_date": null,
+     "in_force_date": null,
+     "date_note": "The Code entered into force on 1 January 1973 (stated in the same passage), after the period coded.",
+     "source_type": "scholarly",
+     "supports": "Islam is the dominant religion in Senegal, and the Family Code dates from 1972."
+    },
+    "C013": {
+     "id": "C013",
+     "agent": "Senegal/extractor",
+     "url": "https://www.aegis-eu.org/archive/ecas4/ecas-4/panels/101-120/panel-116/Marieme-NDiaye-full-paper.pdf",
+     "doc_sha256": "9da4bf5acd3e490e3a793d6756b7adffe1494f2031e889418d916cf1c9c7d988",
+     "effect": "none",
+     "rule_clause": "not_applicable",
+     "translation": null,
+     "supports": "In the transition period after independence and before the 1972 Family Code, Senegalese could still choose between customary and modern law.",
+     "claim_type": "comprehensive_statement",
+     "quote": "During the transition period, Senegalese people could still choose between customary and modern law.",
+     "source_type": "scholarly",
+     "doc_id": "D9da4bf5acd",
+     "promulgation_date": null,
+     "passage_date": null,
+     "in_force_date": null,
+     "date_note": "The transition period is that between independence (1960) and the 1972 Family Code, per the surrounding text.",
+     "law": "Legal pluralism 1960-1972",
+     "revisions": [
+      {
+       "supports": "Between independence and the 1972 Family Code, customary law continued to apply to Senegalese who had not opted for modern law."
+      }
+     ]
+    },
+    "C014": {
+     "id": "C014",
+     "agent": "Senegal/extractor",
+     "url": "https://www.aegis-eu.org/archive/ecas4/ecas-4/panels/101-120/panel-116/Marieme-NDiaye-full-paper.pdf",
+     "doc_sha256": "9da4bf5acd3e490e3a793d6756b7adffe1494f2031e889418d916cf1c9c7d988",
+     "doc_id": "D9da4bf5acd",
+     "effect": "none",
+     "quote": "only two points of content were changed: the husband could not anymore prevent his wife from working",
+     "source_type": "scholarly",
+     "date_note": "The reform is dated 1989 in the surrounding text; outside the period coded.",
+     "rule_clause": "not_applicable",
+     "translation": null,
+     "law": "Loi 89-01 amending the Code de la famille",
+     "claim_type": "context",
+     "promulgation_date": null,
+     "supports": "The 1989 reform of the Family Code ended the husband's power to prevent his wife from working, a power that postdates the period coded.",
+     "in_force_date": null,
+     "passage_date": null,
+     "revisions": [
+      {
+       "supports": "Under the 1972 Family Code (in force from 1973) the husband could prevent his wife from working until the 1989 reform; this restriction postdates the period coded."
+      }
+     ]
+    }
+   },
+   "refusals": [
+    {
+     "tool": "fetch_document",
+     "reason": "HTTP 403; the site requires a human check"
+    },
+    {
+     "tool": "fetch_document",
+     "reason": "HTTP 403; the site requires a human check"
+    },
+    {
+     "tool": "fetch_document",
+     "reason": "HTTP 403; the site requires a human check"
+    },
+    {
+     "tool": "fetch_document",
+     "reason": "HTTP 403; the site requires a human check"
+    },
+    {
+     "tool": "fetch_document",
+     "reason": "HTTP 404"
+    },
+    {
+     "tool": "fetch_document",
+     "reason": "HTTP 403; the site requires a human check"
+    },
+    {
+     "tool": "fetch_document",
+     "reason": "The page has almost no extractable text (it may need JavaScript, or be a scanned image)."
+    },
+    {
+     "tool": "fetch_document",
+     "reason": "HTTP 403; the site requires a human check"
+    },
+    {
+     "tool": "record_claim",
+     "reason": "The quote is not in the archived text of this document. Copy it exactly (the part not found begins: 'Roume was forced to reinstate the Muslim tribunals by issuing a corrective decre')."
+    },
+    {
+     "tool": "fetch_document",
+     "reason": "HTTP 404"
+    }
+   ],
+   "check": {
+    "verdicts": {
+     "C001": {
+      "supports": "yes",
+      "effect_correct": true,
+      "dates_supported": "yes",
+      "translation_ok": "n/a",
+      "reason": "Quote shows the decree directed the court to judge Muslim natives' marriage etc. matters by law in usage among Muslims; date shown via C002."
+     },
+     "C002": {
+      "supports": "yes",
+      "effect_correct": true,
+      "dates_supported": "yes",
+      "translation_ok": "n/a",
+      "reason": "Decree of 20 May 1857 enacted one month later; the 25 June footnote date is not in the shown context but the claim is consistent."
+     },
+     "C003": {
+      "supports": "yes",
+      "effect_correct": true,
+      "dates_supported": "none_recorded",
+      "translation_ok": "n/a",
+      "reason": "Three tribunals existed by the 1903 reform, including one in Dakar."
+     },
+     "C004": {
+      "supports": "yes",
+      "effect_correct": true,
+      "dates_supported": "yes",
+      "translation_ok": "n/a",
+      "reason": "Context states the November 1903 decree eliminated the Muslim courts' special status, effective two years later."
+     },
+     "C005": {
+      "supports": "yes",
+      "effect_correct": true,
+      "dates_supported": "yes",
+      "translation_ok": "n/a",
+      "reason": "1932 decree created a Muslim chamber in the Dakar appeals court under Islamic law principles; context shows the tribunals continued."
+     },
+     "C006": {
+      "supports": "yes",
+      "effect_correct": true,
+      "dates_supported": "none_recorded",
+      "translation_ok": "n/a",
+      "reason": "Source says West African Muslims follow Maliki doctrine and the Ndar qadis cited Maliki works."
+     },
+     "C007": {
+      "supports": "yes",
+      "effect_correct": true,
+      "dates_supported": "yes",
+      "translation_ok": "n/a",
+      "reason": "Quote and context show the May 1905 corrective decree reinstating the Muslim tribunals, with Dakar named among them."
+     },
+     "C008": {
+      "supports": "yes",
+      "effect_correct": true,
+      "dates_supported": "none_recorded",
+      "translation_ok": "n/a",
+      "reason": "Ruxton's note states the sole modification of a married woman's capacity is the one-third property limit."
+     },
+     "C009": {
+      "supports": "yes",
+      "effect_correct": true,
+      "dates_supported": "none_recorded",
+      "translation_ok": "n/a",
+      "reason": "Quote lists refusal of intercourse and leaving the home without permission as grounds; working is not mentioned."
+     },
+     "C010": {
+      "supports": "yes",
+      "effect_correct": true,
+      "dates_supported": "yes",
+      "translation_ok": "yes",
+      "reason": "Quote states the 1960 ordinance made customary law an exception applicable only to those keeping traditional status."
+     },
+     "C011": {
+      "supports": "yes",
+      "effect_correct": true,
+      "dates_supported": "yes",
+      "translation_ok": "yes",
+      "reason": "Quote states the 28 Feb 1961 order under art. 14 fixed 68 recognized customs."
+     },
+     "C012": {
+      "supports": "yes",
+      "effect_correct": true,
+      "dates_supported": "yes",
+      "translation_ok": "yes",
+      "reason": "Passage says Islam dominates and Family Code adopted 1972, in force 1 Jan 1973."
+     },
+     "C013": {
+      "supports": "yes",
+      "effect_correct": true,
+      "dates_supported": "yes",
+      "translation_ok": "n/a",
+      "reason": "Context places the transition between independence and the 1972 family law, with choice between customary and modern law."
+     },
+     "C014": {
+      "supports": "partly",
+      "effect_correct": true,
+      "dates_supported": "none_recorded",
+      "translation_ok": "n/a",
+      "reason": "Quote shows the 1989 reform ended the husband's power to prevent his wife working; the claim's wording that the power 'postdates' the period is garbled (the reform postdates it), and the earlier existence of the power is only implied."
+     }
+    }
+   },
+   "totals": {
+    "tokens": 115096,
+    "tool_uses": 82,
+    "seconds": 793,
+    "model": "opus (Claude Code subagent)",
+    "fetches": 19,
+    "claims": 14,
+    "refusals": 10,
+    "stop": "done"
+   }
+  },
+  "verifier": {
+   "model": "claude-sonnet-5-5",
+   "history": {
+    "status_at_start": {
+     "status": "unknown",
+     "claim_ids": [
+      "C007",
+      "C009",
+      "C006",
+      "C002"
+     ],
+     "explanation": "A local woman in Dakar in 1900 was in the native or Muslim-originaire regime, not the French Code civil by default. For natives, the decree of 10 Nov 1903 (and later 1931/1932 decrees) referred courts to local custom or Quranic law, whose rule on a wife's work I could not source. The French rule (Code de commerce art. 4 and Code civil art. 215/217: husband consent) is recorded for Europeans and citizens under the Code civil (C004), but no source shows it applied to local women by default."
+    },
+    "changes": [],
+    "status_at_end": "unknown",
+    "notes": "Europeans/citizens under the Code civil: restricted throughout (husband consent under Code de commerce art. 4 and Code civil art. 215-217 before 1938; husband's right to oppose a separate profession under art. 216 after the February 1938 reform, C008). That 1938 law was extended to the colonies by a decree of 8 May 1938 (found only via search snippets of a Togo gazette; not fetched). French law ended the veto on 13 July 1965 (C005), but Senegal was independent and I found no text extending it; the Senegalese Family Code, in force 1 Jan 1973 (C001), replaced the Civil Code title on marriage (C003), and secondary sources say its original art. 154 kept a husband's objection until 1989 (not fetched as a primary text). Post-1960 dual regime: modern written law vs customary status (C010). Not coded: occupation limits.",
+    "open_questions": [
+     "What did the customs recognised by the arrêté of 28 Feb 1961, and Maliki doctrine applied by the 1932 Muslim tribunals, provide on a wife's work?",
+     "Was the 8 May 1938 decree promulgated in AOF/Senegal, and when?",
+     "Which regime applied by default to a Dakar Wolof Muslim woman: citizen of the commune with Muslim status, or native under the 1903/1931 decrees?",
+     "Text of Senegalese law between 1960 and 1972 on the Civil Code's husband-veto (arts. 216/Code de commerce art. 4 as in force then)."
+    ]
+   },
+   "claims": {
+    "C001": {
+     "id": "C001",
+     "agent": "Senegal/verifier",
+     "url": "https://justice.sec.gouv.sn/wp-content/uploads/2021/01/CODE-DE-LA-FAMILLE.pdf",
+     "doc_sha256": "200c5df13030333080dc3b1728f2872008d6312167b458c00b34b0a0bd563daf",
+     "doc_id": "D200c5df130",
+     "quote": "Les dispositions du présent Code s’appliquent à compter du premier janvier 1973.",
+     "translation": "The provisions of this Code apply from 1 January 1973.",
+     "claim_type": "enactment",
+     "law": "Senegal Code de la famille (loi 72-61), Art. 829",
+     "effect": "none",
+     "rule_clause": "not_applicable",
+     "passage_date": null,
+     "promulgation_date": null,
+     "in_force_date": "1973-01-01",
+     "date_note": null,
+     "source_type": "statute_text",
+     "supports": "The Family Code took effect on 1 January 1973, after the period studied."
+    },
+    "C002": {
+     "id": "C002",
+     "agent": "Senegal/verifier",
+     "url": "https://justice.sec.gouv.sn/wp-content/uploads/2021/01/CODE-DE-LA-FAMILLE.pdf",
+     "doc_sha256": "200c5df13030333080dc3b1728f2872008d6312167b458c00b34b0a0bd563daf",
+     "doc_id": "D200c5df130",
+     "quote": "A cette date, les dispositions du Code civil, les textes législatifs et réglementaires, les coutumes générales et locales, à l’exception toutefois de celles relatives aux formalités consacrant traditionnellement le mariage, et les statuts particuliers applicables au Sénégal, cessent d’avoir force de loi ou de coutumes dans les matières qui font l’objet du Code de la Famille.",
+     "translation": "On that date, the provisions of the Civil Code, the legislative and regulatory texts, the general and local customs, except those on the formalities traditionally consecrating marriage, and the particular statuses applicable in Senegal, cease to have the force of law or of custom in the matters covered by the Family Code.",
+     "claim_type": "amendment_or_repeal",
+     "law": "Senegal Code de la famille, Art. 830",
+     "effect": "none",
+     "rule_clause": "not_applicable",
+     "passage_date": null,
+     "promulgation_date": null,
+     "in_force_date": null,
+     "date_note": "date of effect: see C001 (Art. 829)",
+     "source_type": "statute_text",
+     "supports": "Until the Family Code took effect, Civil Code provisions, local customs and particular personal statuses were in force in Senegal in family matters, so a dual regime (Civil Code, custom and personal statuses) existed through 1972."
+    },
+    "C003": {
+     "id": "C003",
+     "agent": "Senegal/verifier",
+     "url": "https://justice.sec.gouv.sn/wp-content/uploads/2021/01/CODE-DE-LA-FAMILLE.pdf",
+     "doc_sha256": "200c5df13030333080dc3b1728f2872008d6312167b458c00b34b0a0bd563daf",
+     "doc_id": "D200c5df130",
+     "quote": "Sont notamment abrogés: - Le livre ler du Code civil en ses titres III (du domicile); IV (des absents); V (du mariage);",
+     "translation": "Notably repealed: Book I of the Civil Code, in its titles III (domicile); IV (absentees); V (marriage);",
+     "claim_type": "amendment_or_repeal",
+     "law": "Senegal Code de la famille, Art. 830",
+     "effect": "none",
+     "rule_clause": "not_applicable",
+     "passage_date": null,
+     "promulgation_date": null,
+     "in_force_date": null,
+     "date_note": "date of effect: see C001",
+     "source_type": "statute_text",
+     "supports": "Title V (marriage) of Book I of the French Civil Code, which holds the spouses' mutual rights and duties, was still in force in Senegal until the Family Code replaced it."
+    },
+    "C004": {
+     "id": "C004",
+     "agent": "Senegal/verifier",
+     "url": "https://jahis.law.nagoya-u.ac.jp/lawdb/l/fr_18070910com_1868",
+     "doc_sha256": "5a0dd6ff922ebc28b84b9a3ab4e0e276e8f38d9935df874f046b2f044cc3d83c",
+     "doc_id": "D5a0dd6ff92",
+     "quote": "La femme ne peut être marchande publique, sans le consentement de son mari.",
+     "translation": "A wife may not be a public merchant without her husband's consent.",
+     "claim_type": "provision_in_force",
+     "law": "French Code de commerce, Art. 4 (1868 edition text)",
+     "effect": "restricts",
+     "rule_clause": "husband_veto",
+     "passage_date": null,
+     "promulgation_date": null,
+     "in_force_date": null,
+     "date_note": "Text of an 1868 annotated edition; shows the French rule for Europeans/citizens, not shown to apply to local women by default.",
+     "source_type": "statute_text",
+     "supports": "The French Code de commerce (as printed in an 1868 edition) required the husband's consent for a wife to be a public merchant."
+    },
+    "C005": {
+     "id": "C005",
+     "agent": "Senegal/verifier",
+     "url": "https://gdroit.fr/droit-de-la-famille/lautonomie-professionnelle-des-epoux-regime-juridique-art-223-c-civ/",
+     "doc_sha256": "99a05be4e736430ef3f9b0ee9603e1654983476fa7afa188aa2e022ab821e15c",
+     "doc_id": "D99a05be4e7",
+     "quote": "C’est la loi du 13 juillet 1965 qui a aboli la dernière restriction à l’indépendance professionnelle de la femme mariée.",
+     "translation": "It is the law of 13 July 1965 that abolished the last restriction on the married woman's professional independence.",
+     "claim_type": "context",
+     "law": "French loi of 13 July 1965 (metropolitan France)",
+     "effect": "none",
+     "rule_clause": "not_applicable",
+     "passage_date": "1965-07-13",
+     "promulgation_date": null,
+     "in_force_date": null,
+     "date_note": "French metropolitan law; no source found that it was extended to Senegal, which was independent from 1960.",
+     "source_type": "scholarly",
+     "supports": "France ended the husband's veto on a wife's profession by a law of 13 July 1965; this is metropolitan law, not shown to apply in Senegal."
+    },
+    "C006": {
+     "id": "C006",
+     "agent": "Senegal/verifier",
+     "url": "https://rivieresdusud.uasz.sn/bitstream/handle/123456789/2703/sarr_memoire_2025.pdf?sequence=1&isAllowed=y",
+     "doc_sha256": "206af17c7edb0553cfaf6dafdb593f517b4da6fad8802e33fbc8fe5e9b6eb20c",
+     "doc_id": "D206af17c7e",
+     "quote": "le Code civil français s’appliquait aux citoyens de ces communes, lesquels bénéficiaient d’un statut juridique distinct de celui des autres Sénégalais. Ces derniers relevaient, en revanche, de divers statuts traditionnels",
+     "translation": "the French Civil Code applied to the citizens of these communes, who had a legal status distinct from that of other Senegalese. The latter came under various traditional statuses.",
+     "claim_type": "context",
+     "law": "Colonial dual-status regime, four communes (incl. Dakar)",
+     "effect": "none",
+     "rule_clause": "not_applicable",
+     "passage_date": null,
+     "promulgation_date": null,
+     "in_force_date": null,
+     "date_note": null,
+     "source_type": "scholarly",
+     "supports": "In the colonial period the Civil Code applied to citizens of the four communes (including Dakar), while other Senegalese were under traditional statuses; a student thesis, secondary source."
+    },
+    "C007": {
+     "id": "C007",
+     "agent": "Senegal/verifier",
+     "url": "https://theses-doctorat.u-paris.fr/gedfs/these/2024/11/25103146/vd_Diallo_Aliou.pdf",
+     "doc_sha256": "8cc5103cd5b0bd38843eced9c12d3572ef5aee8aef40999059329d47be23d73c",
+     "doc_id": "D8cc5103cd5",
+     "quote": "les juridictions dites indigènes devaient appliquer, pour reprendre la formule consacrée par l’article 75 alinéa premier du décret du 10 novembre 1903 portant réorganisation du service de la justice en A.O.F.",
+     "translation": "the so-called native courts had to apply, in the standard formula of article 75, first paragraph, of the decree of 10 November 1903 reorganizing the justice service in French West Africa, [local customs insofar as not contrary to the principles of French civilization]",
+     "claim_type": "enactment",
+     "law": "Décret du 10 novembre 1903 (AOF justice), Art. 75",
+     "effect": "none",
+     "rule_clause": "not_applicable",
+     "passage_date": null,
+     "promulgation_date": "1903-11-10",
+     "in_force_date": null,
+     "date_note": "Decree date only; entry into force not shown (published JORF 24 Nov 1903 per the thesis footnote).",
+     "source_type": "scholarly",
+     "supports": "A 1903 decree directed native courts in AOF to apply local customs in all matters, a referral to customary law for natives (secondary source; the thesis does not state what the custom said on a wife's work)."
+    },
+    "C008": {
+     "id": "C008",
+     "agent": "Senegal/verifier",
+     "url": "https://gdroit.fr/droit-de-la-famille/lautonomie-professionnelle-des-epoux-regime-juridique-art-223-c-civ/",
+     "doc_sha256": "99a05be4e736430ef3f9b0ee9603e1654983476fa7afa188aa2e022ab821e15c",
+     "doc_id": "D99a05be4e7",
+     "quote": "s’opposer à ce que la femme exerce une profession séparée",
+     "translation": "oppose his wife's exercising a separate profession (the husband may oppose it, subject to court authorization if the opposition is not justified by family interest)",
+     "claim_type": "provision_in_force",
+     "law": "French Code civil, Art. 216 (after the 1938 reform)",
+     "effect": "restricts",
+     "rule_clause": "husband_veto",
+     "passage_date": null,
+     "promulgation_date": null,
+     "in_force_date": null,
+     "date_note": "Scholarly commentary on metropolitan French law; it dates the reform to February 1938 and the veto's abolition to 13 July 1965 (see C005). Not shown to apply to Senegalese local women.",
+     "source_type": "scholarly",
+     "supports": "After the 1938 reform, French Civil Code art. 216 let the husband oppose his wife's separate profession."
+    },
+    "C009": {
+     "id": "C009",
+     "agent": "Senegal/verifier",
+     "url": "https://les-comparatistes.over-blog.com/2019/05/le-recours-a-l-arbitrage-religieux-pour-le-reglement-des-conflits-au-senegal-mythe-ou-realite.html",
+     "doc_sha256": "b272922e1e0ca3cd7234d924df196b0803cd6817e054260b27a2579ab57666fa",
+     "doc_id": "Db272922e1e",
+     "quote": "Les tribunaux musulmans instruisent et jugent les affaires réservées à leur compétence, en se conformant à la loi coranique, sauf les points où prévalent les coutumes locales",
+     "translation": "The Muslim tribunals hear and judge the matters reserved to their competence in conformity with Quranic law, except where local customs prevail",
+     "claim_type": "provision_in_force",
+     "law": "Décret du 20 novembre 1932 (justice musulmane), Art. 6",
+     "effect": "none",
+     "rule_clause": "not_applicable",
+     "passage_date": null,
+     "promulgation_date": null,
+     "in_force_date": null,
+     "date_note": "Source is a blog that cites decree of 20 November 1932 (title and date come from the blog's text, secondary).",
+     "source_type": "other",
+     "supports": "A decree cited by a blog as of 1932 directed Muslim tribunals to apply Quranic law in their reserved matters; the source does not say what it provided on a wife's work."
+    },
+    "C010": {
+     "id": "C010",
+     "agent": "Senegal/verifier",
+     "url": "https://sergeguinchard.blogspot.com/2017/05/belles-pages-39-droit-senegalais.html",
+     "doc_sha256": "02afc4d593404b8b1af56d76514bf04307928e437b6573dbc189e21b522676f9",
+     "doc_id": "D02afc4d593",
+     "quote": "le droit coutumier n'était applicable qu'aux personnes ayant conservé leur statut traditionnel, à l'exclusion de celle n'ayant jamais eu de statut particulier ; bien mieux, à tout moment un Sénégalais pouvait renoncer à son statut coutumier en optant expressément ou implicitement pour la loi écrite",
+     "translation": "customary law applied only to persons who had kept their traditional status, excluding those who never had a particular status; moreover, a Senegalese could at any time renounce customary status by opting expressly or implicitly for written law",
+     "claim_type": "context",
+     "law": "Ordonnance 60-56 of November 1960, Arts. 15 and 18",
+     "effect": "none",
+     "rule_clause": "not_applicable",
+     "passage_date": null,
+     "promulgation_date": null,
+     "in_force_date": null,
+     "date_note": "Scholarly description (Guinchard, 1978); ordinance text not obtained.",
+     "source_type": "scholarly",
+     "supports": "After independence a dual regime remained: written law, and customary law for those who kept customary status."
+    }
+   },
+   "refusals": [
+    {
+     "tool": "fetch_document",
+     "reason": "HTTP 403; the site requires a human check"
+    },
+    {
+     "tool": "fetch_document",
+     "reason": "HTTP 403; the site requires a human check"
+    },
+    {
+     "tool": "fetch_document",
+     "reason": "HTTP 404"
+    },
+    {
+     "tool": "fetch_document",
+     "reason": "HTTP 403; the site requires a human check"
+    },
+    {
+     "tool": "fetch_document",
+     "reason": "HTTP 522"
+    },
+    {
+     "tool": "fetch_document",
+     "reason": "HTTP 522"
+    },
+    {
+     "tool": "fetch_document",
+     "reason": "HTTP 522"
+    },
+    {
+     "tool": "fetch_document",
+     "reason": "HTTP 404"
+    },
+    {
+     "tool": "fetch_document",
+     "reason": "HTTP 404"
+    },
+    {
+     "tool": "fetch_document",
+     "reason": "HTTP 404"
+    },
+    {
+     "tool": "record_claim",
+     "reason": "The quote is not in the archived text of this document. Copy it exactly (the part not found begins: 'le mari peut, sauf dans les cas prévus par le troisième alinéa de l’article 213,')."
+    },
+    {
+     "tool": "record_claim",
+     "reason": "promulgation_date 1932-11-20: the year 1932 is not in this quote. Record only dates a quote shows: set it to null, or record a claim whose quote shows the date and name it in date_note (for example 'in force date: see C005')."
+    },
+    {
+     "tool": "record_claim",
+     "reason": "promulgation_date 1960-11-14: the year 1960 is not in this quote. Record only dates a quote shows: set it to null, or record a claim whose quote shows the date and name it in date_note (for example 'in force date: see C005')."
+    }
+   ],
+   "check": {
+    "verdicts": {
+     "C001": {
+      "supports": "yes",
+      "effect_correct": true,
+      "dates_supported": "yes",
+      "translation_ok": "yes",
+      "reason": "Art. 829 states the Code applies from 1 January 1973."
+     },
+     "C002": {
+      "supports": "yes",
+      "effect_correct": true,
+      "dates_supported": "yes",
+      "translation_ok": "yes",
+      "reason": "Art. 830 ends the force of the Civil Code, customs and particular statuses on the Code's start date, showing they were in force in family matters before; date via C001."
+     },
+     "C003": {
+      "supports": "partly",
+      "effect_correct": true,
+      "dates_supported": "yes",
+      "translation_ok": "yes",
+      "reason": "The quote shows Book I Title V (marriage) of the Civil Code was repealed by the Family Code, so it was in force until then; that Title V held the spouses' mutual rights and duties is not shown in the quote, nor to whom it applied."
+     },
+     "C004": {
+      "supports": "yes",
+      "effect_correct": true,
+      "dates_supported": "none_recorded",
+      "translation_ok": "yes",
+      "reason": "Art. 4 of the Code de commerce in the 1868 edition requires the husband's consent for a wife to be a public merchant; a husband's veto under the French rule, correctly not applied to local women."
+     },
+     "C005": {
+      "supports": "yes",
+      "effect_correct": true,
+      "dates_supported": "yes",
+      "translation_ok": "yes",
+      "reason": "The commentary states the law of 13 July 1965 abolished the last restriction on the married woman's professional independence in France; recorded as context only."
+     },
+     "C006": {
+      "supports": "yes",
+      "effect_correct": true,
+      "dates_supported": "none_recorded",
+      "translation_ok": "yes",
+      "reason": "The thesis says the French Civil Code applied to citizens of the four communes and other Senegalese were under traditional statuses during colonization."
+     },
+     "C007": {
+      "supports": "yes",
+      "effect_correct": true,
+      "dates_supported": "yes",
+      "translation_ok": "yes",
+      "reason": "The context quotes art. 75 para. 1 of the decree of 10 November 1903 directing native courts in AOF to apply local customs in all (civil, commercial, penal) matters; the decree date is shown, and the claim correctly notes the custom's content is not given."
+     },
+     "C008": {
+      "supports": "yes",
+      "effect_correct": true,
+      "dates_supported": "none_recorded",
+      "translation_ok": "yes",
+      "reason": "The commentary quotes art. 216 after the 1938 law: the husband may oppose his wife's separate profession, with court override if not justified; a husband's veto under French law, noted as not shown to apply to local women. No dates recorded on the claim itself."
+     },
+     "C009": {
+      "supports": "yes",
+      "effect_correct": true,
+      "dates_supported": "none_recorded",
+      "translation_ok": "yes",
+      "reason": "The blog quotes art. 6 of the decree of 20 November 1932: Muslim tribunals judge their reserved matters per Quranic law except where local customs prevail; the claim correctly says nothing on wives' work is shown."
+     },
+     "C010": {
+      "supports": "yes",
+      "effect_correct": true,
+      "dates_supported": "none_recorded",
+      "translation_ok": "yes",
+      "reason": "Guinchard describes ordinance 60-56 of 14 November 1960 (arts. 15, 18) making customary status an exception for those who kept it, with written law the common law, i.e. a dual regime after independence."
+     }
+    }
+   },
+   "totals": {
+    "tokens": 100178,
+    "tool_uses": 69,
+    "seconds": 734,
+    "model": "sonnet (Claude Code subagent)",
+    "fetches": 28,
+    "claims": 10,
+    "refusals": 13,
+    "stop": "done"
+   }
+  }
+ },
+ "comparison": {
+  "report_years": 70,
+  "agree": 0,
+  "disagreement_spans": [
+   {
+    "from": 1901,
+    "to": 1970,
+    "a": "not_restricted",
+    "b": "unknown"
+   }
+  ],
+  "matched_changes": [],
+  "changes_only_in_a": [],
+  "changes_only_in_b": []
+ }
+}

@@ -1,0 +1,718 @@
+{
+ "country": "Egypt",
+ "prompt_version": "v4.1",
+ "config": {
+  "extractor": {
+   "model": "claude-opus-5-5",
+   "effort": "high",
+   "prompt": "extractor"
+  },
+  "verifier": {
+   "model": "claude-sonnet-5-5",
+   "effort": "high",
+   "prompt": "verifier"
+  },
+  "max_fetches": 45,
+  "max_searches": 50,
+  "max_turns": 90
+ },
+ "harness": "claude-code-subagents",
+ "agents": {
+  "extractor": {
+   "model": "claude-opus-5-5",
+   "history": {
+    "status_at_start": {
+     "status": "restricted",
+     "claim_ids": [
+      "C001",
+      "C005",
+      "C007",
+      "C009",
+      "C006"
+     ],
+     "explanation": "On 1 January 1900 the Sharia Courts Regulation enacted by the Khedivial High Order of 27 May 1897 was in force; its Article 280 directed the Sharia courts, which had jurisdiction over Muslim personal status, to judge by the most authoritative opinions of the Hanafi school where the Regulation was silent (C001). That is a statutory referral to a named body of law (rule 5), so the Hanafi rule on this question counts as written law. Under the Hanafi rule, as codified by Qadri Pasha (C005, C007) and as described in a modern scholarly study (C009), a wife who goes out to work against her husband's prohibition is treated as disobedient (nashiz) and loses her maintenance while she does so; she must not leave the marital home without his permission (C006). Working against his wishes thus carried a legal consequence (rule clause 3), so the status is restricted. No statute on maintenance changed this point before 1979."
+    },
+    "changes": [],
+    "status_at_end": "restricted",
+    "notes": "Majority law: Muslims, the majority, were governed by the Sharia courts and Hanafi doctrine; Coptic and other Christian and Jewish communities had their own communal (milli) courts and laws until 1956 and their own religious law applied by the national courts afterwards (Law 462 of 1955, Art. 6, para. 2); these are not coded. Continuity of the referral: Article 280 was re-enacted in the 1910 Regulation, Law No. 31 of 1910 (C008), and in the 1931 Regulation, Decree-Law No. 78 of 1931 (C002, C003), amended in 1920 and 1931 only to give priority to the personal status statutes (Law 25 of 1920, Decree-Law 25 of 1929), which did not address a wife's work. Law No. 462 of 1955 abolished the Sharia courts from 1 January 1956 (C015) but required the national courts to judge Muslim personal status under Article 280 (C014) and did not repeal Article 280 (C016, C004); the substantive rules did not change (C010). The referral sits in a statute, not a constitution, so the end of the 1923 Constitution (1952-53), the 1953 Constitutional Declaration, and the 1956, 1958 and 1964 constitutions did not end it; the British occupation (from 1882) and the protectorate (1914-1922) likewise left it in place. The last personal status amendment of the Nasser era was Law 103 of 1958 on missing persons (C011), and no amendment followed until Law 44 of 1979 (C012), which first provided that going out for lawful work does not, in principle, forfeit maintenance (C013); that change postdates the period. Obedience: Hanafi doctrine also makes the husband entitled to obedience and to keep his wife at home (C006); the coded restriction rests on the maintenance consequence for working against his prohibition (C005, C009). Commercial law: the National Commercial Code of 1883 (in force through 1969) was not checked for a married-woman trader provision; the 1999 Code (Art. 14) subjects a married woman's capacity to trade to her national law and presumes a foreign wife's husband's consent. No husband-consent provision was found in the labour laws. Evidence on the Hanafi rule comes from Qadri Pasha's unofficial codification and a modern study, not from a dated Egyptian court decision applying it to a working wife between 1900 and 1969. The 1976 Supreme Court decision prints the 1955 law as No. 452; the statute text shows No. 462. Continuity to 31 December 1969 rests on the 1955 statute text, the 1976 Supreme Court decision applying Article 280, and a 2026 news history of personal status legislation, not on a consolidated text dated 1969.",
+    "open_questions": [
+     "Did the National Commercial Code of 1883 (or the Mixed Commercial Code) require a married Egyptian woman to have her husband's authorization to trade? Not verified; under Hanafi law the wife's capacity over her own property is full (Qadri Pasha Art. 206), so such a requirement seems unlikely for Muslim women."
+    ]
+   },
+   "claims": {
+    "C001": {
+     "id": "C001",
+     "agent": "Egypt/extractor",
+     "url": "https://hrlibrary.umn.edu/arabic/Egypt-SCC-SC/Egypt-SC5-Y10.html",
+     "doc_sha256": "a45bd4280beaf8ab102df894810d5c24e65f86b5c12ab22be7fd72e02cb4d0b7",
+     "doc_id": "Da45bd4280b",
+     "quote": "أصدر المشرع الأمر العالي المؤرخ في 27 من مايو سنة 1897 مشتملاً على اللائحة الأولى لترتيب المحاكم الشرعية متضمنة تقنينا تشريعياً لبعض الأحكام الشرعية، وقد نص في المادة 280 من تلك اللائحة على وجوب صدور الأحكام فيما لم يرد في شأنه نص فيها - وفقاً لأرجح الأقوال في مذهب أبي حنيفة",
+     "translation": "The legislator issued the High Order dated 27 May 1897 containing the first Regulation for the Organization of the Sharia Courts, which included a legislative codification of some Sharia rules, and Article 280 of that Regulation provided that judgments, in matters for which it contained no provision, must be issued according to the most authoritative opinions of the school of Abu Hanifa.",
+     "claim_type": "provision_in_force",
+     "law": "Regulation for the Organization of the Sharia Courts (High Order of 27 May 1897), Art. 280",
+     "effect": "none",
+     "rule_clause": "not_applicable",
+     "passage_date": null,
+     "promulgation_date": "1897-05-27",
+     "in_force_date": null,
+     "date_note": "Promulgation date of the High Order as stated by the Supreme Court; entry into force before 1900 not shown separately.",
+     "source_type": "court_decision",
+     "supports": "A Khedivial High Order of 27 May 1897 enacted the Sharia Courts Regulation, whose Article 280 directed the courts to apply the most authoritative opinions of the Hanafi school where the Regulation was silent."
+    },
+    "C002": {
+     "id": "C002",
+     "agent": "Egypt/extractor",
+     "url": "https://hrlibrary.umn.edu/arabic/Egypt-SCC-SC/Egypt-SC5-Y10.html",
+     "doc_sha256": "a45bd4280beaf8ab102df894810d5c24e65f86b5c12ab22be7fd72e02cb4d0b7",
+     "doc_id": "Da45bd4280b",
+     "quote": "استعاض عن اللائحة المشار إليها باللائحة الجديدة للمحاكم الشرعية الصادر بها المرسوم بقانون رقم 78 لسنة 1931 التي تتضمن تقنيناً تشريعياً لبعض أحكام الأحوال الشخصية",
+     "translation": "[The legislator] replaced the said Regulation with the new Regulation of the Sharia Courts issued by Decree-Law No. 78 of 1931, which contains a legislative codification of some personal status rules.",
+     "claim_type": "amendment_or_repeal",
+     "law": "Decree-Law No. 78 of 1931 (Sharia Courts Regulation)",
+     "effect": "none",
+     "rule_clause": "not_applicable",
+     "passage_date": "1931",
+     "promulgation_date": null,
+     "in_force_date": null,
+     "date_note": "Only the year of the decree-law is shown.",
+     "source_type": "court_decision",
+     "supports": "Decree-Law No. 78 of 1931 replaced the earlier Sharia Courts Regulation with a new Regulation."
+    },
+    "C003": {
+     "id": "C003",
+     "agent": "Egypt/extractor",
+     "url": "https://hrlibrary.umn.edu/arabic/Egypt-SCC-SC/Egypt-SC5-Y10.html",
+     "doc_sha256": "a45bd4280beaf8ab102df894810d5c24e65f86b5c12ab22be7fd72e02cb4d0b7",
+     "doc_id": "Da45bd4280b",
+     "quote": "المادة 280 من لائحة ترتيب المحاكم الشرعية إذ نصت على أن \"تصدر الأحكام طبقاً للمدون في هذه اللائحة ولأرجح الأقوال من مذهب أبي حنيفة ما عدا الأحوال التي ينص فيها قانون المحاكم الشرعية على قواعد خاصة فيجب أن تصدر الأحكام فيها طبقاً لتلك القواعد\"",
+     "translation": "Article 280 of the Sharia Courts Regulation provides that 'judgments shall be issued according to what is laid down in this Regulation and to the most authoritative opinions of the school of Abu Hanifa, except in cases in which the law of the Sharia courts lays down special rules, in which judgments must be issued according to those rules'.",
+     "claim_type": "provision_in_force",
+     "law": "Sharia Courts Regulation (Decree-Law No. 78 of 1931), Art. 280",
+     "effect": "none",
+     "rule_clause": "not_applicable",
+     "passage_date": null,
+     "promulgation_date": null,
+     "in_force_date": null,
+     "date_note": "The decision (1976) quotes the article as in force; the 1931 decree-law is identified in C002.",
+     "source_type": "court_decision",
+     "supports": "Article 280 of the 1931 Sharia Courts Regulation directs courts to apply the most authoritative Hanafi opinions where the Regulation and the Sharia courts law contain no special rule."
+    },
+    "C004": {
+     "id": "C004",
+     "agent": "Egypt/extractor",
+     "url": "https://hrlibrary.umn.edu/arabic/Egypt-SCC-SC/Egypt-SC5-Y10.html",
+     "doc_sha256": "a45bd4280beaf8ab102df894810d5c24e65f86b5c12ab22be7fd72e02cb4d0b7",
+     "doc_id": "Da45bd4280b",
+     "quote": "ثم أبقى الشارع على نص المادة 280 من لائحة ترتيب المحاكم الشرعية فلم يتناوله بالإلغاء ضمن ما ألغاه من نصوصها بالقانون رقم 452 لسنة 1955 الخاص بإلغاء المحاكم الشرعية",
+     "translation": "Then the legislator kept the text of Article 280 of the Sharia Courts Regulation, not repealing it among the provisions it repealed by Law No. 452 [sic, 462] of 1955 abolishing the Sharia courts.",
+     "claim_type": "dating_evidence",
+     "law": "Law No. 462 of 1955 abolishing the Sharia and communal courts",
+     "effect": "none",
+     "rule_clause": "not_applicable",
+     "passage_date": "1955",
+     "promulgation_date": null,
+     "in_force_date": null,
+     "date_note": "The decision prints the law number as 452; the law abolishing the Sharia courts is Law No. 462 of 1955.",
+     "source_type": "court_decision",
+     "supports": "The 1955 law abolishing the Sharia courts left Article 280 of the Sharia Courts Regulation in force."
+    },
+    "C005": {
+     "id": "C005",
+     "agent": "Egypt/extractor",
+     "url": "https://ahmedazimelgamel.blogspot.com/2013/02/blog-post_3.html",
+     "doc_sha256": "077f52829cd78baa0a79e7e6bd8df1d99dc61a30ae459d67905e6bdb743a63e5",
+     "doc_id": "D077f52829c",
+     "quote": "الزوجة المحترفة التي تكون خارج البيت نهاراً وعند الزوج ليلاً إذا منعها من الخروج وعصته وخرجت فلا نفقة لها ما دامت خارجة",
+     "translation": "The wife who practises a trade and is outside the house by day and with her husband at night: if he forbids her to go out and she disobeys him and goes out, she has no maintenance as long as she is going out.",
+     "claim_type": "provision_in_force",
+     "law": "Hanafi doctrine as codified by Muhammad Qadri Pasha, al-Ahkam al-Shar'iyya fi al-Ahwal al-Shakhsiyya, Art. 169",
+     "effect": "restricts",
+     "rule_clause": "disobedience_consequence",
+     "passage_date": null,
+     "promulgation_date": null,
+     "in_force_date": null,
+     "date_note": "Statement of the doctrine (unofficial codification); it applies as written law through the referral in Art. 280 (C001, C003).",
+     "source_type": "scholarly",
+     "supports": "Under the Hanafi rule as codified by Qadri Pasha, a working wife who goes out to work against her husband's prohibition loses her maintenance while she does so."
+    },
+    "C006": {
+     "id": "C006",
+     "agent": "Egypt/extractor",
+     "url": "https://ahmedazimelgamel.blogspot.com/2013/02/blog-post_3.html",
+     "doc_sha256": "077f52829cd78baa0a79e7e6bd8df1d99dc61a30ae459d67905e6bdb743a63e5",
+     "doc_id": "D077f52829c",
+     "quote": "من الحقوق على المرآة لزوجها أن تكون مطيعة له فيما يأمرها به من حقوق الزوجية ويكون مباحاً شرعاً وأن تتقيد بملازمة بيته بعد إيفائها معجل صداقها ولا تخرج منه إلا بإذنه",
+     "translation": "Among the rights the husband has over his wife: that she obey him in what he commands her concerning the rights of marriage and is lawful, and that she keep to his house after the prompt part of her dower is paid and not leave it except with his permission.",
+     "claim_type": "context",
+     "law": "Hanafi doctrine as codified by Qadri Pasha, Art. 212",
+     "effect": "none",
+     "rule_clause": "not_applicable",
+     "passage_date": null,
+     "promulgation_date": null,
+     "in_force_date": null,
+     "date_note": null,
+     "source_type": "scholarly",
+     "supports": "The Hanafi rule as codified by Qadri Pasha requires the wife not to leave the marital home without her husband's permission."
+    },
+    "C007": {
+     "id": "C007",
+     "agent": "Egypt/extractor",
+     "url": "https://hewarat.net/library/books/566/",
+     "doc_sha256": "22dae519970cb52a7574280fec4ffd554575536a4a16e924cd46e98e94342e5c",
+     "doc_id": "D22dae51997",
+     "quote": "كتاب الأحكام الشرعية في معرفة الأحوال الشخصية على مذهب أبي حنيفة النعمان هو أحد مؤلفات محمد قدري باشا (1821-1886م)، والذي بذل جهدًا عظيمًا في تقنين مذهب الإمام أبي حنيفة النعمان.",
+     "translation": "The book 'al-Ahkam al-Shar'iyya fi Ma'rifat al-Ahwal al-Shakhsiyya according to the school of Abu Hanifa al-Nu'man' is one of the works of Muhammad Qadri Pasha (1821-1886), who made a great effort to codify the school of Imam Abu Hanifa.",
+     "claim_type": "context",
+     "law": "Qadri Pasha, al-Ahkam al-Shar'iyya fi al-Ahwal al-Shakhsiyya",
+     "effect": "none",
+     "rule_clause": "not_applicable",
+     "passage_date": null,
+     "promulgation_date": null,
+     "in_force_date": null,
+     "date_note": null,
+     "source_type": "scholarly",
+     "supports": "Qadri Pasha's book, the source of C005 and C006, is a codification of the Hanafi school of personal status law."
+    },
+    "C008": {
+     "id": "C008",
+     "agent": "Egypt/extractor",
+     "url": "https://redaomranlaw.blogspot.com/2020/02/25-1929.html",
+     "doc_sha256": "afd76b6bc90f40880b4c448c5f4c970158ae011de27aeaecd7cf710b1cf6c6ec",
+     "doc_id": "Dafd76b6bc9",
+     "quote": "كانت المادة 280 من لائحة ترتيب المحاكم الشرعية (القانون نمرة 31 لسنة 1910) نصها هكذا \"يجب أن تكون الأحكام بأرجح الأقوال من مذهب أبي حنيفة وبما دون بهذه اللائحة وبمذهب أبي يوسف عند اختلاف الزوجين قي مقدار المهر\".",
+     "translation": "Article 280 of the Sharia Courts Regulation (Law No. 31 of 1910) read: 'Judgments must be in accordance with the most authoritative opinions of the school of Abu Hanifa and with what is laid down in this Regulation, and with the school of Abu Yusuf when the spouses disagree on the amount of the dower'.",
+     "claim_type": "provision_in_force",
+     "law": "Sharia Courts Regulation (Law No. 31 of 1910), Art. 280",
+     "effect": "none",
+     "rule_clause": "not_applicable",
+     "passage_date": "1910",
+     "promulgation_date": null,
+     "in_force_date": null,
+     "date_note": "Only the year of the law is shown; source is the Minister of Justice's explanatory memorandum to Decree-Law 25 of 1929, dated 24 February 1929.",
+     "source_type": "government_publication",
+     "supports": "The 1910 Sharia Courts Regulation (Law No. 31 of 1910) kept the direction in Art. 280 to judge by the most authoritative Hanafi opinions."
+    },
+    "C009": {
+     "id": "C009",
+     "agent": "Egypt/extractor",
+     "url": "https://shamela.ws/book/14298/24",
+     "doc_sha256": "01e85baa6bc9a2edc8557bb635a2e3ec0854ee7c9c8daa93501d8e2e66c438a8",
+     "doc_id": "D01e85baa6b",
+     "quote": "وهذا الرأي مبنيٌّ على أنّ الناشز تسقط نفقتُها, وأن خروج المرأة مِن بيتها لحِرفتها وعملها بدون إذن الزوج يُعدّ نشوزًا, ويمنع من الاحتباس, والعلّة عند فقهاء الحنفيّة هي الاحتباس.",
+     "translation": "This view rests on the principle that the disobedient wife (nashiz) loses her maintenance, and that a woman's leaving her house for her trade and work without her husband's permission counts as disobedience (nushuz) and prevents his retention of her; the operative cause for the Hanafi jurists is retention (ihtibas).",
+     "claim_type": "provision_in_force",
+     "law": "Hanafi doctrine on maintenance of the working wife",
+     "effect": "restricts",
+     "rule_clause": "disobedience_consequence",
+     "passage_date": null,
+     "promulgation_date": null,
+     "in_force_date": null,
+     "date_note": "Statement of the doctrine; applies as written law through the referral in Art. 280 (C001, C008, C003).",
+     "source_type": "scholarly",
+     "supports": "In the Hanafi view, a wife's leaving home for her work without her husband's permission is nushuz and causes her to lose maintenance."
+    },
+    "C010": {
+     "id": "C010",
+     "agent": "Egypt/extractor",
+     "url": "https://www.ajnet.me/politics/2026/6/14/%D9%85%D8%B5%D8%B1-%D9%83%D9%8A%D9%81-%D8%AA%D8%B7%D9%88%D8%B1%D8%AA-%D9%82%D9%88%D8%A7%D9%86%D9%8A%D9%86-%D8%A7%D9%84%D8%A3%D8%AD%D9%88%D8%A7%D9%84-%D8%A7%D9%84%D8%B4%D8%AE%D8%B5%D9%8A%D8%A9",
+     "doc_sha256": "4a35ff3eab7aeab4264d569f31c64b7303abbfd72cff4351d59cb779bbbbed29",
+     "doc_id": "D4a35ff3eab",
+     "quote": "وبإلغائها انتقلت هذه القضايا إلى القضاء المدني العادي، وإن ظلت الأحكام الموضوعية هي ذاتها المستمدة من الفقه الإسلامي وقوانين الأحوال الشخصية المدوّنة.",
+     "translation": "With their abolition [of the Sharia courts in 1955] these cases passed to the ordinary civil courts, although the substantive rules remained the same, drawn from Islamic jurisprudence and the codified personal status laws.",
+     "claim_type": "context",
+     "law": "Law No. 462 of 1955 abolishing the Sharia courts",
+     "effect": "none",
+     "rule_clause": "not_applicable",
+     "passage_date": null,
+     "promulgation_date": null,
+     "in_force_date": null,
+     "date_note": "The 1955 law is identified in C004.",
+     "source_type": "news",
+     "supports": "The abolition of the Sharia courts transferred personal status cases to the civil courts without changing the substantive rules."
+    },
+    "C011": {
+     "id": "C011",
+     "agent": "Egypt/extractor",
+     "url": "https://www.ajnet.me/politics/2026/6/14/%D9%85%D8%B5%D8%B1-%D9%83%D9%8A%D9%81-%D8%AA%D8%B7%D9%88%D8%B1%D8%AA-%D9%82%D9%88%D8%A7%D9%86%D9%8A%D9%86-%D8%A7%D9%84%D8%A3%D8%AD%D9%88%D8%A7%D9%84-%D8%A7%D9%84%D8%B4%D8%AE%D8%B5%D9%8A%D8%A9",
+     "doc_sha256": "4a35ff3eab7aeab4264d569f31c64b7303abbfd72cff4351d59cb779bbbbed29",
+     "doc_id": "D4a35ff3eab",
+     "quote": "أما التعديل الأخير في العهد الناصري فقد صدر سنة 1958 بالقانون رقم 103 لسنة 1958 في شأن تعديل المادتين 21 و22 من المرسوم بقانون رقم 25 لسنة 1929 الخاص ببعض أحكام الأحوال الشخصية.",
+     "translation": "The last amendment in the Nasser era was issued in 1958 by Law No. 103 of 1958 amending Articles 21 and 22 of Decree-Law No. 25 of 1929 on certain personal status rules.",
+     "claim_type": "comprehensive_statement",
+     "law": "Law No. 103 of 1958",
+     "effect": "none",
+     "rule_clause": "not_applicable",
+     "passage_date": "1958",
+     "promulgation_date": null,
+     "in_force_date": null,
+     "date_note": null,
+     "source_type": "news",
+     "supports": "The last personal status amendment of the Nasser era (to 1970) was Law No. 103 of 1958, which concerned missing persons (Articles 21-22 of Decree-Law 25 of 1929)."
+    },
+    "C012": {
+     "id": "C012",
+     "agent": "Egypt/extractor",
+     "url": "https://www.ajnet.me/politics/2026/6/14/%D9%85%D8%B5%D8%B1-%D9%83%D9%8A%D9%81-%D8%AA%D8%B7%D9%88%D8%B1%D8%AA-%D9%82%D9%88%D8%A7%D9%86%D9%8A%D9%86-%D8%A7%D9%84%D8%A3%D8%AD%D9%88%D8%A7%D9%84-%D8%A7%D9%84%D8%B4%D8%AE%D8%B5%D9%8A%D8%A9",
+     "doc_sha256": "4a35ff3eab7aeab4264d569f31c64b7303abbfd72cff4351d59cb779bbbbed29",
+     "doc_id": "D4a35ff3eab",
+     "quote": "لم يجرِ أي تعديل على قانون الأحوال الشخصية في عهد الرئيس السادات إلى أن صدر القانون رقم 44 لسنة 1979 بتعديل بعض أحكام قوانين الأحوال الشخصية.",
+     "translation": "No amendment was made to the personal status law under President Sadat until Law No. 44 of 1979 amending certain provisions of the personal status laws was issued.",
+     "claim_type": "comprehensive_statement",
+     "law": "Law No. 44 of 1979",
+     "effect": "none",
+     "rule_clause": "not_applicable",
+     "passage_date": "1979",
+     "promulgation_date": null,
+     "in_force_date": null,
+     "date_note": null,
+     "source_type": "news",
+     "supports": "The personal status laws were not amended from the start of Sadat's presidency (1970) until Law No. 44 of 1979."
+    },
+    "C013": {
+     "id": "C013",
+     "agent": "Egypt/extractor",
+     "url": "https://www.ajnet.me/politics/2026/6/14/%D9%85%D8%B5%D8%B1-%D9%83%D9%8A%D9%81-%D8%AA%D8%B7%D9%88%D8%B1%D8%AA-%D9%82%D9%88%D8%A7%D9%86%D9%8A%D9%86-%D8%A7%D9%84%D8%A3%D8%AD%D9%88%D8%A7%D9%84-%D8%A7%D9%84%D8%B4%D8%AE%D8%B5%D9%8A%D8%A9",
+     "doc_sha256": "4a35ff3eab7aeab4264d569f31c64b7303abbfd72cff4351d59cb779bbbbed29",
+     "rule_clause": "not_applicable",
+     "doc_id": "D4a35ff3eab",
+     "translation": "Her leaving the marital home without her husband's permission in cases allowed by the Sharia, custom or necessity is not a cause for loss of maintenance, nor is her going out for lawful work, unless it appears that her exercise of this right is abusive or contrary to the family's interest and the husband has asked her to refrain from it.",
+     "passage_date": null,
+     "promulgation_date": null,
+     "claim_type": "context",
+     "supports": "The 1979 law first provided in statute that going out for lawful work does not, in principle, forfeit a wife's maintenance; this postdates 1969.",
+     "date_note": "The 1979 law is dated in C012; outside the period coded.",
+     "source_type": "news",
+     "in_force_date": null,
+     "law": "Law No. 44 of 1979, amending Art. 1 of Law No. 25 of 1920",
+     "quote": "ولا يُعتبر سبباً لسقوط نفقة الزوجية خروجها من مسكن الزوجية بغير إذن زوجها في الأحوال التي يباح فيها ذلك بحكم الشرع أو يجري به العرف أو عند الضرورة. ولا خروجها للعمل المشروع، ما لم يظهر أن استعمالها لهذا الحق مشوب بإساءة استعمال الحق أو منافٍ لمصلحة الأسرة، وطلب منها الزوج الامتناع عنه.",
+     "effect": "none",
+     "revisions": [
+      {
+       "date_note": "The 1979 law is dated in C013; outside the period coded."
+      }
+     ]
+    },
+    "C014": {
+     "id": "C014",
+     "agent": "Egypt/extractor",
+     "url": "https://www.avmsr.com/2024/07/462-1955.html",
+     "doc_sha256": "30f9cd06632a663c130d1ebb635e37fc9e62a9d9dafb7c7310087e5cb051f8ab",
+     "in_force_date": "1956-01-01",
+     "translation": "Article 6: Judgments in disputes concerning personal status and waqf that were originally within the jurisdiction of the Sharia courts shall be issued in accordance with what is laid down in Article 280 of the Regulation of the said courts.",
+     "passage_date": null,
+     "source_type": "statute_text",
+     "rule_clause": "not_applicable",
+     "promulgation_date": null,
+     "doc_id": "D30f9cd0663",
+     "date_note": "In force date: see C015 (Art. 1 of the same law, abolishing the Sharia courts from 1 January 1956); assumed to apply to Art. 6 as well.",
+     "quote": "المادة (6) : تصدر الأحكام في المنازعات المتعلقة بالأحوال الشخصية والوقف والتي كانت أصلا من اختصاص المحاكم الشرعية طبقاً لما هو مقرر في المادة 280 من لائحة ترتيب المحاكم المذكورة.",
+     "effect": "none",
+     "law": "Law No. 462 of 1955 abolishing the Sharia and communal courts, Art. 6",
+     "claim_type": "provision_in_force",
+     "supports": "From the transfer of Sharia court jurisdiction to the national courts, Law 462 of 1955 required personal status judgments for Muslims to follow Article 280 of the Sharia Courts Regulation, i.e. the most authoritative Hanafi opinions.",
+     "revisions": [
+      {
+       "date_note": "In force date: see C016 (Art. 1 of the same law, abolishing the Sharia courts from 1 January 1956); assumed to apply to Art. 6 as well."
+      }
+     ]
+    },
+    "C015": {
+     "id": "C015",
+     "agent": "Egypt/extractor",
+     "url": "https://www.avmsr.com/2024/07/462-1955.html",
+     "doc_sha256": "30f9cd06632a663c130d1ebb635e37fc9e62a9d9dafb7c7310087e5cb051f8ab",
+     "doc_id": "D30f9cd0663",
+     "quote": "المادة (1) : تلغى المحاكم الشرعية والمحاكم الملية ابتداء من أول يناير سنة 1956 وتحال الدعاوى المنظورة أمامها لغاية 31 ديسمبر سنة 1955 إلى المحاكم الوطنية",
+     "translation": "Article 1: The Sharia courts and the communal courts are abolished as from 1 January 1956, and cases pending before them up to 31 December 1955 are transferred to the national courts.",
+     "claim_type": "dating_evidence",
+     "law": "Law No. 462 of 1955, Art. 1",
+     "effect": "none",
+     "rule_clause": "not_applicable",
+     "passage_date": null,
+     "promulgation_date": null,
+     "in_force_date": "1956-01-01",
+     "date_note": null,
+     "source_type": "statute_text",
+     "supports": "Law 462 of 1955 abolished the Sharia courts with effect from 1 January 1956, transferring their cases to the national courts."
+    },
+    "C016": {
+     "id": "C016",
+     "agent": "Egypt/extractor",
+     "url": "https://www.avmsr.com/2024/07/462-1955.html",
+     "doc_sha256": "30f9cd06632a663c130d1ebb635e37fc9e62a9d9dafb7c7310087e5cb051f8ab",
+     "doc_id": "D30f9cd0663",
+     "passage_date": null,
+     "date_note": "Same law as C014 and C015.",
+     "rule_clause": "not_applicable",
+     "promulgation_date": null,
+     "quote": "المادة (13) : تلغى المادة 16 من قانون نظام القضاء والمواد 1-4 و11- 19 و29- 51 و53- 97 و100- 136 و138- 178 و180 و182- 279 و328- 342 و348 و351 و352 من لائحة ترتيب المحاكم الشرعية",
+     "translation": "Article 13: Article 16 of the Judicial Organization Law and Articles 1-4, 11-19, 29-51, 53-97, 100-136, 138-178, 180, 182-279, 328-342, 348, 351 and 352 of the Sharia Courts Regulation are repealed.",
+     "law": "Law No. 462 of 1955, Art. 13",
+     "claim_type": "amendment_or_repeal",
+     "source_type": "statute_text",
+     "supports": "The repeal clause of Law 462 of 1955 lists articles of the Sharia Courts Regulation it repeals, and Article 280 is not among them.",
+     "in_force_date": null,
+     "effect": "none",
+     "revisions": [
+      {
+       "date_note": "Same law as C016."
+      }
+     ]
+    }
+   },
+   "refusals": [
+    {
+     "tool": "find_in_document",
+     "reason": "No document D. Fetch it first."
+    }
+   ],
+   "check": {
+    "verdicts": {
+     "C001": {
+      "supports": "yes",
+      "effect_correct": true,
+      "dates_supported": "yes",
+      "translation_ok": "yes",
+      "reason": "Quote states the High Order of 27 May 1897 and Art. 280 requiring judgments, where the Regulation is silent, per the most authoritative Hanafi opinions."
+     },
+     "C002": {
+      "supports": "yes",
+      "effect_correct": true,
+      "dates_supported": "yes",
+      "translation_ok": "yes",
+      "reason": "Quote says the legislator replaced the earlier Regulation with the new one issued by Decree-Law 78 of 1931."
+     },
+     "C003": {
+      "supports": "yes",
+      "effect_correct": true,
+      "dates_supported": "yes",
+      "translation_ok": "yes",
+      "reason": "Court quotes Art. 280 verbatim as in force (1976 decision) directing courts to the most authoritative Hanafi opinions, except where the Sharia courts law has special rules."
+     },
+     "C004": {
+      "supports": "yes",
+      "effect_correct": true,
+      "dates_supported": "yes",
+      "translation_ok": "yes",
+      "reason": "Quote says the legislator left Art. 280 unrepealed by the 1955 law abolishing the Sharia courts; the number printed is 452, and the claim flags this."
+     },
+     "C005": {
+      "supports": "partly",
+      "effect_correct": true,
+      "dates_supported": "none_recorded",
+      "translation_ok": "yes",
+      "reason": "The quote and context show Art. 169 text (a working wife who goes out against his prohibition loses maintenance), a clause-3 restriction. The context does not show that the text is Qadri Pasha's codification, and a blog is not an official source."
+     },
+     "C006": {
+      "supports": "partly",
+      "effect_correct": true,
+      "dates_supported": "none_recorded",
+      "translation_ok": "yes",
+      "reason": "Art. 212 text requires the wife to keep to the house and not leave without his permission. The context does not show that this is Qadri Pasha's codification or that it states the Hanafi rule."
+     },
+     "C007": {
+      "supports": "partly",
+      "effect_correct": true,
+      "dates_supported": "none_recorded",
+      "translation_ok": "yes",
+      "reason": "Quote shows the book is Qadri Pasha's effort to codify the Hanafi school. It does not show that it is the source of C005 and C006."
+     },
+     "C008": {
+      "supports": "yes",
+      "effect_correct": true,
+      "dates_supported": "yes",
+      "translation_ok": "yes",
+      "reason": "The explanatory memorandum quotes Art. 280 of the Regulation (Law 31 of 1910) with the Hanafi direction."
+     },
+     "C009": {
+      "supports": "yes",
+      "effect_correct": true,
+      "dates_supported": "none_recorded",
+      "translation_ok": "yes",
+      "reason": "The author states the Hanafi view that leaving home for work without his permission is nushuz and forfeits maintenance, citing Qadri Pasha Art. 169. This is clause 3."
+     },
+     "C010": {
+      "supports": "yes",
+      "effect_correct": true,
+      "dates_supported": "none_recorded",
+      "translation_ok": "yes",
+      "reason": "Quote says that with the 1955 abolition the cases passed to the civil courts while the substantive rules stayed the same."
+     },
+     "C011": {
+      "supports": "yes",
+      "effect_correct": true,
+      "dates_supported": "yes",
+      "translation_ok": "yes",
+      "reason": "Quote and context say the last Nasser-era amendment was Law 103 of 1958, amending Arts. 21 and 22 of Decree-Law 25 of 1929 on the missing person."
+     },
+     "C012": {
+      "supports": "yes",
+      "effect_correct": true,
+      "dates_supported": "yes",
+      "translation_ok": "yes",
+      "reason": "Quote says no amendment was made under Sadat until Law 44 of 1979; the article also gives the 1979 issue date."
+     },
+     "C013": {
+      "supports": "partly",
+      "effect_correct": true,
+      "dates_supported": "yes",
+      "translation_ok": "yes",
+      "reason": "Quote shows the 1979 text that going out for lawful work does not forfeit maintenance, with a husband-objection exception. It does not show that this was the first statutory provision. The context also says the Supreme Constitutional Court struck the law down in 1985."
+     },
+     "C014": {
+      "supports": "yes",
+      "effect_correct": true,
+      "dates_supported": "yes",
+      "translation_ok": "yes",
+      "reason": "Art. 6 directs judgments in former Sharia-court disputes to Art. 280 of the Regulation, with non-Muslims in para. 2 treated separately. The 1 January 1956 date comes from Arts. 1 and 3 of the same law."
+     },
+     "C015": {
+      "supports": "yes",
+      "effect_correct": true,
+      "dates_supported": "yes",
+      "translation_ok": "yes",
+      "reason": "Art. 1 abolishes the Sharia and communal courts from 1 January 1956 and transfers pending cases to the national courts."
+     },
+     "C016": {
+      "supports": "yes",
+      "effect_correct": true,
+      "dates_supported": "none_recorded",
+      "translation_ok": "yes",
+      "reason": "Art. 13 lists the repealed articles (1-4, 11-19, ..., 182-279, 328-342, ...) and 280 falls in none of the ranges. The context numbers the 1931 Regulation Decree-Law 18, whereas C002 says 78; this is a source discrepancy."
+     }
+    }
+   },
+   "totals": {
+    "tokens": 105394,
+    "tool_uses": 50,
+    "seconds": 530,
+    "model": "opus (Claude Code subagent)",
+    "fetches": 11,
+    "claims": 16,
+    "refusals": 1,
+    "stop": "done"
+   }
+  },
+  "verifier": {
+   "model": "claude-sonnet-5-5",
+   "history": {
+    "status_at_start": {
+     "status": "restricted",
+     "claim_ids": [
+      "C006",
+      "C003",
+      "C005",
+      "C001"
+     ],
+     "explanation": "On 1 Jan 1900 the Cairo woman (Muslim, Egyptian) was governed by the native codes, which leave marital/personal matters to the sharia courts. Art. 280 of the Order of 27 May 1897 directed those courts to apply the most preferred Hanafi opinions where no text existed (a statutory referral, rule 5), and the 1883 commercial code Art. 5 likewise sends women's capacity to trade to their personal status law. Hanafi doctrine as applied in Egypt treated a wife who leaves the house (including to work) without her husband's permission as disobedient, with loss of maintenance (rule 3). Coded restricted with medium confidence; no statute text on her working exists in this period."
+    },
+    "changes": [],
+    "status_at_end": "restricted",
+    "notes": "Art. 280 was re-enacted in Decree-Law 78 of 1931 (C002) and survived the 1955 abolition of the sharia courts (C004), so the referral continued to 1969; the Supreme Court's 1976 judgment is the latest evidence, so the position at 31 Dec 1969 is verified only through that source. The 1883 commercial code (Art. 5) imposes no husband authorization itself (C001); I did not find a general husband-veto rule on employment or trade in any Egyptian statute of the period. The restriction rests on Hanafi doctrine via the referral, supported by a scholarly source (Abu-Odeh) not by a dated court decision of the period; an alternative reading (not restricted, since the doctrine is contested as to work outside the home and no statute addresses it) is possible. The restriction was reversed by Law 100 of 1985, outside the window. Europeans and mixed-court users were under other regimes (not recorded here). Occupation-specific limits were not examined.",
+    "open_questions": [
+     "Find a dated Egyptian court decision or pre-1969 treatise showing a wife working without permission was nushuz.",
+     "Confirm the 1883 commercial code in-force date and whether Art. 5 text was amended before 1969.",
+     "Check the 1948 Civil Code and 1959 Labour Law for any spousal-consent rule."
+    ]
+   },
+   "claims": {
+    "C001": {
+     "id": "C001",
+     "agent": "Egypt/verifier",
+     "url": "https://qadaya.net/?p=6603",
+     "doc_sha256": "bebb02e773323f0356405ee062ed356ac7f7390439678609890a6c03fbfc7c56",
+     "doc_id": "Dbebb02e773",
+     "quote": "وكذلك تكون أهلية النساء للتجارة على حسب قانون أحوالهن الشخصية.",
+     "translation": "Likewise, women's capacity for trade is according to their personal status law.",
+     "claim_type": "provision_in_force",
+     "law": "Commercial Code of 1883 (native courts), Art. 5",
+     "effect": "none",
+     "rule_clause": "not_applicable",
+     "passage_date": null,
+     "promulgation_date": null,
+     "in_force_date": null,
+     "date_note": "Code decreed 1883 per the preamble; later repealed by Law 17 of 1999 (text shows 'ملغاة'). Exact in-force date not established.",
+     "source_type": "statute_text",
+     "supports": "The 1883 commercial code did not itself impose a husband-authorization rule on a married woman trader; it referred her capacity to trade to her personal status law."
+    },
+    "C002": {
+     "id": "C002",
+     "agent": "Egypt/verifier",
+     "url": "https://hrlibrary.umn.edu/arabic/Egypt-SCC-SC/Egypt-SC5-Y10.html",
+     "doc_sha256": "a45bd4280beaf8ab102df894810d5c24e65f86b5c12ab22be7fd72e02cb4d0b7",
+     "doc_id": "Da45bd4280b",
+     "quote": "وعلى أرجح الأقوال في مذهب أبي حنيفة وهو المذهب الواجب تطبيقه نزولاً على حكم المادة 280 من المرسوم بقانون رقم 78 لسنة 1931 المشتمل على لائحة ترتيب المحاكم الشرعية.",
+     "translation": "...and on the most preferred opinions in the school of Abu Hanifa, which is the school to be applied by virtue of Art. 280 of Decree-Law No. 78 of 1931 containing the regulation organizing the sharia courts.",
+     "claim_type": "context",
+     "law": "Decree-Law 78 of 1931 (Sharia Courts Regulation), Art. 280",
+     "effect": "none",
+     "rule_clause": "not_applicable",
+     "passage_date": null,
+     "promulgation_date": null,
+     "in_force_date": null,
+     "date_note": "Supreme Court judgment of 3 July 1976 (year in doc text 1976).",
+     "source_type": "court_decision",
+     "supports": "Egyptian courts applied the most preferred opinions of the Hanafi school in personal status cases under Art. 280 of Decree-Law 78 of 1931."
+    },
+    "C003": {
+     "id": "C003",
+     "agent": "Egypt/verifier",
+     "url": "https://hrlibrary.umn.edu/arabic/Egypt-SCC-SC/Egypt-SC5-Y10.html",
+     "doc_sha256": "a45bd4280beaf8ab102df894810d5c24e65f86b5c12ab22be7fd72e02cb4d0b7",
+     "doc_id": "Da45bd4280b",
+     "quote": "ثم أبقى الشارع على نص المادة 280 من لائحة ترتيب المحاكم الشرعية فلم يتناوله بالإلغاء ضمن ما ألغاه من نصوصها بالقانون رقم 452 لسنة 1955 الخاص بإلغاء المحاكم الشرعية",
+     "translation": "Then the legislator kept the text of Art. 280 of the sharia courts regulation and did not repeal it among the texts it repealed by Law No. 452 [sic; Law 462] of 1955 abolishing the sharia courts.",
+     "claim_type": "dating_evidence",
+     "law": "Law 462 of 1955 abolishing sharia courts (cited in the judgment as 452)",
+     "effect": "none",
+     "rule_clause": "not_applicable",
+     "passage_date": null,
+     "promulgation_date": null,
+     "in_force_date": null,
+     "date_note": "Year 1955 shown in quote; exact date not established. The judgment numbers the law 452; other sources say 462.",
+     "source_type": "court_decision",
+     "supports": "Art. 280 (Hanafi residual referral) survived the 1955 abolition of the sharia courts and was still in force when the Supreme Court judged it in 1976."
+    },
+    "C004": {
+     "id": "C004",
+     "agent": "Egypt/verifier",
+     "url": "https://ouclf.law.ox.ac.uk/2026/03/19/modernizing-muslim-family-law-the-case-of-egypt/",
+     "doc_sha256": "d4994c773a32bb91104f853c5bbbfe9f4326b53e491504b8ca0a5b4e85568adf",
+     "doc_id": "Dd4994c773a",
+     "quote": "For instance, the Hanafi presumption that a working wife is disobedient when she leaves the house without her husband’s permission is reversed. Under new laws, the presumption is that she is not disobedient unless it is judged that her work constitutes an “abuse of right or is contrary to the interests of the family” and her husband asked her to stop working.",
+     "translation": "(English original.)",
+     "claim_type": "comprehensive_statement",
+     "law": "Hanafi doctrine as applied in Egypt; reversed by Law 100 of 1985",
+     "effect": "restricts",
+     "rule_clause": "disobedience_consequence",
+     "passage_date": null,
+     "promulgation_date": null,
+     "in_force_date": null,
+     "date_note": "Scholarly (Abu-Odeh) source; reversal is by the 'new laws' (Law 100 of 1985, outside the coding window). Pre-1985 date range inferred, not quoted.",
+     "source_type": "scholarly",
+     "supports": "Under Hanafi doctrine, as applied in Egypt before the 1985 reform, a working wife who left the house without her husband's permission was presumed disobedient."
+    },
+    "C005": {
+     "id": "C005",
+     "agent": "Egypt/verifier",
+     "url": "https://ouclf.law.ox.ac.uk/2026/03/19/modernizing-muslim-family-law-the-case-of-egypt/",
+     "doc_sha256": "d4994c773a32bb91104f853c5bbbfe9f4326b53e491504b8ca0a5b4e85568adf",
+     "doc_id": "Dd4994c773a",
+     "quote": "If she proves to be “disobedient” by leaving the house without his permission or without good reason, or denies him sexual access, she loses her maintenance money.",
+     "translation": "(English original.)",
+     "claim_type": "provision_in_force",
+     "law": "Egyptian personal status law on maintenance (Hanafi-based)",
+     "effect": "restricts",
+     "rule_clause": "disobedience_consequence",
+     "passage_date": null,
+     "promulgation_date": null,
+     "in_force_date": null,
+     "date_note": "Undated general description in a scholarly article.",
+     "source_type": "scholarly",
+     "supports": "A wife who leaves the house without her husband's permission is disobedient and loses her maintenance."
+    },
+    "C006": {
+     "id": "C006",
+     "agent": "Egypt/verifier",
+     "url": "https://hrlibrary.umn.edu/arabic/Egypt-SCC-SC/Egypt-SC5-Y10.html",
+     "doc_sha256": "a45bd4280beaf8ab102df894810d5c24e65f86b5c12ab22be7fd72e02cb4d0b7",
+     "doc_id": "Da45bd4280b",
+     "quote": "أصدر المشرع الأمر العالي المؤرخ في 27 من مايو سنة 1897 مشتملاً على اللائحة الأولى لترتيب المحاكم الشرعية متضمنة تقنينا تشريعياً لبعض الأحكام الشرعية، وقد نص في المادة 280 من تلك اللائحة على وجوب صدور الأحكام فيما لم يرد في شأنه نص فيها - وفقاً لأرجح الأقوال في مذهب أبي حنيفة",
+     "translation": "The legislator issued the Order of 27 May 1897 containing the first regulation organizing the sharia courts; Art. 280 of that regulation required judgments, where it contained no text, to follow the most preferred opinions in the Hanafi school.",
+     "claim_type": "enactment",
+     "law": "Order of 27 May 1897 (first Sharia Courts Regulation), Art. 280",
+     "effect": "none",
+     "rule_clause": "not_applicable",
+     "passage_date": null,
+     "promulgation_date": "1897-05-27",
+     "in_force_date": null,
+     "date_note": "Date of the order from the quote; entry-into-force not shown, but pre-dates 1900.",
+     "source_type": "court_decision",
+     "supports": "A statute (order of 27 May 1897, Art. 280) directed the sharia courts to apply the most preferred Hanafi opinions where the regulation was silent, in force before 1900."
+    }
+   },
+   "refusals": [
+    {
+     "tool": "fetch_document",
+     "reason": "HTTP 403; the site requires a human check"
+    },
+    {
+     "tool": "fetch_document",
+     "reason": "Unsupported content type: application/msword"
+    },
+    {
+     "tool": "fetch_document",
+     "reason": "HTTP 404"
+    },
+    {
+     "tool": "record_claim",
+     "reason": "The quote is not in the archived text of this document. Copy it exactly (the part not found begins: 'أصدر المشرع الأمر العالي المؤرخ في 27 من مايو سنة 1897 مشتملاً على اللائحة الأول')."
+    }
+   ],
+   "check": {
+    "verdicts": {
+     "C001": {
+      "supports": "partly",
+      "effect_correct": true,
+      "dates_supported": "none_recorded",
+      "translation_ok": "yes",
+      "reason": "Art. 5 shown referring women's capacity to trade to their personal status law (later repealed 17-05-1999). That the whole code imposed no husband-authorization rule is broader than the excerpt shows (only Arts. 2-10 visible); the 1883 date is not in the context."
+     },
+     "C002": {
+      "supports": "yes",
+      "effect_correct": true,
+      "dates_supported": "none_recorded",
+      "translation_ok": "yes",
+      "reason": "Supreme Court judgment of 3 July 1976 states the Hanafi school's most preferred opinions are applied by virtue of Art. 280 of Decree-Law 78 of 1931, in a personal status (custody) case."
+     },
+     "C003": {
+      "supports": "yes",
+      "effect_correct": true,
+      "dates_supported": "none_recorded",
+      "translation_ok": "yes",
+      "reason": "Judgment states the legislator kept Art. 280 and did not repeal it by the 1955 law abolishing sharia courts (numbered 452 in the text), and the 1976 court treats it as the applicable text."
+     },
+     "C004": {
+      "supports": "partly",
+      "effect_correct": true,
+      "dates_supported": "none_recorded",
+      "translation_ok": "n/a",
+      "reason": "Shows the Hanafi presumption that a working wife leaving without permission is disobedient, reversed by 'new laws'; context links obedience to maintenance. The 1985 date of the reform and that this applied in Egypt in a given period are not shown in the context."
+     },
+     "C005": {
+      "supports": "partly",
+      "effect_correct": true,
+      "dates_supported": "none_recorded",
+      "translation_ok": "n/a",
+      "reason": "Quote states a wife leaving the house without permission or good reason is disobedient and loses maintenance, but it is an undated general description: no period is shown, work is not mentioned (work could be a 'good reason'), and it is not tied to a written provision."
+     },
+     "C006": {
+      "supports": "partly",
+      "effect_correct": true,
+      "dates_supported": "yes",
+      "translation_ok": "yes",
+      "reason": "Quote shows the High Order of 27 May 1897 containing the first sharia courts regulation, whose Art. 280 required judgments to follow the most preferred Hanafi opinions where it was silent. Entry into force before 1900 is not shown, only the order's date."
+     }
+    }
+   },
+   "totals": {
+    "tokens": 82503,
+    "tool_uses": 46,
+    "seconds": 432,
+    "model": "sonnet (Claude Code subagent)",
+    "fetches": 11,
+    "claims": 6,
+    "refusals": 4,
+    "stop": "done"
+   }
+  }
+ },
+ "comparison": {
+  "report_years": 70,
+  "agree": 70,
+  "disagreement_spans": [],
+  "matched_changes": [],
+  "changes_only_in_a": [],
+  "changes_only_in_b": []
+ }
+}

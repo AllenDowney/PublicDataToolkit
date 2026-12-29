@@ -17,10 +17,10 @@ import sys
 
 import yaml
 
-from .run import PKG, PROMPTS, RUNS, prompt
+from .run import PKG, PROMPTS, RUNS, entity_for, prompt
 
 ADJ_ROLES = ("adjudicator", "adjudicator2")
-STATUSES = ("restricted", "not_restricted", "disputed")
+STATUSES = ("restricted", "not_restricted", "no_written_law", "disputed")
 REASONS = ("date", "reading", "missing_text", "unsupported", "unsettled")
 LABEL = {"restricted": "restricted", "not_restricted": "not restricted"}
 
@@ -68,7 +68,7 @@ def brief(run: str, case_id: str, role: str, cmd: str) -> str:
     case = cases[case_id]
     cfg = yaml.safe_load((PKG / "countries.yaml").read_text())[case["country"]]
     rule = prompt("rule", city=cfg["city"])
-    entity = ("\n\n" + cfg["entity"]) if cfg.get("entity") else ""
+    entity = entity_for(cfg, (1970, 2024))
     text = (PROMPTS / "adjudicator_v1.md").read_text()
     for k, v in {"rule": rule, "case": case_text(case), "entity": entity,
                  "languages": ", ".join(cfg["languages"]), "max_fetches": MAX_FETCHES,
@@ -159,7 +159,7 @@ def classify(run: str, source_run: str):
                     cls = "pending"
                 elif final == "ambiguous":
                     cls = "ambiguous"
-                elif a in ("unknown", "disputed"):
+                elif a in ("unknown", "disputed", "no_written_law"):
                     cls = "agent unknown"
                 elif final == a:
                     cls = "benchmark wrong"

@@ -1,0 +1,149 @@
+{
+ "C001": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Header gives RGBl. 1896 S. 195, issued 24.08.1896, in force 01.01.1900; title gives 18 Aug 1896."
+ },
+ "C002": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Husband may end her personal-service contract with court authorization; veto under rule 1 even though court must grant if marital interests impaired."
+ },
+ "C003": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Text makes business operation turn on husband's consent (or tacit consent without objection) and mentions objection and revocation of consent."
+ },
+ "C004": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Para 1363 under 'Gesetzliches Güterrecht' subjects wife's property to husband's administration and usufruct."
+ },
+ "C005": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Husband decides common-life matters; no legal consequence for her work stated, so no effect."
+ },
+ "C006": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "1957 text of 1356 conditions wife's employment on compatibility with marriage/family duties, no such condition on husband; in force 1 July 1958 per version heading and Art. 8 II."
+ },
+ "C007": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Version heading gives BGBl I 1957 S. 609, issued 21.06.1957, in force 01.07.1958."
+ },
+ "C008": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Note on 1358 says repealed by Art. 1 GleichberG, in force 01.07.1958; dates are in the quote."
+ },
+ "C009": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Final provision states entry into force 1 July 1958 with exceptions for certain transitional property provisions."
+ },
+ "C010": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Page gives Ausfertigungsdatum 1957-06-18 and BGBl I 1957, 609."
+ },
+ "C011": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "1969 consolidated text keeps 1356 with the wife-only compatibility condition; version date shown in C012 heading."
+ },
+ "C012": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Heading: 71st version, BGBl I 1969 S. 1106, in force 01.09.1969."
+ },
+ "C013": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "no",
+  "translation_ok": "yes",
+  "reason": "Art. 119(1) states marriage rests on equality of the sexes. No dates recorded in fields, but the date note's cited C014 quote shows no date for entry into force."
+ },
+ "C014": {
+  "supports": "partly",
+  "effect_correct": true,
+  "dates_supported": "no",
+  "translation_ok": "yes",
+  "reason": "Art. 178(2) keeps other Reich laws in force unless conflicting; the BGB is not named in the quote or context. Constitution date/Art. 181 not shown in context."
+ },
+ "C015": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Art. 117(1) text states conflicting law stays in force until adapted but not beyond 31 March 1953."
+ },
+ "C016": {
+  "supports": "partly",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "yes",
+  "reason": "Art. 123(1) continues pre-Bundestag law not conflicting with the Basic Law; the BGB is not named in the quote."
+ },
+ "C017": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Operative holding and 'Urteil vom 18. Dezember 1953' shown; 1358 not mentioned in the excerpt."
+ },
+ "C018": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "yes",
+  "reason": "Court says BGB provisions binding wife's dispositions of contributed property to husband's consent are out of force since 1 April 1953; does not mention 1405 or 1358."
+ },
+ "C019": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Article says 1358 allowed husband to terminate wife's service contracts, with court authorization, until 1 July 1958."
+ },
+ "C020": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "yes",
+  "reason": "Court states Berlin is a Land and the Basic Law applies in and for Berlin except where maintained occupation-era measures of the Three Powers restrict it."
+ },
+ "C021": {
+  "supports": "partly",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "yes",
+  "reason": "Quote shows the reservation that federal laws apply in Berlin only after adoption as Berlin law; it does not mention the Gleichberechtigungsgesetz or show that it was so adopted."
+ }
+}

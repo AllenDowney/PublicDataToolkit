@@ -1,0 +1,142 @@
+{
+ "C001": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Header and closing edict show approval on Guangxu 29/12/5 = 1904-01-21."
+ },
+ "C002": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Art. 4 text requires husband's written authorization for a married woman to be a merchant; husband's veto."
+ },
+ "C003": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "yes",
+  "reason": "Quote shows Wu Tingfang's proposal to continue Qing law incl. 商律 provisionally, and authors treat it as in force."
+ },
+ "C004": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Quote states March 1914 promulgation of 73-article 商人通例 covering merchant capacity."
+ },
+ "C005": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "yes",
+  "reason": "Petition text states Art. 6 required the husband's permission for a married woman's own business; petition notes conflict with new civil code but describes the rule."
+ },
+ "C006": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Quote gives promulgation 6 Dec 1930 and in force 5 May 1931."
+ },
+ "C007": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Quote: promulgated 23 May 1929, to take effect 10 Oct 1929 (scheduled date; no sign of change)."
+ },
+ "C008": {
+  "supports": "yes",
+  "effect_correct": false,
+  "dates_supported": "none_recorded",
+  "translation_ok": "yes",
+  "reason": "Quote shows the Bureau's petition saying Art. 6 conflicts with the Civil Code and the Code should govern; the claim is worded as the Bureau's reading. But the reader is a municipal bureau, not a court or legal scholar (rule 12), and the forwarding Ministry declined to decide, so removes_restriction is not established."
+ },
+ "C009": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "yes",
+  "reason": "Quote states the Bureau's reading of Art. 13(3): married persons have capacity and neither sex should be limited."
+ },
+ "C010": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "yes",
+  "reason": "Art. 9 text quoted verbatim; equal for both spouses, not a restriction. Adoption dates shown in context but none recorded in claim."
+ },
+ "C011": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Context shows 1950 Marriage Law 颁行 on 1 May 1950 and repealed from 1 Jan 1981 when the 1980 law took effect; the repeal text implies it stood until then."
+ },
+ "C012": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Quote shows Feb 1949 directive on abolishing the KMT Six Codes (context lists the civil code among them) and the 1 Apr 1949 North China order; applies to areas under its control."
+ },
+ "C013": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "yes",
+  "reason": "Quote states the directive told liberated areas that judicial work may no longer use the Six Codes as basis."
+ },
+ "C014": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Text is headed as adopted by the First Plenary Session of the CPPCC on 29 Sept 1949; in-force-on-adoption is an inference, flagged in note."
+ },
+ "C015": {
+  "supports": "yes",
+  "effect_correct": false,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Art. 6 says women have equal rights with men in economic life, as stated. But it is a broad equality clause, not a rule on married women's work or a provision that treats both spouses alike; under rule 12 it can't be coded does_not_restrict / same_for_both_spouses on its own."
+ },
+ "C016": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Art. 17 text abolishes the KMT government's oppressive laws and judicial system; adoption date per C014 shown."
+ },
+ "C017": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Quote dates the directive 22 Feb 1949 and gives the abolition plus the interim reliance on Party policy and people's government/PLA enactments."
+ },
+ "C018": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Quote gives 7 Jul 1927 founding, withdrawal in 1937, restoration 12 Sep 1945 and takeover by Military Control Commission 27 May 1949; the Japanese occupation is implied by the 1945 takeover of puppet organizations."
+ },
+ "C019": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "yes",
+  "reason": "Historian quotes Art. 4 and says a married woman needed her husband's permission to engage in commerce."
+ },
+ "C020": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "yes",
+  "reason": "Quote states the General Rules for Merchants were old law provisionally applied, in a 1932 petition printed with the 1933 interpretation."
+ }
+}

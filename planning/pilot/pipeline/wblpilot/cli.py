@@ -39,7 +39,7 @@ import yaml
 from .fetch import FetchLayer
 from .history import compare
 from .history import load_history, report_years
-from .run import CONFIG, PKG, PROMPT_VERSION, PROMPTS, RUNS, context_for, prompt, run_period
+from .run import CONFIG, PKG, PROMPT_VERSION, PROMPTS, RUNS, context_for, entity_for, frozen, held_out, prompt, run_period, run_version
 from .tools import Session
 from .adjudicate import ADJ_ROLES, MAX_FETCHES, load_cases, validate_verdict
 
@@ -65,8 +65,12 @@ class State:
 
     def save(self):
         s = self.session
+        kept = {}
+        if self.path.exists():  # operator records, such as withdrawn claims, survive a save
+            kept = {k: v for k, v in json.loads(self.path.read_text()).items()
+                    if k not in ("claims", "history", "fetches", "refusals")}
         self.path.write_text(json.dumps({"claims": s.claims, "history": s.history, "fetches": s.fetches,
-                                         "refusals": s.refusals}, ensure_ascii=False, indent=1))
+                                         "refusals": s.refusals, **kept}, ensure_ascii=False, indent=1))
 
     def log(self, **rec):
         rec["time"] = dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")
@@ -74,14 +78,28 @@ class State:
             f.write(json.dumps(rec, ensure_ascii=False) + "\n")
 
 
-def brief(country: str, info: dict, role: str, cmd: str, period=(1970, 2024)) -> str:
+def same_as_other(st, h: dict) -> str | None:
+    """A history identical to another agent's in the same run was almost surely read from a shared file."""
+    mine = json.dumps(h.get("status_at_start"), sort_keys=True)
+    for f in st.run_dir.glob("*/*/state.json"):
+        if f == st.path:
+            continue
+        other = json.loads(f.read_text()).get("history")
+        if other and json.dumps(other.get("status_at_start"), sort_keys=True) == mine:
+            return (f"This history is identical to the one submitted by {f.parent.parent.name}/{f.parent.name}. "
+                    "You probably read it from a shared file. Pass your own history inline in a quoted heredoc.")
+    return None
+
+
+def brief(country: str, info: dict, role: str, cmd: str, period=(1970, 2024), version=None) -> str:
     from .fetch import BLOCKED_HOSTS
-    rule = prompt("rule", city=info["city"])
-    entity = ("\n\n" + info["entity"]) if info.get("entity") else ""
-    text = prompt(CONFIG[role]["prompt"], rule=rule, country=country, entity=entity, start=period[0], end=period[1],
+    version = version or PROMPT_VERSION
+    rule = prompt("rule", version, city=info["city"])
+    entity = entity_for(info, period)
+    text = prompt(CONFIG[role]["prompt"], version, rule=rule, country=country, entity=entity, start=period[0], end=period[1],
                   languages=", ".join(info["languages"]), max_fetches=CONFIG["max_fetches"],
                   max_searches=CONFIG["max_searches"])
-    note = (PROMPTS / f"tools_{PROMPT_VERSION}.md").read_text()
+    note = (PROMPTS / f"tools_{version}.md").read_text()
     return text + "\n\n" + note.format(cmd=cmd, blocked=json.dumps(BLOCKED_HOSTS))
 
 
@@ -103,12 +121,12 @@ def main(argv=None):
     cfg = yaml.safe_load((PKG / "countries.yaml").read_text())
     if a.country not in cfg:
         sys.exit(f"Unknown country: {a.country}")
-    if cfg[a.country]["set"] == "held_out" and not (PKG / "FROZEN").exists():
-        sys.exit(f"{a.country} is held out: the pipeline must be frozen first.")
+    if held_out(cfg[a.country], period) and not frozen(period):
+        sys.exit(f"{a.country} is held out for {period[0]}-{period[1]}: the pipeline must be frozen first.")
     cmd = f"{PKG.parent / 'pilot'} --run {a.run} --country '{a.country}' --role {a.role}"
 
     if a.command == "brief":
-        print(brief(a.country, cfg[a.country], a.role, cmd, period))
+        print(brief(a.country, cfg[a.country], a.role, cmd, period, run_version(a.run)))
         return
     if a.command in ("check_pack", "record_checks"):
         return checks(a)
@@ -139,6 +157,8 @@ def run_tool(st: State, a, allowed=None):
             print(f"Error: the JSON on stdin doesn't parse ({e}).")
             sys.exit(1)
         err = validate(a.command, inp) if a.command != "correct_claim" else validate_correction(inp)
+        if not err and a.command in ("check_history", "submit_history"):
+            err = same_as_other(st, inp)
         if err:
             print(f"Error: {err}")
             st.log(command=a.command, error=err)
@@ -266,8 +286,9 @@ def checks(a):
         parts = max(1, -(-len(claims) // size))
         part = int(a.args[0]) if a.args else 1
         if part == 1:
-            rule = prompt("rule", city=yaml.safe_load((PKG / "countries.yaml").read_text())[a.country]["city"])
-            print(prompt("check", rule=rule))
+            v = run_version(a.run)
+            rule = prompt("rule", v, city=yaml.safe_load((PKG / "countries.yaml").read_text())[a.country]["city"])
+            print(prompt("check", v, rule=rule))
             print('\nStore verdicts by piping JSON to record_checks: {"verdicts": [{"claim_id": "C001", '
                   '"supports": "yes|partly|no", "effect_correct": true, "dates_supported": "yes|no|none_recorded", '
                   '"translation_ok": "yes|no|n/a", "reason": "..."}, ...]}. You can store each part as you finish it.\n')
@@ -295,7 +316,7 @@ def checks(a):
 
 def finalize(a):
     cdir = RUNS / a.run / a.country.replace(" ", "_")
-    result = {"country": a.country, "prompt_version": PROMPT_VERSION, "config": CONFIG,
+    result = {"country": a.country, "prompt_version": run_version(a.run), "config": CONFIG,
               "harness": "claude-code-subagents", "agents": {}}
     for role in ROLES:
         st = State(a.run, a.country, role)

@@ -1,0 +1,533 @@
+{
+ "claims": {
+  "C001": {
+   "id": "C001",
+   "agent": "China/extractor",
+   "url": "https://zh.wikisource.org/zh-hans/%E6%AC%BD%E5%AE%9A%E5%A4%A7%E6%B8%85%E5%95%86%E5%BE%8B",
+   "doc_sha256": "7cc55b2b28a2adaf501c08159a92e3cb8f3a1db65cfb1fc8aa1d0fbc5d91aba6",
+   "doc_id": "D7cc55b2b28",
+   "quote": "钦定大清商律\n\n清朝\n商部\n光绪二十九年十二月初五日\n1904年1月21日",
+   "translation": "Imperially Approved Qing Commercial Code. Qing dynasty, Ministry of Commerce. 5th day of the 12th month of Guangxu 29 / 21 January 1904.",
+   "claim_type": "enactment",
+   "law": "钦定大清商律 (Imperially Approved Qing Commercial Code), incl. 商人通例 (General Rules for Merchants)",
+   "effect": "none",
+   "rule_clause": "not_applicable",
+   "passage_date": null,
+   "promulgation_date": "1904-01-21",
+   "in_force_date": "1904-01-21",
+   "date_note": "The text closes with '光绪二十九年十二月初五日奉旨依议钦此' (approved by imperial edict that day). The code contains no separate entry-into-force clause, so it is taken as in force on imperial approval; the date the Ministry printed and issued it is not shown.",
+   "source_type": "statute_text",
+   "supports": "The Qing Commercial Code, with its General Rules for Merchants, is dated and was imperially approved on 21 January 1904 (Guangxu 29/12/5)."
+  },
+  "C002": {
+   "id": "C002",
+   "agent": "China/extractor",
+   "url": "https://zh.wikisource.org/zh-hans/%E6%AC%BD%E5%AE%9A%E5%A4%A7%E6%B8%85%E5%95%86%E5%BE%8B",
+   "doc_sha256": "7cc55b2b28a2adaf501c08159a92e3cb8f3a1db65cfb1fc8aa1d0fbc5d91aba6",
+   "doc_id": "D7cc55b2b28",
+   "quote": "第四条 已嫁妇人必须有本夫允准字据悉照第三条办理呈报商部方可为商惟钱债亏折等事本夫不能辞其责",
+   "translation": "Article 4. A married woman may become a merchant only if she has a written authorization from her husband and reports to the Ministry of Commerce in accordance with Article 3; but in matters of debts and losses the husband cannot escape responsibility.",
+   "claim_type": "provision_in_force",
+   "law": "钦定大清商律, 商人通例 Art. 4 (1904)",
+   "effect": "creates_restriction",
+   "rule_clause": "husband_veto",
+   "passage_date": null,
+   "promulgation_date": "1904-01-21",
+   "in_force_date": "1904-01-21",
+   "date_note": "dates: see C001",
+   "source_type": "statute_text",
+   "supports": "Article 4 of the 1904 Qing General Rules for Merchants allowed a married woman to trade only with her husband's written authorization."
+  },
+  "C003": {
+   "id": "C003",
+   "agent": "China/extractor",
+   "url": "https://www.aisixiang.com/data/172600.html",
+   "doc_sha256": "cd238b6a22e24de5ddeb1faeb188bbb25117af05e09fdc13302e1f8315c4aaf1",
+   "doc_id": "Dcd238b6a22",
+   "quote": "1912年中华民国成立后，由于“前清政府之法规既失效力，中华民国之法律尚未颁行，而各省暂行规约尤不一致”，司法总长伍廷芳提议把“前清制定之《民律草案》《第一次刑律草案》《刑事民事诉讼法》《法院编制法》《商律》《破产律》《违警律》中，除《第一次刑律草案》关于帝室之罪全章及关于内乱之死刑碍难适用外，余皆由民国政府声明继续有效，以为临时适用法律，俾司法者有所根据。”(17)这表明清末制定的《破产律》在民国初年仍具有法律效力。",
+   "translation": "After the founding of the Republic of China in 1912, because 'the laws of the former Qing government have lost force, the laws of the Republic have not yet been issued, and the provisional rules of the provinces are inconsistent', Minister of Justice Wu Tingfang proposed that, of the late-Qing Draft Civil Code, First Draft Criminal Code, Criminal and Civil Procedure Law, Court Organization Law, Commercial Code (商律), Bankruptcy Law and Police Offences Law, all except the chapter on crimes against the imperial house and the death penalty for rebellion be 'declared by the Republican government to continue in force as provisionally applicable law, so that judicial officers have a basis.' This shows the late-Qing Bankruptcy Law remained in force in the early Republic.",
+   "claim_type": "context",
+   "law": "1912 transitional arrangement continuing Qing laws (incl. 商律) in the Republic",
+   "effect": "none",
+   "rule_clause": "not_applicable",
+   "passage_date": null,
+   "promulgation_date": null,
+   "in_force_date": null,
+   "date_note": "The quote shows the proposal followed the founding of the Republic in 1912 but does not give the date of the order adopting it.",
+   "source_type": "scholarly",
+   "supports": "At the founding of the Republic in 1912 the Minister of Justice proposed, and the authors treat as adopted, the provisional continuation of Qing laws including the Commercial Code (商律)."
+  },
+  "C004": {
+   "id": "C004",
+   "agent": "China/extractor",
+   "url": "https://www.aisixiang.com/data/172600.html",
+   "doc_sha256": "cd238b6a22e24de5ddeb1faeb188bbb25117af05e09fdc13302e1f8315c4aaf1",
+   "doc_id": "Dcd238b6a22",
+   "quote": "1914年3月，北洋政府颁布了《商人通例》73条，对商人的含义、商人能力、商业注册、商号、商业账簿、商业使用",
+   "translation": "In March 1914 the Beiyang government promulgated the General Rules for Merchants (商人通例), 73 articles, covering the meaning of merchant, merchants' capacity, commercial registration, trade names, commercial books, commercial employees ...",
+   "claim_type": "enactment",
+   "law": "商人通例 (General Rules for Merchants, 1914)",
+   "effect": "none",
+   "rule_clause": "not_applicable",
+   "passage_date": null,
+   "promulgation_date": "1914-03",
+   "in_force_date": null,
+   "date_note": "in force date not shown here",
+   "source_type": "scholarly",
+   "supports": "The Beiyang government promulgated a new 73-article General Rules for Merchants, including rules on merchants' capacity, in March 1914."
+  },
+  "C005": {
+   "id": "C005",
+   "agent": "China/extractor",
+   "url": "https://zh.wikisource.org/zh-hans/%E5%8F%B8%E6%B3%95%E9%99%A2%E9%99%A2%E5%AD%97%E7%AC%AC878%E8%99%9F%E8%A7%A3%E9%87%8B",
+   "doc_sha256": "0a67eb90944754c2460c0b1b91fee211862cc6c48d322336cb5b0ae81e1a08ed",
+   "doc_id": "D0a67eb9094",
+   "quote": "又如同法第六条关于有夫之妇自营商业。或于公司负担无限责任者。须得其本夫之允许。",
+   "translation": "Likewise Article 6 of the same law [the General Rules for Merchants], on a married woman carrying on a business on her own account or taking unlimited liability in a company: she must obtain her husband's permission.",
+   "claim_type": "provision_in_force",
+   "law": "商人通例 (1914) Art. 6",
+   "effect": "restricts",
+   "rule_clause": "husband_veto",
+   "passage_date": null,
+   "promulgation_date": null,
+   "in_force_date": null,
+   "date_note": "promulgation: see C004. Stated in a 1932-33 petition of the Shanghai Municipal Social Affairs Bureau, forwarded through the Ministry of Industry and the Executive Yuan to the Judicial Yuan (interpretation 院字第878号, 25 March 1933).",
+   "source_type": "government_publication",
+   "supports": "Article 6 of the 1914 General Rules for Merchants required a married woman to have her husband's permission to carry on a business on her own account."
+  },
+  "C006": {
+   "id": "C006",
+   "agent": "China/extractor",
+   "url": "http://iolaw.cssn.cn/yw/2015/201512/t20151211_4637239.shtml",
+   "doc_sha256": "0dbba51b2c7fdcad1fad586c4d585747c4374e6f0e688d4a4d38ebd2dfbada0a",
+   "doc_id": "D0dbba51b2c",
+   "quote": "民法《亲属编》经国民政府于1930年12月6日公布，《继承编》于12月22日公布，两编均自1931年5月5日同时开始施行。",
+   "translation": "The Family Book of the Civil Code was promulgated by the National Government on 6 December 1930 and the Succession Book on 22 December; both entered into force together on 5 May 1931.",
+   "claim_type": "dating_evidence",
+   "law": "中华民国民法 亲属编 (Civil Code of the Republic of China, Book IV Family)",
+   "effect": "none",
+   "rule_clause": "not_applicable",
+   "passage_date": null,
+   "promulgation_date": "1930-12-06",
+   "in_force_date": "1931-05-05",
+   "date_note": "Other sources commonly give 26 December 1930 as the promulgation date of the Family Book; the entry-into-force date of 5 May 1931 is not in doubt.",
+   "source_type": "scholarly",
+   "supports": "The Family Book of the Republican Civil Code entered into force on 5 May 1931."
+  },
+  "C007": {
+   "id": "C007",
+   "agent": "China/extractor",
+   "url": "http://iolaw.cssn.cn/yw/2015/201512/t20151211_4637239.shtml",
+   "doc_sha256": "0dbba51b2c7fdcad1fad586c4d585747c4374e6f0e688d4a4d38ebd2dfbada0a",
+   "doc_id": "D0dbba51b2c",
+   "quote": "《总则编》经国民政府1929年5月23日公布，定于1929年10月10日施行。",
+   "translation": "The General Principles Book was promulgated by the National Government on 23 May 1929 and set to enter into force on 10 October 1929.",
+   "claim_type": "dating_evidence",
+   "law": "中华民国民法 总则编 (Civil Code, Book I General Principles)",
+   "effect": "none",
+   "rule_clause": "not_applicable",
+   "passage_date": null,
+   "promulgation_date": "1929-05-23",
+   "in_force_date": "1929-10-10",
+   "date_note": null,
+   "source_type": "scholarly",
+   "supports": "The General Principles Book of the Republican Civil Code entered into force on 10 October 1929."
+  },
+  "C008": {
+   "id": "C008",
+   "agent": "China/extractor",
+   "url": "https://zh.wikisource.org/zh-hans/%E5%8F%B8%E6%B3%95%E9%99%A2%E9%99%A2%E5%AD%97%E7%AC%AC878%E8%99%9F%E8%A7%A3%E9%87%8B",
+   "doc_sha256": "0a67eb90944754c2460c0b1b91fee211862cc6c48d322336cb5b0ae81e1a08ed",
+   "doc_id": "D0a67eb9094",
+   "quote": "有夫之妇经营商业。或于公司担负无限责任。何得加以限制。关于此条条文。虽已与民法抵触。应依民法规定为准则。",
+   "translation": "How can a married woman's carrying on a business, or her taking unlimited liability in a company, be restricted? As for this article [Art. 6 of the General Rules for Merchants], since it already conflicts with the Civil Code, the provisions of the Civil Code should be the standard.",
+   "claim_type": "comprehensive_statement",
+   "law": "中华民国民法 (Civil Code, Books I and IV) superseding 商人通例 Art. 6",
+   "effect": "removes_restriction",
+   "rule_clause": "husband_veto",
+   "passage_date": null,
+   "promulgation_date": null,
+   "in_force_date": null,
+   "date_note": "Reading by the Shanghai Municipal Social Affairs Bureau in a petition of 1932 forwarded via the Ministry of Industry and the Executive Yuan to the Judicial Yuan, printed with interpretation 院字第878号 (dated 25 March 1933, see this document). Civil Code in-force dates: see C006 (Family Book, 1931-05-05) and C007 (General Principles, 1929-10-10).",
+   "source_type": "government_publication",
+   "supports": "The Shanghai municipal authority responsible for commercial registration read the Civil Code as overriding the husband's-permission rule in Art. 6 of the General Rules for Merchants, so that the Civil Code governs married women's commerce."
+  },
+  "C009": {
+   "id": "C009",
+   "agent": "China/extractor",
+   "url": "https://zh.wikisource.org/zh-hans/%E5%8F%B8%E6%B3%95%E9%99%A2%E9%99%A2%E5%AD%97%E7%AC%AC878%E8%99%9F%E8%A7%A3%E9%87%8B",
+   "doc_sha256": "0a67eb90944754c2460c0b1b91fee211862cc6c48d322336cb5b0ae81e1a08ed",
+   "doc_id": "D0a67eb9094",
+   "quote": "第十三条第三项有承认已结婚者为有行为能力之人。已结婚者既为有行为能力者。无论男女一方。均不应加以行使此项行为能力之限制。",
+   "translation": "Article 13, paragraph 3 [of the General Principles of the Civil Code] recognizes married persons as having legal capacity. Since married persons have capacity, neither the man nor the woman should be subjected to limits on exercising that capacity.",
+   "claim_type": "context",
+   "law": "中华民国民法 总则 Art. 13(3)",
+   "effect": "none",
+   "rule_clause": "not_applicable",
+   "passage_date": null,
+   "promulgation_date": null,
+   "in_force_date": null,
+   "date_note": "in force date of the General Principles: see C007. Statement by the Shanghai Municipal Social Affairs Bureau printed with interpretation 院字第878号.",
+   "source_type": "government_publication",
+   "supports": "The Shanghai Social Affairs Bureau read Civil Code General Principles Art. 13(3) as giving married persons of either sex full capacity, not to be limited."
+  },
+  "C010": {
+   "id": "C010",
+   "agent": "China/extractor",
+   "url": "http://www.npc.gov.cn/npc/c1773/c1848/c21114/c25754/c25757/201905/t20190521_206134.html",
+   "doc_sha256": "b705bc4b059aa7c22b25cdbf583910bcc315c645be8af07ad727c03cc1a98be0",
+   "doc_id": "Db705bc4b05",
+   "quote": "第九条 夫妻双方均有选择职业、参加工作和参加社会活动的自由。",
+   "translation": "Article 9. Husband and wife both have the freedom to choose an occupation, to take part in work and to take part in social activities.",
+   "claim_type": "provision_in_force",
+   "law": "中华人民共和国婚姻法 (Marriage Law of the PRC, 1950) Art. 9",
+   "effect": "does_not_restrict",
+   "rule_clause": "same_for_both_spouses",
+   "passage_date": null,
+   "promulgation_date": null,
+   "in_force_date": null,
+   "date_note": "Adopted 13 April 1950 (header of this text); Art. 27 provides it takes effect on promulgation; promulgation/in-force date 1 May 1950: see C011.",
+   "source_type": "statute_text",
+   "supports": "Article 9 of the 1950 Marriage Law gave both spouses equally the freedom to choose an occupation and to work."
+  },
+  "C011": {
+   "id": "C011",
+   "agent": "China/extractor",
+   "url": "http://www.reformdata.org/1980/0910/7619.shtml",
+   "doc_sha256": "fba52ea450aade150a3a975ee6493891812863fc6b5a4d4bf0e7548d162704ed",
+   "doc_id": "Dfba52ea450",
+   "quote": "第三十七条 本法自1981年1月1日起施行。\n1950年5月1日颁行的《中华人民共和国婚姻法》，自本法施行之日起废止。",
+   "translation": "Article 37. This Law enters into force on 1 January 1981. The Marriage Law of the PRC promulgated and put into effect on 1 May 1950 is repealed from the date this Law enters into force.",
+   "claim_type": "amendment_or_repeal",
+   "law": "中华人民共和国婚姻法 (1980) Art. 37, repealing the 1950 Marriage Law",
+   "effect": "none",
+   "rule_clause": "not_applicable",
+   "passage_date": null,
+   "promulgation_date": "1950-05-01",
+   "in_force_date": "1950-05-01",
+   "date_note": "The dates recorded are those of the 1950 Marriage Law, shown in this quote as 颁行 (promulgated and put into effect) on 1 May 1950; its Art. 27 (C010 document) makes it effective on promulgation. The quote also shows the 1950 law remained in force until it was repealed on 1 January 1981, when the 1980 law entered into force.",
+   "source_type": "statute_text",
+   "supports": "The 1950 Marriage Law was promulgated and took effect on 1 May 1950 and was repealed only on 1 January 1981, so it was in force throughout 1950-1969."
+  },
+  "C012": {
+   "id": "C012",
+   "agent": "China/extractor",
+   "url": "http://iolaw.cssn.cn/flsjys_1/200406/t20040603_4590869.shtml",
+   "doc_sha256": "b959d091ae137a83bd9f05e18f8f094829e45c2f18e91c993dbc4445de98fb0d",
+   "doc_id": "Db959d091ae",
+   "quote": "1949年2月，中共中央发出《关于废除国民党六法全书与确定解放区司法原则的指示》。根据这一指示，华北人民政府在同年4月1日发出废除国民党政府的六法全书及其一切法律的训令，进一步揭露国民党法律的实质，并规定了废除的具体措施。",
+   "translation": "In February 1949 the CCP Central Committee issued the 'Directive on Abolishing the Kuomintang's Six Codes and Establishing Judicial Principles for the Liberated Areas'. Pursuant to it, the North China People's Government on 1 April of the same year issued an order abolishing the Kuomintang government's Six Codes and all its laws ...",
+   "claim_type": "amendment_or_repeal",
+   "law": "中共中央关于废除国民党六法全书与确定解放区司法原则的指示 (February 1949)",
+   "effect": "none",
+   "rule_clause": "not_applicable",
+   "passage_date": null,
+   "promulgation_date": "1949-02",
+   "in_force_date": null,
+   "date_note": "Issued February 1949; it applied in each area as it came under Communist control (Shanghai: late May 1949). The date it began to apply in Shanghai is not shown in this quote.",
+   "source_type": "scholarly",
+   "supports": "In February 1949 the CCP Central Committee directed that the Nationalist Six Codes, including the Civil Code, be abolished in areas under its control."
+  },
+  "C013": {
+   "id": "C013",
+   "agent": "China/extractor",
+   "url": "http://iolaw.cssn.cn/flsjys_1/200406/t20040603_4590869.shtml",
+   "doc_sha256": "b959d091ae137a83bd9f05e18f8f094829e45c2f18e91c993dbc4445de98fb0d",
+   "doc_id": "Db959d091ae",
+   "quote": "这个文件，在宣布\"国民党的《六法全书》应该废除\"之后，以中共中央的名义指示各解放区：\"人民的司法工作不能再以国民党的《六法全书》作为依据。\"",
+   "translation": "After declaring that 'the Kuomintang's Six Codes should be abolished', this document, in the name of the CCP Central Committee, instructed all liberated areas: 'The people's judicial work may no longer take the Kuomintang's Six Codes as its basis.'",
+   "claim_type": "context",
+   "law": "中共中央关于废除国民党六法全书与确定解放区司法原则的指示 (February 1949)",
+   "effect": "none",
+   "rule_clause": "not_applicable",
+   "passage_date": null,
+   "promulgation_date": null,
+   "in_force_date": null,
+   "date_note": "date: see C012",
+   "source_type": "scholarly",
+   "supports": "The February 1949 directive instructed courts in Communist-controlled areas no longer to use the Nationalist codes as their basis."
+  },
+  "C014": {
+   "id": "C014",
+   "agent": "China/extractor",
+   "url": "http://www.cppcc.gov.cn/2011/12/16/ARTI1513309181327976.shtml",
+   "doc_sha256": "2eb3d28579eb00e1247141819bcffae4ba24f9b71fa3626d1c7d60bcba898cba",
+   "doc_id": "D2eb3d28579",
+   "quote": "中国人民政治协商会议共同纲领\n\n1949-09-29",
+   "translation": "Common Programme of the Chinese People's Political Consultative Conference. 1949-09-29.",
+   "claim_type": "dating_evidence",
+   "law": "中国人民政治协商会议共同纲领 (Common Programme of the CPPCC)",
+   "effect": "none",
+   "rule_clause": "not_applicable",
+   "passage_date": "1949-09-29",
+   "promulgation_date": null,
+   "in_force_date": "1949-09-29",
+   "date_note": "The text is headed (一九四九年九月二十九日中国人民政治协商会议第一届全体会议通过), 'adopted by the First Plenary Session of the CPPCC on 29 September 1949'. It has no separate entry-into-force clause; taken as in force on adoption.",
+   "source_type": "statute_text",
+   "supports": "The Common Programme was adopted on 29 September 1949."
+  },
+  "C015": {
+   "id": "C015",
+   "agent": "China/extractor",
+   "url": "http://www.cppcc.gov.cn/2011/12/16/ARTI1513309181327976.shtml",
+   "doc_sha256": "2eb3d28579eb00e1247141819bcffae4ba24f9b71fa3626d1c7d60bcba898cba",
+   "doc_id": "D2eb3d28579",
+   "quote": "第六条 中华人民共和国废除束缚妇女的封建制度。妇女在政治的、经济的、文化教育的、社会的生活各方面，均有与男子平等的权利，实行男女婚姻自由。",
+   "translation": "Article 6. The People's Republic of China abolishes the feudal system that holds women in bondage. Women have equal rights with men in political, economic, cultural and educational, and social life. Freedom of marriage for men and women is put into effect.",
+   "claim_type": "provision_in_force",
+   "law": "中国人民政治协商会议共同纲领 (Common Programme of the CPPCC), Art. 6",
+   "effect": "does_not_restrict",
+   "rule_clause": "same_for_both_spouses",
+   "passage_date": "1949-09-29",
+   "promulgation_date": null,
+   "in_force_date": "1949-09-29",
+   "date_note": "dates: see C014",
+   "source_type": "statute_text",
+   "supports": "The Common Programme declared that women have equal rights with men in economic life."
+  },
+  "C016": {
+   "id": "C016",
+   "agent": "China/extractor",
+   "url": "http://www.cppcc.gov.cn/2011/12/16/ARTI1513309181327976.shtml",
+   "doc_sha256": "2eb3d28579eb00e1247141819bcffae4ba24f9b71fa3626d1c7d60bcba898cba",
+   "doc_id": "D2eb3d28579",
+   "quote": "第十七条 废除国民党反动政府一切压迫人民的法律、法令和司法制度，制定保护人民的法律、法令，建立人民司法制度。",
+   "translation": "Article 17. All laws, decrees and judicial systems of the reactionary Kuomintang government that oppress the people are abolished; laws and decrees protecting the people shall be enacted and a people's judicial system established.",
+   "claim_type": "amendment_or_repeal",
+   "law": "中国人民政治协商会议共同纲领, Art. 17",
+   "effect": "none",
+   "rule_clause": "not_applicable",
+   "passage_date": "1949-09-29",
+   "promulgation_date": null,
+   "in_force_date": "1949-09-29",
+   "date_note": "dates: see C014",
+   "source_type": "statute_text",
+   "supports": "The Common Programme abolished the oppressive laws and judicial system of the Nationalist government."
+  },
+  "C017": {
+   "id": "C017",
+   "agent": "China/extractor",
+   "url": "https://www.aisixiang.com/data/44528.html",
+   "doc_sha256": "e84197004a56dc5507512da4269f31cdd87c830c13075f0498046c1be2583f51",
+   "doc_id": "De84197004a",
+   "quote": "关于废除国民党《六法全书》，我们首先想到的是1949年2月22日中共中央发布的一个《关于废除国民党<六法全书>和确定解放区司法原则的指示》，这个指示中有些话很重要：\"在无产阶级领导的以工农联盟为主体的人民民主专政的政权下，国民党的《六法全书》应该废除，人民的司法工作不能再以国民党的《六法全书》作依据，而应该以人民的新的法律作依据，在人民的新的法律还没有系统地发布以前，则应该以共产党的政策以及人民政府与人民解放军所已发布的各种纲领、法律、命令、条例、决议作依据。\"",
+   "translation": "On the abolition of the Kuomintang Six Codes, what first comes to mind is the CCP Central Committee's 'Directive on Abolishing the Kuomintang Six Codes and Establishing Judicial Principles for the Liberated Areas' of 22 February 1949, which says: 'Under the people's democratic dictatorship ... the Kuomintang Six Codes should be abolished; the people's judicial work may no longer take the Six Codes as its basis but should take the people's new laws as its basis; until the people's new laws have been systematically issued, it should take as its basis the policies of the Communist Party and the programmes, laws, orders, regulations and resolutions already issued by the people's governments and the People's Liberation Army.'",
+   "claim_type": "amendment_or_repeal",
+   "law": "中共中央关于废除国民党六法全书与确定解放区司法原则的指示 (22 February 1949)",
+   "effect": "none",
+   "rule_clause": "not_applicable",
+   "passage_date": null,
+   "promulgation_date": "1949-02-22",
+   "in_force_date": null,
+   "date_note": "Issued 22 February 1949; applied in Shanghai from the Communist takeover of the city in late May 1949 (date of application in Shanghai not shown here).",
+   "source_type": "scholarly",
+   "supports": "The 22 February 1949 directive abolished the Nationalist codes for the courts of Communist-controlled areas and told courts, pending new laws, to follow Party policy and the decrees issued by the people's governments and the PLA."
+  },
+  "C018": {
+   "id": "C018",
+   "agent": "China/extractor",
+   "url": "https://www.shda.gov.cn/daly/gczn/202509/t20250919_74648.html",
+   "doc_sha256": "2d8c3c07a05cd2769c7cf0ea32c8202023b1cf1b6e52000998c5f9132b2285da",
+   "doc_id": "D2d8c3c07a0",
+   "quote": "上海特别市政府于\n1927\n年\n7\n月\n7\n日成立。\n1930\n年\n7\n月\n1\n日改名上海市政府。\n1937\n年八一三淞沪抗战失利后，撤至重庆。\n1945\n年\n9\n月\n9\n日接管日伪组织，\n9\n月\n12\n日正式恢复上海市政府。\n1949\n年\n5\n月\n27\n日由上海市军事管制委员会接管。",
+   "translation": "The Shanghai Special Municipal Government was established on 7 July 1927 and renamed the Shanghai Municipal Government on 1 July 1930. After the defeat in the Battle of Shanghai (from 13 August 1937) it withdrew to Chongqing. On 9 September 1945 it took over the Japanese-puppet organizations and on 12 September formally restored the Shanghai Municipal Government. On 27 May 1949 it was taken over by the Shanghai Military Control Commission.",
+   "claim_type": "context",
+   "law": "Changes of authority governing Shanghai, 1927-1949",
+   "effect": "none",
+   "rule_clause": "not_applicable",
+   "passage_date": null,
+   "promulgation_date": null,
+   "in_force_date": "1949-05-27",
+   "date_note": "The recorded date is the takeover of the Shanghai Municipal Government by the (Communist) Shanghai Military Control Commission; the quote also shows 1927-07-07 (Nationalist municipal government), 1937 (withdrawal after Japanese occupation), 1945-09-12 (restoration).",
+   "source_type": "government_publication",
+   "supports": "Nationalist municipal government of Shanghai from July 1927, displaced by Japanese occupation from 1937, restored in September 1945, and taken over by the Communist Military Control Commission on 27 May 1949."
+  },
+  "C019": {
+   "id": "C019",
+   "agent": "China/extractor",
+   "url": "https://pdf.hanspub.org/ojls20230400000_26520442.pdf",
+   "doc_sha256": "5393dc4d7bd258e89a35760e0c7dd24f385c07cd2798cfa3c2291de42a4989dd",
+   "doc_id": "D5393dc4d7b",
+   "quote": "“妻得夫之许可书，且呈报商部，得营商业，但夫于妻之债务，不能辞其责”。以\n上的第 3、4 条专门规定了女子从商的准入条件和资格，极具传统中国伦理道德的特色，即夫为妻纲。这\n表明该部法律带有明显的半殖民地法律的烙印。比如有夫之妇经商需要经过丈夫许可",
+   "translation": "'A wife who obtains her husband's written permission and reports to the Ministry of Commerce may carry on commerce, but the husband cannot escape liability for the wife's debts.' Articles 3 and 4 above specifically set the conditions and qualifications for women to engage in commerce, strongly marked by traditional Chinese ethics, namely that the husband is the guide of the wife ... for example, a married woman needed her husband's permission to engage in commerce.",
+   "claim_type": "provision_in_force",
+   "law": "钦定大清商律, 商人通例 Art. 4 (1904)",
+   "effect": "restricts",
+   "rule_clause": "husband_veto",
+   "passage_date": null,
+   "promulgation_date": null,
+   "in_force_date": null,
+   "date_note": "dates: see C001",
+   "source_type": "scholarly",
+   "supports": "A legal historian reads Article 4 of the Qing General Rules for Merchants as requiring a married woman to have her husband's permission to engage in commerce."
+  },
+  "C020": {
+   "id": "C020",
+   "agent": "China/extractor",
+   "url": "https://zh.wikisource.org/zh-hans/%E5%8F%B8%E6%B3%95%E9%99%A2%E9%99%A2%E5%AD%97%E7%AC%AC878%E8%99%9F%E8%A7%A3%E9%87%8B",
+   "doc_sha256": "0a67eb90944754c2460c0b1b91fee211862cc6c48d322336cb5b0ae81e1a08ed",
+   "doc_id": "D0a67eb9094",
+   "quote": "查商人通例原系暂时适用之旧法令。",
+   "translation": "We note that the General Rules for Merchants are an old law that has been provisionally applied [by the Nationalist government].",
+   "claim_type": "context",
+   "law": "商人通例 (1914), continued under the Nationalist government",
+   "effect": "none",
+   "rule_clause": "not_applicable",
+   "passage_date": null,
+   "promulgation_date": null,
+   "in_force_date": null,
+   "date_note": "Statement of the Ministry of Industry (实业部) in its 1932 petition forwarded to the Judicial Yuan, printed with interpretation 院字第878号 (25 March 1933).",
+   "source_type": "government_publication",
+   "supports": "The Nationalist Ministry of Industry treated the 1914 General Rules for Merchants as old law still provisionally applied in the early 1930s."
+  }
+ },
+ "history": {
+  "status_at_start": {
+   "status": "unknown",
+   "claim_ids": [
+    "C001",
+    "C002"
+   ],
+   "explanation": "On 1 January 1900 Shanghai's Chinese residents were under Qing law (the Da Qing Lü Li). The first written rule on a married woman's trade that I found is Article 4 of the 1904 General Rules for Merchants (C002). It was part of the first Qing commercial code, approved on 21 January 1904 (C001). I found no provision of the Qing Code that requires a husband's permission for a wife's work or trade, and no source that states the law on this point before 1904. Custom made a wife subordinate to her husband, but custom does not count under rule 5. Because a status of not_restricted needs positive evidence, I code the period before 1904 as unknown."
+  },
+  "changes": [
+   {
+    "in_force_date": "1904-01-21",
+    "passage_date": null,
+    "to_status": "restricted",
+    "law": "钦定大清商律 (Qing Commercial Code), 商人通例 (General Rules for Merchants) Art. 4",
+    "claim_ids": [
+     "C001",
+     "C002",
+     "C019"
+    ],
+    "explanation": "Article 4 of the Qing General Rules for Merchants allowed a married woman to become a merchant only with her husband's written authorization, reported to the Ministry of Commerce (C002; a legal historian reads it the same way, C019). Under rule 1, a rule that a married woman may trade only with her husband's authorization is a husband's veto. The code was approved by imperial edict on Guangxu 29/12/5 (21 January 1904) and contains no separate commencement clause (C001). The restriction then continued. In 1912 the Republic provisionally kept Qing laws in force, the Commercial Code (商律) among them (C003). In March 1914 the Beiyang government replaced the Qing rules with a new 73-article General Rules for Merchants (C004). Its Article 6 again required a married woman to have her husband's permission to carry on a business on her own account (C005). After the Nationalists took Shanghai in 1927 (C018), they still applied the 1914 rules provisionally (C020).",
+    "confidence": "high"
+   },
+   {
+    "in_force_date": "1931-05-05",
+    "passage_date": null,
+    "to_status": "not_restricted",
+    "law": "中华民国民法 (Civil Code of the Republic of China): Book I General Principles Art. 13(3) (in force 1929-10-10) and Book IV Family (in force 1931-05-05), superseding 商人通例 Art. 6",
+    "claim_ids": [
+     "C008",
+     "C009",
+     "C006",
+     "C007",
+     "C005"
+    ],
+    "explanation": "No text expressly repealed Article 6 of the 1914 General Rules for Merchants that I could find. The Civil Code contains no husband's-permission rule. The Shanghai Municipal Social Affairs Bureau was the authority that registered merchants in the city. In a 1932 petition, printed by the Judicial Yuan with interpretation 院字第878号 (25 March 1933), it read the Civil Code as overriding Article 6. It said a married woman's business cannot be restricted, and that because Article 6 conflicts with the Civil Code, the Civil Code governs (C008). It relied on General Principles Art. 13(3), under which married persons of either sex have full capacity (C009), and on the Family Book's provisions on spouses' property, together with the equality clause of the Provisional Constitution. Under rule 12, this is a general provision plus a source reading it as ending the restriction. I date the change to the entry into force of the Family Book, 5 May 1931 (C006), the book governing spouses that the bureau describes as newly in force. The restriction may already have lapsed when the General Principles took effect on 10 October 1929 (C007). The change can be bounded between 10 October 1929 and the bureau's 1932 petition. Confidence is medium because the reading comes from a municipal government agency, not from a court or a legal scholar. The Judicial Yuan's own answer addressed only Article 19.",
+    "confidence": "medium"
+   },
+   {
+    "in_force_date": "1949-05-27",
+    "passage_date": null,
+    "to_status": "unknown",
+    "law": "中共中央关于废除国民党六法全书与确定解放区司法原则的指示 (22 Feb 1949), applied in Shanghai from the Communist takeover",
+    "claim_ids": [
+     "C018",
+     "C017",
+     "C012",
+     "C013"
+    ],
+    "explanation": "On 27 May 1949 the Communist Military Control Commission took over the Shanghai Municipal Government (C018). The CCP Central Committee's directive of 22 February 1949 abolished the Nationalist Six Codes, including the Civil Code, in areas under Communist control. It told courts to follow Party policy and the programmes and decrees of the people's governments and the PLA until new laws were issued (C017, C012, C013). Under rule 8 (voiding), the Civil Code's provisions stopped applying in Shanghai from the takeover. I found no written text in force in Shanghai between the takeover and the Common Programme that addresses a married woman's work. The status for this interim is therefore unknown, not inferred.",
+    "confidence": "medium"
+   },
+   {
+    "in_force_date": "1949-09-29",
+    "passage_date": "1949-09-29",
+    "to_status": "not_restricted",
+    "law": "中国人民政治协商会议共同纲领 (Common Programme), Art. 6; then 中华人民共和国婚姻法 (Marriage Law 1950) Art. 9",
+    "claim_ids": [
+     "C014",
+     "C015",
+     "C016",
+     "C010",
+     "C011"
+    ],
+    "explanation": "The Common Programme, adopted on 29 September 1949 (C014), served as the provisional constitution. Its Article 6 abolished the feudal system binding women and gave women equal rights with men in economic life (C015). Its Article 17 abolished the Nationalist laws (C016). No restricting rule was in force. From 1 May 1950 the Marriage Law, Article 9, gave husband and wife equally the freedom to choose an occupation and to work (C010). That is a rule that treats both spouses the same. Article 37 of the 1980 Marriage Law shows that the 1950 law, put into effect on 1 May 1950, stayed in force until it was repealed on 1 January 1981 (C011). So Article 9 was the law in force on 31 December 1969. Confidence for 29 September 1949 to 1 May 1950 rests on a broad equality clause, with no specific restriction in force; from 1 May 1950 it is high.",
+    "confidence": "medium"
+   }
+  ],
+  "status_at_end": "not_restricted",
+  "notes": "Scope: this history codes the law applied to Chinese residents of Shanghai's Chinese-administered areas. The International Settlement and the French Concession (until 1943) applied foreign or consular law to foreigners and ran mixed courts; I did not research their rules. The 1904 Qing rules (Art. 3) also let a wife or an unmarried daughter aged 16 or over trade when the household had no adult male to run the business, subject to registration. Japanese occupation: the Nationalist municipal government withdrew after the 1937 Battle of Shanghai and was restored on 12 September 1945 (C018). The occupation regimes (the Reformed Government and Wang Jingwei's Reorganized National Government) are generally understood to have kept the Republican Civil Code. I found no text changing it, and under the continuity rule I keep the not_restricted status, but I did not verify this period. Republican Civil Code: the husband was head of the household's property arrangements under the default union-of-property regime (management of common property), and the wife took the husband's domicile (Art. 1002). These are not rules on work. Before 1929, the Daliyuan (Supreme Court) case law reportedly treated a married woman's capacity as limited, drawing on the unenacted Qing draft civil code. I did not verify this, and it would not change the coding, since the commercial rules already restricted her. The 1914 rules reportedly came into force on 1 September 1914 (promulgated 2 March 1914 by order no. 27), according to search results I did not fetch. From 1949, Taiwan kept the Republican Civil Code; in notes only. No occupation-specific bans were researched.",
+  "open_questions": [
+   "Was there any Qing statute before 1904 on a married woman's work or trade? The status before 1904 is coded unknown.",
+   "On what date did the 1904 Qing Commercial Code take effect after imperial approval on 21 January 1904? Its Ministry of Commerce issue date is not shown.",
+   "Does a court decision or a legal scholar confirm that the Civil Code made Art. 6 of the 1914 General Rules for Merchants inapplicable, and from which date (10 October 1929 or 5 May 1931)? Was Art. 6, or the whole of the General Rules, ever formally repealed (for example by the 1937 Commercial Registration Law)?",
+   "What law applied in Shanghai's Chinese areas under the Japanese-sponsored regimes, 1937-1945?",
+   "Did any written decree of the Shanghai Military Control Commission between 27 May and 29 September 1949 address a married woman's work?"
+  ]
+ },
+ "fetches": 23,
+ "refusals": [
+  {
+   "tool": "fetch_document",
+   "reason": "HTTP 429; the site requires a human check"
+  },
+  {
+   "tool": "fetch_document",
+   "reason": "Network error: ConnectError"
+  },
+  {
+   "tool": "record_claim",
+   "reason": "promulgation_date 1904-01-21: the year 1904 is not in this quote. Record only dates a quote shows: set it to null, or record a claim whose quote shows the date and name it in date_note (for example 'in force date: see C005')."
+  },
+  {
+   "tool": "record_claim",
+   "reason": "promulgation_date 1904-01-21: the year 1904 is not in this quote. Record only dates a quote shows: set it to null, or record a claim whose quote shows the date and name it in date_note (for example 'in force date: see C005')."
+  },
+  {
+   "tool": "fetch_document",
+   "reason": "HTTP 429; the site requires a human check"
+  },
+  {
+   "tool": "fetch_document",
+   "reason": "HTTP 429; the site requires a human check"
+  },
+  {
+   "tool": "fetch_document",
+   "reason": "HTTP 403; the site requires a human check"
+  },
+  {
+   "tool": "fetch_document",
+   "reason": "Network error: ConnectTimeout"
+  },
+  {
+   "tool": "fetch_document",
+   "reason": "Network error: ReadError"
+  },
+  {
+   "tool": "find_in_document",
+   "reason": "No document 施行. Fetch it first."
+  },
+  {
+   "tool": "record_claim",
+   "reason": "passage_date 1949-09-29: the year 1949 is not in this quote. Record only dates a quote shows: set it to null, or record a claim whose quote shows the date and name it in date_note (for example 'in force date: see C005')."
+  },
+  {
+   "tool": "record_claim",
+   "reason": "passage_date 1949-09-29: the year 1949 is not in this quote. Record only dates a quote shows: set it to null, or record a claim whose quote shows the date and name it in date_note (for example 'in force date: see C005')."
+  },
+  {
+   "tool": "fetch_document",
+   "reason": "Network error: ConnectError"
+  },
+  {
+   "tool": "find_in_document",
+   "reason": "No document 5月27日. Fetch it first."
+  },
+  {
+   "tool": "fetch_document",
+   "reason": "Network error: ConnectError"
+  },
+  {
+   "tool": "fetch_document",
+   "reason": "Network error: ConnectError"
+  },
+  {
+   "tool": "find_in_document",
+   "reason": "No document 女子. Fetch it first."
+  }
+ ]
+}

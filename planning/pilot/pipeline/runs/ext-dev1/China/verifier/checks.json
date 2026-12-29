@@ -1,0 +1,86 @@
+{
+ "C001": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "LoC note states promulgation 26 Dec 1930, in force 5 May 1931, and in force on the mainland until 1949 (OCR 'L9U9')."
+ },
+ "C002": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Context shows the whole section on general effects of marriage (Arts. 1000-1003, 1930 text): surname, cohabitation, domicile, household agency; no rule on a wife's work. Translation omits the clause on the uxorilocal husband and the second paragraph of Art. 1003, harmless. Dates via C001."
+ },
+ "C003": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Art. 1013 (1930 text) lists the wife's remuneration from her labour as special property, with no condition attached. Dates via C001."
+ },
+ "C004": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Art. 1024, under the statutory (default) regime heading, makes the wife liable with all her property for debts from her post or business; the article attaches no authorization requirement. Dates via C001."
+ },
+ "C005": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "yes",
+  "reason": "CCTV article: draft sent 21 Jan 1950; 'same year' 13 April adopted, effective 1 May. The date fields are empty; the note's dates match the context."
+ },
+ "C006": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "NPC text heading shows adoption by the Central People's Government Council on 13 April 1950. The in-force date note points to C005, which shows 1 May."
+ },
+ "C007": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Art. 9 of the 1950 Marriage Law gives both spouses freedom to choose an occupation and to work; the rule treats both spouses the same. Dates via C005/C006."
+ },
+ "C008": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Xinmin article: Xinhua dispatch of 27 May 1949 announces Shanghai fully liberated, and the Military Control Commission was set up that afternoon."
+ },
+ "C009": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Quoted annotation (from Peng Zhen's Selected Works) states the Feb 1949 CCP directive and the North China People's Government order of 1 April 1949 abolishing the Six Codes. The note correctly flags that this is a Party directive for the liberated areas."
+ },
+ "C010": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "no",
+  "translation_ok": "yes",
+  "reason": "Art. 17 text is shown as quoted. The date note refers to itself (C010), and this context doesn't show the 29 Sep 1949 adoption date (C011 does)."
+ },
+ "C011": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Heading of the Common Program reads adopted by the first plenary CPPCC session on 29 September 1949 (in Chinese numerals; the page is also dated 1949-09-29)."
+ },
+ "C012": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Art. 37 of the 1980 Marriage Law: in force 1 Jan 1981, and repeals the Marriage Law promulgated and put into effect on 1 May 1950, which shows the 1950 law was still in force when it was repealed. The draft explanation that follows is separate from the enacted text."
+ }
+}

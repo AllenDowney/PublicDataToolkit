@@ -1,0 +1,100 @@
+{
+ "C001": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "n/a",
+  "reason": "Quote shows the decree directed the court to judge Muslim natives' marriage etc. matters by law in usage among Muslims; date shown via C002."
+ },
+ "C002": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "n/a",
+  "reason": "Decree of 20 May 1857 enacted one month later; the 25 June footnote date is not in the shown context but the claim is consistent."
+ },
+ "C003": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "n/a",
+  "reason": "Three tribunals existed by the 1903 reform, including one in Dakar."
+ },
+ "C004": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "n/a",
+  "reason": "Context states the November 1903 decree eliminated the Muslim courts' special status, effective two years later."
+ },
+ "C005": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "n/a",
+  "reason": "1932 decree created a Muslim chamber in the Dakar appeals court under Islamic law principles; context shows the tribunals continued."
+ },
+ "C006": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "n/a",
+  "reason": "Source says West African Muslims follow Maliki doctrine and the Ndar qadis cited Maliki works."
+ },
+ "C007": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "n/a",
+  "reason": "Quote and context show the May 1905 corrective decree reinstating the Muslim tribunals, with Dakar named among them."
+ },
+ "C008": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "n/a",
+  "reason": "Ruxton's note states the sole modification of a married woman's capacity is the one-third property limit."
+ },
+ "C009": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "n/a",
+  "reason": "Quote lists refusal of intercourse and leaving the home without permission as grounds; working is not mentioned."
+ },
+ "C010": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Quote states the 1960 ordinance made customary law an exception applicable only to those keeping traditional status."
+ },
+ "C011": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Quote states the 28 Feb 1961 order under art. 14 fixed 68 recognized customs."
+ },
+ "C012": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "yes",
+  "reason": "Passage says Islam dominates and Family Code adopted 1972, in force 1 Jan 1973."
+ },
+ "C013": {
+  "supports": "yes",
+  "effect_correct": true,
+  "dates_supported": "yes",
+  "translation_ok": "n/a",
+  "reason": "Context places the transition between independence and the 1972 family law, with choice between customary and modern law."
+ },
+ "C014": {
+  "supports": "partly",
+  "effect_correct": true,
+  "dates_supported": "none_recorded",
+  "translation_ok": "n/a",
+  "reason": "Quote shows the 1989 reform ended the husband's power to prevent his wife working; the claim's wording that the power 'postdates' the period is garbled (the reform postdates it), and the earlier existence of the power is only implied."
+ }
+}

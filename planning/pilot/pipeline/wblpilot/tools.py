@@ -15,7 +15,7 @@ from dataclasses import dataclass, field
 from .fetch import FetchError, FetchLayer, normalize
 
 DATE = {"type": ["string", "null"], "description": "YYYY, YYYY-MM or YYYY-MM-DD; null if unknown"}
-STATUS = ["restricted", "not_restricted", "unknown", "disputed"]
+STATUS = ["restricted", "not_restricted", "no_written_law", "unknown", "disputed"]
 
 CLIENT_TOOLS = [
     {
@@ -465,7 +465,7 @@ class Session:
         y0, y1 = self.period
         cited = list(h["status_at_start"]["claim_ids"])
         prev, status = "", h["status_at_start"]["status"]
-        if status in ("restricted", "not_restricted") and not h["status_at_start"]["claim_ids"]:
+        if status in ("restricted", "not_restricted", "no_written_law") and not h["status_at_start"]["claim_ids"]:
             errors.append(f"The status on 1 January {y0} needs at least one claim, or the status 'unknown'.")
         for i, ch in enumerate(h["changes"]):
             if not DATE_RE.match(ch["in_force_date"]):
