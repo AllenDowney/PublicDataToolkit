@@ -1,0 +1,53 @@
+{"time": 1798578162.6073651, "call": "read", "args": ["gss/agent/SKILL.md"], "chars": 6682, "tokens": 1670, "printed": true, "spent_after": 1670}
+{"time": 1798578168.2856035, "call": "similar", "args": ["gss", "how often respondent felt depressed, sad, or blue", "--limit", "50"], "chars": 3433, "tokens": 858, "printed": true, "spent_after": 2528}
+{"time": 1798578172.24075, "call": "similar", "args": ["gss", "respondent's own mental health: poor mental health days, diagnosis, treatment, counseling for emotional problems", "--limit", "60"], "chars": 4658, "tokens": 1164, "printed": true, "spent_after": 3692}
+{"time": 1798578180.067756, "call": "similar", "args": ["gss", "in the past 30 days how often did you feel nervous, hopeless, restless, worthless, everything an effort", "--limit", "40"], "chars": 2700, "tokens": 675, "printed": true, "spent_after": 4367}
+{"time": 1798578183.8261957, "call": "similar", "args": ["gss", "felt lonely, isolated, left out, lacked companionship", "--limit", "30"], "chars": 2043, "tokens": 510, "printed": true, "spent_after": 4877}
+{"time": 1798578188.1432452, "call": "similar", "args": ["gss", "how often felt stressed, anxious, worried, tense, overwhelmed", "--limit", "50"], "chars": 3565, "tokens": 891, "printed": true, "spent_after": 5768}
+{"time": 1798578193.2349107, "call": "similar", "args": ["gss", "had a nervous breakdown or felt a mental health problem coming on; what did you do, who did you go to for help", "--limit", "40"], "chars": 3282, "tokens": 820, "printed": true, "spent_after": 6588}
+{"time": 1798578198.1815932, "call": "similar", "args": ["gss", "sought help from counselor, therapist, psychiatrist, took medication for emotional or personal problems", "--limit", "40"], "chars": 3328, "tokens": 832, "printed": true, "spent_after": 7420}
+{"time": 1798578203.3600779, "call": "similar", "args": ["gss", "during the past week felt everything was an effort, sleep was restless, could not get going, enjoyed life (CES-D)", "--limit", "40"], "chars": 2687, "tokens": 671, "printed": true, "spent_after": 8091}
+{"time": 1798578208.9032624, "call": "search", "args": ["gss", "{\"text\":\"depress\"}", "--names", "--release", "all", "--limit", "5"], "chars": 403, "tokens": 100, "printed": true, "spent_after": 8191}
+{"time": 1798578210.7184436, "call": "search", "args": ["gss", "{\"text\":\"mental|psychiatr|psycholog|therapist|counsel\"}", "--names", "--release", "all", "--limit", "5"], "chars": 347, "tokens": 86, "printed": true, "spent_after": 8277}
+{"time": 1798578212.5225778, "call": "search", "args": ["gss", "{\"text\":\"nervous|anxi|stress|lonel\"}", "--names", "--release", "all", "--limit", "5"], "chars": 328, "tokens": 82, "printed": true, "spent_after": 8359}
+{"time": 1798578214.4021018, "call": "search", "args": ["gss", "{\"text\":\"emotional problem\"}", "--names", "--release", "all", "--limit", "5"], "chars": 409, "tokens": 102, "printed": true, "spent_after": 8461}
+{"time": 1798578218.5127747, "call": "search", "args": ["gss", "{\"text\":\"depress\"}", "--names", "--limit", "250"], "chars": 726, "tokens": 181, "printed": true, "spent_after": 8642}
+{"time": 1798578220.5994134, "call": "search", "args": ["gss", "{\"text\":\"mental\"}", "--names", "--limit", "250"], "chars": 2524, "tokens": 631, "printed": true, "spent_after": 9273}
+{"time": 1798578222.6964202, "call": "search", "args": ["gss", "{\"text\":\"psychiatr\"}", "--names", "--limit", "250"], "chars": 683, "tokens": 170, "printed": true, "spent_after": 9443}
+{"time": 1798578224.793853, "call": "search", "args": ["gss", "{\"text\":\"counsel\"}", "--names", "--limit", "250"], "chars": 636, "tokens": 159, "printed": true, "spent_after": 9602}
+{"time": 1798578226.8794284, "call": "search", "args": ["gss", "{\"text\":\"therap\"}", "--names", "--limit", "250"], "chars": 465, "tokens": 116, "printed": true, "spent_after": 9718}
+{"time": 1798578228.9727027, "call": "search", "args": ["gss", "{\"text\":\"nervous\"}", "--names", "--limit", "250"], "chars": 921, "tokens": 230, "printed": true, "spent_after": 9948}
+{"time": 1798578231.0554163, "call": "search", "args": ["gss", "{\"text\":\"anxi\"}", "--names", "--limit", "250"], "chars": 576, "tokens": 144, "printed": true, "spent_after": 10092}
+{"time": 1798578232.6806388, "call": "search", "args": ["gss", "{\"text\":\"stress\"}", "--names", "--limit", "250"], "chars": 753, "tokens": 188, "printed": true, "spent_after": 10280}
+{"time": 1798578234.2553568, "call": "search", "args": ["gss", "{\"text\":\"lonel\"}", "--names", "--limit", "250"], "chars": 494, "tokens": 123, "printed": true, "spent_after": 10403}
+{"time": 1798578235.7992604, "call": "search", "args": ["gss", "{\"text\":\"emotional problem\"}", "--names", "--limit", "250"], "chars": 522, "tokens": 130, "printed": true, "spent_after": 10533}
+{"time": 1798578237.2303488, "call": "search", "args": ["gss", "{\"text\":\"felt \"}", "--names", "--limit", "250"], "chars": 1445, "tokens": 361, "printed": true, "spent_after": 10894}
+{"time": 1798578238.5877786, "call": "search", "args": ["gss", "{\"text\":\"feel \"}", "--names", "--limit", "250"], "chars": 3259, "tokens": 814, "printed": true, "spent_after": 11708}
+{"time": 1798578244.9738326, "call": "search", "args": ["gss", "{\"text\":\"depress\"}", "--names", "--limit", "250"], "chars": 726, "tokens": 181, "printed": true, "spent_after": 11889}
+{"time": 1798578246.8724124, "call": "search", "args": ["gss", "{\"text\":\"mental\"}", "--names", "--limit", "250"], "chars": 2524, "tokens": 631, "printed": true, "spent_after": 12520}
+{"time": 1798578256.7843735, "call": "similar", "args": ["gss", "emotional problems made you accomplish less or limit your social activities in past 4 weeks", "--limit", "30"], "chars": 2501, "tokens": 625, "printed": true, "spent_after": 13145}
+{"time": 1798578261.4034855, "call": "similar", "args": ["gss", "R sought treatment for a personal problem such as feeling downhearted and blue; how long waited", "--limit", "30"], "chars": 2378, "tokens": 594, "printed": true, "spent_after": 13739}
+{"time": 1798578263.2273915, "call": "search", "args": ["gss", "{\"text\":\"emotion\"}", "--names", "--limit", "250"], "chars": 962, "tokens": 240, "printed": true, "spent_after": 13979}
+{"time": 1798578265.164793, "call": "search", "args": ["gss", "{\"text\":\"mental health\"}", "--names", "--limit", "250"], "chars": 1433, "tokens": 358, "printed": true, "spent_after": 14337}
+{"time": 1798578271.8769488, "call": "search", "args": ["gss", "{\"name\":[\"treat5\",\"treat11\",\"emotfeel\",\"prozslf3\",\"myprobs1\",\"severe1\",\"hlth2\",\"talkedto\",\"suineg1\",\"disabld6\",\"usedup\",\"upset\",\"spmentl\",\"termemot\",\"mntldif\",\"down1\",\"stresswk\",\"emoteoth\"]}"], "chars": 61, "tokens": 15, "printed": true, "spent_after": 14352}
+{"time": 1798578277.93541, "call": "search", "args": ["gss", "{\"name\":\"treat5\"}"], "chars": 457, "tokens": 114, "printed": true, "spent_after": 14466}
+{"time": 1798578284.6498291, "call": "search", "args": ["gss", "{\"subject\":\"Mental Health\"}", "--names"], "chars": 3430, "tokens": 857, "printed": true, "spent_after": 15323}
+{"time": 1798578287.1934228, "call": "search", "args": ["gss", "{\"subject\":\"Depression\"}", "--names"], "chars": 42, "tokens": 10, "printed": true, "spent_after": 15333}
+{"time": 1798578290.1739814, "call": "search", "args": ["gss", "{\"subject\":\"Emotions\"}", "--names"], "chars": 40, "tokens": 10, "printed": true, "spent_after": 15343}
+{"time": 1798578293.3125567, "call": "search", "args": ["gss", "{\"subject\":\"Health\"}", "--names"], "chars": 2253, "tokens": 563, "printed": true, "spent_after": 15906}
+{"time": 1798578310.6287036, "call": "similar", "args": ["gss", "ever told by a doctor you have depression or other psychiatric condition; taken Prozac or antidepressant", "--limit", "25"], "chars": 2014, "tokens": 503, "printed": true, "spent_after": 16409}
+{"time": 1798578312.1730647, "call": "search", "args": ["gss", "{\"name\":\"cesd\"}", "--names"], "chars": 321, "tokens": 80, "printed": true, "spent_after": 16489}
+{"time": 1798578313.7203174, "call": "search", "args": ["gss", "{\"name\":\"hlth\"}", "--names"], "chars": 321, "tokens": 80, "printed": true, "spent_after": 16569}
+{"time": 1798578313.7543852, "call": "read", "args": ["gss/agent"], "chars": 408, "tokens": 102, "printed": true, "spent_after": 16671}
+{"time": 1798578317.3550172, "call": "read", "args": ["gss/agent/shards/subject-health.txt", "1", "12"], "chars": 69, "tokens": 17, "printed": true, "spent_after": 16688}
+{"time": 1798578319.1462688, "call": "read", "args": ["gss/agent/index.md", "1", "40"], "chars": 2498, "tokens": 624, "printed": true, "spent_after": 17312}
+{"time": 1798578322.5838435, "call": "read", "args": ["gss/agent/index.md", "1", "14"], "chars": 773, "tokens": 193, "printed": true, "spent_after": 17505}
+{"time": 1798578322.6045601, "call": "read", "args": ["gss/agent/shards"], "chars": 29, "tokens": 7, "printed": true, "spent_after": 17512}
+{"time": 1798578324.6206858, "call": "read", "args": ["gss/agent/shards"], "chars": 29, "tokens": 7, "printed": true, "spent_after": 17519}
+{"time": 1798578326.1678565, "call": "read", "args": ["gss/agent/shards/subject"], "chars": 9445, "tokens": 2361, "printed": true, "spent_after": 19880}
+{"time": 1798578328.3121495, "call": "read", "args": ["gss/agent/shards/subject/health.txt", "66", "110"], "chars": 10688, "tokens": 2672, "printed": true, "spent_after": 22552}
+{"time": 1798578334.2392066, "call": "read", "args": ["gss/agent/shards/subject/health.txt", "75", "75"], "chars": 267, "tokens": 66, "printed": true, "spent_after": 22618}
+{"time": 1798578334.2666526, "call": "read", "args": ["gss/agent/shards/subject/health.txt", "86", "86"], "chars": 265, "tokens": 66, "printed": true, "spent_after": 22684}
+{"time": 1798578334.2953293, "call": "read", "args": ["gss/agent/shards/subject/health.txt", "140", "190"], "chars": 11309, "tokens": 2827, "printed": true, "spent_after": 25511}
+{"time": 1798578354.4423037, "call": "similar", "args": ["gss", "I see myself as someone who gets nervous easily, is relaxed and handles stress well, tends to be depressed", "--limit", "18"], "chars": 1565, "tokens": 391, "printed": true, "spent_after": 25902}
+{"time": 1798578360.242369, "call": "similar", "args": ["gss", "stress management, self-rated mental health, how stressful is life", "--limit", "16"], "chars": 1396, "tokens": 349, "printed": true, "spent_after": 26251}

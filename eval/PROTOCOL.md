@@ -178,3 +178,12 @@ The catalog has grown since the question's first key. A key that predates a data
 - **Names match case-insensitively**, as `score.py` compares them: NSDUH's ADDPREV (2023) and addprev (2024) are one item with both years.
 - **The harness records the version.** `setup_run.py` writes `key_version` into each new run's `config.json`, and `score.py` loads `keys/<question>_v<N>.yaml` for an earlier version. The agent never sees it.
 - **Copies.** Version 2 was built from `git archive HEAD` copies of the 17 repos and pdt-catalog, at the commits in its `scope`. Runs against version 2 use copies at those commits.
+
+## Task 98, round 8: embedding search (written 2026-12-29, before any run)
+
+An exploration, not a trial: four runs, to see how agents use embedding search and whether it reaches items that subjects and the `text` filter miss. The plan is [`planning/embeddings_design.md`](../planning/embeddings_design.md).
+
+- **Question.** `gss_mental_health_full`, word for word as in `setup_run.py`, scored against `keys/gss_mental_health_full.yaml` (built by an agent with no human check; rounds 4 and 6 of the exploration listed possible gaps, which aren't changed for these runs).
+- **Runs.** Two without the new command (`gss_mental_health_full-1`, `-2`) and two with it (`gss_mental_health_full-sim1`, `-sim2`), fresh Sonnet agents, same day, against the working trees of pdt-gss (`3b677e88`) and PublicDataToolkit.
+- **The `similar` command** (`setup_run.py --similar`): `similar gss QUERY [--limit N] [--offset N]` ranks every GSS variable by bge-small-en-v1.5 similarity to the query, over the label, question text and value labels, and prints rank, name, similarity and label (50 by default). Its output counts against the budget like the others. The prompt names it in one line, says its results are `approximate`, and gives no advice on how to use it.
+- **What we'll look at:** recall and precision as `score.py` computes them, and, mostly, the logs: what queries the agents write, what they do with the results, and which hits only the `similar` runs found.

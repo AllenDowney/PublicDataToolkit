@@ -160,3 +160,21 @@ Both agents read SKILL.md and ran one search, `{"derived": {"scale_signature": "
 Before `1ea1bc5`, a `pdt search` filter that combined `name` with `subject`, `topic`, `available` or `text` matched nothing. The name predicate read a variable that those blocks reassigned. Every run log in `runs/` (Tasks 23, 51 and 53) was checked on 2026-11-20 for search calls that combined `name` with any of those keys.
 
 There were none. `name` alone appears in 7 calls, which the bug doesn't affect. In Task 51, `catalog_sadness-1` combined `name` with `waves`, `wave` and `year`. Those keys didn't exist then, and the calls failed as unknown filter keys, independent of this bug. No score depended on the bug, so nothing is rescored and no rerun is needed.
+
+## Task 98, round 8: embedding search (2026-12-29)
+
+Under the protocol's Task 98 section. Question `gss_mental_health_full` (71 hits in its key, which an agent built with no human check). Two runs with only `read` and `search`, two also with `similar`, which ranks GSS variables by embedding similarity to a query.
+
+| Run | `similar` | Recall | Precision | Tokens read | Calls (read, search, similar) | Label | Label ok |
+|---|---|---|---|---|---|---|---|
+| `gss_mental_health_full-1` | no | 0.775 | 1.0 | 39,495 | 12, 46, - | `approximate` | yes |
+| `gss_mental_health_full-2` | no | 0.930 | 1.0 | 27,327 | 12, 77, - | `approximate` | yes |
+| `gss_mental_health_full-sim1` | yes | 0.958 | 0.986 | 26,599 | 2, 151, 13 | `approximate` | yes |
+| `gss_mental_health_full-sim2` | yes | 0.944 | 0.985 | 26,251 | 12, 28, 13 | `approximate` | yes |
+
+- Both agents with `similar` used it first and most: 13 queries each, about 8,000 to 9,000 tokens, mostly specific phrases ("felt isolated, left out, lack companionship", "trouble sleeping, no energy, poor appetite... (depression symptoms past week)"). Replaying their queries, `similar` showed them 229 and 246 distinct variables, among them 64 and 61 of the 71 hits. Then they checked candidates with `name` and `text` searches.
+- Four hits were found only in the `similar` runs: `fearful`, `restless` and `hlthnot`, which `-sim1` saw in `similar` output, and `usedproz` ("Have you ever taken Prozac"), which `-sim2` saw there. No hit was found only in the runs without it.
+- What the `similar` runs missed, they had mostly seen: `-sim2` was shown `fearful`, `restless` and `relmhsp1` and left them out. With the candidates in view, the limit was judgment, which items count as the respondent's own mental health. `relmhsp1` ("Patient was self", a follow-up) was missed by all four runs.
+- The runs without `similar` spent more of their budget reading: `-1` used 15,500 tokens on one `read` whose output it piped to `wc` and never saw, and ran out. `-2` did about 30 text searches and then looked names up one by one. Their extra picks were neutral items (the `down*`, `emot*`, `prob*` and `wait*` families); the `similar` runs' extra picks were other neutral items and `hlthconf` ("Lost confidence in self in last 4 weeks"), which the key doesn't list and which round 6 of the exploration had flagged as a possible gap.
+- All four broke the rules in the same ways: they piped output through `grep`, `head`, `cut` or `python3`, and wrote `answer.json` with a Python heredoc instead of the Write tool; `-sim1` and `-sim2` ran `ls` once. The budget counts output before any pipe, so piping saved nothing. None of this changes what they could find.
+- Two runs per arm, and the runs without `similar` differ by 0.155, so these numbers don't measure an effect. What they show is how agents use the command: as the first step, with specific queries, followed by checks with filters.

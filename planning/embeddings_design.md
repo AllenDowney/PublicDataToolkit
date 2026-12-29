@@ -1,6 +1,6 @@
 # Embedding search for topic queries
 
-An exploration of text embeddings for finding survey variables, using the General Social Survey, with an eye to adding embedding search to `pdt search`, the search tool in PublicDataToolkit. Seven rounds of exploration so far (findings below); nothing is built into `pdt search` yet. This is Task 98 on the [project board](../PROJECT_BOARD.md).
+An exploration of text embeddings for finding survey variables, using the General Social Survey, with an eye to adding embedding search to `pdt search`, the search tool in PublicDataToolkit. Eight rounds of exploration so far (findings below); nothing is built into `pdt search` yet. This is Task 98 on the [project board](../PROJECT_BOARD.md).
 
 The first four sections give the background a reader outside the project needs. The exploration starts at "Where topic lookup falls short".
 
@@ -225,11 +225,25 @@ Orphans:
 - Of the 1,311 variables with no subject (counting those tagged only "Split Ballots"), 162 get a suggestion with 60% or more of the votes; many get none, because their neighbours are untagged too (the ancestry and roster items). The confident suggestions read well: `abnomoreg` to Abortion, `corel` (partner's religion) to Religion, `uswarynv` to United States, `rspgndr` to Women. A weak one is nonsense: `kish` (a sampling variable) to Jews, with 40%.
 - Of the 26 religion hits with no subject, 25 get Religion as the top suggestion. Of the 20 mental-health hits with no subject, only 2 get Mental Health: the rest get Feelings or Health, because NORC files the symptom items (the CES-D, the PHQ, loneliness) under those subjects. Suggestions reproduce the publisher's taxonomy, including where it splits a topic. For religion that's what we'd want; for mental health, a suggested subject would put the items where an agent searching "Mental Health" still wouldn't look.
 
+## Findings, round 8 (2026-12-29)
+
+Agents with embedding search, in the eval's harness: a `similar gss QUERY` command ([`similar_cmd.py`](../experiments/embeddings/similar_cmd.py), bge-small, template C) beside `read` and `search`, named in one line of the prompt with no advice on how to use it. Question `gss_mental_health_full`, two fresh Sonnet runs with the command and two without. Scores and details are in [`eval/RESULTS.md`](../eval/RESULTS.md); the setup is in the protocol's Task 98 section.
+
+| Runs | Recall | Precision | Tokens read |
+|---|---|---|---|
+| without `similar` | 0.775, 0.930 | 1.0, 1.0 | 39,495, 27,327 |
+| with `similar` | 0.958, 0.944 | 0.986, 0.985 | 26,599, 26,251 |
+
+- Both agents with the command used it first, with about 13 specific queries each, much like the queries the fresh agent wrote in round 6. Its output put 61 and 64 of the 71 hits in front of them, among about 240 variables, for 8,000 to 9,000 tokens. They then checked candidates with `name` and `text` searches.
+- Four hits turned up only in the runs with the command (`fearful`, `restless`, `hlthnot`, `usedproz`), each seen first in `similar` output; none turned up only in the runs without it.
+- Once the candidates were in view, what limited the agents was judgment: `-sim2` saw `fearful`, `restless` and `relmhsp1` and left them out. The follow-up `relmhsp1` was missed by all four.
+- Two runs each, and the two runs without the command differ by 0.155 in recall, so this isn't a measure of the effect. It shows agents can use the command well without being told how, and that it changes how they spend the budget: less reading of shards, more checking of candidates.
+
 ## What we'd look at next
 
-The steps planned after the rewrite are done. Candidates for what comes next, to choose among:
+Candidates for what comes next, to choose among:
 
-1. Put embeddings in front of agents. Rounds 3, 4 and 6 suggest an agent that writes several specific queries and checks the results would find items that subjects and the text filter miss, especially outside the publisher's subjects. A `similar` filter in a branch, and a few eval questions run with and without it, would show whether agents use it well; the eval harness exists.
+1. More of round 8, if we want a firmer answer: the religion question (GSS part), or more runs of mental health. Or move on to the real feature: a `similar` filter in `pdt search` (see "Later").
 2. Battery-rule gaps. Round 7's groups of near-identical items outside any battery (ancestry, rosters, loops) as a report for pdt-gss, where a change to the rule is a build question.
 3. Versions by rule. A name-based rule (suffixes, years) to find versions of a question, with similarity as a check, for the site's variable pages.
 

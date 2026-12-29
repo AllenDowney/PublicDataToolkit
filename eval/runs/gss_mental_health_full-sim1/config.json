@@ -1,0 +1,11 @@
+{
+ "run_id": "gss_mental_health_full-sim1",
+ "question": "gss_mental_health_full",
+ "commits": null,
+ "budget": 40000,
+ "corpus_tokens": {
+  "gss": 14942857
+ },
+ "key_version": 1,
+ "similar": true
+}

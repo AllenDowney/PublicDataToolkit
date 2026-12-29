@@ -1,0 +1,405 @@
+{
+ "question": "gss_mental_health_full",
+ "label": "approximate",
+ "items": [
+  {
+   "dataset": "gss",
+   "table": null,
+   "name": "mntlhlth"
+  },
+  {
+   "dataset": "gss",
+   "table": null,
+   "name": "hlthmntl"
+  },
+  {
+   "dataset": "gss",
+   "table": null,
+   "name": "emoprobs"
+  },
+  {
+   "dataset": "gss",
+   "table": null,
+   "name": "depress"
+  },
+  {
+   "dataset": "gss",
+   "table": null,
+   "name": "diagnosd"
+  },
+  {
+   "dataset": "gss",
+   "table": null,
+   "name": "cesd1"
+  },
+  {
+   "dataset": "gss",
+   "table": null,
+   "name": "cesd4"
+  },
+  {
+   "dataset": "gss",
+   "table": null,
+   "name": "cesd5"
+  },
+  {
+   "dataset": "gss",
+   "table": null,
+   "name": "feeldown"
+  },
+  {
+   "dataset": "gss",
+   "table": null,
+   "name": "nointerest"
+  },
+  {
+   "dataset": "gss",
+   "table": null,
+   "name": "feelnerv"
+  },
+  {
+   "dataset": "gss",
+   "table": null,
+   "name": "worry"
+  },
+  {
+   "dataset": "gss",
+   "table": null,
+   "name": "sad"
+  },
+  {
+   "dataset": "gss",
+   "table": null,
+   "name": "lonely"
+  },
+  {
+   "dataset": "gss",
+   "table": null,
+   "name": "anxious"
+  },
+  {
+   "dataset": "gss",
+   "table": null,
+   "name": "worried"
+  },
+  {
+   "dataset": "gss",
+   "table": null,
+   "name": "lonely1"
+  },
+  {
+   "dataset": "gss",
+   "table": null,
+   "name": "lonely2"
+  },
+  {
+   "dataset": "gss",
+   "table": null,
+   "name": "lonely3"
+  },
+  {
+   "dataset": "gss",
+   "table": null,
+   "name": "nervous"
+  },
+  {
+   "dataset": "gss",
+   "table": null,
+   "name": "hopeless"
+  },
+  {
+   "dataset": "gss",
+   "table": null,
+   "name": "wrthless"
+  },
+  {
+   "dataset": "gss",
+   "table": null,
+   "name": "nocheer"
+  },
+  {
+   "dataset": "gss",
+   "table": null,
+   "name": "unhappy"
+  },
+  {
+   "dataset": "gss",
+   "table": null,
+   "name": "hlthdep"
+  },
+  {
+   "dataset": "gss",
+   "table": null,
+   "name": "sadblue"
+  },
+  {
+   "dataset": "gss",
+   "table": null,
+   "name": "downblue"
+  },
+  {
+   "dataset": "gss",
+   "table": null,
+   "name": "didlesse"
+  },
+  {
+   "dataset": "gss",
+   "table": null,
+   "name": "crelesse"
+  },
+  {
+   "dataset": "gss",
+   "table": null,
+   "name": "stress"
+  },
+  {
+   "dataset": "gss",
+   "table": null,
+   "name": "strsshme"
+  },
+  {
+   "dataset": "gss",
+   "table": null,
+   "name": "strsswrk"
+  },
+  {
+   "dataset": "gss",
+   "table": null,
+   "name": "hlthwbanx"
+  },
+  {
+   "dataset": "gss",
+   "table": null,
+   "name": "evmhp"
+  },
+  {
+   "dataset": "gss",
+   "table": null,
+   "name": "mnilwhy1"
+  },
+  {
+   "dataset": "gss",
+   "table": null,
+   "name": "mnilwhy2"
+  },
+  {
+   "dataset": "gss",
+   "table": null,
+   "name": "mnilwhy3"
+  },
+  {
+   "dataset": "gss",
+   "table": null,
+   "name": "mnildo1"
+  },
+  {
+   "dataset": "gss",
+   "table": null,
+   "name": "mnildo2"
+  },
+  {
+   "dataset": "gss",
+   "table": null,
+   "name": "mnildo3"
+  },
+  {
+   "dataset": "gss",
+   "table": null,
+   "name": "mnilhlp1"
+  },
+  {
+   "dataset": "gss",
+   "table": null,
+   "name": "mnilhlp2"
+  },
+  {
+   "dataset": "gss",
+   "table": null,
+   "name": "mnilhlp3"
+  },
+  {
+   "dataset": "gss",
+   "table": null,
+   "name": "mniltime"
+  },
+  {
+   "dataset": "gss",
+   "table": null,
+   "name": "mnildur"
+  },
+  {
+   "dataset": "gss",
+   "table": null,
+   "name": "evbrkdwn"
+  },
+  {
+   "dataset": "gss",
+   "table": null,
+   "name": "brkdwhy1"
+  },
+  {
+   "dataset": "gss",
+   "table": null,
+   "name": "brkdwhy2"
+  },
+  {
+   "dataset": "gss",
+   "table": null,
+   "name": "brkdwhy3"
+  },
+  {
+   "dataset": "gss",
+   "table": null,
+   "name": "brkddo1"
+  },
+  {
+   "dataset": "gss",
+   "table": null,
+   "name": "brkddo2"
+  },
+  {
+   "dataset": "gss",
+   "table": null,
+   "name": "brkddo3"
+  },
+  {
+   "dataset": "gss",
+   "table": null,
+   "name": "brkdhlp1"
+  },
+  {
+   "dataset": "gss",
+   "table": null,
+   "name": "brkdhlp2"
+  },
+  {
+   "dataset": "gss",
+   "table": null,
+   "name": "brkdhlp3"
+  },
+  {
+   "dataset": "gss",
+   "table": null,
+   "name": "brkdtime"
+  },
+  {
+   "dataset": "gss",
+   "table": null,
+   "name": "brkddur"
+  },
+  {
+   "dataset": "gss",
+   "table": null,
+   "name": "mhtreatd"
+  },
+  {
+   "dataset": "gss",
+   "table": null,
+   "name": "usedmntl"
+  },
+  {
+   "dataset": "gss",
+   "table": null,
+   "name": "mentldoc"
+  },
+  {
+   "dataset": "gss",
+   "table": null,
+   "name": "seenmntl"
+  },
+  {
+   "dataset": "gss",
+   "table": null,
+   "name": "treat5"
+  },
+  {
+   "dataset": "gss",
+   "table": null,
+   "name": "treat6"
+  },
+  {
+   "dataset": "gss",
+   "table": null,
+   "name": "treat10"
+  },
+  {
+   "dataset": "gss",
+   "table": null,
+   "name": "treat11"
+  },
+  {
+   "dataset": "gss",
+   "table": null,
+   "name": "wait5"
+  },
+  {
+   "dataset": "gss",
+   "table": null,
+   "name": "wait6"
+  },
+  {
+   "dataset": "gss",
+   "table": null,
+   "name": "wait10"
+  },
+  {
+   "dataset": "gss",
+   "table": null,
+   "name": "wait11"
+  },
+  {
+   "dataset": "gss",
+   "table": null,
+   "name": "emotqol"
+  },
+  {
+   "dataset": "gss",
+   "table": null,
+   "name": "emotfam"
+  },
+  {
+   "dataset": "gss",
+   "table": null,
+   "name": "emotcure"
+  },
+  {
+   "dataset": "gss",
+   "table": null,
+   "name": "emotrely"
+  },
+  {
+   "dataset": "gss",
+   "table": null,
+   "name": "emotfeel"
+  },
+  {
+   "dataset": "gss",
+   "table": null,
+   "name": "downqol"
+  },
+  {
+   "dataset": "gss",
+   "table": null,
+   "name": "downfam"
+  },
+  {
+   "dataset": "gss",
+   "table": null,
+   "name": "downcure"
+  },
+  {
+   "dataset": "gss",
+   "table": null,
+   "name": "downrely"
+  },
+  {
+   "dataset": "gss",
+   "table": null,
+   "name": "downfeel"
+  }
+ ],
+ "sources": [
+  "bin/search text searches (mental, depress, anxi, stress, lonel, emotion, nervous, treatment and others), release 7224r3a"
+ ],
+ "notes": "Picked from text-search names and labels by judgment. The token budget ran out before question text could be read, so many items (identified by name only) are unverified. The Mental Health subject shard was read only for its header and size. Excluded vignette, attitude, hypothetical help-seeking and other-person items."
+}

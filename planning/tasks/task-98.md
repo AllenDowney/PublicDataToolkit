@@ -77,3 +77,11 @@ Add a `similar` filter to `pdt search` that ranks variables by embedding similar
   - subjects from neighbours: right 95% of the time with more than 80% of the votes, 65% at 40% to 60%; 25 of 26 untagged religion hits get Religion, but only 2 of 20 untagged mental-health hits get Mental Health (the rest get Feelings or Health, where NORC files symptoms).
 
   The steps planned after the rewrite are done. Next: Allen chooses among agents with a `similar` filter, a battery-rule report for pdt-gss, and versions by rule.
+- 2026-12-29 (Allen): round 8 is agents with embedding search: a command in the eval harness (not yet a `pdt search` filter), the mental-health question, two runs with and two without, the command named in one prompt line with no usage advice.
+- 2026-12-29 (pdt-gss thread): round 8. `eval/harness/setup_run.py --similar` adds a `similar gss QUERY` command ([`../../experiments/embeddings/similar_cmd.py`](../../experiments/embeddings/similar_cmd.py)); protocol note in `eval/PROTOCOL.md`, scores in `eval/RESULTS.md`, findings in the design's "Findings, round 8":
+  - recall 0.958 and 0.944 with the command, 0.775 and 0.930 without; precision about 0.99 and 1.0;
+  - agents used it first, with about 13 specific queries each; its output showed them 61 to 64 of the 71 hits for 8,000 to 9,000 tokens;
+  - four hits only in the runs with it (`fearful`, `restless`, `hlthnot`, `usedproz`), none only without; what the runs with it missed, they had mostly seen and judged out;
+  - all four runs piped output through shell tools and wrote the answer with Python, not the Write tool.
+
+  Next: Allen chooses: more of round 8 (religion, more runs), the `similar` filter in `pdt search`, a battery-rule report for pdt-gss, versions by rule.

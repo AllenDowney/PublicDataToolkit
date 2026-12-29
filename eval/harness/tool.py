@@ -5,6 +5,9 @@ Usage (through the shims setup_run.py writes):
     search DATASET FILTER_JSON [--names] [--limit N] [--offset N] [--release ID|all]
                                  pdt search on that dataset's repo
     search catalog FILTER_JSON   pdt search --catalog across the repos (catalog questions)
+    similar gss QUERY [--limit N] [--offset N]
+                                 GSS variables ranked by embedding similarity to QUERY (Task 98,
+                                 round 8; only in runs set up with --similar)
 
 Configuration comes from the run's config.json, named by $EVAL_CONFIG:
     sandbox  directory holding <dataset>/agent/
@@ -13,6 +16,7 @@ Configuration comes from the run's config.json, named by $EVAL_CONFIG:
     python   the interpreter for pdt
     log      the JSONL log
     budget   tokens allowed (characters / 4)
+    similar  {"python": ..., "script": ...} for the similar command, if the run has it
 """
 
 import json
@@ -114,10 +118,29 @@ def do_search(cfg, args):
     return emit(cfg, "search", args, text)
 
 
+def do_similar(cfg, args):
+    sim = cfg.get("similar")
+    if not sim:
+        return emit(cfg, "similar", args, "error: this run has no similar command")
+    if len(args) < 2 or args[0] != "gss":
+        return emit(cfg, "similar", args, "usage: similar gss QUERY [--limit N] [--offset N]")
+    rest, opts, i = args[2:], [], 0
+    while i < len(rest):
+        if rest[i] not in ("--limit", "--offset") or i + 1 >= len(rest):
+            return emit(cfg, "similar", args, "error: options are --limit N and --offset N")
+        opts += rest[i:i + 2]
+        i += 2
+    script = Path(sim["script"])
+    proc = subprocess.run([sim["python"], str(script), args[1], *opts], capture_output=True,
+                          text=True, cwd=script.parent)
+    text = proc.stdout if proc.returncode == 0 else "error: " + proc.stderr.strip().splitlines()[-1]
+    return emit(cfg, "similar", args, text)
+
+
 def main():
     cfg = load()
     call, args = sys.argv[1], sys.argv[2:]
-    return {"read": do_read, "search": do_search}[call](cfg, args)
+    return {"read": do_read, "search": do_search, "similar": do_similar}[call](cfg, args)
 
 
 if __name__ == "__main__":

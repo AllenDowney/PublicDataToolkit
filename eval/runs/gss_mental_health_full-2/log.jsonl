@@ -1,0 +1,89 @@
+{"time": 1798578162.539539, "call": "read", "args": ["gss/agent/SKILL.md"], "chars": 6682, "tokens": 1670, "printed": true, "spent_after": 1670}
+{"time": 1798578163.9459891, "call": "read", "args": ["gss/agent/index.md", "1", "70"], "chars": 6166, "tokens": 1541, "printed": true, "spent_after": 3211}
+{"time": 1798578163.9678028, "call": "read", "args": ["gss/agent"], "chars": 408, "tokens": 102, "printed": true, "spent_after": 3313}
+{"time": 1798578168.1199837, "call": "search", "args": ["gss", "{\"text\":\"depress\"}", "--limit", "80"], "chars": 4097, "tokens": 1024, "printed": true, "spent_after": 4337}
+{"time": 1798578169.6618466, "call": "search", "args": ["gss", "{\"text\":\"anxi\"}", "--limit", "80"], "chars": 2257, "tokens": 564, "printed": true, "spent_after": 4901}
+{"time": 1798578171.1924942, "call": "search", "args": ["gss", "{\"text\":\"stress\"}", "--limit", "80"], "chars": 4106, "tokens": 1026, "printed": true, "spent_after": 5927}
+{"time": 1798578172.6862574, "call": "search", "args": ["gss", "{\"text\":\"lonel\"}", "--limit", "80"], "chars": 1329, "tokens": 332, "printed": true, "spent_after": 6259}
+{"time": 1798578174.0784357, "call": "search", "args": ["gss", "{\"text\":\"mental health\"}", "--limit", "80"], "chars": 11336, "tokens": 2834, "printed": true, "spent_after": 9093}
+{"time": 1798578175.5167434, "call": "search", "args": ["gss", "{\"text\":\"emotional\"}", "--limit", "80"], "chars": 3894, "tokens": 973, "printed": true, "spent_after": 10066}
+{"time": 1798578185.502969, "call": "search", "args": ["gss", "{\"text\":\"mental\"}", "--names", "--limit", "300"], "chars": 2524, "tokens": 631, "printed": true, "spent_after": 10697}
+{"time": 1798578187.2144866, "call": "search", "args": ["gss", "{\"text\":\"nerv\"}", "--names", "--limit", "300"], "chars": 1097, "tokens": 274, "printed": true, "spent_after": 10971}
+{"time": 1798578189.291428, "call": "search", "args": ["gss", "{\"text\":\"worr\"}", "--names", "--limit", "300"], "chars": 648, "tokens": 162, "printed": true, "spent_after": 11133}
+{"time": 1798578191.348624, "call": "search", "args": ["gss", "{\"text\":\" sad\"}", "--names", "--limit", "300"], "chars": 456, "tokens": 114, "printed": true, "spent_after": 11247}
+{"time": 1798578193.2296162, "call": "search", "args": ["gss", "{\"text\":\"hopeless\"}", "--names", "--limit", "300"], "chars": 446, "tokens": 111, "printed": true, "spent_after": 11358}
+{"time": 1798578195.0378346, "call": "search", "args": ["gss", "{\"text\":\"worthless\"}", "--names", "--limit", "300"], "chars": 459, "tokens": 114, "printed": true, "spent_after": 11472}
+{"time": 1798578197.0901127, "call": "search", "args": ["gss", "{\"text\":\"calm\"}", "--names", "--limit", "300"], "chars": 457, "tokens": 114, "printed": true, "spent_after": 11586}
+{"time": 1798578199.1747336, "call": "search", "args": ["gss", "{\"text\":\"blue\"}", "--names", "--limit", "300"], "chars": 608, "tokens": 152, "printed": true, "spent_after": 11738}
+{"time": 1798578201.2327251, "call": "search", "args": ["gss", "{\"text\":\"mood\"}", "--names", "--limit", "300"], "chars": 442, "tokens": 110, "printed": true, "spent_after": 11848}
+{"time": 1798578203.3054612, "call": "search", "args": ["gss", "{\"text\":\"psych\"}", "--names", "--limit", "300"], "chars": 762, "tokens": 190, "printed": true, "spent_after": 12038}
+{"time": 1798578205.1624885, "call": "search", "args": ["gss", "{\"text\":\"therap\"}", "--names", "--limit", "300"], "chars": 465, "tokens": 116, "printed": true, "spent_after": 12154}
+{"time": 1798578206.9837337, "call": "search", "args": ["gss", "{\"text\":\"counsel\"}", "--names", "--limit", "300"], "chars": 636, "tokens": 159, "printed": true, "spent_after": 12313}
+{"time": 1798578208.9935076, "call": "search", "args": ["gss", "{\"text\":\"nervous breakdown\"}", "--names", "--limit", "300"], "chars": 690, "tokens": 172, "printed": true, "spent_after": 12485}
+{"time": 1798578210.828205, "call": "search", "args": ["gss", "{\"text\":\"personal problem\"}", "--names", "--limit", "300"], "chars": 502, "tokens": 125, "printed": true, "spent_after": 12610}
+{"time": 1798578212.6581728, "call": "search", "args": ["gss", "{\"text\":\"tense\"}", "--names", "--limit", "300"], "chars": 498, "tokens": 124, "printed": true, "spent_after": 12734}
+{"time": 1798578214.5866992, "call": "search", "args": ["gss", "{\"text\":\"overwhelm\"}", "--names", "--limit", "300"], "chars": 425, "tokens": 106, "printed": true, "spent_after": 12840}
+{"time": 1798578216.448106, "call": "search", "args": ["gss", "{\"text\":\"restless\"}", "--names", "--limit", "300"], "chars": 454, "tokens": 113, "printed": true, "spent_after": 12953}
+{"time": 1798578218.527742, "call": "search", "args": ["gss", "{\"text\":\"felt \"}", "--names", "--limit", "300"], "chars": 1445, "tokens": 361, "printed": true, "spent_after": 13314}
+{"time": 1798578220.620964, "call": "search", "args": ["gss", "{\"text\":\"feel so\"}", "--names", "--limit", "300"], "chars": 444, "tokens": 111, "printed": true, "spent_after": 13425}
+{"time": 1798578222.6964214, "call": "search", "args": ["gss", "{\"text\":\"in the past week\"}", "--names", "--limit", "300"], "chars": 441, "tokens": 110, "printed": true, "spent_after": 13535}
+{"time": 1798578224.7953014, "call": "search", "args": ["gss", "{\"text\":\"past 30 days\"}", "--names", "--limit", "300"], "chars": 772, "tokens": 193, "printed": true, "spent_after": 13728}
+{"time": 1798578226.8795264, "call": "search", "args": ["gss", "{\"text\":\"past 4 weeks\"}", "--names", "--limit", "300"], "chars": 603, "tokens": 150, "printed": true, "spent_after": 13878}
+{"time": 1798578228.9693816, "call": "search", "args": ["gss", "{\"text\":\"past 2 weeks\"}", "--names", "--limit", "300"], "chars": 473, "tokens": 118, "printed": true, "spent_after": 13996}
+{"time": 1798578231.0561454, "call": "search", "args": ["gss", "{\"text\":\"past 7 days\"}", "--names", "--limit", "300"], "chars": 675, "tokens": 168, "printed": true, "spent_after": 14164}
+{"time": 1798578243.4726918, "call": "search", "args": ["gss", "{\"name\":[\"spirits\",\"symptblk\",\"cesd2\",\"cesd3\",\"cesd5\",\"sadblue\",\"downblue\",\"downqol\",\"upset\",\"pilingup\",\"moodeasy\",\"hlthnot\",\"hlthconf\",\"hlthprb\",\"nointerest\",\"worry\",\"peaceful\",\"energy\",\"usedup\",\"diffcare\",\"breakdwn\",\"nervous\",\"mhnervs\",\"daynight\",\"big5d2\",\"big5d1\",\"putsoff\",\"seenmntl\",\"counsel1\",\"counsel2\",\"counsel3\",\"hlth2\",\"askmentl\",\"sympcoun\",\"probfix1\",\"probhlp1\",\"treat5\",\"treat8\",\"treat10\",\"treat11\",\"treat1\",\"nocheer\",\"effort\",\"fidgety\",\"restless\",\"fearful\",\"worried\",\"joblose\",\"satfam7\",\"getaid\",\"emoprobs\",\"disabld5\",\"disabld6\",\"psysamephys\",\"mhtrtslf\",\"mhseedoc\",\"mhfright\",\"mhsymp\",\"mhslfshm\",\"misswork\",\"hlthdays\",\"stresswk\",\"stress\",\"wkstress\",\"feelnerv\",\"hlthwbanx\",\"strredpg\",\"stress12\",\"enviro12\",\"unhappy\",\"hlthdep\",\"sleepprb\",\"sleep1\",\"usepsyc1\",\"helpblue\",\"helpadvc\",\"socbar\",\"suicide1\",\"hlpadvce\",\"hlpdown\",\"down1\",\"talkedto\",\"ignorwk\",\"alienat1\",\"happy\",\"life\"]}", "--limit", "100"], "chars": 61, "tokens": 15, "printed": true, "spent_after": 14179}
+{"time": 1798578248.1552114, "call": "search", "args": ["gss", "{\"name\":[\"spirits\",\"cesd2\"]}"], "chars": 61, "tokens": 15, "printed": true, "spent_after": 14194}
+{"time": 1798578256.9716294, "call": "search", "args": ["gss", "{\"name\":\"spirits\"}"], "chars": 450, "tokens": 112, "printed": true, "spent_after": 14306}
+{"time": 1798578258.7757285, "call": "search", "args": ["gss", "{\"name\":\"cesd2\"}"], "chars": 455, "tokens": 113, "printed": true, "spent_after": 14419}
+{"time": 1798578260.5870285, "call": "search", "args": ["gss", "{\"name\":\"cesd3\"}"], "chars": 447, "tokens": 111, "printed": true, "spent_after": 14530}
+{"time": 1798578262.417445, "call": "search", "args": ["gss", "{\"name\":\"cesd5\"}"], "chars": 445, "tokens": 111, "printed": true, "spent_after": 14641}
+{"time": 1798578264.244367, "call": "search", "args": ["gss", "{\"name\":\"sadblue\"}"], "chars": 452, "tokens": 113, "printed": true, "spent_after": 14754}
+{"time": 1798578266.3477955, "call": "search", "args": ["gss", "{\"name\":\"downblue\"}"], "chars": 450, "tokens": 112, "printed": true, "spent_after": 14866}
+{"time": 1798578268.583554, "call": "search", "args": ["gss", "{\"name\":\"upset\"}"], "chars": 461, "tokens": 115, "printed": true, "spent_after": 14981}
+{"time": 1798578271.162103, "call": "search", "args": ["gss", "{\"name\":\"pilingup\"}"], "chars": 471, "tokens": 117, "printed": true, "spent_after": 15098}
+{"time": 1798578273.6439662, "call": "search", "args": ["gss", "{\"name\":\"moodeasy\"}"], "chars": 454, "tokens": 113, "printed": true, "spent_after": 15211}
+{"time": 1798578275.9925857, "call": "search", "args": ["gss", "{\"name\":\"hlthnot\"}"], "chars": 460, "tokens": 115, "printed": true, "spent_after": 15326}
+{"time": 1798578278.7416708, "call": "search", "args": ["gss", "{\"name\":\"nointerest\"}"], "chars": 480, "tokens": 120, "printed": true, "spent_after": 15446}
+{"time": 1798578280.9534824, "call": "search", "args": ["gss", "{\"name\":\"worry\"}"], "chars": 464, "tokens": 116, "printed": true, "spent_after": 15562}
+{"time": 1798578283.369212, "call": "search", "args": ["gss", "{\"name\":\"mhnervs\"}"], "chars": 457, "tokens": 114, "printed": true, "spent_after": 15676}
+{"time": 1798578285.6770701, "call": "search", "args": ["gss", "{\"name\":\"putsoff\"}"], "chars": 465, "tokens": 116, "printed": true, "spent_after": 15792}
+{"time": 1798578288.3487182, "call": "search", "args": ["gss", "{\"name\":\"seenmntl\"}"], "chars": 460, "tokens": 115, "printed": true, "spent_after": 15907}
+{"time": 1798578291.2195275, "call": "search", "args": ["gss", "{\"name\":\"counsel1\"}"], "chars": 443, "tokens": 110, "printed": true, "spent_after": 16017}
+{"time": 1798578293.895724, "call": "search", "args": ["gss", "{\"name\":\"askmentl\"}"], "chars": 456, "tokens": 114, "printed": true, "spent_after": 16131}
+{"time": 1798578295.4495416, "call": "search", "args": ["gss", "{\"name\":\"sympcoun\"}"], "chars": 464, "tokens": 116, "printed": true, "spent_after": 16247}
+{"time": 1798578296.9810162, "call": "search", "args": ["gss", "{\"name\":\"probfix1\"}"], "chars": 442, "tokens": 110, "printed": true, "spent_after": 16357}
+{"time": 1798578298.5264893, "call": "search", "args": ["gss", "{\"name\":\"treat8\"}"], "chars": 448, "tokens": 112, "printed": true, "spent_after": 16469}
+{"time": 1798578300.0533981, "call": "search", "args": ["gss", "{\"name\":\"treat10\"}"], "chars": 449, "tokens": 112, "printed": true, "spent_after": 16581}
+{"time": 1798578301.6121018, "call": "search", "args": ["gss", "{\"name\":\"hlth2\"}"], "chars": 442, "tokens": 110, "printed": true, "spent_after": 16691}
+{"time": 1798578303.1461542, "call": "search", "args": ["gss", "{\"name\":\"helpblue\"}"], "chars": 327, "tokens": 81, "printed": true, "spent_after": 16772}
+{"time": 1798578304.6812534, "call": "search", "args": ["gss", "{\"name\":\"usedup\"}"], "chars": 456, "tokens": 114, "printed": true, "spent_after": 16886}
+{"time": 1798578306.2285733, "call": "search", "args": ["gss", "{\"name\":\"breakdwn\"}"], "chars": 464, "tokens": 116, "printed": true, "spent_after": 17002}
+{"time": 1798578315.189281, "call": "search", "args": ["gss", "{\"text\":\"carefully\"}", "--names"], "chars": 916, "tokens": 229, "printed": true, "spent_after": 17231}
+{"time": 1798578316.7270691, "call": "search", "args": ["gss", "{\"text\":\"accomplish\"}", "--names"], "chars": 569, "tokens": 142, "printed": true, "spent_after": 17373}
+{"time": 1798578318.1146717, "call": "search", "args": ["gss", "{\"text\":\"kind of work\"}", "--names"], "chars": 1059, "tokens": 264, "printed": true, "spent_after": 17637}
+{"time": 1798578319.4998457, "call": "search", "args": ["gss", "{\"text\":\"emotfeel\"}", "--names"], "chars": 355, "tokens": 88, "printed": true, "spent_after": 17725}
+{"time": 1798578320.8651202, "call": "search", "args": ["gss", "{\"text\":\"carefully\"}", "--names"], "chars": 916, "tokens": 229, "printed": true, "spent_after": 17954}
+{"time": 1798578320.8904202, "call": "read", "args": ["gss/agent/variables.part1.txt", "1", "3"], "chars": 386, "tokens": 96, "printed": true, "spent_after": 18050}
+{"time": 1798578340.515458, "call": "search", "args": ["gss", "{\"name\":\"probfix1\"}"], "chars": 442, "tokens": 110, "printed": true, "spent_after": 18160}
+{"time": 1798578341.9850702, "call": "search", "args": ["gss", "{\"name\":\"probhlp1\"}"], "chars": 447, "tokens": 111, "printed": true, "spent_after": 18271}
+{"time": 1798578343.436813, "call": "search", "args": ["gss", "{\"name\":\"mhtrtslf\"}"], "chars": 485, "tokens": 121, "printed": true, "spent_after": 18392}
+{"time": 1798578344.9049764, "call": "search", "args": ["gss", "{\"name\":\"didlesse\"}"], "chars": 463, "tokens": 115, "printed": true, "spent_after": 18507}
+{"time": 1798578346.467199, "call": "search", "args": ["gss", "{\"name\":\"crelesse\"}"], "chars": 456, "tokens": 114, "printed": true, "spent_after": 18621}
+{"time": 1798578348.047413, "call": "search", "args": ["gss", "{\"name\":\"hlpdown\"}"], "chars": 495, "tokens": 123, "printed": true, "spent_after": 18744}
+{"time": 1798578349.516002, "call": "search", "args": ["gss", "{\"name\":\"talkedto\"}"], "chars": 462, "tokens": 115, "printed": true, "spent_after": 18859}
+{"time": 1798578351.0828235, "call": "search", "args": ["gss", "{\"name\":\"helpblue\"}"], "chars": 327, "tokens": 81, "printed": true, "spent_after": 18940}
+{"time": 1798578353.690523, "call": "search", "args": ["gss", "{\"text\":\"R sought\"}", "--names"], "chars": 722, "tokens": 180, "printed": true, "spent_after": 19120}
+{"time": 1798578353.752969, "call": "search", "args": ["gss", "{\"name\":\"mnilhlp1\"}", "--help"], "chars": 76, "tokens": 19, "printed": true, "spent_after": 19139}
+{"time": 1798578353.8207636, "call": "read", "args": ["gss/agent/shards/group"], "chars": 20851, "tokens": 5212, "printed": true, "spent_after": 24351}
+{"time": 1798578359.466952, "call": "read", "args": ["gss/agent/shards/group/battery-emotqol.txt"], "chars": 1950, "tokens": 487, "printed": true, "spent_after": 24838}
+{"time": 1798578359.5081258, "call": "read", "args": ["gss/agent/shards/group/battery-prob1.txt"], "chars": 923, "tokens": 230, "printed": true, "spent_after": 25068}
+{"time": 1798578363.9319963, "call": "read", "args": ["gss/agent/shards/group/battery-treat1.txt", "9", "16"], "chars": 1960, "tokens": 490, "printed": true, "spent_after": 25558}
+{"time": 1798578363.9665887, "call": "read", "args": ["gss/agent/shards/group/battery-treat1.txt", "13", "14"], "chars": 563, "tokens": 140, "printed": true, "spent_after": 25698}
+{"time": 1798578364.0023186, "call": "read", "args": ["gss/agent/shards/group/battery-mnilwhy1.txt"], "chars": 1560, "tokens": 390, "printed": true, "spent_after": 26088}
+{"time": 1798578366.5718868, "call": "read", "args": ["gss/agent/shards/group/battery-treat1.jsonl", "6", "6"], "chars": 2028, "tokens": 507, "printed": true, "spent_after": 26595}
+{"time": 1798578368.707891, "call": "search", "args": ["gss", "{\"text\":\"personal problem\"}", "--names"], "chars": 423, "tokens": 105, "printed": true, "spent_after": 26700}
+{"time": 1798578368.7485104, "call": "read", "args": ["gss/agent/shards/group/battery-brkddo1.txt", "9", "12"], "chars": 672, "tokens": 168, "printed": true, "spent_after": 26868}
+{"time": 1798578379.088748, "call": "search", "args": ["gss", "{\"name\":\"mntlas1\"}"], "chars": 461, "tokens": 115, "printed": true, "spent_after": 26983}
+{"time": 1798578381.283351, "call": "search", "args": ["gss", "{\"name\":\"brkdas1\"}"], "chars": 464, "tokens": 116, "printed": true, "spent_after": 27099}
+{"time": 1798578383.5462399, "call": "search", "args": ["gss", "{\"name\":\"brkdsym1\"}"], "chars": 466, "tokens": 116, "printed": true, "spent_after": 27215}
+{"time": 1798578385.5792873, "call": "search", "args": ["gss", "{\"name\":\"mntloth\"}"], "chars": 451, "tokens": 112, "printed": true, "spent_after": 27327}

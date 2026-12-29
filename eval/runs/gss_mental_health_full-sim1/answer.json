@@ -1,0 +1,393 @@
+{
+ "question": "gss_mental_health_full",
+ "label": "approximate",
+ "items": [
+  {
+   "dataset": "gss",
+   "table": null,
+   "name": "hlthdep"
+  },
+  {
+   "dataset": "gss",
+   "table": null,
+   "name": "hlthnot"
+  },
+  {
+   "dataset": "gss",
+   "table": null,
+   "name": "hlthconf"
+  },
+  {
+   "dataset": "gss",
+   "table": null,
+   "name": "unhappy"
+  },
+  {
+   "dataset": "gss",
+   "table": null,
+   "name": "downblue"
+  },
+  {
+   "dataset": "gss",
+   "table": null,
+   "name": "peaceful"
+  },
+  {
+   "dataset": "gss",
+   "table": null,
+   "name": "emoprobs"
+  },
+  {
+   "dataset": "gss",
+   "table": null,
+   "name": "hlthmntl"
+  },
+  {
+   "dataset": "gss",
+   "table": null,
+   "name": "mntlhlth"
+  },
+  {
+   "dataset": "gss",
+   "table": null,
+   "name": "feeldown"
+  },
+  {
+   "dataset": "gss",
+   "table": null,
+   "name": "nointerest"
+  },
+  {
+   "dataset": "gss",
+   "table": null,
+   "name": "feelnerv"
+  },
+  {
+   "dataset": "gss",
+   "table": null,
+   "name": "worry"
+  },
+  {
+   "dataset": "gss",
+   "table": null,
+   "name": "nocheer"
+  },
+  {
+   "dataset": "gss",
+   "table": null,
+   "name": "nervous"
+  },
+  {
+   "dataset": "gss",
+   "table": null,
+   "name": "fidgety"
+  },
+  {
+   "dataset": "gss",
+   "table": null,
+   "name": "hopeless"
+  },
+  {
+   "dataset": "gss",
+   "table": null,
+   "name": "effort"
+  },
+  {
+   "dataset": "gss",
+   "table": null,
+   "name": "wrthless"
+  },
+  {
+   "dataset": "gss",
+   "table": null,
+   "name": "cesd1"
+  },
+  {
+   "dataset": "gss",
+   "table": null,
+   "name": "cesd2"
+  },
+  {
+   "dataset": "gss",
+   "table": null,
+   "name": "cesd3"
+  },
+  {
+   "dataset": "gss",
+   "table": null,
+   "name": "cesd4"
+  },
+  {
+   "dataset": "gss",
+   "table": null,
+   "name": "cesd5"
+  },
+  {
+   "dataset": "gss",
+   "table": null,
+   "name": "sad"
+  },
+  {
+   "dataset": "gss",
+   "table": null,
+   "name": "lonely"
+  },
+  {
+   "dataset": "gss",
+   "table": null,
+   "name": "worried"
+  },
+  {
+   "dataset": "gss",
+   "table": null,
+   "name": "anxious"
+  },
+  {
+   "dataset": "gss",
+   "table": null,
+   "name": "fearful"
+  },
+  {
+   "dataset": "gss",
+   "table": null,
+   "name": "restless"
+  },
+  {
+   "dataset": "gss",
+   "table": null,
+   "name": "shakeblu"
+  },
+  {
+   "dataset": "gss",
+   "table": null,
+   "name": "calm"
+  },
+  {
+   "dataset": "gss",
+   "table": null,
+   "name": "atease"
+  },
+  {
+   "dataset": "gss",
+   "table": null,
+   "name": "lonely1"
+  },
+  {
+   "dataset": "gss",
+   "table": null,
+   "name": "lonely2"
+  },
+  {
+   "dataset": "gss",
+   "table": null,
+   "name": "lonely3"
+  },
+  {
+   "dataset": "gss",
+   "table": null,
+   "name": "stresswk"
+  },
+  {
+   "dataset": "gss",
+   "table": null,
+   "name": "stress"
+  },
+  {
+   "dataset": "gss",
+   "table": null,
+   "name": "pilingup"
+  },
+  {
+   "dataset": "gss",
+   "table": null,
+   "name": "sadblue"
+  },
+  {
+   "dataset": "gss",
+   "table": null,
+   "name": "socacts"
+  },
+  {
+   "dataset": "gss",
+   "table": null,
+   "name": "didlesse"
+  },
+  {
+   "dataset": "gss",
+   "table": null,
+   "name": "crelesse"
+  },
+  {
+   "dataset": "gss",
+   "table": null,
+   "name": "depress"
+  },
+  {
+   "dataset": "gss",
+   "table": null,
+   "name": "diagnosd"
+  },
+  {
+   "dataset": "gss",
+   "table": null,
+   "name": "mhtreatd"
+  },
+  {
+   "dataset": "gss",
+   "table": null,
+   "name": "mhtrtslf"
+  },
+  {
+   "dataset": "gss",
+   "table": null,
+   "name": "usedmntl"
+  },
+  {
+   "dataset": "gss",
+   "table": null,
+   "name": "mntlcare"
+  },
+  {
+   "dataset": "gss",
+   "table": null,
+   "name": "mntldif"
+  },
+  {
+   "dataset": "gss",
+   "table": null,
+   "name": "hlth2"
+  },
+  {
+   "dataset": "gss",
+   "table": null,
+   "name": "hlthwbanx"
+  },
+  {
+   "dataset": "gss",
+   "table": null,
+   "name": "evmhp"
+  },
+  {
+   "dataset": "gss",
+   "table": null,
+   "name": "mnildo1"
+  },
+  {
+   "dataset": "gss",
+   "table": null,
+   "name": "mnildo2"
+  },
+  {
+   "dataset": "gss",
+   "table": null,
+   "name": "mnildo3"
+  },
+  {
+   "dataset": "gss",
+   "table": null,
+   "name": "mnilhlp1"
+  },
+  {
+   "dataset": "gss",
+   "table": null,
+   "name": "mnilhlp2"
+  },
+  {
+   "dataset": "gss",
+   "table": null,
+   "name": "mnilhlp3"
+  },
+  {
+   "dataset": "gss",
+   "table": null,
+   "name": "mnilwhy1"
+  },
+  {
+   "dataset": "gss",
+   "table": null,
+   "name": "mnilwhy2"
+  },
+  {
+   "dataset": "gss",
+   "table": null,
+   "name": "mnilwhy3"
+  },
+  {
+   "dataset": "gss",
+   "table": null,
+   "name": "mniltime"
+  },
+  {
+   "dataset": "gss",
+   "table": null,
+   "name": "mnildur"
+  },
+  {
+   "dataset": "gss",
+   "table": null,
+   "name": "evbrkdwn"
+  },
+  {
+   "dataset": "gss",
+   "table": null,
+   "name": "brkdwhy1"
+  },
+  {
+   "dataset": "gss",
+   "table": null,
+   "name": "brkdwhy2"
+  },
+  {
+   "dataset": "gss",
+   "table": null,
+   "name": "brkdwhy3"
+  },
+  {
+   "dataset": "gss",
+   "table": null,
+   "name": "brkddo1"
+  },
+  {
+   "dataset": "gss",
+   "table": null,
+   "name": "brkddo2"
+  },
+  {
+   "dataset": "gss",
+   "table": null,
+   "name": "brkddo3"
+  },
+  {
+   "dataset": "gss",
+   "table": null,
+   "name": "brkdhlp1"
+  },
+  {
+   "dataset": "gss",
+   "table": null,
+   "name": "brkdhlp2"
+  },
+  {
+   "dataset": "gss",
+   "table": null,
+   "name": "brkdhlp3"
+  },
+  {
+   "dataset": "gss",
+   "table": null,
+   "name": "brkdtime"
+  },
+  {
+   "dataset": "gss",
+   "table": null,
+   "name": "brkddur"
+  }
+ ],
+ "sources": [
+  "bin/similar gss (embedding similarity queries on mood, diagnosis, poor mental health days, treatment/help, nervous breakdown, isolation, stress)",
+  "bin/search gss text filters (release 7224r3a) and name lookups",
+  "gss/agent/SKILL.md",
+  "gss/agent/index.md lines 1-40"
+ ],
+ "notes": "Approximate: built from similarity ranking, text search and judgment; no shard was read, and most items were judged from their short labels. Included: mood/distress frequency items, SF-12/GHQ/CES-D-type items (including reverse-keyed calm, atease, peaceful, cesd3), diagnoses, the own mental-illness and nervous-breakdown follow-ups (when, duration, cause, action, help), and actual care (hlth2, mntlcare, mntldif, usedmntl). Borderline includes: stress (work), sadblue (trait), pilingup, restless, fearful, hlthwbanx (online lookup), mntlcare/mntldif (may cover the household). Excluded: hypothetical help or treatment items (hlpdown, down1, down2, down1a, down2a, wait*, emot*, probhlp*), treat* (hypothetical or unclear; not verified), vignette and knows-someone items, seenmntl (self or acquaintance), anger/shame/positive emotions, general happiness, self-esteem (afailure), strsshme/strsswrk."
+}

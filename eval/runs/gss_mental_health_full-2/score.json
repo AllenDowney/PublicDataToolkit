@@ -1,0 +1,27 @@
+{
+ "run": "gss_mental_health_full-2",
+ "question": "gss_mental_health_full",
+ "answered": true,
+ "key_hits": 71,
+ "reported": 76,
+ "found": 66,
+ "recall": 0.93,
+ "precision": 1.0,
+ "misses": [
+  "gss/fearful",
+  "gss/hlthnot",
+  "gss/relmhsp1",
+  "gss/restless",
+  "gss/usedproz"
+ ],
+ "false_positives": [],
+ "tokens_read": 27327,
+ "corpus_tokens": 14942857,
+ "effort": 0.002,
+ "calls": 89,
+ "searches": 77,
+ "refused": 0,
+ "label": "approximate",
+ "expected_label": "approximate",
+ "label_ok": true
+}

@@ -1,0 +1,27 @@
+{
+ "run": "gss_mental_health_full-sim1",
+ "question": "gss_mental_health_full",
+ "answered": true,
+ "key_hits": 71,
+ "reported": 76,
+ "found": 68,
+ "recall": 0.958,
+ "precision": 0.986,
+ "misses": [
+  "gss/disabld5",
+  "gss/relmhsp1",
+  "gss/usedproz"
+ ],
+ "false_positives": [
+  "gss/hlthconf"
+ ],
+ "tokens_read": 26599,
+ "corpus_tokens": 14942857,
+ "effort": 0.002,
+ "calls": 166,
+ "searches": 151,
+ "refused": 0,
+ "label": "approximate",
+ "expected_label": "approximate",
+ "label_ok": true
+}

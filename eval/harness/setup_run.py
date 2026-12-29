@@ -20,6 +20,7 @@ from pathlib import Path
 
 EVAL = Path(__file__).resolve().parents[1]
 PDT = EVAL.parent
+EMBED_PYTHON = Path.home() / "miniforge3/envs/pdt-embed/bin/python"   # for --similar
 DATASETS = {"gss": "pdt-gss", "anes-cdf": "pdt-anes-cdf", "nsfg": "pdt-nsfg", "catalog": "pdt-catalog"}
 
 RELIGION = (
@@ -120,6 +121,8 @@ def main():
     p.add_argument("sandbox_base")
     p.add_argument("--budget", type=int, default=40_000)
     p.add_argument("--repos", help="directory holding copies of the repos (see the docstring)")
+    p.add_argument("--similar", action="store_true",
+                   help="give the agent the similar command (Task 98, round 8; GSS only)")
     a = p.parse_args()
     repos_base = Path(a.repos).resolve() if a.repos else PDT.parent
 
@@ -145,12 +148,15 @@ def main():
         "log": str(run / "log.jsonl"), "budget": a.budget, "corpus_tokens": corpus,
         # The version of the key the run will be scored against (score.py); never shown to the agent.
         "key_version": key_version(a.question),
+        "similar": ({"python": str(EMBED_PYTHON), "script": str(PDT / "experiments/embeddings/similar_cmd.py")}
+                    if a.similar else None),
     }
     (run / "config.local.json").write_text(json.dumps(config, indent=1) + "\n")
     public = {k: v for k, v in config.items()
               if k in ("run_id", "question", "budget", "corpus_tokens", "commits", "key_version")}
+    public["similar"] = bool(a.similar)
     (run / "config.json").write_text(json.dumps(public, indent=1) + "\n")
-    for call in ("read", "search"):
+    for call in ("read", "search") + (("similar",) if a.similar else ()):
         make_shim(sandbox / "bin" / call, call, run / "config.local.json")
     prompt = PROMPT.format(
         question=question, sandbox=sandbox, budget=a.budget, qid=a.question,
@@ -169,6 +175,16 @@ def main():
             "`dataset` is one of `catalog`. `table` is the NSFG table (female, male or pregnancy), else null.",
             "`dataset` is the dataset's id in the catalog. `table` is the table, if the dataset has "
             "tables, else null. `waves` are the years the variable was asked.")
+    if a.similar:
+        if datasets != ["gss"]:
+            sys.exit("--similar covers the GSS only")
+        prompt = prompt.replace(
+            "  the Bash tool. Don't use cat,",
+            "  the Bash tool. You may also run `{s}/bin/similar gss QUERY [--limit N] [--offset N]`,\n"
+            "  which ranks every GSS variable by embedding similarity to QUERY (a phrase in plain\n"
+            "  words) and prints the most similar first (default 50); its results are `approximate`.\n"
+            "  Don't use cat,".format(s=sandbox), 1)
+        assert "/bin/similar" in prompt
     (run / "prompt.local.md").write_text(prompt)
     (run / "prompt.md").write_text(
         prompt.replace(str(run), "<run>").replace(str(sandbox), "<sandbox>"))

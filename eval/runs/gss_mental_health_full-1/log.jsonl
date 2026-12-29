@@ -1,0 +1,58 @@
+{"time": 1798578163.3410373, "call": "read", "args": ["gss/agent/SKILL.md"], "chars": 6682, "tokens": 1670, "printed": true, "spent_after": 1670}
+{"time": 1798578164.8465705, "call": "read", "args": ["gss/agent/index.md", "1", "60"], "chars": 4574, "tokens": 1143, "printed": true, "spent_after": 2813}
+{"time": 1798578169.0825093, "call": "search", "args": ["gss", "{\"text\":\"depress\"}", "--limit", "80"], "chars": 4097, "tokens": 1024, "printed": true, "spent_after": 3837}
+{"time": 1798578170.6472566, "call": "search", "args": ["gss", "{\"text\":\"mental\"}", "--limit", "150", "--names"], "chars": 2156, "tokens": 539, "printed": true, "spent_after": 4376}
+{"time": 1798578176.532677, "call": "search", "args": ["gss", "{\"text\":\"mental\"}", "--limit", "40", "--offset", "150", "--names"], "chars": 791, "tokens": 197, "printed": true, "spent_after": 4573}
+{"time": 1798578178.0164125, "call": "search", "args": ["gss", "{\"text\":\"nervous\"}", "--limit", "100", "--names"], "chars": 921, "tokens": 230, "printed": true, "spent_after": 4803}
+{"time": 1798578179.53516, "call": "search", "args": ["gss", "{\"text\":\"anxi\"}", "--limit", "100", "--names"], "chars": 576, "tokens": 144, "printed": true, "spent_after": 4947}
+{"time": 1798578181.01548, "call": "search", "args": ["gss", "{\"text\":\"stress\"}", "--limit", "100", "--names"], "chars": 753, "tokens": 188, "printed": true, "spent_after": 5135}
+{"time": 1798578182.4494774, "call": "search", "args": ["gss", "{\"text\":\"lonel\"}", "--limit", "100", "--names"], "chars": 494, "tokens": 123, "printed": true, "spent_after": 5258}
+{"time": 1798578183.9526186, "call": "search", "args": ["gss", "{\"text\":\"emotion\"}", "--limit", "100", "--names"], "chars": 962, "tokens": 240, "printed": true, "spent_after": 5498}
+{"time": 1798578185.5560029, "call": "search", "args": ["gss", "{\"text\":\"counsel\"}", "--limit", "100", "--names"], "chars": 636, "tokens": 159, "printed": true, "spent_after": 5657}
+{"time": 1798578187.2938435, "call": "search", "args": ["gss", "{\"text\":\"psych\"}", "--limit", "100", "--names"], "chars": 762, "tokens": 190, "printed": true, "spent_after": 5847}
+{"time": 1798578189.3990376, "call": "search", "args": ["gss", "{\"text\":\"therap\"}", "--limit", "100", "--names"], "chars": 465, "tokens": 116, "printed": true, "spent_after": 5963}
+{"time": 1798578191.4500768, "call": "search", "args": ["gss", "{\"text\":\"worr\"}", "--limit", "100", "--names"], "chars": 648, "tokens": 162, "printed": true, "spent_after": 6125}
+{"time": 1798578197.0630481, "call": "search", "args": ["gss", "{\"text\":\" sad\"}", "--limit", "80", "--names"], "chars": 455, "tokens": 113, "printed": true, "spent_after": 6238}
+{"time": 1798578199.1639683, "call": "search", "args": ["gss", "{\"text\":\"blue\"}", "--limit", "80", "--names"], "chars": 607, "tokens": 151, "printed": true, "spent_after": 6389}
+{"time": 1798578201.2313552, "call": "search", "args": ["gss", "{\"text\":\"calm\"}", "--limit", "80", "--names"], "chars": 456, "tokens": 114, "printed": true, "spent_after": 6503}
+{"time": 1798578203.3244154, "call": "search", "args": ["gss", "{\"text\":\"hopeless\"}", "--limit", "80", "--names"], "chars": 445, "tokens": 111, "printed": true, "spent_after": 6614}
+{"time": 1798578205.1790073, "call": "search", "args": ["gss", "{\"text\":\"worthless\"}", "--limit", "80", "--names"], "chars": 458, "tokens": 114, "printed": true, "spent_after": 6728}
+{"time": 1798578207.004287, "call": "search", "args": ["gss", "{\"text\":\"cheer\"}", "--limit", "80", "--names"], "chars": 429, "tokens": 107, "printed": true, "spent_after": 6835}
+{"time": 1798578209.0293689, "call": "search", "args": ["gss", "{\"text\":\"seemed\"}", "--limit", "80", "--names"], "chars": 428, "tokens": 107, "printed": true, "spent_after": 6942}
+{"time": 1798578210.8328245, "call": "search", "args": ["gss", "{\"text\":\"breakdown\"}", "--limit", "80", "--names"], "chars": 702, "tokens": 175, "printed": true, "spent_after": 7117}
+{"time": 1798578212.6583314, "call": "search", "args": ["gss", "{\"text\":\"therapist\"}", "--limit", "80", "--names"], "chars": 467, "tokens": 116, "printed": true, "spent_after": 7233}
+{"time": 1798578214.5859463, "call": "search", "args": ["gss", "{\"text\":\"mhp\"}", "--limit", "80", "--names"], "chars": 726, "tokens": 181, "printed": true, "spent_after": 7414}
+{"time": 1798578216.4481533, "call": "search", "args": ["gss", "{\"text\":\"problem like\"}", "--limit", "80", "--names"], "chars": 427, "tokens": 106, "printed": true, "spent_after": 7520}
+{"time": 1798578218.5050366, "call": "search", "args": ["gss", "{\"text\":\"personal problem\"}", "--limit", "80", "--names"], "chars": 501, "tokens": 125, "printed": true, "spent_after": 7645}
+{"time": 1798578220.599444, "call": "search", "args": ["gss", "{\"text\":\"felt \"}", "--limit", "80", "--names"], "chars": 1310, "tokens": 327, "printed": true, "spent_after": 7972}
+{"time": 1798578222.6991677, "call": "search", "args": ["gss", "{\"text\":\"feel \"}", "--limit", "80", "--names"], "chars": 1310, "tokens": 327, "printed": true, "spent_after": 8299}
+{"time": 1798578224.795334, "call": "search", "args": ["gss", "{\"text\":\"bothered\"}", "--limit", "80", "--names"], "chars": 480, "tokens": 120, "printed": true, "spent_after": 8419}
+{"time": 1798578226.8942947, "call": "search", "args": ["gss", "{\"text\":\"in good spirits\"}", "--limit", "80", "--names"], "chars": 430, "tokens": 107, "printed": true, "spent_after": 8526}
+{"time": 1798578228.9804475, "call": "search", "args": ["gss", "{\"text\":\"sleep\"}", "--limit", "80", "--names"], "chars": 485, "tokens": 121, "printed": true, "spent_after": 8647}
+{"time": 1798578231.0650706, "call": "search", "args": ["gss", "{\"text\":\"tranquil\"}", "--limit", "80", "--names"], "chars": 432, "tokens": 108, "printed": true, "spent_after": 8755}
+{"time": 1798578239.8800564, "call": "read", "args": ["gss/agent/shards"], "chars": 29, "tokens": 7, "printed": true, "spent_after": 8762}
+{"time": 1798578241.277671, "call": "search", "args": ["gss", "{\"text\":\"treatment\"}", "--limit", "80", "--names"], "chars": 1319, "tokens": 329, "printed": true, "spent_after": 9091}
+{"time": 1798578242.7273772, "call": "search", "args": ["gss", "{\"text\":\"medication\"}", "--limit", "80", "--names"], "chars": 957, "tokens": 239, "printed": true, "spent_after": 9330}
+{"time": 1798578244.2732766, "call": "search", "args": ["gss", "{\"text\":\"self-help\"}", "--limit", "80", "--names"], "chars": 446, "tokens": 111, "printed": true, "spent_after": 9441}
+{"time": 1798578245.946731, "call": "search", "args": ["gss", "{\"text\":\"support group\"}", "--limit", "80", "--names"], "chars": 428, "tokens": 107, "printed": true, "spent_after": 9548}
+{"time": 1798578247.8970752, "call": "search", "args": ["gss", "{\"text\":\"talked to\"}", "--limit", "80", "--names"], "chars": 444, "tokens": 111, "printed": true, "spent_after": 9659}
+{"time": 1798578249.5083349, "call": "search", "args": ["gss", "{\"text\":\"suicide\"}", "--limit", "80", "--names"], "chars": 887, "tokens": 221, "printed": true, "spent_after": 9880}
+{"time": 1798578251.0609455, "call": "search", "args": ["gss", "{\"text\":\"spirits\"}", "--limit", "80", "--names"], "chars": 431, "tokens": 107, "printed": true, "spent_after": 9987}
+{"time": 1798578252.654759, "call": "search", "args": ["gss", "{\"text\":\"happy\"}", "--limit", "80", "--names"], "chars": 769, "tokens": 192, "printed": true, "spent_after": 10179}
+{"time": 1798578254.4458094, "call": "search", "args": ["gss", "{\"text\":\"tired\"}", "--limit", "80", "--names"], "chars": 551, "tokens": 137, "printed": true, "spent_after": 10316}
+{"time": 1798578256.397942, "call": "search", "args": ["gss", "{\"text\":\"energy\"}", "--limit", "80", "--names"], "chars": 555, "tokens": 138, "printed": true, "spent_after": 10454}
+{"time": 1798578258.2145958, "call": "search", "args": ["gss", "{\"text\":\"little interest\"}", "--limit", "80", "--names"], "chars": 442, "tokens": 110, "printed": true, "spent_after": 10564}
+{"time": 1798578260.028108, "call": "search", "args": ["gss", "{\"text\":\"on edge\"}", "--limit", "80", "--names"], "chars": 432, "tokens": 108, "printed": true, "spent_after": 10672}
+{"time": 1798578261.8416233, "call": "search", "args": ["gss", "{\"text\":\"diagnos\"}", "--limit", "80", "--names"], "chars": 453, "tokens": 113, "printed": true, "spent_after": 10785}
+{"time": 1798578263.6647394, "call": "search", "args": ["gss", "{\"text\":\"health professional\"}", "--limit", "80", "--names"], "chars": 571, "tokens": 142, "printed": true, "spent_after": 10927}
+{"time": 1798578265.7057383, "call": "search", "args": ["gss", "{\"text\":\"clergy\"}", "--limit", "80", "--names"], "chars": 562, "tokens": 140, "printed": true, "spent_after": 11067}
+{"time": 1798578275.2253451, "call": "read", "args": ["gss/agent/shards/group"], "chars": 20851, "tokens": 5212, "printed": true, "spent_after": 16279}
+{"time": 1798578275.2736988, "call": "read", "args": ["gss/agent/shards/group"], "chars": 20851, "tokens": 5212, "printed": true, "spent_after": 21491}
+{"time": 1798578275.3251042, "call": "read", "args": ["gss/agent/shards/subject"], "chars": 9445, "tokens": 2361, "printed": true, "spent_after": 23852}
+{"time": 1798578279.998614, "call": "read", "args": ["gss/agent/shards/group/mental-health.txt", "1", "12"], "chars": 74, "tokens": 18, "printed": true, "spent_after": 23870}
+{"time": 1798578280.0410378, "call": "read", "args": ["gss/agent/shards/group/mental-health.txt"], "chars": 74, "tokens": 18, "printed": true, "spent_after": 23888}
+{"time": 1798578280.0862741, "call": "read", "args": ["gss/agent/shards/group/feelings.txt"], "chars": 69, "tokens": 17, "printed": true, "spent_after": 23905}
+{"time": 1798578285.4228094, "call": "read", "args": ["gss/agent/shards/subject/mental-health.txt", "1", "6"], "chars": 467, "tokens": 116, "printed": true, "spent_after": 24021}
+{"time": 1798578285.4691892, "call": "read", "args": ["gss/agent/shards/subject/mental-health.txt"], "chars": 61896, "tokens": 15474, "printed": true, "spent_after": 39495}
+{"time": 1798578285.5157173, "call": "read", "args": ["gss/agent/shards/subject/feelings.txt"], "chars": 22110, "tokens": 5527, "printed": false, "spent_after": 39495}
+{"time": 1798578293.841029, "call": "search", "args": ["gss", "{\"subject\":\"Mental Health\"}", "--names"], "chars": 3430, "tokens": 857, "printed": false, "spent_after": 39495}
