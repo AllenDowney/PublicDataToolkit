@@ -1,0 +1,4 @@
+Frozen 2026-12-29 for the phase 4 held-out run, 1900-1969 (Task 97 pilot), by Allen's decision after the phase 4 development run (ext-dev1) and its adjudication (adj-ext1).
+Pipeline at commit c6aa7cd; prompts v4.2; coding rule as in planning/pilot/coding_rule.md at that commit.
+Models: extractor Opus 5.5, verifier Sonnet 5.5, run as Claude Code subagents; claim checks by the other model.
+The 15 held-out countries are run once. Any change to the code, prompts or rule after this point is a new version and is reported as such.
