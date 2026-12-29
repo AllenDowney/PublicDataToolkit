@@ -169,9 +169,12 @@ for _t in CLIENT_TOOLS:
 RESTRICTING = {"husband_veto", "condition_on_wife_only", "disobedience_consequence", "general_bar"}
 DATE_FIELDS = ("passage_date", "promulgation_date", "in_force_date")
 ERAS = {"明治": 1867, "大正": 1911, "昭和": 1925, "平成": 1988, "令和": 2018}  # era year 1 = base + 1
+# Chinese reckonings, with era year 1 = base + 1: Qing reigns, and the Republic of China (民國 1 = 1912).
+# A Qing reign year begins near the Gregorian new year, so it can also fall in the next Gregorian year.
+CN_ERAS = {"同治": 1861, "光緒": 1874, "光绪": 1874, "宣統": 1908, "宣统": 1908, "民國": 1911, "民国": 1911}
 
 
-KANJI = {c: i for i, c in enumerate("〇一二三四五六七八九")}
+KANJI = {c: i for i, c in enumerate("〇一二三四五六七八九")} | {"零": 0}
 
 
 def kanji_number(n: str) -> int | None:
@@ -188,7 +191,8 @@ def kanji_number(n: str) -> int | None:
 
 
 def years_shown(text: str) -> set[int]:
-    """Years a quote shows: four-digit years in any digit script, Japanese era years and Hijri years.
+    """Years a quote shows: four-digit years in any digit script or in Chinese numerals (一九四九年),
+    Japanese era years, Qing reign and Republic of China years (光緒二十九年, 民國19年) and Hijri years.
 
     A Hijri year is mapped to the two Gregorian years it can overlap. A Hijri year counts only when
     the text marks it (هـ or AH for lunar; ش, ه.ش or SH for solar), so a Gregorian year is not read as Hijri.
@@ -202,6 +206,18 @@ def years_shown(text: str) -> set[int]:
             v = 1 if n == "元" else kanji_number(n)
             if v and v <= 64:
                 years.add(base + v)
+    # Four Chinese numerals before 年: 一九四九年, 一九〇五年
+    for n in re.findall(r"([〇零一二三四五六七八九]{4})\s*年", t):
+        v = kanji_number(n)
+        if v and 1600 <= v <= 2099:
+            years.add(v)
+    for era, base in CN_ERAS.items():
+        for n in re.findall(era + r"\s*([\d〇零一二三四五六七八九十]{1,4}|元)\s*年", t):
+            v = 1 if n == "元" else kanji_number(n)
+            if v and v <= 100:
+                years.add(base + v)
+                if era[0] not in "民":
+                    years.add(base + v + 1)
     # Solar Hijri (Iran, Afghanistan): marked ش, ه.ش, هـ.ش or SH. Year n begins in March of n+621.
     solar = set()
     for n in re.findall(r"(?<!\d)(1[34]\d\d)(?:[/.-]\d{1,2}[/.-]\d{1,2})?\s*(?:ه\s*\.?\s*ش|هـ\s*\.?\s*ش|ش\b|ش(?=[\s.,،)])|SH\b|S\.H\.)", t):

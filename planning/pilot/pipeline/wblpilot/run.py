@@ -31,7 +31,7 @@ from .tools import Session
 PKG = Path(__file__).parent
 PROMPTS = PKG / "prompts"
 RUNS = PKG.parent / "runs"
-PROMPT_VERSION = "v4.1"
+PROMPT_VERSION = "v4.2"
 
 CONFIG = {
     "extractor": {"model": "claude-opus-5-5", "effort": "high", "prompt": "extractor"},
