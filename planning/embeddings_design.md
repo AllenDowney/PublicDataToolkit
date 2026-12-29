@@ -1,6 +1,6 @@
 # Embedding search for topic queries
 
-A design for adding embedding search to `pdt search`, the search tool in PublicDataToolkit, with an experiment that compares it with the current tools. It will be built and tested first on the General Social Survey. Design only: nothing here is built. This is Task 98 on the [project board](../PROJECT_BOARD.md).
+A design for adding embedding search to `pdt search`, the search tool in PublicDataToolkit, with an experiment that compares it with the current tools. It will be built and tested first on the General Social Survey. Stage 0 has had a first pass (findings below); nothing is built into `pdt search` yet. This is Task 98 on the [project board](../PROJECT_BOARD.md).
 
 The first four sections give the background a reader outside the project needs. The design starts at "Where topic lookup falls short". An external review and what we did with each suggestion are at the end.
 
@@ -108,7 +108,7 @@ The search code is in PublicDataToolkit, so the feature belongs there and would 
   | D | C, plus the names of the variable's subjects and batteries |
 
   Templates A to C are the ones to use when asking what embeddings find on their own; D partly hands the model the answer for a topic that matches a subject name. Instead of a fixed number of value labels, Stage 0 also tries leaving out generic response scales (agree to disagree, never to always) and keeping substantive categories. Current release only; pdt-gss already has a table that maps names across releases, so an agent can carry results to older releases.
-- Model: [`BAAI/bge-small-en-v1.5`](https://huggingface.co/BAAI/bge-small-en-v1.5), an open English retrieval model with 33 million parameters and 384-dimensional vectors, run locally, so the build needs no API key and no text goes to an outside service. Stage 0 compares it with `all-MiniLM-L6-v2` (a common sentence-similarity baseline) and `BAAI/bge-base-en-v1.5` (the same family, larger). Pin the revision of the model chosen.
+- Model: [`BAAI/bge-small-en-v1.5`](https://huggingface.co/BAAI/bge-small-en-v1.5), an open English retrieval model with 33 million parameters and 384-dimensional vectors, run locally, so the build needs no API key and no text goes to an outside service. Stage 0 compares it with `all-MiniLM-L6-v2` (a common sentence-similarity baseline) and `BAAI/bge-base-en-v1.5` (the same family, larger). A possible fourth is [`nomic-ai/nomic-embed-text-v1.5`](https://huggingface.co/nomic-ai/nomic-embed-text-v1.5), a newer open retrieval model whose vectors can be shortened; whether to test it is decided after the first three are compared. Note that all-MiniLM-L6-v2 truncates at 256 tokens, half of BGE's limit, so the truncation log is kept per model. Pin the revision of the model chosen.
 - Queries and documents: BGE models recommend a prefix for short queries searching for passages ("Represent this sentence for searching relevant passages: "), with documents embedded without it. Stage 0 compares queries with and without it. Variable-to-variable similarity uses document embeddings on both sides.
 - Vectors: float32, normalized to unit length once at build time, so cosine similarity is one matrix-vector product. For the GSS that's 6,943 × 384 × 4 bytes, about 11 MB. Stored with the variable names in order and a hash of each variable's rendered text, so a rebuild can redo only the records that changed.
 - Truncation: the build logs every record whose text is longer than the model's input limit (512 tokens for BGE) and how much is cut, which matters most for questions with long lists of response options.
@@ -148,6 +148,19 @@ A Jupyter notebook in `experiments/embeddings/`, with no CLI integration. The go
 - Sensitivity to wording: sets of related queries, such as "religion", "religious beliefs", "belief in supernatural beings", "whether God exists", "atheism and disbelief in God" and "how often people attend church", compared by their vectors and their results.
 - Examples as queries: the normalized mean of a few relevant variables' vectors as a query, and the same minus a weighted mean of irrelevant ones (belief but not attendance). This is a simple form of relevance feedback.
 - The model, template and query-prefix comparisons from Implementation, and combining a question-text embedding with a response-options embedding by weighting their similarities, against concatenating the texts.
+
+### Stage 0 findings, first pass (2026-12-29)
+
+From [`experiments/embeddings/stage0_explore.ipynb`](../experiments/embeddings/stage0_explore.ipynb); details in the [task log](tasks/task-98.md). One query per topic, so the recall numbers are a first look, not the benchmark.
+
+- Cost: bge-small on the laptop CPU takes 2 to 4 minutes per template for 6,943 texts. Nine texts exceed 512 tokens.
+- Neighbours are mostly sensible (versions of an item, battery siblings, related families), but some share only a format: `cappun` sits near `gunlaw` and `era` ("favor or oppose").
+- Similarities run high. Random pairs have a median of about 0.52 to 0.58; same-subject pairs are only about 0.08 higher; same-battery pairs are 0.87 to 0.95.
+- Value labels pull together items that share a response scale: under template C, pairs that share only a generic scale are 0.035 above random; under B and Cs they're at random.
+- Template A can't separate many battery items, whose question text is the shared stem (similarity 1.0). It's out of the running for production.
+- Short topic words match on the word ("religion" returns the religion of R's children); negation is ignored ("atheism and disbelief in God" returns belief items).
+- Recall for one religion query: about 0.19 in the top 100 (ceiling 0.41) and 0.79 to 0.93 in the top 500. bge-base isn't better than bge-small. Of the religion hits outside the Religion subject, bge-small with template C has 0.84 in the top 500.
+- The holdout leaked slightly: a PCA listing showed a few gender-role items by label. Nothing was queried or scored on them, and the listing now skips held-out subjects.
 
 ### Stage 1: retrieval benchmark
 
@@ -201,7 +214,7 @@ What to ship, how to package the dependency (sentence-transformers or ONNX), whe
 
 Made by Allen on 2026-12-29:
 
-- The model to start with is `BAAI/bge-small-en-v1.5`; Stage 0 compares two others.
+- The model to start with is `BAAI/bge-small-en-v1.5`; Stage 0 compares two others. `nomic-ai/nomic-embed-text-v1.5` is a candidate fourth, to be decided later.
 - The vectors go in pdt-gss's `metadata/embeddings/`, a folder of their own; `metadata/derived/` is written by a different build step.
 - Five stages, as the external review proposed. Stage 0 may look at the religion and mental-health keys.
 - The new Stage 1 topics are gender roles and economic insecurity, held out of Stage 0. An agent builds their keys; Allen adjudicates the borderline items.
@@ -214,6 +227,7 @@ Made by Allen on 2026-12-29:
 
 ## Open questions
 
+- Whether to test `nomic-embed-text-v1.5` as a fourth model in Stage 0.
 - Whether to commit and publish the vectors. They're derived from NORC's question text, whose terms don't clearly cover redistribution, so this is a terms question. Deferred to Stage 4; until then the vectors are built locally and git ignores them, and only the manifest is committed.
 
 ## External review and triage

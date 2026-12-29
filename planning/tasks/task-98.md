@@ -17,4 +17,14 @@ Add a `similar` filter to `pdt search` that ranks variables by embedding similar
 
 - 2026-12-29 (Allen): the experiments go in `experiments/embeddings/`; the keys are `similar` and `rank_by_similarity`; publishing vectors waits for Stage 4.
 
-  Next: Stage 0.
+- 2026-12-29 (pdt-gss thread): Stage 0, first pass, in [`../../experiments/embeddings/stage0_explore.ipynb`](../../experiments/embeddings/stage0_explore.ipynb) (environment `pdt-embed`; vectors cached locally, not committed). Findings:
+  - bge-small on the laptop CPU takes 2 to 4 minutes per template for 6,943 texts. Nine texts exceed 512 tokens (longest 2,068).
+  - Nearest neighbours are mostly sensible: versions of the same item, battery siblings, related families (`attend` with spouse's and parents' attendance). Some neighbours share only a format: `cappun` near `gunlaw`, `abmoral`, `era` ("favor or oppose").
+  - Similarities run high: random pairs have a median of about 0.52 to 0.58, same-subject pairs only about 0.08 more, same-battery pairs 0.87 to 0.95. A similarity of 0.7 isn't close.
+  - Value labels pull together items that share a response scale: with template C, pairs that share only a generic scale are 0.035 above random; without value labels (B) or without generic scales (Cs) they're at random.
+  - Template A (question only) can't tell many battery items apart: their question text is the shared stem, so they get similarity 1.0.
+  - Queries "religion" and "religious beliefs" match on the word (the religion of R's children); "belief in supernatural beings" does better. "Atheism and disbelief in God" returns belief items, as the review predicted. The attendance query's top 50 shares nothing with the belief queries' top 50.
+  - First look at recall, one query per topic: religion R@100 about 0.19 (ceiling 0.41), R@500 0.79 to 0.93; bge-base isn't better than bge-small. Of the hits outside the publisher subjects, bge-small with template C finds 0.84 (religion) and 0.69 (mental health) in the top 500.
+  - The held-out topic leaked a little: the PCA cell lists the variables at the ends of each component, and PC4's high end shows gender-role items (`Husb shld work wife shld look after home`). No query or analysis touched them.
+
+  Next: Allen's reading of Stage 0; the remaining Stage 0 items (combined question and answer embeddings, per-model truncation, more probes); then freeze the Stage 1 protocol.

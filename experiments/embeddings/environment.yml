@@ -1,0 +1,22 @@
+# Environment for the Task 98 embedding experiments (Stages 0 to 3).
+# mamba env create -f experiments/embeddings/environment.yml
+name: pdt-embed
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12
+  - numpy
+  - pandas
+  - matplotlib
+  - scikit-learn
+  - umap-learn
+  - plotly
+  - pyyaml
+  - jupyterlab
+  - nbconvert
+  - ipykernel
+  - pytorch=*=cpu*
+  - sentence-transformers
+  - pip
+  - pip:
+      - rank-bm25
