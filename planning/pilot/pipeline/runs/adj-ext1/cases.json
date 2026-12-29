@@ -1,0 +1,60 @@
+{
+ "E01": {
+  "country": "Senegal",
+  "report_years": [
+   1901,
+   1973
+  ],
+  "statuses": [
+   "restricted",
+   "not_restricted",
+   "unknown"
+  ],
+  "texts": [
+   "Arrêté of 28 February 1961",
+   "Code civil, Arts. 215-217",
+   "Code civil, as applied in Senegal",
+   "Code de commerce, Art. 4",
+   "Decree of 10 November 1903, Art. 75",
+   "Decree of 1857 on the Muslim tribunal",
+   "Decree of 1932 on native justice",
+   "Maliki law (Khalil, Mukhtasar)",
+   "Ordinance 60-56 of 14 November 1960"
+  ]
+ },
+ "E02": {
+  "country": "India",
+  "report_years": [
+   1901,
+   1970
+  ],
+  "statuses": [
+   "not_restricted",
+   "unknown"
+  ],
+  "texts": [
+   "Bombay Regulation IV of 1827, s. 26",
+   "East India Act 1797, s. 13",
+   "Government of India Act 1915, s. 112",
+   "Hindu Marriage Act 1955, s. 9",
+   "Indian Contract Act 1872, s. 11",
+   "Married Women's Property Act 1874"
+  ]
+ },
+ "E03": {
+  "country": "China",
+  "report_years": [
+   1905,
+   1931
+  ],
+  "statuses": [
+   "restricted",
+   "unknown"
+  ],
+  "texts": [
+   "General Rules for Merchants (1914), Art. 6",
+   "Great Qing Code",
+   "Qing General Rules for Merchants (1904), Art. 4"
+  ]
+ }
+}

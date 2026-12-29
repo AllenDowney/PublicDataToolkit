@@ -1,0 +1,225 @@
+{
+ "claims": {
+  "C001": {
+   "id": "C001",
+   "agent": "E03/adjudicator",
+   "url": "https://zh.wikisource.org/zh-hans/%E6%AC%BD%E5%AE%9A%E5%A4%A7%E6%B8%85%E5%95%86%E5%BE%8B",
+   "doc_sha256": "7cc55b2b28a2adaf501c08159a92e3cb8f3a1db65cfb1fc8aa1d0fbc5d91aba6",
+   "doc_id": "D7cc55b2b28",
+   "quote": "光绪二十九年十二月初五日\n1904年1月21日",
+   "translation": "5th day of the 12th month of Guangxu 29; 21 January 1904.",
+   "claim_type": "dating_evidence",
+   "law": "Qing General Rules for Merchants (商人通例) and Company Law (公司律), 钦定大清商律",
+   "effect": "none",
+   "rule_clause": "not_applicable",
+   "passage_date": null,
+   "promulgation_date": "1904-01-21",
+   "in_force_date": null,
+   "date_note": "Header date of the text. The memorial ends '光绪二十九年十二月初五日奉旨依议钦此' (imperial approval that day) and asks that the approved text be printed and promulgated by the Ministry of Commerce (由臣部刊刻颁行). No separate in-force date is shown; in any case well before 1 Oct 1904.",
+   "source_type": "statute_text",
+   "supports": "The Qing General Rules for Merchants received imperial approval on 21 January 1904, well before 1 October 1904."
+  },
+  "C002": {
+   "id": "C002",
+   "agent": "E03/adjudicator",
+   "url": "https://zh.wikisource.org/zh-hans/%E6%AC%BD%E5%AE%9A%E5%A4%A7%E6%B8%85%E5%95%86%E5%BE%8B",
+   "doc_sha256": "7cc55b2b28a2adaf501c08159a92e3cb8f3a1db65cfb1fc8aa1d0fbc5d91aba6",
+   "doc_id": "D7cc55b2b28",
+   "quote": "第四条 已嫁妇人必须有本夫允准字据悉照第三条办理呈报商部方可为商惟钱债亏折等事本夫不能辞其责",
+   "translation": "Article 4. A married woman must have a written authorization from her husband and, proceeding as under Article 3, report to the Ministry of Commerce; only then may she be a merchant. But the husband cannot evade responsibility for her debts and losses.",
+   "claim_type": "provision_in_force",
+   "law": "Qing General Rules for Merchants (商人通例, part of 钦定大清商律), Art. 4",
+   "effect": "restricts",
+   "rule_clause": "husband_veto",
+   "passage_date": null,
+   "promulgation_date": "1904-01-21",
+   "in_force_date": null,
+   "date_note": "promulgation date: see C001",
+   "source_type": "statute_text",
+   "supports": "From January 1904 a married woman could be a merchant only with her husband's written authorization: a husband's veto on trade under rule 1."
+  },
+  "C003": {
+   "id": "C003",
+   "agent": "E03/adjudicator",
+   "url": "http://iolaw.cssn.cn/flsjys_1/200408/t20040827_4592491.shtml",
+   "doc_sha256": "ae86c7a011e51b9e04f91dbf9e3a94fd3e666d52c56dadafbe6e5a734f3d0048",
+   "doc_id": "Dae86c7a011",
+   "quote": "第4条规定，妻得夫之许可 书 ，且呈报商部，得营商业，但夫于妻之债务，不能辞其责",
+   "translation": "Article 4 provides that a wife who obtains her husband's written permission and reports to the Ministry of Commerce may carry on a trade, but the husband cannot evade responsibility for the wife's debts.",
+   "claim_type": "provision_in_force",
+   "law": "Qing General Rules for Merchants (商人通例), Art. 4",
+   "effect": "restricts",
+   "rule_clause": "husband_veto",
+   "passage_date": null,
+   "promulgation_date": null,
+   "in_force_date": null,
+   "date_note": "Scholarly paraphrase (Chinese Academy of Social Sciences law institute site) corroborating the text in C002; date: see C001.",
+   "source_type": "scholarly",
+   "supports": "A legal historian independently reports that the 1904 Rules required the husband's written permission for a wife to trade."
+  },
+  "C004": {
+   "id": "C004",
+   "agent": "E03/adjudicator",
+   "url": "https://www.aisixiang.com/data/172600.html",
+   "doc_sha256": "2e1b2790d167b4ba2d9116714a8d60d2f417f5fce95467f2963668d0428a6589",
+   "doc_id": "D2e1b2790d1",
+   "quote": "司法总长伍廷芳提议把“前清制定之《民律草案》《第一次刑律草案》《刑事民事诉讼法》《法院编制法》《商律》《破产律》《违警律》中，除《第一次刑律草案》关于帝室之罪全章及关于内乱之死刑碍难适用外，余皆由民国政府声明继续有效，以为临时适用法律，俾司法者有所根据。”",
+   "translation": "Minister of Justice Wu Tingfang proposed that, of the late-Qing Draft Civil Code, First Draft Criminal Code, Criminal and Civil Procedure Law, Court Organization Law, Commercial Law (商律), Bankruptcy Law and Police Offences Law, apart from the chapter on crimes against the imperial house and the death penalty for rebellion, all be declared by the Republican government to remain in force as provisionally applicable law.",
+   "claim_type": "context",
+   "law": "Republican continuity of Qing laws (1912)",
+   "effect": "none",
+   "rule_clause": "not_applicable",
+   "passage_date": null,
+   "promulgation_date": null,
+   "in_force_date": null,
+   "date_note": "Scholarly secondary source (Zheng Xianwen and Du Zhangchi). The same article states the Qing 商人通例 was replaced only by the 1914 Beiyang 商人通例.",
+   "source_type": "scholarly",
+   "supports": "After the 1911 revolution the Republican government kept the Qing Commercial Law (which contained the 商人通例) in force provisionally."
+  },
+  "C005": {
+   "id": "C005",
+   "agent": "E03/adjudicator",
+   "url": "https://www.aisixiang.com/data/172600.html",
+   "doc_sha256": "2e1b2790d167b4ba2d9116714a8d60d2f417f5fce95467f2963668d0428a6589",
+   "doc_id": "D2e1b2790d1",
+   "quote": "1914年3月，北洋政府颁布了《商人通例》73条，对商人的含义、商人能力、商业注册、商号、商业账簿、商业使用人及商业学徒、代理商等内容做了规定。",
+   "translation": "In March 1914 the Beiyang government promulgated the General Rules for Merchants in 73 articles, covering the meaning of merchant, capacity of merchants, commercial registration, trade names, books, commercial employees and apprentices, and agents.",
+   "claim_type": "enactment",
+   "law": "General Rules for Merchants (商人通例), 1914",
+   "effect": "none",
+   "rule_clause": "not_applicable",
+   "passage_date": null,
+   "promulgation_date": "1914-03",
+   "in_force_date": null,
+   "date_note": "Scholarly secondary source; exact in-force date not shown. Whether it took effect on promulgation or later in 1914, both the 1904 and 1914 rules require the husband's permission, so the status on 1 Oct 1914 is the same.",
+   "source_type": "scholarly",
+   "supports": "The Beiyang government replaced the 1904 rules with a 73-article General Rules for Merchants in March 1914, with a chapter on merchants' capacity."
+  },
+  "C006": {
+   "id": "C006",
+   "agent": "E03/adjudicator",
+   "url": "https://zh.wikisource.org/zh-hans/%E5%8F%B8%E6%B3%95%E9%99%A2%E9%99%A2%E5%AD%97%E7%AC%AC878%E8%99%9F%E8%A7%A3%E9%87%8B",
+   "doc_sha256": "0a67eb90944754c2460c0b1b91fee211862cc6c48d322336cb5b0ae81e1a08ed",
+   "claim_type": "provision_in_force",
+   "law": "General Rules for Merchants (商人通例, 1914), Art. 6",
+   "rule_clause": "husband_veto",
+   "in_force_date": null,
+   "date_note": "Quoted in the Shanghai Municipal Social Affairs Bureau's petition forwarded through the Ministry of Industry and Executive Yuan, answered by Judicial Yuan Interpretation 院字第878号 (date: see C008). Promulgation of the 1914 Rules: see C005.",
+   "supports": "The 1914 General Rules for Merchants, Art. 6, required a married woman to obtain her husband's permission to carry on a business of her own: a husband's veto under rule 1.",
+   "passage_date": null,
+   "source_type": "government_publication",
+   "promulgation_date": null,
+   "effect": "restricts",
+   "translation": "Again, Article 6 of the same law [the General Rules for Merchants], under which a married woman who carries on a business on her own account, or assumes unlimited liability in a company, must obtain her husband's permission: this provision plainly conflicts with the present supreme legislative principles and with the newly promulgated books of the Civil Code.",
+   "doc_id": "D0a67eb9094",
+   "quote": "又如同法第六条关于有夫之妇自营商业。或于公司负担无限责任者。须得其本夫之允许。此项规订。核与现行最高立法原则及新颁布施行之民法各分编条文。显有抵触。",
+   "revisions": [
+    {
+     "date_note": "Quoted in the Shanghai Municipal Social Affairs Bureau's petition forwarded through the Ministry of Industry and Executive Yuan, decided by Judicial Yuan Interpretation 院字第878号 of 1933-03-25 (see C007). Promulgation: see C005."
+    }
+   ]
+  },
+  "C007": {
+   "id": "C007",
+   "agent": "E03/adjudicator",
+   "url": "https://zh.wikisource.org/zh-hans/%E5%8F%B8%E6%B3%95%E9%99%A2%E9%99%A2%E5%AD%97%E7%AC%AC878%E8%99%9F%E8%A7%A3%E9%87%8B",
+   "doc_sha256": "0a67eb90944754c2460c0b1b91fee211862cc6c48d322336cb5b0ae81e1a08ed",
+   "passage_date": null,
+   "source_type": "government_publication",
+   "doc_id": "D0a67eb9094",
+   "claim_type": "context",
+   "translation": "We note that the General Rules for Merchants are an old law originally kept in temporary application.",
+   "effect": "none",
+   "supports": "The 1914 General Rules for Merchants were still being applied in Shanghai by the Nationalist authorities in 1932 and had not been repealed, so Art. 6 was not expressly repealed during 1927-1930.",
+   "in_force_date": null,
+   "date_note": "Statement by the Ministry of Industry in its 1932 request leading to Interpretation 院字第878号 (date: see C008). In the same file the Shanghai Social Affairs Bureau applies the Rules to business registrations in Shanghai and asks that they be amended or repealed ('或竟呈请国民政府明令废止'), showing they had not been repealed.",
+   "law": "General Rules for Merchants (商人通例, 1914), continued in force under the Nationalist government",
+   "promulgation_date": null,
+   "rule_clause": "not_applicable",
+   "quote": "查商人通例原系暂时适用之旧法令。",
+   "revisions": [
+    {
+     "date_note": "Statement by the Ministry of Industry in its 1932 request leading to Interpretation 院字第878号 (date: see C007). In the same file the Shanghai Social Affairs Bureau applies the Rules to business registrations in Shanghai and asks that they be amended or repealed ('或竟呈请国民政府明令废止'), showing they had not been repealed."
+    }
+   ]
+  },
+  "C008": {
+   "id": "C008",
+   "agent": "E03/adjudicator",
+   "url": "https://zh.wikisource.org/zh-hans/%E5%8F%B8%E6%B3%95%E9%99%A2%E9%99%A2%E5%AD%97%E7%AC%AC878%E8%99%9F%E8%A7%A3%E9%87%8B",
+   "doc_sha256": "0a67eb90944754c2460c0b1b91fee211862cc6c48d322336cb5b0ae81e1a08ed",
+   "doc_id": "D0a67eb9094",
+   "quote": "中华民国22年3月司法院院字解释\n1933年3月25日",
+   "translation": "Judicial Yuan 'Yuan' interpretations of March, Republic year 22; 25 March 1933.",
+   "claim_type": "dating_evidence",
+   "law": "Judicial Yuan Interpretation 院字第878号",
+   "effect": "none",
+   "rule_clause": "not_applicable",
+   "passage_date": null,
+   "promulgation_date": "1933-03-25",
+   "in_force_date": null,
+   "date_note": "Date of the interpretation (the page also gives 解释日期：民国22年3月25日); the petition it answers was written in 1932.",
+   "source_type": "government_publication",
+   "supports": "Dates the interpretation and the petition quoting Art. 6 to 1932-33, after the years in question."
+  },
+  "C009": {
+   "id": "C009",
+   "agent": "E03/adjudicator",
+   "url": "https://zh.wikisource.org/zh-hans/%E5%8F%B8%E6%B3%95%E9%99%A2%E9%99%A2%E5%AD%97%E7%AC%AC878%E8%99%9F%E8%A7%A3%E9%87%8B",
+   "doc_sha256": "0a67eb90944754c2460c0b1b91fee211862cc6c48d322336cb5b0ae81e1a08ed",
+   "doc_id": "D0a67eb9094",
+   "quote": "又按\n民法总则\n第十三条第三项有承认已结婚者为有行为能力之人。已结婚者既为有行为能力者。无论男女一方。均不应加以行使此项行为能力之限制。",
+   "translation": "Further, Article 13(3) of the General Principles of the Civil Code recognizes married persons as having capacity to act. Since married persons have capacity, neither the man nor the woman should be subjected to a limitation on exercising that capacity.",
+   "claim_type": "context",
+   "law": "Civil Code, General Principles, Art. 13(3); General Rules for Merchants (1914), Art. 6",
+   "effect": "none",
+   "rule_clause": "not_applicable",
+   "passage_date": null,
+   "promulgation_date": null,
+   "in_force_date": null,
+   "date_note": "Argument of the Shanghai Social Affairs Bureau in its 1932 petition (date: see C008). It is an administrative argument made after the Family book had entered into force (1931), not a court decision or scholarly reading, and the Judicial Yuan's answer addressed only Art. 19.",
+   "source_type": "government_publication",
+   "supports": "The only text found that reads the General Principles (in force October 1929) as overriding Art. 6 is an administrative petition of 1932; under rule 12 it does not establish that the restriction ended before 1 October 1930."
+  }
+ },
+ "history": null,
+ "fetches": 14,
+ "refusals": [
+  {
+   "tool": "fetch_document",
+   "reason": "Network error: ConnectError"
+  },
+  {
+   "tool": "fetch_document",
+   "reason": "HTTP 403; the site requires a human check"
+  },
+  {
+   "tool": "fetch_document",
+   "reason": "HTTP 429; the site requires a human check"
+  },
+  {
+   "tool": "fetch_document",
+   "reason": "HTTP 429; the site requires a human check"
+  },
+  {
+   "tool": "fetch_document",
+   "reason": "HTTP 403; the site requires a human check"
+  },
+  {
+   "tool": "fetch_document",
+   "reason": "Network error: ConnectError"
+  },
+  {
+   "tool": "record_claim",
+   "reason": "promulgation_date 1904-01-21: the year 1904 is not in this quote. Record only dates a quote shows: set it to null, or record a claim whose quote shows the date and name it in date_note (for example 'in force date: see C005')."
+  },
+  {
+   "tool": "record_claim",
+   "reason": "promulgation_date 1904-01-21: the year 1904 is not in this quote. Record only dates a quote shows: set it to null, or record a claim whose quote shows the date and name it in date_note (for example 'in force date: see C005')."
+  },
+  {
+   "tool": "record_claim",
+   "reason": "The quote is too short to check. Quote the sentence that supports the claim."
+  }
+ ]
+}

@@ -1,0 +1,241 @@
+{
+ "claims": {
+  "C001": {
+   "id": "C001",
+   "agent": "E03/adjudicator2",
+   "url": "https://zh.wikisource.org/wiki/%E6%AC%BD%E5%AE%9A%E5%A4%A7%E6%B8%85%E5%95%86%E5%BE%8B",
+   "doc_sha256": "dde8fbcbfeeaa50e7e819997feda823c425f1de5e11e51ccc4d040a18a33d390",
+   "effect": "none",
+   "rule_clause": "not_applicable",
+   "source_type": "statute_text",
+   "claim_type": "enactment",
+   "translation": "Guangxu 29, 12th month, 5th day; 21 January 1904 (heading of the Qinding Da Qing Shanglu, which contains the Shangren Tongli).",
+   "law": "Qinding Da Qing Shanglu (1904), including Shangren Tongli",
+   "passage_date": null,
+   "promulgation_date": "1904-01",
+   "quote": "光緒二十九年十二月初五日\n1904年1月21日",
+   "supports": "The Shangren Tongli was approved by edict on Guangxu 29/12/5 (21 Jan 1904 per the page heading), before the first coded date, 1 Oct 1904.",
+   "doc_id": "Ddde8fbcbfe",
+   "date_note": "Heading of the same page gives Guangxu 29/12/5 = 1904-01-21.",
+   "in_force_date": null,
+   "revisions": [
+    {
+     "quote": "光緒二十九年十二月初五日奉\n旨\n依議欽此",
+     "translation": "On the fifth day of the twelfth month of Guangxu 29 the imperial rescript was received: 'Approved as proposed.'",
+     "promulgation_date": null
+    }
+   ]
+  },
+  "C002": {
+   "id": "C002",
+   "agent": "E03/adjudicator2",
+   "url": "https://zh.wikisource.org/wiki/%E6%AC%BD%E5%AE%9A%E5%A4%A7%E6%B8%85%E5%95%86%E5%BE%8B",
+   "doc_sha256": "dde8fbcbfeeaa50e7e819997feda823c425f1de5e11e51ccc4d040a18a33d390",
+   "doc_id": "Ddde8fbcbfe",
+   "quote": "第四條 已嫁婦人必須有本夫允准字據悉照第三條辦理呈報商部方可爲商惟錢債虧折等事本夫不能辭其責",
+   "translation": "Art. 4: A married woman must hold a written permit from her husband and follow the procedure of Art. 3 (report to the Ministry of Commerce) before she may engage in trade; but the husband cannot escape liability for debts and losses.",
+   "claim_type": "provision_in_force",
+   "law": "Qinding Da Qing Shanglu (1904), Shangren Tongli, Art. 4",
+   "effect": "restricts",
+   "rule_clause": "husband_veto",
+   "passage_date": null,
+   "promulgation_date": null,
+   "in_force_date": null,
+   "date_note": "Promulgated 21 Jan 1904: see C001. In force by then; no later in-force date found.",
+   "source_type": "statute_text",
+   "supports": "A married woman could trade only with her husband's written permit, a husband's veto under rule 1 (national law, applying to Chinese in Shanghai)."
+  },
+  "C003": {
+   "id": "C003",
+   "agent": "E03/adjudicator2",
+   "url": "https://zh.wikisource.org/wiki/%E5%8F%B8%E6%B3%95%E9%99%A2%E9%99%A2%E5%AD%97%E7%AC%AC878%E8%99%9F%E8%A7%A3%E9%87%8B",
+   "doc_sha256": "d86b102d6475ee1af51d35f789ecd9994d17939f0436307686a7b6d67f3243a3",
+   "law": "Shangren Tongli (1914), Art. 6",
+   "promulgation_date": null,
+   "translation": "Again, Art. 6 of the same law [the Shangren Tongli], on married women carrying on trade themselves or taking unlimited liability in a company, requires the husband's permission. This provision clearly conflicts with the current supreme legislative principle and with the newly promulgated and implemented books of the Civil Code.",
+   "doc_id": "Dd86b102d64",
+   "source_type": "government_publication",
+   "claim_type": "provision_in_force",
+   "supports": "Shanghai Social Bureau's petition, reproduced in Judicial Yuan Interpretation Yuanzi 878 (1933), reports that Art. 6 of the 1914 Shangren Tongli required the husband's permission for a married woman to trade. The petition (not the Judicial Yuan's holding) also asserts the conflict with the new Civil Code.",
+   "in_force_date": null,
+   "date_note": "Same document says the Tongli was in force in Minguo 3 (1914); exact date not shown. Interpretation dated 22 March 1933 (1933-03-25 per page header).",
+   "effect": "restricts",
+   "quote": "又如同法第六條關於有夫之婦自營商業。或於公司負擔無限責任者。須得其本夫之允許。此項規訂。核與現行最高立法原則及新頒布施行之民法各分編條文。顯有牴觸。",
+   "rule_clause": "husband_veto",
+   "passage_date": null,
+   "revisions": [
+    {
+     "supports": "Shanghai Social Bureau's petition, reproduced in Judicial Yuan Interpretation Yuanzi 878 (1933), reports that Art. 6 of the 1914 Shangren Tongli required the husband's permission for a married woman to trade; this is a scholarly-level report of the text, and the conflict with the new Civil Code is asserted only in the petition."
+    }
+   ]
+  },
+  "C004": {
+   "id": "C004",
+   "agent": "E03/adjudicator2",
+   "url": "https://www.aisixiang.com/data/172600.html",
+   "doc_sha256": "73ed632ef822641e013fbc385b6fa94d29b37578d72ec153c4915483c0ae78df",
+   "doc_id": "D73ed632ef8",
+   "quote": "1914年3月，北洋政府颁布了《商人通例》73条，对商人的含义、商人能力、商业注册、商号、商业账簿、商业使用人及商业学徒、代理商等内容做了规定。",
+   "translation": "In March 1914 the Beiyang government promulgated the 73-article Shangren Tongli, covering the meaning of merchant, capacity of merchants, commercial registration, trade names, account books, commercial employees and apprentices, and agents.",
+   "claim_type": "enactment",
+   "law": "Shangren Tongli (1914)",
+   "effect": "none",
+   "rule_clause": "not_applicable",
+   "passage_date": null,
+   "promulgation_date": "1914-03",
+   "in_force_date": null,
+   "date_note": "Entry into force not established; a gazette source would settle it. Whether in force before or after 1 Oct 1914, the 1904 Art. 4 restriction continued until then (see C002, C006).",
+   "source_type": "scholarly",
+   "supports": "The 1914 Shangren Tongli (which replaced the 1904 one) was promulgated in March 1914."
+  },
+  "C005": {
+   "id": "C005",
+   "agent": "E03/adjudicator2",
+   "url": "https://zh.wikisource.org/wiki/%E5%8F%B8%E6%B3%95%E9%99%A2%E9%99%A2%E5%AD%97%E7%AC%AC878%E8%99%9F%E8%A7%A3%E9%87%8B",
+   "doc_sha256": "d86b102d6475ee1af51d35f789ecd9994d17939f0436307686a7b6d67f3243a3",
+   "doc_id": "Dd86b102d64",
+   "quote": "第十九條係對於城、鎮、鄉之同一區域內特設禁止之規定",
+   "translation": "Art. 19 is a prohibition specially set for the same city, town or village district. [This is the interpretation's only holding; it concerns Art. 19.]",
+   "claim_type": "context",
+   "law": "Judicial Yuan Interpretation Yuanzi No. 878 (1933)",
+   "effect": "none",
+   "rule_clause": "not_applicable",
+   "passage_date": null,
+   "promulgation_date": null,
+   "in_force_date": null,
+   "date_note": null,
+   "source_type": "government_publication",
+   "supports": "The Judicial Yuan's own answer addresses only Art. 19. The passage on Art. 6 conflicting with the Civil Code is in the reproduced petition, not a holding, and dates from 1933; so no court or scholar reading ends the Art. 6 restriction before 1 Oct 1930 (rule 12)."
+  },
+  "C006": {
+   "id": "C006",
+   "agent": "E03/adjudicator2",
+   "url": "https://pdf.hanspub.org/ojls20230400000_26520442.pdf",
+   "doc_sha256": "5393dc4d7bd258e89a35760e0c7dd24f385c07cd2798cfa3c2291de42a4989dd",
+   "doc_id": "D5393dc4d7b",
+   "quote": "妻得夫之许可书，且呈报商部，得营商业，但夫于妻之债务，不能辞其责",
+   "translation": "A wife with her husband's written permit, having reported to the Ministry of Commerce, may do business, but the husband cannot escape liability for her debts.",
+   "claim_type": "comprehensive_statement",
+   "law": "Qinding Da Qing Shanglu (1904), Shangren Tongli, Art. 4",
+   "effect": "restricts",
+   "rule_clause": "husband_veto",
+   "passage_date": null,
+   "promulgation_date": null,
+   "in_force_date": null,
+   "date_note": null,
+   "source_type": "scholarly",
+   "supports": "A scholarly article confirms that under Art. 4 a wife needed her husband's permit to trade."
+  },
+  "C007": {
+   "id": "C007",
+   "agent": "E03/adjudicator2",
+   "url": "https://journal.bit.edu.cn/sk/cn/article/pdf/preview/10.15918/j.jbitss1009-3370.2023.1133.pdf",
+   "doc_sha256": "ce2b6485b70e2a2fef1f053889ade2f5f0b898222220d011e154055bcfc7e282",
+   "doc_id": "Dce2b6485b7",
+   "quote": "除与民主国体抵触之处，应行废止外，其余均准暂时适用",
+   "translation": "except for what conflicts with the democratic form of state, which is to be abolished, the rest are permitted to continue provisionally [Qing-era court organization law, commercial law (shanglu), etc.].",
+   "claim_type": "context",
+   "law": "Nanjing Provisional Senate resolution, 3 April 1912",
+   "effect": "none",
+   "rule_clause": "not_applicable",
+   "passage_date": null,
+   "promulgation_date": null,
+   "in_force_date": null,
+   "date_note": "Resolution dated 3 April 1912 per the article's text (1912年4月3日南京临时参议院决议).",
+   "source_type": "scholarly",
+   "supports": "Scholarly article quoting the 1912 resolution continuing Qing commercial law provisionally. The author notes the Beiyang government did not recognise the southern resolution, so continuity of the 1904 Art. 4 through 1912-14 rests on no repeal being found before 1914, not on this resolution alone."
+  }
+ },
+ "history": null,
+ "fetches": 27,
+ "refusals": [
+  {
+   "tool": "fetch_document",
+   "reason": "HTTP 429; the site requires a human check"
+  },
+  {
+   "tool": "fetch_document",
+   "reason": "HTTP 429; the site requires a human check"
+  },
+  {
+   "tool": "fetch_document",
+   "reason": "Network error: ConnectError"
+  },
+  {
+   "tool": "fetch_document",
+   "reason": "HTTP 403; the site requires a human check"
+  },
+  {
+   "tool": "fetch_document",
+   "reason": "HTTP 429; the site requires a human check"
+  },
+  {
+   "tool": "fetch_document",
+   "reason": "HTTP 429; the site requires a human check"
+  },
+  {
+   "tool": "fetch_document",
+   "reason": "HTTP 403; the site requires a human check"
+  },
+  {
+   "tool": "fetch_document",
+   "reason": "HTTP 429; the site requires a human check"
+  },
+  {
+   "tool": "fetch_document",
+   "reason": "Network error: ConnectError"
+  },
+  {
+   "tool": "fetch_document",
+   "reason": "HTTP 429; the site requires a human check"
+  },
+  {
+   "tool": "fetch_document",
+   "reason": "HTTP 404"
+  },
+  {
+   "tool": "fetch_document",
+   "reason": "HTTP 429; the site requires a human check"
+  },
+  {
+   "tool": "fetch_document",
+   "reason": "HTTP 429; the site requires a human check"
+  },
+  {
+   "tool": "fetch_document",
+   "reason": "HTTP 404"
+  },
+  {
+   "tool": "fetch_document",
+   "reason": "HTTP 429; the site requires a human check"
+  },
+  {
+   "tool": "fetch_document",
+   "reason": "HTTP 429; the site requires a human check"
+  },
+  {
+   "tool": "record_claim",
+   "reason": "promulgation_date 1904-01-21: the year 1904 is not in this quote. Record only dates a quote shows: set it to null, or record a claim whose quote shows the date and name it in date_note (for example 'in force date: see C005')."
+  },
+  {
+   "tool": "record_claim",
+   "reason": "The quote is not in the archived text of this document. Copy it exactly (the part not found begins: '商人通例第十九條係對於城、鎮、鄉之同一區域內特設禁止之規定，原呈所稱在市之同一區域內，甲既註冊在先，乙自不得仿用以營同一商業。')."
+  },
+  {
+   "tool": "record_claim",
+   "reason": "The quote is not in the archived text of this document. Copy it exactly (the part not found begins: '“女子于法定之场合，得营商业，但必须呈报商部”、“妻得夫之许可书，且呈报商部，得营商业，但夫于妻之债务，不能辞其责”。')."
+  },
+  {
+   "tool": "record_claim",
+   "reason": "The quote is not in the archived text of this document. Copy it exactly (the part not found begins: '所有\\n前清時規定之法院編制法、商律、違警律及宣統三年頒布之新刑律、刑事民事訴訟律草案，並先後頒布\\n之禁煙條例、國籍條例等，除與民主國體抵觸之處，應行廢止外，其餘')."
+  },
+  {
+   "tool": "record_claim",
+   "reason": "The quote is not in the archived text of this document. Copy it exactly (the part not found begins: '除與民主國體抵觸之處，應行廢止外，其餘均准暫時適用')."
+  },
+  {
+   "tool": "record_claim",
+   "reason": "passage_date 1912-04-03: the year 1912 is not in this quote. Record only dates a quote shows: set it to null, or record a claim whose quote shows the date and name it in date_note (for example 'in force date: see C005')."
+  }
+ ]
+}

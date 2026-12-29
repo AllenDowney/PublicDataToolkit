@@ -1,0 +1,155 @@
+{
+ "claims": {
+  "C001": {
+   "id": "C001",
+   "agent": "E01/adjudicator2",
+   "url": "https://justice.sec.gouv.sn/wp-content/uploads/2021/01/CODE-DE-LA-FAMILLE.pdf",
+   "doc_sha256": "200c5df13030333080dc3b1728f2872008d6312167b458c00b34b0a0bd563daf",
+   "doc_id": "D200c5df130",
+   "quote": "Les dispositions du présent Code s’appliquent à compter du premier janvier 1973.",
+   "translation": "The provisions of this Code apply from 1 January 1973.",
+   "claim_type": "enactment",
+   "law": "Code de la famille (Loi 72-61 du 12 juin 1972), Art. 829",
+   "effect": "none",
+   "rule_clause": "not_applicable",
+   "passage_date": null,
+   "promulgation_date": null,
+   "in_force_date": "1973-01-01",
+   "date_note": null,
+   "source_type": "statute_text",
+   "supports": "The Family Code entered into force on 1 January 1973, so it does not affect report years up to 1973; the prior law governs 1 Oct 1972 and earlier."
+  },
+  "C002": {
+   "id": "C002",
+   "agent": "E01/adjudicator2",
+   "url": "https://justice.sec.gouv.sn/wp-content/uploads/2021/01/CODE-DE-LA-FAMILLE.pdf",
+   "doc_sha256": "200c5df13030333080dc3b1728f2872008d6312167b458c00b34b0a0bd563daf",
+   "doc_id": "D200c5df130",
+   "quote": "Sont notamment abrogés: - Le livre ler du Code civil en ses titres III (du domicile); IV (des absents); V (du mariage);",
+   "translation": "In particular repealed: Book I of the Civil Code, Titles III (domicile), IV (absent persons), V (marriage)...",
+   "claim_type": "amendment_or_repeal",
+   "law": "Code de la famille, Art. 830",
+   "effect": "none",
+   "rule_clause": "not_applicable",
+   "passage_date": null,
+   "promulgation_date": null,
+   "in_force_date": "1973-01-01",
+   "date_note": "in force date: see C001 (Art. 829)",
+   "source_type": "statute_text",
+   "supports": "Title V (marriage, incl. Arts. 212-226 on the spouses' rights and duties) of the French Civil Code was in force in Senegal until 1 Jan 1973 for matters later covered by the Family Code."
+  },
+  "C003": {
+   "id": "C003",
+   "agent": "E01/adjudicator2",
+   "url": "https://sergeguinchard.blogspot.com/2017/05/belles-pages-39-droit-senegalais.html",
+   "doc_sha256": "147f71d1b86b5c565cf8d131922f1f3430a801b977265ddf89516692b8225099",
+   "doc_id": "D147f71d1b8",
+   "quote": "l'ordonnance n° 60-56 du 14 novembre 1960 fixant l'organisation judiciaire de la République du Sénégal ainsi que les principes fondamentaux applicables aux litiges de droit privé, faisait du statut coutumier un droit d'exception par rapport au droit commun",
+   "translation": "Ordinance 60-56 of 14 November 1960, fixing the judicial organisation of the Republic of Senegal and the fundamental principles for private-law disputes, made customary status an exceptional law as against the common law.",
+   "claim_type": "comprehensive_statement",
+   "law": "Ordonnance 60-56 du 14 novembre 1960",
+   "effect": "none",
+   "rule_clause": "not_applicable",
+   "passage_date": null,
+   "promulgation_date": "1960-11-14",
+   "in_force_date": null,
+   "date_note": "entry-into-force date not shown; publication in the JO reported as 19 Nov 1960 only by a search summary, not verified",
+   "source_type": "scholarly",
+   "supports": "From 1960 the common (written, modern) law was the default and customary status an exception; customs recognised by an arrete of 28 Feb 1961 (68). Scholarly source (Guinchard 1978), not the ordinance text."
+  },
+  "C004": {
+   "id": "C004",
+   "agent": "E01/adjudicator2",
+   "url": "https://www.csassociados.pt/xms/files/v2/Site_2018/Outros_Conteudos_RPD/Leis_Classicas_-e_Projetos_das_Mesmas-/1807CodeCommerce-Franca-.pdf",
+   "doc_sha256": "7ee77177912d23b38ff5281d928c0fe61d12053704c956931b481d9a5c51adb2",
+   "doc_id": "D7ee7717791",
+   "quote": "La jffemîne ne peut être marchande publie gans le conten-tement de son mari.",
+   "translation": "A wife may not be a public merchant without her husband's consent (OCR of the 1807 Code de commerce, Art. 4; text garbled by OCR).",
+   "claim_type": "provision_in_force",
+   "law": "Code de commerce (1807), Art. 4",
+   "effect": "restricts",
+   "rule_clause": "husband_veto",
+   "passage_date": null,
+   "promulgation_date": null,
+   "in_force_date": null,
+   "date_note": "1807 French original; no source fetched showing the date it was promulgated in Senegal or that it was still in force there for a given year",
+   "source_type": "statute_text",
+   "supports": "In the French original, a wife could trade only with her husband's consent (husband's veto under rule 1) - applicable in Senegal only if promulgated and applied to her, which is not established."
+  },
+  "C005": {
+   "id": "C005",
+   "agent": "E01/adjudicator2",
+   "url": "https://cliothemis.com/Deux-conceptions-de-l-action",
+   "doc_sha256": "d9c8ee953f0007a7485d59cb035fd74f2ae46e98fb370f76297ddacd85b190db",
+   "doc_id": "Dd9c8ee953f",
+   "quote": "« La justice indigène appliquera en toute matière les coutumes locales, en tout ce qu’elles n’ont pas de contraires aux principes de la civilisation française. »",
+   "translation": "\"Native justice shall apply local customs in all matters, insofar as they are not contrary to the principles of French civilisation.\"",
+   "claim_type": "provision_in_force",
+   "law": "Décret du 10 novembre 1903 (AOF), Art. 75",
+   "effect": "none",
+   "rule_clause": "not_applicable",
+   "passage_date": null,
+   "promulgation_date": null,
+   "in_force_date": null,
+   "date_note": "decree dated 10 Nov 1903 per the cited title; the quote itself shows no date",
+   "source_type": "scholarly",
+   "supports": "Subjects (indigenes) in AOF were referred to unwritten local customs, with a civilisation clause; a referral to customary law, but it says nothing about wives' employment."
+  }
+ },
+ "history": null,
+ "fetches": 32,
+ "refusals": [
+  {
+   "tool": "fetch_document",
+   "reason": "HTTP 403; the site requires a human check"
+  },
+  {
+   "tool": "fetch_document",
+   "reason": "HTTP 403; the site requires a human check"
+  },
+  {
+   "tool": "fetch_document",
+   "reason": "HTTP 403; the site requires a human check"
+  },
+  {
+   "tool": "fetch_document",
+   "reason": "The page has almost no extractable text (it may need JavaScript, or be a scanned image)."
+  },
+  {
+   "tool": "fetch_document",
+   "reason": "Network error: ConnectError"
+  },
+  {
+   "tool": "fetch_document",
+   "reason": "HTTP 403; the site requires a human check"
+  },
+  {
+   "tool": "fetch_document",
+   "reason": "Network error: ConnectError"
+  },
+  {
+   "tool": "fetch_document",
+   "reason": "HTTP 403; the site requires a human check"
+  },
+  {
+   "tool": "fetch_document",
+   "reason": "Network error: ConnectError"
+  },
+  {
+   "tool": "fetch_document",
+   "reason": "Network error: ConnectError"
+  },
+  {
+   "tool": "fetch_document",
+   "reason": "Network error: ConnectError"
+  },
+  {
+   "tool": "fetch_document",
+   "reason": "HTTP 403; the site requires a human check"
+  },
+  {
+   "tool": "record_claim",
+   "reason": "promulgation_date 1903-11-10: the year 1903 is not in this quote. Record only dates a quote shows: set it to null, or record a claim whose quote shows the date and name it in date_note (for example 'in force date: see C005')."
+  }
+ ]
+}

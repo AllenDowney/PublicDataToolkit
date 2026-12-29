@@ -1,0 +1,21 @@
+{
+ "spans": [
+  {
+   "from_report_year": 1901,
+   "to_report_year": 1970,
+   "status": "not_restricted",
+   "claim_ids": [
+    "C003",
+    "C004",
+    "C002",
+    "C005",
+    "C007",
+    "C006",
+    "C001"
+   ],
+   "reason_type": "reading",
+   "reason": "Throughout 1900-1969 the written law governing a Bombay woman's employment or trade contract was the Indian Contract Act 1872 (in force 1 September 1872), whose s. 11 makes capacity turn on age, sound mind and disqualification by law, with no marital disqualification and no requirement of a husband's consent. No statute or regulation gave the husband a veto or attached a consequence to the wife's work. GOI Act 1915 s. 112, like the 1797 Act s. 13 before it, referred Hindu law in Bombay city only for inheritance, succession and contract between parties, not for a wife's marital duties. The Hindu Marriage Act 1955 s. 9 is worded the same for both spouses. The Hindu obedience doctrine (Mulla para 555) and the Punjab restitution cases attach consequences to her living apart from the matrimonial home, not to her working, so under the rule they are an obedience and residence rule and not a restriction. 'Unknown' is too cautious: the statute in force can be read, and none of the cited texts contains a restriction."
+  }
+ ],
+ "notes": "Doubts a reader should check: (1) The positive evidence is the Contract Act s. 11 text plus the absence of any restricting statute. I found no dated legal history stating in terms that a Hindu wife in Bombay needed no consent to work. Nathubhai Bhailal v. Javher Raiji (Bombay HC 1876, ILR 1 Bom 121) reportedly holds that a Hindu female is not disqualified from contracting by her sex, and that a contract made without her husband's consent binds her though not him. It would strengthen the verdict, but Indian Kanoon was blocked (403) and I could not cite it. (2) Under the Hindu Marriage Act s. 9, Tirath Kaur v. Kirpal Singh (Punjab, 1962, AIR 1964 Punj 28) and Gaya Prasad v. Bhagwati (AIR 1966 MP 212) held that a wife who took a job away from the husband's home against his wishes and lived apart had withdrawn without reasonable excuse, which supported a restitution decree. Shanti Nigam v. Ramesh Chandra (Allahabad, 1969) held the opposite. I found no Bombay decision before 1970. I read these cases as residence rules (choosing the matrimonial home), because the woman in this coding lives with her husband in Mumbai. A reader who counts restitution for a job held elsewhere as rule 3 disobedience would code 1956-1970 as disputed. (3) Classical Hindu law put a wife's earnings from mechanical arts during coverture under her husband's control (a property rule, not a work veto); the Hindu Succession Act 1956 s. 14 later made her the full owner. (4) Bombay Regulation IV of 1827 s. 26 applied in the mofussil courts, not in Bombay city, which was under the High Court's original jurisdiction (C002). (5) The Married Women's Property Act 1874 does not apply to Hindus (C001), so its s. 4 on separate earnings is no evidence for her. For a Parsi or Christian woman it applied, and the Indian Succession Act 1865 s. 4 rejected coverture for them. (6) The Constitution 1950, Art. 19(1)(g), guaranteed the right to practise any profession or carry on any occupation. I did not rely on it, since there was no specific restriction for it to end. (7) Muslim women, about 10-15 percent of the population, were under Muslim personal law, applied by the Shariat Act 1937. Their maintenance could be lost through nushuz. I did not code that, because rule 7 codes the majority's law."
+}

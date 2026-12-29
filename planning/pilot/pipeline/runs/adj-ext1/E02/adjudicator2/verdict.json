@@ -1,0 +1,29 @@
+{
+ "spans": [
+  {
+   "from_report_year": 1901,
+   "to_report_year": 1961,
+   "status": "disputed",
+   "claim_ids": [
+    "C001",
+    "C002",
+    "C003"
+   ],
+   "reason_type": "missing_text",
+   "reason": "No text found restricts a married woman's work, but the evidence for not restricted is thin (status is effectively unknown). Contract Act s.11 gives general capacity with no marriage disqualification, yet defers to 'any law to which he is subject', and the Hindu personal-law position (Bombay Reg. IV of 1827 s.26 referral) was not established from a fetchable primary source. The 1874 Act's earnings clause excluded Hindus and Muslims. Nathubhai Bhailal v Javher Raiji (1876, ILR 1 Bom 121) reportedly says a Hindu woman is not disqualified from contracting, but the host was blocked so it could not be cited."
+  },
+  {
+   "from_report_year": 1962,
+   "to_report_year": 1970,
+   "status": "not_restricted",
+   "claim_ids": [
+    "C001",
+    "C002",
+    "C004"
+   ],
+   "reason_type": "missing_text",
+   "reason": "After the 1959 extension (in force 1 March 1960, so counted from report year 1961; 1962 used conservatively), s.4 protects married women's employment, occupation or trade earnings with no husband-consent condition, and s.11 imposes no marriage disqualification. Weak: no source states Hindu-law disabilities ended."
+  }
+ ],
+ "notes": "Evidence thin throughout. 'Disputed' stands in for unknown (not an accepted status). To settle: cite Nathubhai Bhailal v Javher Raiji from an accessible host, the text of Bombay Reg. IV 1827 s.26, and Mulla's Hindu Law on a wife's capacity; confirm the 1959 Act text removes the Hindu exclusion. Hindu Marriage Act s.9 not fetched; it concerns restitution of conjugal rights, not work. Christians: MWPA 1874 s.4 and Succession Act 1865 s.4 gave separate earnings."
+}

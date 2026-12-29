@@ -1,0 +1,52 @@
+{
+ "spans": [
+  {
+   "from_report_year": 1901,
+   "to_report_year": 1947,
+   "status": "restricted",
+   "claim_ids": [
+    "C001",
+    "C002",
+    "C003",
+    "C004",
+    "C005",
+    "C006",
+    "C007",
+    "C008",
+    "C015"
+   ],
+   "reason_type": "reading",
+   "reason": "The reference woman is a Muslim of Dakar with personal status. The 1857 decree (Art. 2), confirmed by Art. 29 of the 1903 decree and applied in Dakar through the Muslim tribunal of the 1905, 1910 and 1932 decrees, made Muslim (Maliki) law govern her marriage; under Khalil's Mukhtasar a wife who goes out without her husband's permission loses maintenance (rule 3). Outside marriage matters she was under French law, where Code civil Art. 217 required the husband's consent to her acts (rule 1). Both regimes restrict her, so 'not restricted' has no support in these years."
+  },
+  {
+   "from_report_year": 1948,
+   "to_report_year": 1961,
+   "status": "restricted",
+   "claim_ids": [
+    "C001",
+    "C002",
+    "C004",
+    "C009"
+   ],
+   "reason_type": "reading",
+   "reason": "Art. 82 of the 1946 Constitution kept the personal status of citizens without French civil status, and in AOF that status continued under the same texts as before, including the 1932 decree on Muslim tribunals. Muslim (Maliki) law therefore still governed her marriage, and the loss of maintenance for going out without permission continued to apply. No text in force before 1 October 1960 ended the referral."
+  },
+  {
+   "from_report_year": 1962,
+   "to_report_year": 1973,
+   "status": "restricted",
+   "claim_ids": [
+    "C001",
+    "C002",
+    "C010",
+    "C011",
+    "C012",
+    "C013",
+    "C014"
+   ],
+   "reason_type": "reading",
+   "reason": "Art. 10 of Ordinance 60-56 of 14 November 1960 directed that citizens of traditional status be governed by their custom as to capacity to contract, family and marriage, and for 'citizens of Muslim custom' that custom was Muslim law applied by cadis, so the Maliki rule (C001) still applied. Where custom was silent, written law (the Code civil) applied as 'raison écrite', and it also restricted. The Family Code, which repealed the customs, entered into force only on 1 January 1973, after the last date in this case (1 October 1972)."
+  }
+ ],
+ "notes": "Doubtful points. (1) Most of the referral chain rests on one scholarly source, the 2024 Diallo thesis (Université Paris Cité); the gazette texts of the 1857, 1903, 1905 and 1932 decrees and of Ordinance 60-56 were not fetched. Checking Art. 2 of the 1857 decree ('d'après le droit et suivant les formes de procéder en usage chez les musulmans', as reported in search leads) and Art. 10 of the ordinance in the Journal officiel would settle this. (2) The Maliki rule is about going out without permission (loss of nafaqa), not about work as such. Commentary on Khalil (al-Hattab, Mawahib al-Jalil), seen only in search snippets, says the husband may not forbid his wife to trade but may forbid her to leave the house; trade from home may have been free, but employment outside the home was subject to his permission on pain of losing maintenance. (3) For 1900-1902 the Dakar court structure is unclear (whether the 1857 Muslim tribunal reached Dakar before the 1905 decree), but the 1897 Dakar case reversed on appeal shows Muslim personal status was recognised there, and the alternative, the Code civil, also restricted. (4) The 1903 decree Art. 75 ('coutumes locales') governed natives outside the communes and is not the regime for a Dakar originaire; the 1932 decree on native justice likewise. The arrêté of 28 February 1961 is an implementing list, not the referral itself. (5) Code for Europeans and French-status citizens: Code civil as in force in Senegal, restricted throughout (1804 Arts. 215-217 and Code de commerce Art. 4 until 1938; then the husband's right to oppose a separate profession under the 1938 and 1942 laws, extension to AOF not checked; the French 1965 reform did not apply in independent Senegal, unverified). (6) Occupation-specific limits were not examined. (7) The 1972 Family Code Art. 154 kept a husband's right to object to his wife's profession until Law 89-01 of 1989, so the status stayed restricted after the case range ends."
+}

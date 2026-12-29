@@ -1,0 +1,30 @@
+{
+ "spans": [
+  {
+   "from_report_year": 1905,
+   "to_report_year": 1915,
+   "status": "restricted",
+   "claim_ids": [
+    "C001",
+    "C002",
+    "C005",
+    "C007"
+   ],
+   "reason_type": "missing_text",
+   "reason": "The Qinding Da Qing Shanglu (Shangren Tongli Art. 4), approved 21 Jan 1904, let a married woman trade only with her husband's written permit reported to the Ministry of Commerce, a husband's veto under rule 1. It was national commercial law, so it governed Chinese in Shanghai. Nothing found repealed it at the 1911-12 regime change; the 1912 Senate resolution kept Qing commercial law provisionally. The 1914 Tongli took over, with the same restriction (next span), so the status does not change either way."
+  },
+  {
+   "from_report_year": 1916,
+   "to_report_year": 1931,
+   "status": "restricted",
+   "claim_ids": [
+    "C003",
+    "C004",
+    "C006"
+   ],
+   "reason_type": "missing_text",
+   "reason": "The Shangren Tongli promulgated in March 1914 had, in Art. 6, a rule that a married woman's own trade needs her husband's permission (reported in the 1933 Shanghai petition in Yuanzi 878). It was still in force in 1933. The 1929 Civil Code General Principles (Art. 13(3), married persons have capacity) is a general provision, but no court decision or scholar from before Oct 1930 reads it as ending the restriction. The only such reading is in the 1933 petition, not the Judicial Yuan's holding, so under rule 12 the restriction continues until express repeal."
+  }
+ ],
+ "notes": "Weak points: (1) I did not fetch the 1914 Tongli text itself; Art. 6 is known only from the 1933 Yuanzi 878 petition (Wikisource copy of the Interpretation Compilation) and a search-result summary. The 1914 gazette/Zhengfu Gongbao text would confirm it. (2) The 1914 entry-into-force date is unestablished: promulgated March 1914, with implementation possibly waiting for the Shisshi regulations (Zhang Jian memo, per search snippet only). The span boundary (1915 vs 1916) is therefore uncertain, but it does not matter because the restriction is the same under 1904 Art. 4. (3) The Great Qing Code was cited by an earlier researcher; I found no text in it that restricts a wife's work, so I did not rely on it. (4) 1927-30 Nationalist period: Civil Code Book 1 in force 10 Oct 1929 (not verified here), Family Book only 5 May 1931, after the last coded date. Report year 1931 (1 Oct 1930) could be argued as disputed if a reading of Art. 13(3) before 1931 is found. (5) Foreign concessions and the Mixed Court in Shanghai applied other regimes; not coded."
+}

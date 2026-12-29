@@ -1,0 +1,36 @@
+# Adjudication run adj-ext1: the disagreements of the phase 4 development run ext-dev1
+# (planning/pilot/ext_dev_run_1.md), between the agents, with no benchmark side.
+# This file is the key's source. Adjudicators never see it; they see cases.json,
+# which adjudicate.py build writes from it with the statuses in a fixed order and the texts in one sorted list.
+# Basis: law and article only, as each source cites them. "years" limits a position to part of the case;
+# "runs" says which run's histories classify reads for which report years.
+E01:
+  country: Senegal
+  report_years: [1901, 1973]
+  runs: {ext-dev1: [1901, 1970], dev4: [1971, 1973]}
+  positions:
+    - {sources: [extractor], run: ext-dev1, years: [1901, 1970], status: not_restricted,
+       basis: "Decree of 1857 on the Muslim tribunal; Maliki law (Khalil, Mukhtasar); Ordinance 60-56 of 14 November 1960; Arrêté of 28 February 1961"}
+    - {sources: [verifier], run: ext-dev1, years: [1901, 1970], status: unknown,
+       basis: "Decree of 10 November 1903, Art. 75; Decree of 1932 on native justice; Code de commerce, Art. 4; Code civil, Arts. 215-217; Arrêté of 28 February 1961"}
+    - {sources: [extractor], run: dev4, years: [1971, 1973], status: unknown,
+       basis: "Ordinance 60-56 of 14 November 1960; Arrêté of 28 February 1961"}
+    - {sources: [verifier], run: dev4, years: [1971, 1973], status: restricted,
+       basis: "Code civil, as applied in Senegal"}
+E02:
+  country: India
+  report_years: [1901, 1970]
+  runs: {ext-dev1: [1901, 1970]}
+  positions:
+    - {sources: [extractor], status: not_restricted,
+       basis: "Indian Contract Act 1872, s. 11; East India Act 1797, s. 13; Government of India Act 1915, s. 112; Hindu Marriage Act 1955, s. 9"}
+    - {sources: [verifier], status: unknown,
+       basis: "Bombay Regulation IV of 1827, s. 26; Married Women's Property Act 1874; Indian Contract Act 1872, s. 11"}
+E03:
+  country: China
+  report_years: [1905, 1931]
+  runs: {ext-dev1: [1905, 1931]}
+  positions:
+    - {sources: [extractor], status: restricted,
+       basis: "Qing General Rules for Merchants (1904), Art. 4; General Rules for Merchants (1914), Art. 6"}
+    - {sources: [verifier], status: unknown, basis: "Great Qing Code"}

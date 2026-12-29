@@ -1,0 +1,40 @@
+{
+ "spans": [
+  {
+   "from_report_year": 1901,
+   "to_report_year": 1947,
+   "status": "disputed",
+   "claim_ids": [
+    "C005",
+    "C004"
+   ],
+   "reason_type": "missing_text",
+   "reason": "A Dakar local woman was by default a subject under native justice, which Art. 75 of the 1903 decree (C005) refers to unwritten local customs; no source I could fetch states the customary or Maliki rule on a wife's work, so neither restricted nor not restricted can be shown. Citizens and originaires under the Code civil and Code de commerce Art. 4 (C004, husband's consent to trade) would be restricted, but it is not shown that this applied to her by default or that Art. 4 was in force in Senegal."
+  },
+  {
+   "from_report_year": 1948,
+   "to_report_year": 1961,
+   "status": "disputed",
+   "claim_ids": [
+    "C002",
+    "C004"
+   ],
+   "reason_type": "missing_text",
+   "reason": "After 1946 all were citizens, with local personal status kept, and the Code civil marriage title stayed in force until 1973 (C002). I found no text showing which regime was her default for work, nor which version of Code civil Arts. 215-223 and Code de commerce Art. 4 was in force in Senegal (the French 1938/1942 reforms are not shown to have been promulgated there)."
+  },
+  {
+   "from_report_year": 1962,
+   "to_report_year": 1973,
+   "status": "disputed",
+   "claim_ids": [
+    "C001",
+    "C002",
+    "C003",
+    "C004"
+   ],
+   "reason_type": "missing_text",
+   "reason": "Ordinance 60-56 made modern written law the default and customary status the exception (C003, secondary source); Code civil Title V stayed in force to 1 Jan 1973 (C001, C002). Whether its rule on a wife's profession (husband's veto, Art. 4 C. com.) applied as then amended in Senegal, and whether the 1960 Constitution's equality clause displaced it (rule 12 requires a source), is not shown. The Family Code Art. 154 husband opposition only applies from 1973 and is outside the span."
+  }
+ ],
+ "notes": "Not settled. To settle it: (1) JO du Senegal text of Ordonnance 60-56 Arts. 10-20 and Loi 61-55 (dri.gouv.sn was unreachable); (2) decrees promulgating the French laws of 1938, 1942 and 1965 (Code civil Arts. 215-223, Code de commerce Art. 4) in AOF or Senegal; (3) a source on what Wolof custom or Maliki doctrine says on a wife's work; (4) the text of Decree 1857, the 1932 decree, and the Arrete of 28 Feb 1961, none of which I fetched. Likely outcome, unverified: restricted for citizens under the Code civil (husband's veto), and probably restricted from 1962 to 1972 given the Family Code Art. 154 model. The Code de commerce quote is OCR-garbled."
+}

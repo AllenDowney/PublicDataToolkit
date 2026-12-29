@@ -1,0 +1,4569 @@
+{
+ "E01": {
+  "country": "Senegal",
+  "key": {
+   "restricted": [
+    "verifier"
+   ],
+   "not_restricted": [
+    "extractor"
+   ],
+   "unknown": [
+    "extractor",
+    "verifier"
+   ],
+   "positions": [
+    {
+     "sources": [
+      "extractor"
+     ],
+     "run": "ext-dev1",
+     "years": [
+      1901,
+      1970
+     ],
+     "status": "not_restricted",
+     "basis": "Decree of 1857 on the Muslim tribunal; Maliki law (Khalil, Mukhtasar); Ordinance 60-56 of 14 November 1960; Arrêté of 28 February 1961"
+    },
+    {
+     "sources": [
+      "verifier"
+     ],
+     "run": "ext-dev1",
+     "years": [
+      1901,
+      1970
+     ],
+     "status": "unknown",
+     "basis": "Decree of 10 November 1903, Art. 75; Decree of 1932 on native justice; Code de commerce, Art. 4; Code civil, Arts. 215-217; Arrêté of 28 February 1961"
+    },
+    {
+     "sources": [
+      "extractor"
+     ],
+     "run": "dev4",
+     "years": [
+      1971,
+      1973
+     ],
+     "status": "unknown",
+     "basis": "Ordinance 60-56 of 14 November 1960; Arrêté of 28 February 1961"
+    },
+    {
+     "sources": [
+      "verifier"
+     ],
+     "run": "dev4",
+     "years": [
+      1971,
+      1973
+     ],
+     "status": "restricted",
+     "basis": "Code civil, as applied in Senegal"
+    }
+   ],
+   "runs": {
+    "ext-dev1": [
+     1901,
+     1970
+    ],
+    "dev4": [
+     1971,
+     1973
+    ]
+   }
+  },
+  "rows": [
+   {
+    "report_year": 1901,
+    "run": "ext-dev1",
+    "agent": "extractor",
+    "agent_status": "not_restricted",
+    "adjudicated": "ambiguous",
+    "adjudicators": {
+     "adjudicator": "restricted",
+     "adjudicator2": "disputed"
+    },
+    "class": "ambiguous",
+    "reason_type": "reading"
+   },
+   {
+    "report_year": 1901,
+    "run": "ext-dev1",
+    "agent": "verifier",
+    "agent_status": "unknown",
+    "adjudicated": "ambiguous",
+    "adjudicators": {
+     "adjudicator": "restricted",
+     "adjudicator2": "disputed"
+    },
+    "class": "ambiguous",
+    "reason_type": "reading"
+   },
+   {
+    "report_year": 1902,
+    "run": "ext-dev1",
+    "agent": "extractor",
+    "agent_status": "not_restricted",
+    "adjudicated": "ambiguous",
+    "adjudicators": {
+     "adjudicator": "restricted",
+     "adjudicator2": "disputed"
+    },
+    "class": "ambiguous",
+    "reason_type": "reading"
+   },
+   {
+    "report_year": 1902,
+    "run": "ext-dev1",
+    "agent": "verifier",
+    "agent_status": "unknown",
+    "adjudicated": "ambiguous",
+    "adjudicators": {
+     "adjudicator": "restricted",
+     "adjudicator2": "disputed"
+    },
+    "class": "ambiguous",
+    "reason_type": "reading"
+   },
+   {
+    "report_year": 1903,
+    "run": "ext-dev1",
+    "agent": "extractor",
+    "agent_status": "not_restricted",
+    "adjudicated": "ambiguous",
+    "adjudicators": {
+     "adjudicator": "restricted",
+     "adjudicator2": "disputed"
+    },
+    "class": "ambiguous",
+    "reason_type": "reading"
+   },
+   {
+    "report_year": 1903,
+    "run": "ext-dev1",
+    "agent": "verifier",
+    "agent_status": "unknown",
+    "adjudicated": "ambiguous",
+    "adjudicators": {
+     "adjudicator": "restricted",
+     "adjudicator2": "disputed"
+    },
+    "class": "ambiguous",
+    "reason_type": "reading"
+   },
+   {
+    "report_year": 1904,
+    "run": "ext-dev1",
+    "agent": "extractor",
+    "agent_status": "not_restricted",
+    "adjudicated": "ambiguous",
+    "adjudicators": {
+     "adjudicator": "restricted",
+     "adjudicator2": "disputed"
+    },
+    "class": "ambiguous",
+    "reason_type": "reading"
+   },
+   {
+    "report_year": 1904,
+    "run": "ext-dev1",
+    "agent": "verifier",
+    "agent_status": "unknown",
+    "adjudicated": "ambiguous",
+    "adjudicators": {
+     "adjudicator": "restricted",
+     "adjudicator2": "disputed"
+    },
+    "class": "ambiguous",
+    "reason_type": "reading"
+   },
+   {
+    "report_year": 1905,
+    "run": "ext-dev1",
+    "agent": "extractor",
+    "agent_status": "not_restricted",
+    "adjudicated": "ambiguous",
+    "adjudicators": {
+     "adjudicator": "restricted",
+     "adjudicator2": "disputed"
+    },
+    "class": "ambiguous",
+    "reason_type": "reading"
+   },
+   {
+    "report_year": 1905,
+    "run": "ext-dev1",
+    "agent": "verifier",
+    "agent_status": "unknown",
+    "adjudicated": "ambiguous",
+    "adjudicators": {
+     "adjudicator": "restricted",
+     "adjudicator2": "disputed"
+    },
+    "class": "ambiguous",
+    "reason_type": "reading"
+   },
+   {
+    "report_year": 1906,
+    "run": "ext-dev1",
+    "agent": "extractor",
+    "agent_status": "not_restricted",
+    "adjudicated": "ambiguous",
+    "adjudicators": {
+     "adjudicator": "restricted",
+     "adjudicator2": "disputed"
+    },
+    "class": "ambiguous",
+    "reason_type": "reading"
+   },
+   {
+    "report_year": 1906,
+    "run": "ext-dev1",
+    "agent": "verifier",
+    "agent_status": "unknown",
+    "adjudicated": "ambiguous",
+    "adjudicators": {
+     "adjudicator": "restricted",
+     "adjudicator2": "disputed"
+    },
+    "class": "ambiguous",
+    "reason_type": "reading"
+   },
+   {
+    "report_year": 1907,
+    "run": "ext-dev1",
+    "agent": "extractor",
+    "agent_status": "not_restricted",
+    "adjudicated": "ambiguous",
+    "adjudicators": {
+     "adjudicator": "restricted",
+     "adjudicator2": "disputed"
+    },
+    "class": "ambiguous",
+    "reason_type": "reading"
+   },
+   {
+    "report_year": 1907,
+    "run": "ext-dev1",
+    "agent": "verifier",
+    "agent_status": "unknown",
+    "adjudicated": "ambiguous",
+    "adjudicators": {
+     "adjudicator": "restricted",
+     "adjudicator2": "disputed"
+    },
+    "class": "ambiguous",
+    "reason_type": "reading"
+   },
+   {
+    "report_year": 1908,
+    "run": "ext-dev1",
+    "agent": "extractor",
+    "agent_status": "not_restricted",
+    "adjudicated": "ambiguous",
+    "adjudicators": {
+     "adjudicator": "restricted",
+     "adjudicator2": "disputed"
+    },
+    "class": "ambiguous",
+    "reason_type": "reading"
+   },
+   {
+    "report_year": 1908,
+    "run": "ext-dev1",
+    "agent": "verifier",
+    "agent_status": "unknown",
+    "adjudicated": "ambiguous",
+    "adjudicators": {
+     "adjudicator": "restricted",
+     "adjudicator2": "disputed"
+    },
+    "class": "ambiguous",
+    "reason_type": "reading"
+   },
+   {
+    "report_year": 1909,
+    "run": "ext-dev1",
+    "agent": "extractor",
+    "agent_status": "not_restricted",
+    "adjudicated": "ambiguous",
+    "adjudicators": {
+     "adjudicator": "restricted",
+     "adjudicator2": "disputed"
+    },
+    "class": "ambiguous",
+    "reason_type": "reading"
+   },
+   {
+    "report_year": 1909,
+    "run": "ext-dev1",
+    "agent": "verifier",
+    "agent_status": "unknown",
+    "adjudicated": "ambiguous",
+    "adjudicators": {
+     "adjudicator": "restricted",
+     "adjudicator2": "disputed"
+    },
+    "class": "ambiguous",
+    "reason_type": "reading"
+   },
+   {
+    "report_year": 1910,
+    "run": "ext-dev1",
+    "agent": "extractor",
+    "agent_status": "not_restricted",
+    "adjudicated": "ambiguous",
+    "adjudicators": {
+     "adjudicator": "restricted",
+     "adjudicator2": "disputed"
+    },
+    "class": "ambiguous",
+    "reason_type": "reading"
+   },
+   {
+    "report_year": 1910,
+    "run": "ext-dev1",
+    "agent": "verifier",
+    "agent_status": "unknown",
+    "adjudicated": "ambiguous",
+    "adjudicators": {
+     "adjudicator": "restricted",
+     "adjudicator2": "disputed"
+    },
+    "class": "ambiguous",
+    "reason_type": "reading"
+   },
+   {
+    "report_year": 1911,
+    "run": "ext-dev1",
+    "agent": "extractor",
+    "agent_status": "not_restricted",
+    "adjudicated": "ambiguous",
+    "adjudicators": {
+     "adjudicator": "restricted",
+     "adjudicator2": "disputed"
+    },
+    "class": "ambiguous",
+    "reason_type": "reading"
+   },
+   {
+    "report_year": 1911,
+    "run": "ext-dev1",
+    "agent": "verifier",
+    "agent_status": "unknown",
+    "adjudicated": "ambiguous",
+    "adjudicators": {
+     "adjudicator": "restricted",
+     "adjudicator2": "disputed"
+    },
+    "class": "ambiguous",
+    "reason_type": "reading"
+   },
+   {
+    "report_year": 1912,
+    "run": "ext-dev1",
+    "agent": "extractor",
+    "agent_status": "not_restricted",
+    "adjudicated": "ambiguous",
+    "adjudicators": {
+     "adjudicator": "restricted",
+     "adjudicator2": "disputed"
+    },
+    "class": "ambiguous",
+    "reason_type": "reading"
+   },
+   {
+    "report_year": 1912,
+    "run": "ext-dev1",
+    "agent": "verifier",
+    "agent_status": "unknown",
+    "adjudicated": "ambiguous",
+    "adjudicators": {
+     "adjudicator": "restricted",
+     "adjudicator2": "disputed"
+    },
+    "class": "ambiguous",
+    "reason_type": "reading"
+   },
+   {
+    "report_year": 1913,
+    "run": "ext-dev1",
+    "agent": "extractor",
+    "agent_status": "not_restricted",
+    "adjudicated": "ambiguous",
+    "adjudicators": {
+     "adjudicator": "restricted",
+     "adjudicator2": "disputed"
+    },
+    "class": "ambiguous",
+    "reason_type": "reading"
+   },
+   {
+    "report_year": 1913,
+    "run": "ext-dev1",
+    "agent": "verifier",
+    "agent_status": "unknown",
+    "adjudicated": "ambiguous",
+    "adjudicators": {
+     "adjudicator": "restricted",
+     "adjudicator2": "disputed"
+    },
+    "class": "ambiguous",
+    "reason_type": "reading"
+   },
+   {
+    "report_year": 1914,
+    "run": "ext-dev1",
+    "agent": "extractor",
+    "agent_status": "not_restricted",
+    "adjudicated": "ambiguous",
+    "adjudicators": {
+     "adjudicator": "restricted",
+     "adjudicator2": "disputed"
+    },
+    "class": "ambiguous",
+    "reason_type": "reading"
+   },
+   {
+    "report_year": 1914,
+    "run": "ext-dev1",
+    "agent": "verifier",
+    "agent_status": "unknown",
+    "adjudicated": "ambiguous",
+    "adjudicators": {
+     "adjudicator": "restricted",
+     "adjudicator2": "disputed"
+    },
+    "class": "ambiguous",
+    "reason_type": "reading"
+   },
+   {
+    "report_year": 1915,
+    "run": "ext-dev1",
+    "agent": "extractor",
+    "agent_status": "not_restricted",
+    "adjudicated": "ambiguous",
+    "adjudicators": {
+     "adjudicator": "restricted",
+     "adjudicator2": "disputed"
+    },
+    "class": "ambiguous",
+    "reason_type": "reading"
+   },
+   {
+    "report_year": 1915,
+    "run": "ext-dev1",
+    "agent": "verifier",
+    "agent_status": "unknown",
+    "adjudicated": "ambiguous",
+    "adjudicators": {
+     "adjudicator": "restricted",
+     "adjudicator2": "disputed"
+    },
+    "class": "ambiguous",
+    "reason_type": "reading"
+   },
+   {
+    "report_year": 1916,
+    "run": "ext-dev1",
+    "agent": "extractor",
+    "agent_status": "not_restricted",
+    "adjudicated": "ambiguous",
+    "adjudicators": {
+     "adjudicator": "restricted",
+     "adjudicator2": "disputed"
+    },
+    "class": "ambiguous",
+    "reason_type": "reading"
+   },
+   {
+    "report_year": 1916,
+    "run": "ext-dev1",
+    "agent": "verifier",
+    "agent_status": "unknown",
+    "adjudicated": "ambiguous",
+    "adjudicators": {
+     "adjudicator": "restricted",
+     "adjudicator2": "disputed"
+    },
+    "class": "ambiguous",
+    "reason_type": "reading"
+   },
+   {
+    "report_year": 1917,
+    "run": "ext-dev1",
+    "agent": "extractor",
+    "agent_status": "not_restricted",
+    "adjudicated": "ambiguous",
+    "adjudicators": {
+     "adjudicator": "restricted",
+     "adjudicator2": "disputed"
+    },
+    "class": "ambiguous",
+    "reason_type": "reading"
+   },
+   {
+    "report_year": 1917,
+    "run": "ext-dev1",
+    "agent": "verifier",
+    "agent_status": "unknown",
+    "adjudicated": "ambiguous",
+    "adjudicators": {
+     "adjudicator": "restricted",
+     "adjudicator2": "disputed"
+    },
+    "class": "ambiguous",
+    "reason_type": "reading"
+   },
+   {
+    "report_year": 1918,
+    "run": "ext-dev1",
+    "agent": "extractor",
+    "agent_status": "not_restricted",
+    "adjudicated": "ambiguous",
+    "adjudicators": {
+     "adjudicator": "restricted",
+     "adjudicator2": "disputed"
+    },
+    "class": "ambiguous",
+    "reason_type": "reading"
+   },
+   {
+    "report_year": 1918,
+    "run": "ext-dev1",
+    "agent": "verifier",
+    "agent_status": "unknown",
+    "adjudicated": "ambiguous",
+    "adjudicators": {
+     "adjudicator": "restricted",
+     "adjudicator2": "disputed"
+    },
+    "class": "ambiguous",
+    "reason_type": "reading"
+   },
+   {
+    "report_year": 1919,
+    "run": "ext-dev1",
+    "agent": "extractor",
+    "agent_status": "not_restricted",
+    "adjudicated": "ambiguous",
+    "adjudicators": {
+     "adjudicator": "restricted",
+     "adjudicator2": "disputed"
+    },
+    "class": "ambiguous",
+    "reason_type": "reading"
+   },
+   {
+    "report_year": 1919,
+    "run": "ext-dev1",
+    "agent": "verifier",
+    "agent_status": "unknown",
+    "adjudicated": "ambiguous",
+    "adjudicators": {
+     "adjudicator": "restricted",
+     "adjudicator2": "disputed"
+    },
+    "class": "ambiguous",
+    "reason_type": "reading"
+   },
+   {
+    "report_year": 1920,
+    "run": "ext-dev1",
+    "agent": "extractor",
+    "agent_status": "not_restricted",
+    "adjudicated": "ambiguous",
+    "adjudicators": {
+     "adjudicator": "restricted",
+     "adjudicator2": "disputed"
+    },
+    "class": "ambiguous",
+    "reason_type": "reading"
+   },
+   {
+    "report_year": 1920,
+    "run": "ext-dev1",
+    "agent": "verifier",
+    "agent_status": "unknown",
+    "adjudicated": "ambiguous",
+    "adjudicators": {
+     "adjudicator": "restricted",
+     "adjudicator2": "disputed"
+    },
+    "class": "ambiguous",
+    "reason_type": "reading"
+   },
+   {
+    "report_year": 1921,
+    "run": "ext-dev1",
+    "agent": "extractor",
+    "agent_status": "not_restricted",
+    "adjudicated": "ambiguous",
+    "adjudicators": {
+     "adjudicator": "restricted",
+     "adjudicator2": "disputed"
+    },
+    "class": "ambiguous",
+    "reason_type": "reading"
+   },
+   {
+    "report_year": 1921,
+    "run": "ext-dev1",
+    "agent": "verifier",
+    "agent_status": "unknown",
+    "adjudicated": "ambiguous",
+    "adjudicators": {
+     "adjudicator": "restricted",
+     "adjudicator2": "disputed"
+    },
+    "class": "ambiguous",
+    "reason_type": "reading"
+   },
+   {
+    "report_year": 1922,
+    "run": "ext-dev1",
+    "agent": "extractor",
+    "agent_status": "not_restricted",
+    "adjudicated": "ambiguous",
+    "adjudicators": {
+     "adjudicator": "restricted",
+     "adjudicator2": "disputed"
+    },
+    "class": "ambiguous",
+    "reason_type": "reading"
+   },
+   {
+    "report_year": 1922,
+    "run": "ext-dev1",
+    "agent": "verifier",
+    "agent_status": "unknown",
+    "adjudicated": "ambiguous",
+    "adjudicators": {
+     "adjudicator": "restricted",
+     "adjudicator2": "disputed"
+    },
+    "class": "ambiguous",
+    "reason_type": "reading"
+   },
+   {
+    "report_year": 1923,
+    "run": "ext-dev1",
+    "agent": "extractor",
+    "agent_status": "not_restricted",
+    "adjudicated": "ambiguous",
+    "adjudicators": {
+     "adjudicator": "restricted",
+     "adjudicator2": "disputed"
+    },
+    "class": "ambiguous",
+    "reason_type": "reading"
+   },
+   {
+    "report_year": 1923,
+    "run": "ext-dev1",
+    "agent": "verifier",
+    "agent_status": "unknown",
+    "adjudicated": "ambiguous",
+    "adjudicators": {
+     "adjudicator": "restricted",
+     "adjudicator2": "disputed"
+    },
+    "class": "ambiguous",
+    "reason_type": "reading"
+   },
+   {
+    "report_year": 1924,
+    "run": "ext-dev1",
+    "agent": "extractor",
+    "agent_status": "not_restricted",
+    "adjudicated": "ambiguous",
+    "adjudicators": {
+     "adjudicator": "restricted",
+     "adjudicator2": "disputed"
+    },
+    "class": "ambiguous",
+    "reason_type": "reading"
+   },
+   {
+    "report_year": 1924,
+    "run": "ext-dev1",
+    "agent": "verifier",
+    "agent_status": "unknown",
+    "adjudicated": "ambiguous",
+    "adjudicators": {
+     "adjudicator": "restricted",
+     "adjudicator2": "disputed"
+    },
+    "class": "ambiguous",
+    "reason_type": "reading"
+   },
+   {
+    "report_year": 1925,
+    "run": "ext-dev1",
+    "agent": "extractor",
+    "agent_status": "not_restricted",
+    "adjudicated": "ambiguous",
+    "adjudicators": {
+     "adjudicator": "restricted",
+     "adjudicator2": "disputed"
+    },
+    "class": "ambiguous",
+    "reason_type": "reading"
+   },
+   {
+    "report_year": 1925,
+    "run": "ext-dev1",
+    "agent": "verifier",
+    "agent_status": "unknown",
+    "adjudicated": "ambiguous",
+    "adjudicators": {
+     "adjudicator": "restricted",
+     "adjudicator2": "disputed"
+    },
+    "class": "ambiguous",
+    "reason_type": "reading"
+   },
+   {
+    "report_year": 1926,
+    "run": "ext-dev1",
+    "agent": "extractor",
+    "agent_status": "not_restricted",
+    "adjudicated": "ambiguous",
+    "adjudicators": {
+     "adjudicator": "restricted",
+     "adjudicator2": "disputed"
+    },
+    "class": "ambiguous",
+    "reason_type": "reading"
+   },
+   {
+    "report_year": 1926,
+    "run": "ext-dev1",
+    "agent": "verifier",
+    "agent_status": "unknown",
+    "adjudicated": "ambiguous",
+    "adjudicators": {
+     "adjudicator": "restricted",
+     "adjudicator2": "disputed"
+    },
+    "class": "ambiguous",
+    "reason_type": "reading"
+   },
+   {
+    "report_year": 1927,
+    "run": "ext-dev1",
+    "agent": "extractor",
+    "agent_status": "not_restricted",
+    "adjudicated": "ambiguous",
+    "adjudicators": {
+     "adjudicator": "restricted",
+     "adjudicator2": "disputed"
+    },
+    "class": "ambiguous",
+    "reason_type": "reading"
+   },
+   {
+    "report_year": 1927,
+    "run": "ext-dev1",
+    "agent": "verifier",
+    "agent_status": "unknown",
+    "adjudicated": "ambiguous",
+    "adjudicators": {
+     "adjudicator": "restricted",
+     "adjudicator2": "disputed"
+    },
+    "class": "ambiguous",
+    "reason_type": "reading"
+   },
+   {
+    "report_year": 1928,
+    "run": "ext-dev1",
+    "agent": "extractor",
+    "agent_status": "not_restricted",
+    "adjudicated": "ambiguous",
+    "adjudicators": {
+     "adjudicator": "restricted",
+     "adjudicator2": "disputed"
+    },
+    "class": "ambiguous",
+    "reason_type": "reading"
+   },
+   {
+    "report_year": 1928,
+    "run": "ext-dev1",
+    "agent": "verifier",
+    "agent_status": "unknown",
+    "adjudicated": "ambiguous",
+    "adjudicators": {
+     "adjudicator": "restricted",
+     "adjudicator2": "disputed"
+    },
+    "class": "ambiguous",
+    "reason_type": "reading"
+   },
+   {
+    "report_year": 1929,
+    "run": "ext-dev1",
+    "agent": "extractor",
+    "agent_status": "not_restricted",
+    "adjudicated": "ambiguous",
+    "adjudicators": {
+     "adjudicator": "restricted",
+     "adjudicator2": "disputed"
+    },
+    "class": "ambiguous",
+    "reason_type": "reading"
+   },
+   {
+    "report_year": 1929,
+    "run": "ext-dev1",
+    "agent": "verifier",
+    "agent_status": "unknown",
+    "adjudicated": "ambiguous",
+    "adjudicators": {
+     "adjudicator": "restricted",
+     "adjudicator2": "disputed"
+    },
+    "class": "ambiguous",
+    "reason_type": "reading"
+   },
+   {
+    "report_year": 1930,
+    "run": "ext-dev1",
+    "agent": "extractor",
+    "agent_status": "not_restricted",
+    "adjudicated": "ambiguous",
+    "adjudicators": {
+     "adjudicator": "restricted",
+     "adjudicator2": "disputed"
+    },
+    "class": "ambiguous",
+    "reason_type": "reading"
+   },
+   {
+    "report_year": 1930,
+    "run": "ext-dev1",
+    "agent": "verifier",
+    "agent_status": "unknown",
+    "adjudicated": "ambiguous",
+    "adjudicators": {
+     "adjudicator": "restricted",
+     "adjudicator2": "disputed"
+    },
+    "class": "ambiguous",
+    "reason_type": "reading"
+   },
+   {
+    "report_year": 1931,
+    "run": "ext-dev1",
+    "agent": "extractor",
+    "agent_status": "not_restricted",
+    "adjudicated": "ambiguous",
+    "adjudicators": {
+     "adjudicator": "restricted",
+     "adjudicator2": "disputed"
+    },
+    "class": "ambiguous",
+    "reason_type": "reading"
+   },
+   {
+    "report_year": 1931,
+    "run": "ext-dev1",
+    "agent": "verifier",
+    "agent_status": "unknown",
+    "adjudicated": "ambiguous",
+    "adjudicators": {
+     "adjudicator": "restricted",
+     "adjudicator2": "disputed"
+    },
+    "class": "ambiguous",
+    "reason_type": "reading"
+   },
+   {
+    "report_year": 1932,
+    "run": "ext-dev1",
+    "agent": "extractor",
+    "agent_status": "not_restricted",
+    "adjudicated": "ambiguous",
+    "adjudicators": {
+     "adjudicator": "restricted",
+     "adjudicator2": "disputed"
+    },
+    "class": "ambiguous",
+    "reason_type": "reading"
+   },
+   {
+    "report_year": 1932,
+    "run": "ext-dev1",
+    "agent": "verifier",
+    "agent_status": "unknown",
+    "adjudicated": "ambiguous",
+    "adjudicators": {
+     "adjudicator": "restricted",
+     "adjudicator2": "disputed"
+    },
+    "class": "ambiguous",
+    "reason_type": "reading"
+   },
+   {
+    "report_year": 1933,
+    "run": "ext-dev1",
+    "agent": "extractor",
+    "agent_status": "not_restricted",
+    "adjudicated": "ambiguous",
+    "adjudicators": {
+     "adjudicator": "restricted",
+     "adjudicator2": "disputed"
+    },
+    "class": "ambiguous",
+    "reason_type": "reading"
+   },
+   {
+    "report_year": 1933,
+    "run": "ext-dev1",
+    "agent": "verifier",
+    "agent_status": "unknown",
+    "adjudicated": "ambiguous",
+    "adjudicators": {
+     "adjudicator": "restricted",
+     "adjudicator2": "disputed"
+    },
+    "class": "ambiguous",
+    "reason_type": "reading"
+   },
+   {
+    "report_year": 1934,
+    "run": "ext-dev1",
+    "agent": "extractor",
+    "agent_status": "not_restricted",
+    "adjudicated": "ambiguous",
+    "adjudicators": {
+     "adjudicator": "restricted",
+     "adjudicator2": "disputed"
+    },
+    "class": "ambiguous",
+    "reason_type": "reading"
+   },
+   {
+    "report_year": 1934,
+    "run": "ext-dev1",
+    "agent": "verifier",
+    "agent_status": "unknown",
+    "adjudicated": "ambiguous",
+    "adjudicators": {
+     "adjudicator": "restricted",
+     "adjudicator2": "disputed"
+    },
+    "class": "ambiguous",
+    "reason_type": "reading"
+   },
+   {
+    "report_year": 1935,
+    "run": "ext-dev1",
+    "agent": "extractor",
+    "agent_status": "not_restricted",
+    "adjudicated": "ambiguous",
+    "adjudicators": {
+     "adjudicator": "restricted",
+     "adjudicator2": "disputed"
+    },
+    "class": "ambiguous",
+    "reason_type": "reading"
+   },
+   {
+    "report_year": 1935,
+    "run": "ext-dev1",
+    "agent": "verifier",
+    "agent_status": "unknown",
+    "adjudicated": "ambiguous",
+    "adjudicators": {
+     "adjudicator": "restricted",
+     "adjudicator2": "disputed"
+    },
+    "class": "ambiguous",
+    "reason_type": "reading"
+   },
+   {
+    "report_year": 1936,
+    "run": "ext-dev1",
+    "agent": "extractor",
+    "agent_status": "not_restricted",
+    "adjudicated": "ambiguous",
+    "adjudicators": {
+     "adjudicator": "restricted",
+     "adjudicator2": "disputed"
+    },
+    "class": "ambiguous",
+    "reason_type": "reading"
+   },
+   {
+    "report_year": 1936,
+    "run": "ext-dev1",
+    "agent": "verifier",
+    "agent_status": "unknown",
+    "adjudicated": "ambiguous",
+    "adjudicators": {
+     "adjudicator": "restricted",
+     "adjudicator2": "disputed"
+    },
+    "class": "ambiguous",
+    "reason_type": "reading"
+   },
+   {
+    "report_year": 1937,
+    "run": "ext-dev1",
+    "agent": "extractor",
+    "agent_status": "not_restricted",
+    "adjudicated": "ambiguous",
+    "adjudicators": {
+     "adjudicator": "restricted",
+     "adjudicator2": "disputed"
+    },
+    "class": "ambiguous",
+    "reason_type": "reading"
+   },
+   {
+    "report_year": 1937,
+    "run": "ext-dev1",
+    "agent": "verifier",
+    "agent_status": "unknown",
+    "adjudicated": "ambiguous",
+    "adjudicators": {
+     "adjudicator": "restricted",
+     "adjudicator2": "disputed"
+    },
+    "class": "ambiguous",
+    "reason_type": "reading"
+   },
+   {
+    "report_year": 1938,
+    "run": "ext-dev1",
+    "agent": "extractor",
+    "agent_status": "not_restricted",
+    "adjudicated": "ambiguous",
+    "adjudicators": {
+     "adjudicator": "restricted",
+     "adjudicator2": "disputed"
+    },
+    "class": "ambiguous",
+    "reason_type": "reading"
+   },
+   {
+    "report_year": 1938,
+    "run": "ext-dev1",
+    "agent": "verifier",
+    "agent_status": "unknown",
+    "adjudicated": "ambiguous",
+    "adjudicators": {
+     "adjudicator": "restricted",
+     "adjudicator2": "disputed"
+    },
+    "class": "ambiguous",
+    "reason_type": "reading"
+   },
+   {
+    "report_year": 1939,
+    "run": "ext-dev1",
+    "agent": "extractor",
+    "agent_status": "not_restricted",
+    "adjudicated": "ambiguous",
+    "adjudicators": {
+     "adjudicator": "restricted",
+     "adjudicator2": "disputed"
+    },
+    "class": "ambiguous",
+    "reason_type": "reading"
+   },
+   {
+    "report_year": 1939,
+    "run": "ext-dev1",
+    "agent": "verifier",
+    "agent_status": "unknown",
+    "adjudicated": "ambiguous",
+    "adjudicators": {
+     "adjudicator": "restricted",
+     "adjudicator2": "disputed"
+    },
+    "class": "ambiguous",
+    "reason_type": "reading"
+   },
+   {
+    "report_year": 1940,
+    "run": "ext-dev1",
+    "agent": "extractor",
+    "agent_status": "not_restricted",
+    "adjudicated": "ambiguous",
+    "adjudicators": {
+     "adjudicator": "restricted",
+     "adjudicator2": "disputed"
+    },
+    "class": "ambiguous",
+    "reason_type": "reading"
+   },
+   {
+    "report_year": 1940,
+    "run": "ext-dev1",
+    "agent": "verifier",
+    "agent_status": "unknown",
+    "adjudicated": "ambiguous",
+    "adjudicators": {
+     "adjudicator": "restricted",
+     "adjudicator2": "disputed"
+    },
+    "class": "ambiguous",
+    "reason_type": "reading"
+   },
+   {
+    "report_year": 1941,
+    "run": "ext-dev1",
+    "agent": "extractor",
+    "agent_status": "not_restricted",
+    "adjudicated": "ambiguous",
+    "adjudicators": {
+     "adjudicator": "restricted",
+     "adjudicator2": "disputed"
+    },
+    "class": "ambiguous",
+    "reason_type": "reading"
+   },
+   {
+    "report_year": 1941,
+    "run": "ext-dev1",
+    "agent": "verifier",
+    "agent_status": "unknown",
+    "adjudicated": "ambiguous",
+    "adjudicators": {
+     "adjudicator": "restricted",
+     "adjudicator2": "disputed"
+    },
+    "class": "ambiguous",
+    "reason_type": "reading"
+   },
+   {
+    "report_year": 1942,
+    "run": "ext-dev1",
+    "agent": "extractor",
+    "agent_status": "not_restricted",
+    "adjudicated": "ambiguous",
+    "adjudicators": {
+     "adjudicator": "restricted",
+     "adjudicator2": "disputed"
+    },
+    "class": "ambiguous",
+    "reason_type": "reading"
+   },
+   {
+    "report_year": 1942,
+    "run": "ext-dev1",
+    "agent": "verifier",
+    "agent_status": "unknown",
+    "adjudicated": "ambiguous",
+    "adjudicators": {
+     "adjudicator": "restricted",
+     "adjudicator2": "disputed"
+    },
+    "class": "ambiguous",
+    "reason_type": "reading"
+   },
+   {
+    "report_year": 1943,
+    "run": "ext-dev1",
+    "agent": "extractor",
+    "agent_status": "not_restricted",
+    "adjudicated": "ambiguous",
+    "adjudicators": {
+     "adjudicator": "restricted",
+     "adjudicator2": "disputed"
+    },
+    "class": "ambiguous",
+    "reason_type": "reading"
+   },
+   {
+    "report_year": 1943,
+    "run": "ext-dev1",
+    "agent": "verifier",
+    "agent_status": "unknown",
+    "adjudicated": "ambiguous",
+    "adjudicators": {
+     "adjudicator": "restricted",
+     "adjudicator2": "disputed"
+    },
+    "class": "ambiguous",
+    "reason_type": "reading"
+   },
+   {
+    "report_year": 1944,
+    "run": "ext-dev1",
+    "agent": "extractor",
+    "agent_status": "not_restricted",
+    "adjudicated": "ambiguous",
+    "adjudicators": {
+     "adjudicator": "restricted",
+     "adjudicator2": "disputed"
+    },
+    "class": "ambiguous",
+    "reason_type": "reading"
+   },
+   {
+    "report_year": 1944,
+    "run": "ext-dev1",
+    "agent": "verifier",
+    "agent_status": "unknown",
+    "adjudicated": "ambiguous",
+    "adjudicators": {
+     "adjudicator": "restricted",
+     "adjudicator2": "disputed"
+    },
+    "class": "ambiguous",
+    "reason_type": "reading"
+   },
+   {
+    "report_year": 1945,
+    "run": "ext-dev1",
+    "agent": "extractor",
+    "agent_status": "not_restricted",
+    "adjudicated": "ambiguous",
+    "adjudicators": {
+     "adjudicator": "restricted",
+     "adjudicator2": "disputed"
+    },
+    "class": "ambiguous",
+    "reason_type": "reading"
+   },
+   {
+    "report_year": 1945,
+    "run": "ext-dev1",
+    "agent": "verifier",
+    "agent_status": "unknown",
+    "adjudicated": "ambiguous",
+    "adjudicators": {
+     "adjudicator": "restricted",
+     "adjudicator2": "disputed"
+    },
+    "class": "ambiguous",
+    "reason_type": "reading"
+   },
+   {
+    "report_year": 1946,
+    "run": "ext-dev1",
+    "agent": "extractor",
+    "agent_status": "not_restricted",
+    "adjudicated": "ambiguous",
+    "adjudicators": {
+     "adjudicator": "restricted",
+     "adjudicator2": "disputed"
+    },
+    "class": "ambiguous",
+    "reason_type": "reading"
+   },
+   {
+    "report_year": 1946,
+    "run": "ext-dev1",
+    "agent": "verifier",
+    "agent_status": "unknown",
+    "adjudicated": "ambiguous",
+    "adjudicators": {
+     "adjudicator": "restricted",
+     "adjudicator2": "disputed"
+    },
+    "class": "ambiguous",
+    "reason_type": "reading"
+   },
+   {
+    "report_year": 1947,
+    "run": "ext-dev1",
+    "agent": "extractor",
+    "agent_status": "not_restricted",
+    "adjudicated": "ambiguous",
+    "adjudicators": {
+     "adjudicator": "restricted",
+     "adjudicator2": "disputed"
+    },
+    "class": "ambiguous",
+    "reason_type": "reading"
+   },
+   {
+    "report_year": 1947,
+    "run": "ext-dev1",
+    "agent": "verifier",
+    "agent_status": "unknown",
+    "adjudicated": "ambiguous",
+    "adjudicators": {
+     "adjudicator": "restricted",
+     "adjudicator2": "disputed"
+    },
+    "class": "ambiguous",
+    "reason_type": "reading"
+   },
+   {
+    "report_year": 1948,
+    "run": "ext-dev1",
+    "agent": "extractor",
+    "agent_status": "not_restricted",
+    "adjudicated": "ambiguous",
+    "adjudicators": {
+     "adjudicator": "restricted",
+     "adjudicator2": "disputed"
+    },
+    "class": "ambiguous",
+    "reason_type": "reading"
+   },
+   {
+    "report_year": 1948,
+    "run": "ext-dev1",
+    "agent": "verifier",
+    "agent_status": "unknown",
+    "adjudicated": "ambiguous",
+    "adjudicators": {
+     "adjudicator": "restricted",
+     "adjudicator2": "disputed"
+    },
+    "class": "ambiguous",
+    "reason_type": "reading"
+   },
+   {
+    "report_year": 1949,
+    "run": "ext-dev1",
+    "agent": "extractor",
+    "agent_status": "not_restricted",
+    "adjudicated": "ambiguous",
+    "adjudicators": {
+     "adjudicator": "restricted",
+     "adjudicator2": "disputed"
+    },
+    "class": "ambiguous",
+    "reason_type": "reading"
+   },
+   {
+    "report_year": 1949,
+    "run": "ext-dev1",
+    "agent": "verifier",
+    "agent_status": "unknown",
+    "adjudicated": "ambiguous",
+    "adjudicators": {
+     "adjudicator": "restricted",
+     "adjudicator2": "disputed"
+    },
+    "class": "ambiguous",
+    "reason_type": "reading"
+   },
+   {
+    "report_year": 1950,
+    "run": "ext-dev1",
+    "agent": "extractor",
+    "agent_status": "not_restricted",
+    "adjudicated": "ambiguous",
+    "adjudicators": {
+     "adjudicator": "restricted",
+     "adjudicator2": "disputed"
+    },
+    "class": "ambiguous",
+    "reason_type": "reading"
+   },
+   {
+    "report_year": 1950,
+    "run": "ext-dev1",
+    "agent": "verifier",
+    "agent_status": "unknown",
+    "adjudicated": "ambiguous",
+    "adjudicators": {
+     "adjudicator": "restricted",
+     "adjudicator2": "disputed"
+    },
+    "class": "ambiguous",
+    "reason_type": "reading"
+   },
+   {
+    "report_year": 1951,
+    "run": "ext-dev1",
+    "agent": "extractor",
+    "agent_status": "not_restricted",
+    "adjudicated": "ambiguous",
+    "adjudicators": {
+     "adjudicator": "restricted",
+     "adjudicator2": "disputed"
+    },
+    "class": "ambiguous",
+    "reason_type": "reading"
+   },
+   {
+    "report_year": 1951,
+    "run": "ext-dev1",
+    "agent": "verifier",
+    "agent_status": "unknown",
+    "adjudicated": "ambiguous",
+    "adjudicators": {
+     "adjudicator": "restricted",
+     "adjudicator2": "disputed"
+    },
+    "class": "ambiguous",
+    "reason_type": "reading"
+   },
+   {
+    "report_year": 1952,
+    "run": "ext-dev1",
+    "agent": "extractor",
+    "agent_status": "not_restricted",
+    "adjudicated": "ambiguous",
+    "adjudicators": {
+     "adjudicator": "restricted",
+     "adjudicator2": "disputed"
+    },
+    "class": "ambiguous",
+    "reason_type": "reading"
+   },
+   {
+    "report_year": 1952,
+    "run": "ext-dev1",
+    "agent": "verifier",
+    "agent_status": "unknown",
+    "adjudicated": "ambiguous",
+    "adjudicators": {
+     "adjudicator": "restricted",
+     "adjudicator2": "disputed"
+    },
+    "class": "ambiguous",
+    "reason_type": "reading"
+   },
+   {
+    "report_year": 1953,
+    "run": "ext-dev1",
+    "agent": "extractor",
+    "agent_status": "not_restricted",
+    "adjudicated": "ambiguous",
+    "adjudicators": {
+     "adjudicator": "restricted",
+     "adjudicator2": "disputed"
+    },
+    "class": "ambiguous",
+    "reason_type": "reading"
+   },
+   {
+    "report_year": 1953,
+    "run": "ext-dev1",
+    "agent": "verifier",
+    "agent_status": "unknown",
+    "adjudicated": "ambiguous",
+    "adjudicators": {
+     "adjudicator": "restricted",
+     "adjudicator2": "disputed"
+    },
+    "class": "ambiguous",
+    "reason_type": "reading"
+   },
+   {
+    "report_year": 1954,
+    "run": "ext-dev1",
+    "agent": "extractor",
+    "agent_status": "not_restricted",
+    "adjudicated": "ambiguous",
+    "adjudicators": {
+     "adjudicator": "restricted",
+     "adjudicator2": "disputed"
+    },
+    "class": "ambiguous",
+    "reason_type": "reading"
+   },
+   {
+    "report_year": 1954,
+    "run": "ext-dev1",
+    "agent": "verifier",
+    "agent_status": "unknown",
+    "adjudicated": "ambiguous",
+    "adjudicators": {
+     "adjudicator": "restricted",
+     "adjudicator2": "disputed"
+    },
+    "class": "ambiguous",
+    "reason_type": "reading"
+   },
+   {
+    "report_year": 1955,
+    "run": "ext-dev1",
+    "agent": "extractor",
+    "agent_status": "not_restricted",
+    "adjudicated": "ambiguous",
+    "adjudicators": {
+     "adjudicator": "restricted",
+     "adjudicator2": "disputed"
+    },
+    "class": "ambiguous",
+    "reason_type": "reading"
+   },
+   {
+    "report_year": 1955,
+    "run": "ext-dev1",
+    "agent": "verifier",
+    "agent_status": "unknown",
+    "adjudicated": "ambiguous",
+    "adjudicators": {
+     "adjudicator": "restricted",
+     "adjudicator2": "disputed"
+    },
+    "class": "ambiguous",
+    "reason_type": "reading"
+   },
+   {
+    "report_year": 1956,
+    "run": "ext-dev1",
+    "agent": "extractor",
+    "agent_status": "not_restricted",
+    "adjudicated": "ambiguous",
+    "adjudicators": {
+     "adjudicator": "restricted",
+     "adjudicator2": "disputed"
+    },
+    "class": "ambiguous",
+    "reason_type": "reading"
+   },
+   {
+    "report_year": 1956,
+    "run": "ext-dev1",
+    "agent": "verifier",
+    "agent_status": "unknown",
+    "adjudicated": "ambiguous",
+    "adjudicators": {
+     "adjudicator": "restricted",
+     "adjudicator2": "disputed"
+    },
+    "class": "ambiguous",
+    "reason_type": "reading"
+   },
+   {
+    "report_year": 1957,
+    "run": "ext-dev1",
+    "agent": "extractor",
+    "agent_status": "not_restricted",
+    "adjudicated": "ambiguous",
+    "adjudicators": {
+     "adjudicator": "restricted",
+     "adjudicator2": "disputed"
+    },
+    "class": "ambiguous",
+    "reason_type": "reading"
+   },
+   {
+    "report_year": 1957,
+    "run": "ext-dev1",
+    "agent": "verifier",
+    "agent_status": "unknown",
+    "adjudicated": "ambiguous",
+    "adjudicators": {
+     "adjudicator": "restricted",
+     "adjudicator2": "disputed"
+    },
+    "class": "ambiguous",
+    "reason_type": "reading"
+   },
+   {
+    "report_year": 1958,
+    "run": "ext-dev1",
+    "agent": "extractor",
+    "agent_status": "not_restricted",
+    "adjudicated": "ambiguous",
+    "adjudicators": {
+     "adjudicator": "restricted",
+     "adjudicator2": "disputed"
+    },
+    "class": "ambiguous",
+    "reason_type": "reading"
+   },
+   {
+    "report_year": 1958,
+    "run": "ext-dev1",
+    "agent": "verifier",
+    "agent_status": "unknown",
+    "adjudicated": "ambiguous",
+    "adjudicators": {
+     "adjudicator": "restricted",
+     "adjudicator2": "disputed"
+    },
+    "class": "ambiguous",
+    "reason_type": "reading"
+   },
+   {
+    "report_year": 1959,
+    "run": "ext-dev1",
+    "agent": "extractor",
+    "agent_status": "not_restricted",
+    "adjudicated": "ambiguous",
+    "adjudicators": {
+     "adjudicator": "restricted",
+     "adjudicator2": "disputed"
+    },
+    "class": "ambiguous",
+    "reason_type": "reading"
+   },
+   {
+    "report_year": 1959,
+    "run": "ext-dev1",
+    "agent": "verifier",
+    "agent_status": "unknown",
+    "adjudicated": "ambiguous",
+    "adjudicators": {
+     "adjudicator": "restricted",
+     "adjudicator2": "disputed"
+    },
+    "class": "ambiguous",
+    "reason_type": "reading"
+   },
+   {
+    "report_year": 1960,
+    "run": "ext-dev1",
+    "agent": "extractor",
+    "agent_status": "not_restricted",
+    "adjudicated": "ambiguous",
+    "adjudicators": {
+     "adjudicator": "restricted",
+     "adjudicator2": "disputed"
+    },
+    "class": "ambiguous",
+    "reason_type": "reading"
+   },
+   {
+    "report_year": 1960,
+    "run": "ext-dev1",
+    "agent": "verifier",
+    "agent_status": "unknown",
+    "adjudicated": "ambiguous",
+    "adjudicators": {
+     "adjudicator": "restricted",
+     "adjudicator2": "disputed"
+    },
+    "class": "ambiguous",
+    "reason_type": "reading"
+   },
+   {
+    "report_year": 1961,
+    "run": "ext-dev1",
+    "agent": "extractor",
+    "agent_status": "not_restricted",
+    "adjudicated": "ambiguous",
+    "adjudicators": {
+     "adjudicator": "restricted",
+     "adjudicator2": "disputed"
+    },
+    "class": "ambiguous",
+    "reason_type": "reading"
+   },
+   {
+    "report_year": 1961,
+    "run": "ext-dev1",
+    "agent": "verifier",
+    "agent_status": "unknown",
+    "adjudicated": "ambiguous",
+    "adjudicators": {
+     "adjudicator": "restricted",
+     "adjudicator2": "disputed"
+    },
+    "class": "ambiguous",
+    "reason_type": "reading"
+   },
+   {
+    "report_year": 1962,
+    "run": "ext-dev1",
+    "agent": "extractor",
+    "agent_status": "not_restricted",
+    "adjudicated": "ambiguous",
+    "adjudicators": {
+     "adjudicator": "restricted",
+     "adjudicator2": "disputed"
+    },
+    "class": "ambiguous",
+    "reason_type": "reading"
+   },
+   {
+    "report_year": 1962,
+    "run": "ext-dev1",
+    "agent": "verifier",
+    "agent_status": "unknown",
+    "adjudicated": "ambiguous",
+    "adjudicators": {
+     "adjudicator": "restricted",
+     "adjudicator2": "disputed"
+    },
+    "class": "ambiguous",
+    "reason_type": "reading"
+   },
+   {
+    "report_year": 1963,
+    "run": "ext-dev1",
+    "agent": "extractor",
+    "agent_status": "not_restricted",
+    "adjudicated": "ambiguous",
+    "adjudicators": {
+     "adjudicator": "restricted",
+     "adjudicator2": "disputed"
+    },
+    "class": "ambiguous",
+    "reason_type": "reading"
+   },
+   {
+    "report_year": 1963,
+    "run": "ext-dev1",
+    "agent": "verifier",
+    "agent_status": "unknown",
+    "adjudicated": "ambiguous",
+    "adjudicators": {
+     "adjudicator": "restricted",
+     "adjudicator2": "disputed"
+    },
+    "class": "ambiguous",
+    "reason_type": "reading"
+   },
+   {
+    "report_year": 1964,
+    "run": "ext-dev1",
+    "agent": "extractor",
+    "agent_status": "not_restricted",
+    "adjudicated": "ambiguous",
+    "adjudicators": {
+     "adjudicator": "restricted",
+     "adjudicator2": "disputed"
+    },
+    "class": "ambiguous",
+    "reason_type": "reading"
+   },
+   {
+    "report_year": 1964,
+    "run": "ext-dev1",
+    "agent": "verifier",
+    "agent_status": "unknown",
+    "adjudicated": "ambiguous",
+    "adjudicators": {
+     "adjudicator": "restricted",
+     "adjudicator2": "disputed"
+    },
+    "class": "ambiguous",
+    "reason_type": "reading"
+   },
+   {
+    "report_year": 1965,
+    "run": "ext-dev1",
+    "agent": "extractor",
+    "agent_status": "not_restricted",
+    "adjudicated": "ambiguous",
+    "adjudicators": {
+     "adjudicator": "restricted",
+     "adjudicator2": "disputed"
+    },
+    "class": "ambiguous",
+    "reason_type": "reading"
+   },
+   {
+    "report_year": 1965,
+    "run": "ext-dev1",
+    "agent": "verifier",
+    "agent_status": "unknown",
+    "adjudicated": "ambiguous",
+    "adjudicators": {
+     "adjudicator": "restricted",
+     "adjudicator2": "disputed"
+    },
+    "class": "ambiguous",
+    "reason_type": "reading"
+   },
+   {
+    "report_year": 1966,
+    "run": "ext-dev1",
+    "agent": "extractor",
+    "agent_status": "not_restricted",
+    "adjudicated": "ambiguous",
+    "adjudicators": {
+     "adjudicator": "restricted",
+     "adjudicator2": "disputed"
+    },
+    "class": "ambiguous",
+    "reason_type": "reading"
+   },
+   {
+    "report_year": 1966,
+    "run": "ext-dev1",
+    "agent": "verifier",
+    "agent_status": "unknown",
+    "adjudicated": "ambiguous",
+    "adjudicators": {
+     "adjudicator": "restricted",
+     "adjudicator2": "disputed"
+    },
+    "class": "ambiguous",
+    "reason_type": "reading"
+   },
+   {
+    "report_year": 1967,
+    "run": "ext-dev1",
+    "agent": "extractor",
+    "agent_status": "not_restricted",
+    "adjudicated": "ambiguous",
+    "adjudicators": {
+     "adjudicator": "restricted",
+     "adjudicator2": "disputed"
+    },
+    "class": "ambiguous",
+    "reason_type": "reading"
+   },
+   {
+    "report_year": 1967,
+    "run": "ext-dev1",
+    "agent": "verifier",
+    "agent_status": "unknown",
+    "adjudicated": "ambiguous",
+    "adjudicators": {
+     "adjudicator": "restricted",
+     "adjudicator2": "disputed"
+    },
+    "class": "ambiguous",
+    "reason_type": "reading"
+   },
+   {
+    "report_year": 1968,
+    "run": "ext-dev1",
+    "agent": "extractor",
+    "agent_status": "not_restricted",
+    "adjudicated": "ambiguous",
+    "adjudicators": {
+     "adjudicator": "restricted",
+     "adjudicator2": "disputed"
+    },
+    "class": "ambiguous",
+    "reason_type": "reading"
+   },
+   {
+    "report_year": 1968,
+    "run": "ext-dev1",
+    "agent": "verifier",
+    "agent_status": "unknown",
+    "adjudicated": "ambiguous",
+    "adjudicators": {
+     "adjudicator": "restricted",
+     "adjudicator2": "disputed"
+    },
+    "class": "ambiguous",
+    "reason_type": "reading"
+   },
+   {
+    "report_year": 1969,
+    "run": "ext-dev1",
+    "agent": "extractor",
+    "agent_status": "not_restricted",
+    "adjudicated": "ambiguous",
+    "adjudicators": {
+     "adjudicator": "restricted",
+     "adjudicator2": "disputed"
+    },
+    "class": "ambiguous",
+    "reason_type": "reading"
+   },
+   {
+    "report_year": 1969,
+    "run": "ext-dev1",
+    "agent": "verifier",
+    "agent_status": "unknown",
+    "adjudicated": "ambiguous",
+    "adjudicators": {
+     "adjudicator": "restricted",
+     "adjudicator2": "disputed"
+    },
+    "class": "ambiguous",
+    "reason_type": "reading"
+   },
+   {
+    "report_year": 1970,
+    "run": "ext-dev1",
+    "agent": "extractor",
+    "agent_status": "not_restricted",
+    "adjudicated": "ambiguous",
+    "adjudicators": {
+     "adjudicator": "restricted",
+     "adjudicator2": "disputed"
+    },
+    "class": "ambiguous",
+    "reason_type": "reading"
+   },
+   {
+    "report_year": 1970,
+    "run": "ext-dev1",
+    "agent": "verifier",
+    "agent_status": "unknown",
+    "adjudicated": "ambiguous",
+    "adjudicators": {
+     "adjudicator": "restricted",
+     "adjudicator2": "disputed"
+    },
+    "class": "ambiguous",
+    "reason_type": "reading"
+   },
+   {
+    "report_year": 1971,
+    "run": "dev4",
+    "agent": "extractor",
+    "agent_status": "unknown",
+    "adjudicated": "ambiguous",
+    "adjudicators": {
+     "adjudicator": "restricted",
+     "adjudicator2": "disputed"
+    },
+    "class": "ambiguous",
+    "reason_type": "reading"
+   },
+   {
+    "report_year": 1971,
+    "run": "dev4",
+    "agent": "verifier",
+    "agent_status": "restricted",
+    "adjudicated": "ambiguous",
+    "adjudicators": {
+     "adjudicator": "restricted",
+     "adjudicator2": "disputed"
+    },
+    "class": "ambiguous",
+    "reason_type": "reading"
+   },
+   {
+    "report_year": 1972,
+    "run": "dev4",
+    "agent": "extractor",
+    "agent_status": "unknown",
+    "adjudicated": "ambiguous",
+    "adjudicators": {
+     "adjudicator": "restricted",
+     "adjudicator2": "disputed"
+    },
+    "class": "ambiguous",
+    "reason_type": "reading"
+   },
+   {
+    "report_year": 1972,
+    "run": "dev4",
+    "agent": "verifier",
+    "agent_status": "restricted",
+    "adjudicated": "ambiguous",
+    "adjudicators": {
+     "adjudicator": "restricted",
+     "adjudicator2": "disputed"
+    },
+    "class": "ambiguous",
+    "reason_type": "reading"
+   },
+   {
+    "report_year": 1973,
+    "run": "dev4",
+    "agent": "extractor",
+    "agent_status": "unknown",
+    "adjudicated": "ambiguous",
+    "adjudicators": {
+     "adjudicator": "restricted",
+     "adjudicator2": "disputed"
+    },
+    "class": "ambiguous",
+    "reason_type": "reading"
+   },
+   {
+    "report_year": 1973,
+    "run": "dev4",
+    "agent": "verifier",
+    "agent_status": "restricted",
+    "adjudicated": "ambiguous",
+    "adjudicators": {
+     "adjudicator": "restricted",
+     "adjudicator2": "disputed"
+    },
+    "class": "ambiguous",
+    "reason_type": "reading"
+   }
+  ]
+ },
+ "E02": {
+  "country": "India",
+  "key": {
+   "not_restricted": [
+    "extractor"
+   ],
+   "unknown": [
+    "verifier"
+   ],
+   "positions": [
+    {
+     "sources": [
+      "extractor"
+     ],
+     "status": "not_restricted",
+     "basis": "Indian Contract Act 1872, s. 11; East India Act 1797, s. 13; Government of India Act 1915, s. 112; Hindu Marriage Act 1955, s. 9"
+    },
+    {
+     "sources": [
+      "verifier"
+     ],
+     "status": "unknown",
+     "basis": "Bombay Regulation IV of 1827, s. 26; Married Women's Property Act 1874; Indian Contract Act 1872, s. 11"
+    }
+   ],
+   "runs": {
+    "ext-dev1": [
+     1901,
+     1970
+    ]
+   }
+  },
+  "rows": [
+   {
+    "report_year": 1901,
+    "run": "ext-dev1",
+    "agent": "extractor",
+    "agent_status": "not_restricted",
+    "adjudicated": "ambiguous",
+    "adjudicators": {
+     "adjudicator": "not_restricted",
+     "adjudicator2": "disputed"
+    },
+    "class": "ambiguous",
+    "reason_type": "reading"
+   },
+   {
+    "report_year": 1901,
+    "run": "ext-dev1",
+    "agent": "verifier",
+    "agent_status": "unknown",
+    "adjudicated": "ambiguous",
+    "adjudicators": {
+     "adjudicator": "not_restricted",
+     "adjudicator2": "disputed"
+    },
+    "class": "ambiguous",
+    "reason_type": "reading"
+   },
+   {
+    "report_year": 1902,
+    "run": "ext-dev1",
+    "agent": "extractor",
+    "agent_status": "not_restricted",
+    "adjudicated": "ambiguous",
+    "adjudicators": {
+     "adjudicator": "not_restricted",
+     "adjudicator2": "disputed"
+    },
+    "class": "ambiguous",
+    "reason_type": "reading"
+   },
+   {
+    "report_year": 1902,
+    "run": "ext-dev1",
+    "agent": "verifier",
+    "agent_status": "unknown",
+    "adjudicated": "ambiguous",
+    "adjudicators": {
+     "adjudicator": "not_restricted",
+     "adjudicator2": "disputed"
+    },
+    "class": "ambiguous",
+    "reason_type": "reading"
+   },
+   {
+    "report_year": 1903,
+    "run": "ext-dev1",
+    "agent": "extractor",
+    "agent_status": "not_restricted",
+    "adjudicated": "ambiguous",
+    "adjudicators": {
+     "adjudicator": "not_restricted",
+     "adjudicator2": "disputed"
+    },
+    "class": "ambiguous",
+    "reason_type": "reading"
+   },
+   {
+    "report_year": 1903,
+    "run": "ext-dev1",
+    "agent": "verifier",
+    "agent_status": "unknown",
+    "adjudicated": "ambiguous",
+    "adjudicators": {
+     "adjudicator": "not_restricted",
+     "adjudicator2": "disputed"
+    },
+    "class": "ambiguous",
+    "reason_type": "reading"
+   },
+   {
+    "report_year": 1904,
+    "run": "ext-dev1",
+    "agent": "extractor",
+    "agent_status": "not_restricted",
+    "adjudicated": "ambiguous",
+    "adjudicators": {
+     "adjudicator": "not_restricted",
+     "adjudicator2": "disputed"
+    },
+    "class": "ambiguous",
+    "reason_type": "reading"
+   },
+   {
+    "report_year": 1904,
+    "run": "ext-dev1",
+    "agent": "verifier",
+    "agent_status": "unknown",
+    "adjudicated": "ambiguous",
+    "adjudicators": {
+     "adjudicator": "not_restricted",
+     "adjudicator2": "disputed"
+    },
+    "class": "ambiguous",
+    "reason_type": "reading"
+   },
+   {
+    "report_year": 1905,
+    "run": "ext-dev1",
+    "agent": "extractor",
+    "agent_status": "not_restricted",
+    "adjudicated": "ambiguous",
+    "adjudicators": {
+     "adjudicator": "not_restricted",
+     "adjudicator2": "disputed"
+    },
+    "class": "ambiguous",
+    "reason_type": "reading"
+   },
+   {
+    "report_year": 1905,
+    "run": "ext-dev1",
+    "agent": "verifier",
+    "agent_status": "unknown",
+    "adjudicated": "ambiguous",
+    "adjudicators": {
+     "adjudicator": "not_restricted",
+     "adjudicator2": "disputed"
+    },
+    "class": "ambiguous",
+    "reason_type": "reading"
+   },
+   {
+    "report_year": 1906,
+    "run": "ext-dev1",
+    "agent": "extractor",
+    "agent_status": "not_restricted",
+    "adjudicated": "ambiguous",
+    "adjudicators": {
+     "adjudicator": "not_restricted",
+     "adjudicator2": "disputed"
+    },
+    "class": "ambiguous",
+    "reason_type": "reading"
+   },
+   {
+    "report_year": 1906,
+    "run": "ext-dev1",
+    "agent": "verifier",
+    "agent_status": "unknown",
+    "adjudicated": "ambiguous",
+    "adjudicators": {
+     "adjudicator": "not_restricted",
+     "adjudicator2": "disputed"
+    },
+    "class": "ambiguous",
+    "reason_type": "reading"
+   },
+   {
+    "report_year": 1907,
+    "run": "ext-dev1",
+    "agent": "extractor",
+    "agent_status": "not_restricted",
+    "adjudicated": "ambiguous",
+    "adjudicators": {
+     "adjudicator": "not_restricted",
+     "adjudicator2": "disputed"
+    },
+    "class": "ambiguous",
+    "reason_type": "reading"
+   },
+   {
+    "report_year": 1907,
+    "run": "ext-dev1",
+    "agent": "verifier",
+    "agent_status": "unknown",
+    "adjudicated": "ambiguous",
+    "adjudicators": {
+     "adjudicator": "not_restricted",
+     "adjudicator2": "disputed"
+    },
+    "class": "ambiguous",
+    "reason_type": "reading"
+   },
+   {
+    "report_year": 1908,
+    "run": "ext-dev1",
+    "agent": "extractor",
+    "agent_status": "not_restricted",
+    "adjudicated": "ambiguous",
+    "adjudicators": {
+     "adjudicator": "not_restricted",
+     "adjudicator2": "disputed"
+    },
+    "class": "ambiguous",
+    "reason_type": "reading"
+   },
+   {
+    "report_year": 1908,
+    "run": "ext-dev1",
+    "agent": "verifier",
+    "agent_status": "unknown",
+    "adjudicated": "ambiguous",
+    "adjudicators": {
+     "adjudicator": "not_restricted",
+     "adjudicator2": "disputed"
+    },
+    "class": "ambiguous",
+    "reason_type": "reading"
+   },
+   {
+    "report_year": 1909,
+    "run": "ext-dev1",
+    "agent": "extractor",
+    "agent_status": "not_restricted",
+    "adjudicated": "ambiguous",
+    "adjudicators": {
+     "adjudicator": "not_restricted",
+     "adjudicator2": "disputed"
+    },
+    "class": "ambiguous",
+    "reason_type": "reading"
+   },
+   {
+    "report_year": 1909,
+    "run": "ext-dev1",
+    "agent": "verifier",
+    "agent_status": "unknown",
+    "adjudicated": "ambiguous",
+    "adjudicators": {
+     "adjudicator": "not_restricted",
+     "adjudicator2": "disputed"
+    },
+    "class": "ambiguous",
+    "reason_type": "reading"
+   },
+   {
+    "report_year": 1910,
+    "run": "ext-dev1",
+    "agent": "extractor",
+    "agent_status": "not_restricted",
+    "adjudicated": "ambiguous",
+    "adjudicators": {
+     "adjudicator": "not_restricted",
+     "adjudicator2": "disputed"
+    },
+    "class": "ambiguous",
+    "reason_type": "reading"
+   },
+   {
+    "report_year": 1910,
+    "run": "ext-dev1",
+    "agent": "verifier",
+    "agent_status": "unknown",
+    "adjudicated": "ambiguous",
+    "adjudicators": {
+     "adjudicator": "not_restricted",
+     "adjudicator2": "disputed"
+    },
+    "class": "ambiguous",
+    "reason_type": "reading"
+   },
+   {
+    "report_year": 1911,
+    "run": "ext-dev1",
+    "agent": "extractor",
+    "agent_status": "not_restricted",
+    "adjudicated": "ambiguous",
+    "adjudicators": {
+     "adjudicator": "not_restricted",
+     "adjudicator2": "disputed"
+    },
+    "class": "ambiguous",
+    "reason_type": "reading"
+   },
+   {
+    "report_year": 1911,
+    "run": "ext-dev1",
+    "agent": "verifier",
+    "agent_status": "unknown",
+    "adjudicated": "ambiguous",
+    "adjudicators": {
+     "adjudicator": "not_restricted",
+     "adjudicator2": "disputed"
+    },
+    "class": "ambiguous",
+    "reason_type": "reading"
+   },
+   {
+    "report_year": 1912,
+    "run": "ext-dev1",
+    "agent": "extractor",
+    "agent_status": "not_restricted",
+    "adjudicated": "ambiguous",
+    "adjudicators": {
+     "adjudicator": "not_restricted",
+     "adjudicator2": "disputed"
+    },
+    "class": "ambiguous",
+    "reason_type": "reading"
+   },
+   {
+    "report_year": 1912,
+    "run": "ext-dev1",
+    "agent": "verifier",
+    "agent_status": "unknown",
+    "adjudicated": "ambiguous",
+    "adjudicators": {
+     "adjudicator": "not_restricted",
+     "adjudicator2": "disputed"
+    },
+    "class": "ambiguous",
+    "reason_type": "reading"
+   },
+   {
+    "report_year": 1913,
+    "run": "ext-dev1",
+    "agent": "extractor",
+    "agent_status": "not_restricted",
+    "adjudicated": "ambiguous",
+    "adjudicators": {
+     "adjudicator": "not_restricted",
+     "adjudicator2": "disputed"
+    },
+    "class": "ambiguous",
+    "reason_type": "reading"
+   },
+   {
+    "report_year": 1913,
+    "run": "ext-dev1",
+    "agent": "verifier",
+    "agent_status": "unknown",
+    "adjudicated": "ambiguous",
+    "adjudicators": {
+     "adjudicator": "not_restricted",
+     "adjudicator2": "disputed"
+    },
+    "class": "ambiguous",
+    "reason_type": "reading"
+   },
+   {
+    "report_year": 1914,
+    "run": "ext-dev1",
+    "agent": "extractor",
+    "agent_status": "not_restricted",
+    "adjudicated": "ambiguous",
+    "adjudicators": {
+     "adjudicator": "not_restricted",
+     "adjudicator2": "disputed"
+    },
+    "class": "ambiguous",
+    "reason_type": "reading"
+   },
+   {
+    "report_year": 1914,
+    "run": "ext-dev1",
+    "agent": "verifier",
+    "agent_status": "unknown",
+    "adjudicated": "ambiguous",
+    "adjudicators": {
+     "adjudicator": "not_restricted",
+     "adjudicator2": "disputed"
+    },
+    "class": "ambiguous",
+    "reason_type": "reading"
+   },
+   {
+    "report_year": 1915,
+    "run": "ext-dev1",
+    "agent": "extractor",
+    "agent_status": "not_restricted",
+    "adjudicated": "ambiguous",
+    "adjudicators": {
+     "adjudicator": "not_restricted",
+     "adjudicator2": "disputed"
+    },
+    "class": "ambiguous",
+    "reason_type": "reading"
+   },
+   {
+    "report_year": 1915,
+    "run": "ext-dev1",
+    "agent": "verifier",
+    "agent_status": "unknown",
+    "adjudicated": "ambiguous",
+    "adjudicators": {
+     "adjudicator": "not_restricted",
+     "adjudicator2": "disputed"
+    },
+    "class": "ambiguous",
+    "reason_type": "reading"
+   },
+   {
+    "report_year": 1916,
+    "run": "ext-dev1",
+    "agent": "extractor",
+    "agent_status": "not_restricted",
+    "adjudicated": "ambiguous",
+    "adjudicators": {
+     "adjudicator": "not_restricted",
+     "adjudicator2": "disputed"
+    },
+    "class": "ambiguous",
+    "reason_type": "reading"
+   },
+   {
+    "report_year": 1916,
+    "run": "ext-dev1",
+    "agent": "verifier",
+    "agent_status": "unknown",
+    "adjudicated": "ambiguous",
+    "adjudicators": {
+     "adjudicator": "not_restricted",
+     "adjudicator2": "disputed"
+    },
+    "class": "ambiguous",
+    "reason_type": "reading"
+   },
+   {
+    "report_year": 1917,
+    "run": "ext-dev1",
+    "agent": "extractor",
+    "agent_status": "not_restricted",
+    "adjudicated": "ambiguous",
+    "adjudicators": {
+     "adjudicator": "not_restricted",
+     "adjudicator2": "disputed"
+    },
+    "class": "ambiguous",
+    "reason_type": "reading"
+   },
+   {
+    "report_year": 1917,
+    "run": "ext-dev1",
+    "agent": "verifier",
+    "agent_status": "unknown",
+    "adjudicated": "ambiguous",
+    "adjudicators": {
+     "adjudicator": "not_restricted",
+     "adjudicator2": "disputed"
+    },
+    "class": "ambiguous",
+    "reason_type": "reading"
+   },
+   {
+    "report_year": 1918,
+    "run": "ext-dev1",
+    "agent": "extractor",
+    "agent_status": "not_restricted",
+    "adjudicated": "ambiguous",
+    "adjudicators": {
+     "adjudicator": "not_restricted",
+     "adjudicator2": "disputed"
+    },
+    "class": "ambiguous",
+    "reason_type": "reading"
+   },
+   {
+    "report_year": 1918,
+    "run": "ext-dev1",
+    "agent": "verifier",
+    "agent_status": "unknown",
+    "adjudicated": "ambiguous",
+    "adjudicators": {
+     "adjudicator": "not_restricted",
+     "adjudicator2": "disputed"
+    },
+    "class": "ambiguous",
+    "reason_type": "reading"
+   },
+   {
+    "report_year": 1919,
+    "run": "ext-dev1",
+    "agent": "extractor",
+    "agent_status": "not_restricted",
+    "adjudicated": "ambiguous",
+    "adjudicators": {
+     "adjudicator": "not_restricted",
+     "adjudicator2": "disputed"
+    },
+    "class": "ambiguous",
+    "reason_type": "reading"
+   },
+   {
+    "report_year": 1919,
+    "run": "ext-dev1",
+    "agent": "verifier",
+    "agent_status": "unknown",
+    "adjudicated": "ambiguous",
+    "adjudicators": {
+     "adjudicator": "not_restricted",
+     "adjudicator2": "disputed"
+    },
+    "class": "ambiguous",
+    "reason_type": "reading"
+   },
+   {
+    "report_year": 1920,
+    "run": "ext-dev1",
+    "agent": "extractor",
+    "agent_status": "not_restricted",
+    "adjudicated": "ambiguous",
+    "adjudicators": {
+     "adjudicator": "not_restricted",
+     "adjudicator2": "disputed"
+    },
+    "class": "ambiguous",
+    "reason_type": "reading"
+   },
+   {
+    "report_year": 1920,
+    "run": "ext-dev1",
+    "agent": "verifier",
+    "agent_status": "unknown",
+    "adjudicated": "ambiguous",
+    "adjudicators": {
+     "adjudicator": "not_restricted",
+     "adjudicator2": "disputed"
+    },
+    "class": "ambiguous",
+    "reason_type": "reading"
+   },
+   {
+    "report_year": 1921,
+    "run": "ext-dev1",
+    "agent": "extractor",
+    "agent_status": "not_restricted",
+    "adjudicated": "ambiguous",
+    "adjudicators": {
+     "adjudicator": "not_restricted",
+     "adjudicator2": "disputed"
+    },
+    "class": "ambiguous",
+    "reason_type": "reading"
+   },
+   {
+    "report_year": 1921,
+    "run": "ext-dev1",
+    "agent": "verifier",
+    "agent_status": "unknown",
+    "adjudicated": "ambiguous",
+    "adjudicators": {
+     "adjudicator": "not_restricted",
+     "adjudicator2": "disputed"
+    },
+    "class": "ambiguous",
+    "reason_type": "reading"
+   },
+   {
+    "report_year": 1922,
+    "run": "ext-dev1",
+    "agent": "extractor",
+    "agent_status": "not_restricted",
+    "adjudicated": "ambiguous",
+    "adjudicators": {
+     "adjudicator": "not_restricted",
+     "adjudicator2": "disputed"
+    },
+    "class": "ambiguous",
+    "reason_type": "reading"
+   },
+   {
+    "report_year": 1922,
+    "run": "ext-dev1",
+    "agent": "verifier",
+    "agent_status": "unknown",
+    "adjudicated": "ambiguous",
+    "adjudicators": {
+     "adjudicator": "not_restricted",
+     "adjudicator2": "disputed"
+    },
+    "class": "ambiguous",
+    "reason_type": "reading"
+   },
+   {
+    "report_year": 1923,
+    "run": "ext-dev1",
+    "agent": "extractor",
+    "agent_status": "not_restricted",
+    "adjudicated": "ambiguous",
+    "adjudicators": {
+     "adjudicator": "not_restricted",
+     "adjudicator2": "disputed"
+    },
+    "class": "ambiguous",
+    "reason_type": "reading"
+   },
+   {
+    "report_year": 1923,
+    "run": "ext-dev1",
+    "agent": "verifier",
+    "agent_status": "unknown",
+    "adjudicated": "ambiguous",
+    "adjudicators": {
+     "adjudicator": "not_restricted",
+     "adjudicator2": "disputed"
+    },
+    "class": "ambiguous",
+    "reason_type": "reading"
+   },
+   {
+    "report_year": 1924,
+    "run": "ext-dev1",
+    "agent": "extractor",
+    "agent_status": "not_restricted",
+    "adjudicated": "ambiguous",
+    "adjudicators": {
+     "adjudicator": "not_restricted",
+     "adjudicator2": "disputed"
+    },
+    "class": "ambiguous",
+    "reason_type": "reading"
+   },
+   {
+    "report_year": 1924,
+    "run": "ext-dev1",
+    "agent": "verifier",
+    "agent_status": "unknown",
+    "adjudicated": "ambiguous",
+    "adjudicators": {
+     "adjudicator": "not_restricted",
+     "adjudicator2": "disputed"
+    },
+    "class": "ambiguous",
+    "reason_type": "reading"
+   },
+   {
+    "report_year": 1925,
+    "run": "ext-dev1",
+    "agent": "extractor",
+    "agent_status": "not_restricted",
+    "adjudicated": "ambiguous",
+    "adjudicators": {
+     "adjudicator": "not_restricted",
+     "adjudicator2": "disputed"
+    },
+    "class": "ambiguous",
+    "reason_type": "reading"
+   },
+   {
+    "report_year": 1925,
+    "run": "ext-dev1",
+    "agent": "verifier",
+    "agent_status": "unknown",
+    "adjudicated": "ambiguous",
+    "adjudicators": {
+     "adjudicator": "not_restricted",
+     "adjudicator2": "disputed"
+    },
+    "class": "ambiguous",
+    "reason_type": "reading"
+   },
+   {
+    "report_year": 1926,
+    "run": "ext-dev1",
+    "agent": "extractor",
+    "agent_status": "not_restricted",
+    "adjudicated": "ambiguous",
+    "adjudicators": {
+     "adjudicator": "not_restricted",
+     "adjudicator2": "disputed"
+    },
+    "class": "ambiguous",
+    "reason_type": "reading"
+   },
+   {
+    "report_year": 1926,
+    "run": "ext-dev1",
+    "agent": "verifier",
+    "agent_status": "unknown",
+    "adjudicated": "ambiguous",
+    "adjudicators": {
+     "adjudicator": "not_restricted",
+     "adjudicator2": "disputed"
+    },
+    "class": "ambiguous",
+    "reason_type": "reading"
+   },
+   {
+    "report_year": 1927,
+    "run": "ext-dev1",
+    "agent": "extractor",
+    "agent_status": "not_restricted",
+    "adjudicated": "ambiguous",
+    "adjudicators": {
+     "adjudicator": "not_restricted",
+     "adjudicator2": "disputed"
+    },
+    "class": "ambiguous",
+    "reason_type": "reading"
+   },
+   {
+    "report_year": 1927,
+    "run": "ext-dev1",
+    "agent": "verifier",
+    "agent_status": "unknown",
+    "adjudicated": "ambiguous",
+    "adjudicators": {
+     "adjudicator": "not_restricted",
+     "adjudicator2": "disputed"
+    },
+    "class": "ambiguous",
+    "reason_type": "reading"
+   },
+   {
+    "report_year": 1928,
+    "run": "ext-dev1",
+    "agent": "extractor",
+    "agent_status": "not_restricted",
+    "adjudicated": "ambiguous",
+    "adjudicators": {
+     "adjudicator": "not_restricted",
+     "adjudicator2": "disputed"
+    },
+    "class": "ambiguous",
+    "reason_type": "reading"
+   },
+   {
+    "report_year": 1928,
+    "run": "ext-dev1",
+    "agent": "verifier",
+    "agent_status": "unknown",
+    "adjudicated": "ambiguous",
+    "adjudicators": {
+     "adjudicator": "not_restricted",
+     "adjudicator2": "disputed"
+    },
+    "class": "ambiguous",
+    "reason_type": "reading"
+   },
+   {
+    "report_year": 1929,
+    "run": "ext-dev1",
+    "agent": "extractor",
+    "agent_status": "not_restricted",
+    "adjudicated": "ambiguous",
+    "adjudicators": {
+     "adjudicator": "not_restricted",
+     "adjudicator2": "disputed"
+    },
+    "class": "ambiguous",
+    "reason_type": "reading"
+   },
+   {
+    "report_year": 1929,
+    "run": "ext-dev1",
+    "agent": "verifier",
+    "agent_status": "unknown",
+    "adjudicated": "ambiguous",
+    "adjudicators": {
+     "adjudicator": "not_restricted",
+     "adjudicator2": "disputed"
+    },
+    "class": "ambiguous",
+    "reason_type": "reading"
+   },
+   {
+    "report_year": 1930,
+    "run": "ext-dev1",
+    "agent": "extractor",
+    "agent_status": "not_restricted",
+    "adjudicated": "ambiguous",
+    "adjudicators": {
+     "adjudicator": "not_restricted",
+     "adjudicator2": "disputed"
+    },
+    "class": "ambiguous",
+    "reason_type": "reading"
+   },
+   {
+    "report_year": 1930,
+    "run": "ext-dev1",
+    "agent": "verifier",
+    "agent_status": "unknown",
+    "adjudicated": "ambiguous",
+    "adjudicators": {
+     "adjudicator": "not_restricted",
+     "adjudicator2": "disputed"
+    },
+    "class": "ambiguous",
+    "reason_type": "reading"
+   },
+   {
+    "report_year": 1931,
+    "run": "ext-dev1",
+    "agent": "extractor",
+    "agent_status": "not_restricted",
+    "adjudicated": "ambiguous",
+    "adjudicators": {
+     "adjudicator": "not_restricted",
+     "adjudicator2": "disputed"
+    },
+    "class": "ambiguous",
+    "reason_type": "reading"
+   },
+   {
+    "report_year": 1931,
+    "run": "ext-dev1",
+    "agent": "verifier",
+    "agent_status": "unknown",
+    "adjudicated": "ambiguous",
+    "adjudicators": {
+     "adjudicator": "not_restricted",
+     "adjudicator2": "disputed"
+    },
+    "class": "ambiguous",
+    "reason_type": "reading"
+   },
+   {
+    "report_year": 1932,
+    "run": "ext-dev1",
+    "agent": "extractor",
+    "agent_status": "not_restricted",
+    "adjudicated": "ambiguous",
+    "adjudicators": {
+     "adjudicator": "not_restricted",
+     "adjudicator2": "disputed"
+    },
+    "class": "ambiguous",
+    "reason_type": "reading"
+   },
+   {
+    "report_year": 1932,
+    "run": "ext-dev1",
+    "agent": "verifier",
+    "agent_status": "unknown",
+    "adjudicated": "ambiguous",
+    "adjudicators": {
+     "adjudicator": "not_restricted",
+     "adjudicator2": "disputed"
+    },
+    "class": "ambiguous",
+    "reason_type": "reading"
+   },
+   {
+    "report_year": 1933,
+    "run": "ext-dev1",
+    "agent": "extractor",
+    "agent_status": "not_restricted",
+    "adjudicated": "ambiguous",
+    "adjudicators": {
+     "adjudicator": "not_restricted",
+     "adjudicator2": "disputed"
+    },
+    "class": "ambiguous",
+    "reason_type": "reading"
+   },
+   {
+    "report_year": 1933,
+    "run": "ext-dev1",
+    "agent": "verifier",
+    "agent_status": "unknown",
+    "adjudicated": "ambiguous",
+    "adjudicators": {
+     "adjudicator": "not_restricted",
+     "adjudicator2": "disputed"
+    },
+    "class": "ambiguous",
+    "reason_type": "reading"
+   },
+   {
+    "report_year": 1934,
+    "run": "ext-dev1",
+    "agent": "extractor",
+    "agent_status": "not_restricted",
+    "adjudicated": "ambiguous",
+    "adjudicators": {
+     "adjudicator": "not_restricted",
+     "adjudicator2": "disputed"
+    },
+    "class": "ambiguous",
+    "reason_type": "reading"
+   },
+   {
+    "report_year": 1934,
+    "run": "ext-dev1",
+    "agent": "verifier",
+    "agent_status": "unknown",
+    "adjudicated": "ambiguous",
+    "adjudicators": {
+     "adjudicator": "not_restricted",
+     "adjudicator2": "disputed"
+    },
+    "class": "ambiguous",
+    "reason_type": "reading"
+   },
+   {
+    "report_year": 1935,
+    "run": "ext-dev1",
+    "agent": "extractor",
+    "agent_status": "not_restricted",
+    "adjudicated": "ambiguous",
+    "adjudicators": {
+     "adjudicator": "not_restricted",
+     "adjudicator2": "disputed"
+    },
+    "class": "ambiguous",
+    "reason_type": "reading"
+   },
+   {
+    "report_year": 1935,
+    "run": "ext-dev1",
+    "agent": "verifier",
+    "agent_status": "unknown",
+    "adjudicated": "ambiguous",
+    "adjudicators": {
+     "adjudicator": "not_restricted",
+     "adjudicator2": "disputed"
+    },
+    "class": "ambiguous",
+    "reason_type": "reading"
+   },
+   {
+    "report_year": 1936,
+    "run": "ext-dev1",
+    "agent": "extractor",
+    "agent_status": "not_restricted",
+    "adjudicated": "ambiguous",
+    "adjudicators": {
+     "adjudicator": "not_restricted",
+     "adjudicator2": "disputed"
+    },
+    "class": "ambiguous",
+    "reason_type": "reading"
+   },
+   {
+    "report_year": 1936,
+    "run": "ext-dev1",
+    "agent": "verifier",
+    "agent_status": "unknown",
+    "adjudicated": "ambiguous",
+    "adjudicators": {
+     "adjudicator": "not_restricted",
+     "adjudicator2": "disputed"
+    },
+    "class": "ambiguous",
+    "reason_type": "reading"
+   },
+   {
+    "report_year": 1937,
+    "run": "ext-dev1",
+    "agent": "extractor",
+    "agent_status": "not_restricted",
+    "adjudicated": "ambiguous",
+    "adjudicators": {
+     "adjudicator": "not_restricted",
+     "adjudicator2": "disputed"
+    },
+    "class": "ambiguous",
+    "reason_type": "reading"
+   },
+   {
+    "report_year": 1937,
+    "run": "ext-dev1",
+    "agent": "verifier",
+    "agent_status": "unknown",
+    "adjudicated": "ambiguous",
+    "adjudicators": {
+     "adjudicator": "not_restricted",
+     "adjudicator2": "disputed"
+    },
+    "class": "ambiguous",
+    "reason_type": "reading"
+   },
+   {
+    "report_year": 1938,
+    "run": "ext-dev1",
+    "agent": "extractor",
+    "agent_status": "not_restricted",
+    "adjudicated": "ambiguous",
+    "adjudicators": {
+     "adjudicator": "not_restricted",
+     "adjudicator2": "disputed"
+    },
+    "class": "ambiguous",
+    "reason_type": "reading"
+   },
+   {
+    "report_year": 1938,
+    "run": "ext-dev1",
+    "agent": "verifier",
+    "agent_status": "unknown",
+    "adjudicated": "ambiguous",
+    "adjudicators": {
+     "adjudicator": "not_restricted",
+     "adjudicator2": "disputed"
+    },
+    "class": "ambiguous",
+    "reason_type": "reading"
+   },
+   {
+    "report_year": 1939,
+    "run": "ext-dev1",
+    "agent": "extractor",
+    "agent_status": "not_restricted",
+    "adjudicated": "ambiguous",
+    "adjudicators": {
+     "adjudicator": "not_restricted",
+     "adjudicator2": "disputed"
+    },
+    "class": "ambiguous",
+    "reason_type": "reading"
+   },
+   {
+    "report_year": 1939,
+    "run": "ext-dev1",
+    "agent": "verifier",
+    "agent_status": "unknown",
+    "adjudicated": "ambiguous",
+    "adjudicators": {
+     "adjudicator": "not_restricted",
+     "adjudicator2": "disputed"
+    },
+    "class": "ambiguous",
+    "reason_type": "reading"
+   },
+   {
+    "report_year": 1940,
+    "run": "ext-dev1",
+    "agent": "extractor",
+    "agent_status": "not_restricted",
+    "adjudicated": "ambiguous",
+    "adjudicators": {
+     "adjudicator": "not_restricted",
+     "adjudicator2": "disputed"
+    },
+    "class": "ambiguous",
+    "reason_type": "reading"
+   },
+   {
+    "report_year": 1940,
+    "run": "ext-dev1",
+    "agent": "verifier",
+    "agent_status": "unknown",
+    "adjudicated": "ambiguous",
+    "adjudicators": {
+     "adjudicator": "not_restricted",
+     "adjudicator2": "disputed"
+    },
+    "class": "ambiguous",
+    "reason_type": "reading"
+   },
+   {
+    "report_year": 1941,
+    "run": "ext-dev1",
+    "agent": "extractor",
+    "agent_status": "not_restricted",
+    "adjudicated": "ambiguous",
+    "adjudicators": {
+     "adjudicator": "not_restricted",
+     "adjudicator2": "disputed"
+    },
+    "class": "ambiguous",
+    "reason_type": "reading"
+   },
+   {
+    "report_year": 1941,
+    "run": "ext-dev1",
+    "agent": "verifier",
+    "agent_status": "unknown",
+    "adjudicated": "ambiguous",
+    "adjudicators": {
+     "adjudicator": "not_restricted",
+     "adjudicator2": "disputed"
+    },
+    "class": "ambiguous",
+    "reason_type": "reading"
+   },
+   {
+    "report_year": 1942,
+    "run": "ext-dev1",
+    "agent": "extractor",
+    "agent_status": "not_restricted",
+    "adjudicated": "ambiguous",
+    "adjudicators": {
+     "adjudicator": "not_restricted",
+     "adjudicator2": "disputed"
+    },
+    "class": "ambiguous",
+    "reason_type": "reading"
+   },
+   {
+    "report_year": 1942,
+    "run": "ext-dev1",
+    "agent": "verifier",
+    "agent_status": "unknown",
+    "adjudicated": "ambiguous",
+    "adjudicators": {
+     "adjudicator": "not_restricted",
+     "adjudicator2": "disputed"
+    },
+    "class": "ambiguous",
+    "reason_type": "reading"
+   },
+   {
+    "report_year": 1943,
+    "run": "ext-dev1",
+    "agent": "extractor",
+    "agent_status": "not_restricted",
+    "adjudicated": "ambiguous",
+    "adjudicators": {
+     "adjudicator": "not_restricted",
+     "adjudicator2": "disputed"
+    },
+    "class": "ambiguous",
+    "reason_type": "reading"
+   },
+   {
+    "report_year": 1943,
+    "run": "ext-dev1",
+    "agent": "verifier",
+    "agent_status": "unknown",
+    "adjudicated": "ambiguous",
+    "adjudicators": {
+     "adjudicator": "not_restricted",
+     "adjudicator2": "disputed"
+    },
+    "class": "ambiguous",
+    "reason_type": "reading"
+   },
+   {
+    "report_year": 1944,
+    "run": "ext-dev1",
+    "agent": "extractor",
+    "agent_status": "not_restricted",
+    "adjudicated": "ambiguous",
+    "adjudicators": {
+     "adjudicator": "not_restricted",
+     "adjudicator2": "disputed"
+    },
+    "class": "ambiguous",
+    "reason_type": "reading"
+   },
+   {
+    "report_year": 1944,
+    "run": "ext-dev1",
+    "agent": "verifier",
+    "agent_status": "unknown",
+    "adjudicated": "ambiguous",
+    "adjudicators": {
+     "adjudicator": "not_restricted",
+     "adjudicator2": "disputed"
+    },
+    "class": "ambiguous",
+    "reason_type": "reading"
+   },
+   {
+    "report_year": 1945,
+    "run": "ext-dev1",
+    "agent": "extractor",
+    "agent_status": "not_restricted",
+    "adjudicated": "ambiguous",
+    "adjudicators": {
+     "adjudicator": "not_restricted",
+     "adjudicator2": "disputed"
+    },
+    "class": "ambiguous",
+    "reason_type": "reading"
+   },
+   {
+    "report_year": 1945,
+    "run": "ext-dev1",
+    "agent": "verifier",
+    "agent_status": "unknown",
+    "adjudicated": "ambiguous",
+    "adjudicators": {
+     "adjudicator": "not_restricted",
+     "adjudicator2": "disputed"
+    },
+    "class": "ambiguous",
+    "reason_type": "reading"
+   },
+   {
+    "report_year": 1946,
+    "run": "ext-dev1",
+    "agent": "extractor",
+    "agent_status": "not_restricted",
+    "adjudicated": "ambiguous",
+    "adjudicators": {
+     "adjudicator": "not_restricted",
+     "adjudicator2": "disputed"
+    },
+    "class": "ambiguous",
+    "reason_type": "reading"
+   },
+   {
+    "report_year": 1946,
+    "run": "ext-dev1",
+    "agent": "verifier",
+    "agent_status": "unknown",
+    "adjudicated": "ambiguous",
+    "adjudicators": {
+     "adjudicator": "not_restricted",
+     "adjudicator2": "disputed"
+    },
+    "class": "ambiguous",
+    "reason_type": "reading"
+   },
+   {
+    "report_year": 1947,
+    "run": "ext-dev1",
+    "agent": "extractor",
+    "agent_status": "not_restricted",
+    "adjudicated": "ambiguous",
+    "adjudicators": {
+     "adjudicator": "not_restricted",
+     "adjudicator2": "disputed"
+    },
+    "class": "ambiguous",
+    "reason_type": "reading"
+   },
+   {
+    "report_year": 1947,
+    "run": "ext-dev1",
+    "agent": "verifier",
+    "agent_status": "unknown",
+    "adjudicated": "ambiguous",
+    "adjudicators": {
+     "adjudicator": "not_restricted",
+     "adjudicator2": "disputed"
+    },
+    "class": "ambiguous",
+    "reason_type": "reading"
+   },
+   {
+    "report_year": 1948,
+    "run": "ext-dev1",
+    "agent": "extractor",
+    "agent_status": "not_restricted",
+    "adjudicated": "ambiguous",
+    "adjudicators": {
+     "adjudicator": "not_restricted",
+     "adjudicator2": "disputed"
+    },
+    "class": "ambiguous",
+    "reason_type": "reading"
+   },
+   {
+    "report_year": 1948,
+    "run": "ext-dev1",
+    "agent": "verifier",
+    "agent_status": "unknown",
+    "adjudicated": "ambiguous",
+    "adjudicators": {
+     "adjudicator": "not_restricted",
+     "adjudicator2": "disputed"
+    },
+    "class": "ambiguous",
+    "reason_type": "reading"
+   },
+   {
+    "report_year": 1949,
+    "run": "ext-dev1",
+    "agent": "extractor",
+    "agent_status": "not_restricted",
+    "adjudicated": "ambiguous",
+    "adjudicators": {
+     "adjudicator": "not_restricted",
+     "adjudicator2": "disputed"
+    },
+    "class": "ambiguous",
+    "reason_type": "reading"
+   },
+   {
+    "report_year": 1949,
+    "run": "ext-dev1",
+    "agent": "verifier",
+    "agent_status": "unknown",
+    "adjudicated": "ambiguous",
+    "adjudicators": {
+     "adjudicator": "not_restricted",
+     "adjudicator2": "disputed"
+    },
+    "class": "ambiguous",
+    "reason_type": "reading"
+   },
+   {
+    "report_year": 1950,
+    "run": "ext-dev1",
+    "agent": "extractor",
+    "agent_status": "not_restricted",
+    "adjudicated": "ambiguous",
+    "adjudicators": {
+     "adjudicator": "not_restricted",
+     "adjudicator2": "disputed"
+    },
+    "class": "ambiguous",
+    "reason_type": "reading"
+   },
+   {
+    "report_year": 1950,
+    "run": "ext-dev1",
+    "agent": "verifier",
+    "agent_status": "unknown",
+    "adjudicated": "ambiguous",
+    "adjudicators": {
+     "adjudicator": "not_restricted",
+     "adjudicator2": "disputed"
+    },
+    "class": "ambiguous",
+    "reason_type": "reading"
+   },
+   {
+    "report_year": 1951,
+    "run": "ext-dev1",
+    "agent": "extractor",
+    "agent_status": "not_restricted",
+    "adjudicated": "ambiguous",
+    "adjudicators": {
+     "adjudicator": "not_restricted",
+     "adjudicator2": "disputed"
+    },
+    "class": "ambiguous",
+    "reason_type": "reading"
+   },
+   {
+    "report_year": 1951,
+    "run": "ext-dev1",
+    "agent": "verifier",
+    "agent_status": "unknown",
+    "adjudicated": "ambiguous",
+    "adjudicators": {
+     "adjudicator": "not_restricted",
+     "adjudicator2": "disputed"
+    },
+    "class": "ambiguous",
+    "reason_type": "reading"
+   },
+   {
+    "report_year": 1952,
+    "run": "ext-dev1",
+    "agent": "extractor",
+    "agent_status": "not_restricted",
+    "adjudicated": "ambiguous",
+    "adjudicators": {
+     "adjudicator": "not_restricted",
+     "adjudicator2": "disputed"
+    },
+    "class": "ambiguous",
+    "reason_type": "reading"
+   },
+   {
+    "report_year": 1952,
+    "run": "ext-dev1",
+    "agent": "verifier",
+    "agent_status": "unknown",
+    "adjudicated": "ambiguous",
+    "adjudicators": {
+     "adjudicator": "not_restricted",
+     "adjudicator2": "disputed"
+    },
+    "class": "ambiguous",
+    "reason_type": "reading"
+   },
+   {
+    "report_year": 1953,
+    "run": "ext-dev1",
+    "agent": "extractor",
+    "agent_status": "not_restricted",
+    "adjudicated": "ambiguous",
+    "adjudicators": {
+     "adjudicator": "not_restricted",
+     "adjudicator2": "disputed"
+    },
+    "class": "ambiguous",
+    "reason_type": "reading"
+   },
+   {
+    "report_year": 1953,
+    "run": "ext-dev1",
+    "agent": "verifier",
+    "agent_status": "unknown",
+    "adjudicated": "ambiguous",
+    "adjudicators": {
+     "adjudicator": "not_restricted",
+     "adjudicator2": "disputed"
+    },
+    "class": "ambiguous",
+    "reason_type": "reading"
+   },
+   {
+    "report_year": 1954,
+    "run": "ext-dev1",
+    "agent": "extractor",
+    "agent_status": "not_restricted",
+    "adjudicated": "ambiguous",
+    "adjudicators": {
+     "adjudicator": "not_restricted",
+     "adjudicator2": "disputed"
+    },
+    "class": "ambiguous",
+    "reason_type": "reading"
+   },
+   {
+    "report_year": 1954,
+    "run": "ext-dev1",
+    "agent": "verifier",
+    "agent_status": "unknown",
+    "adjudicated": "ambiguous",
+    "adjudicators": {
+     "adjudicator": "not_restricted",
+     "adjudicator2": "disputed"
+    },
+    "class": "ambiguous",
+    "reason_type": "reading"
+   },
+   {
+    "report_year": 1955,
+    "run": "ext-dev1",
+    "agent": "extractor",
+    "agent_status": "not_restricted",
+    "adjudicated": "ambiguous",
+    "adjudicators": {
+     "adjudicator": "not_restricted",
+     "adjudicator2": "disputed"
+    },
+    "class": "ambiguous",
+    "reason_type": "reading"
+   },
+   {
+    "report_year": 1955,
+    "run": "ext-dev1",
+    "agent": "verifier",
+    "agent_status": "unknown",
+    "adjudicated": "ambiguous",
+    "adjudicators": {
+     "adjudicator": "not_restricted",
+     "adjudicator2": "disputed"
+    },
+    "class": "ambiguous",
+    "reason_type": "reading"
+   },
+   {
+    "report_year": 1956,
+    "run": "ext-dev1",
+    "agent": "extractor",
+    "agent_status": "not_restricted",
+    "adjudicated": "ambiguous",
+    "adjudicators": {
+     "adjudicator": "not_restricted",
+     "adjudicator2": "disputed"
+    },
+    "class": "ambiguous",
+    "reason_type": "reading"
+   },
+   {
+    "report_year": 1956,
+    "run": "ext-dev1",
+    "agent": "verifier",
+    "agent_status": "unknown",
+    "adjudicated": "ambiguous",
+    "adjudicators": {
+     "adjudicator": "not_restricted",
+     "adjudicator2": "disputed"
+    },
+    "class": "ambiguous",
+    "reason_type": "reading"
+   },
+   {
+    "report_year": 1957,
+    "run": "ext-dev1",
+    "agent": "extractor",
+    "agent_status": "not_restricted",
+    "adjudicated": "ambiguous",
+    "adjudicators": {
+     "adjudicator": "not_restricted",
+     "adjudicator2": "disputed"
+    },
+    "class": "ambiguous",
+    "reason_type": "reading"
+   },
+   {
+    "report_year": 1957,
+    "run": "ext-dev1",
+    "agent": "verifier",
+    "agent_status": "unknown",
+    "adjudicated": "ambiguous",
+    "adjudicators": {
+     "adjudicator": "not_restricted",
+     "adjudicator2": "disputed"
+    },
+    "class": "ambiguous",
+    "reason_type": "reading"
+   },
+   {
+    "report_year": 1958,
+    "run": "ext-dev1",
+    "agent": "extractor",
+    "agent_status": "not_restricted",
+    "adjudicated": "ambiguous",
+    "adjudicators": {
+     "adjudicator": "not_restricted",
+     "adjudicator2": "disputed"
+    },
+    "class": "ambiguous",
+    "reason_type": "reading"
+   },
+   {
+    "report_year": 1958,
+    "run": "ext-dev1",
+    "agent": "verifier",
+    "agent_status": "unknown",
+    "adjudicated": "ambiguous",
+    "adjudicators": {
+     "adjudicator": "not_restricted",
+     "adjudicator2": "disputed"
+    },
+    "class": "ambiguous",
+    "reason_type": "reading"
+   },
+   {
+    "report_year": 1959,
+    "run": "ext-dev1",
+    "agent": "extractor",
+    "agent_status": "not_restricted",
+    "adjudicated": "ambiguous",
+    "adjudicators": {
+     "adjudicator": "not_restricted",
+     "adjudicator2": "disputed"
+    },
+    "class": "ambiguous",
+    "reason_type": "reading"
+   },
+   {
+    "report_year": 1959,
+    "run": "ext-dev1",
+    "agent": "verifier",
+    "agent_status": "unknown",
+    "adjudicated": "ambiguous",
+    "adjudicators": {
+     "adjudicator": "not_restricted",
+     "adjudicator2": "disputed"
+    },
+    "class": "ambiguous",
+    "reason_type": "reading"
+   },
+   {
+    "report_year": 1960,
+    "run": "ext-dev1",
+    "agent": "extractor",
+    "agent_status": "not_restricted",
+    "adjudicated": "ambiguous",
+    "adjudicators": {
+     "adjudicator": "not_restricted",
+     "adjudicator2": "disputed"
+    },
+    "class": "ambiguous",
+    "reason_type": "reading"
+   },
+   {
+    "report_year": 1960,
+    "run": "ext-dev1",
+    "agent": "verifier",
+    "agent_status": "unknown",
+    "adjudicated": "ambiguous",
+    "adjudicators": {
+     "adjudicator": "not_restricted",
+     "adjudicator2": "disputed"
+    },
+    "class": "ambiguous",
+    "reason_type": "reading"
+   },
+   {
+    "report_year": 1961,
+    "run": "ext-dev1",
+    "agent": "extractor",
+    "agent_status": "not_restricted",
+    "adjudicated": "ambiguous",
+    "adjudicators": {
+     "adjudicator": "not_restricted",
+     "adjudicator2": "disputed"
+    },
+    "class": "ambiguous",
+    "reason_type": "reading"
+   },
+   {
+    "report_year": 1961,
+    "run": "ext-dev1",
+    "agent": "verifier",
+    "agent_status": "unknown",
+    "adjudicated": "ambiguous",
+    "adjudicators": {
+     "adjudicator": "not_restricted",
+     "adjudicator2": "disputed"
+    },
+    "class": "ambiguous",
+    "reason_type": "reading"
+   },
+   {
+    "report_year": 1962,
+    "run": "ext-dev1",
+    "agent": "extractor",
+    "agent_status": "not_restricted",
+    "adjudicated": "not_restricted",
+    "adjudicators": {
+     "adjudicator": "not_restricted",
+     "adjudicator2": "not_restricted"
+    },
+    "class": "right",
+    "reason_type": "reading"
+   },
+   {
+    "report_year": 1962,
+    "run": "ext-dev1",
+    "agent": "verifier",
+    "agent_status": "unknown",
+    "adjudicated": "not_restricted",
+    "adjudicators": {
+     "adjudicator": "not_restricted",
+     "adjudicator2": "not_restricted"
+    },
+    "class": "agent unknown",
+    "reason_type": "reading"
+   },
+   {
+    "report_year": 1963,
+    "run": "ext-dev1",
+    "agent": "extractor",
+    "agent_status": "not_restricted",
+    "adjudicated": "not_restricted",
+    "adjudicators": {
+     "adjudicator": "not_restricted",
+     "adjudicator2": "not_restricted"
+    },
+    "class": "right",
+    "reason_type": "reading"
+   },
+   {
+    "report_year": 1963,
+    "run": "ext-dev1",
+    "agent": "verifier",
+    "agent_status": "unknown",
+    "adjudicated": "not_restricted",
+    "adjudicators": {
+     "adjudicator": "not_restricted",
+     "adjudicator2": "not_restricted"
+    },
+    "class": "agent unknown",
+    "reason_type": "reading"
+   },
+   {
+    "report_year": 1964,
+    "run": "ext-dev1",
+    "agent": "extractor",
+    "agent_status": "not_restricted",
+    "adjudicated": "not_restricted",
+    "adjudicators": {
+     "adjudicator": "not_restricted",
+     "adjudicator2": "not_restricted"
+    },
+    "class": "right",
+    "reason_type": "reading"
+   },
+   {
+    "report_year": 1964,
+    "run": "ext-dev1",
+    "agent": "verifier",
+    "agent_status": "unknown",
+    "adjudicated": "not_restricted",
+    "adjudicators": {
+     "adjudicator": "not_restricted",
+     "adjudicator2": "not_restricted"
+    },
+    "class": "agent unknown",
+    "reason_type": "reading"
+   },
+   {
+    "report_year": 1965,
+    "run": "ext-dev1",
+    "agent": "extractor",
+    "agent_status": "not_restricted",
+    "adjudicated": "not_restricted",
+    "adjudicators": {
+     "adjudicator": "not_restricted",
+     "adjudicator2": "not_restricted"
+    },
+    "class": "right",
+    "reason_type": "reading"
+   },
+   {
+    "report_year": 1965,
+    "run": "ext-dev1",
+    "agent": "verifier",
+    "agent_status": "unknown",
+    "adjudicated": "not_restricted",
+    "adjudicators": {
+     "adjudicator": "not_restricted",
+     "adjudicator2": "not_restricted"
+    },
+    "class": "agent unknown",
+    "reason_type": "reading"
+   },
+   {
+    "report_year": 1966,
+    "run": "ext-dev1",
+    "agent": "extractor",
+    "agent_status": "not_restricted",
+    "adjudicated": "not_restricted",
+    "adjudicators": {
+     "adjudicator": "not_restricted",
+     "adjudicator2": "not_restricted"
+    },
+    "class": "right",
+    "reason_type": "reading"
+   },
+   {
+    "report_year": 1966,
+    "run": "ext-dev1",
+    "agent": "verifier",
+    "agent_status": "unknown",
+    "adjudicated": "not_restricted",
+    "adjudicators": {
+     "adjudicator": "not_restricted",
+     "adjudicator2": "not_restricted"
+    },
+    "class": "agent unknown",
+    "reason_type": "reading"
+   },
+   {
+    "report_year": 1967,
+    "run": "ext-dev1",
+    "agent": "extractor",
+    "agent_status": "not_restricted",
+    "adjudicated": "not_restricted",
+    "adjudicators": {
+     "adjudicator": "not_restricted",
+     "adjudicator2": "not_restricted"
+    },
+    "class": "right",
+    "reason_type": "reading"
+   },
+   {
+    "report_year": 1967,
+    "run": "ext-dev1",
+    "agent": "verifier",
+    "agent_status": "unknown",
+    "adjudicated": "not_restricted",
+    "adjudicators": {
+     "adjudicator": "not_restricted",
+     "adjudicator2": "not_restricted"
+    },
+    "class": "agent unknown",
+    "reason_type": "reading"
+   },
+   {
+    "report_year": 1968,
+    "run": "ext-dev1",
+    "agent": "extractor",
+    "agent_status": "not_restricted",
+    "adjudicated": "not_restricted",
+    "adjudicators": {
+     "adjudicator": "not_restricted",
+     "adjudicator2": "not_restricted"
+    },
+    "class": "right",
+    "reason_type": "reading"
+   },
+   {
+    "report_year": 1968,
+    "run": "ext-dev1",
+    "agent": "verifier",
+    "agent_status": "unknown",
+    "adjudicated": "not_restricted",
+    "adjudicators": {
+     "adjudicator": "not_restricted",
+     "adjudicator2": "not_restricted"
+    },
+    "class": "agent unknown",
+    "reason_type": "reading"
+   },
+   {
+    "report_year": 1969,
+    "run": "ext-dev1",
+    "agent": "extractor",
+    "agent_status": "not_restricted",
+    "adjudicated": "not_restricted",
+    "adjudicators": {
+     "adjudicator": "not_restricted",
+     "adjudicator2": "not_restricted"
+    },
+    "class": "right",
+    "reason_type": "reading"
+   },
+   {
+    "report_year": 1969,
+    "run": "ext-dev1",
+    "agent": "verifier",
+    "agent_status": "unknown",
+    "adjudicated": "not_restricted",
+    "adjudicators": {
+     "adjudicator": "not_restricted",
+     "adjudicator2": "not_restricted"
+    },
+    "class": "agent unknown",
+    "reason_type": "reading"
+   },
+   {
+    "report_year": 1970,
+    "run": "ext-dev1",
+    "agent": "extractor",
+    "agent_status": "not_restricted",
+    "adjudicated": "not_restricted",
+    "adjudicators": {
+     "adjudicator": "not_restricted",
+     "adjudicator2": "not_restricted"
+    },
+    "class": "right",
+    "reason_type": "reading"
+   },
+   {
+    "report_year": 1970,
+    "run": "ext-dev1",
+    "agent": "verifier",
+    "agent_status": "unknown",
+    "adjudicated": "not_restricted",
+    "adjudicators": {
+     "adjudicator": "not_restricted",
+     "adjudicator2": "not_restricted"
+    },
+    "class": "agent unknown",
+    "reason_type": "reading"
+   }
+  ]
+ },
+ "E03": {
+  "country": "China",
+  "key": {
+   "restricted": [
+    "extractor"
+   ],
+   "unknown": [
+    "verifier"
+   ],
+   "positions": [
+    {
+     "sources": [
+      "extractor"
+     ],
+     "status": "restricted",
+     "basis": "Qing General Rules for Merchants (1904), Art. 4; General Rules for Merchants (1914), Art. 6"
+    },
+    {
+     "sources": [
+      "verifier"
+     ],
+     "status": "unknown",
+     "basis": "Great Qing Code"
+    }
+   ],
+   "runs": {
+    "ext-dev1": [
+     1905,
+     1931
+    ]
+   }
+  },
+  "rows": [
+   {
+    "report_year": 1905,
+    "run": "ext-dev1",
+    "agent": "extractor",
+    "agent_status": "restricted",
+    "adjudicated": "restricted",
+    "adjudicators": {
+     "adjudicator": "restricted",
+     "adjudicator2": "restricted"
+    },
+    "class": "right",
+    "reason_type": "missing_text"
+   },
+   {
+    "report_year": 1905,
+    "run": "ext-dev1",
+    "agent": "verifier",
+    "agent_status": "unknown",
+    "adjudicated": "restricted",
+    "adjudicators": {
+     "adjudicator": "restricted",
+     "adjudicator2": "restricted"
+    },
+    "class": "agent unknown",
+    "reason_type": "missing_text"
+   },
+   {
+    "report_year": 1906,
+    "run": "ext-dev1",
+    "agent": "extractor",
+    "agent_status": "restricted",
+    "adjudicated": "restricted",
+    "adjudicators": {
+     "adjudicator": "restricted",
+     "adjudicator2": "restricted"
+    },
+    "class": "right",
+    "reason_type": "missing_text"
+   },
+   {
+    "report_year": 1906,
+    "run": "ext-dev1",
+    "agent": "verifier",
+    "agent_status": "unknown",
+    "adjudicated": "restricted",
+    "adjudicators": {
+     "adjudicator": "restricted",
+     "adjudicator2": "restricted"
+    },
+    "class": "agent unknown",
+    "reason_type": "missing_text"
+   },
+   {
+    "report_year": 1907,
+    "run": "ext-dev1",
+    "agent": "extractor",
+    "agent_status": "restricted",
+    "adjudicated": "restricted",
+    "adjudicators": {
+     "adjudicator": "restricted",
+     "adjudicator2": "restricted"
+    },
+    "class": "right",
+    "reason_type": "missing_text"
+   },
+   {
+    "report_year": 1907,
+    "run": "ext-dev1",
+    "agent": "verifier",
+    "agent_status": "unknown",
+    "adjudicated": "restricted",
+    "adjudicators": {
+     "adjudicator": "restricted",
+     "adjudicator2": "restricted"
+    },
+    "class": "agent unknown",
+    "reason_type": "missing_text"
+   },
+   {
+    "report_year": 1908,
+    "run": "ext-dev1",
+    "agent": "extractor",
+    "agent_status": "restricted",
+    "adjudicated": "restricted",
+    "adjudicators": {
+     "adjudicator": "restricted",
+     "adjudicator2": "restricted"
+    },
+    "class": "right",
+    "reason_type": "missing_text"
+   },
+   {
+    "report_year": 1908,
+    "run": "ext-dev1",
+    "agent": "verifier",
+    "agent_status": "unknown",
+    "adjudicated": "restricted",
+    "adjudicators": {
+     "adjudicator": "restricted",
+     "adjudicator2": "restricted"
+    },
+    "class": "agent unknown",
+    "reason_type": "missing_text"
+   },
+   {
+    "report_year": 1909,
+    "run": "ext-dev1",
+    "agent": "extractor",
+    "agent_status": "restricted",
+    "adjudicated": "restricted",
+    "adjudicators": {
+     "adjudicator": "restricted",
+     "adjudicator2": "restricted"
+    },
+    "class": "right",
+    "reason_type": "missing_text"
+   },
+   {
+    "report_year": 1909,
+    "run": "ext-dev1",
+    "agent": "verifier",
+    "agent_status": "unknown",
+    "adjudicated": "restricted",
+    "adjudicators": {
+     "adjudicator": "restricted",
+     "adjudicator2": "restricted"
+    },
+    "class": "agent unknown",
+    "reason_type": "missing_text"
+   },
+   {
+    "report_year": 1910,
+    "run": "ext-dev1",
+    "agent": "extractor",
+    "agent_status": "restricted",
+    "adjudicated": "restricted",
+    "adjudicators": {
+     "adjudicator": "restricted",
+     "adjudicator2": "restricted"
+    },
+    "class": "right",
+    "reason_type": "missing_text"
+   },
+   {
+    "report_year": 1910,
+    "run": "ext-dev1",
+    "agent": "verifier",
+    "agent_status": "unknown",
+    "adjudicated": "restricted",
+    "adjudicators": {
+     "adjudicator": "restricted",
+     "adjudicator2": "restricted"
+    },
+    "class": "agent unknown",
+    "reason_type": "missing_text"
+   },
+   {
+    "report_year": 1911,
+    "run": "ext-dev1",
+    "agent": "extractor",
+    "agent_status": "restricted",
+    "adjudicated": "restricted",
+    "adjudicators": {
+     "adjudicator": "restricted",
+     "adjudicator2": "restricted"
+    },
+    "class": "right",
+    "reason_type": "missing_text"
+   },
+   {
+    "report_year": 1911,
+    "run": "ext-dev1",
+    "agent": "verifier",
+    "agent_status": "unknown",
+    "adjudicated": "restricted",
+    "adjudicators": {
+     "adjudicator": "restricted",
+     "adjudicator2": "restricted"
+    },
+    "class": "agent unknown",
+    "reason_type": "missing_text"
+   },
+   {
+    "report_year": 1912,
+    "run": "ext-dev1",
+    "agent": "extractor",
+    "agent_status": "restricted",
+    "adjudicated": "restricted",
+    "adjudicators": {
+     "adjudicator": "restricted",
+     "adjudicator2": "restricted"
+    },
+    "class": "right",
+    "reason_type": "missing_text"
+   },
+   {
+    "report_year": 1912,
+    "run": "ext-dev1",
+    "agent": "verifier",
+    "agent_status": "unknown",
+    "adjudicated": "restricted",
+    "adjudicators": {
+     "adjudicator": "restricted",
+     "adjudicator2": "restricted"
+    },
+    "class": "agent unknown",
+    "reason_type": "missing_text"
+   },
+   {
+    "report_year": 1913,
+    "run": "ext-dev1",
+    "agent": "extractor",
+    "agent_status": "restricted",
+    "adjudicated": "restricted",
+    "adjudicators": {
+     "adjudicator": "restricted",
+     "adjudicator2": "restricted"
+    },
+    "class": "right",
+    "reason_type": "missing_text"
+   },
+   {
+    "report_year": 1913,
+    "run": "ext-dev1",
+    "agent": "verifier",
+    "agent_status": "unknown",
+    "adjudicated": "restricted",
+    "adjudicators": {
+     "adjudicator": "restricted",
+     "adjudicator2": "restricted"
+    },
+    "class": "agent unknown",
+    "reason_type": "missing_text"
+   },
+   {
+    "report_year": 1914,
+    "run": "ext-dev1",
+    "agent": "extractor",
+    "agent_status": "restricted",
+    "adjudicated": "restricted",
+    "adjudicators": {
+     "adjudicator": "restricted",
+     "adjudicator2": "restricted"
+    },
+    "class": "right",
+    "reason_type": "missing_text"
+   },
+   {
+    "report_year": 1914,
+    "run": "ext-dev1",
+    "agent": "verifier",
+    "agent_status": "unknown",
+    "adjudicated": "restricted",
+    "adjudicators": {
+     "adjudicator": "restricted",
+     "adjudicator2": "restricted"
+    },
+    "class": "agent unknown",
+    "reason_type": "missing_text"
+   },
+   {
+    "report_year": 1915,
+    "run": "ext-dev1",
+    "agent": "extractor",
+    "agent_status": "restricted",
+    "adjudicated": "restricted",
+    "adjudicators": {
+     "adjudicator": "restricted",
+     "adjudicator2": "restricted"
+    },
+    "class": "right",
+    "reason_type": "missing_text"
+   },
+   {
+    "report_year": 1915,
+    "run": "ext-dev1",
+    "agent": "verifier",
+    "agent_status": "unknown",
+    "adjudicated": "restricted",
+    "adjudicators": {
+     "adjudicator": "restricted",
+     "adjudicator2": "restricted"
+    },
+    "class": "agent unknown",
+    "reason_type": "missing_text"
+   },
+   {
+    "report_year": 1916,
+    "run": "ext-dev1",
+    "agent": "extractor",
+    "agent_status": "restricted",
+    "adjudicated": "restricted",
+    "adjudicators": {
+     "adjudicator": "restricted",
+     "adjudicator2": "restricted"
+    },
+    "class": "right",
+    "reason_type": "missing_text"
+   },
+   {
+    "report_year": 1916,
+    "run": "ext-dev1",
+    "agent": "verifier",
+    "agent_status": "unknown",
+    "adjudicated": "restricted",
+    "adjudicators": {
+     "adjudicator": "restricted",
+     "adjudicator2": "restricted"
+    },
+    "class": "agent unknown",
+    "reason_type": "missing_text"
+   },
+   {
+    "report_year": 1917,
+    "run": "ext-dev1",
+    "agent": "extractor",
+    "agent_status": "restricted",
+    "adjudicated": "restricted",
+    "adjudicators": {
+     "adjudicator": "restricted",
+     "adjudicator2": "restricted"
+    },
+    "class": "right",
+    "reason_type": "missing_text"
+   },
+   {
+    "report_year": 1917,
+    "run": "ext-dev1",
+    "agent": "verifier",
+    "agent_status": "unknown",
+    "adjudicated": "restricted",
+    "adjudicators": {
+     "adjudicator": "restricted",
+     "adjudicator2": "restricted"
+    },
+    "class": "agent unknown",
+    "reason_type": "missing_text"
+   },
+   {
+    "report_year": 1918,
+    "run": "ext-dev1",
+    "agent": "extractor",
+    "agent_status": "restricted",
+    "adjudicated": "restricted",
+    "adjudicators": {
+     "adjudicator": "restricted",
+     "adjudicator2": "restricted"
+    },
+    "class": "right",
+    "reason_type": "missing_text"
+   },
+   {
+    "report_year": 1918,
+    "run": "ext-dev1",
+    "agent": "verifier",
+    "agent_status": "unknown",
+    "adjudicated": "restricted",
+    "adjudicators": {
+     "adjudicator": "restricted",
+     "adjudicator2": "restricted"
+    },
+    "class": "agent unknown",
+    "reason_type": "missing_text"
+   },
+   {
+    "report_year": 1919,
+    "run": "ext-dev1",
+    "agent": "extractor",
+    "agent_status": "restricted",
+    "adjudicated": "restricted",
+    "adjudicators": {
+     "adjudicator": "restricted",
+     "adjudicator2": "restricted"
+    },
+    "class": "right",
+    "reason_type": "missing_text"
+   },
+   {
+    "report_year": 1919,
+    "run": "ext-dev1",
+    "agent": "verifier",
+    "agent_status": "unknown",
+    "adjudicated": "restricted",
+    "adjudicators": {
+     "adjudicator": "restricted",
+     "adjudicator2": "restricted"
+    },
+    "class": "agent unknown",
+    "reason_type": "missing_text"
+   },
+   {
+    "report_year": 1920,
+    "run": "ext-dev1",
+    "agent": "extractor",
+    "agent_status": "restricted",
+    "adjudicated": "restricted",
+    "adjudicators": {
+     "adjudicator": "restricted",
+     "adjudicator2": "restricted"
+    },
+    "class": "right",
+    "reason_type": "missing_text"
+   },
+   {
+    "report_year": 1920,
+    "run": "ext-dev1",
+    "agent": "verifier",
+    "agent_status": "unknown",
+    "adjudicated": "restricted",
+    "adjudicators": {
+     "adjudicator": "restricted",
+     "adjudicator2": "restricted"
+    },
+    "class": "agent unknown",
+    "reason_type": "missing_text"
+   },
+   {
+    "report_year": 1921,
+    "run": "ext-dev1",
+    "agent": "extractor",
+    "agent_status": "restricted",
+    "adjudicated": "restricted",
+    "adjudicators": {
+     "adjudicator": "restricted",
+     "adjudicator2": "restricted"
+    },
+    "class": "right",
+    "reason_type": "missing_text"
+   },
+   {
+    "report_year": 1921,
+    "run": "ext-dev1",
+    "agent": "verifier",
+    "agent_status": "unknown",
+    "adjudicated": "restricted",
+    "adjudicators": {
+     "adjudicator": "restricted",
+     "adjudicator2": "restricted"
+    },
+    "class": "agent unknown",
+    "reason_type": "missing_text"
+   },
+   {
+    "report_year": 1922,
+    "run": "ext-dev1",
+    "agent": "extractor",
+    "agent_status": "restricted",
+    "adjudicated": "restricted",
+    "adjudicators": {
+     "adjudicator": "restricted",
+     "adjudicator2": "restricted"
+    },
+    "class": "right",
+    "reason_type": "missing_text"
+   },
+   {
+    "report_year": 1922,
+    "run": "ext-dev1",
+    "agent": "verifier",
+    "agent_status": "unknown",
+    "adjudicated": "restricted",
+    "adjudicators": {
+     "adjudicator": "restricted",
+     "adjudicator2": "restricted"
+    },
+    "class": "agent unknown",
+    "reason_type": "missing_text"
+   },
+   {
+    "report_year": 1923,
+    "run": "ext-dev1",
+    "agent": "extractor",
+    "agent_status": "restricted",
+    "adjudicated": "restricted",
+    "adjudicators": {
+     "adjudicator": "restricted",
+     "adjudicator2": "restricted"
+    },
+    "class": "right",
+    "reason_type": "missing_text"
+   },
+   {
+    "report_year": 1923,
+    "run": "ext-dev1",
+    "agent": "verifier",
+    "agent_status": "unknown",
+    "adjudicated": "restricted",
+    "adjudicators": {
+     "adjudicator": "restricted",
+     "adjudicator2": "restricted"
+    },
+    "class": "agent unknown",
+    "reason_type": "missing_text"
+   },
+   {
+    "report_year": 1924,
+    "run": "ext-dev1",
+    "agent": "extractor",
+    "agent_status": "restricted",
+    "adjudicated": "restricted",
+    "adjudicators": {
+     "adjudicator": "restricted",
+     "adjudicator2": "restricted"
+    },
+    "class": "right",
+    "reason_type": "missing_text"
+   },
+   {
+    "report_year": 1924,
+    "run": "ext-dev1",
+    "agent": "verifier",
+    "agent_status": "unknown",
+    "adjudicated": "restricted",
+    "adjudicators": {
+     "adjudicator": "restricted",
+     "adjudicator2": "restricted"
+    },
+    "class": "agent unknown",
+    "reason_type": "missing_text"
+   },
+   {
+    "report_year": 1925,
+    "run": "ext-dev1",
+    "agent": "extractor",
+    "agent_status": "restricted",
+    "adjudicated": "restricted",
+    "adjudicators": {
+     "adjudicator": "restricted",
+     "adjudicator2": "restricted"
+    },
+    "class": "right",
+    "reason_type": "missing_text"
+   },
+   {
+    "report_year": 1925,
+    "run": "ext-dev1",
+    "agent": "verifier",
+    "agent_status": "unknown",
+    "adjudicated": "restricted",
+    "adjudicators": {
+     "adjudicator": "restricted",
+     "adjudicator2": "restricted"
+    },
+    "class": "agent unknown",
+    "reason_type": "missing_text"
+   },
+   {
+    "report_year": 1926,
+    "run": "ext-dev1",
+    "agent": "extractor",
+    "agent_status": "restricted",
+    "adjudicated": "restricted",
+    "adjudicators": {
+     "adjudicator": "restricted",
+     "adjudicator2": "restricted"
+    },
+    "class": "right",
+    "reason_type": "missing_text"
+   },
+   {
+    "report_year": 1926,
+    "run": "ext-dev1",
+    "agent": "verifier",
+    "agent_status": "unknown",
+    "adjudicated": "restricted",
+    "adjudicators": {
+     "adjudicator": "restricted",
+     "adjudicator2": "restricted"
+    },
+    "class": "agent unknown",
+    "reason_type": "missing_text"
+   },
+   {
+    "report_year": 1927,
+    "run": "ext-dev1",
+    "agent": "extractor",
+    "agent_status": "restricted",
+    "adjudicated": "restricted",
+    "adjudicators": {
+     "adjudicator": "restricted",
+     "adjudicator2": "restricted"
+    },
+    "class": "right",
+    "reason_type": "missing_text"
+   },
+   {
+    "report_year": 1927,
+    "run": "ext-dev1",
+    "agent": "verifier",
+    "agent_status": "unknown",
+    "adjudicated": "restricted",
+    "adjudicators": {
+     "adjudicator": "restricted",
+     "adjudicator2": "restricted"
+    },
+    "class": "agent unknown",
+    "reason_type": "missing_text"
+   },
+   {
+    "report_year": 1928,
+    "run": "ext-dev1",
+    "agent": "extractor",
+    "agent_status": "restricted",
+    "adjudicated": "restricted",
+    "adjudicators": {
+     "adjudicator": "restricted",
+     "adjudicator2": "restricted"
+    },
+    "class": "right",
+    "reason_type": "missing_text"
+   },
+   {
+    "report_year": 1928,
+    "run": "ext-dev1",
+    "agent": "verifier",
+    "agent_status": "unknown",
+    "adjudicated": "restricted",
+    "adjudicators": {
+     "adjudicator": "restricted",
+     "adjudicator2": "restricted"
+    },
+    "class": "agent unknown",
+    "reason_type": "missing_text"
+   },
+   {
+    "report_year": 1929,
+    "run": "ext-dev1",
+    "agent": "extractor",
+    "agent_status": "restricted",
+    "adjudicated": "restricted",
+    "adjudicators": {
+     "adjudicator": "restricted",
+     "adjudicator2": "restricted"
+    },
+    "class": "right",
+    "reason_type": "missing_text"
+   },
+   {
+    "report_year": 1929,
+    "run": "ext-dev1",
+    "agent": "verifier",
+    "agent_status": "unknown",
+    "adjudicated": "restricted",
+    "adjudicators": {
+     "adjudicator": "restricted",
+     "adjudicator2": "restricted"
+    },
+    "class": "agent unknown",
+    "reason_type": "missing_text"
+   },
+   {
+    "report_year": 1930,
+    "run": "ext-dev1",
+    "agent": "extractor",
+    "agent_status": "restricted",
+    "adjudicated": "restricted",
+    "adjudicators": {
+     "adjudicator": "restricted",
+     "adjudicator2": "restricted"
+    },
+    "class": "right",
+    "reason_type": "missing_text"
+   },
+   {
+    "report_year": 1930,
+    "run": "ext-dev1",
+    "agent": "verifier",
+    "agent_status": "unknown",
+    "adjudicated": "restricted",
+    "adjudicators": {
+     "adjudicator": "restricted",
+     "adjudicator2": "restricted"
+    },
+    "class": "agent unknown",
+    "reason_type": "missing_text"
+   },
+   {
+    "report_year": 1931,
+    "run": "ext-dev1",
+    "agent": "extractor",
+    "agent_status": "restricted",
+    "adjudicated": "restricted",
+    "adjudicators": {
+     "adjudicator": "restricted",
+     "adjudicator2": "restricted"
+    },
+    "class": "right",
+    "reason_type": "missing_text"
+   },
+   {
+    "report_year": 1931,
+    "run": "ext-dev1",
+    "agent": "verifier",
+    "agent_status": "unknown",
+    "adjudicated": "restricted",
+    "adjudicators": {
+     "adjudicator": "restricted",
+     "adjudicator2": "restricted"
+    },
+    "class": "agent unknown",
+    "reason_type": "missing_text"
+   }
+  ]
+ }
+}

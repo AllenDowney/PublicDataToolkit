@@ -1,0 +1,134 @@
+{
+ "E01": {
+  "restricted": [
+   "verifier"
+  ],
+  "not_restricted": [
+   "extractor"
+  ],
+  "unknown": [
+   "extractor",
+   "verifier"
+  ],
+  "positions": [
+   {
+    "sources": [
+     "extractor"
+    ],
+    "run": "ext-dev1",
+    "years": [
+     1901,
+     1970
+    ],
+    "status": "not_restricted",
+    "basis": "Decree of 1857 on the Muslim tribunal; Maliki law (Khalil, Mukhtasar); Ordinance 60-56 of 14 November 1960; Arrêté of 28 February 1961"
+   },
+   {
+    "sources": [
+     "verifier"
+    ],
+    "run": "ext-dev1",
+    "years": [
+     1901,
+     1970
+    ],
+    "status": "unknown",
+    "basis": "Decree of 10 November 1903, Art. 75; Decree of 1932 on native justice; Code de commerce, Art. 4; Code civil, Arts. 215-217; Arrêté of 28 February 1961"
+   },
+   {
+    "sources": [
+     "extractor"
+    ],
+    "run": "dev4",
+    "years": [
+     1971,
+     1973
+    ],
+    "status": "unknown",
+    "basis": "Ordinance 60-56 of 14 November 1960; Arrêté of 28 February 1961"
+   },
+   {
+    "sources": [
+     "verifier"
+    ],
+    "run": "dev4",
+    "years": [
+     1971,
+     1973
+    ],
+    "status": "restricted",
+    "basis": "Code civil, as applied in Senegal"
+   }
+  ],
+  "runs": {
+   "ext-dev1": [
+    1901,
+    1970
+   ],
+   "dev4": [
+    1971,
+    1973
+   ]
+  }
+ },
+ "E02": {
+  "not_restricted": [
+   "extractor"
+  ],
+  "unknown": [
+   "verifier"
+  ],
+  "positions": [
+   {
+    "sources": [
+     "extractor"
+    ],
+    "status": "not_restricted",
+    "basis": "Indian Contract Act 1872, s. 11; East India Act 1797, s. 13; Government of India Act 1915, s. 112; Hindu Marriage Act 1955, s. 9"
+   },
+   {
+    "sources": [
+     "verifier"
+    ],
+    "status": "unknown",
+    "basis": "Bombay Regulation IV of 1827, s. 26; Married Women's Property Act 1874; Indian Contract Act 1872, s. 11"
+   }
+  ],
+  "runs": {
+   "ext-dev1": [
+    1901,
+    1970
+   ]
+  }
+ },
+ "E03": {
+  "restricted": [
+   "extractor"
+  ],
+  "unknown": [
+   "verifier"
+  ],
+  "positions": [
+   {
+    "sources": [
+     "extractor"
+    ],
+    "status": "restricted",
+    "basis": "Qing General Rules for Merchants (1904), Art. 4; General Rules for Merchants (1914), Art. 6"
+   },
+   {
+    "sources": [
+     "verifier"
+    ],
+    "status": "unknown",
+    "basis": "Great Qing Code"
+   }
+  ],
+  "runs": {
+   "ext-dev1": [
+    1905,
+    1931
+   ]
+  }
+ }
+}

@@ -1,0 +1,34 @@
+{
+ "spans": [
+  {
+   "from_report_year": 1905,
+   "to_report_year": 1915,
+   "status": "restricted",
+   "claim_ids": [
+    "C001",
+    "C002",
+    "C003",
+    "C004",
+    "C005",
+    "C006"
+   ],
+   "reason_type": "missing_text",
+   "reason": "The Qing General Rules for Merchants, approved 21 January 1904, Art. 4, let a married woman be a merchant only with her husband's written authorization, which is a husband's veto under rule 1. The Republic kept the Qing Commercial Law provisionally in force in 1912, and the 1914 Beiyang General Rules for Merchants, Art. 6, kept the requirement of the husband's permission. So the status on every date from 1 Oct 1904 to 1 Oct 1914 is restricted, whichever of the two texts was in force that day. 'Unsettled' is wrong because the provisions' text is available."
+  },
+  {
+   "from_report_year": 1916,
+   "to_report_year": 1931,
+   "status": "restricted",
+   "claim_ids": [
+    "C005",
+    "C006",
+    "C007",
+    "C008",
+    "C009"
+   ],
+   "reason_type": "missing_text",
+   "reason": "Art. 6 of the 1914 General Rules for Merchants required a married woman's own business to have her husband's permission. A 1932 file answered by Judicial Yuan Interpretation 878 (1933) shows the Rules still applied in Shanghai under the Nationalists and not repealed: the Shanghai bureau asked for Art. 6 to be amended or repealed because it conflicted with the Civil Code. The only reading of the General Principles (in force 10 Oct 1929) as overriding Art. 6 is that 1932 administrative petition. Rule 12 needs a court or scholarly reading, so the restriction continues through 1 Oct 1930."
+  }
+ ],
+ "notes": "The 1904 Art. 4 text and the 1932 petition quoting 1914 Art. 6 come from Wikisource transcriptions (of the Qing Commercial Code and of 司法院解释汇编 vol. 2 p. 766). C003 (a scholarly paraphrase of Art. 4) corroborates the 1904 text, but I found no non-wiki copy of 1914 Art. 6 or of the petition. A reader should check Art. 6 against the 1914 Government Gazette (政府公报), the 1914 in-force date (probably 1 Sep 1914; it doesn't change the result), and whether a court or scholar before Oct 1930 read Civil Code General Principles Art. 13(3) as ending Art. 6. Note that Art. 13(3) gives capacity to married minors, so the petition's reading is loose. The Great Qing Code (cited by one researcher) and the Daliyuan's case law treating a wife as having limited capacity are context only; the commercial rules decide the question. Foreign concession and consular law were not coded. The Civil Code Family book (in force 5 May 1931) and the eventual repeal of the 1914 Rules fall after this window."
+}

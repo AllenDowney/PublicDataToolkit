@@ -1,0 +1,100 @@
+{
+ "claims": {
+  "C001": {
+   "id": "C001",
+   "agent": "E02/adjudicator2",
+   "url": "https://thc.nic.in/Central%20Governmental%20Acts/Indian%20Contract%20Act,%201872.pdf",
+   "doc_sha256": "bdcf04cd06449d651e38e0f831484a6caf85283ff077e910d0867c6b029ca9b1",
+   "doc_id": "Dbdcf04cd06",
+   "quote": "Every person is competent to contract who is of the age of majority according to the law to which he is subject3, and who is of sound mind, and is not disqualified from contracting by any law to which he is subject.",
+   "translation": "Same.",
+   "claim_type": "provision_in_force",
+   "law": "Indian Contract Act 1872, s. 11",
+   "effect": "does_not_restrict",
+   "rule_clause": "not_applicable",
+   "passage_date": null,
+   "promulgation_date": null,
+   "in_force_date": null,
+   "date_note": "Consolidated current text; whether wording was identical in 1872 not verified from original.",
+   "source_type": "statute_text",
+   "supports": "General capacity to contract does not mention marriage; any disability would have to come from another law (e.g. personal law), which I did not find."
+  },
+  "C002": {
+   "id": "C002",
+   "agent": "E02/adjudicator2",
+   "url": "https://thc.nic.in/Central%20Governmental%20Acts/Married%20Women%E2%80%99s%20Property%20Act,%201874..pdf",
+   "doc_sha256": "b5dcc6eab1db1063fb40b39cf3182ac5f8a9c90ea37e219053cbe6e2c6505abb",
+   "doc_id": "Db5dcc6eab1",
+   "quote": "The wages and earnings of any married woman acquired or gained by her after the passing of this Act, in any employment, occupation or trade carried on by her and not by her husband,",
+   "translation": "Same.",
+   "claim_type": "provision_in_force",
+   "law": "Married Women's Property Act 1874, s. 4",
+   "effect": "does_not_restrict",
+   "rule_clause": "not_applicable",
+   "passage_date": null,
+   "promulgation_date": null,
+   "in_force_date": null,
+   "date_note": null,
+   "source_type": "statute_text",
+   "supports": "Recognises a married woman's employment, occupation or trade without any husband consent condition; applies to Hindus only after the 1959 extension (footnote: Act 61 of 1959, w.e.f. 1-3-1960, see C002 text)."
+  },
+  "C003": {
+   "id": "C003",
+   "agent": "E02/adjudicator2",
+   "url": "https://thc.nic.in/Central%20Governmental%20Acts/Married%20Women%E2%80%99s%20Property%20Act,%201874..pdf",
+   "doc_sha256": "b5dcc6eab1db1063fb40b39cf3182ac5f8a9c90ea37e219053cbe6e2c6505abb",
+   "doc_id": "Db5dcc6eab1",
+   "quote": "nothing herein contained applies to any married woman who at the time of her marriage professed the Hindu, Muhammadan, Buddhist, Sikh or Jain a religion, or whose husband, at the time of such marriage, professed any of those religions.",
+   "translation": "Same.",
+   "claim_type": "context",
+   "law": "Married Women's Property Act 1874, s. 2",
+   "effect": "none",
+   "rule_clause": "not_applicable",
+   "passage_date": null,
+   "promulgation_date": null,
+   "in_force_date": null,
+   "date_note": null,
+   "source_type": "statute_text",
+   "supports": "The 1874 Act's s. 4 earnings protection did not originally cover a Hindu or Muslim wife."
+  },
+  "C004": {
+   "id": "C004",
+   "agent": "E02/adjudicator2",
+   "url": "https://thc.nic.in/Central%20Governmental%20Acts/Married%20Women%E2%80%99s%20Property%20Act,%201874..pdf",
+   "doc_sha256": "b5dcc6eab1db1063fb40b39cf3182ac5f8a9c90ea37e219053cbe6e2c6505abb",
+   "doc_id": "Db5dcc6eab1",
+   "quote": "3. Subs. by Act 61 of 1959, s. 2, for the former para. (w.e.f. 1-3-1960).",
+   "translation": "Same.",
+   "claim_type": "amendment_or_repeal",
+   "law": "Married Women's Property (Extension) Act 1959, s. 2",
+   "effect": "none",
+   "rule_clause": "not_applicable",
+   "passage_date": "1959",
+   "promulgation_date": null,
+   "in_force_date": "1960-03-01",
+   "date_note": null,
+   "source_type": "statute_text",
+   "supports": "Editorial footnote: the extent/application paragraph of s. 2 was replaced from 1 March 1960, extending the Act across India (footnote reading; replaced text excludes only Hindus etc. no longer, inferred from 'whole of India' wording; not fully verified)."
+  }
+ },
+ "history": null,
+ "fetches": 11,
+ "refusals": [
+  {
+   "tool": "fetch_document",
+   "reason": "HTTP 403; the site requires a human check"
+  },
+  {
+   "tool": "fetch_document",
+   "reason": "HTTP 404"
+  },
+  {
+   "tool": "fetch_document",
+   "reason": "HTTP 403; the site requires a human check"
+  },
+  {
+   "tool": "record_claim",
+   "reason": "promulgation_date 1874-02-24: the year 1874 is not in this quote. Record only dates a quote shows: set it to null, or record a claim whose quote shows the date and name it in date_note (for example 'in force date: see C005')."
+  }
+ ]
+}

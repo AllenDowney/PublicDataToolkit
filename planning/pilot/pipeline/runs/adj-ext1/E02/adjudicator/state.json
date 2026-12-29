@@ -1,0 +1,174 @@
+{
+ "claims": {
+  "C001": {
+   "id": "C001",
+   "agent": "E02/adjudicator",
+   "url": "https://thc.nic.in/Central%20Governmental%20Acts/Married%20Women%E2%80%99s%20Property%20Act,%201874..pdf",
+   "doc_sha256": "b5dcc6eab1db1063fb40b39cf3182ac5f8a9c90ea37e219053cbe6e2c6505abb",
+   "doc_id": "Db5dcc6eab1",
+   "quote": "But nothing herein contained applies to any married woman who at the time of her marriage \nprofessed the Hindu, Muhammadan, Buddhist, Sikh or Jain a religion, or whose husband, at the time \nof such marriage, professed any of those religions.",
+   "translation": null,
+   "claim_type": "context",
+   "law": "Married Women's Property Act 1874 (Act 3 of 1874), s. 2",
+   "effect": "none",
+   "rule_clause": "not_applicable",
+   "passage_date": null,
+   "promulgation_date": null,
+   "in_force_date": null,
+   "date_note": null,
+   "source_type": "statute_text",
+   "supports": "The 1874 Act, cited by earlier researchers, does not apply to a Hindu married woman (the majority community), so its s. 4 on wages and earnings is not evidence of her status."
+  },
+  "C002": {
+   "id": "C002",
+   "agent": "E02/adjudicator",
+   "url": "https://www.legislation.gov.uk/ukpga/Geo5/5-6/61/pdfs/ukpga_19150061_en.pdf",
+   "doc_sha256": "3cc9ca5ee41474b44be8f2e5792c4f0600fd5b12f7540723676ffe814ba19e2b",
+   "doc_id": "D3cc9ca5ee4",
+   "quote": "112. The high courts at Calcutta, Madras and Bombay, in Law to be\nthe exercise of their original jurisdiction in suits against inhabi- administeredtants of Calcutta, Madras or Bombay, as the case may be, shall, inheritancein matters of inheritance and succession to lands, rents and and succession.\ngoods, ani in matters of contract and dealing between party and\nparty, when both parties are subject to the same personal law or custom having the force of law, decide according to that\npersonal law or custom",
+   "translation": null,
+   "claim_type": "context",
+   "law": "Government of India Act 1915 (5 & 6 Geo. 5 c. 61), s. 112",
+   "effect": "none",
+   "rule_clause": "not_applicable",
+   "passage_date": null,
+   "promulgation_date": null,
+   "in_force_date": null,
+   "date_note": null,
+   "source_type": "statute_text",
+   "supports": "The statutory referral to personal law in the Bombay High Court's original jurisdiction (Bombay city) covered only inheritance, succession, contract and dealings between party and party; it did not refer marriage or a wife's status as to employment to Hindu law (it re-enacted for Bombay the referral of the 1797 Act, s. 13)."
+  },
+  "C003": {
+   "id": "C003",
+   "agent": "E02/adjudicator",
+   "url": "https://ia800601.us.archive.org/10/items/IndianContractAct1872/Indian%20Contract%20Act,%201872.pdf",
+   "doc_sha256": "a15c4315d8ca7ecb6033e785a16c72ff641d073ed74166e6627a5d1b811e1d89",
+   "doc_id": "Da15c4315d8",
+   "rule_clause": "other",
+   "effect": "does_not_restrict",
+   "quote": "Every person is competent to contract who is of the age of majority according to the law to which he is \nsubject, and who is sound mind and is not disqualified from contracting by any law to which he is subject.",
+   "supports": "Throughout the span, capacity to contract (including employment and trade contracts) turns on age, sound mind and disqualification by personal law; marriage is not a statutory disqualification, but the section leaves open whether the personal law disqualified a married woman.",
+   "promulgation_date": null,
+   "passage_date": null,
+   "date_note": "in force date: see C004",
+   "claim_type": "provision_in_force",
+   "in_force_date": "1872-09-01",
+   "translation": null,
+   "source_type": "statute_text",
+   "law": "Indian Contract Act 1872 (Act 9 of 1872), s. 11",
+   "revisions": [
+    {
+     "date_note": "in force date: shown in s. 1 of the same document ('it shall come into force on the first day of September, 1872'); see C005"
+    }
+   ]
+  },
+  "C004": {
+   "id": "C004",
+   "agent": "E02/adjudicator",
+   "url": "https://ia800601.us.archive.org/10/items/IndianContractAct1872/Indian%20Contract%20Act,%201872.pdf",
+   "doc_sha256": "a15c4315d8ca7ecb6033e785a16c72ff641d073ed74166e6627a5d1b811e1d89",
+   "doc_id": "Da15c4315d8",
+   "quote": "[Act No. 9 of Year 1872, dated 25th. April, 1872] \nPRELIMINARY \n1. Short title  \nThis Act may be called be the Indian Contract Act, 1872. \nExtent, commencement - It extends to the whole of except the State of Jammu and Kashmir; and it shall \ncome into force on the first day of September, 1872.",
+   "translation": null,
+   "claim_type": "dating_evidence",
+   "law": "Indian Contract Act 1872 (Act 9 of 1872), s. 1",
+   "effect": "none",
+   "rule_clause": "not_applicable",
+   "passage_date": "1872-04-25",
+   "promulgation_date": null,
+   "in_force_date": "1872-09-01",
+   "date_note": null,
+   "source_type": "statute_text",
+   "supports": "The Contract Act was passed on 25 April 1872 and in force from 1 September 1872, before the span."
+  },
+  "C005": {
+   "id": "C005",
+   "agent": "E02/adjudicator",
+   "url": "https://www.lawweb.in/2012/12/wifes-refusal-to-give-up-job-and-join.html",
+   "doc_sha256": "f8bde0e44c8a8a7c8403c1ccb02e7e40dcebdf6c9387a3a2eb5469e88cdacbd6",
+   "doc_id": "Df8bde0e44c",
+   "quote": "555. Separate residence and maintenance.- (1) A wife's first duty to her husband is to \n\nsubmit herself obediently to his authority,  and to remain to under his roof and \n\nprotection.- She is not, therefore, entitled to separate residence or maintenance, unless \n\nshe proves that, by reason of his misconduct or by his refusal to maintain her in his own \n\nplace or residence or for other justifying cause, she is compelled to live apart from him.",
+   "translation": null,
+   "claim_type": "context",
+   "law": "Hindu law (uncodified) as stated in Mulla, Principles of Hindu Law, para 555, quoted in Kailash Wati v. Ajodhia Parkash (Punjab & Haryana HC, Full Bench)",
+   "effect": "none",
+   "rule_clause": "obedience_clause_no_effect",
+   "passage_date": null,
+   "promulgation_date": null,
+   "in_force_date": null,
+   "date_note": null,
+   "source_type": "court_decision",
+   "supports": "The Hindu-law doctrine of the wife's obedience attaches its legal consequence (loss of separate residence and maintenance) to her living apart from her husband, not to her taking or keeping a job; it is an obedience and residence rule, and uncodified jurisprudence not referred by statute in Bombay city on this subject (see C002)."
+  },
+  "C006": {
+   "id": "C006",
+   "agent": "E02/adjudicator",
+   "url": "https://www.lawweb.in/2012/12/wifes-refusal-to-give-up-job-and-join.html",
+   "doc_sha256": "f8bde0e44c8a8a7c8403c1ccb02e7e40dcebdf6c9387a3a2eb5469e88cdacbd6",
+   "doc_id": "Df8bde0e44c",
+   "quote": "This is where a \n\nwife against the wishes of her husband accept employment away from the matrimonial home \n\nand unilaterally withdraws therefrom. This, to my mind, would be an obvious case of a \n\nunilateral and unreasonable withdrawal from the society of the husband",
+   "translation": null,
+   "claim_type": "context",
+   "law": "Hindu Marriage Act 1955, s. 9, as read in Kailash Wati v. Ajodhia Parkash (Punjab & Haryana HC, Full Bench), following Tirath Kaur v. Kirpal Singh, AIR 1964 Punj 28",
+   "effect": "none",
+   "rule_clause": "other",
+   "passage_date": null,
+   "promulgation_date": null,
+   "in_force_date": null,
+   "date_note": null,
+   "source_type": "court_decision",
+   "supports": "The Punjab line of cases treats a wife's taking employment away from the matrimonial home and living apart against her husband's wishes as withdrawal under s. 9; the trigger is withdrawal from the home (a residence question), not employment as such, and these are Punjab decisions, not Bombay law; the Full Bench decision itself post-dates the span."
+  },
+  "C007": {
+   "id": "C007",
+   "agent": "E02/adjudicator",
+   "url": "https://www.advocatekhoj.com/library/lawreports/hindumarriageact1955special/53.php",
+   "doc_sha256": "fcdd295924976011cd7025a3e990036bbaec7bc56172765bdeb03b09771ddf6d",
+   "doc_id": "Dfcdd295924",
+   "quote": "\"9(1) When either the husband or the wife has, without reasonable excuse, withdrawn from the society of the other, the aggrieved party may apply, by petition to the District Court, for restitution of conjugal rights",
+   "translation": null,
+   "claim_type": "provision_in_force",
+   "law": "Hindu Marriage Act 1955, s. 9(1) (original text, before the 1976 amendment), quoted in Law Commission of India, 59th Report",
+   "effect": "does_not_restrict",
+   "rule_clause": "same_for_both_spouses",
+   "passage_date": null,
+   "promulgation_date": null,
+   "in_force_date": null,
+   "date_note": null,
+   "source_type": "government_publication",
+   "supports": "The restitution remedy under the Hindu Marriage Act, cited by earlier researchers, is worded identically for husband and wife and says nothing about employment; it is not a husband's veto on its face."
+  }
+ },
+ "history": null,
+ "fetches": 15,
+ "refusals": [
+  {
+   "tool": "fetch_document",
+   "reason": "The page has almost no extractable text (it may need JavaScript, or be a scanned image)."
+  },
+  {
+   "tool": "fetch_document",
+   "reason": "HTTP 403; the site requires a human check"
+  },
+  {
+   "tool": "fetch_document",
+   "reason": "Network error: ConnectTimeout"
+  },
+  {
+   "tool": "record_claim",
+   "reason": "passage_date 1874-02-24: the year 1874 is not in this quote. Record only dates a quote shows: set it to null, or record a claim whose quote shows the date and name it in date_note (for example 'in force date: see C005')."
+  },
+  {
+   "tool": "fetch_document",
+   "reason": "The page has almost no extractable text (it may need JavaScript, or be a scanned image)."
+  },
+  {
+   "tool": "record_claim",
+   "reason": "passage_date 1915: the year 1915 is not in this quote. Record only dates a quote shows: set it to null, or record a claim whose quote shows the date and name it in date_note (for example 'in force date: see C005')."
+  },
+  {
+   "tool": "fetch_document",
+   "reason": "HTTP 403; the site requires a human check"
+  }
+ ]
+}
