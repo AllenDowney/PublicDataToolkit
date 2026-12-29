@@ -28,3 +28,12 @@ Add a `similar` filter to `pdt search` that ranks variables by embedding similar
   - The held-out topic leaked a little: the PCA cell lists the variables at the ends of each component, and PC4's high end shows gender-role items (`Husb shld work wife shld look after home`). No query or analysis touched them.
 
   Next: Allen's reading of Stage 0; the remaining Stage 0 items (combined question and answer embeddings, per-model truncation, more probes); then freeze the Stage 1 protocol.
+- 2026-12-29 (Allen): a second review, of the Stage 0 findings, to take into consideration without doing everything. Round 2 covers centering with top-component removal, and nomic-embed-text-v1.5; the rest is not now.
+- 2026-12-29 (pdt-gss thread): second review triaged at the end of the design; Stage 1 arms F to H now rank only variables outside the subject. Round 2 in [`../../experiments/embeddings/stage0_round2.ipynb`](../../experiments/embeddings/stage0_round2.ipynb). nomic's remote code needed a method transformers 5 removed (`get_extended_attention_mask`); `gssembed.py` puts it back. Findings, in the design's "Stage 0 findings, round 2":
+  - a strong common direction (mean vector length 0.76); centering separates subjects and batteries better in the distributions;
+  - but it doesn't help query retrieval, and it hurts recall outside the subject (religion 0.84 to 0.65 in the top 500);
+  - the response-scale effect and format neighbours survive centering;
+  - nomic is about five times slower and retrieves less, but finds 15 religion hits bge-small misses;
+  - all-MiniLM-L6-v2 truncates 144 texts at 256 tokens.
+
+  Next: Allen's reading of round 2; then freeze the Stage 1 protocol (BM25, the hybrid, the complement arms).

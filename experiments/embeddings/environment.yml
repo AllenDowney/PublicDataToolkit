@@ -17,6 +17,7 @@ dependencies:
   - ipykernel
   - pytorch=*=cpu*
   - sentence-transformers
+  - einops
   - pip
   - pip:
       - rank-bm25

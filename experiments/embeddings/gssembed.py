@@ -130,16 +130,49 @@ def text_hash(texts):
 _models = {}
 
 
+# Prefixes each model expects on documents and on queries. BGE's query prefix is
+# optional in v1.5; nomic's prefixes are required.
+DOC_PREFIX = {"nomic-ai/nomic-embed-text-v1.5": "search_document: "}
+QUERY_PREFIX = {"nomic-ai/nomic-embed-text-v1.5": "search_query: "}
+MAX_SEQ = {"nomic-ai/nomic-embed-text-v1.5": 512}   # its limit is 8192; 512 keeps the CPU run short
+
+
+def _restore_extended_mask(st_model):
+    """nomic's remote code calls get_extended_attention_mask, which transformers 5
+    removed. Put back the old method: an additive mask, 0 for tokens and a large
+    negative number for padding, shaped (batch, 1, 1, seq)."""
+    import torch
+    inner = st_model[0].auto_model
+    cls = type(inner)
+    if hasattr(cls, "get_extended_attention_mask"):
+        return
+
+    def get_extended_attention_mask(self, attention_mask, input_shape, device=None, dtype=None):
+        dtype = dtype or next(self.parameters()).dtype
+        ext = attention_mask[:, None, None, :].to(dtype)
+        return (1.0 - ext) * torch.finfo(dtype).min
+
+    cls.get_extended_attention_mask = get_extended_attention_mask
+
+
 def get_model(model_name):
     from sentence_transformers import SentenceTransformer
     if model_name not in _models:
-        _models[model_name] = SentenceTransformer(model_name, device="cpu")
+        m = SentenceTransformer(model_name, device="cpu", trust_remote_code="nomic" in model_name)
+        if model_name in MAX_SEQ:
+            m.max_seq_length = MAX_SEQ[model_name]
+        _restore_extended_mask(m)
+        _models[model_name] = m
     return _models[model_name]
 
 
-def embed(texts, model_name, batch_size=64):
-    """Unit-length float32 vectors, one row per text."""
+def embed(texts, model_name, batch_size=64, prefix=None):
+    """Unit-length float32 vectors, one row per text. Documents get the model's
+    document prefix unless prefix is given."""
     model = get_model(model_name)
+    if prefix is None:
+        prefix = DOC_PREFIX.get(model_name, "")
+    texts = [prefix + t for t in texts]
     v = model.encode(texts, batch_size=batch_size, normalize_embeddings=True,
                      convert_to_numpy=True, show_progress_bar=False)
     return v.astype(np.float32)
@@ -164,8 +197,8 @@ BGE_QUERY_PREFIX = "Represent this sentence for searching relevant passages: "
 
 def embed_query(text, model_name, prefix=None):
     if prefix is None:
-        prefix = BGE_QUERY_PREFIX if "bge" in model_name.lower() else ""
-    return embed([prefix + text], model_name)[0]
+        prefix = QUERY_PREFIX.get(model_name, BGE_QUERY_PREFIX if "bge" in model_name.lower() else "")
+    return embed([text], model_name, prefix=prefix)[0]
 
 
 def truncation_report(texts, model_name):

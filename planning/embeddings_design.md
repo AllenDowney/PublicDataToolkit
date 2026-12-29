@@ -1,6 +1,6 @@
 # Embedding search for topic queries
 
-A design for adding embedding search to `pdt search`, the search tool in PublicDataToolkit, with an experiment that compares it with the current tools. It will be built and tested first on the General Social Survey. Stage 0 has had a first pass (findings below); nothing is built into `pdt search` yet. This is Task 98 on the [project board](../PROJECT_BOARD.md).
+A design for adding embedding search to `pdt search`, the search tool in PublicDataToolkit, with an experiment that compares it with the current tools. It will be built and tested first on the General Social Survey. Stage 0 has had two rounds (findings below); nothing is built into `pdt search` yet. This is Task 98 on the [project board](../PROJECT_BOARD.md).
 
 The first four sections give the background a reader outside the project needs. The design starts at "Where topic lookup falls short". An external review and what we did with each suggestion are at the end.
 
@@ -80,6 +80,8 @@ The second goal is why the plan starts with exploration, compares more methods t
 
 A text embedding model maps a piece of text to a vector, so that texts with similar meanings get nearby vectors. Embedding search ranks the variables by the similarity of their vectors to the query's. It matches on meaning rather than shared words, doesn't depend on subject tags, and works for any query, not only for topics chosen in advance, as annotations are.
 
+Similarity here isn't one thing. For survey questions it can mean the same topic, the same construct, the same wording or question format, the same response scale, or the same instrument (a battery), and the model has no reason to weigh these as a survey researcher would. For topic search the last three are mostly noise; for harmonizing surveys some of them matter. So there may be no single best text template: the best one depends on the use.
+
 Similarity in meaning isn't logical equivalence: a question about belief in God and one about disbelief in God may get nearly the same vector. For finding questions on a topic, that's what we want. For deciding that two questions measure the same thing, it could mislead.
 
 A ranked list has no point at which everything has been found, so embeddings can't support a completeness claim when they select the items. They can when they only order a set that an exhaustive filter selected:
@@ -108,7 +110,7 @@ The search code is in PublicDataToolkit, so the feature belongs there and would 
   | D | C, plus the names of the variable's subjects and batteries |
 
   Templates A to C are the ones to use when asking what embeddings find on their own; D partly hands the model the answer for a topic that matches a subject name. Instead of a fixed number of value labels, Stage 0 also tries leaving out generic response scales (agree to disagree, never to always) and keeping substantive categories. Current release only; pdt-gss already has a table that maps names across releases, so an agent can carry results to older releases.
-- Model: [`BAAI/bge-small-en-v1.5`](https://huggingface.co/BAAI/bge-small-en-v1.5), an open English retrieval model with 33 million parameters and 384-dimensional vectors, run locally, so the build needs no API key and no text goes to an outside service. Stage 0 compares it with `all-MiniLM-L6-v2` (a common sentence-similarity baseline) and `BAAI/bge-base-en-v1.5` (the same family, larger). A possible fourth is [`nomic-ai/nomic-embed-text-v1.5`](https://huggingface.co/nomic-ai/nomic-embed-text-v1.5), a newer open retrieval model whose vectors can be shortened; whether to test it is decided after the first three are compared. Note that all-MiniLM-L6-v2 truncates at 256 tokens, half of BGE's limit, so the truncation log is kept per model. Pin the revision of the model chosen.
+- Model: [`BAAI/bge-small-en-v1.5`](https://huggingface.co/BAAI/bge-small-en-v1.5), an open English retrieval model with 33 million parameters and 384-dimensional vectors, run locally, so the build needs no API key and no text goes to an outside service. Stage 0 compares it with `all-MiniLM-L6-v2` (a common sentence-similarity baseline) and `BAAI/bge-base-en-v1.5` (the same family, larger). Stage 0 round 2 adds a fourth from a different family, [`nomic-ai/nomic-embed-text-v1.5`](https://huggingface.co/nomic-ai/nomic-embed-text-v1.5), a newer open retrieval model whose vectors can be shortened. Note that all-MiniLM-L6-v2 truncates at 256 tokens, half of BGE's limit, so the truncation log is kept per model. Pin the revision of the model chosen.
 - Queries and documents: BGE models recommend a prefix for short queries searching for passages ("Represent this sentence for searching relevant passages: "), with documents embedded without it. Stage 0 compares queries with and without it. Variable-to-variable similarity uses document embeddings on both sides.
 - Vectors: float32, normalized to unit length once at build time, so cosine similarity is one matrix-vector product. For the GSS that's 6,943 × 384 × 4 bytes, about 11 MB. Stored with the variable names in order and a hash of each variable's rendered text, so a rebuild can redo only the records that changed.
 - Truncation: the build logs every record whose text is longer than the model's input limit (512 tokens for BGE) and how much is cut, which matters most for questions with long lists of response options.
@@ -162,6 +164,27 @@ From [`experiments/embeddings/stage0_explore.ipynb`](../experiments/embeddings/s
 - Recall for one religion query: about 0.19 in the top 100 (ceiling 0.41) and 0.79 to 0.93 in the top 500. bge-base isn't better than bge-small. Of the religion hits outside the Religion subject, bge-small with template C has 0.84 in the top 500.
 - The holdout leaked slightly: a PCA listing showed a few gender-role items by label. Nothing was queried or scored on them, and the listing now skips held-out subjects.
 
+### Stage 0, round 2
+
+Chosen after the second external review (Allen, 2026-12-29), in [`experiments/embeddings/stage0_round2.ipynb`](../experiments/embeddings/stage0_round2.ipynb):
+
+- Centering and removing top principal components: subtract the corpus mean (and the top 1, 3 or 5 principal components), renormalize, transform queries the same way, and redo the distributions, neighbours and recall. Tests whether a common direction (anisotropy) explains the high similarity of random pairs.
+- A fourth model from a different family, `nomic-ai/nomic-embed-text-v1.5`: recall, and whether it finds different hits from bge-small, which would make combining them worth trying.
+
+### Stage 0 findings, round 2 (2026-12-29)
+
+Template C with bge-small unless noted, one query per topic, as in round 1.
+
+- There is a strong common direction: the mean of the unit vectors has length 0.76. Centering moves the median of random pairs from 0.58 to about 0, and in units of the random pairs' spread it separates same-subject pairs better (1.04 to 1.36 standard deviations above random) and same-battery pairs too (4.6 to 6.2). Removing more components keeps helping batteries but undoes the gain for subjects (0.86 at five components).
+- Centering doesn't remove the response-scale effect (pairs that share only a scale stay about 0.5 to 0.6 standard deviations above random), and `cappun`'s format neighbours (`gunlaw`, `abmoral`, `defund`) survive every variant. The format signal isn't in the top components.
+- Neighbours barely change: 6 to 10 of each probe's top 10 stay after centering.
+- Centering doesn't help query retrieval. Recall in the top 500 falls for religion (0.88 to 0.81) and mental health (0.80 to 0.70), and for the hits outside the publisher subject it falls further (religion 0.84 to 0.65). Removing three or five components helps a little at small k (religion in the top 100, 0.19 to 0.25) and hurts at large k. One explanation: queries, embedded with a prefix, don't share the documents' mean direction, so subtracting it from a query distorts it.
+- nomic is slower (10 to 20 minutes per template on the laptop, about five times bge-small) and retrieves less: religion 0.74 to 0.81 in the top 500 against bge-small's 0.88 to 0.93, and lower outside the subject too.
+- The two models find different things. In the top 500 for religion, bge-small has 212 hits and nomic 179; nomic finds 15 that bge-small misses, so together they have 227. For mental health, nomic adds one. Their neighbours of single variables differ a lot (top-10 overlap from 1 to 10 of 10, median about 6).
+- Truncation: all-MiniLM-L6-v2 cuts 144 texts at its 256-token limit (the others cut 9 at 512), which may have cost it in round 1.
+
+So far: bge-small, uncentred, template C or D, is the strongest single configuration on these two topics. Centering is worth knowing about for similarity between variables (related variables, battery checks), not for queries. Combining two models adds a few hits at the price of a second model.
+
 ### Stage 1: retrieval benchmark
 
 No agent, so it's cheap and deterministic.
@@ -177,11 +200,11 @@ No agent, so it's cheap and deterministic.
   | C | BM25 |
   | D | embeddings |
   | E | BM25 and embeddings, by reciprocal rank fusion |
-  | F | subjects and BM25 |
-  | G | subjects and embeddings |
-  | H | subjects and the hybrid (E) |
+  | F | the subject, plus the top k by BM25 among variables outside it |
+  | G | the subject, plus the top k by embeddings among variables outside it |
+  | H | the subject, plus the top k by the hybrid among variables outside it |
 
-  BM25 is the standard ranked keyword method, so it's the baseline that separates an effect of meaning from an effect of ranking at all. Reciprocal rank fusion scores each variable by 1/(c + rank) summed over the two rankings, with c = 60, so the two kinds of score needn't be on the same scale.
+  Arms F to H rank only the variables outside the subject, so the whole reading budget goes to items the subject filter can't reach: the question is whether a method finds relevant variables we wouldn't otherwise find. BM25 is the standard ranked keyword method, so it's the baseline that separates an effect of meaning from an effect of ranking at all. Reciprocal rank fusion scores each variable by 1/(c + rank) summed over the two rankings, with c = 60, so the two kinds of score needn't be on the same scale.
 - Measures: the full recall curve over k, with k = 50, 100, 200 and 500 marked, and the k needed for 90% and 95% recall; recall on hits outside the publisher subjects, for the frozen template with and without subject and battery names; precision at small k and nDCG as secondary measures; the hits every method misses. With 242 religion hits, recall at k = 100 can't exceed 0.41, so the curve is read against that ceiling.
 - Keys: the mental-health key's candidates came partly from a keyword regex, so an arm can find real hits the key never considered and be scored wrong for them. Every item an arm returns that isn't in a key is adjudicated blind to which arm found it, as the Task 57 design does for annotations. A random sample of the variables that no arm returned is adjudicated too, to estimate what every method misses. All arms are then scored against the same expanded keys.
 
@@ -214,7 +237,7 @@ What to ship, how to package the dependency (sentence-transformers or ONNX), whe
 
 Made by Allen on 2026-12-29:
 
-- The model to start with is `BAAI/bge-small-en-v1.5`; Stage 0 compares two others. `nomic-ai/nomic-embed-text-v1.5` is a candidate fourth, to be decided later.
+- The model to start with is `BAAI/bge-small-en-v1.5`; Stage 0 compares three others, including `nomic-ai/nomic-embed-text-v1.5` in round 2.
 - The vectors go in pdt-gss's `metadata/embeddings/`, a folder of their own; `metadata/derived/` is written by a different build step.
 - Five stages, as the external review proposed. Stage 0 may look at the religion and mental-health keys.
 - The new Stage 1 topics are gender roles and economic insecurity, held out of Stage 0. An agent builds their keys; Allen adjudicates the borderline items.
@@ -224,10 +247,10 @@ Made by Allen on 2026-12-29:
 - The Stage 0 notebook and the Stage 1 scripts live in PublicDataToolkit's `experiments/embeddings/`, beside `eval/`.
 - The filter keys are `similar` (selects) and `rank_by_similarity` (orders).
 - Whether to publish vectors waits for Stage 4.
+- Stage 0 round 2 covers centering and top-component removal, and nomic. Not now: inspecting misses and false hits, identical texts per template, a classifier on embeddings, LLM construct descriptions, and hard pairs for matching.
 
 ## Open questions
 
-- Whether to test `nomic-embed-text-v1.5` as a fourth model in Stage 0.
 - Whether to commit and publish the vectors. They're derived from NORC's question text, whose terms don't clearly cover redistribution, so this is a terms question. Deferred to Stage 4; until then the vectors are built locally and git ignores them, and only the manifest is committed.
 
 ## External review and triage
@@ -257,3 +280,21 @@ An external review (2026-12-29) liked the design and, given the two goals, propo
 | Examples as queries (relevance feedback), including for Task 57's annotations | Accepted, in Stage 0 and Stage 3 |
 | Five stages; explore freely, then freeze before the confirmatory runs; hold out at least one topic | Accepted. Both new topics are held out; religion and mental health may be looked at in Stage 0, so their Stage 1 scores are reported as not held out |
 | Start with a notebook rather than the CLI | Accepted for Stages 0 and 1. Stage 2 needs the `similar` filter in `pdt search`, because the harness runs it |
+
+## Second external review and triage
+
+The same reviewer read the Stage 0 findings (2026-12-29; the summary above, not the notebook). The main point: the model captures several kinds of similarity at once (topic, construct, format, response scale, instrument), and only some of them are the kinds we want. The reviewer's updated outlook: supplementing publisher subjects, related variables and finding missing subject assignments look promising; replacing subjects, and harmonizing variables automatically, don't. Whether embeddings beat BM25, or find different hits from it, is still open.
+
+| Suggestion | Decision |
+|---|---|
+| Several kinds of similarity; maybe no single best template | Accepted, in "What embeddings would and wouldn't do" |
+| Centering and removing the top principal components ("all-but-the-top"), with queries transformed the same way | Accepted, Stage 0 round 2 (Allen) |
+| A different model family (nomic-embed-text-v1.5), comparing which hits each model finds | Accepted, Stage 0 round 2 (Allen) |
+| Rank only the variables outside the publisher subject, to spend the reading budget on what the subject misses | Accepted: Stage 1 arms F to H now work this way |
+| The arithmetic: subject alone 205 of 242 religion hits; adding embeddings' top 500 would reach about 236 (0.975) | Noted; it's exploratory, against the existing key, and costs 500 items of reading |
+| Inspect the ~6 out-of-subject misses and the top false hits, and classify why | Not now (Allen) |
+| Count identical rendered texts per template, as a quality check | Not now (Allen) |
+| An LLM-written construct description as a template | Not now (Allen). It would add a model-made step, and connects to Task 57 |
+| Logistic regression on embeddings against a centroid and TF-IDF, split by battery | Not now (Allen). A candidate for Task 57's annotations later |
+| Hard pairs (negation, reversed scales, quantifiers, time frame, population) for cross-survey matching | Not now (Allen) |
+| Stop spending time on hardware and packaging; the leak of held-out labels is minor | Agreed; no change |
