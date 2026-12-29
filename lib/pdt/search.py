@@ -17,6 +17,11 @@ A filter is a dict; every key given must match (AND):
                      those waves (any form); labeled like `available`
     field            {"pointer": "/measure", "equals": "categorical"}
     text             a substring of the name, label or question text, case-insensitive
+    similar          "a phrase" or {"query": "a phrase", "top": N}: of the variables the other
+                     keys select, the N (default 50) whose label, question text and answer
+                     labels are most similar to the phrase by text embedding, most similar
+                     first. Always `approximate`: a ranking has no point at which everything
+                     has been found. Needs the `embed` extra (pdt.embed). Experimental.
 
 The search assigns the completeness label from what the filter used; the caller
 doesn't choose it:
@@ -29,6 +34,9 @@ doesn't choose it:
 current releases (default_releases), so a superseded release doesn't double every
 result; `--release all` searches every release. `--names`, `--limit` and `--offset`
 shorten the output (Result.to_dict); the total count is always given.
+`--order-similar PHRASE` sorts a result by similarity to the phrase without dropping
+anything, so its label is unchanged (order_by_similarity): every variable in a subject,
+most similar first, is still `complete` with respect to the subject.
 
 A publisher's subject lists are groups of kind `subject` (STANDARD.md §5.1), so a
 subject filter is `complete` with respect to the publisher's list and the records in
@@ -86,6 +94,7 @@ class Index:
     topics: list                  # topic annotations
     derived: list                 # derived property records
     corrected: dict = field(default_factory=dict)   # key -> [correction summary]
+    dataset: str = ""             # the dataset id, for the embedding cache
 
     @classmethod
     def from_repo(cls, repo):
@@ -104,6 +113,7 @@ class Index:
             topics=[a for a in repo.annotations if a.get("kind") == "topic"],
             derived=repo.derived,
             corrected=corrections_by_key,
+            dataset=repo.dataset.get("id", ""),
         )
 
 
@@ -224,6 +234,7 @@ class Result:
     rule_versions: dict
     notes: list
     matches: list           # [(release, table, record)]
+    scores: list = None     # similarity of each match to a query, when ranked by one
 
     def to_dict(self, names=False, limit=None, offset=0, scope_note=None):
         """The result as JSON. names: just the variable names; limit/offset: one page.
@@ -251,13 +262,17 @@ class Result:
             return out
         out["results"] = [{"release": r, "table": t, "name": rec["name"], "label": rec.get("label")}
                           for r, t, rec in shown]
+        if self.scores is not None:
+            first = pg["offset"] if limit is not None or offset else 0
+            for row, sc in zip(out["results"], self.scores[first:first + len(shown)]):
+                row["similarity"] = round(sc, 3)
         return out
 
 
 def search(index, filt):
     """Apply a filter to an Index and return a labeled Result."""
     unknown = set(filt) - {"release", "table", "name", "group", "subject", "topic", "derived",
-                         "available", "waves", "field", "text"}
+                         "available", "waves", "field", "text", "similar"}
     if unknown:
         raise ValueError(f"unknown filter keys: {sorted(unknown)}")
 
@@ -367,6 +382,17 @@ def search(index, filt):
             [rec["name"], rec.get("label") or "", question_text(rec)]).lower())
 
     matches = [(r, t, rec) for r, t, rec in scope if all(p(r, t, rec) for p in preds)]
+    scores = None
+    if "similar" in filt:
+        query, top = similar_spec(filt["similar"])
+        from . import embed
+        sims = embed.similarities(index.dataset, [rec for _, _, rec in matches], query, progress=True)
+        order = sorted(range(len(matches)), key=lambda i: -sims[i])[:top]
+        notes.append(f"similar: the {len(order)} of {len(matches)} variables most similar to {query!r} "
+                     f"({embed.MODEL}), most similar first; a ranking has no point at which "
+                     "everything has been found")
+        labels.append("approximate")
+        matches, scores = [matches[i] for i in order], [sims[i] for i in order]
     return Result(
         label=worst(*labels),
         filter=filt,
@@ -376,4 +402,36 @@ def search(index, filt):
         rule_versions=rules,
         notes=notes,
         matches=matches,
+        scores=scores,
     )
+
+
+def similar_spec(spec):
+    """(query, top) from a `similar` filter value: "phrase" or {"query": ..., "top": N}."""
+    if isinstance(spec, str):
+        query, top = spec, 50
+    elif isinstance(spec, dict) and set(spec) <= {"query", "top"} and "query" in spec:
+        query, top = spec["query"], spec.get("top", 50)
+    else:
+        raise ValueError('similar takes "a phrase" or {"query": "a phrase", "top": N}')
+    if not isinstance(query, str) or not query.strip():
+        raise ValueError("similar takes a query: a phrase in plain words")
+    if not isinstance(top, int) or isinstance(top, bool) or top < 1:
+        raise ValueError("similar's top must be a positive whole number")
+    return query, top
+
+
+def order_by_similarity(index, result, query):
+    """The result with its matches sorted by similarity to query, most similar first.
+
+    Nothing is dropped, so the label is the result's own: ordering a set an exhaustive
+    filter selected doesn't make it any less complete."""
+    from . import embed
+    sims = embed.similarities(index.dataset, [rec for _, _, rec in result.matches], query, progress=True)
+    order = sorted(range(len(result.matches)), key=lambda i: -sims[i])
+    return Result(
+        label=result.label, filter=result.filter, releases=result.releases, tables=result.tables,
+        n_in_scope=result.n_in_scope, rule_versions=result.rule_versions,
+        notes=result.notes + [f"ordered by similarity to {query!r} ({embed.MODEL}); "
+                              "the order doesn't change the label"],
+        matches=[result.matches[i] for i in order], scores=[sims[i] for i in order])

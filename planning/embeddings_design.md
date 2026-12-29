@@ -1,6 +1,6 @@
 # Embedding search for topic queries
 
-An exploration of text embeddings for finding survey variables, using the General Social Survey, with an eye to adding embedding search to `pdt search`, the search tool in PublicDataToolkit. Eight rounds of exploration so far (findings below); nothing is built into `pdt search` yet. This is Task 98 on the [project board](../PROJECT_BOARD.md).
+An exploration of text embeddings for finding survey variables, using the General Social Survey, with an eye to adding embedding search to `pdt search`, the search tool in PublicDataToolkit. Eight rounds of exploration so far (findings below); an experimental `similar` filter is in `pdt search`. This is Task 98 on the [project board](../PROJECT_BOARD.md).
 
 The first four sections give the background a reader outside the project needs. The exploration starts at "Where topic lookup falls short".
 
@@ -235,28 +235,44 @@ Agents with embedding search, in the eval's harness: a `similar gss QUERY` comma
 | with `similar` | 0.958, 0.944 | 0.986, 0.985 | 26,599, 26,251 |
 
 - Both agents with the command used it first, with about 13 specific queries each, much like the queries the fresh agent wrote in round 6. Its output put 61 and 64 of the 71 hits in front of them, among about 240 variables, for 8,000 to 9,000 tokens. They then checked candidates with `name` and `text` searches.
-- Four hits turned up only in the runs with the command (`fearful`, `restless`, `hlthnot`, `usedproz`), each seen first in `similar` output; none turned up only in the runs without it.
+- Four hits turned up only in the runs with the command (`fearful`, `restless`, `hlthnot`, `usedproz`), each of them in that run's `similar` output (whether a search had already shown it isn't recorded); none turned up only in the runs without it.
 - Once the candidates were in view, what limited the agents was judgment: `-sim2` saw `fearful`, `restless` and `relmhsp1` and left them out. The follow-up `relmhsp1` was missed by all four.
 - Two runs each, and the two runs without the command differ by 0.155 in recall, so this isn't a measure of the effect. It shows agents can use the command well without being told how, and that it changes how they spend the budget: less reading of shards, more checking of candidates.
 
 ## What we'd look at next
 
-Candidates for what comes next, to choose among:
+After the third review (below), in this order:
 
-1. More of round 8, if we want a firmer answer: the religion question (GSS part), or more runs of mental health. Or move on to the real feature: a `similar` filter in `pdt search` (see "Later").
-2. Battery-rule gaps. Round 7's groups of near-identical items outside any battery (ancestry, rosters, loops) as a report for pdt-gss, where a change to the rule is a build question.
-3. Versions by rule. A name-based rule (suffixes, years) to find versions of a question, with similarity as a check, for the site's variable pages.
+1. An experimental `similar` filter in `pdt search`. Round 8 is enough evidence to build it: it's optional, cheap, and its results are labeled `approximate`. bge-small, template C, raw normalized vectors, brute-force search. Built (2026-12-29): a `similar` filter key selects the top N (default 50), labeled `approximate`; `--order-similar PHRASE` sorts any result without changing its label; `pdt embed REPO` builds the vectors into the user's cache ($PDT_CACHE/embeddings/), keyed by a hash of each text. It's the `embed` extra (`lib/pdt/embed.py`), described in STANDARD.md §7 and not yet in the agents' SKILL.md. On the laptop, building the GSS vectors takes about three minutes; a search takes about five seconds, mostly loading the model.
+2. A report of question families outside any battery (round 7's groups) for pdt-gss. The groups are connected components of a thresholded graph, so they can chain (the 55 "Person #n" items mix spouse, parent and child; the ancestry group joins `ethworld*` and `ethregion*`): they're candidates, to be classified with names, years and ballots.
+3. Follow-up questions. `agerborn` ("How old were you when this occurred?") can't be found from its own text by any method; a person reading the record alone couldn't place it either. Records that link a follow-up to its antecedent, or name its module or instrument, would help search of every kind. That's a question about the standard, for Allen.
+4. Cross-survey matching, GSS against ANES: different publishers, conventions and wording, so probably a new set of observations. After the filter exists, so it can use it.
+
+Two cheap checks for a short notebook round, when convenient: combining specific queries by taking each query's top results rather than the highest similarity overall (round 6); and round 7's subject check with each variable's near-duplicate family left out, not only its battery, since versions share subjects and probably inflate the 95%.
+
+Not now: choosing a better model, tuning the geometry, a larger benchmark, hybrid search, central vector builds. None of them is what limits the work at this point.
 
 ## Later, if embeddings prove useful
 
 Kept short until there's something to build:
 
-- A `similar` filter in `pdt search`, labeled `approximate`, and a way to order an already-selected set by similarity without changing its label (the table above). Brute-force numpy search; no vector database.
 - Embedding as an optional extra of the library, so the base library doesn't need PyTorch.
 - Where to build the vectors (each repository's build, or one batch job for every repository, perhaps on Unity), and whether results differ across machines.
-- Other uses: related variables on site pages, candidate matches between surveys (GSS and ANES), and reports of variables that may be missing from a publisher subject.
+- Other uses: related variables on site pages, and reports of variables that may be missing from a publisher subject (round 7's suggestions; the 162 confident ones are worth reading).
 - Whether vectors can be published, under NORC's terms.
 
 ## Reviews
 
 An outside reviewer read the design and then the round 1 findings (2026-12-29). Their main points, and what we took from them, are in the [task log](tasks/task-98.md). The ones that shaped the work: treat embeddings as something to investigate, not only as a search feature; compare against BM25, not only the substring filter; look at relations between variables, not only query matches; and the observation that the model mixes several kinds of similarity (topic, construct, format, response scale, instrument), so the best text for one use may not be the best for another.
+
+A third review, of rounds 1 to 8 (2026-12-29), found the work had met both goals and that round 8 is enough evidence to build an experimental `similar` filter without a larger benchmark. Its points that we took up:
+
+- For unit vectors, the mean pairwise similarity equals the squared length of the mean vector: 0.76² = 0.578, matching the median of about 0.58 in round 2. Centering makes the space more isotropic but retrieval worse; the geometry the model learned serves its purpose. A cheap test of the query-asymmetry guess: project queries onto the documents' mean direction, with and without the prefix.
+- Embeddings bring the model's knowledge of how words relate (evangelical, agnostic, denomination) into search, which BM25 leaves to whoever writes the query. A fairer keyword comparison would let an LLM write the keywords; the round 8 runs without `similar` did roughly that with the `text` filter (about 30 searches in `-2`, recall 0.93).
+- The misses fall into four kinds: vocabulary (nervous breakdown for mental health), level of abstraction (restless sleep for depression), missing context (`agerborn`), and shared wording that isn't shared meaning (preambles). The third is a gap in how the metadata is represented, not in the model (next step 3).
+- A broad topic may occupy several regions of the space, so several queries help; but scoring by the highest similarity makes the regions compete. Taking each query's top results separately avoids that, and is roughly what the agents did in round 8.
+- Embeddings find versions, mode variants, roster slots, battery siblings and related constructs alike; other metadata can tell them apart. Typed relations between variables, with their provenance, might eventually grow from this, starting with a few fields, not a new structure.
+- Subject suggestions learn NORC's classification, which isn't always the one a researcher wants: completing the publisher's tags and finding a topic are different problems (25 of 26 for religion, 2 of 20 for mental health).
+- Round 8's strongest evidence is how the agents used the command, not the difference in recall. We'd add that run `-1`'s low recall came from an agent mistake (15,500 tokens on a read it never saw), so `-2` against the two `similar` runs (0.930 against 0.958 and 0.944) is the fairer comparison, and that difference is small.
+
+What it advised against now (model choice, geometry, a benchmark, hybrid search, central builds) is in "Not now" above.

@@ -1,4 +1,4 @@
-"""Command line: `pdt check [PATH]`, `pdt diff-release REPO OLD NEW`, `pdt views [PATH] [--only agent|site|export]`, `pdt search PATH --filter JSON [--release ID|all] [--names] [--limit N --offset N]`, `pdt search --catalog PATHS --filter JSON`,
+"""Command line: `pdt check [PATH]`, `pdt diff-release REPO OLD NEW`, `pdt views [PATH] [--only agent|site|export]`, `pdt search PATH --filter JSON [--release ID|all] [--names] [--limit N --offset N] [--order-similar PHRASE]`, `pdt embed PATH [--release ID|all]`, `pdt search --catalog PATHS --filter JSON`,
 `pdt catalog PATHS --out DIR`, `pdt export daaf [PATH] --domain D`."""
 
 import argparse
@@ -44,6 +44,14 @@ def main(argv=None):
     search.add_argument("--names", action="store_true", help="print only the names of the matches")
     search.add_argument("--limit", type=int, help="print at most this many matches (the total is always given)")
     search.add_argument("--offset", type=int, default=0, help="skip this many matches first")
+    search.add_argument("--order-similar", metavar="PHRASE",
+                        help="sort the matches by embedding similarity to PHRASE; the label is "
+                             "unchanged (needs the embed extra; experimental)")
+    embed_p = sub.add_parser("embed", help="build the embedding vectors `similar` searches use "
+                             "(needs the embed extra; experimental)")
+    embed_p.add_argument("path", help="the dataset repo")
+    embed_p.add_argument("--release", help="releases: an id, ids separated by commas, or `all`; "
+                         "default the current ones")
     cat = sub.add_parser("catalog", help="build a catalog across dataset repos (see pdt catalog -h)", add_help=False)
     cat.add_argument("rest", nargs=argparse.REMAINDER)
     dif = sub.add_parser("diff", help="compare two releases' records (see pdt diff -h)", add_help=False)
@@ -125,6 +133,28 @@ def main(argv=None):
     if args.command == "catalog":
         from .catalog import main as catalog_main
         return catalog_main(args.rest)
+    if args.command == "embed":
+        from .check import Repo
+        from .search import Index, default_releases
+        from . import embed
+        repo = Repo.load(args.path)
+        if args.release == "all":
+            releases = None
+        elif args.release:
+            releases = args.release.split(",")
+        else:
+            releases = default_releases(repo.dataset)
+        index = Index.from_repo(repo)
+        records = [rec for r, _, rec in index.entries if releases is None or r in releases]
+        try:
+            _, new = embed.vectors(index.dataset, records, progress=True)
+        except RuntimeError as e:
+            print(f"error: {e}", file=sys.stderr)
+            return 1
+        distinct = len({embed.text(r) for r in records})
+        print(f"{len(records)} records, {distinct} distinct texts; {new} embedded now, "
+              f"{distinct - new} already cached ({embed.cache_path(index.dataset)})")
+        return 0
     if args.command == "search" and args.catalog:
         from .catalog import search_catalog
         all_releases = args.all_releases or args.release == "all"
@@ -150,7 +180,15 @@ def main(argv=None):
                 filt["release"] = scope
                 note = (f"scope: the current release ({', '.join(scope)}) by default; "
                         "--release all searches every release")
-        result = run_search(Index.from_repo(repo), filt)
+        index = Index.from_repo(repo)
+        try:
+            result = run_search(index, filt)
+            if args.order_similar:
+                from .search import order_by_similarity
+                result = order_by_similarity(index, result, args.order_similar)
+        except RuntimeError as e:          # the embed extra isn't installed
+            print(f"error: {e}", file=sys.stderr)
+            return 1
         print(dumps(result.to_dict(names=args.names, limit=args.limit, offset=args.offset,
                                    scope_note=note)))
         return 0

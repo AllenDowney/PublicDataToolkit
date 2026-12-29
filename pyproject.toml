@@ -16,6 +16,8 @@ dependencies = ["jsonschema>=4.18", "referencing", "pyyaml"]
 # parquet files. Metadata tools (pdt views, check, search, diff, catalog) don't need these.
 data = ["pandas>=2", "numpy", "pyarrow", "pyreadstat"]
 test = ["pytest"]
+# pdt embed and the `similar` search filter (experimental): a local text-embedding model on the CPU.
+embed = ["numpy", "sentence-transformers"]
 
 [project.scripts]
 pdt = "pdt.cli:main"
