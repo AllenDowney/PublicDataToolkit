@@ -58,3 +58,10 @@ Add a `similar` filter to `pdt search` that ranks variables by embedding similar
   - possible key gaps for Allen to decide: religion `trustsci`, `partvol`, `solchurh`, `dofirst`, `doneelse`, `freemind`, `grtwrks`, `decevidc`; mental health `notworry`, `noemote`, `termemot`, `trauma1`, `trauma5`, `hope3`, the workplace stress items.
 
   Next: related variables; several specific queries per topic.
+- 2026-12-29 (pdt-gss thread): round 5, [`../../experiments/embeddings/round5_related.ipynb`](../../experiments/embeddings/round5_related.ipynb): nearest neighbours as related variables. Findings in the design's "Findings, round 5":
+  - the nearest are mostly other versions of the same question, often without the original's subject (`abanyg` isn't in Abortion);
+  - past those, topical items get good neighbours (`letdie1` and the suicide items; `bangather` and the other pandemic-powers items, none with a subject); demographic and generic-format items get format neighbours (`age` and the respondent ID);
+  - for variables in a battery, 55% of the ten nearest are battery siblings; centering changes little;
+  - for untagged variables, neighbours' subjects often suggest one (`rincom16` among Income items), and some untagged items form groups the battery rule missed (`ethregion*`, `hlp*`).
+
+  Next: several specific queries per topic; versions of each question; subjects suggested for untagged variables.

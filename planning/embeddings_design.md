@@ -1,6 +1,6 @@
 # Embedding search for topic queries
 
-An exploration of text embeddings for finding survey variables, using the General Social Survey, with an eye to adding embedding search to `pdt search`, the search tool in PublicDataToolkit. Four rounds of exploration so far (findings below); nothing is built into `pdt search` yet. This is Task 98 on the [project board](../PROJECT_BOARD.md).
+An exploration of text embeddings for finding survey variables, using the General Social Survey, with an eye to adding embedding search to `pdt search`, the search tool in PublicDataToolkit. Five rounds of exploration so far (findings below); nothing is built into `pdt search` yet. This is Task 98 on the [project board](../PROJECT_BOARD.md).
 
 The first four sections give the background a reader outside the project needs. The exploration starts at "Where topic lookup falls short".
 
@@ -178,10 +178,21 @@ What this says about the method:
 - Follow-up items whose text depends on the question before can't be found by their own text; they need context added to the text or a link from the item they follow.
 - The embeddings' top unlisted items are a cheap list of candidates for checking a key. For mental health, where the key misses items in the top 10, that list would be the place to start.
 
+## Findings, round 5 (2026-12-29)
+
+From [`round5_related.ipynb`](../experiments/embeddings/round5_related.ipynb): the ten nearest neighbours of 14 variables of different kinds (bge-small, template C), with raw and centred vectors side by side; the share of every variable's ten nearest that are in the same battery, share a subject, or neither; and the five nearest neighbours of 12 variables with no subject and no battery, with the neighbours' subjects.
+
+- The top of most lists is other versions of the same question: `abanyg` and `abnomoreg` (the web grid versions), `trustnv`, `trustv` and `trust1`, `polviewy` and `polviewx`, `natspacy` and `natspacz`, `satjobhv`, `letdie1y`. That's useful in itself, as a list of versions, but it crowds out everything else. Many versions share no subject with the original: `abanyg` isn't in the Abortion subject, and `trustnv` isn't in People.
+- Past the versions, neighbours of items with a clear topic are good related variables: `god` gets the other God items and `norelgsp` (atheist or agnostic); `letdie1` gets the suicide items; `cappun` gets `deathpen`, `capfirm` and, centred, `capimp`; `bangather` gets the other pandemic-powers items (masks, staying home, tracking the sick, shutting businesses) and the civil-liberties items on public meetings. None of `bangather`'s neighbours has a subject, so this group can't be reached by any filter now.
+- Format neighbours show up where the topic is weak in the text. `age` gets the interviewer's age, the respondent ID and occupation codes. `xmovie` ("Seen x-rated movie in last year") gets other "in the last year" items: robbed, threatened with a gun, laid off. `decevidc` gets other agree-disagree statements about oneself. `cappun` gets other "favor or oppose" items (`gunlaw`, `era`), as in round 1.
+- Centering changes the order a little and rarely for the worse: `cappun` gains `capimp` for `marblk`, and `xmovie` gains the movie-going items. But `polviews` gains the fundamentalism items (`spfund`, `fund_next`), and `age` puts the respondent ID first. Across all variables it makes no difference to the shares below.
+- Across all variables, for those in a battery, 55% of the ten nearest are battery siblings, 23% share only a subject, and 21% share neither. For those with a subject but no battery, 64% share a subject. A related-variables list would need to drop battery siblings and versions, which the page already shows or could show separately, to add much.
+- For variables with no subject and no battery, the neighbours' subjects often suggest one: `rincom16` (respondent's income, untagged) sits among Income items; `hompoph` (people in the household) among Household items; `immcrime1` among Immigration and United States items; `prfmnce` (went to a performance) among Leisure items. Others form groups of their own that the battery rule missed: the 95 `ethregion*` ancestry items, none in a subject or battery, and ten `hlp*` items ("Who R would first turn to if...") whose siblings are in a battery.
+
 ## What we'd look at next
 
-1. Related variables. The nearest neighbours of a dozen variables, read as a possible feature for the site's variable pages. It needs no answer key.
-2. Several specific queries per topic. Round 4's misses were mostly specific beliefs and symptoms; a handful of queries (reincarnation and the afterlife, depression symptoms, loneliness) might find what one general query misses.
+1. Several specific queries per topic. Round 4's misses were mostly specific beliefs and symptoms; a handful of queries (reincarnation and the afterlife, depression symptoms, loneliness) might find what one general query misses.
+2. Versions and orphans. Two uses that came out of round 5: find the versions of each question (near-duplicates with similar labels), and suggest subjects for variables that have none from their neighbours' subjects, kept apart from the publisher's tags. Both are cheap to try and easy to check by reading.
 
 After these, we'll decide what to try next, and whether a question has come up that needs a more careful evaluation, such as agents searching with and without embeddings in the eval's harness.
 

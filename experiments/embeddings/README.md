@@ -11,6 +11,7 @@ Notebooks for the [embedding exploration](../../planning/embeddings_design.md). 
 | `make_stage0b.py`, `stage0_round2.ipynb` | round 2: centering and removing top components; nomic-embed-text-v1.5 |
 | `make_round3.py`, `round3_outside_subject.ipynb` | round 3: ranking outside the Religion subject, embeddings and BM25 side by side |
 | `make_round4.py`, `round4_misses.ipynb` | round 4: the hits ranked lowest and the top items the key doesn't list, for religion and mental health |
+| `make_round5.py`, `round5_related.ipynb` | round 5: nearest neighbours as related variables; how many are battery siblings; neighbours of untagged variables |
 
 Git ignores `cache/` (the vectors) and the interactive HTML maps: both are derived from NORC's text, and whether vectors could be published is a terms question for later.
 
