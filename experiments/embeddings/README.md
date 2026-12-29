@@ -14,6 +14,7 @@ Notebooks for the [embedding exploration](../../planning/embeddings_design.md). 
 | `make_round5.py`, `round5_related.ipynb` | round 5: nearest neighbours as related variables; how many are battery siblings; neighbours of untagged variables |
 | `make_round6.py`, `round6_specific_queries.ipynb`, `round6_queries.yaml` | round 6: eight specific queries per topic, written by a fresh agent, against one general query |
 | `make_round7.py`, `round7_versions_orphans.ipynb` | round 7: near-duplicate pairs as versions; subjects suggested for untagged variables, checked on tagged ones |
+| `make_families_report.py`, `families_report.md` | question families outside any battery (round 7's groups), classified by name and waves, as a reading list for pdt-gss |
 | `similar_cmd.py` | round 8: the eval harness's `similar` command (`eval/harness/setup_run.py --similar`); runs are in `eval/runs/gss_mental_health_full-*` |
 
 Git ignores `cache/` (the vectors) and the interactive HTML maps: both are derived from NORC's text, and whether vectors could be published is a terms question for later.
