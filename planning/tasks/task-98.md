@@ -15,4 +15,6 @@ Add a `similar` filter to `pdt search` that ranks variables by embedding similar
 - 2026-12-29 (Allen): an external review, to take under advisement.
 - 2026-12-29 (pdt-gss thread): triaged at the end of [`../embeddings_design.md`](../embeddings_design.md); all of it accepted, two points in a modified form. The plan is now five stages: 0 explore in a notebook, 1 retrieval benchmark (eight arms, with BM25 and a hybrid), 2 agent benchmark, 3 other applications (related variables, GSS–ANES matching, subject suggestions, quality checks), 4 production decisions. Allen's decisions: five stages as proposed, with Stage 0 allowed to look at the existing keys; new topics gender roles and economic insecurity, held out of Stage 0; a cross-survey experiment in Stage 3; agents' strategies classified from logs, not prescribed.
 
-  Next: decide where the notebook lives; then Stage 0.
+- 2026-12-29 (Allen): the experiments go in `experiments/embeddings/`; the keys are `similar` and `rank_by_similarity`; publishing vectors waits for Stage 4.
+
+  Next: Stage 0.

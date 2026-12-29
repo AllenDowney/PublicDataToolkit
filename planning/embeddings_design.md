@@ -140,7 +140,7 @@ Five stages. Exploration (Stage 0) is kept apart from the confirmatory runs (Sta
 
 ### Stage 0: explore the embedding space
 
-A Jupyter notebook, with no CLI integration. The goal is understanding, whatever it means for PDT.
+A Jupyter notebook in `experiments/embeddings/`, with no CLI integration. The goal is understanding, whatever it means for PDT.
 
 - Nearest neighbors of single variables. About 20 variables of different kinds: attitudes, behaviors, demographics, factual knowledge, hypothetical scenarios, derived variables. For `biblauth`, for example: are its neighbors other questions about the Bible, about religious belief, agree-disagree items on other subjects, questions about authority, or other versions of the same question?
 - Distributions of similarity, for random pairs, pairs that share a subject, pairs in the same battery, pairs that measure the same construct, and unrelated pairs with similar wording. This says what a similarity of 0.7 means for this model and corpus. Templates A to C only, so subject and battery names don't put the groups into the text.
@@ -208,12 +208,13 @@ Made by Allen on 2026-12-29:
 - A small cross-survey matching experiment, GSS and ANES, in Stage 3.
 - Stage 2 classifies agents' strategies from their logs instead of prescribing them, and doesn't wait for topic annotations.
 - No pass mark is set in advance.
+- The Stage 0 notebook and the Stage 1 scripts live in PublicDataToolkit's `experiments/embeddings/`, beside `eval/`.
+- The filter keys are `similar` (selects) and `rank_by_similarity` (orders).
+- Whether to publish vectors waits for Stage 4.
 
 ## Open questions
 
-- Whether to commit and publish the vectors. They're derived from NORC's question text, whose terms don't clearly cover redistribution, so this is a terms question; deferred.
-- Where the Stage 0 notebook and the Stage 1 scripts live: PublicDataToolkit beside `eval/`, or pdt-gss.
-- The names of the two filter keys.
+- Whether to commit and publish the vectors. They're derived from NORC's question text, whose terms don't clearly cover redistribution, so this is a terms question. Deferred to Stage 4; until then the vectors are built locally and git ignores them, and only the manifest is committed.
 
 ## External review and triage
 
