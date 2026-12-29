@@ -54,6 +54,14 @@ def test_text_is_label_question_and_valid_answers():
     assert embed.text(rec) == "Felt sad\nHow often?\nAnswers: often"
 
 
+def test_text_adds_the_labels_of_module_groups():
+    groups = [{"id": "module-health", "kind": "module", "label": "Health", "members": [{"name": "sad"}]},
+              {"id": "module-core", "kind": "module", "label": "Core", "members": [{"name": "sad"}]},
+              {"id": "subject-feelings", "kind": "subject", "label": "Feelings", "members": [{"name": "sad"}]}]
+    recs = [{"name": "sad", "label": "Felt sad"}, {"name": "happy", "label": "Happy"}]
+    assert embed.texts(recs, groups) == ["Felt sad\nModule: Health; Core", "Happy"]
+
+
 def test_similar_selects_the_top_n_and_is_approximate(toy):
     res = search(index_of(toy), {"similar": {"query": "feel sad", "top": 2}})
     assert res.label == "approximate"

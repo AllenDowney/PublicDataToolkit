@@ -147,11 +147,11 @@ def main(argv=None):
         index = Index.from_repo(repo)
         records = [rec for r, _, rec in index.entries if releases is None or r in releases]
         try:
-            _, new = embed.vectors(index.dataset, records, progress=True)
+            _, new = embed.vectors(index.dataset, records, progress=True, groups=index.groups.values())
         except RuntimeError as e:
             print(f"error: {e}", file=sys.stderr)
             return 1
-        distinct = len({embed.text(r) for r in records})
+        distinct = len(set(embed.texts(records, index.groups.values())))
         print(f"{len(records)} records, {distinct} distinct texts; {new} embedded now, "
               f"{distinct - new} already cached ({embed.cache_path(index.dataset)})")
         return 0

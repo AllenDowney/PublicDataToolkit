@@ -386,7 +386,8 @@ def search(index, filt):
     if "similar" in filt:
         query, top = similar_spec(filt["similar"])
         from . import embed
-        sims = embed.similarities(index.dataset, [rec for _, _, rec in matches], query, progress=True)
+        sims = embed.similarities(index.dataset, [rec for _, _, rec in matches], query, progress=True,
+                                  groups=index.groups.values())
         order = sorted(range(len(matches)), key=lambda i: -sims[i])[:top]
         notes.append(f"similar: the {len(order)} of {len(matches)} variables most similar to {query!r} "
                      f"({embed.MODEL}), most similar first; a ranking has no point at which "
@@ -427,7 +428,8 @@ def order_by_similarity(index, result, query):
     Nothing is dropped, so the label is the result's own: ordering a set an exhaustive
     filter selected doesn't make it any less complete."""
     from . import embed
-    sims = embed.similarities(index.dataset, [rec for _, _, rec in result.matches], query, progress=True)
+    sims = embed.similarities(index.dataset, [rec for _, _, rec in result.matches], query, progress=True,
+                              groups=index.groups.values())
     order = sorted(range(len(result.matches)), key=lambda i: -sims[i])
     return Result(
         label=result.label, filter=result.filter, releases=result.releases, tables=result.tables,

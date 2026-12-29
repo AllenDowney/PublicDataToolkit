@@ -257,13 +257,30 @@ Agents with embedding search, in the eval's harness: a `similar gss QUERY` comma
 - `other`, the largest class, is mixed: roster matrices ("Person #n is R's advisor, child, coworker...", 55 variables; relation to the household head, 30), parallel items about different people (`maeduc` and `paeduc`; `cowksup` and `spwksup`), the 1982-84 "How firm is R's opinion on..." follow-ups, and pairs of different but related questions (`affrmact` and `jobaff`, `drink` and `drunk`, `grnprice` and `grntaxes`). Most two-variable groups here aren't families at all.
 - So the report is a reading list. A rule that pdt-gss could adopt from it would group numbered names asked in the same waves (slots), and perhaps record version suffixes; both are name rules that don't need embeddings, which served here to find the candidates.
 
+## Findings, round 9: the module name in the text (2026-12-29)
+
+From [`round9_module_text.ipynb`](../experiments/embeddings/round9_module_text.ipynb): template C plus a line "Module: " with the variable's GSS modules (6,244 of 6,943 variables have one), against template C, on round 6's queries. We fixed beforehand what to read: the four follow-ups' ranks, recall and median rank of the key's hits, the hits that move down most, and the top items the key doesn't list.
+
+| Variable | Module | General query, C → C + module | Specific + general, C → C + module |
+|---|---|---|---|
+| `agerborn` | Spirituality and Religion | 5,999 → 156 | 287 → 13 |
+| `numrborn` | Spirituality and Religion | 4,915 → 181 | 119 → 4 |
+| `relmhsp1` | Mental Health | 2,698 → 607 | 713 → 558 |
+| `cesd2` | ESS Health | 3,430 → 2,351 | 1,657 → 1,660 |
+
+- The follow-ups in a module whose name names the topic move up, a lot for religion. `cesd2`'s module doesn't name mental health, so it barely moves.
+- Recall barely changes overall. With specific + general queries, recall at 100/200/500 goes from 0.19/0.44/0.90 to 0.17/0.46/0.91 for religion and from 0.65/0.87/0.96 to 0.66/0.86/0.97 for mental health. With the specific queries alone, mental health drops from 0.61/0.87 to 0.56/0.82 at 100/200 (three or four of 71 hits).
+- The hits that move down most are in modules whose names are off topic (`bmitzvah` in Jewish Identity, 527 → 807; `fund_next` in GSS Next; Core items), by at most 280 places. Those that move up most are in topic modules (`ancestrs` 2,795 → 1,080 and `nirvana` 1,937 → 673, ISSP Religion; `usedproz` 728 → 311, Mental Health).
+- The module line doesn't pull a whole module into the top: the unlisted items in the mental health top 100 go from 16 to 14, with one new one from the Mental Health module (`termvig`, a vignette); religion has none either way.
+- So we added it to the library: `lib/pdt/embed.py` appends the labels of the module groups a variable is in (`TEXT_VERSION` "CM-1"), reading them from the repo's groups of kind `module`, which pdt-gss now builds. After that change, "born again religious experience" puts `numrborn`, `reborn` and `agerborn` first. Round 8's harness command (`similar_cmd.py`) still uses template C.
+
 ## What we'd look at next
 
 After the third review (below), in this order:
 
 1. An experimental `similar` filter in `pdt search`. Round 8 is enough evidence to build it: it's optional, cheap, and its results are labeled `approximate`. bge-small, template C, raw normalized vectors, brute-force search. Built (2026-12-29): a `similar` filter key selects the top N (default 50), labeled `approximate`; `--order-similar PHRASE` sorts any result without changing its label; `pdt embed REPO` builds the vectors into the user's cache ($PDT_CACHE/embeddings/), keyed by a hash of each text. It's the `embed` extra (`lib/pdt/embed.py`), described in STANDARD.md §7 and not yet in the agents' SKILL.md. On the laptop, building the GSS vectors takes about three minutes; a search takes about five seconds, mostly loading the model.
 2. A report of question families outside any battery, for pdt-gss. Done: [`families_report.md`](../experiments/embeddings/families_report.md), findings below.
-3. Follow-up questions. `agerborn` ("How old were you when this occurred?") can't be found from its own text by any method; a person reading the record alone couldn't place it either. Records that link a follow-up to its antecedent, or name its module or instrument, would help search of every kind. That's a question about the standard, for Allen.
+3. Follow-up questions. `agerborn` ("How old were you when this occurred?") can't be found from its own text by any method; a person reading the record alone couldn't place it either. Allen's decisions (2026-12-29): pdt-gss builds module groups from NORC's modules, which its records carry only in an extension (`agerborn` is in "Spirituality and Religion"), so follow-ups get a route by topic; no antecedent link yet, and the gap is noted in STANDARD.md §10; the embedding text gets the module name, after a notebook check that it moves the follow-ups without hurting the rest. Also: pdt-gss builds `variants` groups (a kind STANDARD already defines) by a name rule from the families report's version suffixes. Done: pdt-gss has 97 module groups and 96 variants groups (rule `variants_from_name_suffix`; `lawyerg` and `promotng` excluded by hand, as different questions), and the module name is in the embedded text (round 9, above).
 4. Cross-survey matching, GSS against ANES: different publishers, conventions and wording, so probably a new set of observations. After the filter exists, so it can use it.
 
 Two cheap checks for a short notebook round, when convenient: combining specific queries by taking each query's top results rather than the highest similarity overall (round 6); and round 7's subject check with each variable's near-duplicate family left out, not only its battery, since versions share subjects and probably inflate the 95%.

@@ -556,6 +556,7 @@ The spike should try to break these:
 - **The common data format** (§8) was adopted after review, but no release has used it yet. MTF and NSFG will test it further.
 - **Code histories** (§5.4) were added for FARS's code matrices and so far have one implementation. The ANES CDF and the GSS cumulative file may need them too; whether one format fits all three is untested.
 - **Tables** (§2.1) were added for the NSFG and FARS and are tested only on toy data so far. Code-list tables (Chicago's IUCR) work for joins in the data; their codes as metadata are shared code lists (§4.5).
+- **No link from a follow-up to its antecedent.** A follow-up such as the GSS's `agerborn` ("How old were you when this occurred?") can't be placed from its own record: nothing says which question it follows, and the text-embedding search of §7 can't find it either (Task 98). For now, module groups give such items a route by topic, and the module's name is in the text the similarity search embeds; a relation for antecedents, or skip patterns from the questionnaire, is the next thing to try if that isn't enough.
 - **Shared code lists** (§4.5) are new, with two uses so far, Chicago's IUCR codes and the GSS occupation lists. Lists shared *across* datasets, such as FIPS state codes or Census occupation codes used by several repos, are out of scope: each dataset keeps its own list (FARS and BRFSS use different subsets of the state codes).
 
 Report what breaks, and why, as an issue (a standard proposal) on this repository.
