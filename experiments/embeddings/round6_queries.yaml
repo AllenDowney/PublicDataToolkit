@@ -1,0 +1,25 @@
+# Specific queries written by a fresh agent (Claude Sonnet, 2026-12-29) from a description
+# of the topic and the GSS, without seeing any results. Copied verbatim. The general queries
+# are round 4's.
+religion:
+  general: religious beliefs and practices
+  specific:
+    - Current religious preference, denomination, and switching faiths
+    - Religion raised in, parents' and spouse's religion
+    - How often attends services, prays, takes part in congregation
+    - Belief in God, the Bible, and certainty of faith
+    - Life after death, heaven, hell, miracles, and reincarnation
+    - Religious experiences, being born again, spirituality, meaning of life
+    - Confidence in churches, clergy influence on politics, school prayer
+    - Attitudes toward atheists, Muslims, other faiths, and religion's role in society
+mental health:
+  general: mental health, emotional wellbeing, depression and anxiety
+  specific:
+    - Self-rated mental health, happiness, and satisfaction with life
+    - Feeling depressed, sad, hopeless, or worthless recently
+    - Feeling anxious, nervous, worried, stressed, or unable to relax
+    - Loneliness, social isolation, and lacking someone to turn to
+    - Sleep, energy, concentration, and emotional problems limiting daily activities
+    - Seeing a counselor, therapist, or taking medication for emotional problems
+    - "Vignette of person with mental illness: causes, treatment, coercion"
+    - Willingness to work, live near, or socialize with mentally ill person

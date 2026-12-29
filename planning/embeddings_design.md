@@ -1,6 +1,6 @@
 # Embedding search for topic queries
 
-An exploration of text embeddings for finding survey variables, using the General Social Survey, with an eye to adding embedding search to `pdt search`, the search tool in PublicDataToolkit. Five rounds of exploration so far (findings below); nothing is built into `pdt search` yet. This is Task 98 on the [project board](../PROJECT_BOARD.md).
+An exploration of text embeddings for finding survey variables, using the General Social Survey, with an eye to adding embedding search to `pdt search`, the search tool in PublicDataToolkit. Seven rounds of exploration so far (findings below); nothing is built into `pdt search` yet. This is Task 98 on the [project board](../PROJECT_BOARD.md).
 
 The first four sections give the background a reader outside the project needs. The exploration starts at "Where topic lookup falls short".
 
@@ -189,12 +189,49 @@ From [`round5_related.ipynb`](../experiments/embeddings/round5_related.ipynb): t
 - Across all variables, for those in a battery, 55% of the ten nearest are battery siblings, 23% share only a subject, and 21% share neither. For those with a subject but no battery, 64% share a subject. A related-variables list would need to drop battery siblings and versions, which the page already shows or could show separately, to add much.
 - For variables with no subject and no battery, the neighbours' subjects often suggest one: `rincom16` (respondent's income, untagged) sits among Income items; `hompoph` (people in the household) among Household items; `immcrime1` among Immigration and United States items; `prfmnce` (went to a performance) among Leisure items. Others form groups of their own that the battery rule missed: the 95 `ethregion*` ancestry items, none in a subject or battery, and ten `hlp*` items ("Who R would first turn to if...") whose siblings are in a battery.
 
+## Findings, round 6 (2026-12-29)
+
+From [`round6_specific_queries.ipynb`](../experiments/embeddings/round6_specific_queries.ipynb): eight specific queries per topic, ranking all 6,943 variables (bge-small, template C); a variable's score is its highest similarity to any of the queries. We had read round 4's misses, so queries we wrote would be tuned to them; instead a fresh agent (Claude Sonnet) wrote the queries from a description of the topic and the GSS, without seeing any results. They're in [`round6_queries.yaml`](../experiments/embeddings/round6_queries.yaml). That's also how an agent would use the tool.
+
+| Topic | Queries | R@100 | R@200 | R@500 | Median rank of hits |
+|---|---|---|---|---|---|
+| religion | general (round 4) | 0.19 | 0.42 | 0.93 | 233 |
+| religion | 8 specific | 0.19 | 0.45 | 0.90 | 222 |
+| mental health | general (round 4) | 0.37 | 0.63 | 0.80 | 164 |
+| mental health | 8 specific | 0.61 | 0.87 | 0.96 | 84 |
+
+Adding the general query to the specific ones changes these numbers by 0.04 or less. Religion R@100 can be at most 0.41, with 242 hits.
+
+- For mental health the specific queries do much better. The symptom items that the general query ranked 221 to 1,311 move up: `nervous` from 339 to 9, `wrthless` from 995 to 15, `nocheer` from 433 to 23, `restless` from 933 to 60, the loneliness items from about 900 to about 100. Naming the symptoms is what the general query lacked.
+- For religion the totals barely move, but the items do. Items a query names move up a lot: the afterlife images (`palefull` 941 to 94), the born-again follow-ups (`numrborn` 4,915 to 119, `agerborn` 5,999 to 280), switching (`switage2` 444 to 54), strength of affiliation (about 930 to about 240). Items no query names move down: `ancestrs` (supernatural powers of ancestors) 490 to 2,789, `mditate1` 861 to 2,277, `nirvana` 658 to 1,935, `readword` (Bible reading) 457 to 1,699, `churhsch` (church school) 516 to 1,011. With the highest similarity as the score, an item close to no query is outranked by the items close to one.
+- So specific queries cover what they name and lose what they don't. The general query is a weak backstop: added to the set, it doesn't rescue those items.
+- The queries differ a lot in yield. For religion, belief in God (68 hits in its top 100), life after death (81) and religious experience (75) are rich; attendance finds 29 hits that no other query has in its top 100. Confidence in churches and attitudes toward other faiths find mostly items the key calls neutral. For mental health, the depression and anxiety queries find about 40 hits each; loneliness (5) and willingness to be near a mentally ill person (3) find items the key treats as neutral or doesn't list.
+- The false hits change. The physical-health items from round 4 are gone from the top of the list. For mental health the first unlisted item now ranks 18; the list has anger, worry about jobs, `hlthconf` ("Lost confidence in self in last 4 weeks"), `doubts4` (meaninglessness), `fatigue`, `satlife`; some of these could be gaps in the key, and again Allen decides. For religion the first ranks 129; the preference query pulls in items with "preference" or "opinion" in their text (`abfirm`, `erafirm`, `pornfirm`: "How firm is R's opinion..."), and ethnic-identity items.
+
+## Findings, round 7 (2026-12-29)
+
+From [`round7_versions_orphans.ipynb`](../experiments/embeddings/round7_versions_orphans.ipynb) (bge-small, template C, raw vectors).
+
+Versions:
+
+- There are about 18,000 pairs with similarity 0.90 or more; 20% to 40% of them are in the same battery. pdt-gss has no record of versions within a release, so we read samples of the rest.
+- Most near-duplicates outside a battery aren't versions; they're slots in a loop or roster: the same question asked about person #1 to #5, the 1st to 9th sibling, each country of ancestry, each group the respondent and a friend both belong to, each relative's death. The text differs only in the slot, so the vectors are nearly the same (often 1.0). Real versions are mixed in at every level: `grassv` and `grassnv` (with and without a volunteered answer), `conpharvac` and `conpharvacy` (ballot versions), `income77` and `income82` (income brackets of different years), `abdefect` and `abdefectg` (the web grid version), `wrksched` and `wrkshift`.
+- So similarity finds families of near-identical items, but can't tell a version from a slot. Telling them apart needs something else: the naming conventions (`v`, `nv`, `g`, `x`, `y`, `z` suffixes; year suffixes), or the years and ballots each was asked.
+- Connecting pairs at 0.94 or more that don't share a battery gives 578 groups covering 1,940 variables. The biggest are rosters and loops the battery rule doesn't catch: the 101 ancestry items (`ethworld*` and `ethregion*`), 55 "Person #n is R's ..." items, 35 `bthgrp*` items, 30 `relhhd*` items (relation to the household head), 14 `agehef*` items. These may be gaps in pdt-gss's battery rule, which groups by a shared question stem.
+
+Orphans:
+
+- The check on tagged variables: hide a variable's subjects, take the subjects of its ten nearest neighbours (excluding its battery siblings), weighted by similarity. The top suggestion is one of its real subjects 95% of the time when it has more than 80% of the votes, 82% at 60% to 80%, 65% at 40% to 60%, and 40% at 20% to 40%. The vote share is a usable measure of confidence.
+- Of the 1,311 variables with no subject (counting those tagged only "Split Ballots"), 162 get a suggestion with 60% or more of the votes; many get none, because their neighbours are untagged too (the ancestry and roster items). The confident suggestions read well: `abnomoreg` to Abortion, `corel` (partner's religion) to Religion, `uswarynv` to United States, `rspgndr` to Women. A weak one is nonsense: `kish` (a sampling variable) to Jews, with 40%.
+- Of the 26 religion hits with no subject, 25 get Religion as the top suggestion. Of the 20 mental-health hits with no subject, only 2 get Mental Health: the rest get Feelings or Health, because NORC files the symptom items (the CES-D, the PHQ, loneliness) under those subjects. Suggestions reproduce the publisher's taxonomy, including where it splits a topic. For religion that's what we'd want; for mental health, a suggested subject would put the items where an agent searching "Mental Health" still wouldn't look.
+
 ## What we'd look at next
 
-1. Several specific queries per topic. Round 4's misses were mostly specific beliefs and symptoms; a handful of queries (reincarnation and the afterlife, depression symptoms, loneliness) might find what one general query misses.
-2. Versions and orphans. Two uses that came out of round 5: find the versions of each question (near-duplicates with similar labels), and suggest subjects for variables that have none from their neighbours' subjects, kept apart from the publisher's tags. Both are cheap to try and easy to check by reading.
+The steps planned after the rewrite are done. Candidates for what comes next, to choose among:
 
-After these, we'll decide what to try next, and whether a question has come up that needs a more careful evaluation, such as agents searching with and without embeddings in the eval's harness.
+1. Put embeddings in front of agents. Rounds 3, 4 and 6 suggest an agent that writes several specific queries and checks the results would find items that subjects and the text filter miss, especially outside the publisher's subjects. A `similar` filter in a branch, and a few eval questions run with and without it, would show whether agents use it well; the eval harness exists.
+2. Battery-rule gaps. Round 7's groups of near-identical items outside any battery (ancestry, rosters, loops) as a report for pdt-gss, where a change to the rule is a build question.
+3. Versions by rule. A name-based rule (suffixes, years) to find versions of a question, with similarity as a check, for the site's variable pages.
 
 ## Later, if embeddings prove useful
 

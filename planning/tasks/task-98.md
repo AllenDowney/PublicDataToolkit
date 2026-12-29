@@ -65,3 +65,15 @@ Add a `similar` filter to `pdt search` that ranks variables by embedding similar
   - for untagged variables, neighbours' subjects often suggest one (`rincom16` among Income items), and some untagged items form groups the battery rule missed (`ethregion*`, `hlp*`).
 
   Next: several specific queries per topic; versions of each question; subjects suggested for untagged variables.
+- 2026-12-29 (pdt-gss thread): round 6, [`../../experiments/embeddings/round6_specific_queries.ipynb`](../../experiments/embeddings/round6_specific_queries.ipynb): eight specific queries per topic, scored by the highest similarity to any of them. A fresh Sonnet agent wrote the queries without seeing results, because ours would have been tuned to round 4's misses. Findings in the design's "Findings, round 6":
+  - mental health improves a lot (R@200 0.63 to 0.87, median rank of hits 164 to 84): naming the symptoms is what the general query lacked;
+  - religion's totals barely move: items a query names move up (`numrborn` 4,915 to 119), items none names move down (`ancestrs` 490 to 2,789, `mditate1` 861 to 2,277), and adding the general query doesn't rescue them;
+  - possible mental-health key gaps for Allen: `hlthconf`, `doubts4`, `fatigue`, the anger items.
+
+  Next: versions of each question; subjects suggested for untagged variables.
+- 2026-12-29 (pdt-gss thread): round 7, [`../../experiments/embeddings/round7_versions_orphans.ipynb`](../../experiments/embeddings/round7_versions_orphans.ipynb). Findings in the design's "Findings, round 7":
+  - near-duplicates outside a battery are mostly loop and roster slots (person #1 to #5, each country of ancestry), not versions; similarity can't tell the two apart;
+  - 578 groups of such items (1,940 variables) lie outside any battery, e.g. the 101 ancestry items: possible gaps in pdt-gss's battery rule;
+  - subjects from neighbours: right 95% of the time with more than 80% of the votes, 65% at 40% to 60%; 25 of 26 untagged religion hits get Religion, but only 2 of 20 untagged mental-health hits get Mental Health (the rest get Feelings or Health, where NORC files symptoms).
+
+  The steps planned after the rewrite are done. Next: Allen chooses among agents with a `similar` filter, a battery-rule report for pdt-gss, and versions by rule.
