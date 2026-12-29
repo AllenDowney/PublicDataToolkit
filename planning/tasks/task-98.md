@@ -50,3 +50,11 @@ Add a `similar` filter to `pdt search` that ranks variables by embedding similar
 - 2026-12-29 (pdt-gss thread): BM25 with Snowball stemming and stopwords, in the same notebook: 8 to 9 of the 37 in the top 100 (embeddings 22 to 27). The stemmer leaves "religious" and "religion" apart, and many hits share no word with the query, so BM25 scores them zero. In each top 100, the items only embeddings found include 13 to 19 hits; the items only BM25 found include none.
 
   Next: misses and false hits; related variables.
+- 2026-12-29 (pdt-gss thread): round 4, [`../../experiments/embeddings/round4_misses.ipynb`](../../experiments/embeddings/round4_misses.ipynb): read the 25 lowest-ranked hits and the 40 top items the key doesn't list, for religion and mental health, one general query each. Findings in the design's "Findings, round 4":
+  - the low-ranked hits are mostly specific (reincarnation, bar mitzvah, afterlife images; felt sad, lonely, restless): a general query reaches them late;
+  - the worst are follow-ups whose text depends on the question before (`agerborn` 5,999, `cesd2` 3,430);
+  - format still pulls the afterlife-image items toward the world-image items;
+  - religion's first unlisted item ranks 113; mental health's ranks 7, and the word "health" brings in physical health;
+  - possible key gaps for Allen to decide: religion `trustsci`, `partvol`, `solchurh`, `dofirst`, `doneelse`, `freemind`, `grtwrks`, `decevidc`; mental health `notworry`, `noemote`, `termemot`, `trauma1`, `trauma5`, `hope3`, the workplace stress items.
+
+  Next: related variables; several specific queries per topic.

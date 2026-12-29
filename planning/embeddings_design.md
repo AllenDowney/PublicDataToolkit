@@ -1,6 +1,6 @@
 # Embedding search for topic queries
 
-An exploration of text embeddings for finding survey variables, using the General Social Survey, with an eye to adding embedding search to `pdt search`, the search tool in PublicDataToolkit. Three rounds of exploration so far (findings below); nothing is built into `pdt search` yet. This is Task 98 on the [project board](../PROJECT_BOARD.md).
+An exploration of text embeddings for finding survey variables, using the General Social Survey, with an eye to adding embedding search to `pdt search`, the search tool in PublicDataToolkit. Four rounds of exploration so far (findings below); nothing is built into `pdt search` yet. This is Task 98 on the [project board](../PROJECT_BOARD.md).
 
 The first four sections give the background a reader outside the project needs. The exploration starts at "Where topic lookup falls short".
 
@@ -143,10 +143,45 @@ From [`round3_outside_subject.ipynb`](../experiments/embeddings/round3_outside_s
 - The two methods' top 100s overlap by 43 and 26 items. In the items only embeddings found there are 19 and 13 hits; in the items only stemmed BM25 found there are none. For these queries, embeddings find what BM25 finds and more. BM25 would do better with a longer query that names the words the variables use (atheist, evangelical, Jewish, denomination), but writing that query takes knowing the vocabulary in advance, which is the thing a searcher lacks.
 - Two unmarked items in the lists look religious by name but aren't: `fekids5` ("How important it is god's will") is a gender-roles item about why women care for children, and `godparts` is contact with god-parents.
 
+## Findings, round 4 (2026-12-29)
+
+From [`round4_misses.ipynb`](../experiments/embeddings/round4_misses.ipynb): one query per topic ranks all 6,943 variables (bge-small, template C). For religion ("religious beliefs and practices") and mental health ("mental health, emotional wellbeing, depression and anxiety") we read the 25 hits ranked lowest and the 40 highest-ranked items the key doesn't list at all, as a hit or as a neutral.
+
+Religion, the hits ranked lowest:
+
+- Apart from two items, the 25 lowest-ranked hits all rank between 444 and 941; most are in the Religion subject. They are specific beliefs and practices whose text doesn't use the query's general words: reincarnation, nirvana, the supernatural powers of ancestors, a bar or bat mitzvah, the pope's infallibility, Bible reading, years in a church school, images of the afterlife. A general query reaches the general items first; the specific ones would need specific queries.
+- Format still matters. The afterlife-image items (`restact`, `likediff`, `palefull`, ranks 452 to 941) share a long preamble ("a card with sets of contrasting images... on a scale of 1-7") with the world-image items (`world1` to `world6`), which aren't hits but rank higher, 192 to 365.
+- The two worst, `numrborn` (4,915) and `agerborn` (5,999), are follow-ups whose text is short and gets its meaning from the question before ("How old were you when this occurred?"). No ranking of their own text will find them. The "Strength of affiliation" items (613 to 936) and `mditate1` (861) are the same kind of miss, seen in round 3.
+
+Religion, the top items the key doesn't list:
+
+- The first one ranks 113: everything above it is a hit or a neutral. The religion key is thorough near the top.
+- Some could be gaps in the key: `trustsci` ("We trust too much in science and not enough in religious faith"), `partvol` (charitable or religious organizations), `solchurh` (church-affiliated groups), `dofirst` (one answer is "talk to a minister, priest, rabbi"), `doneelse` (one answer is "pray"), and `freemind`, `grtwrks` and `decevidc`, agree-disagree items on sources of truth like the hit `chrstsav`. Allen decides whether any belong in the key.
+- Others are values that religion predicts but aren't about religion: abortion, pornography and morals, homosexuality, marijuana, liberal or conservative, the world-image items.
+- The rest match a word: "practices" in the safe-sex items (`aidssxed`, `aidsads`), "beliefs" in `oppol` (political beliefs), "views" in `natviews` (views of nature), "god's will" in `fekids5`.
+
+Mental health, the hits ranked lowest:
+
+- They are symptoms, not conditions: felt sad, nervous, lonely, fearful, restless, worthless, "everything was an effort", the CES-D and PHQ items, the loneliness items. They rank 221 to 1,311. The query names depression and anxiety; the items describe how the respondent felt last week, and the model connects the two only weakly.
+- The nervous-breakdown items (`brkdwhy1`, `brkdwhy2`, `brkdtime`) are in the Mental Health subject but rank 253 to 576: an older phrase for the same thing.
+- As with religion, the worst are follow-ups that need their context: `relmhsp1` ("Patient was self", 2,698) and `cesd2` ("your sleep was restless", 3,430).
+
+Mental health, the top items the key doesn't list:
+
+- The first one ranks 7. Unlike religion, the top of the list is full of items nobody judged.
+- Most share the word "health": ratings of the respondent's own health (`health`, `health1`, `hlthphys`), causes of health problems (`hlthenv`, `hlthpoor`, `hlthgene`, `hlthbeh`), health and safety at work. Workplace stress items (`strmgtsup`, `allorglevel`, `strredpg`) and `psysamephys` ("Senior management considers psychological health...") are nearer the topic.
+- Some could be gaps in the key: `notworry` ("When anxious, try not to worry anyone else"), `noemote` ("I keep my emotions to myself"), `termemot` (worry about the emotional burden on family), the trauma counts `trauma1` and `trauma5`, `hope3`. Allen decides.
+
+What this says about the method:
+
+- One general query is a weak way to cover a topic. The hits it misses are mostly the specific ones (particular beliefs, particular symptoms), which a few specific queries might find.
+- Follow-up items whose text depends on the question before can't be found by their own text; they need context added to the text or a link from the item they follow.
+- The embeddings' top unlisted items are a cheap list of candidates for checking a key. For mental health, where the key misses items in the top 10, that list would be the place to start.
+
 ## What we'd look at next
 
-1. Misses and false hits. Read the religion hits that embeddings rank low, and the non-hits they rank high. What kind of information is the model missing, and are some of these really errors in the key?
-2. Related variables. The nearest neighbours of a dozen variables, read as a possible feature for the site's variable pages. It needs no answer key.
+1. Related variables. The nearest neighbours of a dozen variables, read as a possible feature for the site's variable pages. It needs no answer key.
+2. Several specific queries per topic. Round 4's misses were mostly specific beliefs and symptoms; a handful of queries (reincarnation and the afterlife, depression symptoms, loneliness) might find what one general query misses.
 
 After these, we'll decide what to try next, and whether a question has come up that needs a more careful evaluation, such as agents searching with and without embeddings in the eval's harness.
 
