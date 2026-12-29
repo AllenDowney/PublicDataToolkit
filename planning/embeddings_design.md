@@ -1,6 +1,6 @@
 # Embedding search for topic queries
 
-An exploration of text embeddings for finding survey variables, using the General Social Survey, with an eye to adding embedding search to `pdt search`, the search tool in PublicDataToolkit. Two rounds of exploration so far (findings below); nothing is built into `pdt search` yet. This is Task 98 on the [project board](../PROJECT_BOARD.md).
+An exploration of text embeddings for finding survey variables, using the General Social Survey, with an eye to adding embedding search to `pdt search`, the search tool in PublicDataToolkit. Three rounds of exploration so far (findings below); nothing is built into `pdt search` yet. This is Task 98 on the [project board](../PROJECT_BOARD.md).
 
 The first four sections give the background a reader outside the project needs. The exploration starts at "Where topic lookup falls short".
 
@@ -130,14 +130,22 @@ From [`stage0_round2.ipynb`](../experiments/embeddings/stage0_round2.ipynb): cen
 
 So far, bge-small with template C or D does best on these two topics. Centering may be useful for similarity between variables, not for queries.
 
+## Findings, round 3 (2026-12-29)
+
+From [`round3_outside_subject.ipynb`](../experiments/embeddings/round3_outside_subject.ipynb): rank only the 6,538 variables outside the Religion subject, with embeddings (bge-small, template C) and with BM25 on the same text, for two queries, and read the top 100 side by side.
+
+- Embeddings find most of the 37 hits outside the subject early. For "religious beliefs and practices", 27 are in the top 100 and 33 in the top 200; for "belief in God, the Bible and the afterlife", 22 and 27. BM25 has 5 to 7 in its top 100.
+- The rest of the embeddings' top 100 is nearly all about religion: most are items the key calls neutral (attitudes toward religious groups, religion in public life, the religion of a spouse or partner). The unmarked ones are near misses: the "world image" items beside the hit `world7`, abortion items, trust in science, `solchurh` ("Church group tries to solve problems", which could be a gap in the key).
+- Embeddings handle items whose labels say little: the `*_next` follow-on items (`relig_next`, `fund_next`, `jew_next`) rank in the top 80.
+- The misses are items whose religious meaning comes from context: `relitena`, `relitenv` and `relitennv` ("Strength of affiliation") rank 273 to 580, because nothing in their text says religion except "Jew" in one of them; `mditate1` (meditation) ranks 509.
+- BM25 is weak here partly because of how we tokenized: no stemming, so "religious" in the query doesn't match "religion" in `religimp` and `relidimp`, which rank about 6,150th. It also matches common words: "practices" pulls in safe-sex and doctor items; "the" and "and" in the second query pull in unrelated batteries. Where it does well, it's on exact words: the Bible items, and the `acq*` items about church attendees.
+- Two unmarked items in the lists look religious by name but aren't: `fekids5` ("How important it is god's will") is a gender-roles item about why women care for children, and `godparts` is contact with god-parents.
+
 ## What we'd look at next
 
-A sequence of simple computations, each chosen for what it might show:
-
-1. Search outside the subject. Rank only the variables outside the Religion subject and read the top 100 or so. Where do the 37 known out-of-subject items land, and what else comes up?
-2. BM25 on the same queries. Where do its results differ from the embeddings'? Which items does each find that the other misses, and why? This says whether embeddings add something beyond ranked keyword search.
-3. Misses and false hits. Read the religion hits that embeddings rank low, and the non-hits they rank high. What kind of information is the model missing, and are some of these really errors in the key?
-4. Related variables. The nearest neighbours of a dozen variables, read as a possible feature for the site's variable pages. It needs no answer key.
+1. BM25 with stemming and a stopword list, to see how much of its gap is the tokenizer. Until then, round 3 doesn't show that embeddings beat ranked keyword search, only that they beat this BM25.
+2. Misses and false hits. Read the religion hits that embeddings rank low, and the non-hits they rank high. What kind of information is the model missing, and are some of these really errors in the key?
+3. Related variables. The nearest neighbours of a dozen variables, read as a possible feature for the site's variable pages. It needs no answer key.
 
 After these, we'll decide what to try next, and whether a question has come up that needs a more careful evaluation, such as agents searching with and without embeddings in the eval's harness.
 

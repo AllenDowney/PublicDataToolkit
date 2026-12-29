@@ -1,17 +1,19 @@
 # Embedding experiments (Task 98)
 
-Experiments for the [embedding search design](../../planning/embeddings_design.md): Stage 0 (exploration) now, Stage 1 (the retrieval benchmark) later. The records come from `../pdt-gss`, which must be checked out next to this repo.
+Notebooks for the [embedding exploration](../../planning/embeddings_design.md). The records come from `../pdt-gss`, which must be checked out next to this repo.
 
 | File | What |
 |---|---|
 | `environment.yml` | the `pdt-embed` environment: PyTorch on the CPU, sentence-transformers, UMAP, plotly, rank-bm25 |
 | `gssembed.py` | loads pdt-gss records with corrections applied, renders the text templates, embeds with a cache |
 | `make_stage0.py` | writes `stage0_explore.ipynb` from its cells |
-| `stage0_explore.ipynb` | Stage 0: neighbours, similarity distributions, maps, wording, examples as queries, a first look at models and templates |
+| `stage0_explore.ipynb` | round 1: neighbours, similarity distributions, maps, wording, examples as queries, a first look at models and templates |
+| `make_stage0b.py`, `stage0_round2.ipynb` | round 2: centering and removing top components; nomic-embed-text-v1.5 |
+| `make_round3.py`, `round3_outside_subject.ipynb` | round 3: ranking outside the Religion subject, embeddings and BM25 side by side |
 
-Git ignores `cache/` (the vectors) and the interactive HTML maps: both are derived from NORC's text, and whether to publish vectors waits for Stage 4.
+Git ignores `cache/` (the vectors) and the interactive HTML maps: both are derived from NORC's text, and whether vectors could be published is a terms question for later.
 
-Stage 0 doesn't query or pick examples from the two topics held out for Stage 1, gender roles and economic insecurity; `gssembed.HELD_OUT_SUBJECTS` lists the subjects it leaves out of maps.
+Rounds 1 and 2 left gender roles and economic insecurity out of maps and examples (`gssembed.HELD_OUT_SUBJECTS`), from an earlier plan that held those topics out; nothing is held out now.
 
 ```bash
 mamba env create -f experiments/embeddings/environment.yml
