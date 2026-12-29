@@ -37,3 +37,10 @@ Add a `similar` filter to `pdt search` that ranks variables by embedding similar
   - all-MiniLM-L6-v2 truncates 144 texts at 256 tokens.
 
   Next: Allen's reading of round 2; then freeze the Stage 1 protocol (BM25, the hybrid, the complement arms).
+- 2026-12-29 (pdt-gss thread): started a Stage 1 protocol (eight methods, held-out topics, new keys built by reading every record, blind sorting of new finds, a frozen protocol).
+- 2026-12-29 (Allen): stop. This had turned an exploration into a preregistered trial, an anti-pattern seen before. Exploratory work should start with the simplest informative computation, look at examples early, let results choose the next step, and add holdouts, blinding or frozen protocols only for a named problem worth the cost.
+- 2026-12-29 (pdt-gss thread): plan rewritten. Kept the background, the label table and both rounds of findings. Dropped the five stages, the Stage 1 protocol draft (never committed), the held-out topics, the new keys and the sorting procedure, the detailed implementation spec and the triage tables. Added "What we'd look at next": search outside the subject, BM25 on the same queries, misses and false hits, related variables. "Later" keeps the production questions in a few lines.
+
+  What we kept from the two reviews: treat embeddings as something to investigate, not only a search feature; compare with BM25; look at relations between variables; centering and a second model family (done, round 2); ranking only outside the publisher subject (next, step 1); reading misses and false hits (next, step 3); the observation that the model mixes several kinds of similarity. Dropped or left for later: the eight-method matrix, held-out topics, blind adjudication and expanded keys, a classifier on embeddings, LLM-written construct descriptions, hard pairs for cross-survey matching.
+
+  Next: the four steps in the design's "What we'd look at next".
