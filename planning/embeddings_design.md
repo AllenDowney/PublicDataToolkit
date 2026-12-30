@@ -1,6 +1,6 @@
 # Embedding search for topic queries
 
-An exploration of text embeddings for finding survey variables, using the General Social Survey, with an eye to adding embedding search to `pdt search`, the search tool in PublicDataToolkit. Eleven rounds of exploration so far (findings below); an experimental `similar` filter is in `pdt search`. This is Task 98 on the [project board](../PROJECT_BOARD.md).
+An exploration of text embeddings for finding survey variables, using the General Social Survey, with an eye to adding embedding search to `pdt search`, the search tool in PublicDataToolkit. Eleven rounds of exploration (findings below); an experimental `similar` filter is in `pdt search` and the agents' SKILL.md. The dedicated exploration closed provisionally on 2026-12-30 ("Wrap-up", below). This is Task 98 on the [project board](../PROJECT_BOARD.md).
 
 The first four sections give the background a reader outside the project needs. The exploration starts at "Where topic lookup falls short".
 
@@ -329,16 +329,30 @@ Subject suggestions without near-duplicates. Leaving out each variable's family 
 
 After the third review (below), in this order:
 
-1. An experimental `similar` filter in `pdt search`. Round 8 is enough evidence to build it: it's optional, cheap, and its results are labeled `approximate`. bge-small, template C, raw normalized vectors, brute-force search. Built (2026-12-29): a `similar` filter key selects the top N (default 50), labeled `approximate`; `--order-similar PHRASE` sorts any result without changing its label; `pdt embed REPO` builds the vectors into the user's cache ($PDT_CACHE/embeddings/), keyed by a hash of each text. It's the `embed` extra (`lib/pdt/embed.py`), described in STANDARD.md §7 and not yet in the agents' SKILL.md. On the laptop, building the GSS vectors takes about three minutes; a search takes about five seconds, mostly loading the model.
+1. An experimental `similar` filter in `pdt search`. Round 8 is enough evidence to build it: it's optional, cheap, and its results are labeled `approximate`. bge-small, template C, raw normalized vectors, brute-force search. Built (2026-12-29): a `similar` filter key selects the top N (default 50), labeled `approximate`; `--order-similar PHRASE` sorts any result without changing its label; `pdt embed REPO` builds the vectors into the user's cache ($PDT_CACHE/embeddings/), keyed by a hash of each text. It's the `embed` extra (`lib/pdt/embed.py`), described in STANDARD.md §7, and in the agents' SKILL.md since the wrap-up. On the laptop, building the GSS vectors takes about three minutes; a search takes about five seconds, mostly loading the model.
 2. A report of question families outside any battery, for pdt-gss. Done: [`families_report.md`](../experiments/embeddings/families_report.md), findings below.
 3. Follow-up questions. `agerborn` ("How old were you when this occurred?") can't be found from its own text by any method; a person reading the record alone couldn't place it either. Allen's decisions (2026-12-29): pdt-gss builds module groups from NORC's modules, which its records carry only in an extension (`agerborn` is in "Spirituality and Religion"), so follow-ups get a route by topic; no antecedent link yet, and the gap is noted in STANDARD.md §10; the embedding text gets the module name, after a notebook check that it moves the follow-ups without hurting the rest. Also: pdt-gss builds `variants` groups (a kind STANDARD already defines) by a name rule from the families report's version suffixes. Done: pdt-gss has 97 module groups and 96 variants groups (rule `variants_from_name_suffix`; `lawyerg` and `promotng` excluded by hand, as different questions), and the module name is in the embedded text (round 9, above).
 4. Cross-survey matching, GSS against ANES: different publishers, conventions and wording, so probably a new set of observations. Done (round 10, above): a good candidate list, no threshold for a match.
 
 Two cheap checks for a short notebook round: combining specific queries by taking each query's top results rather than the highest similarity overall (round 6); and round 7's subject check with each variable's near-duplicate family left out, not only its battery, since versions share subjects and probably inflate the 95%. Done (round 11, above).
 
-All four steps and both checks are done. Whether the work goes further, and in which direction, is Allen's decision. A summary of rounds 9 to 11 for the external reviewer, with questions: [`embeddings_update_rounds_9_11.md`](embeddings_update_rounds_9_11.md).
+All four steps and both checks are done. A summary of rounds 9 to 11 for the external reviewer, with questions: [`embeddings_update_rounds_9_11.md`](embeddings_update_rounds_9_11.md). The review that answered it, and what we did, are in "Wrap-up" below.
 
 Not now: choosing a better model, tuning the geometry, a larger benchmark, hybrid search, central vector builds. None of them is what limits the work at this point.
+
+## Wrap-up (2026-12-30)
+
+After the fourth review (below), Allen closed the dedicated exploration provisionally. What we did:
+
+- SKILL.md: the `similar` key is in the list of filter keys, with one paragraph: use it to find what a subject or a `text` search might miss, try several specific queries for a broad topic, check candidates by reading them and through `group` and `subject`, and label the result `approximate`. No advice on combining queries: round 11 found no score better in general, and the round 8 agents did well reading each query's results themselves.
+- The reviewer's checks before wider use:
+  - Cache identity: keys already included the model name and the text version, but not the model's revision, so a change to the weights on Hugging Face would have reused old vectors. `embed.py` now pins the revision (`REVISION`) and includes it in the key, so existing caches are rebuilt once.
+  - Search semantics: the other filter keys select first and `similar` takes the top N of that set; `--order-similar` drops nothing and keeps the label; `--limit` shortens only the printed page and the header always gives the total. No change needed.
+  - Latency: about five seconds a search, mostly loading the model. Left alone until it matters in use.
+- STANDARD.md §5's `variants` kind now says a variants group records versions of one question, not that they're interchangeable in an analysis.
+- New board tasks: cross-survey variable discovery (Task 99), named measurement instruments as groups (Task 100), related-variable links on site pages (Task 101). Embedding-based inspection reports for building a repo stay an idea, not a task.
+
+What comes next is using the filter in real work and noting where it helps and fails, not more retrieval rounds.
 
 ## Later, if embeddings prove useful
 
@@ -364,3 +378,12 @@ A third review, of rounds 1 to 8 (2026-12-29), found the work had met both goals
 - Round 8's strongest evidence is how the agents used the command, not the difference in recall. We'd add that run `-1`'s low recall came from an agent mistake (15,500 tokens on a read it never saw), so `-2` against the two `similar` runs (0.930 against 0.958 and 0.944) is the fairer comparison, and that difference is small.
 
 What it advised against now (model choice, geometry, a benchmark, hybrid search, central builds) is in "Not now" above.
+
+A fourth review, of rounds 9 to 11 (2026-12-30), recommended closing the dedicated exploration, adding the filter to SKILL.md, and learning from use. Its points that we took up, beyond the actions in "Wrap-up":
+
+- Cross-survey matching separates two tasks: ranking (given that a counterpart exists, find it), which embeddings do well, and detection (whether one exists), which they don't. That suits an agent: the model narrows millions of pairs to a few candidates, and an agent compares their wording, responses and universes. A match has kinds: replication, harmonizable by recoding, same construct, related construct, and superficial similarity. This is Task 99.
+- Context comes in levels: the variable, the instrument (the CES-D), the module (ESS Health), the survey. The instrument is often the most informative and is often missing from the metadata; `cesd2` is the example. This is Task 100, useful with or without embeddings.
+- Embeddings worked as a development tool: they found candidate structure, reading examples gave a rule, and the rule (variants by name suffix) needs no model. Reports of near-duplicates outside groups, missing subjects and odd group members could help whoever builds a repo.
+- Round 11 corrected the third review's advice on combining queries: similarity to a query, a query's yield and what a query adds beyond the others are different things, and neither score accounts for the third. An agent searching adaptively can, so PDT provides the primitive and no aggregation.
+- The subject vote share measures agreement with the publisher's tags among tagged variables; untagged variables may differ, so it isn't a calibrated probability for them. It's good enough to order a reading list.
+- The cross-survey results show feasibility on this pair of surveys, not a general accuracy.

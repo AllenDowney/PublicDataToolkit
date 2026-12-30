@@ -9,8 +9,8 @@ locally on the CPU with sentence-transformers, the `embed` extra:
     pip install 'pdt[embed]'
 
 Vectors are cached under $PDT_CACHE/embeddings/ (see remote.cache_root), one file per
-model and dataset, keyed by a hash of each text: a record whose text changes is
-embedded again, and nothing is written into the dataset repo. The vectors are derived
+model and dataset, keyed by a hash of the model, its pinned revision, the text version
+and each text: a record whose text changes, or a change of model, is embedded again, and nothing is written into the dataset repo. The vectors are derived
 from the publisher's text, so they stay in the user's cache until it's settled whether
 they can be published.
 
@@ -24,6 +24,7 @@ import sys
 import time
 
 MODEL = "BAAI/bge-small-en-v1.5"
+REVISION = "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a"   # the model's commit on Hugging Face, pinned
 QUERY_PREFIX = "Represent this sentence for searching relevant passages: "
 TEXT_VERSION = "CM-1"          # changes when text() changes, so old vectors aren't reused
 
@@ -58,7 +59,7 @@ def text(record, modules=()):
 
 
 def _key(t):
-    return hashlib.sha256(f"{MODEL}\0{TEXT_VERSION}\0{t}".encode()).hexdigest()[:32]
+    return hashlib.sha256(f"{MODEL}\0{REVISION}\0{TEXT_VERSION}\0{t}".encode()).hexdigest()[:32]
 
 
 def _numpy():
@@ -80,7 +81,7 @@ def _default_encoder(texts, is_query):
         raise RuntimeError("similarity search needs the embed extra: pip install 'pdt[embed]'") from None
     global _model
     if "_model" not in globals():
-        _model = SentenceTransformer(MODEL, device="cpu")
+        _model = SentenceTransformer(MODEL, revision=REVISION, device="cpu")
     prefix = QUERY_PREFIX if is_query else ""
     v = _model.encode([prefix + t for t in texts], batch_size=64, normalize_embeddings=True,
                       convert_to_numpy=True, show_progress_bar=False)

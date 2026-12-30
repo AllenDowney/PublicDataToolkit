@@ -104,3 +104,11 @@ Add a `similar` filter to `pdt search` that ranks variables by embedding similar
 - 2026-12-29 (pdt-gss thread): round 11, the two checks ([`round11_cheap_checks.ipynb`](../../experiments/embeddings/round11_cheap_checks.ipynb)). Combining queries by best rank instead of highest similarity brings back round 6's lost religion items partway (`ancestrs` 2,789 to 753) but costs mental health (R@100 0.61 to 0.44, R@200 0.87 to 0.65), because weak queries get as many places as strong ones; neither score is better in general. Leaving near-duplicate families out of the subject check lowers accuracy by about 0.04 per band (top band 0.95 to 0.94); the vote share still measures confidence.
 
   Next: all planned steps are done; what comes next is Allen's call.
+- 2026-12-30 (Allen): a fourth review, of rounds 9 to 11: close the dedicated exploration, add the filter to SKILL.md, learn from use. Allen's decisions: SKILL.md now; board tasks for cross-survey discovery, named instruments and related-variable links; not for embedding-based inspection reports.
+- 2026-12-30 (pdt-gss thread): wrap-up, in the design's "Wrap-up" section:
+  - SKILL.md (`lib/pdt/views.py`): `similar` in the filter keys, and one paragraph on using it (several specific queries, check candidates, `approximate`); dataset repos get it when their views are next built with a new PDT version;
+  - the reviewer's checks: the cache key lacked the model's revision, so `embed.py` now pins it (`REVISION`) and keys on it, and caches rebuild once; filters before the top N, ordering and paging were already right; latency left alone;
+  - STANDARD.md §5: a `variants` group records versions, not interchangeability;
+  - the fourth review summarized under "Reviews"; Tasks 99 (cross-survey discovery), 100 (named instruments) and 101 (related-variable links) on the board.
+
+  Task 98 is done, provisionally.
