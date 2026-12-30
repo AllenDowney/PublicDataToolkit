@@ -1,6 +1,6 @@
 # Embedding search for topic queries
 
-An exploration of text embeddings for finding survey variables, using the General Social Survey, with an eye to adding embedding search to `pdt search`, the search tool in PublicDataToolkit. Ten rounds of exploration so far (findings below); an experimental `similar` filter is in `pdt search`. This is Task 98 on the [project board](../PROJECT_BOARD.md).
+An exploration of text embeddings for finding survey variables, using the General Social Survey, with an eye to adding embedding search to `pdt search`, the search tool in PublicDataToolkit. Eleven rounds of exploration so far (findings below); an experimental `similar` filter is in `pdt search`. This is Task 98 on the [project board](../PROJECT_BOARD.md).
 
 The first four sections give the background a reader outside the project needs. The exploration starts at "Where topic lookup falls short".
 
@@ -295,6 +295,36 @@ The whole CDF:
 
 So for harmonizing two surveys, embeddings give a good candidate list: the same question is usually first or near the top, including across very different wordings (`fair`, `helpful`, `polefy11`). They don't decide a match: no similarity threshold separates "same question" from "nearest thing in format", and versions of a question in the target survey compete with each other for first place. A person, or an agent with the records, would confirm each pair, and variants groups (now in pdt-gss) would let the versions count as one.
 
+## Findings, round 11: two checks (2026-12-29)
+
+From [`round11_cheap_checks.ipynb`](../experiments/embeddings/round11_cheap_checks.ipynb), bge-small and template C as in rounds 6 and 7. Both definitions were fixed before computing either.
+
+Combining queries by best rank. A variable's score is its best rank under any one query (each query's first item, then each one's second, and so on), against round 6's highest similarity to any query:
+
+| Topic | Score | R@100 | R@200 | R@500 | Median rank of hits |
+|---|---|---|---|---|---|
+| religion | highest similarity | 0.19 | 0.45 | 0.90 | 222 |
+| religion | best rank | 0.22 | 0.43 | 0.90 | 229 |
+| mental health | highest similarity | 0.61 | 0.87 | 0.96 | 84 |
+| mental health | best rank | 0.44 | 0.65 | 0.94 | 146 |
+
+(Specific queries; adding the general query changes these by 0.04 or less.)
+
+- Best rank brings back the religion items that round 6 lost, though not to the top: `ancestrs` 2,789 to 753, `nirvana` 1,935 to 864, `mditate1` 2,277 to 1,038; `readword` barely moves. It also lifts the mental-health follow-ups `relmhsp1` (706 to 246) and `crelesse` and `didlesse` (into the top 30).
+- But it costs mental health a lot, because every query gets an equal share of the top whatever its yield: the loneliness query and the query about being near a mentally ill person, which found few hits in round 6, now fill as many places as the depression and anxiety queries. The nervous-breakdown and loneliness hits fall from about 90 to about 300.
+- So neither score is better in general. Highest similarity rewards queries that are close to many items; best rank treats the queries as equals. An agent reading each query's results separately, as in round 8, gets the second without the cost, since it reads past the weak queries' few items and moves on.
+
+Subject suggestions without near-duplicates. Leaving out each variable's family (its round 7 group, its pdt-gss variants group and names with the same stem) as well as its battery:
+
+| Top subject's share of the votes | Round 7: right | Family left out too: right |
+|---|---|---|
+| over 80% | 0.95 (2,038) | 0.94 (1,806) |
+| 60% to 80% | 0.82 (1,030) | 0.78 (1,126) |
+| 40% to 60% | 0.66 (1,294) | 0.62 (1,297) |
+| 20% to 40% | 0.40 (1,058) | 0.36 (1,175) |
+
+- 2,535 of the 5,632 tagged variables have a family member among their ten nearest, so families are common, but leaving them out lowers accuracy only by about 0.04 in each band (0.73 to 0.69 overall). Fewer variables reach the top band. The vote share still works as a measure of confidence; round 7's numbers were a little high, not wrong.
+
 ## What we'd look at next
 
 After the third review (below), in this order:
@@ -304,7 +334,9 @@ After the third review (below), in this order:
 3. Follow-up questions. `agerborn` ("How old were you when this occurred?") can't be found from its own text by any method; a person reading the record alone couldn't place it either. Allen's decisions (2026-12-29): pdt-gss builds module groups from NORC's modules, which its records carry only in an extension (`agerborn` is in "Spirituality and Religion"), so follow-ups get a route by topic; no antecedent link yet, and the gap is noted in STANDARD.md §10; the embedding text gets the module name, after a notebook check that it moves the follow-ups without hurting the rest. Also: pdt-gss builds `variants` groups (a kind STANDARD already defines) by a name rule from the families report's version suffixes. Done: pdt-gss has 97 module groups and 96 variants groups (rule `variants_from_name_suffix`; `lawyerg` and `promotng` excluded by hand, as different questions), and the module name is in the embedded text (round 9, above).
 4. Cross-survey matching, GSS against ANES: different publishers, conventions and wording, so probably a new set of observations. Done (round 10, above): a good candidate list, no threshold for a match.
 
-Two cheap checks for a short notebook round, when convenient: combining specific queries by taking each query's top results rather than the highest similarity overall (round 6); and round 7's subject check with each variable's near-duplicate family left out, not only its battery, since versions share subjects and probably inflate the 95%.
+Two cheap checks for a short notebook round: combining specific queries by taking each query's top results rather than the highest similarity overall (round 6); and round 7's subject check with each variable's near-duplicate family left out, not only its battery, since versions share subjects and probably inflate the 95%. Done (round 11, above).
+
+All four steps and both checks are done. Whether the work goes further, and in which direction, is Allen's decision.
 
 Not now: choosing a better model, tuning the geometry, a larger benchmark, hybrid search, central vector builds. None of them is what limits the work at this point.
 
