@@ -336,7 +336,7 @@ After the third review (below), in this order:
 
 Two cheap checks for a short notebook round: combining specific queries by taking each query's top results rather than the highest similarity overall (round 6); and round 7's subject check with each variable's near-duplicate family left out, not only its battery, since versions share subjects and probably inflate the 95%. Done (round 11, above).
 
-All four steps and both checks are done. Whether the work goes further, and in which direction, is Allen's decision.
+All four steps and both checks are done. Whether the work goes further, and in which direction, is Allen's decision. A summary of rounds 9 to 11 for the external reviewer, with questions: [`embeddings_update_rounds_9_11.md`](embeddings_update_rounds_9_11.md).
 
 Not now: choosing a better model, tuning the geometry, a larger benchmark, hybrid search, central vector builds. None of them is what limits the work at this point.
 
