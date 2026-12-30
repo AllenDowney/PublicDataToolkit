@@ -246,7 +246,7 @@ Several Claude threads work at once. The coordinator is the thread named **"main
 
 ### Task 57 — Design: topic annotation vs. belief-module groups
 
-`DOING (blue)`. A design for the §7.5 comparison: a religion topic annotation versus belief-module groups, and how to measure each with the eval. Design only, until the coordinator has read it. Details: [`planning/tasks/task-57.md`](planning/tasks/task-57.md).
+`DOING (blue)`. A design for the §7.5 comparison: a religion topic annotation versus belief-module groups, and how to measure each with the eval. Design only, until the coordinator has read it. Task 98 bears on it: pdt-gss now has module and variants groups, and `pdt search` has an experimental `similar` filter that reaches most of the items this design says need an annotation; see the task file. Details: [`planning/tasks/task-57.md`](planning/tasks/task-57.md).
 
 ### Task 58 — Data builds that fit in memory
 
