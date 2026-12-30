@@ -1,6 +1,6 @@
 # Embedding search for topic queries
 
-An exploration of text embeddings for finding survey variables, using the General Social Survey, with an eye to adding embedding search to `pdt search`, the search tool in PublicDataToolkit. Eight rounds of exploration so far (findings below); an experimental `similar` filter is in `pdt search`. This is Task 98 on the [project board](../PROJECT_BOARD.md).
+An exploration of text embeddings for finding survey variables, using the General Social Survey, with an eye to adding embedding search to `pdt search`, the search tool in PublicDataToolkit. Ten rounds of exploration so far (findings below); an experimental `similar` filter is in `pdt search`. This is Task 98 on the [project board](../PROJECT_BOARD.md).
 
 The first four sections give the background a reader outside the project needs. The exploration starts at "Where topic lookup falls short".
 
@@ -274,6 +274,27 @@ From [`round9_module_text.ipynb`](../experiments/embeddings/round9_module_text.i
 - The module line doesn't pull a whole module into the top: the unlisted items in the mental health top 100 go from 16 to 14, with one new one from the Mental Health module (`termvig`, a vignette); religion has none either way.
 - So we added it to the library: `lib/pdt/embed.py` appends the labels of the module groups a variable is in (`TEXT_VERSION` "CM-1"), reading them from the repo's groups of kind `module`, which pdt-gss now builds. After that change, "born again religious experience" puts `numrborn`, `reborn` and `agerborn` first. Round 8's harness command (`similar_cmd.py`) still uses template C.
 
+## Findings, round 10: GSS against ANES (2026-12-29)
+
+From [`round10_cross_survey.ipynb`](../experiments/embeddings/round10_cross_survey.ipynb): every variable of the ANES cumulative data file (1,028 with question text) against the 6,943 GSS variables. pdt-anes-cdf has records for a slice of 39, so the notebook parses the whole CDF codebook with that repo's own parser and builds template C text (title, question wordings, valid code labels); the GSS side is template C without the module line. Both are embedded as documents (bge-small). Before computing any similarity we wrote down, for the 33 slice variables with question text, the GSS counterparts we expected (18) or that there's none (15).
+
+The slice:
+
+- Of the 18 with a counterpart, 12 have it first among all 6,943 GSS variables: party ID, liberal-conservative, the liberal and conservative thermometers, sex, death penalty, church attendance, importance of religion, the Bible, government health insurance, vote for president, interest. The rest: `vote76` 2nd (behind `vote_ts`, also a turnout item), `helpblk` 3rd (behind `hlpminr` and `hlpminfg`, the GSS's later wordings of the same item), `relig` 4th (behind `relig1` to `relig3`), `capfirm` 4th (behind `cappun`: the strength follow-up matches the question it follows), `abany` 7th and 11th (behind `ablegal`, `abmelegl`, `abfelegl`, "should abortion be legal", which are arguably better counterparts to ANES's "when should abortion be allowed" than the GSS's list of circumstances), and `age` 39th (behind `agehef*`, the ages of household members).
+- Using the ANES text as a query (with the query prefix) gives nearly the same ranks; `age` moves to 15th.
+- The best similarity doesn't say whether a counterpart exists. Items with none have a best similarity of 0.77 to 0.87 (median 0.82); items with one, 0.74 to 0.99 (median 0.86). `helpsick` matches at 0.74, below every item with no counterpart.
+- Items with no counterpart match by format: every ANES thermometer (Democrats, Republicans, Blacks, gays and lesbians) finds the GSS thermometers (`libtemp`, `contemp`, `prottemp`); the law against job discrimination for homosexuals finds the affirmative-action items ("favor or oppose... laws"); "should gays and lesbians be able to adopt" finds `adoptkid` ("Have you ever legally adopted a child"); religious guidance finds `religimp`, a near neighbour in meaning.
+
+The whole CDF:
+
+- Each CDF variable's best GSS similarity has a median of 0.78; 46 are 0.90 or more, 110 between 0.85 and 0.90.
+- At 0.90 or more nearly all 46 are the same question or close to it: trust, fairness and helpfulness (`cantrust`, `fair`, `helpful`), satisfaction with life and with democracy, the hard-working/lazy scales by group (`workblks`, `workwhts`, `workhsps`, `workasns`), affirmative action in hiring (`jobaff`), immigration levels (`letin`), presidential approval (`prespop`), home ownership, defense spending including the government's position (`defspdfg`), knowing someone gay (`knwsexor`), interviewer sex. A few are near rather than same (unemployment against the national economy).
+- From 0.85 to 0.90, real matches mix with near misses: family income and `income`, the strength of presidential approval with `prespop`; but the president's position on the liberal-conservative scale matches `polviewy` (the respondent's own), torture matches `cappun`, concern about nuclear war matches `privacy`. The model doesn't separate whose position is asked, or the object of a favor-or-oppose question from its format.
+- Below 0.80 are mostly the ANES's own constructs, which the GSS doesn't ask: likes and dislikes about candidates, contact with House candidates, candidate thermometers. Their best matches are whatever is nearest in format (`vote16`, `partyid`, `libtemp`).
+- 196 CDF variables have a mutual best match (each the other's nearest across the surveys). The top of that list is reliable down to about 0.85; below it, pairs such as civil disobedience with `abmoral` appear.
+
+So for harmonizing two surveys, embeddings give a good candidate list: the same question is usually first or near the top, including across very different wordings (`fair`, `helpful`, `polefy11`). They don't decide a match: no similarity threshold separates "same question" from "nearest thing in format", and versions of a question in the target survey compete with each other for first place. A person, or an agent with the records, would confirm each pair, and variants groups (now in pdt-gss) would let the versions count as one.
+
 ## What we'd look at next
 
 After the third review (below), in this order:
@@ -281,7 +302,7 @@ After the third review (below), in this order:
 1. An experimental `similar` filter in `pdt search`. Round 8 is enough evidence to build it: it's optional, cheap, and its results are labeled `approximate`. bge-small, template C, raw normalized vectors, brute-force search. Built (2026-12-29): a `similar` filter key selects the top N (default 50), labeled `approximate`; `--order-similar PHRASE` sorts any result without changing its label; `pdt embed REPO` builds the vectors into the user's cache ($PDT_CACHE/embeddings/), keyed by a hash of each text. It's the `embed` extra (`lib/pdt/embed.py`), described in STANDARD.md §7 and not yet in the agents' SKILL.md. On the laptop, building the GSS vectors takes about three minutes; a search takes about five seconds, mostly loading the model.
 2. A report of question families outside any battery, for pdt-gss. Done: [`families_report.md`](../experiments/embeddings/families_report.md), findings below.
 3. Follow-up questions. `agerborn` ("How old were you when this occurred?") can't be found from its own text by any method; a person reading the record alone couldn't place it either. Allen's decisions (2026-12-29): pdt-gss builds module groups from NORC's modules, which its records carry only in an extension (`agerborn` is in "Spirituality and Religion"), so follow-ups get a route by topic; no antecedent link yet, and the gap is noted in STANDARD.md §10; the embedding text gets the module name, after a notebook check that it moves the follow-ups without hurting the rest. Also: pdt-gss builds `variants` groups (a kind STANDARD already defines) by a name rule from the families report's version suffixes. Done: pdt-gss has 97 module groups and 96 variants groups (rule `variants_from_name_suffix`; `lawyerg` and `promotng` excluded by hand, as different questions), and the module name is in the embedded text (round 9, above).
-4. Cross-survey matching, GSS against ANES: different publishers, conventions and wording, so probably a new set of observations. After the filter exists, so it can use it.
+4. Cross-survey matching, GSS against ANES: different publishers, conventions and wording, so probably a new set of observations. Done (round 10, above): a good candidate list, no threshold for a match.
 
 Two cheap checks for a short notebook round, when convenient: combining specific queries by taking each query's top results rather than the highest similarity overall (round 6); and round 7's subject check with each variable's near-duplicate family left out, not only its battery, since versions share subjects and probably inflate the 95%.
 
