@@ -160,9 +160,10 @@ def test_read_sas_system_missing_is_a_code(monkeypatch):
     assert cells[0] == 1.0 and isinstance(cells[1], data.Code) and str(cells[1]) == "."
 
 
-def test_package_ships_current_releases_by_default(tmp_path):
-    """pdt-gss ships data for its current release only (STANDARD.md §8): a superseded release
-    without a data file doesn't stop packaging, and its data checks are noted as not run."""
+def test_package_ships_current_and_superseded_releases_by_default(tmp_path):
+    """By default a data release holds the current and superseded releases, since load reads a superseded
+    one by name (STANDARD.md §8; Task 102, from pdt-yrbss); naming releases packages only those, and a
+    release without a data file has its data checks noted as not run."""
     import yaml
     from test_check import DATASET, run
     dataset = dict(DATASET, releases=[dict(DATASET["releases"][0]),
@@ -177,10 +178,10 @@ def test_package_ships_current_releases_by_default(tmp_path):
     (root / "data" / "raw").mkdir(parents=True)
     (root / "data" / "raw" / "cb.pdf").write_text("publisher file")
     release.write_release(root, lambda rel, tab, names: (raw_frame(), "cb"), releases=["r1"], log=lambda *a: None)
-    out = release.package(root, log=lambda *a: None)                       # r1 only, by default
+    with pytest.raises(ValueError, match="toy-r0.parquet is missing; run make data"):
+        release.package(root, log=lambda *a: None)                          # r0 is superseded: in by default
+    out = release.package(root, log=lambda *a: None, releases=["r1"])
     assert sorted(p.name for p in out.iterdir()) == ["SHA256SUMS", "cb.pdf", "manifest.json", "toy-r1.parquet"]
-    with pytest.raises(ValueError, match="toy-r0.parquet is missing"):
-        release.package(root, log=lambda *a: None, all_releases=True)
     with pytest.raises(ValueError, match="no release"):
         release.package(root, log=lambda *a: None, releases=["r9"])
     result = run(root)

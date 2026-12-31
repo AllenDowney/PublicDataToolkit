@@ -62,8 +62,8 @@ def main(argv=None):
     pkg = sub.add_parser("package", help="assemble the data release asset in data/release/ (ship data only)")
     pkg.add_argument("path", nargs="?", default=".", help="the dataset repo (default: .)")
     pkg.add_argument("--release", action="append", default=[], metavar="ID",
-                     help="package this release (repeatable); by default, the releases with status current")
-    pkg.add_argument("--all", action="store_true", help="package every release")
+                     help="package this release (repeatable); by default, the current and superseded releases")
+    pkg.add_argument("--all", action="store_true", help="package every release, withdrawn ones too")
     exp = sub.add_parser("export", help="export a dataset repo for another tool: `pdt export daaf -h`",
                          add_help=False)
     exp.add_argument("format", choices=["daaf"], help="daaf: a DAAF data-source skill in export/daaf/")

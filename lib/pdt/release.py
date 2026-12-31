@@ -537,8 +537,9 @@ RELEASE = Path("data") / "release"
 def package(root, log=print, releases=None, all_releases=False):
     """Assemble the data release asset: publisher's data files, common-format files, SHA256SUMS.
 
-    Packages the releases with status `current` (STANDARD.md §8), or the ones named in
-    `releases`, or every release with all_releases.
+    Packages the releases with status `current` or `superseded` (STANDARD.md §8), since
+    `load(releases=...)` reads a superseded release too; or the ones named in `releases`; or
+    every release, withdrawn ones too, with all_releases.
 
     Refuses, before writing anything, if terms.data isn't ship, if any common-format
     file is local_only or missing, or if a publisher data file isn't ship or is missing.
@@ -556,7 +557,7 @@ def package(root, log=print, releases=None, all_releases=False):
     files = []
     if not releases:
         releases = [r["id"] for r in repo.dataset.get("releases", [])
-                    if all_releases or r.get("status", "current") == "current"]
+                    if all_releases or r.get("status", "current") in ("current", "superseded")]
     unknown = sorted(set(releases) - {r["id"] for r in repo.dataset.get("releases", [])})
     if unknown:
         raise ValueError(f"not packaged: no release {unknown} in dataset.yaml")
@@ -565,7 +566,7 @@ def package(root, log=print, releases=None, all_releases=False):
             continue
         path = root / PROCESSED / name
         if not path.exists():
-            problems.append(f"{name} is missing; run make data")
+            problems.append(f"{name} is missing; run make data, or name the releases to package (--release)")
             continue
         ident = data.identity_of(path)
         if ident.get("local_only"):

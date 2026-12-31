@@ -978,9 +978,16 @@ def render_lineage_overview(repo, limit=300):
                  "this repository from the publisher's labels (`concepts` in `dataset.yaml`). `load` takes the "
                  "concept's name and gives each release's variable in one column; its report names each one.\n",
                  "| Concept | Table | Unit | Each release's variable | Left out |", "|---|---|---|---|---|"]
+        from .chains import span
         for c in concepts:
             members = ", ".join(f"{m['release']} {m['name']}" for m in c["members"])
-            block.append(f"| `{c['id']}` | {c.get('table') or '-'} | {c['unit']} | {members} | "
+            by_table = {}
+            for m in c["members"]:
+                by_table.setdefault(m.get("table", c.get("table")), []).append(m["release"])
+            # a concept across tables names each table with its releases (NHIS: samadult, then adult)
+            tabs = (", ".join(f"{t} ({span(rs, order)})" for t, rs in by_table.items())
+                    if len(by_table) > 1 else c.get("table") or next(iter(by_table), None) or "-")
+            block.append(f"| `{c['id']}` | {tabs} | {c['unit']} | {members} | "
                          f"{' '.join((c.get('note') or '-').split())} |")
         out = out[:2] + block + [""] + out[2:]
     if len(active) > limit:

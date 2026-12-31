@@ -426,4 +426,4 @@ Several Claude threads work at once. The coordinator is the thread named **"main
 
 ### Task 102 — Toolkit batch after v0.6.1
 
-`TODO`. The fixes noted as "next toolkit batch" in Task 94, the unreleased `similar` filter from Task 98, and a terms field for AI processing of data files (Task 96), in one release; then move the sites still on v0.6.0. Details: [`planning/tasks/task-102.md`](planning/tasks/task-102.md).
+`DOING (pdt-gss)`. v0.7.0 tagged on 2026-12-31 with the Task 94 fixes and the `similar` filter; left: the terms field (after GESIS), pdt-brfss's key (that repo), and moving the sites. Planned: the fixes noted as "next toolkit batch" in Task 94, the unreleased `similar` filter from Task 98, and a terms field for AI processing of data files (Task 96), in one release; then move the sites still on v0.6.0. Details: [`planning/tasks/task-102.md`](planning/tasks/task-102.md).

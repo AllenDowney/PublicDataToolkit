@@ -92,3 +92,17 @@ def test_a_concept_load_within_one_table(nhis_like):
     """Review 1: a concept-only load whose releases are all in one table (adult only) still reads the concept."""
     res = load(nhis_like, ["sex"], releases=["r3", "r4"])
     assert res.data["sex"].tolist() == [30, 31, 40, 41] and res.report.table == "adult"
+
+
+def test_table_given_cautions_about_a_concepts_other_table(nhis_like):
+    """Task 102: obese with table="adult" lost 2016-2018, in samadult, without a word."""
+    rep = load(nhis_like, ["sex"], table="adult").report
+    (c,) = [c for c in rep.cautions if c["kind"] == "table"]
+    assert c["column"] == "sex" and "r1, r2 in samadult" in c["text"] and "leave out table=" in c["text"]
+    assert "caution, sex: a concept across tables" in str(rep)
+
+
+def test_index_lists_a_concepts_tables(nhis_like):
+    from pdt.views import render_lineage_overview
+    text = "\n".join(render_lineage_overview(Repo.load(nhis_like)))
+    assert "| `sex` | samadult (r1" in text and "adult (r3" in text

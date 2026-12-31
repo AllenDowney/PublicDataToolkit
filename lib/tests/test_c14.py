@@ -84,3 +84,31 @@ def test_superseding_comparison_skips_ids_and_normalizes_values(tmp_path):
     (root / "dataset.yaml").write_text(yaml.safe_dump(ds))
     text = reports(root)
     assert "1 linked variables have the same values" in text and "values differ" not in text
+
+
+def test_free_text_and_numbers_as_text_and_blank_labels_of_ids(tmp_path):
+    """Task 102: free text with few answers isn't compared (HINTS CaOther_OS); '09' as text and 9 are one value
+    (Pulse EST_ST); identifiers, weights and plausible values aren't expected to have labels (PISA)."""
+    rels = [("r1", "current", None, {}, {}), ("r2", "current", None, {}, {})]
+    labeled = [{"code": 9997, "label": "N/A", "kind": "missing", "origin": PUB}]
+    blank = [{"code": 9997, "kind": "missing", "origin": PUB}]
+    recs = lambda rel, vals: [rec(rel, None, "OTHER_OS", storage_type="string"),
+                              rec(rel, None, "ST", storage_type="string" if rel == "r1" else "integer",
+                                  measure="categorical"),
+                              rec(rel, None, "W", role="weight", values=vals),
+                              rec(rel, None, "PV1", measure="continuous", values=vals),
+                              rec(rel, None, "PV2", values=vals)]
+    root = make(tmp_path / "x", rels, {("r1", None): recs("r1", labeled), ("r2", None): recs("r2", blank)},
+                {("r1", None): pd.DataFrame({"OTHER_OS": ["lung", "skin"], "ST": ["09", "10"],
+                                             "W": [1, 2], "PV1": [1, 2], "PV2": [1, 2]}, dtype=object),
+                 ("r2", None): pd.DataFrame({"OTHER_OS": ["bone", "eye"], "ST": [9, 10],
+                                             "W": [1, 2], "PV1": [1, 2], "PV2": [1, 2]}, dtype=object)},
+                [link(("r1", n), ("r2", n), ["same_item"], tab=None) for n in ("OTHER_OS", "ST")],
+                extra={})
+    groups = [{"id": "pv", "kind": "plausible_values", "origin": {"origin": "publisher"},
+               "members": [{"release": "r2", "name": "PV2"}]}]
+    import json
+    (root / "metadata" / "groups.jsonl").write_text("".join(json.dumps(g) + "\n" for g in groups))
+    text = reports(root)
+    assert "1 links compared in the data; 0 with no value in common, 0 same_item links with few" in text
+    assert "no value labels" not in text

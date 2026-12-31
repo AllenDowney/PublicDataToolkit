@@ -597,7 +597,8 @@ def check_provenance(repo, result):
     for rel, ts in repo.tables.items():
         for tab, rs in ts.items():
             for r in rs:
-                if "\ufffd" in json.dumps(r, ensure_ascii=False):
+                # not provenance: its notes may quote the source as printed (pdt-brfss 2024)
+                if "\ufffd" in json.dumps({k: v for k, v in r.items() if k != "provenance"}, ensure_ascii=False):
                     replaced.append(f"{rel}/{tab + '/' if tab else ''}{r['name']}")
     if replaced:
         result.report("C6", f"warning: {len(replaced)} records have U+FFFD (a character that didn't decode) in their "
@@ -609,10 +610,44 @@ def check_provenance(repo, result):
         for tab, rs in ts.items():
             for r in rs:
                 labeled = [v for v in r.get("values") or [] if v.get("kind") == "valid" and v.get("label")]
-                if r.get("implied_decimals") and labeled and not r.get("valid_range"):
+                if (r.get("implied_decimals") and labeled and not r.get("valid_range")
+                        and not _labels_state_scaled_values(labeled, r["implied_decimals"])):
                     result.report("C6", f"warning: {rel}/{tab + '/' if tab else ''}{r['name']} has implied_decimals "
                                         f"{r['implied_decimals']} but its valid values are labeled codes "
                                         f"({labeled[0]['code']} = {labeled[0]['label']!r}); dividing them breaks the codes")
+
+
+_NUMBER_WORDS = {w: i for i, w in enumerate(
+    "zero one two three four five six seven eight nine ten eleven twelve".split())}
+
+
+def _numbers_in(label):
+    """The numbers a label states, in digits (".5", "2.5") or words ("Two and one half", "One half", "No")."""
+    text = label.lower()
+    found = {float(x) for x in re.findall(r"\d*\.\d+|\d+", text)}
+    words = re.findall(r"[a-z]+", text)
+    for i, w in enumerate(words):
+        if w == "half" and i and words[i - 1] in ("one", "a") and (i < 2 or words[i - 2] != "and"):
+            found.add(0.5)
+        elif w in _NUMBER_WORDS or w == "no":
+            v = _NUMBER_WORDS.get(w, 0)
+            if words[i + 1:i + 4] in (["and", "one", "half"], ["and", "a", "half"]):
+                v += 0.5
+            found.add(float(v))
+    return found
+
+
+def _labels_state_scaled_values(labeled, decimals):
+    """True when the labels that state a number state each code divided by 10**decimals, and at least one of
+    them differs from its code: the labels describe the scaled value, so the implied decimals are right (NSFG
+    ADDEXP 1982-1995: code 15 is "1.5 additional births")."""
+    stating = [(v["code"], _numbers_in(v["label"])) for v in labeled if isinstance(v["code"], (int, float))]
+    stating = [(c, ns) for c, ns in stating if ns]
+    if not stating:
+        return False
+    scaled = lambda c: round(c / 10 ** decimals, 6)
+    return (all(scaled(c) in ns for c, ns in stating)
+            and any(scaled(c) != c for c, _ in stating))
 
 
 def check_code_lists(repo, result):
@@ -1452,6 +1487,8 @@ def _c14_value(x):
     import pandas as pd
     if x is None or (not isinstance(x, str) and pd.isna(x)):
         return (0, None)
+    if isinstance(x, str) and re.fullmatch(r"\s*-?\d+\s*", x):
+        return (1, float(int(x)))           # '09' in one release, 9 in the next (Pulse week55 EST_ST)
     return (2, x) if isinstance(x, str) else (1, float(x))
 
 
@@ -1467,9 +1504,18 @@ def _c14_skip(ra, rb, rels, note):
     roles = {ra.get("role"), rb.get("role")}
     if roles & {"identifier", "weight"}:
         return "identifier or weight"
+    if _free_text(ra) or _free_text(rb):
+        return "free text"
     if "design" in roles and not (set(rels) == {"same_item"} and not note):
         return "design"
     return None
+
+
+def _free_text(r):
+    """Text answers with no labeled valid codes, such as HINTS's "other, specify" (CaOther_OS): a few answers
+    each release, which share few values by nature."""
+    return (r.get("storage_type") == "string" and r.get("measure") not in ("categorical", "ordinal")
+            and not any(v.get("kind") == "valid" and v.get("label") for v in r.get("values") or []))
 
 
 def check_links_in_data(repo, frames, result):
@@ -1579,6 +1625,8 @@ def check_blank_labels(repo, result):
     """C14 (records): the same name and codes in consecutive releases, labeled before and blank after."""
     from .views import release_order
     order = release_order(repo.dataset)
+    plausible = {(m.get("release"), m.get("table"), m["name"]) for g in repo.groups
+                 if g.get("kind") == "plausible_values" for m in g.get("members", [])}
     blank = []
     for x, y in zip(order, order[1:]):
         for tab, rs in repo.tables.get(y, {}).items():
@@ -1587,6 +1635,9 @@ def check_blank_labels(repo, result):
                 p = before.get(r["name"].upper())
                 if not p or not r.get("values") or not p.get("values"):
                     continue
+                if any(x.get("role") in ("identifier", "weight") or x.get("measure") == "continuous"
+                       for x in (p, r)) or (y, tab, r["name"]) in plausible:
+                    continue        # no labels expected (PISA's ids, weights and plausible values)
                 if sorted(str(v["code"]) for v in p["values"]) != sorted(str(v["code"]) for v in r["values"]):
                     continue
                 if any(v.get("label") for v in p["values"]) and not any(v.get("label") for v in r["values"]):

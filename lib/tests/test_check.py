@@ -418,3 +418,23 @@ def test_a_code_labeled_missing_but_typed_valid_warns(tmp_path):
                                             {"code": 2, "label": "Race unknown to the respondent", "kind": "valid"}])]
     reports = "\n".join(run(make_repo(tmp_path, variables=variables)).reports)
     assert "warning: 1 codes are labeled as missing but typed valid" in reports and "'.' ('Missing')" in reports
+
+
+def test_c6_skips_quoted_notes_and_labels_that_state_the_scaled_value(tmp_path):
+    """Task 102: a provenance note that quotes U+FFFD as printed isn't counted (pdt-brfss 2024), and implied
+    decimals on codes whose labels state the scaled value aren't flagged (NSFG ADDEXP 1982-1995)."""
+    words = [{"code": 0, "label": "Zero additional births expected", "kind": "valid"},
+             {"code": 5, "label": "One half additional births expected", "kind": "valid"},
+             {"code": 15, "label": "One and one half additional births expected", "kind": "valid"},
+             {"code": 20, "label": "Two additional births expected", "kind": "valid"}]
+    digits = [{"code": 5, "label": ".5 additional births", "kind": "valid"},
+              {"code": 25, "label": "2.5 additional births", "kind": "valid"}]
+    variables = [dict(VARIABLES[0], provenance={"record": PUBLISHER, "note": "The codebook prints � for quotes."}),
+                 dict(VARIABLES[0], name="addexp", implied_decimals=1, values=words),
+                 dict(VARIABLES[0], name="addexp2", implied_decimals=1, values=digits),
+                 dict(VARIABLES[0], name="wrong", implied_decimals=1, values=[
+                     {"code": 2, "label": "2 births", "kind": "valid"}])]
+    reports = "\n".join(run(make_repo(tmp_path, variables=variables)).reports)
+    assert "U+FFFD" not in reports
+    assert "addexp has implied" not in reports and "addexp2 has implied" not in reports
+    assert "r1/wrong has implied_decimals 1" in reports

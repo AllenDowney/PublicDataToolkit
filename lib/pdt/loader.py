@@ -249,6 +249,29 @@ def _tables(ds, repo, releases, table, names):
     return {r: table for r in used}, used, skipped, False
 
 
+def _other_table_cautions(ds, names, table, skipped):
+    """Cautions for concepts across tables read with table=: the releases whose member is in another table
+    are skipped (NHIS obese with table="adult" lost 2016-2018, in samadult)."""
+    out = []
+    concepts = {c["id"].lower(): c for c in ds.get("concepts") or []}
+    for n in names:
+        c = concepts.get(n.lower())
+        if not c:
+            continue
+        away = {}
+        for m in c["members"]:
+            t = m.get("table", c.get("table"))
+            if t != table and m["release"] in skipped:
+                away.setdefault(t, []).append(m["release"])
+        if away:
+            where = "; ".join(f"{', '.join(rs)} in {t}" for t, rs in away.items())
+            out.append({"column": c["id"], "kind": "table",
+                        "text": f"a concept across tables, so table={table!r} skipped the releases whose member is in "
+                                f"another table ({where}). To read every release, each from its member's table, "
+                                "leave out table= and ask only for concepts."})
+    return out
+
+
 def _tables_text(T, used, repo):
     """The report's table: one id, or each table with its releases ("samadult (2016–2018), adult (2019–2025)")."""
     tabs = list(dict.fromkeys(T[r] for r in used))
@@ -789,6 +812,8 @@ def load(repo, variables, table=None, releases="current", waves=None, version=No
     report = LoadReport(dataset=ds.get("id"), toolkit_version=__version__, data_version=data_version,
                         release_order=release_order(ds),
                         table=_tables_text(T, used, r), releases={"asked": releases, "used": used, "skipped": skipped})
+    if table is not None:
+        report.cautions += _other_table_cautions(ds, names, table, skipped)
     used, entries = _check_built(root, r, used, T, entries, allow_stale, report)
     report.releases["used"] = used
     if not spec:
