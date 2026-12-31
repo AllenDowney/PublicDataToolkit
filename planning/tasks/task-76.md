@@ -1,6 +1,6 @@
 # Task 76 — pdt-nsfg: the release expected on 2026-12-01
 
-**Status:** `TODO`, waiting for NCHS. Allen has a watch set and will say when the release is out.
+**Status:** `DONE (2026-12-01)`, as [Task 86](task-86.md).
 
 Follow the Task 75 runbook:
 1. Add the release to `dataset.yaml` and `sources.yaml`; download data, codebooks, questionnaires and the "what's new" notes.

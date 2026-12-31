@@ -28,7 +28,7 @@ One short block per task, numbered for good. The board is short on purpose: each
 
 ### Task 6 — Talk to Hadley Wickham about data-dict
 
-`DOING`. Talk to Hadley Wickham about data-dict. The note, with the export's evidence: [`planning/data_dict.md`](planning/data_dict.md). Details: [`planning/tasks/task-06.md`](planning/tasks/task-06.md).
+`DOING`, waiting for Hadley. The discussion moved to [data-dict#9](https://github.com/tidyverse/data-dict/issues/9), where he offered to review a PR; the PR is Task 66. The note, with the export's evidence: [`planning/data_dict.md`](planning/data_dict.md). Details: [`planning/tasks/task-06.md`](planning/tasks/task-06.md).
 
 ### Task 7 — Withdrawn
 
@@ -258,31 +258,31 @@ Several Claude threads work at once. The coordinator is the thread named **"main
 
 ### Task 60 — An NSDUH slice
 
-`DONE (blue)`; terms pending Allen. NSDUH 2023–2025 public use files in `~/pdt-nsduh`: 43–47 variables per year (design, substance use, mental health), 86 links from SAMHSA's comparability chart; codebook counts match the data exactly; `pdt check` 0 failures. Details: [`planning/tasks/task-60.md`](planning/tasks/task-60.md).
+`DONE (blue)`. NSDUH 2023–2025 public use files in `~/pdt-nsduh`: 43–47 variables per year (design, substance use, mental health), 86 links from SAMHSA's comparability chart; codebook counts match the data exactly; `pdt check` 0 failures. Details: [`planning/tasks/task-60.md`](planning/tasks/task-60.md).
 
 ### Task 61 — An NHANES slice
 
-`DONE (blue)`; terms pending Allen. NHANES 2015-2016, 2017-March 2020 and 2021-2023 in `~/pdt-nhanes`: demographics, PHQ-9, body measures and glycohemoglobin as tables on SEQN (213 records); codebooks match the data exactly; keys and references hold; `pdt check` 0 failures. Details: [`planning/tasks/task-61.md`](planning/tasks/task-61.md).
+`DONE (blue)`. NHANES 2015-2016, 2017-March 2020 and 2021-2023 in `~/pdt-nhanes`: demographics, PHQ-9, body measures and glycohemoglobin as tables on SEQN (213 records); codebooks match the data exactly; keys and references hold; `pdt check` 0 failures. Details: [`planning/tasks/task-61.md`](planning/tasks/task-61.md).
 
 ### Task 62 — An NCVS slice, metadata only
 
-`DOING (blue)`. The National Crime Victimization Survey (BJS, through ICPSR/NACJD) in `~/pdt-ncvs`, metadata only and unpublished. 2022 built from ICPSR's codebooks: four linked tables, 2146 records; checked against the Stata files (C3–C5 clean, keys unique, one inferred correction); `pdt check` passes. Details: [`planning/tasks/task-62.md`](planning/tasks/task-62.md).
+`DONE (blue)`. The National Crime Victimization Survey (BJS, through ICPSR/NACJD) in `~/pdt-ncvs`, metadata only and unpublished. 2022 built from ICPSR's codebooks: four linked tables, 2146 records; checked against the Stata files (C3–C5 clean, keys unique, one inferred correction); `pdt check` passes. Details: [`planning/tasks/task-62.md`](planning/tasks/task-62.md).
 
 ### Task 63 — A HINTS slice
 
-`DOING (blue)`. The Health Information National Trends Survey (NCI) in `~/pdt-hints`: HINTS 5 Cycle 4, 6 and 7, every variable (1,380 records), checked against the Stata files, with the JK1 replicate design; `pdt check` passes. No login is needed to download. Terms are quoted for Allen and all `unknown`. Details: [`planning/tasks/task-63.md`](planning/tasks/task-63.md).
+`DONE (blue)`, published. The Health Information National Trends Survey (NCI) in `~/pdt-hints`: HINTS 5 Cycle 4, 6 and 7, every variable (1,380 records), checked against the Stata files, with the JK1 replicate design; `pdt check` passes. No login is needed to download. Terms: everything ships (2026-11-29). Details: [`planning/tasks/task-63.md`](planning/tasks/task-63.md).
 
 ### Task 64 — A MEPS slice
 
-`DONE (blue)`; terms pending Allen. MEPS-HC 2022–2024 in `~/pdt-meps`: consolidated (37 variables) and office-based visit files as tables on DUPERSID (247 records), reserved codes from AHRQ's tables, 164 links by AHRQ's naming convention; codebooks match the data; `pdt check` 0 failures. Details: [`planning/tasks/task-64.md`](planning/tasks/task-64.md).
+`DONE (blue)`. MEPS-HC 2022–2024 in `~/pdt-meps`: consolidated (37 variables) and office-based visit files as tables on DUPERSID (247 records), reserved codes from AHRQ's tables, 164 links by AHRQ's naming convention; codebooks match the data; `pdt check` 0 failures. Details: [`planning/tasks/task-64.md`](planning/tasks/task-64.md).
 
 ### Task 65 — An NLSY slice
 
-`DONE (yellow)`; terms pending Allen. NLSY97 1997–2023 (21 rounds) in `~/pdt-nlsy97`: 25 questions, one record per question across rounds (`source_columns`), long `person_year` table (188,664 rows) checked both ways against the wide file; `pdt check` 0 failures. Findings and proposals: [`planning/tasks/task-65.md`](planning/tasks/task-65.md).
+`DONE (yellow)`. NLSY97 1997–2023 (21 rounds) in `~/pdt-nlsy97`: 25 questions, one record per question across rounds (`source_columns`), long `person_year` table (188,664 rows) checked both ways against the wide file; `pdt check` 0 failures. Findings and proposals: [`planning/tasks/task-65.md`](planning/tasks/task-65.md).
 
 ### Task 66 — Two data-dict PRs: integer enums and typed missing codes
 
-`DOING (red)`. Hadley offered to review a PR for data-dict#9. Clone tidyverse/data-dict locally, read its spec, validator and tests, and plan the PR(s) for integer enums with labels and typed missing codes, plus how our exporter would use them. Plan only; nothing forked, pushed or opened. Details: [`planning/tasks/task-66.md`](planning/tasks/task-66.md).
+`DOING`, waiting for Hadley. The first PR, [data-dict#268](https://github.com/tidyverse/data-dict/pull/268) (a `number(nominal)` measure and `labels` on number columns, spec text only), has been open as a draft since 2026-11-20, with no comments or reviews as of 2026-12-30. Planned for the week of 2027-01-04: mark it ready for review, with a short comment. The second PR, typed missing codes, waits for his choice of form on the first. Meanwhile the export puts labels in `details` and missing types in the `__code` column's labels, and `LOSSES.md` counts both. Details: [`planning/tasks/task-66.md`](planning/tasks/task-66.md).
 
 
 ### Task 67 — Library and pdt-brfss use the Task 30 standard changes
@@ -323,18 +323,18 @@ Several Claude threads work at once. The coordinator is the thread named **"main
 
 ### Task 76 — pdt-nsfg: the release expected on 2026-12-01
 
-`TODO (waits for NCHS)`. When NCHS publishes the next NSFG release (Allen is watching for it), add it to `~/pdt-nsfg` by the Task 75 runbook. Details: [`planning/tasks/task-76.md`](planning/tasks/task-76.md).
+`DONE (2026-12-01)`, as Task 86. NCHS published NSFG 2024–2025 on 2026-12-01, and it was added to `~/pdt-nsfg` by the Task 75 runbook. Details: [`planning/tasks/task-76.md`](planning/tasks/task-76.md).
 
 ### Task 77 — QA of the published sites
 
-`DOING (purple)`, stopped at the wrap-up. Fixed in site.py, with tests: links to `NAME@release` pages broke on 8 sites (the file names held a literal `%40`), and About and Using overflowed at phone width. Crawled so far: toolkit, anes-cdf and atus, with no broken internal links; the toolkit's home page links to the CultureWar repo, which returns 404. The rest of the crawl is listed under Stopped here. Details: [`planning/tasks/task-77.md`](planning/tasks/task-77.md).
+`DOING`, paused since 2026-11-20. Fixed in site.py, with tests: links to `NAME@release` pages broke on 8 sites (the file names held a literal `%40`), and About and Using overflowed at phone width. Crawled so far: toolkit, anes-cdf and atus, with no broken internal links; the toolkit's home page links to the CultureWar repo, which returns 404. The rest of the crawl is listed under Stopped here. Details: [`planning/tasks/task-77.md`](planning/tasks/task-77.md).
 ### Task 78 — A fast common-format build: vectorized split and round trip
 
-`DOING (red)`. `pdt.data.split`, `rebuild` and `same_cells` handle every cell in Python (the full GSS: about 50 minutes per release). Vectorize them with numpy and pyarrow, with byte-identical output files on ANES, FARS, NSFG, BRFSS and a GSS column batch, the same errors on bad input, and memory no worse. Benchmark before and after. Changes in `data.py`; `release.py` is orange's. Details: [`planning/tasks/task-78.md`](planning/tasks/task-78.md).
+`DOING`, paused since 2026-11-29 for Task 81; benchmarked and planned, no code changed. `pdt.data.split`, `rebuild` and `same_cells` handle every cell in Python (the full GSS: about 50 minutes per release). Vectorize them with numpy and pyarrow, with byte-identical output files on ANES, FARS, NSFG, BRFSS and a GSS column batch, the same errors on bad input, and memory no worse. Benchmark before and after. Changes in `data.py`; `release.py` is orange's. Details: [`planning/tasks/task-78.md`](planning/tasks/task-78.md).
 
 ### Task 79 — Prepare the data releases (nothing uploaded)
 
-`DOING (blue)`. `make data` and `pdt package` for the published repos that ship data: 14 of 16 are packaged, and their data checks pass. ATUS and NLSY97 are left. A proposed tag scheme, `data-YYYY-MM-DD`, with a `gh release create` command per repo; no release was created. Details: [`planning/tasks/task-79.md`](planning/tasks/task-79.md).
+`DOING`. Data releases are published for six repos: nsfg, yrbss, nhis, atus, brfss and cps-asec. The other published repos have none. The steps, and the `gh release create` command for each repo, are in the task file. Details: [`planning/tasks/task-79.md`](planning/tasks/task-79.md).
 
 ### Task 80 — Rewrite the dataset sites to explain purpose, motivation and use
 
@@ -394,24 +394,19 @@ Several Claude threads work at once. The coordinator is the thread named **"main
 
 ### Task 94 — Alpha testing round 2: new releases and an analysis for each
 
-`DOING (main)`: BRFSS, YRBS, NHIS with ATUS (Allen, 2026-12-08); step 1, ingest. Repeat the NSFG round, where ingesting a new release and a real analysis (the divorce post) found more problems than any review. Candidates with releases newer than their sites: BRFSS 2024–2025 (is obesity falling?), CPS ASEC 2026 (young adults' marriage and living arrangements), YRBS 2025 (did teen mental health turn around?); alternates NHIS 2025 with ATUS (loneliness) and PISA 2025. Plan: [`planning/alpha_round_2.md`](planning/alpha_round_2.md). Details: [`planning/tasks/task-94.md`](planning/tasks/task-94.md).
+`DOING`, waiting for Allen to read the drafts. New releases ingested for BRFSS (2024, 2025), YRBS (2025) and NHIS (2025), with data releases; the problems they turned up were fixed in v0.6.0 and v0.6.1. Three analyses have blog drafts, reviewed cold and unpublished: `~/ObesityBRFSS`, `~/TeenMentalHealthYRBS` and `~/Loneliness` (NHIS with ATUS). Toolkit problems found since are Task 102. Plan: [`planning/alpha_round_2.md`](planning/alpha_round_2.md). Details: [`planning/tasks/task-94.md`](planning/tasks/task-94.md).
 
 ### Task 95 — Attitudes toward homosexuality in the World Values Survey
 
-`TODO`. A cross-national analysis and the next alpha test: how attitudes toward homosexuality (WVS F118, also A124_09) changed across countries, survey years and birth cohorts, telling cohort replacement from within-cohort change. This phase: a local pdt-wvs (the licence forbids redistribution), coverage tables, outcome definitions with a reproduction of Our World in Data's indicator, exploratory analysis, and a modeling plan built on CultureWar's time, cohort, model10 and ordinal models. No Bayesian fit yet. Plan: [`planning/wvs_homosexuality.md`](planning/wvs_homosexuality.md). Details: [`planning/tasks/task-95.md`](planning/tasks/task-95.md).
+`DOING`, in `~/HomophobiaWVS`, which has its own board. How attitudes toward homosexuality (WVS and EVS F118) changed across countries, survey years and birth cohorts. pdt-wvs and pdt-evs are built, local only; the models are fitted on Unity; at the headline assumption, cohort replacement accounts for about half of the decline in disapproval. One summary post is drafted and waits for Allen's revision. The WVS is checking the Sweden 1996 coding we reported. Plan: [`planning/wvs_homosexuality.md`](planning/wvs_homosexuality.md). Details: [`planning/tasks/task-95.md`](planning/tasks/task-95.md).
 
 ### Task 96 — Measuring change in acceptance of homosexuality: what we can contribute
 
-`TODO`. Not a competing report: measurement and analysis that existing reports (the Williams Institute's Global Acceptance Index, OWID, ILGA) could take in, built on modelling and agent research. Three outputs:
-- a versioned estimates dataset: trends with uncertainty, who changed, built-in change from replacement, survey-quality flags;
-- an agent-built record of how each survey asked the question;
-- analyses that need both, such as whether laws follow or lead opinion.
-
-Country pages present them. Plan: [`planning/acceptance_report.md`](planning/acceptance_report.md). Details: [`planning/tasks/task-96.md`](planning/tasks/task-96.md).
+`DOING`, in `~/HomophobiaWVS`. Measurement and analysis that existing reports (the Global Acceptance Index, OWID, ILGA) could take in. Output 1, the estimates dataset: 0.3.0 is published with a [country site](https://allendowney.github.io/HomophobiaWVS/), and 0.4.0 (more countries) and a redesigned site are built locally. Output 2, the record of how each survey asked the question, is shelved, since the WVS site stopped serving documentation downloads. Output 3, laws and opinion, hasn't started. Plan: [`planning/acceptance_report.md`](planning/acceptance_report.md). Details: [`planning/tasks/task-96.md`](planning/tasks/task-96.md).
 
 ### Task 97 — Agent-built event datasets: territorial conquest and others
 
-`TODO`. A new kind of PDT dataset: events that no one publishes as a file, found, checked, sourced and maintained by agents. The example is territorial conquest (populated land taken from one state by another by force). COW Territorial Change (to 2018) and Dan Altman's conquest data already exist, so the value would be maintenance, a source for each value, dated stages and population affected, possibly pitched to OWID. Also covers other candidates, a claim-based format and a staged pipeline from candidate to published. Plan: [`planning/agent_built_datasets.md`](planning/agent_built_datasets.md). Criteria for datasets that support long-run, global claims of progress, with examples: [`planning/progress_datasets.md`](planning/progress_datasets.md); screen: [`planning/progress_screen.md`](planning/progress_screen.md); prior art: [`planning/prior_art_registry.md`](planning/prior_art_registry.md). Details: [`planning/tasks/task-97.md`](planning/tasks/task-97.md).
+`DOING`. A new kind of PDT dataset: facts that no one publishes as a file, found, checked and sourced by agents. The pilot reconstructs when married women could take a job without a husband's permission, and compares it with the World Bank's panel. On 18 held-out countries, 1970–2024, after blind adjudication and Allen's rule decisions, the two agents found 9 and 10 of 10 changes within a year. Phase 4 (1900–1969) is frozen, but its held-out run (`ext-ho1`, 15 countries) stopped within a minute of starting on 2026-12-29, with no histories recorded. The sampled human review is deferred. Design: [`planning/pilot/phase4_design.md`](planning/pilot/phase4_design.md); criteria for topics: [`planning/progress_datasets.md`](planning/progress_datasets.md). Details: [`planning/tasks/task-97.md`](planning/tasks/task-97.md).
 
 ### Task 98 — Embedding search for topic queries
 
@@ -428,3 +423,7 @@ Country pages present them. Plan: [`planning/acceptance_report.md`](planning/acc
 ### Task 101 — Related-variable links on site pages
 
 `TODO`. A "related variables" list on each variable's site page, from its embedding neighbours with versions and battery siblings shown apart. Task 98's round 5 found that the nearest neighbours are mostly versions and siblings, and past them good related variables. Background: [`planning/embeddings_design.md`](planning/embeddings_design.md) (round 5).
+
+### Task 102 — Toolkit batch after v0.6.1
+
+`TODO`. The fixes noted as "next toolkit batch" in Task 94, the unreleased `similar` filter from Task 98, and a terms field for AI processing of data files (Task 96), in one release; then move the sites still on v0.6.0. Details: [`planning/tasks/task-102.md`](planning/tasks/task-102.md).

@@ -1,6 +1,6 @@
 # Task 66 — Two data-dict PRs: integer enums and typed missing codes
 
-**Status:** `DOING (red)`. The plan is written; nothing is forked, pushed or opened.
+**Status:** `DOING`, waiting for Hadley. PR 1 is open as a draft: [tidyverse/data-dict#268](https://github.com/tidyverse/data-dict/pull/268).
 
 On [tidyverse/data-dict#9](https://github.com/tidyverse/data-dict/issues/9), Hadley replied to our second comment: "Make sense! I'd be happy to review a PR with the details." That comment asked for two separate capabilities:
 
@@ -237,3 +237,5 @@ The record fields don't change. The mapping from our type names to data-dict's i
 - 2026-11-20: Allen approved the plan with form B. PR 1's spec text is drafted locally in `~/data-dict` on branch `value-labels` (commit `113b002`: `site/spec.md` gains a "Value labels" subsection and the `labels` entries; `site/dev-validation.md` gains S37). The PR description is outside the repo for Allen to read. Nothing forked, pushed or opened; Rust not installed.
 - 2026-11-20: Allen changed PR 1: nominal codes get a new measure, `number(nominal)` (same operations as `id`, but a category, not a key), instead of `number(id)`. The branch is amended (commit `1b3e9b6`): Measures table, the id/nominal paragraph, abany as `number(nominal)`, every list of measures, and S28. The exporter's categorical codes would become `number(nominal)` with `labels`. The description adds two open questions: the name (`nominal` or `category`), and whether existing `id` columns holding codes should move.
 - 2026-11-20: PR 1 is open as a draft, on Allen's go-ahead: [tidyverse/data-dict#268](https://github.com/tidyverse/data-dict/pull/268), from `AllenDowney:value-labels` (the fork is remote `fork` in `~/data-dict`). It holds the spec text only and waits for Hadley's yes on the wording. Replies on GitHub are Allen's.
+- 2026-12-30: checked #268: still a draft, no comments, reviews or requested reviewers; the CI checks that ran pass, and it merges cleanly. Nothing on #9 since Hadley's offer of 2026-11-20. No upstream change to `site/spec.md`, `site/dev-validation.md` or `schema.yaml` since the branch. Hadley was active in the repo on 2026-11-25 and 2026-12-17 to 18. Another outside PR (#267, 2026-11-12, not a draft) also has no response.
+- 2026-12-30 (Allen): mark #268 ready for review the week of 2027-01-04, with a short comment asking Hadley to choose between `labels` on number columns and enums with numeric values. The second PR and the implementation wait for the answer.
