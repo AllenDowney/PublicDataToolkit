@@ -1,0 +1,22 @@
+# The environment for work on the toolkit and on dataset repositories built with it.
+#   mamba env create -f environment.yml
+#   mamba activate pdt
+# The toolkit itself is installed in editable mode, so `pdt` and `import pdt` use this checkout.
+# The `embed` extra (sentence-transformers) is left out: it's large and experimental.
+name: pdt
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12
+  - jsonschema>=4.18
+  - referencing
+  - pyyaml
+  - pandas>=2
+  - numpy
+  - pyarrow
+  - pyreadstat
+  - openpyxl
+  - pytest
+  - pip
+  - pip:
+      - -e .

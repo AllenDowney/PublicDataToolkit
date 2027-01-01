@@ -37,6 +37,13 @@ cd PublicDataToolkit
 pip install -e ".[data,test]"
 ```
 
+Or, with conda or mamba, create the `pdt` environment from [`environment.yml`](environment.yml), which installs the same packages and the toolkit in editable mode:
+
+```
+mamba env create -f environment.yml
+mamba activate pdt
+```
+
 Run the library's tests:
 
 ```
