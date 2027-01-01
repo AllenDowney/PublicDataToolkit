@@ -427,3 +427,7 @@ Several Claude threads work at once. The coordinator is the thread named **"main
 ### Task 102 — Toolkit batch after v0.6.1
 
 `DOING (pdt-gss)`. v0.7.0 tagged on 2026-12-31 with the Task 94 fixes and the `similar` filter; main's 14 sites moved to it, Pages builds green. Left: the terms field (after GESIS), pdt-brfss's key (that repo), and the other threads' sites (brfss, yrbss, nsfg, nhis, atus, evs, wvs). Planned: the fixes noted as "next toolkit batch" in Task 94, the unreleased `similar` filter from Task 98, and a terms field for AI processing of data files (Task 96), in one release; then move the sites still on v0.6.0. Details: [`planning/tasks/task-102.md`](planning/tasks/task-102.md).
+
+### Task 103 — pdt-yrbss on CDC's single-year national files
+
+`TODO`: plan decided; toolkit reader fix first (main), then one worker. CDC's combined file left out national answers on sexual identity before 2021 ([pdt-yrbss #9](https://github.com/AllenDowney/pdt-yrbss/issues/9)), so Allen asked for a complete workflow on the single-year national files instead of a patch: one release per survey year, 1991–2025, linked across years, with the combined file kept as a check. Identity for 2015–2019 is the first piece; TeenMentalHealthYRBS is waiting for it. Plan: [`planning/yrbss_single_year.md`](planning/yrbss_single_year.md). Details: [`planning/tasks/task-103.md`](planning/tasks/task-103.md).
