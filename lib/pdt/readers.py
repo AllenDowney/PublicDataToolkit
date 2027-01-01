@@ -179,24 +179,117 @@ def read_stata_dictionary(dat, dct, columns, encoding="latin-1"):
     return pd.DataFrame(out)
 
 
-SAS_INPUT_LINE = re.compile(r"^\s*(\w+)\s+(\$)?\s*(\d+)\s*-\s*(\d+)\s*$", re.MULTILINE)
 SAS_LABEL_LINE = re.compile(r'^\s*(\w+)\s*=\s*"([^"]*)"\s*$', re.MULTILINE)
 SAS_LENGTH_TEXT = re.compile(r"^\s*(\w+)\s+\$\s*\d+\s*$", re.MULTILINE)
+SAS_COMMENT = re.compile(r"/\*.*?\*/", re.DOTALL)
+SAS_NAME = re.compile(r"^[A-Za-z_]\w*$")
+SAS_RANGE = re.compile(r"^(\d+)(?:-(\d+))?$")
+SAS_DECIMALS = re.compile(r"^\.(\d+)$")
+# An informat: $w. or $CHARw. (text), w. or w.d (a number; d is the implied decimals).
+SAS_INFORMAT = re.compile(r"^(\$(?:CHAR)?)?(\d+)\.(\d*)$", re.IGNORECASE)
 
 
 def _sas_statement(text, keyword):
-    """The body of the statement that starts with `keyword` alone on a line, up to its ';'."""
-    m = re.search(rf"^\s*{keyword}\s*$(.*?);", text, re.MULTILINE | re.DOTALL | re.IGNORECASE)
-    return m.group(1) if m else ""
+    """The bodies of every statement that starts with `keyword` alone on a line, each up to its ';'."""
+    # A statement ends at the first ';' outside quotes: CDC's labels contain semicolons
+    # ("Used birth control pills; an IUD or implant; ...").
+    body = r"""((?:"[^"]*"|'[^']*'|[^;"'])*);"""
+    found = re.findall(rf"^\s*{keyword}\s*$" + body, text, re.MULTILINE | re.IGNORECASE)
+    return "\n".join(found)
+
+
+def _sas_input_layout(path, text):
+    """[(name, start (0-based), end (exclusive), is_text, implied decimals)] from an input statement.
+
+    Reads the two styles SAS programs mix: column input (`q26 $ 281-281`, `weight 125-134`,
+    with an optional `.d` of implied decimals) and formatted input (`@386 WEIGHT 10.4`,
+    `@350 Q4ORIG $char8.`). A formatted column without an `@` pointer starts where the
+    previous one ended, as SAS reads it. Anything else in the statement (`+n` or `#n`
+    pointers, an informat it doesn't know) is an error: a column silently skipped would
+    be a column missing from the data.
+    """
+    code = SAS_COMMENT.sub(" ", text)
+    # A statement that starts with "*" is a comment, up to its ";" (BRFSS's header block,
+    # NSFG's "* SAS DATA, INFILE, INPUT STATEMENTS;"). Taken as one when it starts a line.
+    code = re.sub(r"^(\s*)\*[^;]*;", r"\1", code, flags=re.MULTILINE)
+    m = re.search(r"^\s*input\b(.*?);", code, re.MULTILINE | re.DOTALL | re.IGNORECASE)
+    if not m:
+        raise ValueError(f"{path}: no input statement")
+    # More than one (NSFG 1982 reads a record type, then `else input` a layout for it):
+    # which columns go with which records isn't something this reader can tell.
+    unquoted = re.sub(r'"[^"]*"|\'[^\']*\'', " ", code)
+    if len(re.findall(r"\binput\b", unquoted, re.IGNORECASE)) > 1:
+        raise ValueError(f"{path}: more than one input statement")
+    # "$19-26" (BRFSS) is "$ 19-26"; ranges are split at "-" and rejoined below.
+    tokens = re.sub(r"\$(\d)", r"$ \1", m.group(1)).replace("-", " - ").split()
+    # Rejoin ranges split above ("281 - 281" back to "281-281").
+    joined = []
+    for tok in tokens:
+        if joined and len(joined) >= 2 and joined[-1] == "-" and joined[-2].isdigit() and tok.isdigit():
+            joined[-2:] = [f"{joined[-2]}-{tok}"]
+        else:
+            joined.append(tok)
+    out, pointer, i, bad = [], None, 0, []
+    while i < len(joined):
+        tok = joined[i]
+        if tok.startswith("@") and tok[1:].isdigit():
+            pointer = int(tok[1:]) - 1
+            i += 1
+            continue
+        if tok in ("@", "@@"):  # holds the line for the next input statement; no column
+            i += 1
+            continue
+        if not SAS_NAME.match(tok):
+            bad.append(tok)
+            i += 1
+            continue
+        name, i = tok, i + 1
+        dollar = i < len(joined) and joined[i] == "$"
+        if dollar:
+            i += 1
+        spec = joined[i] if i < len(joined) else ""
+        rng, fmt = SAS_RANGE.match(spec), SAS_INFORMAT.match(spec)
+        if rng:
+            first = int(rng.group(1))
+            last = int(rng.group(2) or first)
+            start, end, decimals = first - 1, last, 0
+            i += 1
+            if i < len(joined) and SAS_DECIMALS.match(joined[i]):
+                decimals = int(SAS_DECIMALS.match(joined[i]).group(1))
+                i += 1
+            is_text = dollar
+        elif fmt:
+            if pointer is None:
+                bad.append(f"{name} {spec} (no start column)")
+                i += 1
+                continue
+            width = int(fmt.group(2))
+            start, end = pointer, pointer + width
+            decimals = int(fmt.group(3) or 0)
+            is_text = dollar or bool(fmt.group(1))
+            i += 1
+        else:
+            bad.append(f"{name} {spec}".strip())
+            i += 1
+            continue
+        out.append((name, start, end, is_text, 0 if is_text else decimals))
+        pointer = end
+    if bad:
+        raise ValueError(f"{path}: input statement has parts it can't read: {bad[:10]}")
+    if not out:
+        raise ValueError(f"{path}: no columns in the input statement")
+    return out
 
 
 def parse_sas_input(path):
     """{name: (start (0-based), end (exclusive), is_text, label or None)} from a SAS input program.
 
-    Reads the column ranges of its `input` statement (`q26 $ 281-281`, `weight 125-134`)
-    and the labels of its `label` statement, as CDC's YRBSS and BRFSS programs write them.
-    A column is text when the input statement marks it `$`, or when a `length` statement
-    does (`CNT $3`), as the OECD's PISA 2012 program does. A label is matched by name, or
+    Reads its `input` statement, in column style (`q26 $ 281-281`, `weight 125-134`) or
+    formatted style (`@386 WEIGHT 10.4`, `@350 Q4ORIG $char8.`) or both, as CDC's YRBS,
+    YRBSS combined and BRFSS programs write them, and fails on anything else in the
+    statement. Labels come from its `label` statement. A column is text when the input
+    statement marks it `$` (or a `$` informat), or when a `length` statement does
+    (`CNT $3`), as the OECD's PISA 2012 program does. A label is matched by name, or
     ignoring case when that's unambiguous (PISA 2012 labels `STIDSTD` for input `StIDStd`).
     """
     text = open(path, encoding="latin-1").read()
@@ -206,14 +299,18 @@ def parse_sas_input(path):
         by_upper.setdefault(name.upper(), []).append(label)
     texts = {m.group(1).upper() for m in SAS_LENGTH_TEXT.finditer(_sas_statement(text, "length"))}
     out = {}
-    for name, dollar, first, last in SAS_INPUT_LINE.findall(_sas_statement(text, "input")):
+    for name, start, end, is_text, _ in _sas_input_layout(path, text):
         label = labels.get(name)
         if label is None and len(by_upper.get(name.upper(), [])) == 1:
             label = by_upper[name.upper()][0]
-        out[name] = (int(first) - 1, int(last), bool(dollar) or name.upper() in texts, label)
-    if not out:
-        raise ValueError(f"{path}: no column ranges in an input statement")
+        out[name] = (start, end, is_text or name.upper() in texts, label)
     return out
+
+
+def _sas_implied_decimals(path):
+    """{name: implied decimals} for the numeric columns whose informat has them (`WEIGHT 12.7`)."""
+    text = open(path, encoding="latin-1").read()
+    return {name: d for name, _, _, is_text, d in _sas_input_layout(path, text) if d and not is_text}
 
 
 def read_sas_input(dat, input_sas, columns, encoding="latin-1"):
@@ -222,9 +319,12 @@ def read_sas_input(dat, input_sas, columns, encoding="latin-1"):
     Names match exactly, as in the program. A character (`$`) column keeps its text
     exactly, blanks included: CDC's formats label " " as "Missing", so " " is a code the
     records list. A numeric column holds int or float; SAS reads "." and a blank field
-    as its missing value, and both become Code("."), as in read_sas.
+    as its missing value, and both become Code("."), as in read_sas. A numeric informat
+    with decimals (`WEIGHT 12.7`) applies them as SAS does: a field without a decimal
+    point is divided by 10**d, and a field with one is read as written.
     """
     layout = parse_sas_input(input_sas)
+    implied = _sas_implied_decimals(input_sas)
     missing = [c for c in columns if c not in layout]
     if missing:
         raise KeyError(f"{input_sas}: no column(s) {missing}")
@@ -237,9 +337,17 @@ def read_sas_input(dat, input_sas, columns, encoding="latin-1"):
         if is_text:
             out[name] = pd.Series(cells, dtype=object)
         else:
-            out[name] = pd.Series([Code(".") if c.strip() in ("", ".") else _number(c.strip()) for c in cells],
+            d = implied.get(name, 0)
+            out[name] = pd.Series([Code(".") if c.strip() in ("", ".") else _sas_number(c.strip(), d) for c in cells],
                                   dtype=object)
     return pd.DataFrame(out)
+
+
+def _sas_number(field, decimals):
+    """A numeric field as SAS's w.d informat reads it: implied decimals only when there's no point."""
+    if decimals and "." not in field:
+        return _number(field) / 10 ** decimals
+    return _number(field)
 
 
 def read_sav(path, columns, rows=None):
