@@ -426,7 +426,7 @@ Several Claude threads work at once. The coordinator is the thread named **"main
 
 ### Task 102 — Toolkit batch after v0.6.1
 
-`DOING`. v0.7.0 tagged on 2026-12-31 (Task 94 fixes, the `similar` filter). v0.8.0, v0.8.1 and v0.8.2 tagged on 2027-01-01: `terms.ai_data_processing` for AI processing of data files (Task 96), an Examples section on dataset sites, and the reader, derive and load changes for pdt-yrbss (Task 103). v0.8.3 and v0.8.4 on 2027-01-02: `ai_data_processing` narrowed to direct AI processing of the original data; `load` doesn't print a caution when only a `same_item` link's variable label changed. Left: moving the sites still on v0.6.x at the next sweep, pdt-evs's `not_allowed` value and note, and pdt-brfss's key (that repo). Details: [`planning/tasks/task-102.md`](planning/tasks/task-102.md).
+`DOING`. v0.7.0 tagged on 2026-12-31 (Task 94 fixes, the `similar` filter). v0.8.0, v0.8.1 and v0.8.2 tagged on 2027-01-01: `terms.ai_data_processing` for AI processing of data files (Task 96), an Examples section on dataset sites, and the reader, derive and load changes for pdt-yrbss (Task 103). v0.8.3 and v0.8.4 on 2027-01-02: `ai_data_processing` narrowed to direct AI processing of the original data; `load` doesn't print a caution when only a `same_item` link's variable label changed. Left: moving the sites still on v0.6.x at the next sweep, and pdt-brfss's key (that repo). Details: [`planning/tasks/task-102.md`](planning/tasks/task-102.md).
 
 ### Task 103 — pdt-yrbss on CDC's single-year national files
 
