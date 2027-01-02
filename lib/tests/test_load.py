@@ -779,6 +779,10 @@ def test_overlap_settled_by_which_release_holds_the_variables(tmp_path):
     assert set(load(root, ["SAD", "YEAR"]).report.releases["used"]) == {"y23", "y25"}     # the wave column doesn't count
     with pytest.raises(LoadError, match="load them separately"):
         load(root, ["TRANS", "SAD"])
+    ds = yaml.safe_load((root / "dataset.yaml").read_text())
+    ds["design"] = {"weights": ["ROW"]}         # a design column in both files doesn't count as held
+    (root / "dataset.yaml").write_text(yaml.safe_dump(ds))
+    assert set(load(root, ["SAD", "ROW"]).report.releases["used"]) == {"y23", "y25"}
     with pytest.raises(LoadError, match="would repeat respondents"):
         load(root, ["SAD"], releases=["y25", "c25"])                # asked by name: refused as before
 

@@ -320,8 +320,15 @@ def _check_overlap(ds, repo, used, T, resolved, releases, report):
     if not wave_col or len(used) < 2:
         return used
     held = {r: _waves_held(repo, r, T[r], wave_col) for r in used}
-    def holds_(r):         # the variables asked for that r holds, not counting its wave column and key
-        frame_cols = {wave_col, *((_table_def(ds, r, T[r]) or {}).get("key") or [])}
+    def holds_(r):
+        """The variables asked for that r holds, not counting the columns every file of the dataset has:
+        the wave column, the key and the design (weights, strata, PSU, replicate weights)."""
+        d = effective_design(ds, r, T[r]) or {}
+        names = [x["name"] for x in repo.tables[r].get(T[r]) or []]
+        frame_cols = {wave_col, *((_table_def(ds, r, T[r]) or {}).get("key") or []), *weight_names(d),
+                      d.get("strata"), d.get("psu"), *replicate_columns(d, names)[1]}
+        for _, rep in replicate_sets(d):
+            frame_cols.update(replicate_columns(rep, names)[1])
         mine = [(e["name"], m["name"]) for e in resolved for m in e["members"]
                 if m["release"] == r and m.get("table") == T[r]]
         return {e for e, m in mine if m not in frame_cols}
