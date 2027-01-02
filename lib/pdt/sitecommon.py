@@ -85,8 +85,10 @@ def code_diff(old, new):
 
 
 def natural_code(text):
+    """A sort key: numbers by value, then text. Codes with the same value ("1" and "1 ") sort by their text,
+    so the order doesn't depend on set order (pdt-yrbss: raceeth and Q4 pages changed from run to run)."""
     try:
-        return (0, float(text), "")
+        return (0, float(text), text)
     except ValueError:
         return (1, 0.0, text)
 
