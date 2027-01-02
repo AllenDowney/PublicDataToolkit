@@ -426,7 +426,7 @@ Several Claude threads work at once. The coordinator is the thread named **"main
 
 ### Task 102 — Toolkit batch after v0.6.1
 
-`DOING (pdt-gss)`. v0.7.0 tagged on 2026-12-31 with the Task 94 fixes and the `similar` filter; main's 14 sites moved to it, Pages builds green. Left: the terms field (after GESIS), pdt-brfss's key (that repo), and the other threads' sites (brfss, yrbss, nsfg, nhis, atus, evs, wvs). Planned: the fixes noted as "next toolkit batch" in Task 94, the unreleased `similar` filter from Task 98, and a terms field for AI processing of data files (Task 96), in one release; then move the sites still on v0.6.0. Details: [`planning/tasks/task-102.md`](planning/tasks/task-102.md).
+`DOING`. v0.7.0 tagged on 2026-12-31 (Task 94 fixes, the `similar` filter). v0.8.0 tagged on 2027-01-01: `terms.ai_data_processing` for AI processing of data files (Task 96), an Examples section on dataset sites, and the reader, derive and load changes for pdt-yrbss (Task 103). Left: moving the sites still on v0.6.x at the next sweep, pdt-evs's `not_allowed` value (the HomophobiaWVS coordinator), and pdt-brfss's key (that repo). Details: [`planning/tasks/task-102.md`](planning/tasks/task-102.md).
 
 ### Task 103 — pdt-yrbss on CDC's single-year national files
 
