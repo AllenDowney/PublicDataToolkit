@@ -18,7 +18,8 @@ in the contract; in short:
   release and the command to run; `allow_stale=True` reads what is there, with a warning.
 - `releases="current"` (default) is every release with status current. Releases whose waves
   overlap (two revisions of a cumulative file; a cumulative file and its yearly files) are
-  refused, since stacking them would repeat respondents.
+  refused, since stacking them would repeat respondents, unless only one of them holds any of
+  the variables asked for: then that one is read and the other is skipped, with the reason.
 - A name resolves, in its table, to one lineage: its name or alias, any member's name or its
   publisher's spelling, ignoring case; `release:name` is one release's record. A name that means
   different items in different releases, a retired name, a name that resolves to nothing, and a
@@ -26,7 +27,8 @@ in the contract; in short:
 - Values are as `extract` gives them: missing values typed (null unless `missing=`), implied
   decimals applied, padding stripped.
 - The frame always has `release`, the table's key and the wave column (when the dataset has
-  one). Releases are independent files, so a stacked frame's key is (release, key).
+  one), under their lineage names when they have them (pdt-yrbss's YEAR is `year`). Releases are
+  independent files, so a stacked frame's key is (release, key).
 - `design=True` adds `design_weight`, `design_strata` and `design_psu` from each release's
   declared design. It doesn't build a pooled design: strata and PSU codes can repeat across
   releases. A release with several weights needs `weight=`; one with no design is refused.
@@ -307,19 +309,52 @@ def _waves_held(repo, rel, tab, wave_col):
     return waves
 
 
-def _check_overlap(ds, repo, used, T):
+def _check_overlap(ds, repo, used, T, resolved, releases, report):
+    """Releases whose waves overlap would repeat respondents. With releases="current", a pair where only
+    one release holds any of the variables asked for is settled by reading that one (pdt-yrbss: sadc-2025
+    holds the 2025 transgender item that CDC's single-year file lacks). Otherwise refused. Returns used."""
     wave_col = ((ds.get("dimensions") or {}).get("wave") or {}).get("column")
     if not wave_col or len(used) < 2:
-        return
+        return used
     held = {r: _waves_held(repo, r, T[r], wave_col) for r in used}
+    def holds_(r):         # the variables asked for that r holds, not counting its wave column and key
+        frame_cols = {wave_col, *((_table_def(ds, r, T[r]) or {}).get("key") or [])}
+        mine = [(e["name"], m["name"]) for e in resolved for m in e["members"]
+                if m["release"] == r and m.get("table") == T[r]]
+        return {e for e, m in mine if m not in frame_cols}
+    holds = {r: holds_(r) for r in used}
+    dropped = set()
     for i, a in enumerate(used):
         for b in used[i + 1:]:
+            if a in dropped or b in dropped:
+                continue
             both = held[a] & held[b]
-            if both:
-                raise LoadError(
-                    f"releases {a} and {b} both hold {len(both)} of the same {wave_col} values (e.g. "
-                    f"{sorted(both)[0]}), so stacking them would repeat respondents. Pick one release, and "
-                    f"use waves= to choose {wave_col} values.")
+            if not both:
+                continue
+            if releases == "current" and bool(holds[a]) != bool(holds[b]):
+                keep, drop = (a, b) if holds[a] else (b, a)
+                dropped.add(drop)
+                report.releases.setdefault("skipped", {})[drop] = (
+                    f"holds the same {wave_col} values as {keep}, and none of the variables asked for "
+                    f"({', '.join(sorted(holds[keep]))} are in {keep})")
+                continue
+            raise LoadError(
+                f"releases {a} and {b} both hold {len(both)} of the same {wave_col} values (e.g. "
+                f"{sorted(both)[0]}), so stacking them would repeat respondents"
+                + (f"; {a} has {', '.join(sorted(holds[a]))} and {b} has {', '.join(sorted(holds[b]))}, so "
+                   "load them separately" if holds[a] and holds[b] else "")
+                + f". Pick one release, and use waves= to choose {wave_col} values.")
+    return [r for r in used if r not in dropped]
+
+
+def _lineage_name(entries, rel, tab, name):
+    """The name across releases of a release's column: its lineage's name, when the lineage joins it to
+    another release; else the column's own (an unlinked key's lineage is HHX@r1, and it stays HHX)."""
+    for e in entries:
+        if e.get("table") == tab and any(m["release"] == rel and m.get("table") == tab and m["name"] == name
+                                         for m in e["members"]):
+            return e["name"] if len({m["release"] for m in e["members"]}) > 1 else name
+    return name
 
 
 def _resolve(entries, repo, used, tab, name, by_member_table=False):
@@ -803,7 +838,6 @@ def load(repo, variables, table=None, releases="current", waves=None, version=No
                                [file_name(ds["id"], rel, T[rel]) for rel in used])
         except remote.RemoteError as e:
             raise LoadError(str(e)) from None
-    _check_overlap(ds, r, used, T)
     entries = lineages.read(root)
     if entries is None:
         entries, _ = lineages.update(r)
@@ -832,6 +866,8 @@ def load(repo, variables, table=None, releases="current", waves=None, version=No
         if name != entry["name"]:
             report.transforms.append({"column": entry["name"], "release": "all", "kind": "name",
                                       "detail": f"asked for as {name}"})
+    used = _check_overlap(ds, r, used, T, resolved, releases, report)
+    report.releases["used"] = used
 
     by_entry = {}
     for key, replace in (missing_by or {}).items():
@@ -851,6 +887,8 @@ def load(repo, variables, table=None, releases="current", waves=None, version=No
     report.design = designs
 
     frames = []
+    key_out = {}                       # each release's key columns, under their names across releases
+    wave_out = wave_col
     for rel in used:
         tab = T[rel]                   # this release's table: the one asked for, or the concepts' (§5.6)
         records, applied = corrected(r, rel, tab)
@@ -983,11 +1021,23 @@ def load(repo, variables, table=None, releases="current", waves=None, version=No
                                                 + ", ".join(f"{k}={v!r}" for k, v in replace.items())})
         out = pd.DataFrame(index=frame.index)
         out["release"] = rel
+        # The wave column and the key under their names across releases (pdt-yrbss: YEAR is year, and ROW and
+        # sadc-2025's RECORD are record), so releases that spell them differently stack in one column.
         if wave_col and wave_col in frame:
-            out[wave_col] = frame[wave_col]
+            wave_out = _lineage_name(entries, rel, tab, wave_col)
+            out[wave_out] = frame[wave_col]
+            if wave_out != wave_col:
+                report.transforms.append({"column": wave_out, "release": rel, "kind": "name",
+                                          "detail": f"the wave column, {wave_col} in this release"})
+        key_out[rel] = []
         for k in keys[rel]:
             if k in frame:
-                out[k] = frame[k]
+                name_ = _lineage_name(entries, rel, tab, k)
+                key_out[rel].append(name_)
+                out[name_] = frame[k]
+                if name_ != k:
+                    report.transforms.append({"column": name_, "release": rel, "kind": "name",
+                                              "detail": f"the key, {k} in this release"})
         for entry in resolved:
             src = source.get(entry["name"])
             out[entry["name"]] = (own[entry["name"]] if entry["name"] in own else frame[src] if src
@@ -1020,11 +1070,11 @@ def load(repo, variables, table=None, releases="current", waves=None, version=No
 
     data = pd.concat(frames, ignore_index=True) if len(frames) > 1 else frames[0]
     if design and data["design_weight"].isna().any():
-        group = [wave_col] if wave_col and wave_col in data else ["release"]
+        group = [wave_out] if wave_out and wave_out in data else ["release"]
         nulls = data[data["design_weight"].isna()].groupby(group).size()
         report.warnings.append(f"design_weight is null in {int(nulls.sum()):,} rows ("
                                + ", ".join(f"{k}: {v:,}" for k, v in nulls.items())
-                               + "); the weight may not cover those " + (f"{wave_col} values" if wave_col else "releases")
+                               + "); the weight may not cover those " + (f"{wave_out} values" if wave_col else "releases")
                                + ", or the publisher left it blank")
     for c in data.columns:
         if c != "release":
@@ -1033,10 +1083,10 @@ def load(repo, variables, table=None, releases="current", waves=None, version=No
                 report.transforms.append({"column": c, "release": rel, "kind": "text_to_number",
                                           "detail": "stored as text in this release, as numbers in others; "
                                                     "read as numbers"})
-    table_key = next((keys[rel] for rel in used if keys[rel]), [])
+    table_key = next((key_out[rel] for rel in used if key_out.get(rel)), [])
     eras = {}                           # (table, key columns) -> releases: a load across tables has a key per table
     for rel in used:
-        eras.setdefault((T[rel], tuple(keys[rel])), []).append(rel)
+        eras.setdefault((T[rel], tuple(key_out.get(rel, []))), []).append(rel)
     if len(eras) > 1:
         order_ = release_order(ds)
         report.key = {"columns": ["release"] + table_key, "why": "each release is its own file, and the key differs by "

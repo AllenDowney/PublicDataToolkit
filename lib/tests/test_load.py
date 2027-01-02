@@ -746,3 +746,55 @@ def test_spans_count_releases_not_read(nsfg_like):
     text = str(rep)
     assert text.startswith("toy/f: r1, r3 ") and "r1–r3" not in text
     assert [c["text"] for c in rep.cautions if c["kind"] == "design"] == ["r1, r3: Final weight."]
+
+
+def test_overlap_settled_by_which_release_holds_the_variables(tmp_path):
+    """pdt-yrbss: CDC's 2025 single-year file lacks an item the combined file has. Both releases are
+    current; a variable only one of them holds is read from it, and the other is skipped."""
+    rels = [("y23", "current", None, {None: ["ROW"]}, {}), ("y25", "current", None, {None: ["ROW"]}, {}),
+            ("c25", "current", None, {None: ["RECORD"]}, {})]
+    a23, a25 = [{"wave": 2023, "n": 2}], [{"wave": 2025, "n": 2}]
+    recs = {("y23", None): [rec("y23", None, "YEAR", availability=a23), rec("y23", None, "ROW"),
+                            rec("y23", None, "SAD", availability=a23), rec("y23", None, "TRANS", availability=a23)],
+            ("y25", None): [rec("y25", None, "YEAR", availability=a25), rec("y25", None, "ROW"),
+                            rec("y25", None, "SAD", availability=a25)],
+            ("c25", None): [rec("c25", None, "YEAR", availability=a25), rec("c25", None, "RECORD"),
+                            rec("c25", None, "TRANS", availability=a25)]}
+    data = {("y23", None): pd.DataFrame({"YEAR": [2023] * 2, "ROW": [1, 2], "SAD": [1, 2], "TRANS": [1, 1]}, dtype=object),
+            ("y25", None): pd.DataFrame({"YEAR": [2025] * 2, "ROW": [1, 2], "SAD": [2, 2]}, dtype=object),
+            ("c25", None): pd.DataFrame({"YEAR": [2025] * 2, "RECORD": [7, 9], "TRANS": [2, 1]}, dtype=object)}
+    links = [link(("y23", "SAD"), ("y25", "SAD"), ["same_item"], None), link(("y23", "TRANS"), ("c25", "TRANS"), ["same_item"], None),
+             link(("y23", "YEAR"), ("y25", "YEAR"), ["same_item"], None), link(("y25", "YEAR"), ("c25", "YEAR"), ["same_item"], None),
+             link(("y23", "ROW"), ("y25", "ROW"), ["same_item"], None), link(("y25", "ROW"), ("c25", "RECORD"), ["same_item"], None)]
+    for x in links:
+        x["from"].pop("table"), x["to"].pop("table")
+    root = make(tmp_path / "yrbs", rels, recs, data, links, dims={"wave": {"label": "year", "column": "YEAR"}})
+    res = load(root, ["TRANS"])
+    assert set(res.report.releases["used"]) == {"y23", "c25"} and "y25" in res.report.releases["skipped"]
+    assert sorted(zip(res.data["release"], res.data["TRANS"])) == [("c25", 1), ("c25", 2), ("y23", 1), ("y23", 1)]
+    assert set(load(root, ["SAD", "YEAR"]).report.releases["used"]) == {"y23", "y25"}     # the wave column doesn't count
+    with pytest.raises(LoadError, match="load them separately"):
+        load(root, ["TRANS", "SAD"])
+    with pytest.raises(LoadError, match="would repeat respondents"):
+        load(root, ["SAD"], releases=["y25", "c25"])                # asked by name: refused as before
+
+
+def test_wave_and_key_columns_take_their_names_across_releases(tmp_path):
+    """YEAR and ROW in one release and RECORD in another come back as one year and one record column,
+    named by their lineages; a key no link joins keeps its own name."""
+    rels = [("a", "current", None, {None: ["ROW"]}, {}), ("b", "current", None, {None: ["RECORD"]}, {})]
+    recs = {("a", None): [rec("a", None, "YEAR", availability=[{"wave": 1}]), rec("a", None, "ROW"), rec("a", None, "X")],
+            ("b", None): [rec("b", None, "YEAR", availability=[{"wave": 2}]), rec("b", None, "RECORD"), rec("b", None, "X")]}
+    data = {("a", None): pd.DataFrame({"YEAR": [1], "ROW": [5], "X": [1]}, dtype=object),
+            ("b", None): pd.DataFrame({"YEAR": [2], "RECORD": [8], "X": [2]}, dtype=object)}
+    links = [link(("a", n), ("b", m), ["same_item"], None) for n, m in (("X", "X"), ("YEAR", "YEAR"), ("ROW", "RECORD"))]
+    for x in links:
+        x["from"].pop("table"), x["to"].pop("table")
+    root = make(tmp_path / "k", rels, recs, data, links, dims={"wave": {"label": "year", "column": "YEAR"}})
+    from pdt import lineages
+    entries = lineages.read(root) or lineages.update(__import__("pdt.check", fromlist=["Repo"]).Repo.load(root))[0]
+    names = {e["name"] for e in entries}
+    res = load(root, ["X"])
+    wave, key = [n for n in names if n.upper() == "YEAR"][0], [n for n in names if n.upper() in ("ROW", "RECORD")][0]
+    assert list(res.data.columns) == ["release", wave, key, "X"]
+    assert res.data[key].tolist() == [5, 8] and res.data[wave].tolist() == [1, 2]
