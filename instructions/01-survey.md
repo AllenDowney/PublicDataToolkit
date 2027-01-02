@@ -20,7 +20,7 @@
    | Release notes | [`from-release-notes`](../skills/from-release-notes/SKILL.md) | GSS release notes |
 
 5. **Work out what a wave and a form are** for this dataset (`dimensions` in `dataset.yaml`): the GSS's wave is a year and its form a ballot; the ANES has pre and post phases; FARS has data years and no forms; a cross-section like one NSFG cycle has one wave.
-6. **Read the terms pages** and record what they say, quoted, with URLs, in a draft for the person. Cover the four questions in §8: may the data, the documentation and the metadata be redistributed, and may the documentation's text be sent to a hosted LLM?
+6. **Read the terms pages** and record what they say, quoted, with URLs, in a draft for the person. Cover the questions in §8: may the data, the documentation and the metadata be redistributed, may the documentation's text be sent to a hosted LLM, and may an AI system process the data files (and if only locally or under conditions, what the terms say)?
 7. **Look for existing tools** (IPUMS, an R or Python package, a data-dictionary site). If one already does what a repo would, say so and stop. If it does part (gssrdoc has the GSS's question text), it may be a source (step 2).
 
 ## Check before moving on
@@ -36,6 +36,8 @@
   - gssrdoc's MIT license covers its code, not NORC's documentation, so the gssrdoc source takes the GSS terms;
   - NHTSA's manual has a disclaimer and no license;
   - ICPSR's LLM policy may forbid sending MTF codebook text to a hosted model at all.
+
+  If `ai_data_processing` may not be `allowed`, don't read the data files yourself: write code that runs on the person's machine and prints structure and aggregates, never individual records.
 
   If `llm_processing` may not be `allowed`, stop before reading the documentation yourself. The instructions have to work for a person running the parsers then.
 - **Sites that block scripts.** electionstudies.org, nhtsa.gov and icpsr.umich.edu all return 403 or a bot check, even to a headless browser. Try a headless browser once. Stop at any bot check: don't try to get around it, for example through an archive. Ask the person to save the pages from their browser. The ANES terms pages were saved this way, to `data/raw/terms/`, and recorded as a source.

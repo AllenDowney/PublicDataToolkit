@@ -19,6 +19,7 @@ cd pdt-nlsy97
 The pip command installs the toolkit in editable mode, with the packages it needs to read and write data, so pdt-nlsy97's commands can use it.
 Get the data
 pdt-nlsy97 downloads NLS’s public files and converts them. First read what NLS says about using its data (the About page summarizes it); --accept-terms says you have:
+AI processing of the data files: not reviewed; check the publisher's terms before sending data to a hosted service.
 make download ARGS=--accept-terms # NLS’s files, into data/raw
 make data # the converted files, into data/processed
 make data writes one file per release and data file, such as data/processed/nlsy97-1997-2023-person_year.parquet , and checks each one against NLS’s file, cell by cell, so none of the variables it covers is lost or changed in conversion.

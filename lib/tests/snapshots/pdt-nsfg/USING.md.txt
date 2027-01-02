@@ -71,6 +71,8 @@ Left to you:
 
 Source: National Center for Health Statistics, National Survey of Family Growth, public-use data files. Use is subject to the NCHS Data User Agreement (https://www.cdc.gov/nchs/policy/data-user-agreement.html): the data may be used only for statistical reporting and analysis, and users must not attempt to identify any person or link the data to identifiable data.
 
+AI processing of the data files: not reviewed; check the publisher's terms before sending data to a hosted service. An assistant working with this data writes code that runs on the user's machine, and the code prints structure and aggregates, never individual records. It does so until a person has reviewed the terms and recorded a decision in `dataset.yaml`.
+
 The site's About page gives the citation.
 
 ## Report a problem or ask for something

@@ -483,10 +483,23 @@ Before anything built from a dataset ships, `dataset.yaml` records the terms of 
 | `documentation` | May the publisher's documentation be redistributed? |
 | `metadata` | May the records we build from it be published? Usually the same as `documentation` |
 | `llm_processing` | May the documentation's text be sent to a hosted LLM? |
+| `ai_data_processing` | May an AI system process the data files? Optional; see below |
+
+`ai_data_processing` is about the data, as `llm_processing` is about the documentation:
+
+| Value | Meaning |
+|---|---|
+| `allowed` | The data files may be sent to a hosted AI service. |
+| `local_only` | An AI system may process the data only on systems under the user's control (their machine, their institution's servers). A hosted assistant gets the data's structure and results of the kind the terms allow publishing, not records or files. |
+| `not_allowed` | No AI system may process the data. An assistant may still write code from the documentation, which the user runs; it gets what it would for `local_only`. |
+| `restricted` | Allowed only under conditions `ai_data_note` states (prior permission, approved services, no retention). |
+| `unknown` | Not yet reviewed. |
+
+Code an assistant writes and the user runs isn't AI processing of the data. `ai_data_note` says in plain words what the terms require: who grants exceptions, which systems count as under the user's control, the conditions. It is required for `restricted`, and `pdt check` reports its absence for `local_only` and `not_allowed`. Where the terms are silent on AI, the rule below for silent terms applies, with one addition: a clause forbidding giving the data to third parties reads `local_only` unless the terms say otherwise, since uploading the data to a hosted service gives it to one. When a person sets the field on terms reviewed earlier, they update `reviewed_on`. The field is optional, so a repository can add it at its next toolkit upgrade. `pdt check` reports it when it's missing or `unknown`, and nothing generated from a missing or `unknown` value reads as permission. The agent files, `USING.md` and the site state the value; for anything but `allowed`, they tell an assistant to write code that runs on the user's machine and prints structure and aggregates, never individual records. An assistant follows the recorded decision and doesn't reinterpret the publisher's terms.
 
 A release can record that the terms were checked again when it was added: `terms_reviewed_on`, with `terms_note` saying where they were read when that isn't the terms URL (NHIS 2025: the Data User Agreement printed in the Survey Description). The release page shows it.
 
-`ship` means yes, `build-only` means users must get it from the publisher themselves, and `unknown` means not yet reviewed. `summary` says what the terms require of users; `basis` says why whatever is `ship` may be shared (a license, a policy or the law, with its conditions and how they're met). Where the terms are silent or ambiguous, the repository proceeds unless they clearly prohibit sharing, and records its reading as the basis, dated, with any caveat; a clear prohibition stops sharing. `unknown` blocks shipping anything that depends on it. Per-file terms in `sources.yaml` may be stricter than the dataset's, never looser.
+`ship` means yes, `build-only` means users must get it from the publisher themselves, and `unknown` means not yet reviewed. `summary` says what the terms require of users; `basis` says why whatever is `ship` may be shared (a license, a policy or the law, with its conditions and how they're met). Where the terms are silent or ambiguous, the repository proceeds unless they clearly prohibit sharing, and records its reading as the basis, dated, with any caveat; a clear prohibition stops sharing. `unknown` blocks shipping anything that depends on it. Per-file terms in `sources.yaml` may be stricter than the dataset's, never looser; where a file's terms on AI are stricter than `ai_data_processing`, the file's govern.
 
 Rules:
 

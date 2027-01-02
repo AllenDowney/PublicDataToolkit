@@ -18,6 +18,50 @@
 - Already on `main`, unreleased: the experimental `similar` filter, `pdt embed` and the `embed` extra (Task 98), and the change to STANDARD.md §8 and the schema on terms that are silent or ambiguous.
 - A terms field for AI processing of data files, separate from `llm_processing`, which covers documentation (Task 96, after GESIS's answer).
 
+## Terms field for AI processing of data files
+
+Design, 2027-01-01 (main), revised after a cold review the same day. Allen: "go ahead with the terms field".
+
+The problem. `terms.llm_processing` says whether the documentation's text may be sent to a hosted LLM. It says nothing about the data. GESIS's Data Usage Terms are a case it can't record: they prohibit using AI systems to process the data, with exceptions on request for an AI system under the user's sole control used for science. A user who asks an assistant for help with a dataset needs that rule where the assistant will read it.
+
+The fields. `terms.ai_data_processing`, beside `llm_processing`, and an optional `terms.ai_data_note`:
+
+| Value | Meaning |
+|---|---|
+| `allowed` | The data files may be sent to a hosted AI service. |
+| `local_only` | An AI system may process the data only on systems under the user's control (the user's machine, the institution's servers). A hosted assistant gets the data's structure and results of the kind the terms allow publishing, not records or files. |
+| `not_allowed` | No AI system may process the data. An assistant may still write code from the documentation, which the user runs; it gets structure and publishable results, as for `local_only`. |
+| `restricted` | Allowed only under conditions the note states (prior permission, approved services, no retention). |
+| `unknown` | Not yet reviewed. |
+
+In every value but `allowed`, a hosted assistant never sees individual records. Code written by an assistant and run by the user isn't AI processing of the data.
+
+`ai_data_note` says what the terms require in plain words: who grants exceptions, which systems count as under the user's control, the conditions. Required for `restricted`; `pdt check` reports its absence for `local_only` and `not_allowed`.
+
+Reading the terms. Where the terms are silent, the §8 rule applies: proceed, and record the reading, dated, in `basis`. A clause forbidding giving the data to third parties counts: it reads `local_only` unless the terms say otherwise, since uploading to a hosted service gives the data to one. The field is dataset-level; where `sources.yaml` has stricter per-file terms, the strictest governs. When a person sets the field on a block reviewed earlier, they update `reviewed_on`.
+
+Optional, with a report. The field is optional in the schema. `pdt check` C9 reports (doesn't fail) when it's missing or `unknown`, as it does for `data`, `documentation` and `metadata` that aren't `ship`. Nothing in a dataset repo sends data to a model, so there is nothing for a check to fail on. Missing or `unknown` never reads as permission: wherever the field is shown, those print "AI processing of the data files: not reviewed; check the publisher's terms before sending data to a hosted service."
+
+Where it shows. Assistants read these first:
+
+- STANDARD.md §8: the table row, the values, the reading rules above, and that an assistant follows the recorded decision rather than reinterpreting the terms.
+- The repo's SKILL.md (views.py), including "Using the data", and `agent/index.md`: the value and note, and for anything but `allowed`, one sentence for the assistant: write code that runs on the user's machine, and print structure and aggregates, never individual records.
+- USING.md's "Terms and citation" (using.py), which a dataset's CLAUDE.md points outside users' assistants to.
+- The DAAF skill (daaf.py): the terms table, `data_access` and the analytical context.
+
+Then the rest:
+
+- The site: "Get the data" (site_using.py) and "Terms of use" (site_about.py).
+- `catalog.jsonl` (catalog.py) and `pdt download`'s terms text.
+- instructions/01-survey.md ("four questions") and 02-sources-and-download.md.
+- templates/template: dataset.yaml.jinja (`ai_data_processing: unknown`), README.md.jinja and CLAUDE.md.jinja (an agent building a repo reads the data itself); templates/test_template.py; schema/examples/gss/dataset.yaml.
+
+Not changed: `llm_processing` keeps its name and meaning (documentation text), and C9's rule on `origin: model` still depends on it alone.
+
+Existing repos add the field when they next move to a new toolkit version. pdt-evs goes first, with the tag: `not_allowed`, with a note citing the public clause (AI processing prohibited; exceptions from GESIS on request for AI systems under the user's sole control, for science), and the Terms quoted in `summary`. The public clause supports that value for every user; what GESIS said to us in particular stays out of the repo.
+
+Review triage (cold review, sonnet, 2027-01-01): all eleven findings accepted. Changes from the first draft: `local_only` means systems under the user's control, not only the user's machine (1); aggregates are limited to what the terms allow publishing (2); pdt-evs is `not_allowed` on the public clause, not `local_only` on our correspondence (3); `restricted` and `ai_data_note` added (4); third-party clauses read `local_only` (5); USING.md, SKILL.md, the site, DAAF's other sections, instructions and templates added (6, 7); wording for missing and `unknown` (8); pdt-evs updated with the tag (9); `reviewed_on` updated (10); the assistant follows the recorded decision, and the strictest file governs (11).
+
 ## Examples section on the dataset sites
 
 Asked for by Allen, 2026-12-31. Add an optional "Examples" section to the site template: a short list of analyses that use the dataset, each with a link to its post and its repository. The analyses stay in their own repositories, pinned to a data release. v0.7.0 is already tagged, so this goes in the next release.
@@ -43,3 +87,5 @@ Tag, and move the sites still on v0.6.0 (Allen, 2026-12-09: at the next sweep).
 - Not done here: pdt-brfss declaring SEQNO with the year as its key, a change in that repo for its owner; the terms field for AI processing of data files (Task 96, after GESIS).
 - 2026-12-31 (Allen): sweep the main thread's sites.
 - 2026-12-31 (pdt-gss thread): swept the 13 sites main swept for v0.6.0 (Task 94), plus pdt-gss: `pages.yml` pinned to v0.7.0, `make views`, `make check`. 0 failures in each, and every Pages build succeeded: anes-cdf, ces, chicago-crimes, cps-asec, fars, hints, meps, nhanes, nlsy97, nsduh, pisa, pulse, gss. pdt-ncvs is committed (b84e1ee) but has no GitHub remote. Not swept, since other threads own them: brfss (yellow), yrbss (orange), nsfg (red), nhis and atus (green), and evs and wvs (Task 95, on v0.6.1).
+- 2027-01-01 (main): the terms field for AI processing of data files, as designed above. `terms.ai_data_processing` (allowed, local_only, not_allowed, restricted, unknown) and `terms.ai_data_note` in the schema, with the note required for `restricted`. lib/pdt/terms.py holds the wording every generated file uses: the agent index, SKILL.md's "Using the data", USING.md, the DAAF skill, the site's About and Get the data, `pdt download` and the catalog. C9 reports a missing or `unknown` value, and a missing note for `local_only` and `not_allowed`. STANDARD.md §8, instructions 01 and 02, and the template are updated. Tests: lib/tests/test_terms_ai_data.py; site snapshots updated for the new line.
+- 2027-01-01 (main, for Task 103): derive matches text inputs by exact text and can recode a valid code to missing; read_sas_input drops a DOS end-of-file byte (72ff632). copier added to environment.yml, so the template tests run in the pdt env.

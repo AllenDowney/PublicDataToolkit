@@ -112,6 +112,20 @@
             "unknown"
           ]
         },
+        "ai_data_processing": {
+          "description": "Whether an AI system may process the data files (STANDARD.md \u00a78). allowed: they may be sent to a hosted AI service. local_only: only on systems under the user's control; a hosted assistant gets structure and publishable results. not_allowed: no AI system may process them; an assistant may write code for the user to run. restricted: under the conditions in ai_data_note. Separate from llm_processing, which covers the documentation.",
+          "enum": [
+            "allowed",
+            "local_only",
+            "not_allowed",
+            "restricted",
+            "unknown"
+          ]
+        },
+        "ai_data_note": {
+          "description": "What the terms require for AI processing of the data files, in plain words: who grants exceptions, which systems count as under the user's control, the conditions. Required when ai_data_processing is restricted.",
+          "type": "string"
+        },
         "notice": {
           "description": "Text the terms require to accompany anything that ships, such as a credit line or a disclaimer, verbatim. It goes in the README's terms section and in each data release.",
           "type": "string"
@@ -139,6 +153,21 @@
         "metadata",
         "llm_processing"
       ],
+      "if": {
+        "properties": {
+          "ai_data_processing": {
+            "const": "restricted"
+          }
+        },
+        "required": [
+          "ai_data_processing"
+        ]
+      },
+      "then": {
+        "required": [
+          "ai_data_note"
+        ]
+      },
       "additionalProperties": false
     },
     "concepts": {

@@ -17,6 +17,7 @@ terms:
   documentation: unknown
   metadata: unknown
   llm_processing: unknown
+  ai_data_processing: unknown
 naming:
   case: lower
   note: The Stata file and gssrdoc use lowercase names; NORC's PDF codebook uses uppercase.

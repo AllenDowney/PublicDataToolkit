@@ -69,6 +69,8 @@ Left to you:
 
 Terms: https://gss.norc.org/terms-and-conditions.html
 
+AI processing of the data files: not reviewed; check the publisher's terms before sending data to a hosted service. An assistant working with this data writes code that runs on the user's machine, and the code prints structure and aggregates, never individual records. It does so until a person has reviewed the terms and recorded a decision in `dataset.yaml`.
+
 The site's About page gives the citation.
 
 ## Report a problem or ask for something

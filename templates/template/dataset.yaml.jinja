@@ -16,7 +16,9 @@ citation: {{ citation | tojson }}
 # Terms are decided by a person, never by an agent or this template (STANDARD.md §8).
 # Quote what the terms pages say in `summary`, then have a person set each field
 # to ship or build-only and fill reviewed_by and reviewed_on. `unknown` blocks
-# shipping anything that depends on it.
+# shipping anything that depends on it. ai_data_processing says whether an AI system
+# may process the data files: allowed, local_only, not_allowed or restricted
+# (restricted needs ai_data_note).
 terms:
   url: {{ terms_url | tojson }}
   summary: Not yet reviewed.
@@ -24,6 +26,7 @@ terms:
   documentation: unknown
   metadata: unknown
   llm_processing: unknown
+  ai_data_processing: unknown
 dimensions:
   wave:
     label: {{ wave_label | tojson }}

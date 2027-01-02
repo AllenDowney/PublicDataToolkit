@@ -120,6 +120,8 @@ class SiteAboutPages:
         body.append(f"<h3>What {esc(pub_short)} says about using its data</h3>")
         if terms.get("summary") or link:
             body.append(f"<p>{esc(' '.join((terms.get('summary') or '').split()))}{link}</p>".replace("<p> ", "<p>"))
+        from .terms import ai_data_text
+        body.append(f"<p>{esc(ai_data_text(terms))}</p>")
         if terms.get("notice"):
             body.append(f"<p>{self.notice_lead(pub_short, this=True)}</p>"
                         f'<div class="notice-box">{esc(" ".join(terms["notice"].split()))}</div>')

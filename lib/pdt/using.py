@@ -303,6 +303,8 @@ def render_using(repo, header):
         out.append(" ".join(terms["notice"].split()) + "\n")
     elif terms.get("url"):
         out.append(f"Terms: {terms['url']}\n")
+    from .terms import ai_data_full
+    out.append(ai_data_full(terms) + "\n")
     out.append("The site's About page gives the citation.\n")
 
     out.append("## Report a problem or ask for something\n")

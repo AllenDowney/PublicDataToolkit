@@ -39,6 +39,7 @@ from datetime import date
 from pathlib import Path
 
 from . import __version__
+from .terms import ai_data_full
 from .chains import CHANGED_MEANING, build as build_chains, lineages, names_text, span
 from .check import Repo
 from .common_format import CODE_SUFFIX, PROCESSED, code_text, file_name
@@ -398,8 +399,10 @@ class Exporter:
         for k, what in (("metadata", "Metadata built from the documentation"),
                         ("documentation", "The publisher's documentation"),
                         ("data", "The publisher's data files"),
-                        ("llm_processing", "Sending the documentation's text to a hosted LLM")):
-            lines.append(f"| {what} | `{terms.get(k)}` |")
+                        ("llm_processing", "Sending the documentation's text to a hosted LLM"),
+                        ("ai_data_processing", "AI processing of the data files")):
+            lines.append(f"| {what} | `{terms.get(k, 'not recorded')}` |")
+        lines += ["", ai_data_full(terms)]
         lines += ["", "What the terms say, as recorded:", "", f"> {one_line(terms.get('summary'))}", "",
                   "License: this repository's metadata and the files generated from it, this skill "
                   "included, are CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). The "
@@ -528,7 +531,7 @@ class Exporter:
                   "make download ARGS=--accept-terms   # the publisher's files, after reading their terms",
                   "make data                           # data/processed/*.parquet, the common format", "```", "",
                   f"One file per release and table: `data/processed/{self.id}-<release>[-<table>].parquet`, "
-                  f"for example `{path}`.", "", "### Codebooks", ""]
+                  f"for example `{path}`.", "", ai_data_full(terms), "", "### Codebooks", ""]
         docs = [s for s in (self.repo.sources.get("sources") or []) if s.get("kind") != "data" and s.get("url")]
         for s in docs[:8]:
             lines.append(f"- `{s['id']}`: {s['url']}")
@@ -846,7 +849,7 @@ class Exporter:
         lines += ["", self.survey_design() or "## Survey Design\n\nNone recorded.\n",
                   self.multi_file() or "",
                   "## Terms", "", f"Publisher's terms: {terms.get('url')}.", "",
-                  f"> {one_line(terms.get('summary'))}", ""]
+                  f"> {one_line(terms.get('summary'))}", "", ai_data_full(terms), ""]
         return self.write_parts("analytical-context", f"{self.short} analytical context",
                                 "Descriptive context from `dataset.yaml`.\n", lines)
 

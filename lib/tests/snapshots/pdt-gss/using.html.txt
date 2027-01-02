@@ -20,6 +20,7 @@ cd pdt-gss
 The pip command installs the toolkit in editable mode, with the packages it needs to read and write data, so pdt-gss's commands can use it.
 Get the data
 pdt-gss doesn’t distribute NORC’s data, so it comes from NORC. pdt-gss converts NORC’s public files. They have to be downloaded by hand: make download says where to get each one and where to put it, and checks them. First read what NORC says about using its data (the About page summarizes it); --accept-terms says you have:
+AI processing of the data files: not reviewed; check the publisher's terms before sending data to a hosted service.
 make download ARGS=--accept-terms # NORC’s files, into data/raw
 make data # the converted files, into data/processed
 make data writes one file per release and data file, such as data/processed/gss-7224r3a.parquet , and checks each one against NORC’s file, cell by cell, so none of the variables it covers is lost or changed in conversion.

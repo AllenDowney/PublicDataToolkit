@@ -108,6 +108,9 @@ def terms_text(dataset):
              f"Read them before downloading: {terms.get('url', '(no URL recorded)')}", ""]
     if terms.get("summary"):
         lines += [" ".join(terms["summary"].split()), ""]
+    if terms.get("ai_data_processing") != "allowed":
+        from .terms import ai_data_text
+        lines += [ai_data_text(terms), ""]
     lines.append("If you have read and accept them, run again with --accept-terms.")
     return "\n".join(lines)
 

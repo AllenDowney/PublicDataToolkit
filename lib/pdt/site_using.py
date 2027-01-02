@@ -116,6 +116,9 @@ class SiteUsingPages:
         else:
             intro += (f". First read what {esc(pub_short)} says about using its data (the About page summarizes it); "
                       "<code>--accept-terms</code> says you have:</p>")
+        if terms.get("ai_data_processing") != "allowed":
+            from .terms import ai_data_text
+            intro += f"<p>{esc(ai_data_text(terms))}</p>"
         example = F.data_example
         body.append(
             '<h2 id="data">Get the data</h2>' + intro

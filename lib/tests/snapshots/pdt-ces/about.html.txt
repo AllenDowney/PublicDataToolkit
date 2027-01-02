@@ -31,6 +31,7 @@ The cumulative file holds 20 years, 2006 to 2025, in its year column; each yearl
 Terms of use
 What CES says about using its data
 Each Harvard Dataverse dataset used here (the Cumulative CES Common Content, doi:10.7910/DVN/II2DB6, and the Common Content of 2020, 2022 and 2024, doi:10.7910/DVN/E9N6PH, PR4L8P and X11EP6) is released under CC0 1.0, a public domain dedication, with no further terms of use (Dataverse's metadata, checked 2026-11-29); the guides are files in those datasets. CC0 asks nothing of users; the cumulative guide gives the form in which to cite it. The cumulative file's build code on GitHub (github.com/kuriwaki/cces_cumulative) has no license file; pdt-ces reads it for how each cumulative variable is built and doesn't redistribute it. The terms: https://creativecommons.org/publicdomain/zero/1.0/ .
+AI processing of the data files: not reviewed; check the publisher's terms before sending data to a hosted service.
 What pdt-ces shares, and why
 pdt-ces shares its documentation of the variables, which quotes CES's labels and codes word for word, and it has no data release of its own: you get the data from CES.
 A judgment, 2026-11-29: CC0 1.0 waives all rights in the datasets, including the guides in them, so the converted data, the documentation and the records may be shared. The build code, which has no license, is not shared: the records cite it and describe what it does. This is pdt-ces's reading of the terms, not legal advice.

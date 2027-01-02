@@ -10,3 +10,4 @@
 - `data/` is gitignored and never committed.
 - Run `make build`, `make views`, then `make check`. Read `build/report.md` after every build.
 - Terms questions go to a person; don't decide them.
+- Unless `terms.ai_data_processing` in `dataset.yaml` is `allowed`, don't read the data files yourself: write code that runs on this machine and prints structure and aggregates, never individual records. Until a person has decided it, treat it as not allowed.

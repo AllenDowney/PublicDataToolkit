@@ -21,6 +21,7 @@ import shutil
 from pathlib import Path
 
 from . import __version__
+from .terms import ai_data_full
 from .check import Repo
 from .search import Index, search
 
@@ -730,8 +731,9 @@ def render_index(repo, index, shards, header, waves, release_shards=None):
                f"Dataset id: `{ds.get('id')}`. Records follow PublicDataToolkit "
                f"standard {ds.get('standard_version', '?')}.\n")
     if terms:
-        out.append(f"Terms: {terms.get('url', '-')}. LLM processing: "
+        out.append(f"Terms: {terms.get('url', '-')}. LLM processing of the documentation: "
                    f"`{terms.get('llm_processing', 'not recorded')}`.\n")
+        out.append(ai_data_full(terms) + "\n")
     if dims:
         out.append("Dimensions: " + "; ".join(
             f"`{k}` is the {v.get('label', k)}" for k, v in dims.items()) + ".\n")
@@ -943,7 +945,8 @@ def skill_examples(repo, signatures):
         "Variables have one name across releases (`metadata/lineages.jsonl`; `index.md` lists them first). "
         "`load` stacks the releases, types missing values, and returns a report saying where each column "
         "came from; read its cautions before combining releases. Don't write your own loop over releases "
-        "or your own name map: `load` does that, from the records.\n")
+        "or your own name map: `load` does that, from the records.\n\n"
+        + ai_data_full(repo.dataset.get("terms")) + "\n")
     waves = ex["waves"] or [ex["latest"]]
     wave = waves[-1]
     wave_js = _json.dumps(wave)

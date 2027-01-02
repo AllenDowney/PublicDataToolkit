@@ -918,6 +918,12 @@ def check_terms(repo, result):
     for kind in ("data", "documentation", "metadata"):
         if terms.get(kind) != "ship":
             result.report("C9", f"terms.{kind} is {terms.get(kind)}")
+    ai = terms.get("ai_data_processing")
+    if ai in (None, "unknown"):
+        result.report("C9", "terms.ai_data_processing isn't reviewed: may an AI system process the data files? "
+                            "(STANDARD.md §8)")
+    elif ai in ("local_only", "not_allowed") and not terms.get("ai_data_note"):
+        result.report("C9", f"terms.ai_data_processing is {ai} with no ai_data_note saying what the terms require")
     tracked = tracked_files(repo.root)
     if tracked is None:
         result.skip("C9", "tracked files: not run, because this isn't a git repository")

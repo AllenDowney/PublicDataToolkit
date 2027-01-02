@@ -72,7 +72,7 @@ def test_repo_passes_once_source_is_fetched_and_terms_decided(tmp_path):
     (repo / "sources.yaml").write_text(yaml.safe_dump(sources, sort_keys=False))
     dataset = yaml.safe_load((repo / "dataset.yaml").read_text())
     dataset["terms"].update(data="ship", documentation="ship", metadata="ship",
-                            llm_processing="allowed", reviewed_by="Test", reviewed_on="2026-11-19")
+                            llm_processing="allowed", ai_data_processing="allowed", reviewed_by="Test", reviewed_on="2026-11-19")
     (repo / "dataset.yaml").write_text(yaml.safe_dump(dataset, sort_keys=False))
     assert run([sys.executable, "-m", "pdt", "views", "."], repo).returncode == 0     # C8
     result = pdt_check(repo)

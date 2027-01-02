@@ -33,6 +33,7 @@ This repository has Cycles 3 to 6 (1982, 1988, 1995 and 2002) and the releases o
 Terms of use
 What NCHS says about using its data
 The NCHS Data User Agreement for public-use files (also in the 2022-2023 and 2024-2025 User's Guides, pp. 4-5) restricts use to statistical reporting and analysis and forbids identifying anyone, linking to identifiable data, and research on re-identification. By using the data, a user agrees to it, wherever they got the data. The terms: https://www.cdc.gov/nchs/policy/data-user-agreement.html .
+AI processing of the data files: not reviewed; check the publisher's terms before sending data to a hosted service.
 Anything built from the data must carry this notice:
 Source: National Center for Health Statistics, National Survey of Family Growth, public-use data files. Use is subject to the NCHS Data User Agreement (https://www.cdc.gov/nchs/policy/data-user-agreement.html): the data may be used only for statistical reporting and analysis, and users must not attempt to identify any person or link the data to identifiable data.
 What pdt-nsfg shares, and why

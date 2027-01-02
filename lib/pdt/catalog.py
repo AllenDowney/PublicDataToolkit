@@ -199,7 +199,8 @@ def build(paths, out, all_releases=False):
         datasets.append({
             "id": ds["id"], "title": ds.get("title"), "kind": ds.get("kind"), "path": str(path),
             "publisher": (ds.get("publisher") or {}).get("name"),
-            "terms": {k: (ds.get("terms") or {}).get(k) for k in ("url", "data", "metadata", "llm_processing")},
+            "terms": {k: (ds.get("terms") or {}).get(k) for k in ("url", "data", "metadata", "llm_processing",
+                                                                   "ai_data_processing", "ai_data_note")},
             "wave_label": ((ds.get("dimensions") or {}).get("wave") or {}).get("label", "wave"),
             "releases": [{"id": r, "status": next((x.get("status") for x in ds["releases"] if x["id"] == r), None),
                           "waves": wave_list(waves.get(r, [])).replace(",", ", "),

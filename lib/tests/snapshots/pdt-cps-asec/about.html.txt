@@ -27,6 +27,7 @@ Census's technical documentation (cpsmar25, "Matching ASEC Files Across Years"):
 Terms of use
 What Census says about using its data
 Census states no terms of use on the CPS ASEC download page. Its citation guidance (https://www.census.gov/about/policies/citation.html) recommends citing the data and says that conclusions drawn from them are the user's own responsibility. Its data API terms (https://www.census.gov/data/developers/about/terms-of-service.html), which cover data taken through the API rather than downloaded files, bar using the data, alone or with other data, to identify any person or household. The terms: https://www.census.gov/about/policies.html .
+AI processing of the data files: not reviewed; check the publisher's terms before sending data to a hosted service.
 What pdt-cps-asec shares, and why
 pdt-cps-asec shares its documentation of the variables, which quotes Census's labels and codes word for word, and it has no data release of its own: you get the data from Census.
 A judgment, 2026-11-29: The public-use files and their documentation are works of the US government, which copyright doesn't protect (17 U.S.C. 105), and the ASEC pages state no restriction on use or redistribution, so the data, the documentation and pdt-cps-asec's records of them may be shared, citing Census as the source. This is pdt-cps-asec's reading of the terms, not legal advice.

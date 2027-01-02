@@ -21,6 +21,7 @@ cd pdt-nsfg
 The pip command installs the toolkit in editable mode, with the packages it needs to read and write data, so pdt-nsfg's commands can use it.
 Get the data
 pdt-nsfg downloads NCHS’s public files and converts them. First read what NCHS says about using its data (the About page summarizes it); --accept-terms says you have:
+AI processing of the data files: not reviewed; check the publisher's terms before sending data to a hosted service.
 make download ARGS=--accept-terms # NCHS’s files, into data/raw
 make data # the converted files, into data/processed
 make data writes one file per release and data file, such as data/processed/nsfg-2024-2025-female.parquet , and checks each one against NCHS’s file, cell by cell, so none of the variables it covers is lost or changed in conversion.
