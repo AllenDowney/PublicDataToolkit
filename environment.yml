@@ -17,6 +17,7 @@ dependencies:
   - pyreadstat
   - openpyxl
   - pytest
+  - copier          # templates/template, and `copier update` in dataset repos
   - pip
   - pip:
       - -e .
