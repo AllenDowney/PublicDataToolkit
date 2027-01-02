@@ -300,13 +300,16 @@ def _releases(chosen, repo, has_tables, table):
 
 
 def _waves_held(repo, rel, tab, wave_col):
-    """The waves a release's file holds, from its records' availability (a wave column's dataset)."""
+    """The waves a release's file holds, from its records' availability (a wave column's dataset), limited
+    to its `data_waves` when it declares them (pdt-yrbss's sadc-2025 keeps only 2025 from the combined file)."""
+    from .check import data_waves
     waves = set()
     for rec in repo.tables[rel].get(tab, []):
         for a in rec.get("availability") or []:
             if a.get("wave") is not None:
                 waves.add(str(a["wave"]))
-    return waves
+    kept = data_waves(repo, rel, tab)
+    return waves if kept is None else waves & kept
 
 
 def _check_overlap(ds, repo, used, T, resolved, releases, report):

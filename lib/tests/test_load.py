@@ -172,6 +172,10 @@ def test_cumulative_revisions_overlap(tmp_path):
     with pytest.raises(LoadError, match="would repeat respondents"):
         load(root, ["X"], releases=["v1", "v2"])
     assert "no key is declared" in " ".join(res.report.warnings)
+    ds = yaml.safe_load((root / "dataset.yaml").read_text())
+    ds["releases"][0]["data_waves"], ds["releases"][1]["data_waves"] = [2020], [2022]   # each file keeps one wave
+    (root / "dataset.yaml").write_text(yaml.safe_dump(ds))
+    assert load(root, ["X"], releases=["v1", "v2"], allow_stale=True).report.releases["used"] == ["v1", "v2"]
 
 
 def test_two_records_in_one_release_is_ambiguous(tmp_path):
