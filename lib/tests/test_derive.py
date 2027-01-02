@@ -153,3 +153,28 @@ def test_subtract_above_with_an_upper_bound():
     r = {"op": "subtract_above", "input": "D", "threshold": 90000, "offset": 90000, "below": 99000}
     assert derive.compute(r, {"D": [1050, 91055, 99595]}, {}) == [1050, 1055, 99595]
     assert "below 99,000" in derive.describe(r)
+
+
+def test_text_inputs_match_exactly():
+    """CDC's `$` columns hold "1", not 1 (Task 103): text is matched by its exact text."""
+    text = {"storage_type": "string", "values": [code(" ", "Missing", "missing", ["no_answer"])]}
+    records = {"RACEETH": text, "Q66": text}
+    raceeth = ["1", " 1", "1 ", "2", " ", "", None, "9"]
+    recode = {"op": "recode", "input": "RACEETH", "map": {"1": 1, " 1": 1, "1 ": 1, "2": 2, "9": None}}
+    assert derive.compute(recode, {"RACEETH": raceeth}, records) == [1, 1, 1, 2, " ", "", None, None]
+    q66 = ["1", "2", "6", " "]
+    compare = {"op": "compare", "input": "Q66", "test": "in", "value": ["2", "3"]}
+    assert derive.compute(compare, {"Q66": q66}, records) == [0, 1, 0, " "]
+    assert derive.compute({"op": "compare", "input": "Q66", "test": "==", "value": 2}, {"Q66": q66}, records) \
+        == [0, 0, 0, " "]                                             # the number 2 isn't the text "2"
+    with pytest.raises(derive.RecipeError, match="doesn't apply to text"):
+        derive.compute({"op": "compare", "input": "Q66", "test": ">", "value": "1"}, {"Q66": q66}, records)
+    coalesce = {"op": "coalesce", "inputs": [{"input": "Q66"}, {"input": "RACEETH"}]}
+    assert derive.compute(coalesce, {"Q66": [" ", "2"], "RACEETH": ["1", "1"]}, records) == ["1", "2"]
+    assert '"1 "→1' in derive.describe(recode) and "9→missing" in derive.describe(recode)
+
+
+def test_recode_null_sends_a_numeric_code_to_missing():
+    records = {"SEXID": {"values": []}}
+    recode = {"op": "recode", "input": "SEXID", "map": {"6": None}}
+    assert derive.compute(recode, {"SEXID": [1, 6, 2]}, records) == [1, None, 2]

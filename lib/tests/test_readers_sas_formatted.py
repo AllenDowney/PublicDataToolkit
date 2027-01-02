@@ -83,6 +83,15 @@ def test_text_columns_kept_exactly(files):
     assert raw["RACEORIG"].tolist() == ["A B", "   ", "C  "]
 
 
+def test_dos_end_of_file_byte_is_not_a_record(files, tmp_path):
+    dat, sas = files
+    eof = tmp_path / "eof.dat"
+    eof.write_bytes(dat.read_bytes() + b"\x1a")                          # CDC's yrbs1997.dat
+    plain = readers.read_sas_input(dat, sas, ["Q1", "Q2", "RACEORIG"])
+    raw = readers.read_sas_input(eof, sas, ["Q1", "Q2", "RACEORIG"])
+    assert raw.equals(plain)
+
+
 def test_fails_on_what_it_cannot_read(tmp_path):
     for body, part in [("@1 Q1 $1. +2 Q2 $1.", "+2"),          # a relative pointer
                        ("@1 Q1 $1. Q2 MMDDYY8.", "MMDDYY8."),   # an informat it doesn't know

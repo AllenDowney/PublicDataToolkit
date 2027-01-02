@@ -15,14 +15,20 @@ The operations, each on one row at a time. An input's missing value (a code its 
 missing or unresolved, a publisher token, or a blank) passes through unchanged, so the derived
 variable's record lists those codes as its own missing codes.
 
+A text input (CDC's `$` columns hold "1", not 1) is matched by its exact text: a map's keys and a
+test's value are texts, spaces included (" 1" and "1 " are different keys). Only ==, !=, in and
+not_in apply to text. A text cell is missing when it is blank or its text is one of the record's
+missing or unresolved codes.
+
     copy            {"op": "copy", "input": A}
     subtract_above  {"op": "subtract_above", "input": A, "threshold": t, "offset": o[, "below": b]}
                     A - o where t <= A (< b, when given), else A (NSFG 1988 dates: 90000 + century month,
                     below the 99xxx codes)
     compare         {"op": "compare", "input": A, "test": "!=", "value": 6}
                     1 where the test holds, else 0. Tests: == != > >= < <= in not_in
-    recode          {"op": "recode", "input": A, "map": {"4": 1, "5": 2, "3": 3}}
-                    A's code mapped; a code not in the map is kept
+    recode          {"op": "recode", "input": A, "map": {"4": 1, "5": 2, "3": 3, "6": null}}
+                    A's code mapped; a code not in the map is kept; null sends a valid code to
+                    missing (an empty cell, like a blank answer)
     coalesce        {"op": "coalesce", "inputs": [{"input": A}, {"input": B, "when": {"input": C,
                     "test": "==", "value": 1}}]}
                     the first input with a value that isn't missing, and whose `when` holds;
@@ -97,15 +103,30 @@ def missing_codes(record):
     return {_key(v["code"]) for v in (record or {}).get("values", []) if v.get("kind") != "valid"}
 
 
+TEXT_TESTS = ("==", "!=", "in", "not_in")
+
+
+def _text(x):
+    """Whether a cell is text to match exactly: a string, but not a publisher token."""
+    from .data import Code
+    return isinstance(x, str) and not isinstance(x, Code)
+
+
 def _is_missing(x, missing):
     if x is None or (isinstance(x, float) and math.isnan(x)):
         return True
-    if _number(x) is None:            # a publisher token ('.', '.d') or text
+    if _text(x):
+        return not x.strip() or x in missing
+    if _number(x) is None:            # a publisher token ('.', '.d')
         return True
     return _key(x) in missing
 
 
 def _test(x, test, value):
+    if _text(x):
+        if test not in TEXT_TESTS:
+            raise RecipeError(f"test {test!r} doesn't apply to text {x!r}; for text use {', '.join(TEXT_TESTS)}")
+        return TESTS[test](x, value)
     v = value
     if test in ("in", "not_in"):
         v = [_number(y) if _number(y) is not None else y for y in value]
@@ -142,7 +163,7 @@ def compute(recipe, columns, records):
                     y = columns[w["input"]][i]
                     if _is_missing(y, miss[w["input"]]) or not _test(y, w["test"], w["value"]):
                         continue
-                chosen = _out(_number(x))
+                chosen = x if _text(x) else _out(_number(x))
                 break
             out.append(chosen if chosen is not None else columns[opts[0]["input"]][i])
         return out
@@ -155,6 +176,12 @@ def compute(recipe, columns, records):
         f = _number(x)
         if op == "copy":
             out.append(x)
+        elif _text(x) and op == "recode":
+            out.append(recipe["map"].get(x, x))
+        elif _text(x) and op == "compare":
+            out.append(1 if _test(x, recipe["test"], recipe["value"]) else 0)
+        elif _text(x):
+            raise RecipeError(f"{op} doesn't apply to text {x!r}")
         elif op == "subtract_above":
             hit = f >= recipe["threshold"] and ("below" not in recipe or f < recipe["below"])
             out.append(_out(f - recipe["offset"] if hit else f))
@@ -240,7 +267,8 @@ def describe(recipe):
                  "<=": "is at most", "in": "is one of", "not_in": "isn't one of"}[recipe["test"]]
         return f"1 where {recipe['input']} {words} {recipe['value']}, else 0"
     if op == "recode":
-        pairs = ", ".join(f"{k}→{v}" for k, v in recipe["map"].items())
+        shown = lambda k: f'"{k}"' if k != k.strip() else k              # " 1" and "1" differ
+        pairs = ", ".join(f"{shown(k)}→{'missing' if v is None else v}" for k, v in recipe["map"].items())
         return f"{recipe['input']} with its codes mapped: {pairs}"
     if op == "coalesce":
         parts = []

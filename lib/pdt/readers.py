@@ -321,7 +321,8 @@ def read_sas_input(dat, input_sas, columns, encoding="latin-1"):
     records list. A numeric column holds int or float; SAS reads "." and a blank field
     as its missing value, and both become Code("."), as in read_sas. A numeric informat
     with decimals (`WEIGHT 12.7`) applies them as SAS does: a field without a decimal
-    point is divided by 10**d, and a field with one is read as written.
+    point is divided by 10**d, and a field with one is read as written. A DOS end-of-file
+    byte after the last record is dropped.
     """
     layout = parse_sas_input(input_sas)
     implied = _sas_implied_decimals(input_sas)
@@ -329,8 +330,12 @@ def read_sas_input(dat, input_sas, columns, encoding="latin-1"):
     if missing:
         raise KeyError(f"{input_sas}: no column(s) {missing}")
     specs = [layout[c] for c in columns]
-    frame = pd.read_fwf(dat, colspecs=[(start, end) for start, end, _, _ in specs], names=list(columns),
-                        dtype=str, header=None, encoding=encoding, keep_default_na=False, delimiter="\n")
+    with open(dat, encoding=encoding) as f:
+        text = f.read()
+    # A DOS end-of-file byte (0x1A) after the last record isn't a record (CDC's yrbs1997.dat).
+    text = text.rstrip("\x1a")
+    frame = pd.read_fwf(io.StringIO(text), colspecs=[(start, end) for start, end, _, _ in specs], names=list(columns),
+                        dtype=str, header=None, keep_default_na=False, delimiter="\n")
     out = {}
     for name, (_, _, is_text, _) in zip(columns, specs):
         cells = frame[name].tolist()
