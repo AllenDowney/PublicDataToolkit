@@ -221,6 +221,17 @@ class SiteHomePages:
                 f"variable{'s have' if len(names) != 1 else ' has'} corrections; the "
                 f"{self.link(here, 'about.html#corrections', 'About')} page lists them.</p>")
 
+        if ds.get("examples"):
+            items = []
+            for e in ds["examples"]:
+                title = (f'<a href="{esc(e["post"])}">{esc(e["title"])}</a>' if e.get("post") else esc(e["title"]))
+                code = f'<a href="{esc(e["repository"])}">code</a>'
+                pinned = f", data release {esc(e['data_release'])}" if e.get("data_release") else ""
+                desc = f" {esc(' '.join(e['description'].split()))}" if e.get("description") else ""
+                items.append(f"<li>{title} ({code}{pinned}).{desc}</li>")
+            body.append('<h2 id="examples">Examples</h2><p>Analyses that use this data, each in its own '
+                        "repository, with the code that loads it.</p><ul>" + "".join(items) + "</ul>")
+
         src = (f'<a href="{esc(ds["url"])}">{esc(pub.get("name") or pub_short)}</a>' if ds.get("url")
                else esc(pub.get("name") or pub_short))
         terms = ds.get("terms") or {}

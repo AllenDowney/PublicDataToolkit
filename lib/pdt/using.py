@@ -298,6 +298,16 @@ def render_using(repo, header):
                "can repeat across releases; follow the publisher's guidance for pooling.")
     out.append("- Anything an analysis decides: which respondents, which weight, how to treat partial dates.\n")
 
+    if ds.get("examples"):
+        out.append("## Examples\n")
+        out.append("Analyses that use this data, each in its own repository, with the code that loads it:\n")
+        for e in ds["examples"]:
+            out.append(f"- {e['title']}: {e['repository']}"
+                       + (f" (post: {e['post']})" if e.get("post") else "")
+                       + (f", pinned to `{e['data_release']}`" if e.get("data_release") else "") + "."
+                       + (" " + " ".join(e["description"].split()) if e.get("description") else ""))
+        out.append("")
+
     out.append("## Terms and citation\n")
     if terms.get("notice"):
         out.append(" ".join(terms["notice"].split()) + "\n")

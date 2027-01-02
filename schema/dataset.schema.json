@@ -668,6 +668,42 @@
       ],
       "additionalProperties": false
     },
+    "examples": {
+      "description": "Analyses that use this dataset, each in its own repository and pinned to a data release (STANDARD.md \u00a72.1). The home page and USING.md list them.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "description": "What the analysis asks, as its post titles it.",
+            "type": "string"
+          },
+          "repository": {
+            "description": "The analysis's repository.",
+            "type": "string",
+            "format": "uri"
+          },
+          "post": {
+            "description": "Where it's published, once it is.",
+            "type": "string",
+            "format": "uri"
+          },
+          "description": {
+            "description": "One or two sentences: what it finds or shows, and which variables it uses.",
+            "type": "string"
+          },
+          "data_release": {
+            "description": "The data release the analysis is pinned to (data-YYYY-MM-DD).",
+            "type": "string"
+          }
+        },
+        "required": [
+          "title",
+          "repository"
+        ],
+        "additionalProperties": false
+      }
+    },
     "extensions": {
       "$ref": "common.schema.json#/$defs/extensions"
     }
