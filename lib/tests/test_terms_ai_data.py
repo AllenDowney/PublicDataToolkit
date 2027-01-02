@@ -13,15 +13,16 @@ from pdt.schemas import validators
 def test_missing_or_unknown_never_reads_as_permission():
     for t in ({}, {"ai_data_processing": "unknown"}, None):
         text = T.ai_data_full(t)
-        assert "not reviewed" in text and "never individual records" in text
+        assert "not reviewed" in text and "doesn't read the data files or see individual records" in text
         assert "which a person reviewed" not in text
 
 
 def test_each_value_and_note():
     assert T.ai_data_full({"ai_data_processing": "allowed"}) == \
-        "AI processing of the data files: allowed: the data files may be sent to a hosted AI service."
+        ("AI processing of the data files: allowed: an AI system may process the original data files, "
+         "including a hosted AI service.")
     text = T.ai_data_full({"ai_data_processing": "not_allowed", "ai_data_note": "Exceptions  from\nGESIS."})
-    assert "no AI system may process the data" in text and "Exceptions from GESIS." in text
+    assert "no AI system may process the original data files" in text and "Exceptions from GESIS." in text
     assert "which a person reviewed" in text
     assert "systems under the user's control" in T.ai_data_text({"ai_data_processing": "local_only"})
 

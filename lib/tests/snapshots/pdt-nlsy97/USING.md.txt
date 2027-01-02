@@ -75,7 +75,7 @@ Left to you:
 
 Terms: https://www.nlsinfo.org/content/getting-started/accessing-data
 
-AI processing of the data files: not reviewed; check the publisher's terms before sending data to a hosted service. An assistant working with this data writes code that runs on the user's machine, and the code prints structure and aggregates, never individual records. It does so until a person has reviewed the terms and recorded a decision in `dataset.yaml`.
+AI processing of the data files: not reviewed; check the publisher's terms before sending data to a hosted service. An assistant working with this data doesn't read the data files or see individual records. It writes code that runs on the user's machine and prints structure and aggregates, within any further limits the terms set. It works this way until a person has reviewed the terms and recorded a decision in `dataset.yaml`.
 
 The site's About page gives the citation.
 

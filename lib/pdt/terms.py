@@ -2,22 +2,20 @@
 STANDARD.md §8), in the words every generated file uses."""
 
 AI_DATA = {
-    "allowed": "allowed: the data files may be sent to a hosted AI service.",
-    "local_only": ("local only: an AI system may process the data only on systems under the user's control "
-                   "(their machine, their institution's servers). A hosted assistant gets the data's structure "
-                   "and results of the kind the terms allow publishing, never records or files."),
-    "not_allowed": ("not allowed: no AI system may process the data. An assistant may write code from the "
-                    "documentation for the user to run, and gets the data's structure and results of the kind "
-                    "the terms allow publishing, never records or files."),
+    "allowed": "allowed: an AI system may process the original data files, including a hosted AI service.",
+    "local_only": ("local only: an AI system may process the original data files only on systems under the "
+                   "user's control (their machine, their institution's servers), never a hosted service."),
+    "not_allowed": "not allowed: no AI system may process the original data files.",
     "restricted": "restricted: allowed only under the conditions below.",
 }
 NOT_REVIEWED = "not reviewed; check the publisher's terms before sending data to a hosted service."
 
-LOCAL = ("An assistant working with this data writes code that runs on the user's machine, and the code "
-         "prints structure and aggregates, never individual records.")
+LOCAL = ("An assistant working with this data doesn't read the data files or see individual records. It writes "
+         "code that runs on the user's machine and prints structure and aggregates, within any further limits "
+         "the terms set.")
 ASSISTANT = LOCAL + (" This follows the decision recorded in `dataset.yaml`, which a person reviewed; an assistant "
                      "doesn't reinterpret the publisher's terms.")
-UNREVIEWED = LOCAL + " It does so until a person has reviewed the terms and recorded a decision in `dataset.yaml`."
+UNREVIEWED = LOCAL + " It works this way until a person has reviewed the terms and recorded a decision in `dataset.yaml`."
 
 
 def ai_data_text(terms):

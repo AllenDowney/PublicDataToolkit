@@ -485,19 +485,19 @@ Before anything built from a dataset ships, `dataset.yaml` records the terms of 
 | `documentation` | May the publisher's documentation be redistributed? |
 | `metadata` | May the records we build from it be published? Usually the same as `documentation` |
 | `llm_processing` | May the documentation's text be sent to a hosted LLM? |
-| `ai_data_processing` | May an AI system process the data files? Optional; see below |
+| `ai_data_processing` | May an AI system process the original data files? Optional; see below |
 
 `ai_data_processing` is about the data, as `llm_processing` is about the documentation:
 
 | Value | Meaning |
 |---|---|
-| `allowed` | The data files may be sent to a hosted AI service. |
-| `local_only` | An AI system may process the data only on systems under the user's control (their machine, their institution's servers). A hosted assistant gets the data's structure and results of the kind the terms allow publishing, not records or files. |
-| `not_allowed` | No AI system may process the data. An assistant may still write code from the documentation, which the user runs; it gets what it would for `local_only`. |
+| `allowed` | An AI system may process the original data files, including a hosted AI service. |
+| `local_only` | An AI system may process the original data files only on systems under the user's control (their machine, their institution's servers), never a hosted service. |
+| `not_allowed` | No AI system may process the original data files, without an exception from the publisher. |
 | `restricted` | Allowed only under conditions `ai_data_note` states (prior permission, approved services, no retention). |
 | `unknown` | Not yet reviewed. |
 
-Code an assistant writes and the user runs isn't AI processing of the data. `ai_data_note` says in plain words what the terms require: who grants exceptions, which systems count as under the user's control, the conditions. It is required for `restricted`, and `pdt check` reports its absence for `local_only` and `not_allowed`. Where the terms are silent on AI, the rule below for silent terms applies, with one addition: a clause forbidding giving the data to third parties reads `local_only` unless the terms say otherwise, since uploading the data to a hosted service gives it to one. When a person sets the field on terms reviewed earlier, they update `reviewed_on`. The field is optional, so a repository can add it at its next toolkit upgrade. `pdt check` reports it when it's missing or `unknown`, and nothing generated from a missing or `unknown` value reads as permission. The agent files, `USING.md` and the site state the value; for anything but `allowed`, they tell an assistant to write code that runs on the user's machine and prints structure and aggregates, never individual records. An assistant follows the recorded decision and doesn't reinterpret the publisher's terms.
+The field covers direct AI processing of the original data. PDT distinguishes that from AI-assisted development of conventional analysis code; whether particular AI-assisted workflows are permitted depends on the applicable terms. `ai_data_note` says in plain words what the terms require: who grants exceptions, which systems count as under the user's control, the conditions. It also says what the terms, or the publisher's answers to questions, say about other AI-assisted work (an assistant writing code from the documentation, starting that code, seeing aggregate results), and which of those questions are unresolved. It is required for `restricted`, and `pdt check` reports its absence for `local_only` and `not_allowed`. Where the terms are silent on AI, the rule below for silent terms applies, with one addition: a clause forbidding giving the data to third parties reads `local_only` unless the terms say otherwise, since uploading the data to a hosted service gives it to one. When a person sets the field on terms reviewed earlier, they update `reviewed_on`. The field is optional, so a repository can add it at its next toolkit upgrade. `pdt check` reports it when it's missing or `unknown`, and nothing generated from a missing or `unknown` value reads as permission. The agent files, `USING.md` and the site state the value; for anything but `allowed`, they tell an assistant to write code that runs on the user's machine and prints structure and aggregates, never individual records. An assistant follows the recorded decision and doesn't reinterpret the publisher's terms.
 
 A release can record that the terms were checked again when it was added: `terms_reviewed_on`, with `terms_note` saying where they were read when that isn't the terms URL (NHIS 2025: the Data User Agreement printed in the Survey Description). The release page shows it.
 
