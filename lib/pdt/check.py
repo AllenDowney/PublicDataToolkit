@@ -391,6 +391,10 @@ def check_lineages(repo, result):
 def check_references(repo, result):
     """C2: unique ids and references that resolve."""
     dataset_id = repo.dataset.get("id")
+    ids = {r["id"] for r in repo.dataset.get("releases", [])}
+    for r in repo.dataset.get("releases", []):
+        if r.get("supplements") and (r["supplements"] not in ids or r["supplements"] == r["id"]):
+            result.fail("C2", f"release {r['id']}: supplements {r['supplements']}, which isn't another release")
     for release, ts in repo.tables.items():
         declared = any(tab is not None for tab in ts)
         for tab, recs in ts.items():

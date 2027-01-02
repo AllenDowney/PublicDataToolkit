@@ -18,8 +18,9 @@ in the contract; in short:
   release and the command to run; `allow_stale=True` reads what is there, with a warning.
 - `releases="current"` (default) is every release with status current. Releases whose waves
   overlap (two revisions of a cumulative file; a cumulative file and its yearly files) are
-  refused, since stacking them would repeat respondents, unless only one of them holds any of
-  the variables asked for: then that one is read and the other is skipped, with the reason.
+  refused, since stacking them would repeat respondents, unless one of them holds every variable
+  asked for that the other holds, and more: then that one is read and the other is skipped, with
+  the reason. When both hold the same ones, the release the other `supplements` is read.
 - A name resolves, in its table, to one lineage: its name or alias, any member's name or its
   publisher's spelling, ignoring case; `release:name` is one release's record. A name that means
   different items in different releases, a retired name, a name that resolves to nothing, and a

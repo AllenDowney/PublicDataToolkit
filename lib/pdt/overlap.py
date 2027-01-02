@@ -29,10 +29,28 @@ def _waves_held(repo, rel, tab, wave_col):
     return waves if kept is None else waves & kept
 
 
+def _pick(a, b, holds, supplements):
+    """(keep, drop) for two overlapping releases, or None to refuse. The one holding every variable asked
+    for that the other holds, and more, is read; when they hold the same ones, the release the other
+    `supplements` is read (pdt-yrbss: sex alone comes from yrbs-2025, not from sadc-2025)."""
+    if holds[a] > holds[b]:
+        return a, b
+    if holds[b] > holds[a]:
+        return b, a
+    if holds[a] == holds[b]:
+        if supplements.get(b) == a:
+            return a, b
+        if supplements.get(a) == b:
+            return b, a
+    return None
+
+
 def settle(ds, repo, used, T, resolved, releases, report):
-    """Releases whose waves overlap would repeat respondents. With releases="current", a pair where only
-    one release holds any of the variables asked for is settled by reading that one (pdt-yrbss: sadc-2025
-    holds the 2025 transgender item that CDC's single-year file lacks). Otherwise refused. Returns used."""
+    """Releases whose waves overlap would repeat respondents. With releases="current", a pair is settled
+    by reading one release (_pick): the one that holds every variable asked for that the other holds, and
+    more, or, when they hold the same ones, the one the other `supplements` (pdt-yrbss: sadc-2025, for the
+    2025 transgender item CDC's single-year file lacks, supplements yrbs-2025). Otherwise refused, since
+    answers from the two files can't be put in one row. Returns used."""
     wave_col = ((ds.get("dimensions") or {}).get("wave") or {}).get("column")
     if not wave_col or len(used) < 2:
         return used
@@ -50,6 +68,7 @@ def settle(ds, repo, used, T, resolved, releases, report):
                 if m["release"] == r and m.get("table") == T[r]]
         return {e for e, m in mine if m not in frame_cols}
     holds = {r: holds_(r) for r in used}
+    supplements = {r["id"]: r["supplements"] for r in ds.get("releases", []) if r.get("supplements")}
     dropped = set()
     for i, a in enumerate(used):
         for b in used[i + 1:]:
@@ -58,12 +77,14 @@ def settle(ds, repo, used, T, resolved, releases, report):
             both = held[a] & held[b]
             if not both:
                 continue
-            if releases == "current" and bool(holds[a]) != bool(holds[b]):
-                keep, drop = (a, b) if holds[a] else (b, a)
+            pick = _pick(a, b, holds, supplements) if releases == "current" else None
+            if pick:
+                keep, drop = pick
                 dropped.add(drop)
+                why = (f"{keep} holds every variable asked for that {drop} holds, and more"
+                       if holds[keep] > holds[drop] else f"it supplements {keep}, which holds the same variables asked for")
                 report.releases.setdefault("skipped", {})[drop] = (
-                    f"holds the same {wave_col} values as {keep}, and none of the variables asked for "
-                    f"({', '.join(sorted(holds[keep]))} are in {keep})")
+                    f"holds the same {wave_col} values as {keep}, and {why}")
                 continue
             raise Overlap(
                 f"releases {a} and {b} both hold {len(both)} of the same {wave_col} values (e.g. "

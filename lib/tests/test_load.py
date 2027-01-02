@@ -779,6 +779,12 @@ def test_overlap_settled_by_which_release_holds_the_variables(tmp_path):
     assert set(load(root, ["SAD", "YEAR"]).report.releases["used"]) == {"y23", "y25"}     # the wave column doesn't count
     with pytest.raises(LoadError, match="load them separately"):
         load(root, ["TRANS", "SAD"])
+    with pytest.raises(LoadError, match="would repeat respondents"):
+        load(root, ["YEAR"])                          # both hold nothing asked for, and neither supplements
+    ds = yaml.safe_load((root / "dataset.yaml").read_text())
+    ds["releases"][2]["supplements"] = "y25"
+    (root / "dataset.yaml").write_text(yaml.safe_dump(ds))
+    assert set(load(root, ["YEAR"]).report.releases["used"]) == {"y23", "y25"}    # a tie goes to y25
     ds = yaml.safe_load((root / "dataset.yaml").read_text())
     ds["design"] = {"weights": ["ROW"]}         # a design column in both files doesn't count as held
     (root / "dataset.yaml").write_text(yaml.safe_dump(ds))
@@ -806,3 +812,30 @@ def test_wave_and_key_columns_take_their_names_across_releases(tmp_path):
     wave, key = [n for n in names if n.upper() == "YEAR"][0], [n for n in names if n.upper() in ("ROW", "RECORD")][0]
     assert list(res.data.columns) == ["release", wave, key, "X"]
     assert res.data[key].tolist() == [5, 8] and res.data[wave].tolist() == [1, 2]
+
+
+def test_a_supplement_with_demographics(tmp_path):
+    """pdt-yrbss after Task 103: sadc-2025 holds TRANS and SEX, yrbs-2025 holds SAD and SEX. SEX alone comes
+    from yrbs-2025 (sadc-2025 supplements it); TRANS with SEX from sadc-2025; TRANS with SAD is refused."""
+    rels = [("y25", "current", None, {None: ["ROW"]}, {}), ("c25", "current", None, {None: ["RECORD"]}, {})]
+    a25 = [{"wave": 2025, "n": 2}]
+    recs = {("y25", None): [rec("y25", None, "YEAR", availability=a25), rec("y25", None, "ROW"),
+                            rec("y25", None, "SAD", availability=a25), rec("y25", None, "SEX", availability=a25)],
+            ("c25", None): [rec("c25", None, "YEAR", availability=a25), rec("c25", None, "RECORD"),
+                            rec("c25", None, "TRANS", availability=a25), rec("c25", None, "SEX", availability=a25)]}
+    data = {("y25", None): pd.DataFrame({"YEAR": [2025] * 2, "ROW": [1, 2], "SAD": [1, 2], "SEX": [1, 2]}, dtype=object),
+            ("c25", None): pd.DataFrame({"YEAR": [2025] * 2, "RECORD": [7, 9], "TRANS": [2, 1], "SEX": [2, 2]}, dtype=object)}
+    links = [link(("y25", n), ("c25", m), ["same_item"], None) for n, m in (("YEAR", "YEAR"), ("SEX", "SEX"), ("ROW", "RECORD"))]
+    for x in links:
+        x["from"].pop("table"), x["to"].pop("table")
+    root = make(tmp_path / "s", rels, recs, data, links, dims={"wave": {"label": "year", "column": "YEAR"}},
+                extra={})
+    ds = yaml.safe_load((root / "dataset.yaml").read_text())
+    ds["releases"][1]["supplements"] = "y25"
+    (root / "dataset.yaml").write_text(yaml.safe_dump(ds))
+    res = load(root, ["SEX"])
+    assert res.report.releases["used"] == ["y25"] and "supplements y25" in res.report.releases["skipped"]["c25"]
+    res = load(root, ["TRANS", "SEX"])
+    assert res.report.releases["used"] == ["c25"] and res.data["SEX"].tolist() == [2, 2]
+    with pytest.raises(LoadError, match="load them separately"):
+        load(root, ["TRANS", "SAD"])

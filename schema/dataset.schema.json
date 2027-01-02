@@ -426,6 +426,7 @@
           },
           "kind": {"description": "What the release holds (STANDARD §2.1): wave, one survey year or cycle (NSFG 2022-2023, a FARS data year); cumulative, several waves in a wave column (the GSS's cumulative file); compiled, built from other releases of this dataset (CES cumulative), with built_from. Absent: inferred, and pdt check reports it (C13).", "enum": ["wave", "cumulative", "compiled"]},
           "built_from": {"description": "For a compiled release: the releases it was built from.", "type": "array", "items": {"$ref": "common.schema.json#/$defs/id"}, "minItems": 1},
+          "supplements": {"description": "The release this one fills gaps in, for the same waves: load reads it only for variables that release lacks (pdt-yrbss: sadc-2025, for the 2025 transgender item CDC's single-year file leaves out, supplements yrbs-2025). Both stay current.", "$ref": "common.schema.json#/$defs/id"},
           "supersedes": {"description": "The release this one replaces: a revision of the same data (GSS 7224r3a supersedes 7224r3), whose status is superseded.", "$ref": "common.schema.json#/$defs/id"},
           "sources": {
             "description": "Ids of the files in sources.yaml this release's records were built from.",
