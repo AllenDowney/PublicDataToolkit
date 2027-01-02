@@ -244,3 +244,13 @@ def resolve(entries, name, table=None):
         if e.get("status") == "retired" and (e["name"] == name or name in e.get("aliases", [])):
             raise KeyError(f"{name} is retired: it was split into {', '.join(e['successors']) or 'nothing'}")
     raise KeyError(f"no variable {name}")
+
+
+def name_across(entries, rel, tab, name):
+    """The name across releases of a release's column: its lineage's name, when the lineage joins it to
+    another release; else the column's own (an unlinked key's lineage is HHX@r1, and it stays HHX)."""
+    for e in entries:
+        if e.get("table") == tab and any(m["release"] == rel and m.get("table") == tab and m["name"] == name
+                                         for m in e["members"]):
+            return e["name"] if len({m["release"] for m in e["members"]}) > 1 else name
+    return name

@@ -57,7 +57,8 @@ class SiteHomePages:
                 "own code for this, or adapt code written for earlier projects.</p>")
         years = sorted(int(y) for r in releases for y in re.findall(r"(?<!\d)(?:19|20)\d\d(?!\d)", str(r)))
         if self.waves_in_file and releases:
-            years = sorted(int(w) for w in self.waves.get(releases[-1], []) if str(w).isdigit())
+            # every release's waves: pdt-yrbss has a cumulative file beside 18 one-year releases
+            years = sorted({int(w) for r in releases for w in self.waves.get(r, []) if str(w).isdigit()})
         span = (f" for {years[0]} and {years[1]}" if len(releases) == 2 and len(years) == 2 and not self.waves_in_file
                 else f" from {years[0]} to {years[-1]}" if years and years[0] != years[-1]
                 else f" for {years[0]}" if years else "")

@@ -52,9 +52,22 @@ def examples(repo):
     order = release_order(ds)
     status = {r["id"]: r.get("status") for r in ds.get("releases", [])}
     current = [r for r in order if status.get(r) == "current"] or order          # oldest first
-    latest = current[-1] if current else None
-    tables = [t for t in repo.tables.get(latest, {})] if latest else []
     wave = (ds.get("dimensions") or {}).get("wave") or {}
+    # the latest release: of those holding the latest wave, the one with the most variables (pdt-yrbss:
+    # yrbs-2025, not sadc-2025, which holds one item for 2025)
+    from .check import data_waves as declared_waves
+
+    def newest(r):
+        held = {a.get("wave") for ts in repo.tables.get(r, {}).values() for rec in ts
+                for a in rec.get("availability") or []}
+        kept = declared_waves(repo, r, None)
+        held = {w for w in held if isinstance(w, (int, float)) and (kept is None or str(w) in kept)}
+        top = max(held, default=None)
+        # without numeric waves (NSFG's cycles), release order alone decides
+        return ((top, sum(len(v) for v in repo.tables.get(r, {}).values()), order.index(r)) if top is not None
+                else (float("-inf"), 0, order.index(r)))
+    latest = max(current, key=newest) if current else None
+    tables = [t for t in repo.tables.get(latest, {})] if latest else []
     has_wave = {t: any(rec["name"] == wave.get("column") for rec in repo.tables[latest][t]) for t in tables}
     # a table with the wave column, when the dataset has one (NLSY97: person_year, not person, whose
     # waves= would fail); then the table in the most current releases (NSFG: female); ties go to the
@@ -67,7 +80,7 @@ def examples(repo):
     key = list(tdef.get("key") or [])
     design = effective_design(ds, latest, table) or {}
     weights = weight_names(design)
-    skip = set(key) | set(weights) | {design.get("strata"), design.get("psu")}
+    skip = set(key) | set(weights) | {design.get("strata"), design.get("psu"), wave.get("column")}
     records = {(r, t, rec["name"]): rec for r, ts in repo.tables.items() for t, recs in ts.items() for rec in recs}
 
     def score(e):           # the publisher's variables before the repository's derived ones
@@ -80,9 +93,10 @@ def examples(repo):
         # years, not dk, "Don't know response to pay items", in 3)
         waves = len({a.get("wave") for a in last.get("availability") or []})
         return (not last.get("derived"), len(members), waves, asked, missing, 0 < labeled <= 12, -len(e["name"]))
+    # skip names the latest release's columns; a lineage is skipped when its member there is one (record is ROW)
     mine = [e for e in entries if e.get("status", "active") == "active" and e.get("table") == table
             and e["name"] not in skip and "@" not in e["name"]
-            and any(m["release"] == latest for m in e["members"])]
+            and any(m["release"] == latest and m["name"] not in skip for m in e["members"])]
     mine.sort(key=score, reverse=True)
     variables = [e["name"] for e in mine[:2]]
     wave_col = wave.get("column") if has_wave.get(table) else None
@@ -94,6 +108,17 @@ def examples(repo):
         numeric = sorted(w for w in seen if isinstance(w, (int, float)) and not isinstance(w, bool))
         waves = numeric[-2:] or sorted(str(w) for w in seen if w is not None)[-2:]
     stack = not wave_col or len(current) == 1
+    if not stack:
+        # whether load stacks the current releases for these variables, by its own rule: overlapping waves
+        # are refused unless only one release of a pair holds the variables (pdt-yrbss: 18 one-year releases)
+        from .overlap import Overlap, settle
+        report = type("R", (), {"releases": {}})()
+        with_table = [r for r in current if table in repo.tables.get(r, {})]   # load skips the others
+        try:
+            current = settle(ds, repo, with_table, {r: table for r in with_table}, mine[:2], "current", report)
+            stack = True
+        except Overlap:
+            pass
     by_wave = weights_by_wave(design) if wave_col and len(weights) > 1 else None
     from .design import replicate_info
     replicates = (replicate_info(design, latest, table, repo, None if by_wave else (weights or [None])[0],
@@ -102,7 +127,9 @@ def examples(repo):
     last = {e["name"]: records.get((e["members"][-1]["release"], e["members"][-1].get("table"),
                                     e["members"][-1]["name"]), {}) for e in mine[:2]}
     return {"missing_by": missing_by_example(variables, last),
-            "table": table, "key": key, "variables": variables, "weights": weights, "wave_col": wave_col,
+            "table": table, "key": key, "key_names": [lineages.name_across(entries, latest, table, k) for k in key],
+            "variables": variables, "weights": weights, "wave_col": wave_col,
+            "wave_name": lineages.name_across(entries, latest, table, wave_col) if wave_col else None,
             "waves": waves, "current": current, "latest": latest, "stack": stack, "wave_label": wave.get("label"),
             "by_wave": by_wave, "replicates": replicates}
 
@@ -207,7 +234,7 @@ def render_using(repo, header):
         out.append(f"The releases here hold overlapping {ex['wave_col']} values (a cumulative file, or revisions "
                    f"of one), so `load` reads one release at a time; choose {ex['wave_col']} values with "
                    "`waves=`.\n")
-    key_text = ", ".join(ex["key"])
+    key_text = ", ".join(ex["key_names"])
     if ex["key"]:
         out.append(f"Every frame includes the table's key ({key_text})" + (
             f" and `release`. A key value in one release isn't the same record in another, so a stacked "
@@ -226,7 +253,7 @@ def render_using(repo, header):
         out += [f"- {rel}: {text}" for rel, text in notes] + [""]
 
     out.append("**Details** (also in `help(load)`):\n")
-    out.append("- The frame's columns: `release`, " + (f"`{ex['wave_col']}`, " if ex["wave_col"] else "")
+    out.append("- The frame's columns: `release`, " + (f"`{ex['wave_name']}`, " if ex["wave_col"] else "")
                + "the table's key, then the variables in the order you asked, under their names across releases, "
                "then the design columns if you asked for them.")
     out.append("- `missing=` replaces missing types with values, e.g. `missing={\"inap\": 0}` or "
