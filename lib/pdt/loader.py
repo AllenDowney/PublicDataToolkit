@@ -115,6 +115,7 @@ class LoadReport:
     extract_notes: dict = field(default_factory=dict)   # {rel: [extract's report lines]}
     release_order: list = field(default_factory=list)   # every release, oldest first: spans count releases not read
     descriptions: dict = field(default_factory=dict)    # {the table's description: [releases]}, not printed
+    label_changes: list = field(default_factory=list)   # links where only the variable label changed, not printed
 
     def to_dict(self):
         return asdict(self)
@@ -480,7 +481,13 @@ def _codes_text(values):
     return ", ".join(shown) + (f" and {more} more" if more > 0 else "")
 
 
-def _cautions(repo, entry, column):
+def _value_labels(rec):
+    """A record's codes and their labels, for telling a change of variable label alone from one of value labels."""
+    return {_code_key(v["code"]): v.get("label") for v in rec.get("values") or []}
+
+
+def _cautions(repo, entry, column, label_only):
+    """The cautions for a column's links. Links where only the variable label changed go to label_only."""
     members = {(m["release"], m.get("table"), m["name"]) for m in entry["members"]}
     out = []
     for link in repo.links:
@@ -495,6 +502,13 @@ def _cautions(repo, entry, column):
             labels = (f"label {la!r} -> {lb!r}" if la != lb else f"label unchanged, {la!r}") if (la or lb) else ""
             item = {"column": column, "kind": "link", "from": list(a), "to": list(b),
                     "relations": sorted(rels), "labels": [la, lb], "note": note or None}
+            if ("same_item" in rels and rels - SAME_MEANING == {"labels_changed"}
+                    and _value_labels(ra) == _value_labels(rb)):
+                # the link says same_item and only the variable label changed (a reworded short label), codes and
+                # value labels unchanged: kept in report.label_changes, not printed (pdt-yrbss issue #4). A
+                # labels_changed link without same_item still prints, for the reader to judge (pdt-nhis #2)
+                label_only.append({**item, "text": f"{a[0]} {a[2]} -> {b[0]} {b[2]}: {labels}"})
+                continue
             extended = ""
             if "codes_extended" in rels:
                 # alpha round 2, §3.1: the same item, its values following the data; say which codes came and went
@@ -1068,7 +1082,7 @@ def load(repo, variables, table=None, releases="current", waves=None, version=No
     for entry in resolved:
         if entry.get("_caution"):
             report.cautions.append({"column": entry["name"], "kind": "name", "text": entry["_caution"]})
-        report.cautions += _cautions(r, entry, entry["name"])
+        report.cautions += _cautions(r, entry, entry["name"], report.label_changes)
         c = entry.get("concept")
         if c:
             labels = []

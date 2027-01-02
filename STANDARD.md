@@ -347,6 +347,8 @@ Groups the publisher defines have `origin: publisher` or `upstream_package`. Gro
 
 A link that holds only for some of the `from` variable's waves, as a cumulative-file variable is `derived_from` one year's item only for that year's rows, lists them in `waves`. When a crosswalk maps several yearly items, unchanged, to the same cumulative variable, `same_item` links between those yearly items may be made by rule from it, citing it as the source.
 
+`load` prints a caution for each link it reads across that lists more than `same_item` or `renamed`, with both labels and the link's note. The exception is a `same_item` link that also lists `labels_changed` when only the variable label changed, codes and value labels the same (a reworded short label): that goes in `report.label_changes`, not printed.
+
 A link the publisher states can carry `evidence`, as corrections do (§5.3): a citation, URL and verbatim quote. A link's `note` that names other variables to read with this one lists them in `see_also` (FARS ROLLOVER's note: `BODY_TYP` 80–89), and the variable page's command includes those in the same file.
 
 Every link names a `source`: a crosswalk, release notes, or a documented naming convention (`origin: rule`, for "the GSS keeps a name when the item is unchanged"). Links never come from a model (rule 8).

@@ -614,6 +614,25 @@ def test_table_shard_gives_codes_for_codes_changed(nsfg_like, tmp_path):
     assert "metadata/releases/<release>/variables.jsonl" in Path(views.__file__).read_text()
 
 
+def test_variable_label_alone_is_not_a_caution(tmp_path):
+    """pdt-yrbss issue #4: a same_item link that lists labels_changed because the publisher reworded its short
+    variable label, codes and value labels unchanged, goes to report.label_changes, not the printed cautions.
+    A change to a value label is still a caution, and so is labels_changed without same_item (the next test)."""
+    def sad(rel, label, yes="Yes"):
+        return rec(rel, None, "SAD", label=label, values=[{"code": 1, "label": yes, "kind": "valid", "origin": PUB},
+                                                          {"code": 2, "label": "No", "kind": "valid", "origin": PUB}])
+    rels = [(r, "current", None, {}, {}) for r in ("y1", "y2", "y3")]
+    root = make(tmp_path / "b", rels,
+                {("y1", None): [sad("y1", "EVER FELT SAD")], ("y2", None): [sad("y2", "Sad or hopeless")],
+                 ("y3", None): [sad("y3", "Sad or hopeless", yes="Yes, sad")]},
+                {(r, None): pd.DataFrame({"SAD": [1, 2]}, dtype=object) for r in ("y1", "y2", "y3")},
+                [link(("y1", "SAD"), ("y2", "SAD"), ["labels_changed", "same_item"], tab=None),
+                 link(("y2", "SAD"), ("y3", "SAD"), ["labels_changed", "same_item"], tab=None)])
+    rep = load(root, ["SAD"]).report
+    assert [c["from"][0] for c in rep.cautions if c["kind"] == "link"] == ["y2"]
+    assert [c["text"] for c in rep.label_changes] == ["y1 SAD -> y2 SAD: label 'EVER FELT SAD' -> 'Sad or hopeless'"]
+    assert "EVER FELT SAD" not in str(rep) and "caution, SAD: y2 SAD -> y3 SAD" in str(rep)
+
 def test_codes_extended_chains_and_cautions(tmp_path):
     """Alpha round 2, §3.1: codes added or removed, every code keeping its meaning (a state absent from
     BRFSS _STATE one year). The link joins the lineage, so the plain name loads every release, and load
